@@ -23,7 +23,7 @@ export const homeCopy = {
   factNote: {en: 'Post-v13 verified baseline', ru: 'Верифицированный срез v13'},
   factStateLabel: {en: 'roles · coherence pairs · real parameters in 𝒟(ℂ⁷)', ru: 'ролей · пар когерентностей · вещественных параметров в 𝒟(ℂ⁷)'},
   factStrataLabel: {en: 'explicit ontological strata (zero overclaiming)', ru: 'явных онтологических страты (ноль завышенных заявлений)'},
-  factLeanLabel: {en: 'Lean 4 modules · 0 Classical.choice (38,316 .olean / 8,550 src)', ru: 'модулей Lean 4 · 0 Classical.choice (38 316 .olean / 8 550 исх.)'},
+  factLeanLabel: {en: 'Lean 4 modules · 0 Classical.choice (38,335 .olean / 8,562 src)', ru: 'модулей Lean 4 · 0 Classical.choice (38 335 .olean / 8 562 исх.)'},
   factSuitesLabel: {en: 'deep frontier suites · 165/165 core checks passing', ru: 'глубоких рубежа проверок · 165/165 чисел ядра'},
   frameworkLabel: {en: '01 / Stratified architecture', ru: '01 / Стратифицированная архитектура'},
   frameworkTitle: {en: 'Four core objects. Three explicit strata.', ru: 'Четыре базовых объекта. Три явные страты.'},
@@ -62,8 +62,8 @@ export const homeCopy = {
   },
   verificationTitle: {en: 'Four-corpus machine-checked verification backbone', ru: 'Четырёхкорпусный контур машинной верификации'},
   verificationText: {
-    en: 'Holon is cross-linked and audited alongside math-foundations (107 Lean 4 modules, 38,316 compiled .olean env.constants / 8,550 source decls, 342 strictly zero-axiom theorems, 1,454 #print axioms checks, 227 NonVacuity instances, 0 Classical.choice; 32/32 Autogeny/ modules, 35-chapter Part XVIII & Foundations of Autogeny preprint), math-msfs (EN/RU preprint 75 pp EN / 82 pp RU with 102 theorem-like envs / 128 labels / 67 refs & 15-module / 688-proved Verum corpus), and diakrisis (13-axiom 2-categorical metatheory, 133 definitions).',
-    ru: 'Holon сквозно связан и проверяется вместе с math-foundations (107 модулей Lean 4, 38 316 скомп. .olean env.constants / 8 550 исх. деклараций, 342 строго безаксиомные теоремы, 1 454 проверки #print axioms, 227 инстансов NonVacuity, 0 Classical.choice; 32/32 модуля Autogeny/, 35 глав Части XVIII и препринт «Foundations of Autogeny»), math-msfs (препринт EN/RU 75 стр. EN / 82 стр. RU: 102 формальных окружения / 128 меток / 67 библ. записей и 15 модулей / 688 доказательств Verum) и diakrisis (13-аксиомная 2-категорная метатеория, 133 определения).',
+    en: 'Holon is cross-linked and audited alongside math-foundations (107 Lean 4 modules, 38,335 compiled .olean env.constants / 8,562 source decls, 345 strictly zero-axiom theorems, 1,463 #print axioms checks, 227 NonVacuity instances, 0 Classical.choice; 32/32 Autogeny/ modules, 35-chapter Part XVIII & Foundations of Autogeny preprint), math-msfs (EN/RU preprint 85 pp EN / 93 pp RU with 102 theorem-like envs / 128 labels / 70 refs & 15-module / 67-theorem / 688-verified Verum corpus), and diakrisis (13-axiom 2-categorical metatheory, 133 definitions).',
+    ru: 'Holon сквозно связан и проверяется вместе с math-foundations (107 модулей Lean 4, 38 335 скомп. .olean env.constants / 8 562 исх. деклараций, 345 строго безаксиомных теорем, 1 463 проверки #print axioms, 227 инстансов NonVacuity, 0 Classical.choice; 32/32 модуля Autogeny/, 35 глав Части XVIII и препринт «Foundations of Autogeny»), math-msfs (препринт EN/RU 85 стр. EN / 93 стр. RU: 102 формальных окружения / 128 меток / 70 библ. записей и 15 модулей / 67 теорем / 688 эл. verify Verum) и diakrisis (13-аксиомная 2-категорная метатеория, 133 определения).',
   },
   verificationLink: {en: 'Network results & Lean audit', ru: 'Сетевые результаты и аудит Lean'},
   falsifiability: {en: 'Tests and falsification criteria', ru: 'Проверки и критерии опровержения'},
@@ -201,7 +201,7 @@ export const statusGroups = [
     title: {en: 'Proved & machine-checked', ru: 'Доказано и проверено машинно'},
     items: [
       {
-        text: {en: 'Choice-free Lean 4 kernel: 107 modules, 38,316 .olean env.constants (8,550 source decls), 1,454 audited, 342 zero-axiom, 227 NonVacuity (0 Classical.choice).', ru: 'Безвыборное ядро Lean 4: 107 модулей, 38 316 констант .olean (8 550 исх. декл.), 1 454 проверки, 342 безаксиомных, 227 NonVacuity (0 Classical.choice).'},
+        text: {en: 'Choice-free Lean 4 kernel: 107 modules, 38,335 .olean env.constants (8,562 source decls), 1,463 audited, 345 zero-axiom, 227 NonVacuity (0 Classical.choice).', ru: 'Безвыборное ядро Lean 4: 107 модулей, 38 335 констант .olean (8 562 исх. декл.), 1 463 проверки, 345 безаксиомных, 227 NonVacuity (0 Classical.choice).'},
         link: '/docs/reference/network-results',
       },
       {
@@ -275,8 +275,8 @@ export const statusGroups = [
 
 export const verificationMetrics: readonly {value: Bilingual; label: Bilingual}[] = [
   {value: {en: '107', ru: '107'}, label: {en: 'Lean 4 modules', ru: 'Модулей Lean 4'}},
-  {value: {en: '38,316', ru: '38 316'}, label: {en: '.olean constants (8,550 src)', ru: 'Констант .olean (8 550 исх.)'}},
-  {value: {en: '342', ru: '342'}, label: {en: 'Zero-axiom proofs', ru: '0-аксиом теорем'}},
+  {value: {en: '38,335', ru: '38 335'}, label: {en: '.olean constants (8,562 src)', ru: 'Констант .olean (8 562 исх.)'}},
+  {value: {en: '345', ru: '345'}, label: {en: 'Zero-axiom proofs', ru: '0-аксиом теорем'}},
   {value: {en: '0', ru: '0'}, label: {en: 'Classical.choice', ru: 'Classical.choice'}},
   {value: {en: '165/165', ru: '165/165'}, label: {en: 'Core numbers', ru: 'Чисел ядра'}},
   {value: {en: '1,138', ru: '1 138'}, label: {en: 'Kernel checks', ru: 'Проверок ядра'}},
