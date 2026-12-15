@@ -203,6 +203,18 @@ LINES = [(1, 2, 4), (2, 3, 5), (3, 4, 6), (4, 5, 7), (5, 6, 1), (6, 7, 2), (7, 1
 E_AXIS, O_AXIS = 4, 6          # E = e_5, O = e_7 в разметке {A,S,D,L,E,O,U}
 
 
+def test_visible_path_labels_match_the_fano_instrument():
+    """Translate cyclic incidence labels to the binary chart, ignoring orientation."""
+    words = dict(enumerate((1, 2, 4, 3, 6, 7, 5), start=1))
+    assert set(words.values()) == set(range(1, 8))
+    incidence = {frozenset(words[i] for i in line) for line in LINES}
+    kernels = {frozenset(x for x in words.values() if (x & normal).bit_count() % 2 == 0)
+               for normal in range(1, 8)}
+    assert len(incidence) == len(LINES) and incidence == kernels
+    for i, j, k in LINES:
+        assert words[i] ^ words[j] == words[k]
+
+
 def omul(a, b):
     c = np.zeros(8)
     c[0] = a[0] * b[0] - np.dot(a[1:], b[1:])
@@ -2253,8 +2265,65 @@ def _rmul8(i):
 
 def _null_commutant(ops, space, tol=1e-9):
     rows = np.vstack([np.array([(S @ X - X @ S).flatten() for S in space]).T for X in ops])
-    _, s, Vt = np.linalg.svd(rows)
+    _, s, Vt = np.linalg.svd(rows, full_matrices=rows.shape[0] < rows.shape[1])
     return Vt[np.sum(s > tol):]
+
+
+def _colour_normalization(generator, complex_structure, colour):
+    """Fix the external charge convention on the support of the colour action.
+
+    A null vector is defined only up to a nonzero factor, including sign.
+    The largest eigenvalue can belong to a different sector after a sign flip.
+    The joint kernel of the colour generators is precisely the neutral sector.
+    """
+    values, vectors = np.linalg.eigh(sum(x.T @ x for x in colour))
+    active = vectors[:, values > 1e-9]
+    assert active.shape[1] > 0
+    block = active.T @ (-complex_structure @ generator) @ active
+    charge = np.trace(block) / active.shape[1]
+    assert np.isfinite(charge) and abs(charge) > 1e-12
+    assert np.allclose(block, charge * np.eye(active.shape[1]), atol=1e-10, rtol=0)
+    return generator / (6 * charge)
+
+
+def _signed_anticommutant(generators):
+    """Exact basis for X with SX = -XS for signed permutation involutions S.
+
+    SXS = -X connects two entries with a prescribed relative sign. Each orbit
+    has one free coordinate unless a negative sign cycle forces it to zero.
+    No tolerance or choice of numerical nullspace basis enters the count.
+    """
+    n = len(generators[0])
+    moves = []
+    for s in generators:
+        assert s.shape == (n, n) and np.array_equal(s, s.T)
+        assert np.isin(s, (-1, 0, 1)).all() and np.all(np.abs(s).sum(axis=1) == 1)
+        perm = np.abs(s).argmax(axis=1)
+        moves.append((perm, s[np.arange(n), perm].astype(int)))
+    seen = set()
+    basis = []
+    for start in itertools.product(range(n), repeat=2):
+        if start in seen:
+            continue
+        v = np.zeros((n, n), dtype=int)
+        v[start] = 1
+        todo = [start]
+        consistent = True
+        while todo:
+            i, j = todo.pop()
+            seen.add((i, j))
+            for perm, signs in moves:
+                k = (perm[i], perm[j])
+                value = -signs[i] * signs[j] * v[i, j]
+                if not v[k]:
+                    v[k] = value
+                    todo.append(k)
+                elif v[k] != value:
+                    consistent = False
+        if consistent:
+            assert all(np.array_equal(s @ v, -v @ s) for s in generators)
+            basis.append(v)
+    return basis
 
 
 @functools.lru_cache(maxsize=None)
@@ -2274,11 +2343,10 @@ def _sm_on_complex_octonions():
     cen = _null_commutant(su3, spin9)
     C = [sum(v[i] * spin9[i] for i in range(36)) for v in cen]
     zc = _null_commutant(C, C)
+    assert len(zc) == 1
     Y = sum(zc[0][i] * C[i] for i in range(len(C)))
     Lu = cl(_lmul8(7))
-    q = -Lu @ Y
-    ev = np.linalg.eigvalsh((q + q.T) / 2)
-    Y = Y * (1 / 6) / ev.max()                               # нормировка: заряд кварков 1/6
+    Y = _colour_normalization(Y, Lu, su3)
     return dict(imul=imul, conj=conj, cl=cl, gam=gam, spin9=spin9, su3=su3, C=C, Y=Y,
                 Lu=Lu, Ru=cl(_rmul8(7)), g=su3 + C)
 
@@ -2287,6 +2355,15 @@ def _span_residual(X, ops):
     F = np.array([o.flatten() for o in ops]).T
     c = np.linalg.lstsq(F, X.flatten(), rcond=None)[0]
     return np.linalg.norm(F @ c - X.flatten())
+
+
+def test_colour_convention_is_independent_of_the_null_vector_and_basis():
+    d = _sm_on_complex_octonions()
+    g = d["su3"]
+    changed = [g[1] - g[0], g[1], *g[2:]]
+    for scale in (-1, 2, -3):
+        actual = _colour_normalization(scale * d["Y"], d["Lu"], changed)
+        assert np.allclose(actual, d["Y"], atol=1e-12, rtol=0)
 
 
 def test_complex_octonion_clifford_system_is_maximal_spin9():
@@ -2302,10 +2379,7 @@ def test_complex_octonion_clifford_system_is_maximal_spin9():
     for a in range(9):
         for b in range(9):
             assert np.allclose(gam[a] @ gam[b] + gam[b] @ gam[a], 2 * (a == b) * np.eye(16))
-    basis = [np.outer(np.eye(16)[i], np.eye(16)[j]) for i in range(16) for j in range(16)]
-    rows = np.vstack([np.array([(S @ X + X @ S).flatten() for S in basis]).T for X in gam[:7]])
-    _, s, Vt = np.linalg.svd(rows)
-    anti = [v.reshape(16, 16) for v in Vt[np.sum(s > 1e-9):]]
+    anti = _signed_anticommutant(gam[:7])
     assert len(anti) == 2
     assert _span_residual(d["conj"], anti) < 1e-9 and _span_residual(d["imul"] @ d["conj"], anti) < 1e-9
     w7 = functools.reduce(np.matmul, gam[:7])
@@ -3128,10 +3202,7 @@ def test_the_tenth_generator_is_forced_by_complexifying_the_spinor():
     for a in range(10):
         for b in range(10):
             assert np.allclose(g10[a] @ g10[b] + g10[b] @ g10[a], 2 * (a == b) * np.eye(32))
-    basis = [np.outer(np.eye(32)[i], np.eye(32)[j]) for i in range(32) for j in range(32)]
-    rows = np.vstack([np.array([(S @ X + X @ S).flatten() for S in basis]).T for X in g10[:9]])
-    _, s, Vt = np.linalg.svd(rows)
-    anti = [v.reshape(32, 32) for v in Vt[np.sum(s > 1e-9):]]
+    anti = _signed_anticommutant(g10[:9])
     assert len(anti) == 2
     assert _span_residual(g10[9], anti) < 1e-9 and _span_residual(ip, anti) < 1e-9
     for t in np.linspace(0, np.pi, 7)[1:-1]:                          # a·i′K′ + b·i′: квадрат a² − b²
