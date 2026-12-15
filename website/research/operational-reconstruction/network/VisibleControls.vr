@@ -1,0 +1,168 @@
+// replay_verum.py independently reconstructs all table cells from the formulas.
+// The same eight symbols name colours and ports. Hole is the added
+// port and also the idle colour. A..G are real in both designs.
+type Label is Hole | A | B | C | D | E | F | G;
+fn idle(x:Label)->Bool { match x { Label.Hole=>true,_=>false } }
+fn same(x:Label,y:Label)->Bool {
+    match x {
+        Label.Hole=>idle(y),
+        Label.A=>match y { Label.A=>true,_=>false },
+        Label.B=>match y { Label.B=>true,_=>false },
+        Label.C=>match y { Label.C=>true,_=>false },
+        Label.D=>match y { Label.D=>true,_=>false },
+        Label.E=>match y { Label.E=>true,_=>false },
+        Label.F=>match y { Label.F=>true,_=>false },
+        Label.G=>match y { Label.G=>true,_=>false }
+    }
+}
+
+// Binary design: Hole,A,...,G encode the words 000,...,111.
+fn binary(a:Label,x:Label)->Label {
+    match a {
+        Label.Hole=>x,
+        Label.A=>match x {
+            Label.Hole=>Label.A,Label.A=>Label.Hole,Label.B=>Label.C,Label.C=>Label.B,
+            Label.D=>Label.E,Label.E=>Label.D,Label.F=>Label.G,Label.G=>Label.F
+        },
+        Label.B=>match x {
+            Label.Hole=>Label.B,Label.A=>Label.C,Label.B=>Label.Hole,Label.C=>Label.A,
+            Label.D=>Label.F,Label.E=>Label.G,Label.F=>Label.D,Label.G=>Label.E
+        },
+        Label.C=>match x {
+            Label.Hole=>Label.C,Label.A=>Label.B,Label.B=>Label.A,Label.C=>Label.Hole,
+            Label.D=>Label.G,Label.E=>Label.F,Label.F=>Label.E,Label.G=>Label.D
+        },
+        Label.D=>match x {
+            Label.Hole=>Label.D,Label.A=>Label.E,Label.B=>Label.F,Label.C=>Label.G,
+            Label.D=>Label.Hole,Label.E=>Label.A,Label.F=>Label.B,Label.G=>Label.C
+        },
+        Label.E=>match x {
+            Label.Hole=>Label.E,Label.A=>Label.D,Label.B=>Label.G,Label.C=>Label.F,
+            Label.D=>Label.A,Label.E=>Label.Hole,Label.F=>Label.C,Label.G=>Label.B
+        },
+        Label.F=>match x {
+            Label.Hole=>Label.F,Label.A=>Label.G,Label.B=>Label.D,Label.C=>Label.E,
+            Label.D=>Label.B,Label.E=>Label.C,Label.F=>Label.Hole,Label.G=>Label.A
+        },
+        Label.G=>match x {
+            Label.Hole=>Label.G,Label.A=>Label.F,Label.B=>Label.E,Label.C=>Label.D,
+            Label.D=>Label.C,Label.E=>Label.B,Label.F=>Label.A,Label.G=>Label.Hole
+        }
+    }
+}
+// Recover the colour from the starting and ending ports to prove uniqueness.
+fn binary_pairing(a:Label,x:Label)->Bool
+    ensures result
+{
+    let y = binary(a,x);
+    same(binary(Label.Hole,x),x) && same(binary(a,Label.Hole),a) &&
+    same(binary(a,y),x) && same(binary(y,x),a)
+}
+fn binary_walk(a:Label,b:Label,x:Label)->Bool {
+    let y = binary(a,x);
+    let z = binary(b,y);
+    let close = binary(a,b);
+    same(z,binary(close,x))
+}
+// Exhaust all 8 × 8 × 8 walks in eight disjoint first-colour fibres.
+// The stronger total equality includes the laboratory's visible walks.
+fn walk_Hole(b:Label,x:Label)->Bool ensures result { binary_walk(Label.Hole,b,x) }
+fn walk_A(b:Label,x:Label)->Bool ensures result { binary_walk(Label.A,b,x) }
+fn walk_B(b:Label,x:Label)->Bool ensures result { binary_walk(Label.B,b,x) }
+fn walk_C(b:Label,x:Label)->Bool ensures result { binary_walk(Label.C,b,x) }
+fn walk_D(b:Label,x:Label)->Bool ensures result { binary_walk(Label.D,b,x) }
+fn walk_E(b:Label,x:Label)->Bool ensures result { binary_walk(Label.E,b,x) }
+fn walk_F(b:Label,x:Label)->Bool ensures result { binary_walk(Label.F,b,x) }
+fn walk_G(b:Label,x:Label)->Bool ensures result { binary_walk(Label.G,b,x) }
+
+// Cyclic design: A..G encode the residues 0..6 modulo 7.
+// Reflection row a, column x is 2a - x mod 7 for distinct residues.
+fn reflect(a:Label,x:Label)->Label {
+    match a {
+        Label.Hole=>x,
+        Label.A=>match x {
+            Label.Hole=>Label.A,Label.A=>Label.Hole,Label.B=>Label.G,Label.C=>Label.F,
+            Label.D=>Label.E,Label.E=>Label.D,Label.F=>Label.C,Label.G=>Label.B
+        },
+        Label.B=>match x {
+            Label.Hole=>Label.B,Label.A=>Label.C,Label.B=>Label.Hole,Label.C=>Label.A,
+            Label.D=>Label.G,Label.E=>Label.F,Label.F=>Label.E,Label.G=>Label.D
+        },
+        Label.C=>match x {
+            Label.Hole=>Label.C,Label.A=>Label.E,Label.B=>Label.D,Label.C=>Label.Hole,
+            Label.D=>Label.B,Label.E=>Label.A,Label.F=>Label.G,Label.G=>Label.F
+        },
+        Label.D=>match x {
+            Label.Hole=>Label.D,Label.A=>Label.G,Label.B=>Label.F,Label.C=>Label.E,
+            Label.D=>Label.Hole,Label.E=>Label.C,Label.F=>Label.B,Label.G=>Label.A
+        },
+        Label.E=>match x {
+            Label.Hole=>Label.E,Label.A=>Label.B,Label.B=>Label.A,Label.C=>Label.G,
+            Label.D=>Label.F,Label.E=>Label.Hole,Label.F=>Label.D,Label.G=>Label.C
+        },
+        Label.F=>match x {
+            Label.Hole=>Label.F,Label.A=>Label.D,Label.B=>Label.C,Label.C=>Label.B,
+            Label.D=>Label.A,Label.E=>Label.G,Label.F=>Label.Hole,Label.G=>Label.E
+        },
+        Label.G=>match x {
+            Label.Hole=>Label.G,Label.A=>Label.F,Label.B=>Label.E,Label.C=>Label.D,
+            Label.D=>Label.C,Label.E=>Label.B,Label.F=>Label.A,Label.G=>Label.Hole
+        }
+    }
+}
+// Recover the colour 4(a+x) mod 7 from distinct endpoints a and x.
+fn recover(a:Label,x:Label)->Label {
+    match a {
+        Label.Hole=>x,
+        Label.A=>match x {
+            Label.Hole=>Label.A,Label.A=>Label.Hole,Label.B=>Label.E,Label.C=>Label.B,
+            Label.D=>Label.F,Label.E=>Label.C,Label.F=>Label.G,Label.G=>Label.D
+        },
+        Label.B=>match x {
+            Label.Hole=>Label.B,Label.A=>Label.E,Label.B=>Label.Hole,Label.C=>Label.F,
+            Label.D=>Label.C,Label.E=>Label.G,Label.F=>Label.D,Label.G=>Label.A
+        },
+        Label.C=>match x {
+            Label.Hole=>Label.C,Label.A=>Label.B,Label.B=>Label.F,Label.C=>Label.Hole,
+            Label.D=>Label.G,Label.E=>Label.D,Label.F=>Label.A,Label.G=>Label.E
+        },
+        Label.D=>match x {
+            Label.Hole=>Label.D,Label.A=>Label.F,Label.B=>Label.C,Label.C=>Label.G,
+            Label.D=>Label.Hole,Label.E=>Label.A,Label.F=>Label.E,Label.G=>Label.B
+        },
+        Label.E=>match x {
+            Label.Hole=>Label.E,Label.A=>Label.C,Label.B=>Label.G,Label.C=>Label.D,
+            Label.D=>Label.A,Label.E=>Label.Hole,Label.F=>Label.B,Label.G=>Label.F
+        },
+        Label.F=>match x {
+            Label.Hole=>Label.F,Label.A=>Label.G,Label.B=>Label.D,Label.C=>Label.A,
+            Label.D=>Label.E,Label.E=>Label.B,Label.F=>Label.Hole,Label.G=>Label.C
+        },
+        Label.G=>match x {
+            Label.Hole=>Label.G,Label.A=>Label.D,Label.B=>Label.A,Label.C=>Label.E,
+            Label.D=>Label.B,Label.E=>Label.F,Label.F=>Label.C,Label.G=>Label.Hole
+        }
+    }
+}
+fn cyclic_pairing(a:Label,x:Label)->Bool
+    ensures result
+{
+    let y = reflect(a,x);
+    same(reflect(Label.Hole,x),x) && same(reflect(a,Label.Hole),a) &&
+    same(reflect(a,y),x) && same(recover(x,y),a)
+}
+
+// Colours 0,1. The two real paths 1->6->3 and 2->5->4 require
+// incompatible closing colours 2 and 3. Include idle among candidates.
+fn cyclic_walk(c:Label)->Bool
+    ensures result
+{
+    let y = reflect(Label.A,Label.B);
+    let w = reflect(Label.A,Label.C);
+    let z = reflect(Label.B,y);
+    let v = reflect(Label.B,w);
+    let paths = same(y,Label.G) && same(z,Label.D) && same(w,Label.F) && same(v,Label.E);
+    let left = same(reflect(c,Label.B),z);
+    let right = same(reflect(c,Label.C),v);
+    paths && (left==same(c,Label.C)) && (right==same(c,Label.D)) && !(left && right)
+}

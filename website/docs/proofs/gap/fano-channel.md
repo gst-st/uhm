@@ -53,6 +53,8 @@ $$
 
 ### 1.3 Fano predictive channel
 
+This discrete channel uses the three incidences at each point. A continuous dephasing generator with seven separate intensities requires additional hypotheses. The [two-port criterion](../../core/foundations/dynamics-of-distinctions#generator) gives necessary and sufficient conditions for that family under a calibrated, coherent composition law.
+
 $$
 \mathcal{P}_{\text{Fano}}(\Gamma) := \sum_{p=1}^{7} L_p^{\text{Fano}}\,\Gamma\,(L_p^{\text{Fano}})^\dagger = \frac{1}{3}\sum_{p=1}^{7} \Pi_p\,\Gamma\,\Pi_p
 $$

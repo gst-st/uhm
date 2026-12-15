@@ -33,6 +33,8 @@ Ordinary probabilities also admit a competitor. A finite tree of fair coin draws
 
 ## Toward physical laws {#physics}
 
+The [dynamics of distinctions](./dynamics-of-distinctions) start one step earlier than a binary address. A test on visible transitions reconstructs addition. Requiring paths with the same result to leave the same environment mark then restricts the admissible joint noise.
+
 The network results start from specified local updates and compare signals after compositions and changes of scale. Locality on a discrete network can bound how soon a detector responds. Limits of different probes define a common nondegenerate distance under calibrated agreement, control of refinement errors, reciprocity and separation. A physical identification requires a network law that enforces these properties and an independent measurement. The limiting distances on the constructed rings and their products do not pick a Lorentzian spacetime, matter content or gravitational dynamics. [Network results](../../reference/network-results) · [Physics programme](../../physics/overview)
 
 A [two-source comparison](../../networks/reference-comparison) separates what repeated preparations determine from what a calibrated reference reveals.

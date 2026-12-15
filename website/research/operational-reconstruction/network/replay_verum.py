@@ -445,7 +445,47 @@ def expected_capacity():
     return telescope(binders, le('success','cap'))
 
 
+def transport_world():
+    return [('pair',UNIVERSE), ('code',UNIVERSE), ('event',UNIVERSE),
+            ('tag',arrow('pair','code')), ('step',arrow('event',arrow('pair','pair')))]
+
+def same_code(p, q):
+    return ('id','code',app('tag',p),app('tag',q))
+
+def stability():
+    return quantify([('a','event'),('u','pair'),('v','pair')],
+                    arrow(same_code('u','v'),
+                          same_code(app('step','a','u'),app('step','a','v'))))
+
+def expected_compute_type():
+    representative = app('rep',app('tag','p'))
+    context = transport_world() + [('rep',arrow('code','pair')), ('e','event'), ('p','pair'),
+                                   ('section',same_code('p',representative)), ('stable',stability())]
+    return telescope(context, same_code(app('step','e','p'),app('step','e',representative)))
+
+def expected_type_necessary():
+    def prediction(p):
+        return ('id','code',app('tag',app('step','e',p)),app('update','e',app('tag',p)))
+    context = transport_world() + [('update',arrow('event',arrow('code','code'))),
+                                   ('e','event'), ('p','pair'), ('q','pair'),
+                                   ('same',same_code('p','q')),
+                                   ('left',prediction('p')), ('right',prediction('q'))]
+    return telescope(context, same_code(app('step','e','p'),app('step','e','q')))
+
+def expected_common_word():
+    # Independent, synchronous trace: the same event advances both sides.
+    step = quantify([('a','event'),('u','pair'),('v','pair')],
+                    arrow(app('M','u','v'),app('M',app('step','a','u'),app('step','a','v'))))
+    trace = pi('M',arrow('pair',arrow('pair',UNIVERSE)),
+               arrow(step,arrow(app('M','p','q'),app('M','final_p','final_q'))))
+    context = transport_world() + [(name,'pair') for name in ('p','q','final_p','final_q')]
+    context += [('trace',trace), ('same',same_code('p','q')), ('stable',stability())]
+    return telescope(context, same_code('final_p','final_q'))
+
 LOGICAL_TYPES = {
+    'compute_type_update': expected_compute_type,
+    'type_update_necessary': expected_type_necessary,
+    'common_word_types': expected_common_word,
     'aggregate_capacity': expected_capacity,
     'pooled_nondisturbance': expected_pooled_probe,
     'prefix_weights': expected_prefix_weights,
@@ -467,6 +507,35 @@ LOGICAL_TYPES = {
     'faithful_decoder_fibre': expected_decoder_fibre,
     'interaction_interval': expected_interaction,
 }
+
+PORTS = ('Hole','A','B','C','D','E','F','G')
+
+def check_pairing_tables(source):
+    """Bind every explicit finite table cell and disjoint walk slice to its formula."""
+    def cyclic(i, j, combine):
+        if not i or not j:
+            return i + j
+        return 0 if i == j else 1 + combine(i-1, j-1) % 7
+    def expected_table(name, operation):
+        rows = ['Label.Hole=>x']
+        for i, row in enumerate(PORTS[1:], 1):
+            cells = ','.join(f'Label.{column}=>Label.{PORTS[operation(i,j)]}'
+                             for j, column in enumerate(PORTS))
+            rows.append(f'Label.{row}=>match x {{{cells}}}')
+        return f'fn {name}(a:Label,x:Label)->Label {{ match a {{' + ','.join(rows) + '}}'
+    tables = {'binary': lambda i,j: i ^ j,
+              'reflect': lambda i,j: cyclic(i,j,lambda a,x: 2*a-x),
+              'recover': lambda i,j: cyclic(i,j,lambda x,y: 4*(x+y))}
+    def compact(text):
+        return ''.join(''.join(line.split('//')[0] for line in text.splitlines()).split())
+    body = compact(source)
+    for name, operation in tables.items():
+        expect(body.count(compact(expected_table(name,operation))) == 1,
+               'table disagrees with the address law: '+name)
+    for colour in PORTS:
+        fibre = (f'fn walk_{colour}(b:Label,x:Label)->Bool ensures result '
+                 f'{{ binary_walk(Label.{colour},b,x) }}')
+        expect(body.count(compact(fibre)) == 1, 'missing walk fibre: '+colour)
 
 SPECS = [
     ('AccessControls.vr','finite','resolves',16,'if probe { latent }','if probe { visible }'),
@@ -540,6 +609,26 @@ SPECS = [
     ('BreathTrace.vr','pi-id','interaction_interval',None,'history_floor,phase_ceiling)','history_floor,phase_floor)'),
     ('PracticeDecision.vr','finite','completion_range',12,'proposed == finish_record(r,true)','proposed == finish_record(r,false)'),
     ('PracticeDecision.vr','finite','joint_gate',243,'Position.Above=>higher(floor_follow)','Position.Above=>!lower(floor_follow)'),
+    ('TypeTransport.vr','pi-id','compute_type_update',None,
+     'stable(e,p,rep(tag(p)),section)','stable(e,p,p,section)'),
+    ('TypeTransport.vr','pi-id','type_update_necessary',None,
+     'rewrite(same); reflexivity','reflexivity'),
+    ('TypeTransport.vr','pi-id','common_word_types',None,
+     'tag(u)==tag(v),stable,same','tag(u)==tag(u),stable,same'),
+    ('TypeControls.vr','finite','reversible_addresses',49,
+     'Point.Two=>Point.One','Point.Two=>Point.Two'),
+    ('TypeControls.vr','finite','swap_breaks_type',8,
+     '!(fits_left && fits_right)','!(fits_left || fits_right)'),
+    ('TypeControls.vr','finite','exchange_transports_type',49,
+     'Point.Five=>Point.Six,Point.Six=>Point.Five','Point.Five=>Point.Five,Point.Six=>Point.Six'),
+    ('VisibleControls.vr','finite','binary_pairing',64,
+     'same(binary(y,x),a)','same(binary(y,x),x)'),
+    *(('VisibleControls.vr','finite','walk_'+colour,64,
+       'same(z,binary(close,x))','same(z,binary(close,b))') for colour in PORTS),
+    ('VisibleControls.vr','finite','cyclic_pairing',64,
+     'same(recover(x,y),a)','same(recover(x,y),x)'),
+    ('VisibleControls.vr','finite','cyclic_walk',8,
+     'let w = reflect(Label.A,Label.C)','let w = reflect(Label.A,Label.B)'),
 ]
 
 def replay(checker, profile, source, theorem):
@@ -557,6 +646,7 @@ def main():
     p.add_argument('--report',type=Path)
     args=p.parse_args()
     checker=args.checker.resolve(strict=True)
+    check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     receipt={'binary_sha256':digest(checker.read_bytes()), 'declarations':[]}
     for filename,profile,name,cases,old,new in SPECS:
         source=(ROOT/filename).read_text()

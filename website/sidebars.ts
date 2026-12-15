@@ -15,6 +15,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'core/foundations/operational-processes',
+        'core/foundations/dynamics-of-distinctions',
         'core/foundations/mathematical-foundations',
         'core/foundations/hypermathematics',
         'core/foundations/axiom-omega',

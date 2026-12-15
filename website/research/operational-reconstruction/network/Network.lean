@@ -1,3 +1,4 @@
+import RateExtension
 import PhenomenalAccess
 import FoundationalBounds
 import VolumeReadout

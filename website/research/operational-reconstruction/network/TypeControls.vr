@@ -1,0 +1,71 @@
+// Seven nonzero binary addresses. Bits are ordered from high to low.
+type Point is One | Two | Three | Four | Five | Six | Seven;
+fn high(p:Point)->Bool {
+    match p { Point.Four=>true,Point.Five=>true,Point.Six=>true,Point.Seven=>true,_=>false }
+}
+fn middle(p:Point)->Bool {
+    match p { Point.Two=>true,Point.Three=>true,Point.Six=>true,Point.Seven=>true,_=>false }
+}
+fn low(p:Point)->Bool {
+    match p { Point.One=>true,Point.Three=>true,Point.Five=>true,Point.Seven=>true,_=>false }
+}
+fn swap(p:Point)->Point {
+    match p { Point.One=>Point.Two,Point.Two=>Point.One,_=>p }
+}
+fn same_point(p:Point,q:Point)->Bool {
+    match p {
+        Point.One=>match q {Point.One=>true,_=>false},
+        Point.Two=>match q {Point.Two=>true,_=>false},
+        Point.Three=>match q {Point.Three=>true,_=>false},
+        Point.Four=>match q {Point.Four=>true,_=>false},
+        Point.Five=>match q {Point.Five=>true,_=>false},
+        Point.Six=>match q {Point.Six=>true,_=>false},
+        Point.Seven=>match q {Point.Seven=>true,_=>false}
+    }
+}
+fn difference(p:Point,q:Point,h:Bool,m:Bool,l:Bool)->Bool {
+    ((high(p)!=high(q))==h) && ((middle(p)!=middle(q))==m) && ((low(p)!=low(q))==l)
+}
+
+// The action is its own inverse. The actual bit encoding separates
+// all seven labels and never assigns the zero code to a label.
+fn reversible_addresses(p:Point,q:Point)->Bool
+    ensures result
+{
+    let nonzero = high(p) || middle(p) || low(p);
+    let injective = difference(p,q,false,false,false)==same_point(p,q);
+    nonzero && injective && same_point(swap(swap(p)),p)
+}
+
+// Exhaust every proposed three-bit output for the common input type 5.
+// The two post-action differences are required to be 6 and 5 respectively.
+fn swap_breaks_type(h:Bool,m:Bool,l:Bool)->Bool
+    ensures result
+{
+    let a = Point.One;
+    let b = Point.Four;
+    let c = Point.Three;
+    let d = Point.Six;
+    let equal_input = difference(a,b,true,false,true) && difference(c,d,true,false,true);
+    let left = difference(swap(a),swap(b),true,true,false);
+    let right = difference(swap(c),swap(d),true,false,true);
+    let fits_left = difference(swap(a),swap(b),h,m,l);
+    let fits_right = difference(swap(c),swap(d),h,m,l);
+    equal_input && left && right && !(fits_left && fits_right)
+}
+
+// Swapping the two lower coordinates on the whole address space
+// additionally exchanges 5 and 6. This action descends on every pair,
+// including coincident endpoints, by the same bit permutation.
+fn exchange_bits(p:Point)->Point {
+    match p { Point.Five=>Point.Six,Point.Six=>Point.Five,_=>swap(p) }
+}
+fn exchange_transports_type(p:Point,q:Point)->Bool
+    ensures result
+{
+    let h = high(p)!=high(q);
+    let m = middle(p)!=middle(q);
+    let l = low(p)!=low(q);
+    let reversible = same_point(exchange_bits(exchange_bits(p)),p);
+    reversible && difference(exchange_bits(p),exchange_bits(q),h,l,m)
+}

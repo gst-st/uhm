@@ -1,0 +1,38 @@
+// A pair p is a joint preparation (x,y). step(e,p) may apply the same action
+// to both endpoints, or be any declared transition on the pair space.
+// The representative must have the required code only at this realized input.
+// No injectivity or inverse on unobserved codes is used.
+public theorem compute_type_update(
+    pair:Type,code:Type,event:Type,tag:fn(pair)->code,step:fn(event,pair)->pair,
+    rep:fn(code)->pair, e:event, p:pair,
+    section:Path<code>(tag(p),tag(rep(tag(p)))),
+    stable:fn<a:meta event,u:meta pair,v:meta pair>(
+        Path<code>(tag(u),tag(v)))->Path<code>(tag(step(a,u)),tag(step(a,v)))):
+    tag(step(e,p)) == tag(step(e,rep(tag(p))))
+proof = stable(e,p,rep(tag(p)),section);
+
+// Conversely, a single prediction rule correct on both inputs forces
+// equal post-action codes when their initial codes agree.
+public theorem type_update_necessary(
+    pair:Type,code:Type,event:Type,tag:fn(pair)->code,step:fn(event,pair)->pair,
+    update:fn(event,code)->code, e:event, p:pair, q:pair,
+    same:Path<code>(tag(p),tag(q)),
+    left:Path<code>(tag(step(e,p)),update(e,tag(p))),
+    right:Path<code>(tag(step(e,q)),update(e,tag(q)))):
+    tag(step(e,p)) == tag(step(e,q))
+proof by rewrite(left); rewrite(right); rewrite(same); reflexivity;
+
+// A Church trace advances the two preparations by the same event at each
+// step. Its invariant is arbitrary. Choosing equality of the two codes
+// propagates one-step stability through words of arbitrary finite length.
+public theorem common_word_types(
+    pair:Type,code:Type,event:Type,tag:fn(pair)->code,step:fn(event,pair)->pair,
+    p:pair, q:pair, final_p:pair, final_q:pair,
+    trace:fn<M:meta fn(pair,pair)->Type>(
+        fn<a:meta event,u:meta pair,v:meta pair>(M(u,v))->M(step(a,u),step(a,v)),
+        M(p,q))->M(final_p,final_q),
+    same:Path<code>(tag(p),tag(q)),
+    stable:fn<a:meta event,u:meta pair,v:meta pair>(
+        Path<code>(tag(u),tag(v)))->Path<code>(tag(step(a,u)),tag(step(a,v)))):
+    tag(final_p) == tag(final_q)
+proof = trace(|u:pair| |v:pair| tag(u)==tag(v),stable,same);
