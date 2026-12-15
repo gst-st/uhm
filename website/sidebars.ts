@@ -15,6 +15,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'core/foundations/operational-processes',
+        'core/foundations/from-action-to-physics',
         'core/foundations/two-interventions',
         'core/foundations/stable-distinctions',
         'core/foundations/action-origin',

@@ -8,6 +8,8 @@ description: Derivations, competing networks and explicit premises for physical 
 
 An experiment begins with a preparation, an intervention and a recorded outcome. Two proposed mechanisms acquire different physical content when some specified instrument can distinguish them. The reconstructed core gives exact results about such comparisons on networks. The particle and gravitational models in this section introduce further assumptions. No derivation of the observed Standard Model, gravitational field equations or values of the fundamental constants from the common primitives is complete.
 
+**What can one action tell us?** In the unrestricted calibrated sector every pair of distinct positions is one event apart. With restricted interactions a [common phase depends on how sites are connected](../core/foundations/from-action-to-physics#wiring). A single marker experiment can then test return length and charge conservation independently.
+
 ## The axiomatic core {#hierarchy}
 
 The [operational state construction](../core/foundations/operational-processes) starts from permitted connections and records. The quotient by tests supports serial and parallel composition on arbitrary finite circuits. Which preparations exist and which dynamics a circuit implements are separate physical inputs. A classical family with arbitrary alphabet size satisfies the wiring requirements. QG supplies the complex density space and admissible channels as a premise.

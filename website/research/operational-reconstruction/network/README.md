@@ -39,6 +39,27 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## What dynamics alone can distinguish
+
+[ActionOrigins](../ActionOrigins.lean) projects and lifts command histories of the Autogeny system. Finite action and question inventories and the proven capacity bound make equality by all continuations decidable. [ActionTime](ActionTime.lean) counts changes of class, proves the path versus bounded-increase duality and computes all event-clock periods from a common root. The unrestricted calibrated Actica sector has unit distances off the diagonal and no nontrivial event clock. The argument uses the sector laws and full availability of commands.
+
+[InferredLocality](InferredLocality.lean) varies a single input at a time on a full finite product under the same command. The least dependency graph bounds influence in command steps. The diamond test exhibits cancellation despite a path. [ActionCharge](ActionCharge.lean) presents all additive conservation laws of local pair replacements with vacuum fixed at zero. [CarrierGeometry](CarrierGeometry.lean) uses these same gates to exhibit equal reachability of isolated configurations with different charges and reverse distances. No assumption about particle masses enters.
+
+[PhaseComposition](PhaseComposition.lean) checks arbitrary finite wirings of the active three-cycle gate. A state is an unordered occupancy set. Both two-cycles and four-cycles obstruct the local period three. Partitioning the roles is necessary even for nonlinear readings. It is sufficient by the additive construction. In [OverlapSweep](../OverlapSweep.lean) a bit-mask implementation tests all settings of 64 three-site and 4,096 four-site wirings. On three sites an independent search also tries arbitrary functions of the occupied set. The empty wiring is included in the sweep but excluded from the period classification. [ReversalSweep](../ReversalSweep.lean) compares forward predictions from an expanded polynomial with the inverse readings from the nonnegative lattice construction on 19,683 signed triples. To reproduce the finite checks from here run
+
+~~~sh
+lake build +PhaseComposition +ReversibleResponse
+lake env lean -DwarningAsError=true ../OverlapSweep.lean
+lake env lean -DwarningAsError=true ../OriginsSweep.lean
+lake env lean -DwarningAsError=true ../ReversalSweep.lean
+~~~
+
+[OriginsSweep](../OriginsSweep.lean) also runs with the bridge flag `--origins-sweep`. On all 512 directed three-state sources including self loops, compare reachability with every bounded potential and the period criterion with direct assignment search for periods 0 to 4. This yields 13,824 ball tests and 3,840 clock tests at roots reaching the full graph.
+
+[ResponseOrder](ResponseOrder.lean) reconstructs ordered second-order response tables. The three-alternative example passes strict pairwise bounds and fails joint positivity. [InterferenceMemory](../InterferenceMemory.lean) characterizes Autogeny equivalence under idempotent activation, shared occupancy on future switches and absence of third differences on all backgrounds. [ReversibleResponse](ReversibleResponse.lean) changes the regime explicitly. For reversible commuting actions with repetitions, nonnegative normalized integer response and vanishing third differences everywhere, the two-sided reading detects all future distinctions. The additive odd part can survive. The sharp inverse bound and its lattice realization use the same eight settings as the positivity counterexample.
+
+[Verum](ActionOrigins.vr) independently checks the clock, rejoining and return arguments, the common fixed point forced by consecutive return lengths, the route bound, influence propagation, second-order update, reversal identity, local current and conservation under the declared hypotheses. The unrestricted sector, full wiring classification, lattice realization and Autogeny equivalences are Lean results.
+
 ## Which observations and events suffice?
 
 [LocalInterface](../LocalInterface.lean) gives the exact partition for passive comparisons of arbitrary nested action terms. Each named point in a closed stage S is a singleton. All remaining points have the same record. A selector natural under every renaming, given just names in S and a fixed Boolean history, can only issue commands in S. Routing a raw expression value to the actuator changes the interface.
@@ -286,6 +307,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)
 - [Cycle observations](../../../docs/networks/cycle-observations.md)
+- [How actions supply clocks and distances](../../../docs/core/foundations/from-action-to-physics.md)
 - [Networks across scales](../../../docs/geometry/network-scales.md)
 - [Common limiting distance](../../../docs/geometry/common-limit.md)
 - [Result registry](../../../docs/reference/network-results.md)

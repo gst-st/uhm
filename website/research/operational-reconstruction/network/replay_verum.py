@@ -1746,7 +1746,210 @@ def expected_risk(name):
             ('miss',branch('uvvu',[out(y),out(z)],neg(match)))],'R')
     raise ValueError(name)
 
+def expected_origin_path(name):
+    big = {'Universe':{'Concrete':1}}
+    world = [(s,UNIVERSE) for s in 'XAYD']+[
+        ('go',arity('A','X','X')),('read',arrow('X','Y')),
+        ('change',arity('Y','Y','D')),('add',arity('D','D','D'))]
+    action = [('a','A'),('i','X')]
+    target = app('go','a','i')
+    def weight(i,j):
+        return app('change',app('read',i),app('read',j))
+    def plus(i,j):
+        return app('add',i,j)
+    def le(i,j):
+        return app('le',i,j)
+    def history(start,end,cost):
+        next_cost = plus('t',weight('i',target))
+        step = quantify(action+[('t','D')],arrow(app('m','i','t'),app('m',target,next_cost)))
+        return pi('m',arity('X','D',big),arity(app('m',start,'zero'),step,app('m',end,cost)))
+    clock = ('clock',arrow('X','D'))
+    unit = ('zero','D')
+    order = ('le',arity('D','D',UNIVERSE))
+    base = substitution('D','zero',app('clock','root'))
+    advance = quantify(action,substitution('D',plus(app('clock','i'),weight('i',target)),
+        app('clock',target)))
+    paths = [('y','X'),('u','D'),('v','D'),('left',history('root','y','u')),
+             ('right',history('root','y','v'))]
+    if name == 'clock':
+        reach = pi('y','X',history('root','y',app('chosen','y')))
+        agree = quantify(paths,substitution('D','u','v'))
+        show = quantify([clock],arity(base,advance,'R'))
+        return telescope(world+[unit,('root','X'),('chosen',arrow('X','D')),
+            ('reach',reach),('agree',agree),('R',UNIVERSE),('show',show)],'R')
+    if name == 'rejoin':
+        return telescope(world+[unit,('root','X'),clock,('base',base),('advance',advance)]+paths,
+            substitution('D','u','v'))
+    if name == 'return':
+        def apart(i,j):
+            return pi('R',UNIVERSE,arrow(substitution('Y',i,j),'R'))
+        grow = quantify([('t','D'),('d','D'),('R',UNIVERSE)],
+            arrow(arrow(le('t',plus('t','d')),'R'),'R'))
+        strict = quantify([('t','D'),('u','Y'),('v','Y'),('F',UNIVERSE)],
+            arity(apart('u','v'),le(plus('t',app('change','u','v')),'t'),'F'))
+        y = app('go','a','x')
+        return telescope(world+[clock,order,('advance',advance),('grow',grow),('strict',strict),
+            ('x','X'),('a','A'),('b','A'),('visible',apart(app('read','x'),app('read',y))),
+            ('back',substitution('X',app('go','b',y),'x')),('F',UNIVERSE)],'F')
+
+    def rewrite(source,target):
+        level = big if name == 'triangle' else UNIVERSE
+        return pi('p',arrow('D',level),arrow(app('p',source),app('p',target)))
+    ds = [(x,'D') for x in 'uvw']
+    assoc = quantify(ds,rewrite(plus(plus('u','v'),'w'),plus('u',plus('v','w'))))
+    if name == 'triangle':
+        identity = pi('u','D',rewrite('u',plus('u','zero')))
+        bound = pi('t','D',arrow(history('x','z','t'),le('d','t')))
+        return telescope(world+[unit,order,('unit',identity),('assoc',assoc)]+
+            [(s,'X') for s in 'xyz']+[(s,'D') for s in 'lrd']+[
+            ('left',history('x','y','l')),('right',history('y','z','r')),('bound',bound)],
+            le('d',plus('l','r')))
+    if name == 'influence':
+        def bound(i,j,cost):
+            return le(app('f',j),plus(app('f',i),cost))
+        trans = quantify(ds,arity(le('u','v'),le('v','w'),le('u','w')))
+        mono = quantify(ds,arrow(le('u','v'),le(plus('u','w'),plus('v','w'))))
+        local = quantify(action+[('R',UNIVERSE)],
+            arrow(arrow(bound('i',target,weight('i',target)),'R'),'R'))
+        return telescope(world+[unit,order,('assoc',assoc),('trans',trans),('mono',mono),
+            ('f',arrow('X','D')),('x','X'),('y','X'),('d','D'),('seed',bound('x','x','zero')),
+            ('local',local),('history',history('x','y','d'))],bound('x','y','d'))
+    raise ValueError(name)
+
+def expected_origin_returns(short,long):
+    """Enumerate actual steps in both closed walks from x. Only the
+    conclusion asserts a fixed point of the reading update."""
+    def edge(i,j):
+        return app('edge',i,j)
+    def read(i):
+        return app('read',i)
+    def next_read(i):
+        return app('tick',read(i))
+    advance = quantify([('i','X'),('j','X'),('p',arrow('D',UNIVERSE))],
+        arity(edge('i','j'),app('p',next_read('i')),app('p',read('j'))))
+    world = [('X',UNIVERSE),('D',UNIVERSE),('edge',arity('X','X',UNIVERSE)),
+        ('read',arrow('X','D')),('tick',arrow('D','D')),('advance',advance)]
+    sites = [(i,'X') for i in 'x'+short+long]
+    steps = [(i+j,edge(i,j)) for via in (short,long) for i,j in zip('x'+via,via+'x')]
+    return telescope(world+sites+steps,('id','D',next_read('x'),read('x')))
+
+def expected_origin_quadratic():
+    """Fold a triangular table of empty-background coefficients over a menu."""
+    big = {'Universe':{'Concrete':1}}
+    def menu(prefix,tail='t'):
+        for item in reversed(prefix):
+            tail = app('cons',item,tail)
+        return tail
+    def ok(prefix):
+        return app('ok',menu(prefix))
+    def indices(prefix):
+        return [(a,'A') for a in prefix]+[('t','W')]
+    def sub(i,j):
+        return substitution('G',i,j)
+    def rewrite(prefix,i,j):
+        return quantify(indices(prefix),sub(i,j))
+    def add(i,j):
+        return app('add',i,j)
+    def delta(s):
+        return app('delta','a',s)
+    def pair(s):
+        return app('pair','a','b',s)
+    def row(s):
+        return app('row','a',s)
+    step = quantify(indices('a'),arrow(app('m','t'),app('m',menu('a'))))
+    words = quantify([('w','W'),('m',arrow('W',big))],arity(app('m','empty'),step,app('m','w')))
+    drops = [('drop'+s,quantify(indices(s),arrow(ok(s),ok(s[:-1])))) for s in ('a','ab','abc')]
+    split = rewrite('a',app('read',menu('a')),add(app('read','t'),delta('t')))
+    split_delta = rewrite('ab',delta(menu('b')),add(delta('t'),pair('t')))
+    no_third = quantify(indices('abc')+[('p',arrow('G',UNIVERSE))],
+        arity(ok('abc'),app('p',pair(menu('c'))),app('p',pair('t'))))
+    single = pi('a','A',sub(delta('empty'),row('empty')))
+    extend = rewrite('ab',add(row('t'),pair('empty')),row(menu('b')))
+    base = sub(app('read','empty'),app('model','empty'))
+    join = rewrite('a',add(app('model','t'),row('t')),app('model',menu('a')))
+    return telescope([(s,UNIVERSE) for s in 'AWG']+[
+        ('empty','W'),('cons',arity('A','W','W')),('ok',arrow('W',UNIVERSE)),('words',words)]+
+        drops+[('add',arity('G','G','G')),('read',arrow('W','G')),('delta',arity('A','W','G')),
+        ('pair',arity('A','A','W','G')),('split',split),('splitDelta',split_delta),
+        ('noThird',no_third),('row',arity('A','W','G')),('model',arrow('W','G')),
+        ('single',single),('extend',extend),('base',base),('join',join),
+        ('w','W'),('available',app('ok','w'))],('id','G',app('read','w'),app('model','w')))
+
+def expected_origin_inverse():
+    def product(x,y):
+        return app('op',x,y)
+    def q(x):
+        return app('q',x)
+    def plus(x,y):
+        return app('add',x,y)
+    def eq(x,y):
+        return substitution('G',x,y)
+    def shifted(x,y,t):
+        return plus(q(product(x,t)),q(product(y,t)))
+    xs = [(i,'X') for i in 'xyz']
+    gs = [(i,'G') for i in 'uvw']
+    zero = quantify(gs[:1],eq('u',plus(q('e'),'u')))
+    swap = quantify(gs[:2],eq(plus('u','v'),plus('v','u')))
+    assoc = quantify(gs,eq(plus(plus('u','v'),'w'),plus('u',plus('v','w'))))
+    pairs = plus(q(product('x','y')),shifted('x','y','z'))
+    triple = q(product(product('x','y'),'z'))
+    singles = plus(q('x'),q('y'))
+    third = quantify(xs,eq(pairs,plus(plus(triple,singles),q('z'))))
+    world = [('X',UNIVERSE),('G',UNIVERSE),('op',arity('X','X','X')),
+        ('add',arity('G','G','G')),('q',arrow('X','G')),('e','X'),
+        ('zero',zero),('swap',swap),('assoc',assoc),('third',third)]
+    actions = [(i,'X') for i in 'abt']+[
+        ('undo',substitution('X',product('b','a'),'e')),
+        ('unit',substitution('X',product('e','t'),'t'))]
+    result = plus(plus(q('b'),q('a')),plus(q('t'),q('t')))
+    return telescope(world+actions,('id','G',shifted('b','a','t'),result))
+
+def expected_origin_charge(name):
+    def q(i):
+        return app('q',i)
+    def total(i):
+        return app('total',i)
+    def frame(a,b):
+        return app('frame','l',a,b,'r')
+    def plus(i,j):
+        return app('add',i,j)
+    def eq(i,j):
+        return substitution('G',i,j)
+    def context(s):
+        return [('l','W')]+[(i,'X') for i in s]+[('r','W')]
+    triple = [(i,'G') for i in 'xyz']
+    before,after = frame('a','b'),frame('c','d')
+    unpack = quantify(context('ab'),eq(total(before),
+        plus(plus(total('l'),total('r')),plus(q('a'),q('b')))))
+    shuffle = quantify(triple,eq(plus(plus('x','y'),'z'),plus('x',plus('z','y'))))
+    world = [(s,UNIVERSE) for s in 'XWG']+[
+        ('frame',arity('W','X','X','W','W')),('q',arrow('X','G')),('total',arrow('W','G')),
+        ('add',arity('G','G','G')),('unpack',unpack),('shuffle',shuffle)]
+    current = pi('j','G',arity(eq(q('a'),plus(q('c'),'j')),eq(q('d'),plus(q('b'),'j')),'R'))
+    if name == 'current':
+        cancel = quantify(triple,arrow(eq(plus('x','y'),plus('x','z')),eq('y','z')))
+        take = quantify(triple[:2],eq('x',plus('y',app('sub','x','y'))))
+        return telescope(world+[('cancel',cancel),('sub',arity('G','G','G')),('take',take)]+
+            context('abcd')+[('conserved',eq(total(before),total(after))),
+            ('R',UNIVERSE),('emit',current)],'R')
+    if name == 'charge':
+        edge = app('edge','a','b','c','d')
+        flow = quantify([(i,'X') for i in 'abcd']+[('R',UNIVERSE)],arity(edge,current,'R'))
+        step = quantify(context('abcd'),arity(edge,app('m',before),app('m',after)))
+        history = pi('m',arrow('W',UNIVERSE),arity(app('m','start'),step,app('m','end')))
+        return telescope(world+[('edge',arity('X','X','X','X',UNIVERSE)),('flow',flow),
+            ('start','W'),('end','W'),('history',history)],('id','G',total('start'),total('end')))
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    **{'origin_'+name: (lambda lemma=name: expected_origin_path(lemma))
+       for name in ('clock','rejoin','return','triangle','influence')},
+    'origin_three_four': lambda: expected_origin_returns('ab','uvw'),
+    'origin_two_three': lambda: expected_origin_returns('a','uv'),
+    'origin_quadratic': expected_origin_quadratic,
+    'origin_inverse': expected_origin_inverse,
+    **{'origin_'+name: (lambda lemma=name: expected_origin_charge(lemma))
+       for name in ('current','charge')},
     **{'access_'+name: (lambda lemma=name: expected_access(lemma))
        for name in ('term','blind','pulse','layer')},
     **{'risk_'+name: (lambda lemma=name: expected_risk(lemma))
@@ -1903,6 +2106,32 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('ActionOrigins.vr','pi-id','origin_clock',None,
+     'step(a,i,chosen(i),reach(i,m,seed,step))','step(a,i,chosen(i),reach(go(a,i),m,seed,step))'),
+    ('ActionOrigins.vr','pi-id','origin_rejoin',None,
+     'prev(|s:D| q(add(s,change(read(i),read(go(a,i))))),k)','prev(|s:D| q(add(s,change(read(i),read(i)))),k)'),
+    ('ActionOrigins.vr','pi-id','origin_return',None,
+     'advance(b,go(a,x),|s:D| le(clock(go(a,x)),s),ret)','advance(b,x,|s:D| le(clock(go(a,x)),s),ret)'),
+    # Redirect the last step of the longer walk to u. Both cycles now
+    # have the shorter length, and a rotating dial need not be fixed.
+    ('ActionOrigins.vr','pi-id','origin_three_four',None,
+     'wx:edge(w,x)','wx:edge(w,u)'),
+    ('ActionOrigins.vr','pi-id','origin_two_three',None,
+     'vx:edge(v,x)','vx:edge(v,u)'),
+    ('ActionOrigins.vr','pi-id','origin_triangle',None,
+     'step(a,i,add(l,t),prev)','step(a,i,t,prev)'),
+    ('ActionOrigins.vr','pi-id','origin_influence',None,
+     'mono(f(i),add(f(x),t),w,ih)','mono(f(i),add(f(x),t),zero,ih)'),
+    ('ActionOrigins.vr','pi-id','origin_quadratic',None,
+     'noThird(a,b,c,t,p,seen,h)','noThird(a,b,c,empty,p,seen,h)'),
+    # A self-inverse b need not undo a. On the integers take b = 0,
+    # a = t = 1 and q(n) = n squared.
+    ('ActionOrigins.vr','pi-id','origin_inverse',None,
+     'undo:fn<p:meta fn(X)->Type>(p(op(b,a)))->p(e)','undo:fn<p:meta fn(X)->Type>(p(op(b,b)))->p(e)'),
+    ('ActionOrigins.vr','pi-id','origin_current',None,
+     'emit(sub(q(a),q(c)),take(q(a),q(c))','emit(sub(q(a),q(d)),take(q(a),q(c))'),
+    ('ActionOrigins.vr','pi-id','origin_charge',None,
+     'shuffle(q(c),j,q(b),p,send','shuffle(q(c),j,q(a),p,send'),
     ('AccessRisk.vr','pi-id','access_pulse',None,
      'closed(u,m(u,x),inside,h)','closed(m(u,x),u,h,inside)'),
     ('AccessRisk.vr','pi-id','access_layer',None,

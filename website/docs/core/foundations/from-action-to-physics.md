@@ -1,0 +1,125 @@
+---
+title: Can actions supply their own clocks and distances?
+description: When a network admits a common phase, a bound on influence and a mobile charge. Tests separating pair interference from an amplitude model.
+---
+
+Each pair of sites has a clock. Connect two pairs without changing the rule at either one. One wiring preserves a common phase. In another wiring even a device reading the entire network cannot recover a nontrivial phase. What matters is the role of the shared site.
+
+## What counts as an event {#source}
+
+[P] Start with preparations, successive commands and binary questions. In a deterministic experiment with complete finite lists of commands and questions, identify two preparations if the answers agree **after every possible continuation**, including the empty one. The finite decision procedure needs a proven upper bound on the number of distinguishable states. This is a special case of [composing experiments](./operational-processes#composition).
+
+[T] Every command sequence projects to a path of classes. Each such path can be executed from any representative of its starting class. Count one event exactly when the class changes. A lamp may stay dark while a change takes place if a later test can reveal it. The order of application and the choice of elementary commands are inputs. No physical duration has been assigned.
+
+## How much history survives in the present? {#clock}
+
+[T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.
+
+On a finite network compute the shortest length $d(x)$ from the start. Over all transitions that change class take
+$$
+D=\gcd_{x\to y}\bigl(d(x)+1-d(y)\bigr).
+$$
+Exactly the periods $p\mid D$ work. Extending a shortest route by one step must agree with the shortest route to the new endpoint. Conversely, the residue of the shortest length itself supplies the clock. Any start reaching all classes gives the same answer. This use of the [graph level method for computing a period](https://www.math.clemson.edu/~shierd/Shier/markov.pdf#page=12) also covers systems without return paths. Even an acyclic fork can lose its clock if two branches rejoin after two and three steps.
+
+[T] In the [calibrated Actica sector](./admission-of-actions#scope), suppose commands are distinguishable at each input, self-application preserves the class, transportable questions suffice and two distinct commands have agreed in opposite orders somewhere. Enable every command everywhere. Every other class is one step away. Returns in two and three steps leave only $p=1$. Every numerical reading on classes that never decreases along actions is constant. Increasing the number of classes gives neither a range of distances nor an arrow of time in this model.
+
+[T] Direction can be tested separately from counting. After a transition, return is impossible exactly when some property was false at the start, holds at the end and is preserved by every allowed step from every state satisfying it. Reachability from the endpoint itself supplies a witness. If every step has an available reverse step, no such transition exists.
+
+## When local clocks agree {#wiring}
+
+[P] Take a finite network with at least one ordered pair of distinct sites. Each site is vacant or occupied. One pair is selected per command. All configurations are admissible. The reversible local rule fixes $00$ and acts by
+$$
+10\longrightarrow01\longrightarrow11\longrightarrow10.
+$$
+
+[T] **A common nontrivial phase exists exactly when no site occurs first in one pair and second in another.** Its period is three. Give first sites weight 1 and second sites weight 2. The sum of the weights of occupied sites modulo three advances by one on every change.
+
+Necessity holds for arbitrary readings of the entire configuration. Oppositely oriented pairs allow a two-step return. With three distinct sites and a shared site in opposite roles, the two pairs permit
+$$
+010\to110\to101\to011\to010.
+$$
+The same starting configuration also admits a three-step return. No period greater than one fits both. Two pairs sharing their first site preserve the phase. The number of neighbours alone cannot explain the loss.
+
+## How far can influence travel? {#cause}
+
+[P] The next experiment needs independently settable coordinates. Change only one while holding the command fixed. Draw $i\to j$ if this changes the next reading at $j$ in some setting of the other coordinates.
+
+[T] On the full finite product these arrows give the smallest graph supporting exact local updates. If a difference appears elsewhere after $n$ commands applied identically to both preparations, there is a path of length at most $n$ to that site. The converse fails. Two branches copy one bit and a receiver adds their outputs modulo two. Either input matters in isolation, yet their joint change cancels. Here a step counts a command, including a command that leaves the class unchanged.
+
+## How to measure distance {#distance}
+
+[T] A route between states takes at most $k$ events exactly when every natural-valued reading $f$ increasing by at most one per event satisfies
+$$
+f(y)\le f(x)+k.
+$$
+If the test fails, a witness is the shortest length from $x$ capped at $k+1$. Assign the cap to unreachable points too. Joining paths gives the triangle inequality. A metric requires mutual reachability and equal minima in opposite directions. This distance is between states. A [common geometry for different probes](../../geometry/common-limit) needs a further test across scales.
+
+## What moves? {#matter}
+
+[P] Admit adjacent replacements $ab\to cd$ in any unchanged surroundings along a chain. Choose a vacuum symbol $v$. Seek an additive quantity $q$ valued in an abelian group.
+
+[T] Conservation on all histories is equivalent to a current $J$ for each replacement satisfying
+$$
+q(a)=q(c)+J,\qquad q(d)=q(b)+J.
+$$
+Generate a group on the symbols, set the vacuum to zero and impose all balance equations. Every such charge factors through this group. To transport a nonzero marker $x$ to the right across **any** number of vacant sites two conditions are necessary and sufficient. Its image in the group must be nonzero, and a two-site history $xv\leadsto vx$ must exist. Without the second condition a charge can be immobile. A related question concerns [conservation laws in cellular automata](https://arxiv.org/abs/math/0111014).
+
+Swapping neighbours and the three-step rule above give precisely the same reachable positions for an isolated marker. Intermediate configurations are unrestricted. The inverse is unavailable as a separate command.
+
+| Rule | Right by $n$ places | Back | Additive marker |
+|---|---|---|---|
+| Swap | $n$ | $n$ | Number of occupied sites |
+| Cycle | $n$ | $2n$ | Always zero |
+
+[T] These are exact minima. In the cycle the step $11\to10$ forces any marker charge to vanish when the vacuum charge is zero. Moving a pattern and transporting a conserved quantity can therefore be distinguished. Mass and the particle spectrum remain open.
+
+## What would make a response quantum? {#response}
+
+[P] Allow alternatives to be enabled together at fixed preparation and exposure. Let $r(s)$ be the integer yield for a list of enabled alternatives. Prepend each new activation. Measure
+$$
+B_{ab}(s)=r(abs)-r(as)-r(bs)+r(s).
+$$
+
+[T] Vanishing third differences on **all** admissible backgrounds are equivalent to this correction being independent of background. The closed, single and pair settings then reconstruct the whole table. Symmetric pair corrections are equivalent to order independence. Testing only the empty background misses even a detector that first fires on four activations.
+
+Suppose repeated activation has no effect and the two preparations agree on which of the future switches are already on. Equivalence for all continuations then holds exactly when the current readings and each single activation reading agree. The same pair correction propagates equality to the next step.
+
+[T] Now require the response above baseline to equal the squared norm of a vector sum. Take baseline 0, single readings $4,4,4$, pair readings $14,14,2$ and triple reading $18$. The third difference vanishes. All pairwise Cauchy bounds hold strictly. Yet weights $(-1,1,1)$ give
+$$
+12-6-6-6=-6.
+$$
+A squared norm cannot be negative. Lean checks this witness and the necessary condition for finite integer vectors with a common positive scale. The same contradiction applies to real and complex vectors.
+
+[H] Which physically allowed compositions of experiments force joint positivity? The [strong positivity argument](https://arxiv.org/abs/2011.06120) starts with a decoherence functional. Here such an object would have to emerge from the composition rules. A pair correction alone remains compatible with a classical device with memory. Actual experiments must also control for [changes to the paths themselves when switching](https://arxiv.org/abs/1308.2022).
+
+## When two readings suffice {#inverse}
+
+[P] Change the protocol. Actions can now be repeated and undone. They compose as an abelian group. The reading $Q$ is integer-valued with $Q(0)=0$ and $Q(x)\ge 0$. Require the third-difference law to cover repetitions and inverses as well. For any three actions it reads
+$$
+Q(x+y+z)+Q(x)+Q(y)+Q(z)=Q(x+y)+Q(x+z)+Q(y+z).
+$$
+Testing distinct switches alone cannot establish this law.
+
+[T] The correction $C(x,y)=Q(x+y)-Q(x)-Q(y)$ is additive in each argument. This is a familiar property of [quadratic maps of groups](https://arxiv.org/abs/0707.0371). It yields two measurable effects. The difference $Q(x)-Q(-x)$ adds under composition. The sum $S(x)=Q(x)+Q(-x)=C(x,x)$ satisfies the parallelogram law
+$$
+S(x+y)+S(x-y)=2S(x)+2S(y).
+$$
+
+[T] **To decide whether any future probe separates two states, measure the transition between them in both directions.** The exact criterion is
+$$
+S(x-y)=0\quad\Longleftrightarrow\quad
+\forall z,\ Q(x+z)=Q(y+z).
+$$
+When both readings vanish, repeating that action changes the response by a constant amount at each step. A nonzero increment would eventually produce a negative reading in one direction. For the converse, undo each preparation in turn. A single zero can mislead. On integer actions $Q(n)=n(n-1)$ gives zero for one step and two for its inverse.
+
+[T] For three actions $a,b,c$ with the preceding table the law forces
+$$
+Q(-a+b+c)=Q(-a)-10,\qquad Q(-a)\ge 10.
+$$
+The bound is sharp. Let the three actions increment individual integer coordinates $u,v,w$. Write $F(t)=t(t-1)$ and $G(t)=2F(t)+t^2$. The response
+$$
+Q(u,v,w)=G(u+v)+G(u+w)+3(v-w)^2+F(-u)+F(v)+F(w)
+$$
+is nonnegative on the entire lattice, matches all eight original readings and gives $Q(-a)=10$. Reversible commands can have different readings in opposite directions. Their sum supplies a squared length on distinguishable states. A physical metric still requires identifying the actions available to the source and calibrating different probes.
+
+The [reversal experiment](../../reference/falsifiability#inverse-test) tests the predicted difference without fitting the coordinates of this realization.

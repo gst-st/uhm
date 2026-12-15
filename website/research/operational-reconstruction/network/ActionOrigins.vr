@@ -1,0 +1,332 @@
+// Each attempt a at i gives the next state go(a,i). Take change(u,v) to
+// be zero for equal readings and one otherwise to count visible changes.
+// The first two proofs work for any such counter, even without addition
+// laws. A history is the fold with seed (root,zero) and this one step.
+//
+// Choose one actual history for each state. If all histories that rejoin
+// have equal counts, their chosen counts give a normalized clock. Compare
+// the chosen history of the new state against the old one extended by a.
+public theorem origin_clock(
+    X:Type,A:Type,Y:Type,D:Type,go:fn(A,X)->X,read:fn(X)->Y,
+    change:fn(Y,Y)->D,add:fn(D,D)->D,zero:D,root:X,chosen:fn(X)->D,
+    reach:fn<y:meta X,m:meta fn(X,D)->Type(1)>(m(root,zero),
+        fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+            m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(y,chosen(y)),
+    agree:fn<y:meta X,u:meta D,v:meta D>(
+        fn<m:meta fn(X,D)->Type(1)>(m(root,zero),
+            fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+                m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(y,u),
+        fn<m:meta fn(X,D)->Type(1)>(m(root,zero),
+            fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+                m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(y,v))->
+        fn<p:meta fn(D)->Type>(p(u))->p(v),
+    R:Type,show:fn<clock:meta fn(X)->D>(
+        fn<p:meta fn(D)->Type>(p(zero))->p(clock(root)),
+        fn<a:meta A,i:meta X,p:meta fn(D)->Type>(
+            p(add(clock(i),change(read(i),read(go(a,i))))))->p(clock(go(a,i))))->R):R
+proof = show(chosen,
+    agree(root,zero,chosen(root),
+        |m:fn(X,D)->Type(1)| |seed:m(root,zero)|
+        |step:fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+            m(go(a,i),add(t,change(read(i),read(go(a,i)))))| seed,reach(root)),
+    |a:A| |i:X| agree(go(a,i),add(chosen(i),change(read(i),read(go(a,i)))),chosen(go(a,i)),
+        |m:fn(X,D)->Type(1)| |seed:m(root,zero)|
+        |step:fn<b:meta A,j:meta X,t:meta D>(m(j,t))->
+            m(go(b,j),add(t,change(read(j),read(go(b,j)))))|
+            step(a,i,chosen(i),reach(i,m,seed,step)),reach(go(a,i))));
+
+// Conversely the local clock law suffices for every word. Run both
+// inductions at their actual costs, then eliminate the shared endpoint.
+public theorem origin_rejoin(
+    X:Type,A:Type,Y:Type,D:Type,go:fn(A,X)->X,read:fn(X)->Y,
+    change:fn(Y,Y)->D,add:fn(D,D)->D,zero:D,root:X,clock:fn(X)->D,
+    base:fn<p:meta fn(D)->Type>(p(zero))->p(clock(root)),
+    advance:fn<a:meta A,i:meta X,p:meta fn(D)->Type>(
+        p(add(clock(i),change(read(i),read(go(a,i))))))->p(clock(go(a,i))),
+    y:X,u:D,v:D,
+    left:fn<m:meta fn(X,D)->Type(1)>(m(root,zero),
+        fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+            m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(y,u),
+    right:fn<m:meta fn(X,D)->Type(1)>(m(root,zero),
+        fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+            m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(y,v),
+    p:fn(D)->Type,h:p(u)):p(v)
+proof = (|step:fn<a:meta A,i:meta X,t:meta D>(
+        fn<q:meta fn(D)->Type>(q(t))->q(clock(i)))->
+        fn<q:meta fn(D)->Type>(q(add(t,change(read(i),read(go(a,i))))))->q(clock(go(a,i)))|
+    right(|i:X| |t:D| forall q:fn(D)->Type. forall k:q(t). q(clock(i)),base,step,
+        |s:D| forall z:p(s). p(v),|z:p(v)| z)(
+        left(|i:X| |t:D| forall q:fn(D)->Type. forall k:q(t). q(clock(i)),base,step,p,h)))(
+    |a:A| |i:X| |t:D| |prev:fn<q:meta fn(D)->Type>(q(t))->q(clock(i))|
+    |q:fn(D)->Type| |k:q(add(t,change(read(i),read(go(a,i)))))|
+        advance(a,i,q,prev(|s:D| q(add(s,change(read(i),read(go(a,i))))),k)));
+
+// A visible action with a return action obstructs such an endpoint
+// clock. The proof uses strict increase on the forward step and only
+// nondecrease on the return.
+public theorem origin_return(
+    X:Type,A:Type,Y:Type,D:Type,go:fn(A,X)->X,read:fn(X)->Y,
+    change:fn(Y,Y)->D,add:fn(D,D)->D,clock:fn(X)->D,le:fn(D,D)->Type,
+    advance:fn<a:meta A,i:meta X,p:meta fn(D)->Type>(
+        p(add(clock(i),change(read(i),read(go(a,i))))))->p(clock(go(a,i))),
+    grow:fn<t:meta D,d:meta D,R:meta Type>(fn(le(t,add(t,d)))->R)->R,
+    strict:fn<t:meta D,u:meta Y,v:meta Y,F:meta Type>(
+        fn<R:meta Type>(fn<p:meta fn(Y)->Type>(p(u))->p(v))->R,
+        le(add(t,change(u,v)),t))->F,
+    x:X,a:A,b:A,visible:fn<R:meta Type>(
+        fn<p:meta fn(Y)->Type>(p(read(x)))->p(read(go(a,x))))->R,
+    back:fn<p:meta fn(X)->Type>(p(go(b,go(a,x))))->p(x),F:Type):F
+proof = grow(clock(go(a,x)),change(read(go(a,x)),read(go(b,go(a,x)))),F,
+    |ret:le(clock(go(a,x)),add(clock(go(a,x)),change(read(go(a,x)),read(go(b,go(a,x))))))|
+    strict(clock(x),read(x),read(go(a,x)),F,visible,
+    advance(a,x,|s:D| forall h:le(s,clock(x)). le(add(clock(x),change(read(x),read(go(a,x)))),clock(x)),
+        |h:le(add(clock(x),change(read(x),read(go(a,x)))),clock(x))| h)(
+        back(|i:X| le(clock(go(a,x)),clock(i)),
+            advance(b,go(a,x),|s:D| le(clock(go(a,x)),s),ret)))));
+
+// Consecutive return lengths obstruct every dial with no fixed point.
+// edge records actual changes, and advance transports an arbitrary test
+// of the next reading. The two walks need only share their base state.
+// Start from reflexivity at the longer iterate. Replace one side along
+// the long walk and the other along the short walk under one extra tick.
+public theorem origin_three_four(
+    X:Type,D:Type,edge:fn(X,X)->Type,read:fn(X)->D,tick:fn(D)->D,
+    advance:fn<i:meta X,j:meta X,p:meta fn(D)->Type>(edge(i,j),p(tick(read(i))))->p(read(j)),
+    x:X,a:X,b:X,u:X,v:X,w:X,
+    xa:edge(x,a),ab:edge(a,b),bx:edge(b,x),
+    xu:edge(x,u),uv:edge(u,v),vw:edge(v,w),wx:edge(w,x)):tick(read(x))==read(x)
+proof = advance(b,x,|t:D| tick(t)==read(x),bx,
+    advance(a,b,|t:D| tick(tick(t))==read(x),ab,
+    advance(x,a,|t:D| tick(tick(tick(t)))==read(x),xa,
+    advance(w,x,|t:D| tick(tick(tick(tick(read(x)))))==t,wx,
+    advance(v,w,|t:D| tick(tick(tick(tick(read(x)))))==tick(t),vw,
+    advance(u,v,|t:D| tick(tick(tick(tick(read(x)))))==tick(tick(t)),uv,
+    advance(x,u,|t:D| tick(tick(tick(tick(read(x)))))==tick(tick(tick(t))),xu,
+        @builtin_refl(tick(tick(tick(tick(read(x)))))))))))));
+
+// A return in two changes and a return in three suffice as well.
+// There is no injectivity hypothesis on tick in either proof.
+public theorem origin_two_three(
+    X:Type,D:Type,edge:fn(X,X)->Type,read:fn(X)->D,tick:fn(D)->D,
+    advance:fn<i:meta X,j:meta X,p:meta fn(D)->Type>(edge(i,j),p(tick(read(i))))->p(read(j)),
+    x:X,a:X,u:X,v:X,
+    xa:edge(x,a),ax:edge(a,x),
+    xu:edge(x,u),uv:edge(u,v),vx:edge(v,x)):tick(read(x))==read(x)
+proof = advance(a,x,|t:D| tick(t)==read(x),ax,
+    advance(x,a,|t:D| tick(tick(t))==read(x),xa,
+    advance(v,x,|t:D| tick(tick(tick(read(x))))==t,vx,
+    advance(u,v,|t:D| tick(tick(tick(read(x))))==tick(t),uv,
+    advance(x,u,|t:D| tick(tick(tick(read(x))))==tick(tick(t)),xu,
+        @builtin_refl(tick(tick(tick(read(x))))))))));
+
+// No relay law is assumed. Fold the second history at a translated
+// cost, starting with the first history. The bound at z can be any
+// lower bound, in particular the first attainable count from x.
+public theorem origin_triangle(
+    X:Type,A:Type,Y:Type,D:Type,go:fn(A,X)->X,read:fn(X)->Y,
+    change:fn(Y,Y)->D,add:fn(D,D)->D,zero:D,le:fn(D,D)->Type,
+    unit:fn<u:meta D,p:meta fn(D)->Type(1)>(p(u))->p(add(u,zero)),
+    assoc:fn<u:meta D,v:meta D,w:meta D,p:meta fn(D)->Type(1)>(
+        p(add(add(u,v),w)))->p(add(u,add(v,w))),
+    x:X,y:X,z:X,l:D,r:D,d:D,
+    left:fn<m:meta fn(X,D)->Type(1)>(m(x,zero),
+        fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+            m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(y,l),
+    right:fn<m:meta fn(X,D)->Type(1)>(m(y,zero),
+        fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+            m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(z,r),
+    bound:fn<t:meta D>(fn<m:meta fn(X,D)->Type(1)>(m(x,zero),
+        fn<a:meta A,i:meta X,s:meta D>(m(i,s))->
+            m(go(a,i),add(s,change(read(i),read(go(a,i))))))->m(z,t))->le(d,t)):le(d,add(l,r))
+proof = bound(add(l,r),|m:fn(X,D)->Type(1)| |seed:m(x,zero)|
+    |step:fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+        m(go(a,i),add(t,change(read(i),read(go(a,i)))))|
+    right(|i:X| |t:D| m(i,add(l,t)),unit(l,|s:D| m(y,s),left(m,seed,step)),
+        |a:A| |i:X| |t:D| |prev:m(i,add(l,t))|
+            assoc(l,t,change(read(i),read(go(a,i))),|s:D| m(go(a,i),s),
+                step(a,i,add(l,t),prev))));
+
+// A reading with a one-step bound cannot outrun any history. Propagate
+// the seed by transitivity, right-monotonicity and reassociation.
+public theorem origin_influence(
+    X:Type,A:Type,Y:Type,D:Type,go:fn(A,X)->X,read:fn(X)->Y,
+    change:fn(Y,Y)->D,add:fn(D,D)->D,zero:D,le:fn(D,D)->Type,
+    assoc:fn<u:meta D,v:meta D,w:meta D,p:meta fn(D)->Type>(
+        p(add(add(u,v),w)))->p(add(u,add(v,w))),
+    trans:fn<u:meta D,v:meta D,w:meta D>(le(u,v),le(v,w))->le(u,w),
+    mono:fn<u:meta D,v:meta D,w:meta D>(le(u,v))->le(add(u,w),add(v,w)),
+    f:fn(X)->D,x:X,y:X,d:D,seed:le(f(x),add(f(x),zero)),
+    local:fn<a:meta A,i:meta X,R:meta Type>(
+        fn(le(f(go(a,i)),add(f(i),change(read(i),read(go(a,i))))))->R)->R,
+    history:fn<m:meta fn(X,D)->Type(1)>(m(x,zero),
+        fn<a:meta A,i:meta X,t:meta D>(m(i,t))->
+            m(go(a,i),add(t,change(read(i),read(go(a,i))))))->m(y,d)):le(f(y),add(f(x),d))
+proof = history(
+    |i:X| |t:D| forall r:Type. forall k:fn(le(f(i),add(f(x),t)))->r. r,
+    |r:Type| |k:fn(le(f(x),add(f(x),zero)))->r| k(seed),
+    |a:A| |i:X| |t:D| |prev:fn<r:meta Type>(fn(le(f(i),add(f(x),t)))->r)->r|
+    |r:Type| |k:fn(le(f(go(a,i)),add(f(x),add(t,change(read(i),read(go(a,i)))))))->r|
+    prev(r,|ih:le(f(i),add(f(x),t))| local(a,i,r,
+        (|w:D| |emit:fn(le(f(go(a,i)),add(f(x),add(t,w))))->r|
+         |link:le(f(go(a,i)),add(f(i),w))|
+            emit(assoc(f(x),t,w,|s:D| le(f(go(a,i)),s),
+                trans(f(go(a,i)),add(f(i),w),add(add(f(x),t),w),link,
+                    mono(f(i),add(f(x),t),w,ih)))))(
+            change(read(i),read(go(a,i))),k))),
+    le(f(y),add(f(x),d)),|h:le(f(y),add(f(x),d))| h);
+
+// Ordered menus of alternatives, with admissibility closed under deletion
+// at the first three positions. For integer readings, delta is the change
+// upon prefixing a, and pair is the change of that change upon inserting
+// b. split and splitDelta specify them by addition. noThird is equality
+// of the second differences before and after inserting c, at every
+// admissible background t. It allows nonzero pair interference.
+//
+// row(a,t) folds the singleton change and the pairs involving a measured
+// at the empty background. model folds these rows over a menu. Three
+// inductions remove the background, reconstruct each marginal, and
+// reconstruct the response. No amplitudes or positivity enter the proof.
+public theorem origin_quadratic(
+    A:Type,W:Type,G:Type,empty:W,cons:fn(A,W)->W,ok:fn(W)->Type,
+    words:fn<w:meta W,m:meta fn(W)->Type(1)>(m(empty),
+        fn<a:meta A,t:meta W>(m(t))->m(cons(a,t)))->m(w),
+    tail:fn<a:meta A,t:meta W>(ok(cons(a,t)))->ok(t),
+    dropTwo:fn<a:meta A,b:meta A,t:meta W>(ok(cons(a,cons(b,t))))->ok(cons(a,t)),
+    dropThree:fn<a:meta A,b:meta A,c:meta A,t:meta W>(
+        ok(cons(a,cons(b,cons(c,t)))))->ok(cons(a,cons(b,t))),
+    add:fn(G,G)->G,read:fn(W)->G,delta:fn(A,W)->G,pair:fn(A,A,W)->G,
+    split:fn<a:meta A,t:meta W,p:meta fn(G)->Type>(
+        p(read(cons(a,t))))->p(add(read(t),delta(a,t))),
+    splitDelta:fn<a:meta A,b:meta A,t:meta W,p:meta fn(G)->Type>(
+        p(delta(a,cons(b,t))))->p(add(delta(a,t),pair(a,b,t))),
+    noThird:fn<a:meta A,b:meta A,c:meta A,t:meta W,p:meta fn(G)->Type>(
+        ok(cons(a,cons(b,cons(c,t)))),p(pair(a,b,cons(c,t))))->p(pair(a,b,t)),
+    row:fn(A,W)->G,model:fn(W)->G,
+    single:fn<a:meta A,p:meta fn(G)->Type>(p(delta(a,empty)))->p(row(a,empty)),
+    extend:fn<a:meta A,b:meta A,t:meta W,p:meta fn(G)->Type>(
+        p(add(row(a,t),pair(a,b,empty))))->p(row(a,cons(b,t))),
+    base:fn<p:meta fn(G)->Type>(p(read(empty)))->p(model(empty)),
+    join:fn<a:meta A,t:meta W,p:meta fn(G)->Type>(
+        p(add(model(t),row(a,t))))->p(model(cons(a,t))),
+    w:W,available:ok(w)):read(w)==model(w)
+proof = (|stable:fn<a:meta A,b:meta A,s:meta W,p:meta fn(G)->Type>(
+        ok(cons(a,cons(b,s))),p(pair(a,b,s)))->p(pair(a,b,empty))|
+    (|expand:fn<a:meta A,s:meta W,p:meta fn(G)->Type>(
+        ok(cons(a,s)),p(delta(a,s)))->p(row(a,s))|
+    words(w,|t:W| forall seen:ok(t). forall p:fn(G)->Type. forall h:p(read(t)). p(model(t)),
+        |seen:ok(empty)| base,
+        |a:A| |t:W| |ih:fn(ok(t))->fn<p:meta fn(G)->Type>(p(read(t)))->p(model(t))|
+        |seen:ok(cons(a,t))| |p:fn(G)->Type| |h:p(read(cons(a,t)))|
+            join(a,t,p,expand(a,t,|z:G| p(add(model(t),z)),seen,
+                ih(tail(a,t,seen),|z:G| p(add(z,delta(a,t))),split(a,t,p,h)))),
+        available,|z:G| read(w)==z,@builtin_refl(read(w))))(
+    |a:A| |s:W| |q:fn(G)->Type| |avail:ok(cons(a,s))| |k:q(delta(a,s))|
+    words(s,|t:W| forall seen:ok(cons(a,t)). forall p:fn(G)->Type. forall h:p(delta(a,t)). p(row(a,t)),
+        |seen:ok(cons(a,empty))| single(a),
+        |b:A| |t:W| |ih:fn(ok(cons(a,t)))->fn<p:meta fn(G)->Type>(p(delta(a,t)))->p(row(a,t))|
+        |seen:ok(cons(a,cons(b,t)))| |p:fn(G)->Type| |h:p(delta(a,cons(b,t)))|
+            extend(a,b,t,p,stable(a,b,t,|z:G| p(add(row(a,t),z)),seen,
+                ih(dropTwo(a,b,t,seen),|z:G| p(add(z,pair(a,b,t))),splitDelta(a,b,t,p,h)))),
+        avail,q,k)))(
+    |a:A| |b:A| |s:W| |q:fn(G)->Type| |avail:ok(cons(a,cons(b,s)))| |k:q(pair(a,b,s))|
+    words(s,|t:W| forall seen:ok(cons(a,cons(b,t))). forall p:fn(G)->Type.
+        forall h:p(pair(a,b,t)). p(pair(a,b,empty)),
+        |seen:ok(cons(a,cons(b,empty)))| |p:fn(G)->Type| |h:p(pair(a,b,empty))| h,
+        |c:A| |t:W| |ih:fn(ok(cons(a,cons(b,t))))->
+            fn<p:meta fn(G)->Type>(p(pair(a,b,t)))->p(pair(a,b,empty))|
+        |seen:ok(cons(a,cons(b,cons(c,t))))| |p:fn(G)->Type| |h:p(pair(a,b,cons(c,t)))|
+            ih(dropThree(a,b,c,t,seen),p,noThird(a,b,c,t,p,seen,h)),
+        avail,q,k));
+
+// Reversible response. The left inverse b of a and the continuation t
+// need only satisfy (b a) = e and e t = t. Commutativity is used solely
+// for the measured values, where q(e) acts as zero. Instantiate the full
+// third-difference law at (b,a,t) and replace BOTH occurrences of b a.
+// The two opposite settings can have different responses.
+public theorem origin_inverse(
+    X:Type,G:Type,op:fn(X,X)->X,add:fn(G,G)->G,q:fn(X)->G,e:X,
+    zero:fn<u:meta G,p:meta fn(G)->Type>(p(u))->p(add(q(e),u)),
+    swap:fn<u:meta G,v:meta G,p:meta fn(G)->Type>(p(add(u,v)))->p(add(v,u)),
+    assoc:fn<u:meta G,v:meta G,w:meta G,p:meta fn(G)->Type>(
+        p(add(add(u,v),w)))->p(add(u,add(v,w))),
+    third:fn<x:meta X,y:meta X,z:meta X,p:meta fn(G)->Type>(
+        p(add(q(op(x,y)),add(q(op(x,z)),q(op(y,z))))))->
+        p(add(add(q(op(op(x,y),z)),add(q(x),q(y))),q(z))),
+    a:X,b:X,t:X,undo:fn<p:meta fn(X)->Type>(p(op(b,a)))->p(e),
+    unit:fn<p:meta fn(X)->Type>(p(op(e,t)))->p(t)):
+    add(q(op(b,t)),q(op(a,t)))==add(add(q(b),q(a)),add(q(t),q(t)))
+proof = (|p:fn(G)->Type| |h:p(add(q(op(b,t)),q(op(a,t))))|
+    assoc(add(q(b),q(a)),q(t),q(t),p,
+        swap(q(t),add(q(b),q(a)),|u:G| p(add(u,q(t))),
+            unit(|s:X| p(add(add(q(s),add(q(b),q(a))),q(t))),
+                undo(|s:X| forall k:p(add(q(s),add(q(op(b,t)),q(op(a,t))))).
+                    p(add(add(q(op(s,t)),add(q(b),q(a))),q(t))),
+                    third(b,a,t,p))(zero(add(q(op(b,t)),q(op(a,t))),p,h))))))(
+    |u:G| add(q(op(b,t)),q(op(a,t)))==u,@builtin_refl(add(q(op(b,t)),q(op(a,t)))));
+
+// frame(l,a,b,r) inserts a,b between the unchanged words l and r.
+// The total is additive, grouped with both spectators first. In an
+// abelian group, observing conservation in even one such context forces
+// a current j from the left site to the right. The witness is q(a)-q(c).
+public theorem origin_current(
+    X:Type,W:Type,G:Type,frame:fn(W,X,X,W)->W,q:fn(X)->G,total:fn(W)->G,
+    add:fn(G,G)->G,
+    unpack:fn<l:meta W,a:meta X,b:meta X,r:meta W,p:meta fn(G)->Type>(
+        p(total(frame(l,a,b,r))))->p(add(add(total(l),total(r)),add(q(a),q(b)))),
+    shuffle:fn<x:meta G,y:meta G,z:meta G,p:meta fn(G)->Type>(
+        p(add(add(x,y),z)))->p(add(x,add(z,y))),
+    cancel:fn<x:meta G,y:meta G,z:meta G>(
+        fn<p:meta fn(G)->Type>(p(add(x,y)))->p(add(x,z)))->
+        fn<p:meta fn(G)->Type>(p(y))->p(z),
+    sub:fn(G,G)->G,take:fn<x:meta G,y:meta G,p:meta fn(G)->Type>(
+        p(x))->p(add(y,sub(x,y))),
+    l:W,a:X,b:X,c:X,d:X,r:W,
+    conserved:fn<p:meta fn(G)->Type>(p(total(frame(l,a,b,r))))->p(total(frame(l,c,d,r))),
+    R:Type,emit:fn<j:meta G>(fn<p:meta fn(G)->Type>(p(q(a)))->p(add(q(c),j)),
+        fn<p:meta fn(G)->Type>(p(q(d)))->p(add(q(b),j)))->R):R
+proof = (|balance:fn<p:meta fn(G)->Type>(p(add(q(c),q(d))))->p(add(q(a),q(b)))|
+    emit(sub(q(a),q(c)),take(q(a),q(c)),
+        cancel(q(c),q(d),add(q(b),sub(q(a),q(c))),|p:fn(G)->Type| |h:p(add(q(c),q(d)))|
+            shuffle(q(c),sub(q(a),q(c)),q(b),p,
+                take(q(a),q(c),|z:G| p(add(z,q(b))),balance(p,h))))))(
+    cancel(add(total(l),total(r)),add(q(c),q(d)),add(q(a),q(b)),
+        |p:fn(G)->Type| |h:p(add(add(total(l),total(r)),add(q(c),q(d))))|
+        unpack(l,a,b,r,p,conserved(|z:G| forall k:p(z). p(total(frame(l,a,b,r))),
+            |k:p(total(frame(l,a,b,r)))| k)(
+            unpack(l,c,d,r,|z:G| forall k:p(z). p(total(frame(l,c,d,r))),
+                |k:p(total(frame(l,c,d,r)))| k)(h)))));
+
+// Conversely, let each permitted reaction admit some current. Eliminate
+// the witness separately at each step. The endpoints of the induction
+// are whole words and every step can have different spectators. Neither
+// a global choice of currents nor cancellation is required here.
+public theorem origin_charge(
+    X:Type,W:Type,G:Type,frame:fn(W,X,X,W)->W,q:fn(X)->G,total:fn(W)->G,
+    add:fn(G,G)->G,
+    unpack:fn<l:meta W,a:meta X,b:meta X,r:meta W,p:meta fn(G)->Type>(
+        p(total(frame(l,a,b,r))))->p(add(add(total(l),total(r)),add(q(a),q(b)))),
+    shuffle:fn<x:meta G,y:meta G,z:meta G,p:meta fn(G)->Type>(
+        p(add(add(x,y),z)))->p(add(x,add(z,y))),
+    edge:fn(X,X,X,X)->Type,
+    flow:fn<a:meta X,b:meta X,c:meta X,d:meta X,R:meta Type>(
+        edge(a,b,c,d),fn<j:meta G>(fn<p:meta fn(G)->Type>(p(q(a)))->p(add(q(c),j)),
+            fn<p:meta fn(G)->Type>(p(q(d)))->p(add(q(b),j)))->R)->R,
+    start:W,end:W,
+    history:fn<m:meta fn(W)->Type>(m(start),
+        fn<l:meta W,a:meta X,b:meta X,c:meta X,d:meta X,r:meta W>(
+            edge(a,b,c,d),m(frame(l,a,b,r)))->m(frame(l,c,d,r)))->m(end)):
+    total(start)==total(end)
+proof = history(|t:W| total(start)==total(t),@builtin_refl(total(start)),
+    |l:W| |a:X| |b:X| |c:X| |d:X| |r:W| |ok:edge(a,b,c,d)|
+    |prev:Path<G>(total(start),total(frame(l,a,b,r)))|
+    flow(a,b,c,d,total(start)==total(frame(l,c,d,r)),ok,
+        |j:G| |send:fn<p:meta fn(G)->Type>(p(q(a)))->p(add(q(c),j))|
+        |receive:fn<p:meta fn(G)->Type>(p(q(d)))->p(add(q(b),j))|
+        unpack(l,c,d,r,|z:G| forall h:Path<G>(total(start),z). total(start)==total(frame(l,c,d,r)),
+            |h:Path<G>(total(start),total(frame(l,c,d,r)))| h)(
+        (|p:fn(G)->Type| |h:p(add(q(a),q(b)))|
+            receive(|z:G| forall k:p(add(q(c),z)). p(add(q(c),q(d))),
+                |k:p(add(q(c),q(d)))| k)(
+                shuffle(q(c),j,q(b),p,send(|z:G| p(add(z,q(b))),h))))(
+            |z:G| total(start)==add(add(total(l),total(r)),z),
+            unpack(l,a,b,r,|z:G| total(start)==z,prev)))));

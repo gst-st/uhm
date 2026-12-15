@@ -13,6 +13,23 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Reversal test {#inverse-test}
+
+In the [reversible protocol](../core/foundations/from-action-to-physics#inverse) fix the zero and unit in advance. Check that actions can be repeated, reordered and undone, including cancellation on different backgrounds. Reserve the readings $Q(-a)$ and $Q(-a+b+c)$ for a separate trial. From forward actions measure
+$$
+K=Q(a+b)+Q(a+c)-2Q(a)-Q(b)-Q(c)-Q(b+c).
+$$
+Before opening the two held-out readings predict $Q(-a)-Q(-a+b+c)=K$. The table with single readings 4 gives 10. A reading below 10 for the inverse alone conflicts with nonnegativity and the third-difference law in this experiment. With noise, fix repetitions and an uncertainty bound for the difference including all measurements in advance. A match tests one implication of the law.
+
+## Will the clock survive connecting the pairs? {#overlap-test}
+
+First test all four inputs of the [local cycle](../core/foundations/from-action-to-physics#wiring) on each isolated pair. Fix the rule, step, independent choice of pair and readout of all three bits. Record predictions for two wirings before assembly.
+
+- With pairs (1,2) and (1,3) the shared site comes first. Weights 1, 2, 2 modulo three must give the correct increment on every change from all eight inputs.
+- With pairs (1,2) and (2,3) three applications of the first pair return 010 to itself. First, second, first, second returns to the same state in four changes. Exclude any external counter from the readout.
+
+A failed transition challenges the transfer of the isolated rule to a network. If additional probes distinguish the two returns, the three bits are insufficient to describe the state. Either outcome requires a fresh test with observations fixed in advance.
+
 ## What triggers another probe? {#clock-test}
 
 Fix pair 0 and 1 in the zero-based fifteen-position table. Hide the initial position and run all twelve agreeing inputs. Supply only equalities of expressions using names on the line. A position change triggers a reply. Selected commands also toggle a hidden bit on each attempt. Any change of the joint state produces exactly one event. An independent recorder checks refusals and termination. Keep clocks, refusal flags and trial identifiers out of the controller.
