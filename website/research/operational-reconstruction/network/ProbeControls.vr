@@ -1,0 +1,17 @@
+// A cut reports only equality or inequality of its endpoint answers.
+// Starting positions and intermediate positions may differ freely.
+fn telescope_cut(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result == (x!=z)
+{
+    let before = x!=y;
+    let after = y!=z;
+    before!=after
+}
+
+fn path_substitution(x:Bool,y:Bool,z:Bool,u:Bool,v:Bool,w:Bool)->Bool
+    ensures result
+{
+    let first = (x!=y)==(u!=v);
+    let second = (y!=z)==(v!=w);
+    !(first && second) || ((x!=z)==(u!=w))
+}

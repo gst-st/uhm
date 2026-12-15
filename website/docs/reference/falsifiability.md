@@ -13,6 +13,10 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Testing five settings on new runs {#held-out-settings}
+
+On seven stable profiles, calibrate [two interventions](../core/foundations/two-interventions#experiment) with distinct exclusions. Fix the 30 remaining transitions before testing them. A single reproducible counterexample under the declared conditions rejects the common action hypothesis. The mathematical result concerns profiles of answers. A claim about all future observations additionally needs a separating panel.
+
 ## A seven-rate model {#f-rank7-ранг-7-анизотропия-декогеренции}
 
 <a id="f-gap-1-внутри-триплетный-gap-ниже-межтриплетного"></a>

@@ -1,0 +1,56 @@
+// B = {0,1,2,4}. The four antipodal pairs are (i,i XOR 7), i=0..3.
+// Each admits exactly three choices: neither point, i or its antipode.
+// This enumerates every admissible subset P exactly once.
+type Pick is Empty | Low | High;
+fn low(p:Pick)->Bool { match p { Pick.Low=>true,_=>false } }
+fn high(p:Pick)->Bool { match p { Pick.High=>true,_=>false } }
+fn present(p:Pick)->Bool { match p { Pick.Empty=>false,_=>true } }
+
+type Size is N0 | N1 | N2 | N3 | N4 | N5 | N6 | N7 | N8;
+fn add(s:Size,b:Bool)->Size {
+    if b { match s {
+        Size.N0=>Size.N1,Size.N1=>Size.N2,Size.N2=>Size.N3,Size.N3=>Size.N4,
+        Size.N4=>Size.N5,Size.N5=>Size.N6,Size.N6=>Size.N7,Size.N7=>Size.N8,
+        Size.N8=>Size.N8
+    } } else { s }
+}
+
+// At most eight increments. The last case distinguishes the eight
+// translates of B (odd number of High choices) from the other transversals.
+fn cube_sumset(a:Pick,b:Pick,c:Pick,d:Pick)->Bool
+{
+    let p0 = low(a);
+    let p1 = low(b);
+    let p2 = low(c);
+    let p3 = low(d);
+    let p4 = high(d);
+    let p5 = high(c);
+    let p6 = high(b);
+    let p7 = high(a);
+    let n = add(add(add(add(Size.N0,present(a)),present(b)),present(c)),present(d));
+
+    // q_i = true iff i lies in P+B. These four summands are i XOR B.
+    let q0 = p0 || p1 || p2 || p4;
+    let q1 = p1 || p0 || p3 || p5;
+    let q2 = p2 || p3 || p0 || p6;
+    let q3 = p3 || p2 || p1 || p7;
+    let q4 = p4 || p5 || p6 || p0;
+    let q5 = p5 || p4 || p7 || p1;
+    let q6 = p6 || p7 || p4 || p2;
+    let q7 = p7 || p6 || p5 || p3;
+    let first = add(add(add(add(Size.N0,q0),q1),q2),q3);
+    let m = add(add(add(add(first,q4),q5),q6),q7);
+    match n {
+        Size.N0=>match m { Size.N0=>true,_=>false },
+        Size.N1=>match m { Size.N4=>true,_=>false },
+        Size.N2=>match m { Size.N6=>true,_=>false },
+        Size.N3=>match m { Size.N7=>true,_=>false },
+        Size.N4=>match m { Size.N7=>(p4!=p5)!=(p6!=p7), Size.N8=>(p4!=p5)==(p6!=p7), _=>false },
+        _=>false
+    }
+}
+
+// Exhaust the first pair choice in disjoint native replay jobs.
+fn cube_Empty(b:Pick,c:Pick,d:Pick)->Bool ensures result { cube_sumset(Pick.Empty,b,c,d) }
+fn cube_Low(b:Pick,c:Pick,d:Pick)->Bool ensures result { cube_sumset(Pick.Low,b,c,d) }
+fn cube_High(b:Pick,c:Pick,d:Pick)->Bool ensures result { cube_sumset(Pick.High,b,c,d) }

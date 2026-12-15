@@ -1,0 +1,41 @@
+// One probe on a visible triangle x -> y -> z. The report attached
+// to each colour agrees with the measured endpoint change. Composing
+// reports must telescope; for binary probes this is checked separately.
+public theorem triangle_report(
+    site:Type,answer:Type,colour:Type,report:Type,
+    read:fn(site)->answer,change:fn(answer,answer)->report,
+    combine:fn(report,report)->report,code:fn(colour)->report,
+    x:site,y:site,z:site,a:colour,b:colour,c:colour,
+    first:Path<report>(code(a),change(read(x),read(y))),
+    second:Path<report>(code(b),change(read(y),read(z))),
+    closing:Path<report>(code(c),change(read(x),read(z))),
+    telescope:Path<report>(change(read(x),read(z)),
+      combine(change(read(x),read(y)),change(read(y),read(z))))):
+    code(c) == combine(code(a),code(b))
+proof by rewrite(closing); rewrite(telescope); rewrite(first); rewrite(second); reflexivity;
+
+// Apply the measured triangle equation on two paths with the same
+// input colours a,b. Use its substitution form (Leibniz equality).
+// Each probe is arbitrary. Only the full family separates colours.
+public theorem unique_completion(
+    probe:Type,colour:Type,report:Type,
+    code:fn(probe,colour)->report,combine:fn(report,report)->report,
+    a:colour,b:colour,c:colour,d:colour,
+    left:fn<i:meta probe,P:meta fn(report)->Type>(
+      P(code(i,c)))->P(combine(code(i,a),code(i,b))),
+    right:fn<i:meta probe,P:meta fn(report)->Type>(
+      P(code(i,d)))->P(combine(code(i,a),code(i,b))),
+    separate:fn<x:meta colour,y:meta colour>(
+      fn<i:meta probe,P:meta fn(report)->Type>(
+        P(code(i,x)))->P(code(i,y)))->Path<colour>(x,y)):
+    c == d
+proof = separate(c,d,|i:probe| |prop:fn(report)->Type| |input:prop(code(i,c))|
+    right(i,|z:report| forall t:prop(z). prop(code(i,d)),
+      |t:prop(code(i,d))| t)(left(i,prop,input)));
+
+// Transport from the triangle's measured equality to the hypothesis
+// expected pointwise by unique_completion. There is no equality oracle.
+public theorem transport_report(
+    report:Type,lhs:report,prop:fn(report)->Type,input:prop(lhs),
+    rhs:report,path:Path<report>(lhs,rhs)): prop(rhs)
+proof by induction path; exact(input);

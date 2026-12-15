@@ -482,7 +482,50 @@ def expected_common_word():
     context += [('trace',trace), ('same',same_code('p','q')), ('stable',stability())]
     return telescope(context, same_code('final_p','final_q'))
 
+def expected_triangle_report():
+    def measured(x,y):
+        return app('change',app('read',x),app('read',y))
+    def calibrated(c,x,y):
+        return ('id','report',app('code',c),measured(x,y))
+    world = [(name,UNIVERSE) for name in ('site','answer','colour','report')]
+    world += [('read',arrow('site','answer')),
+              ('change',arrow('answer',arrow('answer','report'))),
+              ('combine',arrow('report',arrow('report','report'))),
+              ('code',arrow('colour','report'))]
+    world += [(x,'site') for x in 'xyz'] + [(c,'colour') for c in 'abc']
+    world += [('first',calibrated('a','x','y')), ('second',calibrated('b','y','z')),
+              ('closing',calibrated('c','x','z')),
+              ('telescope',('id','report',measured('x','z'),
+                            app('combine',measured('x','y'),measured('y','z'))))]
+    return telescope(world,('id','report',app('code','c'),
+                            app('combine',app('code','a'),app('code','b'))))
+
+def expected_transport_report():
+    return telescope([('report',UNIVERSE),('lhs','report'),('prop',arrow('report',UNIVERSE)),
+                      ('input',app('prop','lhs')),('rhs','report'),
+                      ('path',('id','report','lhs','rhs'))],app('prop','rhs'))
+
+def expected_unique_completion():
+    def read(c):
+        return app('code','i',c)
+    def substitutes(left,right):
+        return quantify([('i','probe'),('P',arrow('report',UNIVERSE))],
+                        arrow(app('P',left),app('P',right)))
+    worlds = [(name,UNIVERSE) for name in ('probe','colour','report')]
+    worlds += [('code',arrow('probe',arrow('colour','report'))),
+               ('combine',arrow('report',arrow('report','report')))]
+    worlds += [(c,'colour') for c in 'abcd']
+    composite = app('combine',read('a'),read('b'))
+    separate = quantify([('x','colour'),('y','colour')],
+                        arrow(substitutes(read('x'),read('y')),('id','colour','x','y')))
+    return telescope(worlds + [('left',substitutes(read('c'),composite)),
+                               ('right',substitutes(read('d'),composite)),
+                               ('separate',separate)], ('id','colour','c','d'))
+
 LOGICAL_TYPES = {
+    'triangle_report': expected_triangle_report,
+    'transport_report': expected_transport_report,
+    'unique_completion': expected_unique_completion,
     'compute_type_update': expected_compute_type,
     'type_update_necessary': expected_type_necessary,
     'common_word_types': expected_common_word,
@@ -510,6 +553,9 @@ LOGICAL_TYPES = {
 
 PORTS = ('Hole','A','B','C','D','E','F','G')
 
+def compact(text):
+    return ''.join(''.join(line.split('//')[0] for line in text.splitlines()).split())
+
 def check_pairing_tables(source):
     """Bind every explicit finite table cell and disjoint walk slice to its formula."""
     def cyclic(i, j, combine):
@@ -526,8 +572,6 @@ def check_pairing_tables(source):
     tables = {'binary': lambda i,j: i ^ j,
               'reflect': lambda i,j: cyclic(i,j,lambda a,x: 2*a-x),
               'recover': lambda i,j: cyclic(i,j,lambda x,y: 4*(x+y))}
-    def compact(text):
-        return ''.join(''.join(line.split('//')[0] for line in text.splitlines()).split())
     body = compact(source)
     for name, operation in tables.items():
         expect(body.count(compact(expected_table(name,operation))) == 1,
@@ -537,7 +581,36 @@ def check_pairing_tables(source):
                  f'{{ binary_walk(Label.{colour},b,x) }}')
         expect(body.count(compact(fibre)) == 1, 'missing walk fibre: '+colour)
 
+PICKS = ('Empty','Low','High')
+
+def check_cube_tables(source):
+    """Link the finite profile to the XOR cube, not just to eight boolean gates."""
+    body = compact(source)
+    expect(body.count('typePickisEmpty|Low|High;') == 1,'unexpected cube domain')
+    for i in range(8):
+        first = min(i, i ^ 7)
+        choice = 'low' if first == i else 'high'
+        cell = f'let p{i} = {choice}({"abcd"[first]});'
+        expect(body.count(compact(cell)) == 1,'incorrect antipode: '+str(i))
+        hits = ' || '.join(f'p{i ^ bit}' for bit in (0,1,2,4))
+        expect(body.count(compact(f'let q{i} = {hits};')) == 1,'incorrect translated cell: '+str(i))
+    for choice in PICKS:
+        fibre = (f'fn cube_{choice}(b:Pick,c:Pick,d:Pick)->Bool ensures result '
+                 f'{{ cube_sumset(Pick.{choice},b,c,d) }}')
+        expect(body.count(compact(fibre)) == 1,'missing cube fibre: '+choice)
+
 SPECS = [
+    ('ProbeTransport.vr','pi-id','triangle_report',None,
+     'rewrite(telescope); rewrite(first)','rewrite(first)'),
+    ('ProbeTransport.vr','pi-id','transport_report',None,'induction path; exact(input)','exact(input)'),
+    ('ProbeTransport.vr','pi-id','unique_completion',None,'left(i,prop,input)','right(i,prop,input)'),
+    ('ProbeControls.vr','finite','telescope_cut',8,'before!=after','before==after'),
+    ('ProbeControls.vr','finite','path_substitution',64,'!(first && second)','!(first || second)'),
+    *(('CubeControls.vr','finite','cube_'+choice,27,
+       'let q7 = p7 || p6 || p5 || p3', 'let q7 = p7 || p6 || p5 || p7')
+      for choice in ('Empty','Low')),
+    ('CubeControls.vr','finite','cube_High',27,
+     'let q0 = p0 || p1 || p2 || p4','let q0 = p0 || p1 || p2 || p0'),
     ('AccessControls.vr','finite','resolves',16,'if probe { latent }','if probe { visible }'),
     ('AccessControls.vr','finite','triangle_witness',64,'|| (direct!=c)','|| (direct!=direct)'),
     ('ReferenceControls.vr','finite','compare_sources',8,'mask!=second','mask==second'),
@@ -647,6 +720,7 @@ def main():
     args=p.parse_args()
     checker=args.checker.resolve(strict=True)
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
+    check_cube_tables((ROOT/'CubeControls.vr').read_text())
     receipt={'binary_sha256':digest(checker.read_bytes()), 'declarations':[]}
     for filename,profile,name,cases,old,new in SPECS:
         source=(ROOT/filename).read_text()

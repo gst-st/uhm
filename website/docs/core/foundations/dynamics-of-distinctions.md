@@ -7,6 +7,8 @@ A detector reports the kind of change from one setting to another. Can it predic
 
 The two results use different inputs. The first requires only a calibrated table of reversible exchanges. The second adds a physical model of how records are made. The number seven enters only in the worked example.
 
+The [two-intervention criterion](./two-interventions#two) derives the exchange structure directly from binary records under a local test on each question. The path argument below applies also when no questions have been selected.
+
 ## Reconstructing addition from visible paths {#paths}
 
 Let $A$ be a finite set of visible ports. For each $a\in A$, one operation pairs up every port except $a$ in disjoint exchanges. No pair belongs to two operations. Counting edges shows that every distinct pair occurs once. Include an idle operation. To store the table, write $X=A\cup\{0\}$, make $T_a$ exchange $a$ with the formal symbol $0$ and let $T_0$ be the identity. Thus $T_a^2=I$ and $T_a0=a$. No experiment requires preparation of $0$.
