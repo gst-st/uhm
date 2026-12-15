@@ -11,6 +11,14 @@ import WordResponse
 import JointResponse
 import WordGeometry
 import InteractionBound
+import ResponseFrame
+import GrowthDimension
+import ResponseOrigin
+import CausalRange
+import DimensionProduct
+import CausalGrowth
+import MeasuredCone
+import DimensionMeter
 import WordControls
 import ResponseLocality
 import ActionMeter

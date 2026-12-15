@@ -34,6 +34,8 @@ This gives a measurable bound on influence. Physical locality on growing network
 
 ## When positivity follows {#positive}
 
+For a source with observable transitions the [increment criterion](./dimension-and-causality#source) determines exactly when the three laws follow from the behaviour of the commands.
+
 [P] In a different experiment, the instrument reads an integer change $q(w)$ after an ordered word of commands $w$, with $q(\varnothing)=0$. Readings may be negative. Juxtaposition denotes concatenation. Measure the pair correction
 $$
 K(x,y)=q(xy)-q(x)-q(y).

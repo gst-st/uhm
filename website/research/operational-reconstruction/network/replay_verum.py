@@ -70,8 +70,9 @@ def telescope(binders, conclusion):
             return {"App":[lower(node[1], context), lower(node[2], context)]}
         if node[0] == 'id':
             return identity(*(lower(part, context) for part in node[1:]))
-        _, name, domain, body = node
-        return {"Pi":[lower(domain, context), lower(body, context + [name])]}
+        kind, name, domain, body = node
+        constructor = {'pi':'Pi', 'lam':'Lam'}[kind]
+        return {constructor:[lower(domain, context), lower(body, context + [name])]}
     for name, domain in reversed(binders):
         conclusion = pi(name, domain, conclusion)
     return lower(conclusion, [])
@@ -2046,7 +2047,162 @@ def expected_composition_response(name):
             ('id','G',plus(q(op('x','u')),q('y')),q('x')))
     raise ValueError(name)
 
+def expected_necessity_increment():
+    def increment(i):
+        return app('sub',app('q',app('go','b',i)),app('q',i))
+    def change(i):
+        return app('sub',increment(app('go','a',i)),increment(i))
+    edge = app('edge','c','i')
+    target = app('go','c','i')
+    inputs = [('c','A'),('i','X')]
+    stable = quantify(inputs+[('p',arrow('G',UNIVERSE))],
+        arity(edge,app('p',change('i')),app('p',change(target))))
+    step = quantify(inputs,arity(edge,app('m','i'),app('m',target)))
+    def path(endpoint):
+        return pi('m',arrow('X',UNIVERSE),arity(app('m','root'),step,app('m',endpoint)))
+    world = [(t,UNIVERSE) for t in 'XAG']+[
+        ('go',arity('A','X','X')),('edge',arity('A','X',UNIVERSE)),
+        ('q',arrow('X','G')),('sub',arity('G','G','G')),('a','A'),('b','A'),
+        ('stable',stable),('root','X'),('x','X'),('y','X'),
+        ('left',path('x')),('right',path('y'))]
+    return telescope(world,substitution('G',change('x'),change('y')))
+
+def expected_necessity_word():
+    def diff(last,first):
+        return app('sub',app('d',last),app('d',first))
+    def step(i):
+        return app('go','a',i)
+    def change(i):
+        return diff(step(i),i)
+    values = [(i,'G') for i in 'uvw']
+    idle = quantify(values[:2],substitution('G',app('sub','u','u'),app('sub','v','v')))
+    split = quantify(values,substitution('G',app('sub','u','w'),
+        app('add',app('sub','u','v'),app('sub','v','w'))))
+    pair = [('a','A'),('i','X'),('j','X')]
+    ready = [app('ok',i) for i in 'ij']
+    same = quantify(pair+[('p',arrow('G',UNIVERSE))],
+        arity(*ready,app('p',change('i')),app('p',change('j'))))
+    advance = quantify(pair,arity(*ready,app('m','i','j'),app('m',step('i'),step('j'))))
+    run = pi('m',arity('X','X',{'Universe':{'Concrete':1}}),
+        arity(app('m','x','y'),advance,app('m','u','v')))
+    return telescope([(t,UNIVERSE) for t in 'XAG']+[
+        ('go',arity('A','X','X')),('ok',arrow('X',UNIVERSE)),('d',arrow('X','G')),
+        ('sub',arity('G','G','G')),('add',arity('G','G','G')),('idle',idle),
+        ('split',split),('same',same)]+[(i,'X') for i in 'xyuv']+[('run',run)],
+        ('id','G',diff('u','x'),diff('v','y')))
+
+def delivered(claim):
+    return pi('result',UNIVERSE,arrow(arrow(claim,'result'),'result'))
+
+def le_d(a,b):
+    return app('le',a,b)
+
+def trans_d():
+    return quantify([(i,'D') for i in 'abc'],
+        arity(le_d('a','b'),le_d('b','c'),le_d('a','c')))
+
+def monotone_d(op):
+    return quantify([(i,'D') for i in 'abcd'],arity(le_d('a','b'),le_d('c','d'),
+        le_d(app(op,'a','c'),app(op,'b','d'))))
+
+def expected_necessity_cone():
+    state = arrow('I','V')
+    def equal(x,y,j):
+        return ('id','V',app(x,j),app(y,j))
+    def run(x):
+        return app('run','a',x)
+    def dist(i,j):
+        return app('dist',i,j)
+    link = app('depends','a','i','j')
+    cost = app('cost','a')
+    pair = [('a','A'),('s',state),('t',state)]
+    local = quantify(pair+[('j','I')],arrow(pi('i','I',arrow(link,equal('s','t','i'))),
+        equal(run('s'),run('t'),'j')))
+    base = pi('i','I',delivered(le_d(dist('i','i'),'zero')))
+    triangle = quantify([(i,'I') for i in 'ijk'],delivered(le_d(dist('i','k'),
+        app('add',dist('i','j'),dist('j','k')))))
+    bound = quantify([('a','A'),('i','I'),('j','I')],arrow(link,le_d(dist('i','j'),cost)))
+    advance = quantify(pair+[('r','D')],arrow(app('m','s','t','r'),
+        app('m',run('s'),run('t'),app('add','r',cost))))
+    history = pi('m',arity(state,state,'D',UNIVERSE),
+        arity(app('m','x','y','zero'),advance,app('m','u','v','total')))
+    agree = pi('i','I',arrow(le_d(dist('i','k'),'total'),equal('x','y','i')))
+    return telescope([(t,UNIVERSE) for t in 'IAVD']+[
+        ('run',arity('A',state,state)),('depends',arity('A','I','I',UNIVERSE)),
+        ('local',local),('dist',arity('I','I','D')),('cost',arrow('A','D')),('zero','D'),
+        ('add',arity('D','D','D')),('le',arity('D','D',UNIVERSE)),('trans',trans_d()),
+        ('mono',monotone_d('add')),('base',base),('triangle',triangle),('bound',bound)]+
+        [(i,state) for i in 'xyuv']+[('total','D'),('history',history),('k','I'),('agree',agree)],
+        equal('u','v','k'))
+
+def expected_necessity_balls():
+    def injective(f,x,y):
+        image = ('id',y,app(f,'i'),app(f,'j'))
+        return quantify([('i',x),('j',x)],arrow(image,('id',x,'i','j')))
+    def radial(x,i):
+        return app('d'+x.lower(),x.lower(),i)
+    def size(x,r):
+        ball = ('lam','i',x,le_d(radial(x,'i'),r))
+        return app('count',x,ball)
+    def mono(x):
+        return quantify([('a','D'),('b','D')],arrow(le_d('a','b'),
+            le_d(app('grow'+x,'a'),app('grow'+x,'b'))))
+    def distortion(x,y,f):
+        return pi('i',x,delivered(le_d(radial(y,app(f,'i')),app('grow'+x,radial(x,'i')))))
+    def conclusion(x,y):
+        return app('atMost',size(x,'r'),size(y,app('grow'+x,'r')))
+    count = pi('M',UNIVERSE,arrow(arrow('M',UNIVERSE),'C'))
+    carries = pi('i','M',arrow(app('p','i'),app('q',app('h','i'))))
+    compare = quantify([('M',UNIVERSE),('N',UNIVERSE),('h',arrow('M','N')),
+        ('p',arrow('M',UNIVERSE)),('q',arrow('N',UNIVERSE))],arity(injective('h','M','N'),
+        carries,app('atMost',app('count','M','p'),app('count','N','q'))))
+    return telescope([(t,UNIVERSE) for t in 'XYDC']+[
+        ('dx',arity('X','X','D')),('dy',arity('Y','Y','D')),('x','X'),('y','Y'),
+        ('le',arity('D','D',UNIVERSE)),('trans',trans_d()),('f',arrow('X','Y')),
+        ('g',arrow('Y','X')),('injectF',injective('f','X','Y')),('injectG',injective('g','Y','X')),
+        ('growX',arrow('D','D')),('growY',arrow('D','D')),('monoF',mono('X')),('monoG',mono('Y')),
+        ('forward',distortion('X','Y','f')),('backward',distortion('Y','X','g')),
+        ('count',count),('atMost',arity('C','C',UNIVERSE)),('compare',compare),('r','D'),
+        ('R',UNIVERSE),('emit',arity(conclusion('X','Y'),conclusion('Y','X'),'R'))],'R')
+
+def expected_necessity_growth():
+    def mul(a,b):
+        return app('mul',a,b)
+    def power(x):
+        return app('power',x)
+    def values(names):
+        return [(x,'D') for x in names]
+    unit = substitution('D','one',mul('one','one'))
+    exchange = quantify(values('abcd'),substitution('D',mul(mul('a','b'),mul('c','d')),
+        mul(mul('a','c'),mul('b','d'))))
+    assoc = quantify(values('abc'),substitution('D',mul('a',mul('b','c')),mul(mul('a','b'),'c')))
+    advance = quantify(values('abt'),arrow(app('m','a','b','t'),
+        app('m',mul('a','x'),mul('b','y'),mul('t','z'))))
+    family = arity('D','D','D',{'Universe':{'Concrete':1}})
+    powers = quantify(values('xyz')+[('m',family)],arity(app('m','one','one','one'),
+        advance,app('m',power('x'),power('y'),power('z'))))
+    expand = quantify(values('ab'),arrow(le_d('a','b'),le_d(app('v','a'),app('v','b'))))
+    at_s = app('u','s')
+    at_hr = app('u',mul('h','r'))
+    at_r = app('v','r')
+    result = arity(le_d(power('r'),mul(mul(power('j'),'c'),at_r)),
+        le_d(at_r,mul(mul('d',power('h')),power('r'))),'R')
+    return telescope([('D',UNIVERSE),('one','D'),('mul',arity('D','D','D')),
+        ('le',arity('D','D',UNIVERSE)),('refl',pi('a','D',delivered(le_d('a','a')))),
+        ('trans',trans_d()),('mono',monotone_d('mul')),('unit',unit),('exchange',exchange),
+        ('assoc',assoc),('power',arrow('D','D')),('powers',powers),
+        ('u',arrow('D','D')),('v',arrow('D','D')),('expand',expand)]+values('khjcdrs')+[
+        ('fit',le_d(mul('k','s'),'r')),('cover',le_d('r',mul('j','s'))),
+        ('forward',le_d(at_s,app('v',mul('k','s')))),('backward',le_d(at_r,at_hr)),
+        ('lower',le_d(power('s'),mul('c',at_s))),('upper',le_d(at_hr,mul('d',power(mul('h','r'))))),
+        ('R',UNIVERSE),('emit',result)],'R')
+
 LOGICAL_TYPES = {
+    'necessity_increment': expected_necessity_increment,
+    'necessity_word': expected_necessity_word,
+    'necessity_cone': expected_necessity_cone,
+    'necessity_balls': expected_necessity_balls,
+    'necessity_growth': expected_necessity_growth,
     'composition_local': expected_composition_local,
     'composition_scale': expected_composition_scale,
     **{'composition_'+name: (lambda lemma=name: expected_composition_response(lemma))
@@ -2215,6 +2371,19 @@ def check_context_lines(source):
 
 
 SPECS = [
+    # Drop the path to x, leave the second run idle, or forget the prefix cost.
+    ('Necessity.vr','pi-id','necessity_increment',None,
+     'm(go(c,i)))->m(x)','m(go(c,i)))->m(root)'),
+    ('Necessity.vr','pi-id','necessity_word',None,
+     'm(i,j))->m(go(a,i),go(a,j))','m(i,j))->m(go(a,i),j)'),
+    ('Necessity.vr','pi-id','necessity_cone',None,
+     'm(run(a,s),run(a,t),add(r,cost(a)))','m(run(a,s),run(a,t),cost(a))'),
+    # A constant return map satisfies this weakened reflection condition.
+    ('Necessity.vr','pi-id','necessity_balls',None,
+     'Path<X>(g(i),g(j)))->Path<Y>(i,j)','Path<X>(g(i),g(j)))->Path<X>(g(i),g(j))'),
+    # Removing j^n fails already for u(t) = t, v(t) = ceil(t/2), s = 1, r = 2.
+    ('Necessity.vr','pi-id','necessity_growth',None,
+     'emit:fn(le(power(r),mul(mul(power(j),c),v(r)))','emit:fn(le(power(r),mul(c,v(r)))'),
     ('CompositionTests.vr','pi-id','composition_local',None,
      'depends(a,i,j),depends(b,j,k)','depends(a,i,j),depends(b,k,j)'),
     ('CompositionTests.vr','pi-id','composition_scale',None,

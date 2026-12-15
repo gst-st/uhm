@@ -12,6 +12,8 @@ An experiment begins with a preparation, an intervention and a recorded outcome.
 
 [Composing actions](../core/foundations/composition-and-geometry) yields three distinct tests. Interventions recover the necessary inputs for each output. Undo trials test joint positivity. After calibration, comparing single and paired programs determines whether distances agree on all shared histories.
 
+[Dimension and causality](../core/foundations/dimension-and-causality) connect observable increments to executable program lengths. The number of independent directions is derived for the selected instrument. Local transmission is tested against separately established port positions and command durations.
+
 ## The axiomatic core {#hierarchy}
 
 The [operational state construction](../core/foundations/operational-processes) starts from permitted connections and records. The quotient by tests supports serial and parallel composition on arbitrary finite circuits. Which preparations exist and which dynamics a circuit implements are separate physical inputs. A classical family with arbitrary alphabet size satisfies the wiring requirements. QG supplies the complex density space and admissible channels as a premise.

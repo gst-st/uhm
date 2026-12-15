@@ -39,6 +39,21 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Response laws, dimension and causality
+
+[ResponseOrigin](ResponseOrigin.lean) proves two source-level equivalences on the reachable orbit. The context-free pair law is equivalent to vanishing ordered third differences. The full response experiment is equivalent to uniform observational returns, preservation of the order of each probe's increments, ternary closure of each increment scale and a nonnegative storage witness. The delayed defect agrees on every history through any prescribed finite horizon. A separate reversible reflection violates order while keeping the other conditions.
+
+[ResponseFrame](ResponseFrame.lean) constructs orthogonal executable programs. [GrowthDimension](GrowthDimension.lean) measures sets by the number of distinguishable preparations they admit. A grid realizes the lower bound and an integer projection code bounds every packing. The exponents for command count and response radius agree. Two transfers reflecting distinctions with affine radial bounds suffice for stability. [DimensionMeter](DimensionMeter.lean) proves that eliminating the single and ordered-pair table gives this exponent, independently of order and repetitions in a complete alphabet. [DimensionProduct](DimensionProduct.lean) proves addition for independently addressable products, realizes every natural dimension and changes the visible dimension on identical transitions by suppressing one readout.
+
+[CausalGrowth](CausalGrowth.lean) gives a short program for each individual target using finite residues and signed repetition. [ObservableMetric](../ObservableMetric.lean) checks both the source criterion and actual execution up to Autogeny's observation closure. [CausalRange](CausalRange.lean) reconstructs bounds and violations on raw writes with an independent clock and ruler. For binary ports and common prearranged writes, dependency paths characterize controlled transmission. Exact agreement with the external order requires the range and sharpness tests. Cancellation, ternary ports and unbounded range at unit degree have separate controls. [MeasuredCone](MeasuredCone.lean) links this transmission test to a second, independent response instrument. A physical identification of port positions, clock and meter is extra data.
+
+[Necessity](Necessity.vr) checks the propagation of increment changes, common word induction, cone composition, ball injections and growth transfer in native Verum. Its hypotheses include radial bounds and, in the growth step, the comparison scale. The construction of the frame, exact measurement algorithm, residue reduction, binary relay and universal counterexamples are checked in Lean. [DimensionSweep](../DimensionSweep.lean) separates the two-step scalar table from the determinant and endpoint controls. It runs as part of the bridge flag `--origins-sweep` or on its own.
+
+~~~sh
+lake build +DimensionMeter +ResponseOrigin
+LEAN_ABORT_ON_PANIC=1 lake env lean -DwarningAsError=true ../DimensionSweep.lean
+~~~
+
 ## Ordered actions and geometry
 
 [IntrinsicPorts](IntrinsicPorts.lean) recovers the product of heterogeneous label sets from a finite family of distinct idempotent maps, a commuting-or-overwriting pair test, a seed and mutual reachability. [ActionLocality](ActionLocality.lean) gives the two-way product criterion and an executable least graph for named ports with a common alphabet. A reversible three-bit command has complete dependence and squares to the identity. Composition gives a path bound, with no implication of short physical range.
@@ -323,6 +338,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)
 - [Cycle observations](../../../docs/networks/cycle-observations.md)
+- [Response laws, dimension and causal geometry](../../../docs/core/foundations/dimension-and-causality.md)
 - [Local interactions and a shared geometry](../../../docs/core/foundations/composition-and-geometry.md)
 - [How actions supply clocks and distances](../../../docs/core/foundations/from-action-to-physics.md)
 - [Networks across scales](../../../docs/geometry/network-scales.md)

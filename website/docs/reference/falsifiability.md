@@ -13,6 +13,16 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Testing dimension and propagation {#dimension-test}
+
+Fix the commands, channel, starting preparation, admissible writes and their prices before measuring. Calibrate the ruler and clock independently of the transmission times being tested.
+
+1. Collect individual and paired readings. Compute the [number of directions](../core/foundations/dimension-and-causality#dimension). Check permutations and duplicated commands. Compare the resulting directions with observations on fresh histories, including returns.
+2. A single nonzero third difference rejects the exact pair law. Until the source conditions are established, a short-table exponent remains a hypothesis. For noisy data set an error model in advance. Arbitrary rounding of small diagonal entries changes the conclusion.
+3. For the link with the greatest distance per tick, retain two preparations differing at one input. Test the proposed bound at new network sizes. To test arrival at the front repeat the experiment with and without common intermediate writes.
+
+In the [computational control](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/DimensionSweep.lean) the instrument saw scalar responses only for words of length at most two. For 625 pairs of integer grid displacements an independent determinant and search through four steps gave one point, 128 lines and 496 planes. Another 63 instruments matched short calibration and departed on the first step past their respective marks. These are constructed examples.
+
 ## Testing composition {#composition-test}
 
 Before recording observations, freeze the [commands, undo sequences, settings and units](../core/foundations/composition-and-geometry). Separate interventions, calibration and held-out tests.

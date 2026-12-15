@@ -1,4 +1,6 @@
 import ActionMeter
+import ResponseOrigin
+import CausalGrowth
 import MathFoundations.Autogeny.ActionObservation
 set_option autoImplicit false
 
@@ -80,6 +82,44 @@ theorem transfer {l : Lab X A} {r : Lab Y B} (h : Experiment l.read) (k : Experi
     Equivalent r.system (run r.system (x.flatMap g) r.startAt) (run r.system (y.flatMap g) r.startAt) :=
   (l.future _ _).trans ((fit.futures h k a b x y).trans (r.future _ _).symm)
 
+open OperationalNetwork.ResponseOrigin
+
+theorem Lab.sourceCriterion (l : Lab X A) :
+    Experiment l.read ↔
+      Returns l.system.step (l.system.read ()) l.startAt ∧
+      Ordered l.system.step (l.system.read ()) l.startAt ∧
+      Closed l.system.step (l.system.read ()) l.startAt ∧
+      Storage l.system.step (l.system.read ()) l.startAt := by
+  have same (w : List A) (x : X) :
+      run l.system w x = OperationalNetwork.IntrinsicPorts.run l.system.step w x := by
+    induction w generalizing x with
+    | nil => rfl
+    | cons a w ih => exact ih _
+  have eq : l.read = channel l.system.step (l.system.read ()) l.startAt :=
+    funext fun w => by rw [Lab.read,channel,same]
+  rw [eq]
+  exact experimentIff
+
+/-- Physically execute the short word at the prepared state. The target
+is equality of every test in Autogeny's closure, not hidden-state identity. -/
+def Lab.attains (l : Lab X A) (n : Nat) (x y : List A) :=
+  ∃ w, w.length ≤ n ∧ Equivalent l.system (run l.system w (run l.system x l.startAt))
+    (run l.system y l.startAt)
+
+theorem Lab.attainsIff (l : Lab X A) (n : Nat) (x y : List A) :
+    l.attains n x y ↔ Reached l.read n x y := by
+  unfold Lab.attains Reached
+  simp only [← l.follow,l.future,steps]
+
+theorem Lab.scale (l : Lab X A) (h : Experiment l.read)
+    (alphabet : List A) (full : ∀ a, a ∈ alphabet) :
+    ∃ v k : Nat, ∀ n x y, (l.attains n x y → Near l.read (v*n) x y) ∧
+      (Near l.read n x y → l.attains (k*n) x y) := by
+  obtain ⟨v,k,cmp⟩ := h.comparison alphabet full
+  exact ⟨v,k,fun n x y => by rw [l.attainsIff,l.attainsIff]; exact cmp n x y⟩
+
+#print axioms Lab.sourceCriterion
+#print axioms Lab.scale
 #print axioms Lab.faithful
 #print axioms Lab.memoryIff
 #print axioms transfer

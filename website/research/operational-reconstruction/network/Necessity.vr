@@ -1,0 +1,183 @@
+// q is an endpoint reading. The increment for probe b at i is
+// q(go(b,i)) - q(i). Test the change of this increment under a,
+// before and after each allowed preparation c. Compare two paths
+// from one root, even when neither endpoint can reach the other.
+// Return substitution into any test so this result feeds the word
+// induction below. No algebraic property of subtraction is used here.
+public theorem necessity_increment(
+    X:Type,A:Type,G:Type,go:fn(A,X)->X,edge:fn(A,X)->Type,
+    q:fn(X)->G,sub:fn(G,G)->G,a:A,b:A,
+    stable:fn<c:meta A,i:meta X,p:meta fn(G)->Type>(edge(c,i),
+        p(sub(sub(q(go(b,go(a,i))),q(go(a,i))),sub(q(go(b,i)),q(i)))))->
+        p(sub(sub(q(go(b,go(a,go(c,i)))),q(go(a,go(c,i)))),sub(q(go(b,go(c,i))),q(go(c,i))))),
+    root:X,x:X,y:X,
+    left:fn<m:meta fn(X)->Type>(m(root),
+        fn<c:meta A,i:meta X>(edge(c,i),m(i))->m(go(c,i)))->m(x),
+    right:fn<m:meta fn(X)->Type>(m(root),
+        fn<c:meta A,i:meta X>(edge(c,i),m(i))->m(go(c,i)))->m(y),
+    test:fn(G)->Type,
+    h:test(sub(sub(q(go(b,go(a,x))),q(go(a,x))),sub(q(go(b,x)),q(x))))):
+    test(sub(sub(q(go(b,go(a,y))),q(go(a,y))),sub(q(go(b,y)),q(y))))
+proof = (|change:fn(X)->G|
+    |link:fn<c:meta A,i:meta X,p:meta fn(G)->Type>(edge(c,i),p(change(i)))->p(change(go(c,i)))|
+    |input:test(change(x))|
+    right(|i:X| test(change(i)),
+        left(|i:X| forall k:test(change(i)). test(change(root)),
+            |k:test(change(root))| k,
+            |c:A| |i:X| |seen:edge(c,i)| |ih:fn(test(change(i)))->test(change(root))|
+                link(c,i,|v:G| forall k:test(v). test(change(root)),seen,ih),input),
+        |c:A| |i:X| |seen:edge(c,i)| |ih:test(change(i))| link(c,i,test,seen,ih)))(
+    |i:X| sub(sub(q(go(b,go(a,i))),q(go(a,i))),sub(q(go(b,i)),q(i))),stable,h);
+
+// Take d(i) to be the increment for a fixed probe and ok to be
+// reachability from the root. The preceding result supplies same for
+// each command a. Run one common word from x and y. The change in d
+// over the entire word agrees, even if its initial values differ.
+public theorem necessity_word(
+    X:Type,A:Type,G:Type,go:fn(A,X)->X,ok:fn(X)->Type,d:fn(X)->G,
+    sub:fn(G,G)->G,add:fn(G,G)->G,
+    idle:fn<u:meta G,v:meta G,p:meta fn(G)->Type>(p(sub(u,u)))->p(sub(v,v)),
+    split:fn<u:meta G,v:meta G,w:meta G,p:meta fn(G)->Type>(
+        p(sub(u,w)))->p(add(sub(u,v),sub(v,w))),
+    same:fn<a:meta A,i:meta X,j:meta X,p:meta fn(G)->Type>(
+        ok(i),ok(j),p(sub(d(go(a,i)),d(i))))->p(sub(d(go(a,j)),d(j))),
+    x:X,y:X,u:X,v:X,
+    run:fn<m:meta fn(X,X)->Type(1)>(m(x,y),
+        fn<a:meta A,i:meta X,j:meta X>(ok(i),ok(j),m(i,j))->m(go(a,i),go(a,j)))->m(u,v)):
+    sub(d(u),d(x))==sub(d(v),d(y))
+proof = run(|i:X| |j:X| forall p:fn(G)->Type. forall h:p(sub(d(i),d(x))). p(sub(d(j),d(y))),
+    idle(d(x),d(y)),
+    |a:A| |i:X| |j:X| |first:ok(i)| |second:ok(j)|
+    |ih:fn<p:meta fn(G)->Type>(p(sub(d(i),d(x))))->p(sub(d(j),d(y)))|
+    |p:fn(G)->Type| |h:p(sub(d(go(a,i)),d(x)))|
+        split(d(go(a,j)),d(j),d(y),|s:G| forall k:p(s). p(sub(d(go(a,j)),d(y))),
+            |k:p(sub(d(go(a,j)),d(y)))| k)(
+            ih(|s:G| p(add(sub(d(go(a,j)),d(j)),s)),
+                same(a,i,j,|s:G| p(add(s,sub(d(i),d(x)))),first,second,
+                    split(d(go(a,i)),d(i),d(x),p,h)))),
+    |s:G| sub(d(u),d(x))==s,@builtin_refl(sub(d(u),d(x))));
+
+// The directed distance dist is supplied independently of the update.
+// A dependency i -> j for a costs at most cost(a) in this distance.
+// Fold simultaneous runs, extending the budget on the right. Agreement
+// of the preparations throughout the incoming ball around k suffices.
+public theorem necessity_cone(
+    I:Type,A:Type,V:Type,D:Type,run:fn(A,fn(I)->V,I)->V,depends:fn(A,I,I)->Type,
+    local:fn<a:meta A,s:meta fn(I)->V,t:meta fn(I)->V,j:meta I>(
+        fn<i:meta I>(depends(a,i,j))->Path<V>(s(i),t(i)))->Path<V>(run(a,s,j),run(a,t,j)),
+    dist:fn(I,I)->D,cost:fn(A)->D,zero:D,add:fn(D,D)->D,le:fn(D,D)->Type,
+    trans:fn<r:meta D,s:meta D,t:meta D>(le(r,s),le(s,t))->le(r,t),
+    mono:fn<r:meta D,s:meta D,t:meta D,u:meta D>(le(r,s),le(t,u))->le(add(r,t),add(s,u)),
+    base:fn<i:meta I,R:meta Type>(fn(le(dist(i,i),zero))->R)->R,
+    triangle:fn<i:meta I,j:meta I,k:meta I,R:meta Type>(
+        fn(le(dist(i,k),add(dist(i,j),dist(j,k))))->R)->R,
+    bound:fn<a:meta A,i:meta I,j:meta I>(depends(a,i,j))->le(dist(i,j),cost(a)),
+    x:fn(I)->V,y:fn(I)->V,u:fn(I)->V,v:fn(I)->V,total:D,
+    history:fn<m:meta fn(fn(I)->V,fn(I)->V,D)->Type>(m(x,y,zero),
+        fn<a:meta A,s:meta fn(I)->V,t:meta fn(I)->V,r:meta D>(m(s,t,r))->
+            m(run(a,s),run(a,t),add(r,cost(a))))->m(u,v,total),
+    k:I,agree:fn<i:meta I>(le(dist(i,k),total))->Path<V>(x(i),y(i))):u(k)==v(k)
+proof = history(
+    |s:fn(I)->V| |t:fn(I)->V| |r:D| forall j:I.
+        forall h:fn<i:meta I>(le(dist(i,j),r))->Path<V>(x(i),y(i)). s(j)==t(j),
+    |j:I| |h:fn<i:meta I>(le(dist(i,j),zero))->Path<V>(x(i),y(i))|
+        base(j,x(j)==y(j),h(j)),
+    |a:A| |s:fn(I)->V| |t:fn(I)->V| |r:D|
+    |ih:fn<j:meta I>(fn<i:meta I>(le(dist(i,j),r))->Path<V>(x(i),y(i)))->Path<V>(s(j),t(j))|
+    |j:I| |h:fn<i:meta I>(le(dist(i,j),add(r,cost(a))))->Path<V>(x(i),y(i))|
+    local(a,s,t,j,|i:I| |link:depends(a,i,j)|
+        ih(i,|l:I| |near:le(dist(l,i),r)|
+            triangle(l,i,j,x(l)==y(l),|via:le(dist(l,j),add(dist(l,i),dist(i,j)))|
+                h(l,trans(dist(l,j),add(dist(l,i),dist(i,j)),add(r,cost(a)),via,
+                    mono(dist(l,i),r,dist(i,j),cost(a),near,bound(a,i,j,link))))))),
+    k,agree);
+
+// Two independent injections compare the balls around x and y. The
+// radial bounds growX and growY need only be monotone. No inverse relationship
+// or surjectivity is assumed. The sole counting law is monotonicity
+// under injections carrying members to members, for arbitrary predicates.
+// For infinite carriers the count may include an infinite value.
+public theorem necessity_balls(
+    X:Type,Y:Type,D:Type,C:Type,dx:fn(X,X)->D,dy:fn(Y,Y)->D,x:X,y:Y,
+    le:fn(D,D)->Type,trans:fn<a:meta D,b:meta D,c:meta D>(le(a,b),le(b,c))->le(a,c),
+    f:fn(X)->Y,g:fn(Y)->X,
+    injectF:fn<i:meta X,j:meta X>(Path<Y>(f(i),f(j)))->Path<X>(i,j),
+    injectG:fn<i:meta Y,j:meta Y>(Path<X>(g(i),g(j)))->Path<Y>(i,j),
+    growX:fn(D)->D,growY:fn(D)->D,
+    monoF:fn<a:meta D,b:meta D>(le(a,b))->le(growX(a),growX(b)),
+    monoG:fn<a:meta D,b:meta D>(le(a,b))->le(growY(a),growY(b)),
+    forward:fn<i:meta X,T:meta Type>(fn(le(dy(y,f(i)),growX(dx(x,i))))->T)->T,
+    backward:fn<i:meta Y,T:meta Type>(fn(le(dx(x,g(i)),growY(dy(y,i))))->T)->T,
+    count:fn<M:meta Type>(fn(M)->Type)->C,atMost:fn(C,C)->Type,
+    compare:fn<M:meta Type,N:meta Type,h:meta fn(M)->N,p:meta fn(M)->Type,q:meta fn(N)->Type>(
+        fn<i:meta M,j:meta M>(Path<N>(h(i),h(j)))->Path<M>(i,j),
+        fn<i:meta M>(p(i))->q(h(i)))->atMost(count(M,p),count(N,q)),
+    r:D,R:Type,emit:fn(
+        atMost(count(X,|i:X| le(dx(x,i),r)),count(Y,|j:Y| le(dy(y,j),growX(r)))),
+        atMost(count(Y,|j:Y| le(dy(y,j),r)),count(X,|i:X| le(dx(x,i),growY(r)))))->R):R
+proof = emit(
+    compare(X,Y,f,|i:X| le(dx(x,i),r),|j:Y| le(dy(y,j),growX(r)),injectF,
+        |i:X| |inside:le(dx(x,i),r)|
+        forward(i,le(dy(y,f(i)),growX(r)),|step:le(dy(y,f(i)),growX(dx(x,i)))|
+            trans(dy(y,f(i)),growX(dx(x,i)),growX(r),step,monoF(dx(x,i),r,inside)))),
+    compare(Y,X,g,|j:Y| le(dy(y,j),r),|i:X| le(dx(x,i),growY(r)),injectG,
+        |j:Y| |inside:le(dy(y,j),r)|
+        backward(j,le(dx(x,g(j)),growY(r)),|step:le(dx(x,g(j)),growY(dy(y,j)))|
+            trans(dx(x,g(j)),growY(dy(y,j)),growY(r),step,monoG(dy(y,j),r,inside)))));
+
+// On natural radii take power(t) = t^n for any fixed n. The fold
+// multiplies three arbitrary powers in lockstep by their own radii.
+// Derive monotonicity and multiplicativity by two inductions on this
+// same fold. exchange is (a b)(c d) = (a c)(b d).
+//
+// Apply the two ball comparisons at s and r respectively. The growth
+// estimates for u are needed only at s and h*r. For k >= 1 and r >= k
+// one can take s = floor(r/k), j = 2*k. Retain the rounding bounds
+// explicitly so no division or regularity of the volumes is assumed.
+public theorem necessity_growth(
+    D:Type,one:D,mul:fn(D,D)->D,le:fn(D,D)->Type,
+    refl:fn<a:meta D,T:meta Type>(fn(le(a,a))->T)->T,
+    trans:fn<a:meta D,b:meta D,c:meta D>(le(a,b),le(b,c))->le(a,c),
+    mono:fn<a:meta D,b:meta D,c:meta D,d:meta D>(le(a,b),le(c,d))->le(mul(a,c),mul(b,d)),
+    unit:fn<p:meta fn(D)->Type>(p(one))->p(mul(one,one)),
+    exchange:fn<a:meta D,b:meta D,c:meta D,d:meta D,p:meta fn(D)->Type>(
+        p(mul(mul(a,b),mul(c,d))))->p(mul(mul(a,c),mul(b,d))),
+    assoc:fn<a:meta D,b:meta D,c:meta D,p:meta fn(D)->Type>(
+        p(mul(a,mul(b,c))))->p(mul(mul(a,b),c)),
+    power:fn(D)->D,
+    powers:fn<x:meta D,y:meta D,z:meta D,m:meta fn(D,D,D)->Type(1)>(m(one,one,one),
+        fn<a:meta D,b:meta D,t:meta D>(m(a,b,t))->m(mul(a,x),mul(b,y),mul(t,z)))->
+        m(power(x),power(y),power(z)),
+    u:fn(D)->D,v:fn(D)->D,expand:fn<a:meta D,b:meta D>(le(a,b))->le(v(a),v(b)),
+    k:D,h:D,j:D,c:D,d:D,r:D,s:D,
+    fit:le(mul(k,s),r),cover:le(r,mul(j,s)),
+    forward:le(u(s),v(mul(k,s))),backward:le(v(r),u(mul(h,r))),
+    lower:le(power(s),mul(c,u(s))),upper:le(u(mul(h,r)),mul(d,power(mul(h,r)))),
+    R:Type,emit:fn(le(power(r),mul(mul(power(j),c),v(r))),
+        le(v(r),mul(mul(d,power(h)),power(r))))->R):R
+proof = (|ordered:fn<a:meta D,b:meta D>(le(a,b))->le(power(a),power(b))|
+    |product:fn<a:meta D,b:meta D,p:meta fn(D)->Type>(
+        p(power(mul(a,b))))->p(mul(power(a),power(b)))|
+    emit(
+        assoc(power(j),c,v(r),|t:D| le(power(r),t),
+            trans(power(r),mul(power(j),power(s)),mul(power(j),mul(c,v(r))),
+                product(j,s,|t:D| le(power(r),t),ordered(r,mul(j,s),cover)),
+                mono(power(j),power(j),power(s),mul(c,v(r)),
+                    refl(power(j),le(power(j),power(j)),|eq:le(power(j),power(j))| eq),
+                    trans(power(s),mul(c,u(s)),mul(c,v(r)),lower,
+                        mono(c,c,u(s),v(r),refl(c,le(c,c),|eq:le(c,c)| eq),
+                            trans(u(s),v(mul(k,s)),v(r),forward,expand(mul(k,s),r,fit))))))),
+        assoc(d,power(h),power(r),|t:D| le(v(r),t),
+            product(h,r,|t:D| le(v(r),mul(d,t)),
+                trans(v(r),u(mul(h,r)),mul(d,power(mul(h,r))),backward,upper)))))(
+    |x:D| |y:D| |e:le(x,y)|
+    powers(x,y,mul(x,y),|a:D| |b:D| |t:D| forall ans:Type. forall cont:fn(le(a,b))->ans. ans,
+        refl(one),|a:D| |b:D| |t:D| |ih:fn<ans:meta Type>(fn(le(a,b))->ans)->ans|
+        |ans:Type| |cont:fn(le(mul(a,x),mul(b,y)))->ans|
+            ih(ans,|prev:le(a,b)| cont(mono(a,b,x,y,prev,e))),
+        le(power(x),power(y)),|orderedPair:le(power(x),power(y))| orderedPair),
+    |x:D| |y:D| powers(x,y,mul(x,y),
+        |a:D| |b:D| |t:D| forall p:fn(D)->Type. forall e:p(t). p(mul(a,b)),
+        unit,|a:D| |b:D| |t:D| |ih:fn<p:meta fn(D)->Type>(p(t))->p(mul(a,b))|
+        |p:fn(D)->Type| |e:p(mul(t,mul(x,y)))|
+            exchange(a,b,x,y,p,ih(|w:D| p(mul(w,mul(x,y))),e))));
