@@ -13,6 +13,16 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## What triggers another probe? {#clock-test}
+
+Fix pair 0 and 1 in the zero-based fifteen-position table. Hide the initial position and run all twelve agreeing inputs. Supply only equalities of expressions using names on the line. A position change triggers a reply. Selected commands also toggle a hidden bit on each attempt. Any change of the joint state produces exactly one event. An independent recorder checks refusals and termination. Keep clocks, refusal flags and trial identifiers out of the controller.
+
+- Commands 3 and 4 toggle the bit. They lie in one orbit. Together with the line they generate seven positions. The [criterion](../core/foundations/access-and-risk#criterion) rules out guaranteed prediction.
+- Replace only 4 by 7. The two commands now belong to different orbits. Exact prediction is possible on all inputs. As a further test, keep the event on command 7 and replace the extra event on command 3 by permission to use its name in passive comparisons.
+- In a separate series, supply a reply after every attempt and only the pair reading. Test [orbits with restoration](../core/foundations/access-and-risk#risk) using representatives 3 and 7 and anchor 0. Two misses leave the third orbit. Refusals occur precisely on starts 3 and 7. Check restoration and all successful continuations for every input.
+
+An external test requires calibrated transitions and independent event recording. A single fully verified winning tree in the first series would refute the joint model assumptions. The failure of one tree in the second series cannot refute existence.
+
 ## Can a comparison learn without refusals? {#private-test}
 
 In the fifteen-position table compare commands 0 and 1, with names starting at zero. Agreement leaves three groups of inputs from 3 to 6, 7 to 10 and 11 to 14. Announce the exclusions in each series. Hide the actual input, trial identifiers and all other pair readings. Check each probe for success on every input still possible. Record predictions for every command before the final test. Check all successful continuations from the position where probing ended.

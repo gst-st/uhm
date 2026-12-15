@@ -64,6 +64,8 @@ Every separating family of transportable questions contains a question distingui
 
 **Two equally frequent signals.** In the fifteen-position control table, indexed from zero, actions combine one-based names by bitwise XOR except at a refusal on equal inputs. For the pair 0 and 1 the line consists of 0, 1 and 2. Take the lowest and third-lowest bits of $x+1$. Over the entire table each bit gives eight ones and seven zeros. The lowest bit varies within every outside orbit. The third is constant on the line and gives two whole outside orbits the same answer. Only the lowest bit enables learning. What matters is how a distinction cuts across the action orbits.
 
+What lets a device continue after a refusal? For a [device triggered by change](./access-and-risk#criterion), one criterion covers both what the device can distinguish and which commands produce events even at a fixed point.
+
 ## What changes with the protocol? {#protocols}
 
 - **Attempts allowed.** For every ordered pair of commands $a,b$ execute $a,b,b,a$. Each block restores the position. Words of length at most two distinguish every two positions using any nonconstant question. A single schedule of $4N^2$ attempts collects all these witnesses without resets or a refusal flag. Each pair keeps its own record. For fifteen positions this gives an upper bound of 900 attempts [T].

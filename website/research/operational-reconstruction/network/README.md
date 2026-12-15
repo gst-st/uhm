@@ -39,6 +39,32 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Which observations and events suffice?
+
+[LocalInterface](../LocalInterface.lean) gives the exact partition for passive comparisons of arbitrary nested action terms. Each named point in a closed stage S is a singleton. All remaining points have the same record. A selector natural under every renaming, given just names in S and a fixed Boolean history, can only issue commands in S. Routing a raw expression value to the actuator changes the interface.
+
+[SourceBoundary](../SourceBoundary.lean) lets the device issue **any** command. It receives the passive record when the joint state changes. A hidden bit toggles on commands in R. The device observes neither its phase nor a success flag. For a closed nonempty sensed stage L inside S with an exterior, `clock` proves exact prediction possible iff the population equals twice the size of L plus one or S and R jointly generate every position. Necessity follows by preserving the entire exterior of the joint closure. Sufficiency reuses a detector on each newly generated layer, undoing the translation on misses. [ActionExposure](../ActionExposure.lean) specializes this to the sensed line starting from a calibrated Actica sector with contextual substitution and separating transportable questions. No physical clock or command policy is fixed by those axioms alone.
+
+For a separate protocol with a response to every attempt and only the pair reading, [ExposureBound](../ExposureBound.lean) lower-bounds the cost of starts encountering at least one refusal even without restoration. [RestoredProbe](../RestoredProbe.lean) tests membership in an orbit using only the readings, restores the input and refuses precisely on its representative. [RiskFrontier](../RiskFrontier.lean) derives the exact condition to protect a set of inputs, including a version with fallible side information. [WeightedExposure](../WeightedExposure.lean) attains the lower bound for arbitrary natural costs, including ties and zero costs. Leave out one orbit with the largest minimum and test a cheapest representative of each other exterior orbit.
+
+The `--selection-sweep` option runs [RiskSweep](../RiskSweep.lean). On the fifteen-position table it closes pairs of term evaluations for 1,125 pairs of preparations across five closed supports. A least fixed point on the transition table solves 4,865 choices of support and effective pulse set, with 4,816 wins. Pulse sites inside the readable set are immaterial since those inputs can stop immediately. The solver uses neither the closure criterion nor orbit membership to decide the game. It checks costs against all admissible exposure allowances for sixteen weight profiles and exercises both messages at every input. [Verum](AccessRisk.vr) checks eight parametric steps independently, including the preservation of passive equalities, the outside preimage of a live probe, exclusion of a generated layer after a double miss and the three restoring branches. The full induction on the generated stage and the weighted optimum are Lean theorems.
+
+A boundary on the interpretation of the graph follows from the return law. With a fixed repertoire of repeatable commands, a region closed under successful moves has no incoming edges either. A horizon claim would require an independently derived relation of future signal propagation. The following standalone Lean check uses the bridge module path.
+
+~~~lean
+import FreeLayer
+open UHM UHM.EndogenousActions UHM.FreeLayer
+theorem noOneWayCut {X : Type} [DecidableEq X] {m : X → X → X}
+    (c : Census X) (law : Laws m) (enabled region : X → Prop)
+    (closed : ∀ u x, enabled u → region x → m u x ≠ x → region (m u x))
+    {u x : X} (ok : enabled u) : region (m u x) ↔ region x := by
+  by_cases eq : m u x = x
+  · rw [eq]
+  have back : m u (m u x) ≠ m u x := by rw [reflect c law]; exact Ne.symm eq
+  exact ⟨fun h => (reflect c law u x) ▸ closed u (m u x) ok h back, fun h => closed u x ok h eq⟩
+#print axioms noOneWayCut
+~~~
+
 ## When can a comparison learn from its own history?
 
 [SafeLearning](../SafeLearning.lean) permits any finite adaptive tree, arbitrary private memory and disturbance of the initial position. On each possible input the chosen probe must succeed. A leaf owes a simultaneous prediction on the entire successful domain, without advance access to the domain itself. For a nonempty closed stage, after observing an outside answer, `criterion` characterizes solvability by the presence of at most one complete outside orbit in the set of possible positions. The obstruction survives every safe probe. The converse is executable. `learn` probes missing representatives and undoes each probe. The terminal predictor uses the successful transition monitor. The cold start theorem specializes the result to a comparison with no prior exclusions.
@@ -252,6 +278,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Admission of new actions](../../../docs/core/foundations/admission-of-actions.md)
 - [Internal selection and memory](../../../docs/core/foundations/internal-selection.md)
 - [Learning from a private comparison](../../../docs/core/foundations/private-observation.md)
+- [Information access, event delivery and refusal cost](../../../docs/core/foundations/access-and-risk.md)
 - [Action, observation and minimality](../../../docs/core/foundations/action-origin.md)
 - [Stable distinctions and scale](../../../docs/core/foundations/stable-distinctions.md)
 - [Two interventions and the complete census](../../../docs/core/foundations/two-interventions.md)

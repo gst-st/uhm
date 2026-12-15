@@ -1604,7 +1604,153 @@ def expected_safe_learning(name):
             ('right',covered('plan','y'))],orbit('x','y'))
     raise ValueError(name)
 
+def expected_access(name):
+    big = {'Universe':{'Concrete':1}}
+    def xs(names):
+        return [(z,'X') for z in names]
+    def eq(i,j):
+        return substitution('X',i,j)
+    def g(i):
+        return app('g',i)
+    def m(i,j):
+        return app('m',i,j)
+    def old(i):
+        return app('S',i)
+    def out(i):
+        return pi('F',UNIVERSE,arrow(old(i),'F'))
+    def paired(i,j):
+        return app('P',i,j)
+
+    if name in ('pulse','layer'):
+        pred = arrow('X',UNIVERSE)
+        world = [('X',UNIVERSE),('m',arity('X','X','X')),('S',pred)]
+        def neg(t):
+            return pi('F',UNIVERSE,arrow(t,'F'))
+        def cases(a,b):
+            return pi('T',UNIVERSE,arity(arrow(a,'T'),arrow(b,'T'),'T'))
+        def returns(u,i):
+            return eq(m(u,m(u,i)),i)
+        if name == 'pulse':
+            pulse = app('R','u')
+            same = substitution('Y',app('read',m('u','i')),app('read','i'))
+            live = pi('i','X',arrow(out('i'),cases(pulse,neg(same))))
+            return telescope(world+[('R',pred),('Y',UNIVERSE),('read',arrow('X','Y')),
+                ('sub',pi('i','X',arrow(app('R','i'),old('i')))),
+                ('closed',quantify(xs('ij'),arity(old('i'),old('j'),old(m('i','j'))))),
+                ('fix',pi('i','X',eq(m('i','i'),'i'))),
+                ('undo',quantify(xs('ij'),returns('i','j')))]+xs('ux')+[
+                ('test',cases(old('u'),out('u'))),('pulse',live),('ox',out('x')),
+                ('T',UNIVERSE),('k',arity(old('u'),out(m('u','x')),returns('u','x'),'T'))],'T')
+        mixed = pi('i','X',arity(old('i'),eq(m('u','i'),'x'),'T'))
+        hit = pi('T',UNIVERSE,arity(arrow(old('x'),'T'),arrow(eq('u','x'),'T'),mixed,'T'))
+        return telescope(world+xs('ux')+[('undo',pi('i','X',returns('u','i'))),
+            ('ox',out('x')),('ne',neg(eq('u','x'))),('oy',out(m('u','x'))),
+            ('hit',hit),('F',UNIVERSE)],'F')
+
+    named = pi('i','X',arrow(old('i'),paired('i','i')))
+    combine = quantify(xs('abcd'),arity(paired('a','c'),paired('b','d'),
+        paired(m('a','b'),m('c','d'))))
+    def term(i,j):
+        return pi('P',arity('X','X',big),arity(paired('x','y'),named,combine,paired(i,j)))
+    base = [('X',UNIVERSE),('m',arity('X','X','X')),('S',arrow('X',UNIVERSE))]+xs('xy')
+    law = quantify(xs('ab'),eq(g(m('a','b')),m(g('a'),g('b'))))
+    fixed = pi('a','X',arrow(old('a'),eq(g('a'),'a')))
+    rename = ('g',arrow('X','X'))
+    carry = quantify([rename],arity(law,fixed,eq(g('x'),'y'),
+        quantify(xs('ij'),arrow(term('i','j'),eq(g('i'),'j')))))
+    if name == 'term':
+        return telescope(base,carry)
+    if name == 'blind':
+        inj = quantify(xs('ab'),arrow(eq(g('a'),g('b')),eq('a','b')))
+        witness = quantify([rename],arity(law,fixed,eq(g('i'),'j'),inj,'T'))
+        transit = quantify(xs('ij')+[('T',UNIVERSE)],arity(out('i'),out('j'),witness,'T'))
+        before, after = eq('l','s'), eq('r','t')
+        agree = arity(arrow(before,after),arrow(after,before),'R')
+        return telescope(base+[('transit',transit),('carry',carry),('ox',out('x')),
+            ('oy',out('y'))]+xs('lrst')+[('first',term('l','r')),('second',term('s','t')),
+            ('R',UNIVERSE),('agree',agree)],'R')
+    raise ValueError(name)
+
+def expected_risk(name):
+    pred = arrow('X',UNIVERSE)
+    def xs(names):
+        return [(z,'X') for z in names]
+    def neg(t):
+        return pi('F',UNIVERSE,arrow(t,'F'))
+    def eq(i,j):
+        return substitution('X',i,j)
+    def ne(i,j):
+        return neg(eq(i,j))
+    def m(i,j):
+        return app('m',i,j)
+    def old(i):
+        return app('S',i)
+    def out(i):
+        return neg(old(i))
+    def orbit(i,j):
+        return app('O',i,j)
+    def give(*facts):
+        return pi('R',UNIVERSE,arrow(arity(*facts,'R'),'R'))
+    action = [('X',UNIVERSE),('m',arity('X','X','X')),('S',pred)]
+    world = action+[('O',arity('X','X',UNIVERSE))]
+    undo = ('undo',quantify(xs('ui'),eq(m('u',m('u','i')),'i')))
+    swap = ('swap',quantify(xs('ij'),eq(m('i','j'),m('j','i'))))
+    fixed = ('fixed',pi('i','X',eq(m('i','i'),'i')))
+    closed = ('closed',quantify(xs('ij'),arity(old('i'),old('j'),old(m('i','j')))))
+    geometry = action+[undo,swap,fixed,closed]
+    if name == 'partner':
+        v = m('u','a')
+        return telescope(geometry+xs('ua')+[('ou',out('u')),('old',old('a'))],
+            give(out(v),ne(v,'u'),old(m('u',v))))
+
+    y = m('u','x')
+    z = m('v',y)
+    match = orbit('x','u')
+    first = quantify(xs('ux'),arrow(out('u'),give(arrow(old(y),ne('u','x')),
+        arrow(old(y),match),arity(ne('u','x'),match,old(y)))))
+    if name == 'first':
+        tag = quantify(xs('ui'),arrow(old(m('u','i')),orbit('i','u')))
+        cases = quantify(xs('ui')+[('T',UNIVERSE)],arity(orbit('i','u'),
+            arrow(eq('u','i'),'T'),arrow(old(m('u','i')),'T'),'T'))
+        return telescope(world+[fixed,('tag',tag),('cases',cases)],first)
+
+    again = ('again',quantify(xs('ui'),arrow(ne('u','i'),ne('u',m('u','i')))))
+    inputs = [('vu',ne('v','u')),('pair',old(m('u','v'))),('ox',out('x'))]
+    second = quantify(xs('uvx')+inputs,give(ne('v',y),arrow(old(z),eq('u','x')),
+        arrow(eq('u','x'),old(z))))
+    if name == 'second':
+        parallel = quantify(xs('uij')+[('p',pred)],arity(ne('u','i'),ne('u','j'),ne('i','j'),
+            app('p',m(m('u','i'),m('u','j'))),app('p',m('i','j'))))
+        decide = quantify(xs('ij')+[('T',UNIVERSE)],
+            arity(arrow(eq('i','j'),'T'),arrow(ne('i','j'),'T'),'T'))
+        return telescope(geometry+[('parallel',parallel),again,('decide',decide)],second)
+    if name == 'test':
+        refl = quantify([('i','X'),('T',UNIVERSE)],arrow(arrow(orbit('i','i'),'T'),'T'))
+        read = quantify([('i','X'),('T',UNIVERSE)],
+            arity(arrow(old('i'),'T'),arrow(out('i'),'T'),'T'))
+        # Run each word from x, checking success at the actual position
+        # before every attempt, including each return. Only the initial
+        # command of the stopped branch may refuse.
+        def branch(word,readings,answer,stopped=False):
+            state = 'x'
+            attempts = []
+            for index,command in enumerate(word):
+                check = eq if stopped and index == 0 else ne
+                attempts.append(check(command,state))
+                state = m(command,state)
+            return arity(*readings,answer,*attempts,eq(state,'x'),'R')
+        return telescope(world+[undo,fixed,again,('refl',refl),('first',first),('second',second),
+            ('read',read)]+xs('uvx')+[('ou',out('u'))]+inputs+[('R',UNIVERSE),
+            ('direct',branch('uu',[old(y)],match)),
+            ('stopped',branch('uvv',[out(y),old(z)],match,stopped=True)),
+            ('miss',branch('uvvu',[out(y),out(z)],neg(match)))],'R')
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    **{'access_'+name: (lambda lemma=name: expected_access(lemma))
+       for name in ('term','blind','pulse','layer')},
+    **{'risk_'+name: (lambda lemma=name: expected_risk(lemma))
+       for name in ('partner','first','second','test')},
     **{'safe_'+name: (lambda lemma=name: expected_safe_learning(lemma))
        for name in ('return','test','persists','terminal','branch','necessary','shift','reflect','signal','flat')},
     **{'private_'+name: (lambda lemma=name: expected_private(lemma))
@@ -1757,6 +1903,22 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('AccessRisk.vr','pi-id','access_pulse',None,
+     'closed(u,m(u,x),inside,h)','closed(m(u,x),u,h,inside)'),
+    ('AccessRisk.vr','pi-id','access_layer',None,
+     'eq(|a:X| S(m(u,a)),undo(i','eq(|a:X| S(m(a,u)),undo(i'),
+    ('AccessRisk.vr','pi-id','access_term',None,
+     'right(|s:X| q(m(c,s))','right(|s:X| q(m(s,c))'),
+    ('AccessRisk.vr','pi-id','access_blind',None,
+     'inj(l,s,|p:fn(X)->Type|','inj(s,l,|p:fn(X)->Type|'),
+    ('AccessRisk.vr','pi-id','risk_partner',None,
+     'swap(u,m(u,a),S,hit)','swap(m(u,a),u,S,hit)'),
+    ('AccessRisk.vr','pi-id','risk_first',None,
+     'pair,ok(S(m(u,x)))','pair,ok(S(m(x,u)))'),
+    ('AccessRisk.vr','pi-id','risk_second',None,
+     'parallel(v,u,m(u,x),S,vu,vy,again(u,x,ux)','parallel(v,u,m(u,x),S,vu,vy,ux'),
+    ('AccessRisk.vr','pi-id','risk_test',None,
+     'undo(u,x,p,undo(v,m(u,x),|s:X| p(m(u,s)),k))','undo(u,x,p,k)'),
     ('PrivateObservation.vr','pi-id','safe_signal',None,
      'connect(u,x,old)','connect(u,i,old)'),
     ('PrivateObservation.vr','pi-id','safe_flat',None,
