@@ -1,0 +1,308 @@
+// A history terminating at x is built by prepending an actual edge.
+// The recorded cost c of i -> j updates the reading by read(i) + c.
+// The fold recovers the final reading, so every cycle has zero balance
+// by left cancellation. Costs can be signed and the states need no sum.
+public theorem selection_balance(
+    X:Type,D:Type,edge:fn(X,X,D)->Type,add:fn(D,D)->D,zero:D,
+    unit:fn<a:meta D,p:meta fn(D)->Type>(p(add(a,zero)))->p(a),
+    assoc:fn<a:meta D,b:meta D,c:meta D,p:meta fn(D)->Type>(
+        p(add(a,add(b,c))))->p(add(add(a,b),c)),
+    cancel:fn<a:meta D,b:meta D,c:meta D>(
+        fn<p:meta fn(D)->Type>(p(add(a,b)))->p(add(a,c)))->
+        fn<p:meta fn(D)->Type>(p(b))->p(c),
+    read:fn(X)->D,
+    advance:fn<i:meta X,j:meta X,c:meta D,p:meta fn(D)->Type>(
+        edge(i,j,c),p(add(read(i),c)))->p(read(j)),
+    x:X,w:D,cycle:fn<m:meta fn(X,D)->Type(1)>(m(x,zero),
+        fn<i:meta X,j:meta X,c:meta D,t:meta D>(edge(i,j,c),m(j,t))->m(i,add(c,t)))->m(x,w),
+    test:fn(D)->Type,h:test(w)):test(zero)
+proof = cancel(read(x),w,zero,|p:fn(D)->Type| |start:p(add(read(x),w))|
+    unit(read(x),|z:D| forall k:p(z). p(add(read(x),zero)),
+        |k:p(add(read(x),zero))| k)(
+        cycle(|i:X| |t:D| forall q:fn(D)->Type. forall k:q(add(read(i),t)). q(read(x)),
+            unit(read(x)),|i:X| |j:X| |c:D| |t:D| |link:edge(i,j,c)|
+            |ih:fn<q:meta fn(D)->Type>(q(add(read(j),t)))->q(read(x))|
+            |q:fn(D)->Type| |k:q(add(read(i),add(c,t)))|
+                ih(q,advance(i,j,c,|z:D| q(add(z,t)),link,assoc(read(i),c,t,q,k))),
+            p,start)),test,h);
+
+// Supply the preceding balance law at x. A reserve v can increase by
+// at most the edge cost. Fold this bound along an arbitrary return y -> x.
+// Prepend the tested edge to that very return to obtain zero total cost.
+// Cancelling the return cost in the order forces equality on x -> y.
+public theorem selection_reserve(
+    X:Type,D:Type,edge:fn(X,X,D)->Type,add:fn(D,D)->D,zero:D,
+    unit:fn<a:meta D,p:meta fn(D)->Type>(p(add(a,zero)))->p(a),
+    assoc:fn<a:meta D,b:meta D,c:meta D,p:meta fn(D)->Type>(
+        p(add(a,add(b,c))))->p(add(add(a,b),c)),
+    le:fn(D,D)->Type,
+    trans:fn<a:meta D,b:meta D,c:meta D>(le(a,b),le(b,c))->le(a,c),
+    mono:fn<a:meta D,b:meta D,c:meta D>(le(a,b))->le(add(a,c),add(b,c)),
+    cancel:fn<a:meta D,b:meta D,c:meta D>(le(add(a,c),add(b,c)))->le(a,b),
+    antisym:fn<a:meta D,b:meta D>(le(a,b),le(b,a))->Path<D>(a,b),
+    v:fn(X)->D,local:fn<i:meta X,j:meta X,c:meta D>(edge(i,j,c))->le(v(j),add(v(i),c)),
+    x:X,y:X,d:D,r:D,link:edge(x,y,d),base:le(v(x),add(v(x),zero)),
+    back:fn<m:meta fn(X,D)->Type(1)>(m(x,zero),
+        fn<i:meta X,j:meta X,c:meta D,t:meta D>(edge(i,j,c),m(j,t))->m(i,add(c,t)))->m(y,r),
+    balance:fn<w:meta D>(fn<m:meta fn(X,D)->Type(1)>(m(x,zero),
+        fn<i:meta X,j:meta X,c:meta D,t:meta D>(edge(i,j,c),m(j,t))->m(i,add(c,t)))->m(x,w))->
+        fn<p:meta fn(D)->Type>(p(w))->p(zero)):
+    v(y)==add(v(x),d)
+proof = antisym(v(y),add(v(x),d),local(x,y,d,link),
+    cancel(add(v(x),d),v(y),r,
+        assoc(v(x),d,r,|z:D| le(z,add(v(y),r)),
+            balance(add(d,r),|m:fn(X,D)->Type(1)| |seed:m(x,zero)|
+                |step:fn<i:meta X,j:meta X,c:meta D,t:meta D>(
+                    edge(i,j,c),m(j,t))->m(i,add(c,t))|
+                    step(x,y,d,r,link,back(m,seed,step)),
+                |z:D| forall k:le(add(v(x),z),add(v(y),r)). le(add(v(x),add(d,r)),add(v(y),r)),
+                |k:le(add(v(x),add(d,r)),add(v(y),r))| k)(
+            unit(v(x),|z:D| forall k:le(z,add(v(y),r)). le(add(v(x),zero),add(v(y),r)),
+                |k:le(add(v(x),zero),add(v(y),r))| k)(
+            back(|i:X| |t:D| forall ans:Type. forall cont:fn(le(v(x),add(v(i),t)))->ans. ans,
+                |ans:Type| |cont:fn(le(v(x),add(v(x),zero)))->ans| cont(base),
+                |i:X| |j:X| |c:D| |t:D| |e:edge(i,j,c)|
+                |ih:fn<ans:meta Type>(fn(le(v(x),add(v(j),t)))->ans)->ans|
+                |ans:Type| |cont:fn(le(v(x),add(v(i),add(c,t))))->ans|
+                ih(ans,|prev:le(v(x),add(v(j),t))|
+                    cont(assoc(v(i),c,t,|z:D| forall k:le(v(x),z). le(v(x),add(v(i),add(c,t))),
+                        |k:le(v(x),add(v(i),add(c,t)))| k)(
+                        trans(v(x),add(v(j),t),add(add(v(i),c),t),prev,
+                            mono(v(j),add(v(i),c),t,local(i,j,c,e)))))),
+                le(v(x),add(v(y),r)),|end:le(v(x),add(v(y),r))| end))))));
+
+// A rotation of preparations pulls each test back to a rerouted program
+// in common units. Codes identify exactly the preparations agreeing on
+// every test. A representative per code lets us construct the induced
+// update. A right inverse for the rerouting and cancellation of units
+// make this update injective, even if hidden states are not recoverable.
+public theorem selection_action(
+    X:Type,P:Type,V:Type,C:Type,read:fn(P,X)->V,code:fn(X)->C,rep:fn(C)->X,
+    section:fn<c:meta C,p:meta fn(C)->Type>(p(code(rep(c))))->p(c),
+    sound:fn<x:meta X,y:meta X,t:meta P,p:meta fn(V)->Type>(
+        Path<C>(code(x),code(y)),p(read(t,x)))->p(read(t,y)),
+    complete:fn<x:meta X,y:meta X>(
+        fn<t:meta P,p:meta fn(V)->Type>(p(read(t,x)))->p(read(t,y)))->Path<C>(code(x),code(y)),
+    turn:fn(X)->X,route:fn(P)->P,preimage:fn(P)->P,scale:fn(V)->V,
+    inverse:fn<t:meta P,p:meta fn(P)->Type>(p(route(preimage(t))))->p(t),
+    cancel:fn<a:meta V,b:meta V>(
+        fn<p:meta fn(V)->Type>(p(scale(a)))->p(scale(b)))->
+        fn<p:meta fn(V)->Type>(p(a))->p(b),
+    observe:fn<x:meta X,t:meta P,p:meta fn(V)->Type>(
+        p(read(t,turn(x))))->p(scale(read(route(t),x))),
+    R:Type,emit:fn<update:meta fn(C)->C>(
+        fn<x:meta X,c:meta C>(Path<C>(code(x),c))->Path<C>(code(turn(x)),update(c)),
+        fn<c:meta C,d:meta C>(Path<C>(update(c),update(d)))->Path<C>(c,d))->R):R
+proof = emit(|c:C| code(turn(rep(c))),
+    |x:X| |c:C| |same:Path<C>(code(x),c)|
+    complete(turn(x),turn(rep(c)),|t:P| |p:fn(V)->Type| |h:p(read(t,turn(x)))|
+        observe(rep(c),t,|v:V| forall k:p(v). p(read(t,turn(rep(c)))),
+            |k:p(read(t,turn(rep(c))))| k)(
+            sound(x,rep(c),route(t),|v:V| p(scale(v)),
+                section(c,|z:C| forall k:Path<C>(code(x),z). code(x)==code(rep(c)),
+                    |k:Path<C>(code(x),code(rep(c)))| k)(same),
+                observe(x,t,p,h)))),
+    |c:C| |d:C| |same:Path<C>(code(turn(rep(c))),code(turn(rep(d))))|
+    section(c,|z:C| z==d,section(d,|z:C| code(rep(c))==z,
+        complete(rep(c),rep(d),|t:P| |p:fn(V)->Type|
+            inverse(t,|s:P| forall h:p(read(s,rep(c))). p(read(s,rep(d))),
+                cancel(read(route(preimage(t)),rep(c)),read(route(preimage(t)),rep(d)),
+                    |q:fn(V)->Type| |h:q(scale(read(route(preimage(t)),rep(c))))|
+                    observe(rep(d),preimage(t),q,
+                        sound(turn(rep(c)),turn(rep(d)),preimage(t),q,same,
+                            observe(rep(c),preimage(t),|v:V| forall k:q(v). q(read(preimage(t),turn(rep(c)))),
+                                |k:q(read(preimage(t),turn(rep(c))))| k)(h))),p))))));
+
+// Compare blocks of readings only against one reference e. For natural
+// squared readings, use u(e) copies of x and u(x) copies of e. Both weak
+// comparisons hold for u, hence also for v. The cross product identity
+// includes zero readings. A ratio of units requires a nonzero reference.
+public theorem selection_anchor(
+    X:Type,D:Type,u:fn(X)->D,v:fn(X)->D,e:X,mul:fn(D,D)->D,le:fn(D,D)->Type,
+    swap:fn<a:meta D,b:meta D,p:meta fn(D)->Type>(p(mul(a,b)))->p(mul(b,a)),
+    refl:fn<a:meta D,T:meta Type>(fn(le(a,a))->T)->T,
+    antisym:fn<a:meta D,b:meta D,p:meta fn(D)->Type>(le(a,b),le(b,a),p(a))->p(b),
+    below:fn<x:meta X,i:meta D,j:meta D>(
+        le(mul(i,u(x)),mul(j,u(e))))->le(mul(i,v(x)),mul(j,v(e))),
+    above:fn<x:meta X,i:meta D,j:meta D>(
+        le(mul(j,u(e)),mul(i,u(x))))->le(mul(j,v(e)),mul(i,v(x))),
+    x:X,test:fn(D)->Type,h:test(mul(v(e),u(x)))):test(mul(u(e),v(x)))
+proof = refl(mul(u(e),u(x)),test(mul(u(e),v(x))),|tie:le(mul(u(e),u(x)),mul(u(e),u(x)))|
+    antisym(mul(u(x),v(e)),mul(u(e),v(x)),test,
+        above(x,u(e),u(x),swap(u(e),u(x),|z:D| le(z,mul(u(e),u(x))),tie)),
+        below(x,u(e),u(x),swap(u(e),u(x),|z:D| le(mul(u(e),u(x)),z),tie)),
+        swap(v(e),u(x),test,h)));
+
+// u and v are squared readings of the same public programs.
+// Agreement in units a and b is needed at x, y and their ordered join.
+// Polarization gives twice the mixed response, then the squared
+// separation. The proof uses distributivity, without division by two.
+public theorem selection_polar(
+    X:Type,D:Type,u:fn(X)->D,v:fn(X)->D,join:fn(X,X)->X,
+    mul:fn(D,D)->D,add:fn(D,D)->D,sub:fn(D,D)->D,a:D,b:D,
+    plus:fn<k:meta D,r:meta D,s:meta D,p:meta fn(D)->Type>(
+        p(mul(k,add(r,s))))->p(add(mul(k,r),mul(k,s))),
+    minus:fn<k:meta D,r:meta D,s:meta D,p:meta fn(D)->Type>(
+        p(mul(k,sub(r,s))))->p(sub(mul(k,r),mul(k,s))),
+    agree:fn<z:meta X,p:meta fn(D)->Type>(p(mul(a,u(z))))->p(mul(b,v(z))),
+    x:X,y:X,R:Type,emit:fn(
+        fn<p:meta fn(D)->Type>(p(mul(a,sub(u(join(x,y)),add(u(x),u(y))))))->
+            p(mul(b,sub(v(join(x,y)),add(v(x),v(y))))),
+        fn<p:meta fn(D)->Type>(p(mul(a,sub(add(u(x),u(y)),sub(u(join(x,y)),add(u(x),u(y)))))))->
+            p(mul(b,sub(add(v(x),v(y)),sub(v(join(x,y)),add(v(x),v(y)))))))->R):R
+proof = (|combine:fn<op:meta fn(D,D)->D,r:meta D,s:meta D,t:meta D,w:meta D>(
+        fn<k:meta D,i:meta D,j:meta D,p:meta fn(D)->Type>(
+            p(mul(k,op(i,j))))->p(op(mul(k,i),mul(k,j))),
+        fn<p:meta fn(D)->Type>(p(mul(a,r)))->p(mul(b,t)),
+        fn<p:meta fn(D)->Type>(p(mul(a,s)))->p(mul(b,w)))->
+        fn<p:meta fn(D)->Type>(p(mul(a,op(r,s))))->p(mul(b,op(t,w)))|
+    (|sum:fn<p:meta fn(D)->Type>(p(mul(a,add(u(x),u(y)))))->p(mul(b,add(v(x),v(y))))|
+    (|mixed:fn<p:meta fn(D)->Type>(p(mul(a,sub(u(join(x,y)),add(u(x),u(y))))))->
+            p(mul(b,sub(v(join(x,y)),add(v(x),v(y)))))|
+        emit(mixed,combine(sub,add(u(x),u(y)),sub(u(join(x,y)),add(u(x),u(y))),
+            add(v(x),v(y)),sub(v(join(x,y)),add(v(x),v(y))),minus,sum,mixed)))(
+        combine(sub,u(join(x,y)),add(u(x),u(y)),v(join(x,y)),add(v(x),v(y)),
+            minus,agree(join(x,y)),sum)))(
+        combine(add,u(x),u(y),v(x),v(y),plus,agree(x),agree(y))))(
+    |op:fn(D,D)->D| |r:D| |s:D| |t:D| |w:D|
+    |distribute:fn<k:meta D,i:meta D,j:meta D,p:meta fn(D)->Type>(
+        p(mul(k,op(i,j))))->p(op(mul(k,i),mul(k,j)))|
+    |first:fn<p:meta fn(D)->Type>(p(mul(a,r)))->p(mul(b,t))|
+    |second:fn<p:meta fn(D)->Type>(p(mul(a,s)))->p(mul(b,w))|
+    |p:fn(D)->Type| |h:p(mul(a,op(r,s)))|
+    distribute(b,t,w,|z:D| forall k:p(z). p(mul(b,op(t,w))),
+        |k:p(mul(b,op(t,w)))| k)(
+            second(|z:D| p(op(mul(b,t),z)),
+                first(|z:D| p(op(z,mul(a,s))),distribute(a,r,s,p,h)))));
+
+// Select an arbitrary axis i. Its projection is a linear test, and
+// multiplication by its self-pairing detects zero. The two constructors
+// accumulate a coefficient only for i. In the orthogonal case other(j)
+// means j differs from i. A relation invisible to the selected test
+// must have zero total coefficient there. Vary i for independence.
+public theorem selection_axis(
+    X:Type,I:Type,D:Type,axis:fn(I)->X,origin:X,join:fn(X,X)->X,scale:fn(D,X)->X,
+    dot:fn(X,X)->D,zero:D,add:fn(D,D)->D,mul:fn(D,D)->D,
+    unit:fn<a:meta D,p:meta fn(D)->Type>(p(add(a,zero)))->p(a),
+    vanish:fn<a:meta D,p:meta fn(D)->Type>(p(mul(a,zero)))->p(zero),
+    base:fn<t:meta X,p:meta fn(D)->Type>(p(dot(origin,t)))->p(zero),
+    extend:fn<x:meta X,a:meta D,b:meta X,t:meta X,p:meta fn(D)->Type>(
+        p(dot(join(x,scale(a,b)),t)))->p(add(dot(x,t),mul(a,dot(b,t)))),
+    start:fn<a:meta D,p:meta fn(D)->Type>(p(zero))->p(mul(zero,a)),
+    collect:fn<a:meta D,b:meta D,c:meta D,p:meta fn(D)->Type>(
+        p(add(mul(a,c),mul(b,c))))->p(mul(add(a,b),c)),
+    i:I,other:fn(I)->Type,
+    orth:fn<j:meta I,p:meta fn(D)->Type>(other(j),p(dot(axis(j),axis(i))))->p(zero),
+    detect:fn<a:meta D>(
+        fn<p:meta fn(D)->Type>(p(mul(a,dot(axis(i),axis(i)))))->p(zero))->Path<D>(a,zero),
+    w:X,c:D,
+    combination:fn<m:meta fn(X,D)->Type(1)>(m(origin,zero),
+        fn<x:meta X,r:meta D,a:meta D>(m(x,r))->m(join(x,scale(a,axis(i))),add(r,a)),
+        fn<x:meta X,r:meta D,a:meta D,j:meta I>(other(j),m(x,r))->m(join(x,scale(a,axis(j))),r))->m(w,c),
+    silent:fn<p:meta fn(D)->Type>(p(dot(w,axis(i))))->p(zero)):c==zero
+proof = detect(c,|q:fn(D)->Type|
+    combination(|x:X| |r:D| forall p:fn(D)->Type. forall h:p(dot(x,axis(i))).
+            p(mul(r,dot(axis(i),axis(i)))),
+        |p:fn(D)->Type| |h:p(dot(origin,axis(i)))|
+            start(dot(axis(i),axis(i)),p,base(axis(i),p,h)),
+        |x:X| |r:D| |a:D|
+        |ih:fn<p:meta fn(D)->Type>(p(dot(x,axis(i))))->p(mul(r,dot(axis(i),axis(i))))|
+        |p:fn(D)->Type| |h:p(dot(join(x,scale(a,axis(i))),axis(i)))|
+            collect(r,a,dot(axis(i),axis(i)),p,
+                ih(|z:D| p(add(z,mul(a,dot(axis(i),axis(i))))),extend(x,a,axis(i),axis(i),p,h))),
+        |x:X| |r:D| |a:D| |j:I| |different:other(j)|
+        |ih:fn<p:meta fn(D)->Type>(p(dot(x,axis(i))))->p(mul(r,dot(axis(i),axis(i))))|
+        |p:fn(D)->Type| |h:p(dot(join(x,scale(a,axis(j))),axis(i)))|
+            ih(p,unit(dot(x,axis(i)),p,vanish(a,|z:D| p(add(dot(x,axis(i)),z)),
+                orth(j,|z:D| p(add(dot(x,axis(i)),mul(a,z))),different,extend(x,a,axis(j),axis(i),p,h))))),
+        |z:D| forall h:q(z). q(zero),silent(q)));
+
+// Completeness is a separate test. Suppose a multiple of a candidate
+// y is represented on all probes by an executable combination of axes.
+// If y is orthogonal to the entire family and multiplication by k
+// detects zero, its self-pairing vanishes. There is no dimension in
+// either fold, and no assumption of division or unique representatives.
+public theorem selection_complete(
+    X:Type,I:Type,D:Type,axis:fn(I)->X,origin:X,join:fn(X,X)->X,scale:fn(D,X)->X,
+    dot:fn(X,X)->D,zero:D,add:fn(D,D)->D,mul:fn(D,D)->D,
+    unit:fn<a:meta D,p:meta fn(D)->Type>(p(add(a,zero)))->p(a),
+    vanish:fn<a:meta D,p:meta fn(D)->Type>(p(mul(a,zero)))->p(zero),
+    base:fn<t:meta X,p:meta fn(D)->Type>(p(dot(origin,t)))->p(zero),
+    extend:fn<x:meta X,a:meta D,b:meta X,t:meta X,p:meta fn(D)->Type>(
+        p(dot(join(x,scale(a,b)),t)))->p(add(dot(x,t),mul(a,dot(b,t)))),
+    y:X,w:X,k:D,
+    detect:fn<a:meta D>(fn<p:meta fn(D)->Type>(p(mul(k,a)))->p(zero))->Path<D>(a,zero),
+    orth:fn<j:meta I,p:meta fn(D)->Type>(p(dot(axis(j),y)))->p(zero),
+    represents:fn<t:meta X,p:meta fn(D)->Type>(p(mul(k,dot(y,t))))->p(dot(w,t)),
+    combination:fn<m:meta fn(X)->Type(1)>(m(origin),
+        fn<x:meta X,a:meta D,j:meta I>(m(x))->m(join(x,scale(a,axis(j)))))->m(w)):
+    dot(y,y)==zero
+proof = detect(dot(y,y),|q:fn(D)->Type| |input:q(mul(k,dot(y,y)))|
+    combination(|x:X| forall p:fn(D)->Type. forall h:p(dot(x,y)). p(zero),
+        base(y),|x:X| |a:D| |j:I|
+        |ih:fn<p:meta fn(D)->Type>(p(dot(x,y)))->p(zero)|
+        |p:fn(D)->Type| |h:p(dot(join(x,scale(a,axis(j))),y))|
+            ih(p,unit(dot(x,y),p,vanish(a,|z:D| p(add(dot(x,y),z)),
+                orth(j,|z:D| p(add(dot(x,y),mul(a,z))),extend(x,a,axis(j),y,p,h))))),
+        q,represents(y,q,input)));
+
+// Write B(a,b,c,t) = k(f(a,b),f(c,t)) for a turn f and pairing k.
+// Perpendicularity is symmetric and closed under sums in the first
+// slot. For a fixed t, expand B(a+c,b,a+c,t) in both slots. Its two
+// diagonal terms and the whole expression vanish by preservation.
+// Skew symmetry then identifies B(a,b,c,t) with B(b,c,a,t).
+// Apply this twice inside Jacobi. The scalar law three excludes
+// nonzero elements killed by multiplication by three.
+public theorem selection_four(
+    X:Type,D:Type,k:fn(X,X)->D,f:fn(X,X)->X,join:fn(X,X)->X,perp:fn(X,X)->Type,
+    zero:D,add:fn(D,D)->D,
+    mirror:fn<a:meta X,b:meta X>(perp(a,b))->perp(b,a),
+    together:fn<a:meta X,c:meta X,b:meta X>(perp(a,b),perp(c,b))->perp(join(a,c),b),
+    left:fn<a:meta X,c:meta X,b:meta X,d:meta X,p:meta fn(D)->Type>(
+        p(add(k(f(a,b),d),k(f(c,b),d))))->p(k(f(join(a,c),b),d)),
+    right:fn<a:meta X,c:meta X,b:meta X,d:meta X,p:meta fn(D)->Type>(
+        p(add(k(d,f(a,b)),k(d,f(c,b)))))->p(k(d,f(join(a,c),b))),
+    skew:fn<a:meta X,b:meta X,d:meta X,p:meta fn(D)->Type>(
+        p(zero))->p(add(k(f(a,b),d),k(f(b,a),d))),
+    preserve:fn<a:meta X,b:meta X,d:meta X>(perp(a,b),perp(a,d),perp(b,d))->
+        fn<p:meta fn(D)->Type>(p(k(f(a,b),f(a,d))))->p(zero),
+    unitL:fn<a:meta D,p:meta fn(D)->Type>(p(a))->p(add(zero,a)),
+    unitR:fn<a:meta D,p:meta fn(D)->Type>(p(a))->p(add(a,zero)),
+    cancel:fn<u:meta D,v:meta D,w:meta D>(
+        fn<p:meta fn(D)->Type>(p(add(u,v)))->p(add(w,v)))->
+        fn<p:meta fn(D)->Type>(p(u))->p(w),
+    three:fn<u:meta D>(fn<p:meta fn(D)->Type>(p(add(add(u,u),u)))->p(zero))->Path<D>(u,zero),
+    x:X,y:X,z:X,t:X,xy:perp(x,y),xz:perp(x,z),yz:perp(y,z),xt:perp(x,t),yt:perp(y,t),zt:perp(z,t),
+    jacobi:fn<p:meta fn(D)->Type>(
+        p(add(add(k(f(x,y),f(z,t)),k(f(y,z),f(x,t))),k(f(z,x),f(y,t)))))->p(zero)):
+    k(f(x,y),f(z,t))==zero
+proof = (|pad:fn<u:meta D,v:meta D,w:meta D,s:meta D>(
+        fn<p:meta fn(D)->Type>(p(u))->p(zero),fn<p:meta fn(D)->Type>(p(s))->p(zero))->
+        fn<p:meta fn(D)->Type>(p(add(v,w)))->p(add(add(u,v),add(w,s)))|
+    (|mix:fn<a:meta X,b:meta X,c:meta X>(
+        perp(a,b),perp(c,b),perp(a,t),perp(c,t),perp(b,t))->
+        fn<p:meta fn(D)->Type>(p(k(f(a,b),f(c,t))))->p(k(f(b,c),f(a,t)))|
+    three(k(f(x,y),f(z,t)),|p:fn(D)->Type|
+        |h:p(add(add(k(f(x,y),f(z,t)),k(f(x,y),f(z,t))),k(f(x,y),f(z,t))))|
+        jacobi(p,
+            mix(y,z,x,yz,xz,yt,xt,zt,|v:D| p(add(add(k(f(x,y),f(z,t)),k(f(y,z),f(x,t))),v)),
+                mix(x,y,z,xy,mirror(y,z,yz),xt,zt,yt,|v:D| p(add(add(k(f(x,y),f(z,t)),v),v)),h)))))(
+    |a:X| |b:X| |c:X| |ab:perp(a,b)| |cb:perp(c,b)| |at:perp(a,t)| |ct:perp(c,t)| |bt:perp(b,t)|
+    cancel(k(f(a,b),f(c,t)),k(f(c,b),f(a,t)),k(f(b,c),f(a,t)),
+        |p:fn(D)->Type| |h:p(add(k(f(a,b),f(c,t)),k(f(c,b),f(a,t))))|
+        skew(b,c,f(a,t),p,
+            preserve(join(a,c),b,t,together(a,c,b,ab,cb),together(a,c,t,at,ct),bt,p,
+            left(a,c,b,f(join(a,c),t),p,
+            right(a,c,t,f(c,b),|d:D| p(add(k(f(a,b),f(join(a,c),t)),d)),
+            right(a,c,t,f(a,b),|d:D| p(add(d,add(k(f(c,b),f(a,t)),k(f(c,b),f(c,t))))),
+            pad(k(f(a,b),f(a,t)),k(f(a,b),f(c,t)),k(f(c,b),f(a,t)),k(f(c,b),f(c,t)),
+                preserve(a,b,t,ab,at,bt),preserve(c,b,t,cb,ct,bt),p,h)))))))))(
+    |u:D| |v:D| |w:D| |s:D|
+    |first:fn<p:meta fn(D)->Type>(p(u))->p(zero)|
+    |last:fn<p:meta fn(D)->Type>(p(s))->p(zero)|
+    |p:fn(D)->Type| |h:p(add(v,w))|
+    first(|d:D| forall e:p(add(add(d,v),add(w,s))). p(add(add(u,v),add(w,s))),
+        |e:p(add(add(u,v),add(w,s)))| e)(
+        last(|d:D| forall e:p(add(add(zero,v),add(w,d))). p(add(add(zero,v),add(w,s))),
+            |e:p(add(add(zero,v),add(w,s)))| e)(
+            unitR(w,|d:D| p(add(add(zero,v),d)),unitL(v,|d:D| p(add(d,w)),h)))));

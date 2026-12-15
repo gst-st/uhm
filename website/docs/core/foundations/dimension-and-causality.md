@@ -95,6 +95,8 @@ In units where the speed is one, these orders coincide exactly when the range te
 
 Without intermediate writes two branches may cancel. With three labels, even with writes, the first step can transmit only the contrast between zero and one while the second distinguishes two from the other labels. A path exists but the message cannot pass. When writes take time, equality of fronts requires accounting for their cost.
 
+[Repetition and deflection tests](./selection-and-observers) give independent counterexamples for each property, a derivation of the shared three-dimensional case and an exact comparison for two instruments.
+
 ## What could refute the model {#test}
 
 The [held-out history protocol](../../reference/falsifiability#dimension-test) separates a broken response law, a lost observable direction and excess propagation speed. The [proofs and reproducible experiments](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#response-laws-dimension-and-causality) treat these outcomes separately.

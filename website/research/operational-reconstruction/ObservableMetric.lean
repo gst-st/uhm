@@ -1,5 +1,7 @@
 import ActionMeter
 import ResponseOrigin
+import SourceDescent
+import CommonTurn
 import CausalGrowth
 import MathFoundations.Autogeny.ActionObservation
 set_option autoImplicit false
@@ -84,20 +86,22 @@ theorem transfer {l : Lab X A} {r : Lab Y B} (h : Experiment l.read) (k : Experi
 
 open OperationalNetwork.ResponseOrigin
 
+theorem Lab.read_eq (l : Lab X A) :
+    l.read = channel l.system.step (l.system.read ()) l.startAt := by
+  have same (w : List A) (x : X) :
+      run l.system w x = OperationalNetwork.IntrinsicPorts.run l.system.step w x := by
+    induction w generalizing x with
+    | nil => rfl
+    | cons a w ih => exact ih _
+  exact funext fun w => by rw [Lab.read,channel,same]
+
 theorem Lab.sourceCriterion (l : Lab X A) :
     Experiment l.read ↔
       Returns l.system.step (l.system.read ()) l.startAt ∧
       Ordered l.system.step (l.system.read ()) l.startAt ∧
       Closed l.system.step (l.system.read ()) l.startAt ∧
       Storage l.system.step (l.system.read ()) l.startAt := by
-  have same (w : List A) (x : X) :
-      run l.system w x = OperationalNetwork.IntrinsicPorts.run l.system.step w x := by
-    induction w generalizing x with
-    | nil => rfl
-    | cons a w ih => exact ih _
-  have eq : l.read = channel l.system.step (l.system.read ()) l.startAt :=
-    funext fun w => by rw [Lab.read,channel,same]
-  rw [eq]
+  rw [l.read_eq]
   exact experimentIff
 
 /-- Physically execute the short word at the prepared state. The target
@@ -118,6 +122,60 @@ theorem Lab.scale (l : Lab X A) (h : Experiment l.read)
   obtain ⟨v,k,cmp⟩ := h.comparison alphabet full
   exact ⟨v,k,fun n x y => by rw [l.attainsIff,l.attainsIff]; exact cmp n x y⟩
 
+open OperationalNetwork.SourceExchange OperationalNetwork.SourceDescent
+open OperationalNetwork.TurnSelection
+
+def Lab.ready (l : Lab X A) :=
+  Exchange l.system.step (l.system.read ()) l.startAt ∧ Minimum l.read
+
+theorem Lab.prepare (l : Lab X A) (ready : l.ready)
+    (tests : ∀ a, ∃ u, Restored l.read (a :: u)) :
+    Experiment l.read ∧ ∀ w, Restored l.read w → Erases l.read w := by
+  have pair : PairLaw l.read := by
+    rw [l.read_eq]
+    exact exchangeIff.mp ready.1
+  have bound := lowerOfMinimum pair tests ready.2
+  have erase := fun w (e : Restored l.read w) => e.erases pair bound tests
+  refine ⟨⟨pair,bound,?_⟩,erase⟩
+  intro a
+  obtain ⟨u,ok⟩ := tests a
+  exact ⟨u,erase _ ok⟩
+
+/-- Different systems share only the control words. The same reset
+is checked at their respective starts, never at all preparations.
+The five scalar tests then decide exact proportionality and imply
+agreement of the actual Autogeny equivalences on every history. -/
+theorem sameWorld {l : Lab X A} {r : Lab Y A} {T : Turn A}
+    (left : l.ready) (right : r.ready)
+    (reset : ∀ a, ∃ u, Restored l.read (a::u) ∧ Restored r.read (a::u))
+    (joint : Law (pool l.read r.read) T) (ls : Live l.read) (rs : Live r.read)
+    (alphabet : List A) (full : ∀ a, a ∈ alphabet)
+    {x y : List A} (px : 0 < sq (pool l.read r.read) x)
+    (py : 0 < sq (pool l.read r.read) y) (xy : effect (pool l.read r.read) x y = 0) :
+    Five l.read T x y ↔ SameGeometry l.read r.read ∧
+      Growth l.read steps 3 ∧ Growth l.read (ball l.read) 3 ∧
+      Growth r.read steps 3 ∧ Growth r.read (ball r.read) 3 ∧
+      ∀ u v, Equivalent l.system (run l.system u l.startAt) (run l.system v l.startAt) ↔
+        Equivalent r.system (run r.system u r.startAt) (run r.system v r.startAt) := by
+  obtain ⟨h,a⟩ := l.prepare left (fun i => by
+    obtain ⟨u,b,_⟩ := reset i
+    exact ⟨u,b⟩)
+  obtain ⟨k,b⟩ := r.prepare right (fun i => by
+    obtain ⟨u,_,e⟩ := reset i
+    exact ⟨u,e⟩)
+  have undo : ∀ i, ∃ u, Erases l.read (i::u) ∧ Erases r.read (i::u) := by
+    intro i
+    obtain ⟨u,e,f⟩ := reset i
+    exact ⟨u,a _ e,b _ f⟩
+  rw [← jointFive h k undo joint ls rs alphabet full px py xy]
+  constructor
+  · rintro ⟨g,i,j,m,n⟩
+    exact ⟨g,i,j,m,n,fun u v => (l.future u v).trans
+      ((g.futures h k u v).trans (r.future u v).symm)⟩
+  rintro ⟨g,i,j,m,n,_⟩
+  exact ⟨g,i,j,m,n⟩
+
+#print axioms sameWorld
 #print axioms Lab.sourceCriterion
 #print axioms Lab.scale
 #print axioms Lab.faithful

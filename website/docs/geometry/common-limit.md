@@ -31,6 +31,8 @@ At each resolution the common unit can be tested by [cycles of shared probes](..
 
 [Growth dimension](../core/foundations/dimension-and-causality#scale) is preserved by two-way transfers of distinguishable preparations with uniform linear radius bounds and fixed additive slack. Equality of exponents alone cannot guarantee agreement of limiting distances.
 
+[Five measurements](../core/foundations/selection-and-observers#five) decide proportionality of squared distances at one scale under the deflection laws. Passage to the limit still requires control of unit ratios and point identifications across scales.
+
 ## What a return experiment establishes {#returns}
 
 Choose a destination, require a visit there, then measure the earliest return to the source. When the two minimal legs compose, this reads the sum of their first times. If, for every labelled pair, two probes agree on this sum up to vanishing normalized error, and **each probe** has vanishing outward/return bias, their one-way distances converge together whenever the reference converges. A common clock is required throughout.

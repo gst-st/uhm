@@ -13,6 +13,13 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Agreement between observers {#observer-test}
+
+1. Before observing, fix the alphabet, units, initial states, common restoration programs and deflection rule. Test exchange and stopping separately. Restoration at the start alone does not ensure return elsewhere.
+2. Choose the two directions on the pooled instrument. Check preservation of perpendicularity, live deflections and the Jacobi sum on fresh composite actions. Any violation stops this inference of dimension.
+3. Run the [five measurements](../core/foundations/selection-and-observers#five) on one of the channels. Report both contributions separately. Under the stated hypotheses a single reliably nonzero contribution refutes shared geometry.
+4. Fix scale on one live reference and predict distance ratios on new histories. In case of disagreement revisit the source laws and calibration stability. With noise, specify uncertainty intervals in advance. Compatibility with zero leaves exact equality open.
+
 ## Testing dimension and propagation {#dimension-test}
 
 Fix the commands, channel, starting preparation, admissible writes and their prices before measuring. Calibrate the ruler and clock independently of the transmission times being tested.

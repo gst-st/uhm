@@ -39,6 +39,24 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Source selection and common observers
+
+[SourceIndependence](SourceIndependence.lean) drops each source property while keeping the other three, using at most three bijective commands. [SourceExchange](SourceExchange.lean) proves the exact alternative of gap exchange, home restoration and a lower bound. The shear control keeps exchange and restoration at the origin but defeats uniform return. [SourceDescent](SourceDescent.lean) derives the lower bound from a reachable continuation minimum. The search hypothesis in the converses supplies a better continuation or certifies minimality. Mere exclusion of infinite descent gives uniform return even without search.
+
+[TurnSelection](TurnSelection.lean) derives a complete triple and cubic growth from operational tests on a second action. [ActionSpan](ActionSpan.lean) characterizes the full closure under signed addition and realizable root extraction by perpendicular tests. Inversion leaves pairings unchanged and obstructs natural selection of a live oriented deflection by this table alone. [TurnSeven](TurnSeven.lean) checks 2,401 ordered four-axis tests and transfers the obstruction to any realization of six signed rows with a live seventh axis. This is an obstruction to Jacobi for that table.
+
+[CommonTurn](CommonTurn.lean) proves `jointFive` for a shared menu, live instruments with a common eraser and a pooled turn law. A zero of the pooled square transfers additive identities. Five scalar measurements then determine whether all distances agree up to scale. [ObservableMetric](../ObservableMetric.lean) proves `sameWorld` on Autogeny systems with possibly different state types, with synchronized restoration only at the starts. [ObserverRigidity](ObserverRigidity.lean) gives a separate finite comparison criterion without turns or prior agreement of units.
+
+[TurnModel](TurnModel.lean) constructs the executable witness and proves cancellation for two distorted meters. [TurnSweep](../TurnSweep.lean) compares the five probes with 24 held-out positions per matrix pair. Omitting each probe in turn gives 4, 4, 4, 2 and 2 false agreements. This is a control for the fixed menu.
+
+~~~sh
+lake build +CommonTurn +TurnModel +TurnSeven +ActionSpan +SourceDescent +SourceIndependence
+LEAN_ABORT_ON_PANIC=1 lake env lean -DwarningAsError=true ../TurnSweep.lean
+~~~
+
+Native [Verum](SourceSelection.vr) separately checks cycle and reserve balance, action on observable classes, comparison of repeated separate readings, polarization, independence and completeness steps and the mixed four-direction cancellation. The latter uses two linearity rules, perpendicularity closure, skew exchange, cancellation, no three-torsion and the Jacobi test. The full integer descent, turn construction, dimension theorem and five-measurement equivalence are Lean results.
+
+
 ## Response laws, dimension and causality
 
 [ResponseOrigin](ResponseOrigin.lean) proves two source-level equivalences on the reachable orbit. The context-free pair law is equivalent to vanishing ordered third differences. The full response experiment is equivalent to uniform observational returns, preservation of the order of each probe's increments, ternary closure of each increment scale and a nonnegative storage witness. The delayed defect agrees on every history through any prescribed finite horizon. A separate reversible reflection violates order while keeping the other conditions.
@@ -338,6 +356,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)
 - [Cycle observations](../../../docs/networks/cycle-observations.md)
+- [Source selection and common observers](../../../docs/core/foundations/selection-and-observers.md)
 - [Response laws, dimension and causal geometry](../../../docs/core/foundations/dimension-and-causality.md)
 - [Local interactions and a shared geometry](../../../docs/core/foundations/composition-and-geometry.md)
 - [How actions supply clocks and distances](../../../docs/core/foundations/from-action-to-physics.md)

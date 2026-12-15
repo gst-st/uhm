@@ -2197,7 +2197,213 @@ def expected_necessity_growth():
         ('lower',le_d(power('s'),mul('c',at_s))),('upper',le_d(at_hr,mul('d',power(mul('h','r'))))),
         ('R',UNIVERSE),('emit',result)],'R')
 
+def expected_selection_cycle(name):
+    def add(a,b):
+        return app('add',a,b)
+    def eq(a,b):
+        return substitution('D',a,b)
+    values = [(i,'D') for i in 'abc']
+    unit = pi('a','D',eq(add('a','zero'),'a'))
+    assoc = quantify(values,eq(add('a',add('b','c')),add(add('a','b'),'c')))
+    world = [('X',UNIVERSE),('D',UNIVERSE),('edge',arity('X','X','D',UNIVERSE)),
+        ('add',arity('D','D','D')),('zero','D'),('unit',unit),('assoc',assoc)]
+    indices = [('i','X'),('j','X'),('c','D')]
+    link = app('edge','i','j','c')
+    prepend = quantify(indices+[('t','D')],arity(link,app('m','j','t'),
+        app('m','i',add('c','t'))))
+    def path(start,cost):
+        family = arity('X','D',{'Universe':{'Concrete':1}})
+        return pi('m',family,arity(app('m','x','zero'),prepend,app('m',start,cost)))
+    if name == 'balance':
+        cancel = quantify(values,arrow(eq(add('a','b'),add('a','c')),eq('b','c')))
+        advance = quantify(indices+[('p',arrow('D',UNIVERSE))],
+            arity(link,app('p',add(app('read','i'),'c')),app('p',app('read','j'))))
+        return telescope(world+[('cancel',cancel),('read',arrow('X','D')),('advance',advance),
+            ('x','X'),('w','D'),('cycle',path('x','w'))],eq('w','zero'))
+    if name == 'reserve':
+        def v(x):
+            return app('v',x)
+        small = le_d('a','b')
+        large = le_d(add('a','c'),add('b','c'))
+        antisym = quantify(values[:2],arity(small,le_d('b','a'),('id','D','a','b')))
+        local = quantify(indices,arrow(link,le_d(v('j'),add(v('i'),'c'))))
+        balance = pi('w','D',arrow(path('x','w'),eq('w','zero')))
+        return telescope(world+[('le',arity('D','D',UNIVERSE)),('trans',trans_d()),
+            ('mono',quantify(values,arrow(small,large))),('cancel',quantify(values,arrow(large,small))),
+            ('antisym',antisym),('v',arrow('X','D')),('local',local),('x','X'),('y','X'),
+            ('d','D'),('r','D'),('link',app('edge','x','y','d')),
+            ('base',le_d(v('x'),add(v('x'),'zero'))),('back',path('y','r')),('balance',balance)],
+            ('id','D',v('y'),add(v('x'),'d')))
+    raise ValueError(name)
+
+def expected_selection_action():
+    def code(x):
+        return app('code',x)
+    def read(x,t='t'):
+        return app('read',t,x)
+    def same(a,b):
+        return ('id','C',a,b)
+    def scale(a):
+        return app('scale',a)
+    states = [('x','X'),('y','X')]
+    section = pi('c','C',substitution('C',code(app('rep','c')),'c'))
+    equal = same(code('x'),code('y'))
+    sound = quantify(states+[('t','P'),('p',arrow('V',UNIVERSE))],
+        arity(equal,app('p',read('x')),app('p',read('y'))))
+    all_tests = pi('t','P',substitution('V',read('x'),read('y')))
+    complete = quantify(states,arrow(all_tests,equal))
+    inverse = pi('t','P',substitution('P',app('route',app('preimage','t')),'t'))
+    cancel = quantify([('a','V'),('b','V')],arrow(
+        substitution('V',scale('a'),scale('b')),substitution('V','a','b')))
+    observe = quantify([('x','X'),('t','P')],substitution('V',
+        read(app('turn','x')),scale(read('x',app('route','t')))))
+    descend = quantify([('x','X'),('c','C')],arrow(same(code('x'),'c'),
+        same(code(app('turn','x')),app('update','c'))))
+    inject = quantify([('c','C'),('d','C')],arrow(
+        same(app('update','c'),app('update','d')),same('c','d')))
+    emit = pi('update',arrow('C','C'),arity(descend,inject,'R'))
+    return telescope([(t,UNIVERSE) for t in 'XPVC']+[('read',arity('P','X','V')),
+        ('code',arrow('X','C')),('rep',arrow('C','X')),('section',section),('sound',sound),
+        ('complete',complete),('turn',arrow('X','X')),('route',arrow('P','P')),
+        ('preimage',arrow('P','P')),('scale',arrow('V','V')),('inverse',inverse),
+        ('cancel',cancel),('observe',observe),('R',UNIVERSE),('emit',emit)],'R')
+
+def expected_selection_calibration(name):
+    def mul(a,b):
+        return app('mul',a,b)
+    world = [('X',UNIVERSE),('D',UNIVERSE),('u',arrow('X','D')),('v',arrow('X','D'))]
+    operation = arity('D','D','D')
+    if name == 'anchor':
+        values = [('a','D'),('b','D')]
+        swap = quantify(values,substitution('D',mul('a','b'),mul('b','a')))
+        refl = pi('a','D',delivered(le_d('a','a')))
+        antisym = quantify(values+[('p',arrow('D',UNIVERSE))],
+            arity(le_d('a','b'),le_d('b','a'),app('p','a'),app('p','b')))
+        def transfer(reverse):
+            def comparison(f):
+                block = mul('i',app(f,'x'))
+                reference = mul('j',app(f,'e'))
+                return le_d(reference,block) if reverse else le_d(block,reference)
+            return quantify([('x','X'),('i','D'),('j','D')],arrow(comparison('u'),comparison('v')))
+        return telescope(world+[('e','X'),('mul',operation),('le',arity('D','D',UNIVERSE)),
+            ('swap',swap),('refl',refl),('antisym',antisym),('below',transfer(False)),
+            ('above',transfer(True)),('x','X')],substitution('D',
+            mul(app('v','e'),app('u','x')),mul(app('u','e'),app('v','x'))))
+    if name == 'polar':
+        def distribute(op):
+            return quantify([(i,'D') for i in 'krs'],substitution('D',
+                mul('k',app(op,'r','s')),app(op,mul('k','r'),mul('k','s'))))
+        def together(a,b):
+            return substitution('D',mul('a',a),mul('b',b))
+        def singles(f):
+            return app('add',app(f,'x'),app(f,'y'))
+        def mixed(f):
+            return app('sub',app(f,app('join','x','y')),singles(f))
+        def distance(f):
+            return app('sub',singles(f),mixed(f))
+        agree = pi('z','X',together(app('u','z'),app('v','z')))
+        emit = arity(together(mixed('u'),mixed('v')),together(distance('u'),distance('v')),'R')
+        return telescope(world+[('join',arity('X','X','X')),('mul',operation),('add',operation),
+            ('sub',operation),('a','D'),('b','D'),('plus',distribute('add')),('minus',distribute('sub')),
+            ('agree',agree),('x','X'),('y','X'),('R',UNIVERSE),('emit',emit)],'R')
+    raise ValueError(name)
+
+def expected_selection_axes(name):
+    def dot(x,t):
+        return app('dot',x,t)
+    def axis(i):
+        return app('axis',i)
+    def add(a,b):
+        return app('add',a,b)
+    def mul(a,b):
+        return app('mul',a,b)
+    def eq(a,b):
+        return substitution('D',a,b)
+    def zero(a):
+        return ('id','D',a,'zero')
+    def term(b):
+        return app('join','x',app('scale','a',b))
+    extend = quantify([('x','X'),('a','D'),('b','X'),('t','X')],
+        eq(dot(term('b'),'t'),add(dot('x','t'),mul('a',dot('b','t')))))
+    world = [(t,UNIVERSE) for t in 'XID']+[('axis',arrow('I','X')),('origin','X'),
+        ('join',arity('X','X','X')),('scale',arity('D','X','X')),('dot',arity('X','X','D')),
+        ('zero','D'),('add',arity('D','D','D')),('mul',arity('D','D','D')),
+        ('unit',pi('a','D',eq(add('a','zero'),'a'))),('vanish',pi('a','D',eq(mul('a','zero'),'zero'))),
+        ('base',pi('t','X',eq(dot('origin','t'),'zero'))),('extend',extend)]
+    big = {'Universe':{'Concrete':1}}
+    if name == 'axis':
+        start = pi('a','D',eq('zero',mul('zero','a')))
+        collect = quantify([(i,'D') for i in 'abc'],eq(add(mul('a','c'),mul('b','c')),
+            mul(add('a','b'),'c')))
+        orth = quantify([('j','I'),('p',arrow('D',UNIVERSE))],
+            arity(app('other','j'),app('p',dot(axis('j'),axis('i'))),app('p','zero')))
+        detect = pi('a','D',arrow(eq(mul('a',dot(axis('i'),axis('i'))),'zero'),zero('a')))
+        indices = [('x','X'),('r','D'),('a','D')]
+        selected = quantify(indices,arrow(app('m','x','r'),app('m',term(axis('i')),add('r','a'))))
+        other = quantify(indices+[('j','I')],arity(app('other','j'),app('m','x','r'),
+            app('m',term(axis('j')),'r')))
+        combination = pi('m',arity('X','D',big),arity(app('m','origin','zero'),selected,other,
+            app('m','w','c')))
+        return telescope(world+[('start',start),('collect',collect),('i','I'),('other',arrow('I',UNIVERSE)),
+            ('orth',orth),('detect',detect),('w','X'),('c','D'),('combination',combination),
+            ('silent',eq(dot('w',axis('i')),'zero'))],zero('c'))
+    if name == 'complete':
+        detect = pi('a','D',arrow(eq(mul('k','a'),'zero'),zero('a')))
+        orth = pi('j','I',eq(dot(axis('j'),'y'),'zero'))
+        represents = pi('t','X',eq(mul('k',dot('y','t')),dot('w','t')))
+        step = quantify([('x','X'),('a','D'),('j','I')],arrow(app('m','x'),app('m',term(axis('j')))))
+        combination = pi('m',arrow('X',big),arity(app('m','origin'),step,app('m','w')))
+        return telescope(world+[('y','X'),('w','X'),('k','D'),('detect',detect),('orth',orth),
+            ('represents',represents),('combination',combination)],zero(dot('y','y')))
+    raise ValueError(name)
+
+def expected_selection_four():
+    def turn(a,b):
+        return app('f',a,b)
+    def pair(a,b):
+        return app('k',a,b)
+    def mixed(a,b,c,t):
+        return pair(turn(a,b),turn(c,t))
+    def perp(a,b):
+        return app('perp',a,b)
+    def add(a,b):
+        return app('add',a,b)
+    def eq(a,b):
+        return substitution('D',a,b)
+    def inputs(names):
+        return [(i,'X') for i in names]
+    joined = app('join','a','c')
+    mirror = quantify(inputs('ab'),arrow(perp('a','b'),perp('b','a')))
+    together = quantify(inputs('acb'),arity(perp('a','b'),perp('c','b'),perp(joined,'b')))
+    def expand(first):
+        def field(x):
+            value = turn(x,'b')
+            return pair(value,'d') if first else pair('d',value)
+        return quantify(inputs('acbd'),eq(add(field('a'),field('c')),field(joined)))
+    skew = quantify(inputs('abd'),eq('zero',add(pair(turn('a','b'),'d'),pair(turn('b','a'),'d'))))
+    preserve = quantify(inputs('abd'),arity(perp('a','b'),perp('a','d'),perp('b','d'),
+        eq(mixed('a','b','a','d'),'zero')))
+    cancel = quantify([(i,'D') for i in 'uvw'],arrow(eq(add('u','v'),add('w','v')),eq('u','w')))
+    three = pi('u','D',arrow(eq(add(add('u','u'),'u'),'zero'),('id','D','u','zero')))
+    orthogonal = [(ij,perp(*ij)) for ij in ('xy','xz','yz','xt','yt','zt')]
+    a,b,c = [mixed(*quad) for quad in ('xyzt','yzxt','zxyt')]
+    return telescope([('X',UNIVERSE),('D',UNIVERSE),('k',arity('X','X','D')),
+        ('f',arity('X','X','X')),('join',arity('X','X','X')),('perp',arity('X','X',UNIVERSE)),
+        ('zero','D'),('add',arity('D','D','D')),('mirror',mirror),('together',together),
+        ('left',expand(True)),('right',expand(False)),('skew',skew),('preserve',preserve),
+        ('unitL',pi('a','D',eq('a',add('zero','a')))),('unitR',pi('a','D',eq('a',add('a','zero')))),
+        ('cancel',cancel),('three',three)]+inputs('xyzt')+orthogonal+[
+        ('jacobi',eq(add(add(a,b),c),'zero'))],('id','D',a,'zero'))
+
 LOGICAL_TYPES = {
+    'selection_four': expected_selection_four,
+    **{'selection_'+name: (lambda lemma=name: expected_selection_cycle(lemma))
+       for name in ('balance','reserve')},
+    'selection_action': expected_selection_action,
+    **{'selection_'+name: (lambda lemma=name: expected_selection_calibration(lemma))
+       for name in ('anchor','polar')},
+    **{'selection_'+name: (lambda lemma=name: expected_selection_axes(lemma))
+       for name in ('axis','complete')},
     'necessity_increment': expected_necessity_increment,
     'necessity_word': expected_necessity_word,
     'necessity_cone': expected_necessity_cone,
@@ -2371,6 +2577,30 @@ def check_context_lines(source):
 
 
 SPECS = [
+    # Testing only self loops misses longer cycles. A return x -> x
+    # need not place the tested edge x -> y on any cycle.
+    ('SourceSelection.vr','pi-id','selection_balance',None,
+     'edge(i,j,c),p(add(read(i),c)))->p(read(j))','edge(i,i,c),p(add(read(i),c)))->p(read(i))'),
+    ('SourceSelection.vr','pi-id','selection_reserve',None,
+     'm(i,add(c,t)))->m(y,r)','m(i,add(c,t)))->m(x,r)'),
+    # A constant rerouting can meet the weakened equation.
+    ('SourceSelection.vr','pi-id','selection_action',None,
+     'p(route(preimage(t))))->p(t)','p(route(preimage(t))))->p(route(t))'),
+    # Equal block lengths miss a change from 3 to 2 against the unit reference.
+    ('SourceSelection.vr','pi-id','selection_anchor',None,
+     'le(mul(j,u(e)),mul(i,u(x))))->le(mul(j,v(e)),mul(i,v(x)))',
+     'le(mul(i,u(e)),mul(i,u(x))))->le(mul(i,v(e)),mul(i,v(x)))'),
+    ('SourceSelection.vr','pi-id','selection_polar',None,
+     'p(mul(a,u(z))))->p(mul(b,v(z)))','p(mul(a,u(join(z,z)))))->p(mul(b,v(join(z,z))))'),
+    # Remove off-axis orthogonality or check representation only at the origin.
+    ('SourceSelection.vr','pi-id','selection_axis',None,
+     'other(j),p(dot(axis(j),axis(i)))','other(j),p(dot(origin,axis(i)))'),
+    ('SourceSelection.vr','pi-id','selection_complete',None,
+     'p(mul(k,dot(y,t))))->p(dot(w,t))','p(mul(k,dot(y,origin))))->p(dot(w,origin))'),
+    # A Jacobi test repeating x in place of t cannot constrain four distinct probes.
+    ('SourceSelection.vr','pi-id','selection_four',None,
+     'p(add(add(k(f(x,y),f(z,t)),k(f(y,z),f(x,t))),k(f(z,x),f(y,t)))))->p(zero)',
+     'p(add(add(k(f(x,y),f(z,x)),k(f(y,z),f(x,x))),k(f(z,x),f(y,x)))))->p(zero)'),
     # Drop the path to x, leave the second run idle, or forget the prefix cost.
     ('Necessity.vr','pi-id','necessity_increment',None,
      'm(go(c,i)))->m(x)','m(go(c,i)))->m(root)'),

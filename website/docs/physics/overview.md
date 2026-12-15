@@ -14,6 +14,8 @@ An experiment begins with a preparation, an intervention and a recorded outcome.
 
 [Dimension and causality](../core/foundations/dimension-and-causality) connect observable increments to executable program lengths. The number of independent directions is derived for the selected instrument. Local transmission is tested against separately established port positions and command durations.
 
+[Shared three-dimensional geometry](../core/foundations/selection-and-observers#five) follows under the deflection laws and agreement on five tests. With the same commands, observers can distinguish exactly the same states and disagree on distances.
+
 ## The axiomatic core {#hierarchy}
 
 The [operational state construction](../core/foundations/operational-processes) starts from permitted connections and records. The quotient by tests supports serial and parallel composition on arbitrary finite circuits. Which preparations exist and which dynamics a circuit implements are separate physical inputs. A classical family with arbitrary alphabet size satisfies the wiring requirements. QG supplies the complex density space and admissible channels as a premise.
