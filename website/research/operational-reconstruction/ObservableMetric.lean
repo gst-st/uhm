@@ -2,6 +2,7 @@ import ActionMeter
 import ResponseOrigin
 import SourceDescent
 import CommonTurn
+import EchoOrigin
 import CausalGrowth
 import MathFoundations.Autogeny.ActionObservation
 set_option autoImplicit false
@@ -174,6 +175,82 @@ theorem sameWorld {l : Lab X A} {r : Lab Y A} {T : Turn A}
       ((g.futures h k u v).trans (r.future u v).symm)⟩
   rintro ⟨g,i,j,m,n,_⟩
   exact ⟨g,i,j,m,n⟩
+
+namespace Devices
+open OperationalNetwork.EchoSource
+
+/-- The actual state accumulates an operator. The observer has access
+only to a single port of its second pass on a specified input. -/
+abbrev State (I : Type) := (I → Int) → I → Int
+
+def instrument (M : Menu A I) (v : I → Int) (i : I) : Lab (State I) A where
+  system := {
+    step := fun a u s j => u s j + (M.run a s j - M.run (M.back a) s j)
+    read := fun _ u => -u (u v) i
+  }
+  startAt := fun _ _ => 0
+
+variable (M : Menu A I)
+
+theorem execute (v : I → Int) (i : I) (x : List A) (u : State I) :
+    run (instrument M v i).system x u = fun s j => u s j + M.drive x s j := by
+  induction x generalizing u with
+  | nil => funext s j; simp only [run,Menu.drive,Int.add_zero]
+  | cons a x ih =>
+    rw [run,ih]
+    funext s j
+    simp only [instrument,Menu.drive,Int.add_assoc]
+
+theorem reading (v : I → Int) (i : I) :
+    (instrument M v i).read = observe M.drive v i := by
+  funext x
+  have e : run (instrument M v i).system x (instrument M v i).startAt = M.drive x := by
+    rw [execute]
+    funext s j
+    simp only [instrument,Int.zero_add]
+  rw [Lab.read,e]
+  exact Int.sub_zero _
+
+variable [DecidableEq I] {M}
+
+theorem properties (s : M.Source) {v : I → Int} {i : I} (positive : 0 < v i) :
+    let l := instrument M v i
+    Returns l.system.step (l.system.read ()) l.startAt ∧
+    Ordered l.system.step (l.system.read ()) l.startAt ∧
+    Closed l.system.step (l.system.read ()) l.startAt ∧
+    Storage l.system.step (l.system.read ()) l.startAt := by
+  intro l
+  apply l.sourceCriterion.mp
+  dsimp only [l]
+  rw [reading]
+  exact M.wiring.observed s.bench positive
+
+/-- Only singleton and ordered-pair readings select the nontrivial
+branch. No pair of observers and no turn law enters the test. -/
+theorem shared (s : M.Source) (labels : List A) (full : ∀ a, a ∈ labels)
+    (positiveArea : ∃ a b, 0 < area s.bench.q [a] [b])
+    {v w : I → Int} {i j : I} (p : 0 < v i) (r : 0 < w j) :
+    let l := instrument M v i
+    let t := instrument M w j
+    AtScale l.read t.read (w j) (v i) ∧
+    Growth l.read steps 3 ∧ Growth l.read (ball l.read) 3 ∧
+    Growth t.read steps 3 ∧ Growth t.read (ball t.read) 3 ∧
+    ∀ x y, Equivalent l.system (run l.system x l.startAt) (run l.system y l.startAt) ↔
+      Equivalent t.system (run t.system x t.startAt) (run t.system y t.startAt) := by
+  intro l t
+  have plural := (M.wiring.detector s.bench).mpr positiveArea
+  obtain ⟨_,_,scale,_,futures,g,h,k,n⟩ := s.geometry plural labels full p r
+  have e : l.read = observe M.drive v i := reading M v i
+  have d : t.read = observe M.drive w j := reading M w j
+  rw [e,d]
+  refine ⟨scale,g,h,k,n,?_⟩
+  intro x y
+  rw [l.future,t.future,e,d]
+  exact futures x y
+
+#print axioms properties
+#print axioms shared
+end Devices
 
 #print axioms sameWorld
 #print axioms Lab.sourceCriterion

@@ -2395,7 +2395,194 @@ def expected_selection_four():
         ('cancel',cancel),('three',three)]+inputs('xyzt')+orthogonal+[
         ('jacobi',eq(add(add(a,b),c),'zero'))],('id','D',a,'zero'))
 
+def expected_action_interaction(name):
+    """Pointwise signal laws. Products of generators are nested applications."""
+    def f(a,v):
+        return app('f',a,v)
+    def g(d,v):
+        return app('g',d,v)
+    def plus(u,v):
+        return app('add',u,v)
+    def sub(u,v):
+        return app('sub',u,v)
+    def neg(u):
+        return app('neg',u)
+    def eq(u,v):
+        return substitution('V',u,v)
+    def bind(names,types):
+        return list(zip(names,types))
+    def law(names,types,u,v):
+        return quantify(bind(names,types),eq(u,v))
+    def square(a,u):
+        return neg(g(app('q',a),u))
+    def comm(x,y,s):
+        return sub(f(x,f(y,s)),f(y,f(x,s)))
+    action = ('f',arity('A','V','V'))
+    scaling = ('g',arity('D','V','V'))
+    binary = arity('V','V','V')
+    negative = law('au','AV',f('a',neg('u')),neg(f('a','u')))
+    twice = law('u','V',neg(neg('u')),'u')
+    echo = law('au','AV',f('a',f('a','u')),square('a','u'))
+    inputs = bind('xys','AAV')
+    if name == 'wiring':
+        def run(a,u):
+            return app('run',a,u)
+        def cascade(a,b):
+            return app('cascade',a,b)
+        def back(a):
+            return app('back',a)
+        def device(a):
+            return app('input',a)
+        wire = law('abu','RRV',run(cascade('a','b'),'u'),run('a',run('b','u')))
+        reverse = quantify(bind('ab','RR'),substitution('R',back(cascade('a','b')),
+            cascade(back('b'),back('a'))))
+        forward = law('au','AV',run(device('a'),'u'),f('a','u'))
+        odd = law('au','AV',run(back(device('a')),'u'),neg(f('a','u')))
+        replay = law('au','RV',f(app('emit','a'),'u'),sub(run('a','u'),run(back('a'),'u')))
+        output = app('emit',cascade(device('x'),device('y')))
+        return telescope([(i,UNIVERSE) for i in 'AVR']+[action,('run',arity('R','V','V')),
+            ('cascade',arity('R','R','R')),('back',arrow('R','R')),('input',arrow('A','R')),
+            ('emit',arrow('R','A')),('neg',arrow('V','V')),('sub',binary),('wire',wire),
+            ('reverse',reverse),('forward',forward),('odd',odd),('negative',negative),
+            ('twice',twice),('replay',replay)]+inputs,eq(f(output,'s'),comm('x','y','s')))
+    world = [(i,UNIVERSE) for i in 'AVD']+[action]
+    on_sum = f('a',plus('u','v'))
+    sum_of_actions = plus(f('a','u'),f('a','v'))
+    arithmetic = [('add',binary),('sub',binary),('neg',arrow('V','V'))]
+    if name == 'orthogonal':
+        def mul(a,b):
+            return app('mul',a,b)
+        split = law('auv','AVV',on_sum,sum_of_actions)
+        minus = law('uv','VV',sub('u',neg('v')),plus('u','v'))
+        sign = law('au','DV',g('a',neg('u')),neg(g('a','u')))
+        product = law('abu','DDV',g('a',g('b','u')),g(mul('a','b'),'u'))
+        anti = law('u','V',f('y',f('x','u')),neg(f('x',f('y','u'))))
+        each = neg(g(mul(app('q','x'),app('q','y')),'s'))
+        return telescope(world+[('q',arrow('A','D')),scaling]+arithmetic+[
+            ('mul',arity('D','D','D')),('split',split),('negative',negative),('twice',twice),
+            ('minus',minus),('sign',sign),('product',product),('square',echo)]+inputs+[('anti',anti)],
+            eq(comm('x','y',comm('x','y','s')),plus(plus(each,each),plus(each,each))))
+    world += [('k',arity('A','A','D')),scaling]
+    merge = law('auv','AVV',sum_of_actions,on_sum)
+    def cross(a,b,u):
+        return plus(f(a,f(b,u)),f(b,f(a,u)))
+    def mixed(a,b,u):
+        return g(app('k',a,b),u)
+    if name == 'polar':
+        def join(a,b):
+            return app('join',a,b)
+        def total(a,b):
+            return app('plus',a,b)
+        combine = law('abu','AAV',plus(f('a','u'),f('b','u')),f(join('a','b'),'u'))
+        scalar = law('abu','DDV',g(total('a','b'),'u'),plus(g('a','u'),g('b','u')))
+        invert = law('uv','VV',neg(plus('u','v')),plus(neg('u'),neg('v')))
+        shuffle = law('uvwr','VVVV',plus(plus('u','v'),plus('w','r')),
+            plus(plus('u','w'),plus('r','v')))
+        cancel = quantify(bind('uvwr','VVVV'),arity(eq('u','v'),
+            eq(plus('u','w'),plus('v','r')),eq('w','r')))
+        polar = quantify(bind('ab','AA'),substitution('D',app('q',join('a','b')),
+            total(total(app('q','a'),app('q','b')),app('k','a','b'))))
+        return telescope(world+[('add',binary),('neg',arrow('V','V')),('join',arity('A','A','A')),
+            ('q',arrow('A','D')),('plus',arity('D','D','D')),('merge',merge),('combine',combine),
+            ('scalar',scalar),('invert',invert),('shuffle',shuffle),('cancel',cancel),
+            ('polar',polar),('square',echo)]+inputs,eq(cross('x','y','s'),neg(mixed('x','y','s'))))
+    if name == 'commutator':
+        split = law('auv','AVV',f('a',sub('u','v')),sub(f('a','u'),f('a','v')))
+        central = law('adu','ADV',f('a',g('d','u')),g('d',f('a','u')))
+        anti = law('abu','AAV',cross('a','b','u'),neg(mixed('a','b','u')))
+        insert = law('uvw','VVV',sub('u','w'),sub(plus('u','v'),plus('v','w')))
+        grid = law('uvwr','VVVV',sub(sub('u','v'),sub('w','r')),sub(sub('u','w'),sub('v','r')))
+        signs = law('uv','VV',sub(neg('u'),neg('v')),sub('v','u'))
+        minus = law('uv','VV',sub('u','v'),plus('u',neg('v')))
+        reverse = law('uv','VV',neg(sub('u','v')),sub('v','u'))
+        lhs = sub(comm('x','y',f('z','s')),f('z',comm('x','y','s')))
+        part = sub(mixed('x','z',f('y','s')),mixed('y','z',f('x','s')))
+        return telescope(world+arithmetic+[('merge',merge),('split',split),('negative',negative),
+            ('central',central),('anti',anti),('insert',insert),('grid',grid),('signs',signs),
+            ('minus',minus),('reverse',reverse)]+bind('xyzs','AAAV'),('id','V',lhs,plus(part,part)))
+    raise ValueError(name)
+
+def expected_interaction_reading(name):
+    signal = arrow('I','D')
+    def mul(a,b):
+        return app('mul',a,b)
+    def neg(u):
+        return app('neg',u)
+    def eq(a,b):
+        return substitution('D',a,b)
+    def drive(a,u,i):
+        return app('f',a,u,i)
+    def response(a,u,i):
+        return drive(a,app('f',a,u),i)
+    def reading(a,u,i):
+        return neg(response(a,u,i))
+    def constant(d):
+        return ('lam','j','I',d)
+    world = [(i,UNIVERSE) for i in 'AID']+[('f',arity('A',signal,signal))]
+    algebra = [('mul',arity('D','D','D')),('neg',arrow('D','D'))]
+    if name == 'echo':
+        unit = pi('d','D',eq('d',mul('d','one')))
+        sign = quantify([('d','D'),('r','D')],eq(neg(mul('d','r')),mul('d',neg('r'))))
+        agree = pi('j','I',eq(app('u','j'),app('v','j')))
+        respect = quantify([('a','A'),('u',signal),('v',signal),('i','I')],
+            arrow(agree,eq(drive('a','u','i'),drive('a','v','i'))))
+        scaled = ('lam','j','I',mul('d',app('u','j')))
+        scale = quantify([('a','A'),('d','D'),('u',signal),('i','I')],
+            eq(drive('a',scaled,'i'),mul('d',drive('a','u','i'))))
+        copy = quantify([('a','A'),('u',signal),('i','I')],eq(response('a','u','i'),
+            response('a',constant(app('u','i')),'port')))
+        reference = pi('a','A',eq(reading('a',constant('one'),'port'),app('q','a')))
+        return telescope(world+[('one','D'),('port','I')]+algebra+[('unit',unit),('sign',sign),
+            ('respect',respect),('scale',scale),('copy',copy),('q',arrow('A','D')),
+            ('reference',reference),('x','A'),('v',signal),('i','I')],
+            eq(reading('x','v','i'),mul(app('v','i'),app('q','x'))))
+    if name == 'scale':
+        echo = quantify([('a','A'),('u',signal),('l','I')],eq(reading('a','u','l'),
+            mul(app('u','l'),app('q','a'))))
+        values = [(i,'D') for i in 'abc']
+        source = mul('a',mul('b','c'))
+        exchange = quantify(values,eq(source,mul('b',mul('a','c'))))
+        assoc = quantify(values,eq(source,mul(mul('a','b'),'c')))
+        vi,wj = app('v','i'),app('w','j')
+        ratio = ('id','D',mul(wj,reading('x','v','i')),mul(vi,reading('x','w','j')))
+        match = eq(mul('m',reading('e','v','i')),mul('n',reading('e','w','j')))
+        cancel = quantify(values[:2],arrow(eq(mul('a',app('q','e')),mul('b',app('q','e'))),
+            ('id','D','a','b')))
+        unique = arity(match,cancel,('id','D',mul('m',vi),mul('n',wj)))
+        return telescope(world+algebra+[('q',arrow('A','D')),('echo',echo),('exchange',exchange),
+            ('assoc',assoc),('v',signal),('i','I'),('w',signal),('j','I'),('x','A'),('e','A'),
+            ('m','D'),('n','D'),('R',UNIVERSE),('emit',arity(ratio,unique,'R'))],'R')
+    raise ValueError(name)
+
+def expected_interaction_transport():
+    def eq(l,r):
+        return substitution('D',l,r)
+    def edge(e,a,b):
+        return app(e,app('link',a,b))
+    def pair(e):
+        return app('plus',edge(e,'a','b'),edge(e,app('back','a'),'b'))
+    def gain(d,e):
+        return app('mul',app(d,'a'),app(e,'b'))
+    def weight(u):
+        return app('mul',u,app('f','y'))
+    binary = [('a','A'),('b','A')]
+    terms = [('A',UNIVERSE),('D',UNIVERSE),('f',arrow('A','D')),('g',arrow('A','D')),
+        ('back',arrow('A','A')),('link',arity('A','A','A')),('plus',arity('D','D','D')),
+        ('mul',arity('D','D','D')),('outward',arrow('A','D')),('inward',arrow('A','D')),
+        ('localEdge',pi('c','A',eq(app('f','c'),app('g','c')))),
+        ('row',quantify(binary,eq(gain('outward','f'),pair('f')))),
+        ('column',quantify(binary,eq(pair('g'),gain('inward','g')))),
+        ('x','A'),('y','A'),('cancel',quantify([('u','D'),('v','D')],
+            arrow(eq(weight('u'),weight('v')),('id','D','u','v'))))]
+    return telescope(terms,('id','D',app('outward','x'),app('inward','x')))
+
+
 LOGICAL_TYPES = {
+    'interaction_transport': expected_interaction_transport,
+    **{'interaction_'+name: (lambda lemma=name: expected_action_interaction(lemma))
+       for name in ('commutator','polar','wiring','orthogonal')},
+    **{'interaction_'+name: (lambda lemma=name: expected_interaction_reading(lemma))
+       for name in ('echo','scale')},
     'selection_four': expected_selection_four,
     **{'selection_'+name: (lambda lemma=name: expected_selection_cycle(lemma))
        for name in ('balance','reserve')},
@@ -2577,6 +2764,29 @@ def check_context_lines(source):
 
 
 SPECS = [
+    # Dropping the second ordered contribution halves the double commutator.
+    # The reversed order in the second pass cannot be dropped.
+    ('ActionInteraction.vr','pi-id','interaction_transport',None,
+     'p(plus(g(link(a,b)),g(link(back(a),b))))','p(plus(g(link(a,b)),g(link(a,b))))'),
+    ('ActionInteraction.vr','pi-id','interaction_commutator',None,
+     'add(sub(g(k(x,z),f(y,s)),g(k(y,z),f(x,s))),sub(g(k(x,z),f(y,s)),g(k(y,z),f(x,s))))',
+     'sub(g(k(x,z),f(y,s)),g(k(y,z),f(x,s)))'),
+    # Diagonal calibrations do not constrain the mixed pair.
+    ('ActionInteraction.vr','pi-id','interaction_polar',None,
+     'p(q(join(a,b))))->p(plus(plus(q(a),q(b)),k(a,b)))',
+     'p(q(join(a,a))))->p(plus(plus(q(a),q(a)),k(a,a)))'),
+    # Restrict the copy test to the normalizing port.
+    ('ActionInteraction.vr','pi-id','interaction_echo',None,
+     'p(f(a,f(a,u),i)))->p(f(a,f(a,|j:I| u(i)),port))',
+     'p(f(a,f(a,u),port)))->p(f(a,f(a,|j:I| u(port)),port))'),
+    # Cancellation at x cannot rescue calibration at a silent e.
+    ('ActionInteraction.vr','pi-id','interaction_scale',None,
+     'p(mul(a,q(e))))->p(mul(b,q(e))))->Path<D>(a,b))->Path',
+     'p(mul(a,q(x))))->p(mul(b,q(x))))->Path<D>(a,b))->Path'),
+    ('ActionInteraction.vr','pi-id','interaction_wiring',None,
+     'p(cascade(back(b),back(a)))','p(cascade(back(a),back(b)))'),
+    ('ActionInteraction.vr','pi-id','interaction_orthogonal',None,
+     'p(f(y,f(x,u))))->p(neg(f(x,f(y,u))))','p(f(y,f(x,u))))->p(f(x,f(y,u)))'),
     # Testing only self loops misses longer cycles. A return x -> x
     # need not place the tested edge x -> y on any cycle.
     ('SourceSelection.vr','pi-id','selection_balance',None,

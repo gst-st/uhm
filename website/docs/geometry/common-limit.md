@@ -33,6 +33,8 @@ At each resolution the common unit can be tested by [cycles of shared probes](..
 
 [Five measurements](../core/foundations/selection-and-observers#five) decide proportionality of squared distances at one scale under the deflection laws. Passage to the limit still requires control of unit ratios and point identifications across scales.
 
+[Transport along edges](../core/foundations/interaction-and-orientation#transport) explains how different ports of one device can share a scale. Across scales the argument requires an independently checked transport. It does not identify ports of different devices on its own.
+
 ## What a return experiment establishes {#returns}
 
 Choose a destination, require a visit there, then measure the earliest return to the source. When the two minimal legs compose, this reads the sum of their first times. If, for every labelled pair, two probes agree on this sum up to vanishing normalized error, and **each probe** has vanishing outward/return bias, their one-way distances converge together whenever the reference converges. A common clock is required throughout.

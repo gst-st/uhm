@@ -37,6 +37,69 @@
   },
   "declarations": [
     {
+      "name": "interaction_transport",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "49710e736cccd6dc2d4de4360ca59a8315444be29f135dd1740a7a34e22d708c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "fdccc0bdb820d0bb9aa3c81475b88dd78315fa4b5a9101fe38751a1a2b2e5263",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "interaction_commutator",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "49710e736cccd6dc2d4de4360ca59a8315444be29f135dd1740a7a34e22d708c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "0941230dab2c0de8621167bd1f2d163ec07d5761bba09fa3a1d0277127606172",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "interaction_polar",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "49710e736cccd6dc2d4de4360ca59a8315444be29f135dd1740a7a34e22d708c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "19f3a515d66f16bf266dd810af9b26692da1fbcd6f22621ef54f7fc8925e0bb3",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "interaction_echo",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "49710e736cccd6dc2d4de4360ca59a8315444be29f135dd1740a7a34e22d708c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "ee931b6f70b78d8c74d2689299aa96a3fa4960e585dda0d51133e9d28e8cd666",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "interaction_scale",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "49710e736cccd6dc2d4de4360ca59a8315444be29f135dd1740a7a34e22d708c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "ad5fb622ebb00e904e1032882e25f8f812f39cce6acbe8c72bcb063001833be4",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "interaction_wiring",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "49710e736cccd6dc2d4de4360ca59a8315444be29f135dd1740a7a34e22d708c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "f28e571c9e953532e6128ac58b7b11ad696ea63ff6c626e6e5b2eec5f3f7c8a3",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "interaction_orthogonal",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "49710e736cccd6dc2d4de4360ca59a8315444be29f135dd1740a7a34e22d708c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "66cdf48dfa22211bb4b98a87c08e921b452190fb058de1615285b00ab0e9c48d",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
       "name": "selection_balance",
       "profile": "pi-id",
       "cases": null,

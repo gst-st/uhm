@@ -13,6 +13,14 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Testing the model with a single pulse {#order-test}
+
+1. Before measuring, fix the ports, full menu, reversal, wiring table and units. Check the [source rules](../core/foundations/interaction-and-orientation#devices) on separate runs. Keep failed trials. Additivity on arbitrary integer inputs remains a premise.
+2. Select a fork using only single-trial destinations. Name the fourth port before revealing the joint trials. On a connected device with a fork it must be the only remaining port. Absence of a fork across the entire menu rules out cubic growth in this class.
+3. On fresh preparations test equal destinations and opposite signs for the two cascades. In [double-pass units](../core/foundations/interaction-and-orientation#dimension) test 4, 4, 8 and 64. Change the input and keep the pair fixed. A positive amplitude at the readout port must multiply all four numbers by that amplitude.
+4. Specify tolerances, replication and stopping criteria in advance. Report which check fails if results diverge. Retain every port and command in the report. A control with two separate banks checks that the procedure detects disagreement.
+5. In a separate control keep routes and magnitudes but remove sign changes. In the four-port example the cancellation check must fail and the order contrast must vanish. An intensity-only test on individual commands misses the difference.
+
 ## Agreement between observers {#observer-test}
 
 1. Before observing, fix the alphabet, units, initial states, common restoration programs and deflection rule. Test exchange and stopping separately. Restoration at the start alone does not ensure return elsewhere.

@@ -141,7 +141,9 @@ Agreement on all answers is necessary and sufficient. Squares of repeated progra
 
 ## What remains to be tested in nature {#scope}
 
-Five numbers decide agreement under source laws. No finite menu of short histories alone certifies [laws on all continuations](./dimension-and-causality#boundary). A physical derivation needs an independently observed deflection, an explanation of its laws, a link from commands to body positions, stability across scales and [signal propagation tests](./dimension-and-causality#front). The [experimental protocol](../../reference/falsifiability#observer-test) separates these checks.
+A [source with cascades](./interaction-and-orientation#interaction) realizes deflection and supplies its laws. For a connected system obeying pulse cancellation and reciprocity, a [routing fork](./interaction-and-orientation#dimension) predicts a third direction. The [five-measurement protocol](../../reference/falsifiability#observer-test) remains available for other sources.
+
+A finite sample of short histories alone cannot certify [laws on all continuations](./dimension-and-causality#boundary). A physical derivation must identify such a source independently of the expected dimension, relate commands to displacements of bodies and test stability across scales and [signal propagation](./dimension-and-causality#front).
 
 [Müller and Masanes](https://arxiv.org/abs/1206.0630) study dimensionality through minimal direction carriers and continuous reversible interaction. The [classical cross product problem](https://arxiv.org/abs/1212.3515) imposes length and orthogonality rules in a real vector space. The starting quantities here are outcomes of finite programs. Growth, proportionality of distances and physical interpretation have distinct requirements.
 

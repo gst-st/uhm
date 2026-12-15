@@ -39,6 +39,23 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Orientation from raw devices
+
+[What to measure](../../../docs/core/foundations/interaction-and-orientation.md) starts with a finite nonempty set of ports, a finite menu of additive maps on integer signals, reversal of labels and closure under cascades. A command and its reverse need not be inverses. Test reciprocity on unit pulses and cancellation of the two readings across distinct ports, including the cascades. The local test constrains no diagonal gain directly. Connectedness refers to the paths along which nonzero impulses pass. Histories of repeated trials can grow without bound even when there are only finitely many routing maps.
+
+| Question | Proof entry points |
+|---|---|
+| Why does the even response have one scale? | [EchoEdges](EchoEdges.lean) adds the tests on two cascades to transport the unrestricted diagonal across every live edge. On a connected menu this is equivalent to the copy test. [EchoOrigin](EchoOrigin.lean) lifts the test to all signed circuits. [EchoPassivity](EchoPassivity.lean) proves the sum of squares by a duplicate-free pulse expansion. |
+| Is the turn actually available? | [RawDevices](RawDevices.lean) compiles the odd part of a signed cascade to trials from the same menu. [EchoSource](EchoSource.lean) recovers a word experiment and the commutator. [EchoTurn](EchoTurn.lean) proves the double commutator, contraction and deflection laws. |
+| What can a port discover locally? | [EchoRouting](EchoRouting.lean) proves the fork criterion at **any fixed port**. [EchoReadout](EchoReadout.lean) fixes the singleton, sum and order readings at 4, 4, 8, 64 in unit calibration. Connected.cubic, Connected.four and Connected.shared in [EchoEdges](EchoEdges.lean) need only the raw connected source and existence of at least three ports for the cubic branch. The fourth port is forced. |
+| Where does the bound on actions enter? | [EchoRigidity](EchoRigidity.lean) rules out gain above one by finite closure. [EchoUnits](EchoUnits.lean) reduces unit columns to scalar or skew maps. [EchoFamilies](EchoFamilies.lean) and [EchoClosure](EchoClosure.lean) exhaust the nonzero image under a fork. [QuaternionOrbit](QuaternionOrbit.lean) checks distinctness, multiplication, closure, inverse and unique coding for arbitrary generators satisfying the derived relations. |
+| What geometry and orientation are recovered? | [EchoRank](EchoRank.lean) gives the growth trichotomy. [FiniteEcho](FiniteEcho.lean) separates the third direction from the divisible span, preserves all pair readings under simultaneous reversal and flips the triple sign. [EchoObserver](EchoObserver.lean) and [the observation bridge](../ObservableMetric.lean) give scaled distances and agreement under arbitrary continuations. |
+| Which controls distinguish the assumptions? | [EchoUnsigned](EchoUnsigned.lean) preserves every individual squared output and every route but loses local cancellation and the entire odd response. [EchoSplit](EchoSplit.lean) and [EchoEdgeExample](EchoEdgeExample.lean) retain both local laws but isolate two banks with incompatible distances. [EchoLine](EchoLine.lean) restricts the [signed menu](RawExample.lean) to an order-four subgroup. [OperatorPlane](OperatorPlane.lean) retains scalar squares without closure of the order contrast. |
+
+[EchoSweep](../EchoSweep.lean) tests all 256 input and ordered-pair combinations on the signed witness. It predicts the remaining destination and opposite signs in all 96 forks, then checks the compiled order word on 5,120 input/output comparisons. The 24 active ordered pairs reverse triple sign and the other 40 are quiet. This is an exact computational control on a constructed device. Identifying a physical source requires independent checks of the raw premises.
+
+[ActionInteraction.vr](ActionInteraction.vr) verifies seven parametric steps in native Verum. They are edge cancellation after the two row and column expansions, reversal of a cascade, scalar echo, polarization, nested commutator, orthogonal square and uniqueness of the calibration ratio on a live reference. [The replay](replay_verum.py) pins the logical types and tests a failing mutation for each step. The routing, cardinality, group classification and growth theorems are proved in Lean.
+
 ## Source selection and common observers
 
 [SourceIndependence](SourceIndependence.lean) drops each source property while keeping the other three, using at most three bijective commands. [SourceExchange](SourceExchange.lean) proves the exact alternative of gap exchange, home restoration and a lower bound. The shear control keeps exchange and restoration at the origin but defeats uniform return. [SourceDescent](SourceDescent.lean) derives the lower bound from a reachable continuation minimum. The search hypothesis in the converses supplies a better continuation or certifies minimality. Mere exclusion of infinite descent gives uniform return even without search.
@@ -326,7 +343,7 @@ From this directory use Lean 4.35.0 (Std only), a Python 3 interpreter and the n
 ~~~sh
 lake build
 python3 -B audit_lean.py --replay-kernels
-python3 -B ../check_action_access.py /path/to/math-foundations/lean4-mf-kernel --replay-kernels
+python3 -B ../check_action_access.py /path/to/math-foundations/lean4-mf-kernel --replay-kernels --origins-sweep
 python3 -B intervention_experiment.py
 python3 -B seven_partition_audit.py
 python3 -B -m unittest test_reference_trial
@@ -356,6 +373,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)
 - [Cycle observations](../../../docs/networks/cycle-observations.md)
+- [Interaction and orientation](../../../docs/core/foundations/interaction-and-orientation.md)
 - [Source selection and common observers](../../../docs/core/foundations/selection-and-observers.md)
 - [Response laws, dimension and causal geometry](../../../docs/core/foundations/dimension-and-causality.md)
 - [Local interactions and a shared geometry](../../../docs/core/foundations/composition-and-geometry.md)

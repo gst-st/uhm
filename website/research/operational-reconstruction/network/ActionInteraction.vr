@@ -1,0 +1,253 @@
+// A generator a acts on signals by f(a,-). Juxtaposition means
+// function composition, so (X Y) Z and X (Y Z) act identically.
+// g(d,-) is a central scalar action. All arithmetic below takes place
+// on signals. The scalar identities used on sums and differences hold
+// in any additive abelian group. No division or basis is required.
+//
+// Insert A Z B in the difference A B Z - Z A B. This gives the
+// difference of A (B Z + Z B) and (A Z + Z A) B. Apply the measured
+// anticommutator to both pairs. Repeat in the reverse order to obtain
+// two copies of k(X,Z) Y - k(Y,Z) X. Here k is the full pair effect
+// q(X+Y)-q(X)-q(Y), twice the inner product in the Euclidean convention.
+public theorem interaction_commutator(
+    A:Type,V:Type,D:Type,f:fn(A,V)->V,k:fn(A,A)->D,g:fn(D,V)->V,
+    add:fn(V,V)->V,sub:fn(V,V)->V,neg:fn(V)->V,
+    merge:fn<a:meta A,u:meta V,v:meta V,p:meta fn(V)->Type>(
+        p(add(f(a,u),f(a,v))))->p(f(a,add(u,v))),
+    split:fn<a:meta A,u:meta V,v:meta V,p:meta fn(V)->Type>(
+        p(f(a,sub(u,v))))->p(sub(f(a,u),f(a,v))),
+    negative:fn<a:meta A,u:meta V,p:meta fn(V)->Type>(p(f(a,neg(u))))->p(neg(f(a,u))),
+    central:fn<a:meta A,d:meta D,u:meta V,p:meta fn(V)->Type>(p(f(a,g(d,u))))->p(g(d,f(a,u))),
+    anti:fn<a:meta A,b:meta A,u:meta V,p:meta fn(V)->Type>(
+        p(add(f(a,f(b,u)),f(b,f(a,u)))))->p(neg(g(k(a,b),u))),
+    insert:fn<u:meta V,v:meta V,w:meta V,p:meta fn(V)->Type>(
+        p(sub(u,w)))->p(sub(add(u,v),add(v,w))),
+    grid:fn<u:meta V,v:meta V,w:meta V,r:meta V,p:meta fn(V)->Type>(
+        p(sub(sub(u,v),sub(w,r))))->p(sub(sub(u,w),sub(v,r))),
+    signs:fn<u:meta V,v:meta V,p:meta fn(V)->Type>(p(sub(neg(u),neg(v))))->p(sub(v,u)),
+    minus:fn<u:meta V,v:meta V,p:meta fn(V)->Type>(p(sub(u,v)))->p(add(u,neg(v))),
+    reverse:fn<u:meta V,v:meta V,p:meta fn(V)->Type>(p(neg(sub(u,v))))->p(sub(v,u)),
+    x:A,y:A,z:A,s:V):
+    sub(sub(f(x,f(y,f(z,s))),f(y,f(x,f(z,s)))),f(z,sub(f(x,f(y,s)),f(y,f(x,s)))))==
+    add(sub(g(k(x,z),f(y,s)),g(k(y,z),f(x,s))),sub(g(k(x,z),f(y,s)),g(k(y,z),f(x,s))))
+proof = (|push:fn<a:meta A,b:meta A,p:meta fn(V)->Type>(
+        p(add(f(a,f(b,f(z,s))),f(a,f(z,f(b,s))))))->
+        p(neg(g(k(b,z),f(a,s))))|
+    (|slide:fn<a:meta A,b:meta A,p:meta fn(V)->Type>(
+        p(sub(f(a,f(b,f(z,s))),f(z,f(a,f(b,s))))))->
+        p(sub(g(k(a,z),f(b,s)),g(k(b,z),f(a,s))))|
+    (|p:fn(V)->Type|
+        |h:p(sub(sub(f(x,f(y,f(z,s))),f(y,f(x,f(z,s)))),f(z,sub(f(x,f(y,s)),f(y,f(x,s))))))|
+        (|u:V| |v:V| |r:p(sub(sub(u,v),sub(v,u)))|
+            reverse(v,u,|w:V| p(add(sub(u,v),w)),minus(sub(u,v),sub(v,u),p,r)))(
+            g(k(x,z),f(y,s)),g(k(y,z),f(x,s)),
+            slide(y,x,|w:V| p(sub(sub(g(k(x,z),f(y,s)),g(k(y,z),f(x,s))),w)),
+            slide(x,y,|w:V| p(sub(w,sub(f(y,f(x,f(z,s))),f(z,f(y,f(x,s)))))),
+            grid(f(x,f(y,f(z,s))),f(y,f(x,f(z,s))),f(z,f(x,f(y,s))),f(z,f(y,f(x,s))),p,
+            split(z,f(x,f(y,s)),f(y,f(x,s)),
+                |w:V| p(sub(sub(f(x,f(y,f(z,s))),f(y,f(x,f(z,s)))),w)),h))))))(
+        |w:V| sub(sub(f(x,f(y,f(z,s))),f(y,f(x,f(z,s)))),f(z,sub(f(x,f(y,s)),f(y,f(x,s)))))==w,
+        @builtin_refl(sub(sub(f(x,f(y,f(z,s))),f(y,f(x,f(z,s)))),f(z,sub(f(x,f(y,s)),f(y,f(x,s))))))))(
+    |a:A| |b:A| |p:fn(V)->Type| |h:p(sub(f(a,f(b,f(z,s))),f(z,f(a,f(b,s)))))|
+    signs(g(k(b,z),f(a,s)),g(k(a,z),f(b,s)),p,
+            anti(a,z,f(b,s),|w:V| p(sub(neg(g(k(b,z),f(a,s))),w)),
+            push(a,b,|w:V| p(sub(w,add(f(a,f(z,f(b,s))),f(z,f(a,f(b,s)))))),
+            insert(f(a,f(b,f(z,s))),f(a,f(z,f(b,s))),f(z,f(a,f(b,s))),p,h))))))(
+    |a:A| |b:A| |p:fn(V)->Type| |h:p(add(f(a,f(b,f(z,s))),f(a,f(z,f(b,s)))))|
+    central(a,k(b,z),s,|w:V| p(neg(w)),negative(a,g(k(b,z),s),p,
+        anti(b,z,s,|w:V| p(f(a,w)),merge(a,f(b,f(z,s)),f(z,f(b,s)),p,h)))));
+
+// Recover the anticommutator from a scalar square on every signal.
+// The two additivity laws distinguish combining programs from adding
+// signals. Polarization of q defines k and makes no symmetry assumption.
+public theorem interaction_polar(
+    A:Type,V:Type,D:Type,f:fn(A,V)->V,k:fn(A,A)->D,g:fn(D,V)->V,
+    add:fn(V,V)->V,neg:fn(V)->V,join:fn(A,A)->A,q:fn(A)->D,plus:fn(D,D)->D,
+    merge:fn<a:meta A,u:meta V,v:meta V,p:meta fn(V)->Type>(
+        p(add(f(a,u),f(a,v))))->p(f(a,add(u,v))),
+    combine:fn<a:meta A,b:meta A,u:meta V,p:meta fn(V)->Type>(
+        p(add(f(a,u),f(b,u))))->p(f(join(a,b),u)),
+    scalar:fn<a:meta D,b:meta D,u:meta V,p:meta fn(V)->Type>(
+        p(g(plus(a,b),u)))->p(add(g(a,u),g(b,u))),
+    invert:fn<u:meta V,v:meta V,p:meta fn(V)->Type>(p(neg(add(u,v))))->p(add(neg(u),neg(v))),
+    shuffle:fn<u:meta V,v:meta V,w:meta V,r:meta V,p:meta fn(V)->Type>(
+        p(add(add(u,v),add(w,r))))->p(add(add(u,w),add(r,v))),
+    cancel:fn<u:meta V,v:meta V,w:meta V,r:meta V>(
+        fn<p:meta fn(V)->Type>(p(u))->p(v),
+        fn<p:meta fn(V)->Type>(p(add(u,w)))->p(add(v,r)))->
+        fn<p:meta fn(V)->Type>(p(w))->p(r),
+    polar:fn<a:meta A,b:meta A,p:meta fn(D)->Type>(
+        p(q(join(a,b))))->p(plus(plus(q(a),q(b)),k(a,b))),
+    square:fn<a:meta A,u:meta V,p:meta fn(V)->Type>(p(f(a,f(a,u))))->p(neg(g(q(a),u))),
+    x:A,y:A,s:V,test:fn(V)->Type,h:test(add(f(x,f(y,s)),f(y,f(x,s))))):test(neg(g(k(x,y),s)))
+proof = cancel(add(f(x,f(x,s)),f(y,f(y,s))),add(neg(g(q(x),s)),neg(g(q(y),s))),
+    add(f(x,f(y,s)),f(y,f(x,s))),neg(g(k(x,y),s)),
+    |p:fn(V)->Type| |e:p(add(f(x,f(x,s)),f(y,f(y,s))))|
+        square(y,s,|w:V| p(add(neg(g(q(x),s)),w)),square(x,s,|w:V| p(add(w,f(y,f(y,s)))),e)),
+    |p:fn(V)->Type| |e:p(add(add(f(x,f(x,s)),f(y,f(y,s))),add(f(x,f(y,s)),f(y,f(x,s)))))|
+    invert(g(q(x),s),g(q(y),s),|w:V| p(add(w,neg(g(k(x,y),s)))),
+    scalar(q(x),q(y),s,|w:V| p(add(neg(w),neg(g(k(x,y),s)))),
+    invert(g(plus(q(x),q(y)),s),g(k(x,y),s),p,
+    scalar(plus(q(x),q(y)),k(x,y),s,|w:V| p(neg(w)),
+    polar(x,y,|d:D| p(neg(g(d,s))),
+    square(join(x,y),s,p,
+    combine(x,y,s,|w:V| p(f(join(x,y),w)),
+    combine(x,y,add(f(x,s),f(y,s)),p,
+    merge(y,f(x,s),f(y,s),|w:V| p(add(f(x,add(f(x,s),f(y,s))),w)),
+    merge(x,f(x,s),f(y,s),|w:V| p(add(w,add(f(y,f(x,s)),f(y,f(y,s))))),
+        shuffle(f(x,f(x,s)),f(y,f(y,s)),f(x,f(y,s)),f(y,f(x,s)),p,e))))))))))),
+    test,h);
+
+// Copy the selected input amplitude to every address and test the
+// double pass at one fixed port. Linearity on a single pass suffices
+// to take the amplitude through both devices. The observed reading is
+// the negative of the returned signal. The test on all ones defines q.
+public theorem interaction_echo(
+    A:Type,I:Type,D:Type,f:fn(A,fn(I)->D,I)->D,one:D,port:I,mul:fn(D,D)->D,neg:fn(D)->D,
+    unit:fn<d:meta D,p:meta fn(D)->Type>(p(d))->p(mul(d,one)),
+    sign:fn<d:meta D,r:meta D,p:meta fn(D)->Type>(p(neg(mul(d,r))))->p(mul(d,neg(r))),
+    respect:fn<a:meta A,u:meta fn(I)->D,v:meta fn(I)->D,i:meta I>(
+        fn<j:meta I,p:meta fn(D)->Type>(p(u(j)))->p(v(j)))->
+        fn<p:meta fn(D)->Type>(p(f(a,u,i)))->p(f(a,v,i)),
+    scale:fn<a:meta A,d:meta D,u:meta fn(I)->D,i:meta I,p:meta fn(D)->Type>(
+        p(f(a,|j:I| mul(d,u(j)),i)))->p(mul(d,f(a,u,i))),
+    copy:fn<a:meta A,u:meta fn(I)->D,i:meta I,p:meta fn(D)->Type>(
+        p(f(a,f(a,u),i)))->p(f(a,f(a,|j:I| u(i)),port)),
+    q:fn(A)->D,reference:fn<a:meta A,p:meta fn(D)->Type>(
+        p(neg(f(a,f(a,|j:I| one),port))))->p(q(a)),
+    x:A,v:fn(I)->D,i:I,test:fn(D)->Type,h:test(neg(f(x,f(x,v),i)))):test(mul(v(i),q(x)))
+proof = reference(x,|z:D| test(mul(v(i),z)),
+    sign(v(i),f(x,f(x,|j:I| one),port),test,
+    scale(x,v(i),f(x,|j:I| one),port,|z:D| test(neg(z)),
+    respect(x,f(x,|j:I| v(i)),|j:I| mul(v(i),f(x,|l:I| one,j)),port,
+        |j:I| |p:fn(D)->Type| |e:p(f(x,|l:I| v(i),j))|
+        scale(x,v(i),|l:I| one,j,p,
+            respect(x,|l:I| v(i),|l:I| mul(v(i),one),j,|l:I| unit(v(i)),p,e)),
+        |z:D| test(neg(z)),copy(x,v,i,|z:D| test(neg(z)),h)))));
+
+// Two instruments use different inputs and ports. Their readings
+// cross-multiply by the input amplitudes, including when either vanishes.
+// If one reference e has cancellable q(e), every competing calibration
+// m,n matching there must satisfy m*v(i) = n*w(j).
+public theorem interaction_scale(
+    A:Type,I:Type,D:Type,f:fn(A,fn(I)->D,I)->D,mul:fn(D,D)->D,neg:fn(D)->D,q:fn(A)->D,
+    echo:fn<a:meta A,u:meta fn(I)->D,l:meta I,p:meta fn(D)->Type>(
+        p(neg(f(a,f(a,u),l))))->p(mul(u(l),q(a))),
+    exchange:fn<a:meta D,b:meta D,c:meta D,p:meta fn(D)->Type>(
+        p(mul(a,mul(b,c))))->p(mul(b,mul(a,c))),
+    assoc:fn<a:meta D,b:meta D,c:meta D,p:meta fn(D)->Type>(
+        p(mul(a,mul(b,c))))->p(mul(mul(a,b),c)),
+    v:fn(I)->D,i:I,w:fn(I)->D,j:I,x:A,e:A,m:D,n:D,R:Type,
+    emit:fn(Path<D>(mul(w(j),neg(f(x,f(x,v),i))),mul(v(i),neg(f(x,f(x,w),j)))),
+        fn(fn<p:meta fn(D)->Type>(p(mul(m,neg(f(e,f(e,v),i)))))->p(mul(n,neg(f(e,f(e,w),j)))),
+            fn<a:meta D,b:meta D>(fn<p:meta fn(D)->Type>(
+                p(mul(a,q(e))))->p(mul(b,q(e))))->Path<D>(a,b))->Path<D>(mul(m,v(i)),mul(n,w(j))))->R):R
+proof = emit(
+    echo(x,w,j,|z:D| forall h:Path<D>(mul(w(j),neg(f(x,f(x,v),i))),mul(v(i),z)).
+        mul(w(j),neg(f(x,f(x,v),i)))==mul(v(i),neg(f(x,f(x,w),j))),
+        |h:Path<D>(mul(w(j),neg(f(x,f(x,v),i))),mul(v(i),neg(f(x,f(x,w),j))))| h)(
+        exchange(w(j),v(i),q(x),|z:D| mul(w(j),neg(f(x,f(x,v),i)))==z,
+            echo(x,v,i,|z:D| mul(w(j),neg(f(x,f(x,v),i)))==mul(w(j),z),
+                @builtin_refl(mul(w(j),neg(f(x,f(x,v),i))))))),
+    |matchAt:fn<p:meta fn(D)->Type>(p(mul(m,neg(f(e,f(e,v),i)))))->p(mul(n,neg(f(e,f(e,w),j))))|
+    |cancel:fn<a:meta D,b:meta D>(fn<p:meta fn(D)->Type>(
+        p(mul(a,q(e))))->p(mul(b,q(e))))->Path<D>(a,b)|
+    cancel(mul(m,v(i)),mul(n,w(j)),|p:fn(D)->Type| |h:p(mul(mul(m,v(i)),q(e)))|
+        assoc(n,w(j),q(e),p,echo(e,w,j,|z:D| p(mul(n,z)),
+        matchAt(p,echo(e,v,i,|z:D| forall t:p(mul(m,z)). p(mul(m,neg(f(e,f(e,v),i)))),
+            |t:p(mul(m,neg(f(e,f(e,v),i))))| t)(
+            assoc(m,v(i),q(e),|z:D| forall t:p(z). p(mul(m,mul(v(i),q(e)))),
+                |t:p(mul(m,mul(v(i),q(e))))| t)(h)))))));
+
+// A circuit is built by linking devices. Reversal exchanges their
+// order and negates the response of each input device. Read back the
+// difference between a linked circuit and its reversal as a new program.
+public theorem interaction_wiring(
+    A:Type,V:Type,R:Type,f:fn(A,V)->V,run:fn(R,V)->V,cascade:fn(R,R)->R,back:fn(R)->R,
+    input:fn(A)->R,emit:fn(R)->A,neg:fn(V)->V,sub:fn(V,V)->V,
+    wire:fn<a:meta R,b:meta R,u:meta V,p:meta fn(V)->Type>(
+        p(run(cascade(a,b),u)))->p(run(a,run(b,u))),
+    reverse:fn<a:meta R,b:meta R,p:meta fn(R)->Type>(
+        p(back(cascade(a,b))))->p(cascade(back(b),back(a))),
+    forward:fn<a:meta A,u:meta V,p:meta fn(V)->Type>(p(run(input(a),u)))->p(f(a,u)),
+    odd:fn<a:meta A,u:meta V,p:meta fn(V)->Type>(p(run(back(input(a)),u)))->p(neg(f(a,u))),
+    negative:fn<a:meta A,u:meta V,p:meta fn(V)->Type>(p(f(a,neg(u))))->p(neg(f(a,u))),
+    twice:fn<u:meta V,p:meta fn(V)->Type>(p(neg(neg(u))))->p(u),
+    replay:fn<a:meta R,u:meta V,p:meta fn(V)->Type>(
+        p(f(emit(a),u)))->p(sub(run(a,u),run(back(a),u))),
+    x:A,y:A,s:V,test:fn(V)->Type,h:test(f(emit(cascade(input(x),input(y))),s))):
+    test(sub(f(x,f(y,s)),f(y,f(x,s))))
+proof = (|p:fn(V)->Type| |e:p(run(back(cascade(input(x),input(y))),s))|
+    twice(f(y,f(x,s)),p,
+    negative(y,f(x,s),|v:V| p(neg(v)),
+    odd(y,neg(f(x,s)),p,
+    odd(x,s,|v:V| p(run(back(input(y)),v)),
+    wire(back(input(y)),back(input(x)),s,p,
+    reverse(input(x),input(y),|a:R| p(run(a,s)),e)))))))(
+    |v:V| test(sub(f(x,f(y,s)),v)),
+    (|p:fn(V)->Type| |e:p(run(cascade(input(x),input(y)),s))|
+        forward(x,f(y,s),p,forward(y,s,|v:V| p(run(input(x),v)),wire(input(x),input(y),s,p,e))))(
+        |v:V| test(sub(v,run(back(cascade(input(x),input(y))),s))),
+        replay(cascade(input(x),input(y)),s,test,h)));
+
+// For an anticommuting pair the commutator acts as two copies of XY.
+// Commute the middle two factors in XYXY, then apply the two measured
+// squares. The four negative contributions survive on arbitrary signals.
+public theorem interaction_orthogonal(
+    A:Type,V:Type,D:Type,f:fn(A,V)->V,q:fn(A)->D,g:fn(D,V)->V,
+    add:fn(V,V)->V,sub:fn(V,V)->V,neg:fn(V)->V,mul:fn(D,D)->D,
+    split:fn<a:meta A,u:meta V,v:meta V,p:meta fn(V)->Type>(
+        p(f(a,add(u,v))))->p(add(f(a,u),f(a,v))),
+    negative:fn<a:meta A,u:meta V,p:meta fn(V)->Type>(p(f(a,neg(u))))->p(neg(f(a,u))),
+    twice:fn<u:meta V,p:meta fn(V)->Type>(p(neg(neg(u))))->p(u),
+    minus:fn<u:meta V,v:meta V,p:meta fn(V)->Type>(p(sub(u,neg(v))))->p(add(u,v)),
+    sign:fn<a:meta D,u:meta V,p:meta fn(V)->Type>(p(g(a,neg(u))))->p(neg(g(a,u))),
+    product:fn<a:meta D,b:meta D,u:meta V,p:meta fn(V)->Type>(
+        p(g(a,g(b,u))))->p(g(mul(a,b),u)),
+    square:fn<a:meta A,u:meta V,p:meta fn(V)->Type>(p(f(a,f(a,u))))->p(neg(g(q(a),u))),
+    x:A,y:A,s:V,
+    anti:fn<u:meta V,p:meta fn(V)->Type>(p(f(y,f(x,u))))->p(neg(f(x,f(y,u)))),
+    test:fn(V)->Type,
+    h:test(sub(f(x,f(y,sub(f(x,f(y,s)),f(y,f(x,s))))),f(y,f(x,sub(f(x,f(y,s)),f(y,f(x,s)))))))):
+    test(add(add(neg(g(mul(q(x),q(y)),s)),neg(g(mul(q(x),q(y)),s))),
+        add(neg(g(mul(q(x),q(y)),s)),neg(g(mul(q(x),q(y)),s)))))
+proof = (|pair:fn<u:meta V,p:meta fn(V)->Type>(
+        p(sub(f(x,f(y,u)),f(y,f(x,u)))))->p(add(f(x,f(y,u)),f(x,f(y,u))))|
+    (|p:fn(V)->Type| |e:p(f(x,f(y,f(x,f(y,s)))))|
+        product(q(x),q(y),s,|w:V| p(neg(w)),
+        sign(q(x),g(q(y),s),p,
+        square(y,s,|w:V| p(g(q(x),w)),
+        twice(g(q(x),f(y,f(y,s))),p,
+        square(x,f(y,f(y,s)),|w:V| p(neg(w)),
+        negative(x,f(x,f(y,f(y,s))),p,
+        anti(f(y,s),|w:V| p(f(x,w)),e))))))))(
+        |w:V| test(add(add(w,w),add(w,w))),
+        split(x,f(y,f(x,f(y,s))),f(y,f(x,f(y,s))),|w:V| test(add(w,w)),
+        split(y,f(x,f(y,s)),f(x,f(y,s)),|w:V| test(add(f(x,w),f(x,w))),
+        pair(s,|w:V| test(add(f(x,f(y,w)),f(x,f(y,w)))),
+        pair(sub(f(x,f(y,s)),f(y,f(x,s))),test,h))))))(
+    |u:V| |p:fn(V)->Type| |e:p(sub(f(x,f(y,u)),f(y,f(x,u))))|
+    minus(f(x,f(y,u)),f(x,f(y,u)),p,anti(u,|z:V| p(sub(f(x,f(y,u)),z)),e)));
+
+// On one off-diagonal edge, f is the forward amplitude and g is the
+// negative amplitude of the reversed command. The sum on ab and a* b
+// evaluates the diagonal on opposite ends of b. Cancellation is
+// licensed only on an edge carrying a nonzero pulse.
+public theorem interaction_transport(
+    A:Type,D:Type,f:fn(A)->D,g:fn(A)->D,back:fn(A)->A,link:fn(A,A)->A,
+    plus:fn(D,D)->D,mul:fn(D,D)->D,outward:fn(A)->D,inward:fn(A)->D,
+    localEdge:fn<c:meta A,p:meta fn(D)->Type>(p(f(c)))->p(g(c)),
+    row:fn<a:meta A,b:meta A,p:meta fn(D)->Type>(
+        p(mul(outward(a),f(b))))->p(plus(f(link(a,b)),f(link(back(a),b)))),
+    column:fn<a:meta A,b:meta A,p:meta fn(D)->Type>(
+        p(plus(g(link(a,b)),g(link(back(a),b)))))->p(mul(inward(a),g(b))),
+    x:A,y:A,
+    cancel:fn<u:meta D,v:meta D>(fn<p:meta fn(D)->Type>(
+        p(mul(u,f(y))))->p(mul(v,f(y))))->Path<D>(u,v)):outward(x)==inward(x)
+proof = cancel(outward(x),inward(x),|p:fn(D)->Type| |h:p(mul(outward(x),f(y)))|
+    localEdge(y,|t:D| forall d:p(mul(inward(x),t)). p(mul(inward(x),f(y))),
+        |d:p(mul(inward(x),f(y)))| d)(
+    column(x,y,p,
+    localEdge(link(back(x),y),|t:D| p(plus(g(link(x,y)),t)),
+    localEdge(link(x,y),|t:D| p(plus(t,f(link(back(x),y)))),
+    row(x,y,p,h))))));

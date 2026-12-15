@@ -17,8 +17,8 @@ parser.add_argument('--origins-sweep', action='store_true',
 args = parser.parse_args()
 network = ROOT / 'network'
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
-                '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn',
-                *(['+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel'] if args.origins_sweep else [])],
+                '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
+                *(['+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho'] if args.origins_sweep else [])],
                cwd=network, check=True)
 # lake supplies the external package's own dependencies. Pass local paths as
 # positional arguments rather than interpolating paths into shell source.
@@ -50,7 +50,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
-        for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean'):
+        for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean', 'EchoSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
                            cwd=args.kernel.resolve(), check=True,
                            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
@@ -106,5 +106,6 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ActionOrigins.events', 'UHM.ActionOrigins.compare',
                        'UHM.ActionOrigins.source', 'UHM.ActionOrigins.coincides',
                        'UHM.InterferenceMemory.apparatus', 'UHM.ObservableMetric.Lab.read',
-                       'UHM.ObservableMetric.Lab.machine', 'UHM.ObservableMetric.Lab.attains'))
+                       'UHM.ObservableMetric.Lab.machine', 'UHM.ObservableMetric.Lab.attains',
+                       'UHM.ObservableMetric.Devices.instrument'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

@@ -19,6 +19,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/composition-and-geometry',
         'core/foundations/dimension-and-causality',
         'core/foundations/selection-and-observers',
+        'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',
         'core/foundations/stable-distinctions',
         'core/foundations/action-origin',
