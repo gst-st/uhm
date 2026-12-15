@@ -1,0 +1,104 @@
+// Binary observables do not need a preassigned displacement.
+// Compare the two legal edges x->y and y->z. On a binary question at
+// least two of the three answers agree. Preservation and reflection
+// force the first and last to agree. The witness at this question
+// alone makes no claim that hidden states coincide.
+public theorem cut_return(
+    point:Type,bit:Type,edge:fn(point,point)->Type,read:fn(point)->bit,
+    x:point,y:point,z:point,first:edge(x,y),second:edge(y,z),
+    binary:fn<a:meta bit,b:meta bit,c:meta bit,R:meta Type>(
+        fn(fn<q:meta fn(bit)->Type>(q(a))->q(b))->R,
+        fn(fn<q:meta fn(bit)->Type>(q(b))->q(c))->R,
+        fn(fn<q:meta fn(bit)->Type>(q(a))->q(c))->R)->R,
+    preserve:fn<i:meta point,j:meta point,k:meta point,l:meta point,q:meta fn(bit)->Type>(
+        edge(i,j),edge(k,l),fn<p:meta fn(bit)->Type>(p(read(i)))->p(read(k)),q(read(j)))->q(read(l)),
+    reflect:fn<i:meta point,j:meta point,k:meta point,l:meta point,q:meta fn(bit)->Type>(
+        edge(i,j),edge(k,l),fn<p:meta fn(bit)->Type>(p(read(j)))->p(read(l)),q(read(i)))->q(read(k)),
+    pred:fn(bit)->Type,start:pred(read(x))):pred(read(z))
+proof = binary(read(x),read(y),read(z),pred(read(z)),
+    |xy:fn<q:meta fn(bit)->Type>(q(read(x)))->q(read(y))|
+        preserve(x,y,y,z,pred,first,second,xy,xy(pred,start)),
+    |yz:fn<q:meta fn(bit)->Type>(q(read(y)))->q(read(z))|
+        yz(pred,reflect(x,y,y,z,pred,first,second,yz,start)),
+    |xz:fn<q:meta fn(bit)->Type>(q(read(x)))->q(read(z))| xz(pred,start));
+
+// A walk appends only actual labelled edges. An assignment of bits
+// to labels extends by addition along chains. If observed differences
+// give this assignment, every walk evaluates to its endpoint change.
+// In particular all closed walks evaluate to zero.
+public theorem cut_path(
+    site:Type,label:Type,chain:Type,bit:Type,
+    edge:fn(site,label,site)->Type,append:fn(chain,label)->chain,
+    read:fn(site)->bit,mark:fn(label)->bit,grade:fn(chain)->bit,
+    add:fn(bit,bit)->bit,empty:chain,x:site,y:site,total:chain,
+    walk:fn<M:meta fn(site,chain)->Type(1)>(
+        fn<i:meta site,a:meta label,j:meta site,c:meta chain>(
+            edge(i,a,j),M(i,c))->M(j,append(c,a)),
+        M(x,empty))->M(y,total),
+    base:fn<p:meta fn(bit)->Type>(p(grade(empty)))->p(add(read(x),read(x))),
+    advance:fn<c:meta chain,a:meta label,p:meta fn(bit)->Type>(
+        p(grade(append(c,a))))->p(add(grade(c),mark(a))),
+    observed:fn<i:meta site,a:meta label,j:meta site,p:meta fn(bit)->Type>(
+        edge(i,a,j),p(mark(a)))->p(add(read(i),read(j))),
+    telescope:fn<u:meta bit,v:meta bit,w:meta bit,p:meta fn(bit)->Type>(
+        p(add(add(u,v),add(v,w))))->p(add(u,w))):
+    grade(total) == add(read(x),read(y))
+proof = walk(
+    |i:site| |c:chain| forall p:fn(bit)->Type. forall h:p(grade(c)). p(add(read(x),read(i))),
+    |i:site| |a:label| |j:site| |c:chain| |link:edge(i,a,j)|
+    |acc:fn<p:meta fn(bit)->Type>(p(grade(c)))->p(add(read(x),read(i)))|
+    |p:fn(bit)->Type| |h:p(grade(append(c,a)))|
+        telescope(read(x),read(i),read(j),p,
+            observed(i,a,j,|b:bit| p(add(add(read(x),read(i)),b)),link,
+                acc(|b:bit| p(add(b,mark(a))), advance(c,a,p,h)))),
+    base
+)(|b:bit| grade(total)==b,@builtin_refl(grade(total)));
+
+// Conversely, choose paths from one root to the sites (in every
+// component). An edge between x and y closes a detour with these
+// paths. In mod-two chains a reversed path has the same chain.
+// The cut constructed by grading root paths reads the prescribed
+// label on every actual edge. There is no total action assumption.
+public theorem cut_from_cycles(
+    site:Type,label:Type,chain:Type,bit:Type,
+    edge:fn(site,label,site)->Type,root_path:fn(site)->chain,unit:fn(label)->chain,
+    join:fn(chain,chain)->chain,cycle:fn(chain)->Type,
+    grade:fn(chain)->bit,add:fn(bit,bit)->bit,zero:bit,
+    x:site,a:label,y:site,link:edge(x,a,y),
+    close:fn<i:meta site,b:meta label,j:meta site>(edge(i,b,j))->
+        cycle(join(join(root_path(i),unit(b)),root_path(j))),
+    null_cycle:fn<c:meta chain>(cycle(c))->Path<bit>(grade(c),zero),
+    grade_add:fn<c:meta chain,d:meta chain,p:meta fn(bit)->Type>(
+        p(grade(join(c,d))))->p(add(grade(c),grade(d))),
+    cancel:fn<u:meta bit,v:meta bit,w:meta bit>(
+        Path<bit>(add(add(u,v),w),zero))->Path<bit>(add(u,w),v)):
+    add(grade(root_path(x)),grade(root_path(y))) == grade(unit(a))
+proof = cancel(grade(root_path(x)),grade(unit(a)),grade(root_path(y)),
+    grade_add(root_path(x),unit(a),|b:bit| add(b,grade(root_path(y)))==zero,
+        grade_add(join(root_path(x),unit(a)),root_path(y),|b:bit| b==zero,
+            null_cycle(join(join(root_path(x),unit(a)),root_path(y)),close(x,a,y,link)))));
+
+// A commuting translation takes a generated region into any
+// generator-invariant set containing the translated origin.
+// In particular this proves closure under each internal command.
+public theorem cut_block(
+    site:Type,key:Type,go:fn(key,site)->site,shift:fn(site)->site,
+    origin:site,end:site,inside:fn(site)->Type,
+    generate:fn<Q:meta fn(site)->Type>(
+        Q(origin),fn<a:meta key,x:meta site>(Q(x))->Q(go(a,x)))->Q(end),
+    commute:fn<a:meta key,x:meta site,Q:meta fn(site)->Type>(
+        Q(go(a,shift(x))))->Q(shift(go(a,x))),
+    seed:inside(shift(origin)),
+    closed:fn<a:meta key,x:meta site>(inside(x))->inside(go(a,x))):inside(shift(end))
+proof = generate(|x:site| inside(shift(x)),seed,
+    |a:key| |x:site| |h:inside(shift(x))| commute(a,x,inside,closed(a,shift(x),h)));
+
+// For total comparisons, if a command fixes x and commutes at x,
+// it fixes every point reached from x in one move. Thus in the
+// direct case a globally commuting repertoire has a permanent idle.
+public theorem cut_idle(
+    site:Type,key:Type,go:fn(key,site)->site,x:site,a:key,b:key,
+    fixed:fn<Q:meta fn(site)->Type>(Q(x))->Q(go(a,x)),
+    swap:fn<Q:meta fn(site)->Type>(Q(go(b,go(a,x))))->Q(go(a,go(b,x)))):
+    go(b,x)==go(a,go(b,x))
+proof = swap(|z:site| go(b,x)==z,fixed(|w:site| go(b,x)==go(b,w),@builtin_refl(go(b,x))));

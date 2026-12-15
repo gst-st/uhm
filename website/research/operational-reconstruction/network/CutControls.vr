@@ -1,0 +1,92 @@
+// The question is binary. On any two actual edges (x,y) and (z,w)
+// preserving and reflecting its equality is exactly constancy of
+// the change bit. No restrictions are imposed on a failed move.
+fn cut_mask(x:Bool,y:Bool,z:Bool,w:Bool)->Bool
+    ensures result == ((x==z)==(y==w))
+{
+    let delta = x!=y;
+    (z!=delta)==w
+}
+
+// Binary hypotheses for cut_return, cut_path and cut_from_cycles.
+fn cut_bits(u:Bool,v:Bool,w:Bool)->Bool
+    ensures result
+{
+    let pigeon = (u==v) || (v==w) || (u==w);
+    let telescope = ((u!=v)!=(v!=w))==(u!=w);
+    let cancel = (((u!=v)!=w)==false)==((u!=w)==v);
+    pigeon && telescope && cancel
+}
+
+// A four-edge cycle with zero grade. The two opposite r steps have
+// the same change, so the remaining labels agree on this question.
+fn cut_four(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let first = a!=b;
+    let second = b!=c;
+    let third = c!=d;
+    let fourth = d!=a;
+    (first!=third) || (second==fourth)
+}
+
+// Five sites and five commands. Four spokes exchange the hub 100 with
+// one leaf. The last command interchanges 000/001 and 010/011.
+// Every successful transition has its command's constant XOR change,
+// hence all closed successful walks have zero total change. The five
+// changes are distinct and nonzero. No omitted edge can be added
+// without changing a command's displacement.
+type Node is A | B | C | D | Hub;
+fn hi(x:Node)->Bool { match x { Node.Hub=>true,_=>false } }
+fn mid(x:Node)->Bool { match x { Node.C=>true,Node.D=>true,_=>false } }
+fn lo(x:Node)->Bool { match x { Node.B=>true,Node.D=>true,_=>false } }
+fn same(x:Node,y:Node)->Bool {
+    match x {
+        Node.A=>match y {Node.A=>true,_=>false},
+        Node.B=>match y {Node.B=>true,_=>false},
+        Node.C=>match y {Node.C=>true,_=>false},
+        Node.D=>match y {Node.D=>true,_=>false},
+        Node.Hub=>hi(y)
+    }
+}
+fn step(k:Node,x:Node)->Node {
+    if hi(k) {
+        match x {Node.A=>Node.B,Node.B=>Node.A,Node.C=>Node.D,Node.D=>Node.C,_=>Node.Hub}
+    } else {
+        if hi(x) { k } else { if same(k,x) { Node.Hub } else { x } }
+    }
+}
+fn star_domain(k:Node,x:Node)->Bool
+    ensures result
+{
+    let y = step(k,x);
+    let h = hi(x)!=(!hi(k));
+    let m = mid(x)!=mid(k);
+    let l = lo(x)!=(hi(k) || lo(k));
+    if h && (m || l) { same(x,y) }
+    else { (hi(y)==h) && (mid(y)==m) && (lo(y)==l) && !same(x,y) }
+}
+
+// Every pair of distinct commands disagrees at the hub.
+fn star_meeting(a:Node,b:Node)->Bool
+    ensures result == !same(a,b)
+{
+    let ab = step(a,step(b,Node.Hub));
+    let ba = step(b,step(a,Node.Hub));
+    !same(ab,ba)
+}
+
+// The hub is reachable from every site and vice versa. Every command
+// is active, yet A cannot reach C in one move. Spoke A and the leaf
+// swap commute at C, so their common defect support is proper.
+fn star_limits(k:Node)->Bool
+    ensures result
+{
+    let to_hub = hi(step(k,k));
+    let from_hub = same(step(k,Node.Hub),k);
+    let active = !hi(step(k,Node.Hub)) || !same(step(k,Node.A),Node.A);
+    let missing = !same(step(k,Node.A),Node.C);
+    let left = step(Node.A,step(Node.Hub,Node.C));
+    let right = step(Node.Hub,step(Node.A,Node.C));
+    to_hub && from_hub && active && missing && same(left,right)
+}

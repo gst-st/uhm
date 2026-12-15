@@ -8,6 +8,8 @@ description: Diagnosability and faithful-representation bounds; functional-role 
 
 $N=7$ is the selected linear dimension of UHM [P]. The [refusal experiment](../../core/foundations/why-seven#rank) gives a sharp bound [T]. In the connected seven-position regime seven questions isolate seven individual states. Homogeneous linear readout of all future refusals requires seven independent vectors and a permutation representation attains this bound. A three-bit code with nonlinear decoding shows why linearity matters. The two lower bounds below have different premises.
 
+[Minimality under inclusion](../../core/foundations/action-origin#atom) has a separate meaning. Under the stated premises two order comparisons of a pair with different verdicts determine a unique least closed part of seven classes. This constrains which actions and observations a subsystem can retain. The linear rank bound requires a further condition on readout.
+
 ## Functional roles and linear dimension
 
 Articulation, structure, dynamics, logic, interiority, ground and unity are the seven semantic roles of the chosen model [D]/[I]. A role is not a vector, and the existence of different operators does not force different basis coordinates.

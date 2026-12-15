@@ -17,6 +17,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/operational-processes',
         'core/foundations/two-interventions',
         'core/foundations/stable-distinctions',
+        'core/foundations/action-origin',
         'core/foundations/why-seven',
         'core/foundations/dynamics-of-distinctions',
         'core/foundations/mathematical-foundations',

@@ -8,6 +8,8 @@ description: Typed AP, PH, QG and viability assumptions with exact matrix identi
 
 AP, PH, QG and V specify model requirements and interpretation rules. The [mathematical kernel](/docs/reference/mathematical-kernel) governs their use. The [refusal experiment](./why-seven) derives seven distinguishable states from conditions on actions. Identifying these states with seven independent directions of a holon needs a separate argument.
 
+The [least experiment with variable order dependence](./action-origin#atom) derives reversibility, unique refusals and local consistency from testable properties of the source. The thirteen Actica conditions allow other regimes too.
+
 ## Autonomy {#предварительное-условие-автономность}
 
 First declare a system/environment tensor factorization and observation boundary. A reduced state is $\rho_S=\operatorname{Tr}_{E}\rho_{SE}$. For a quantum Markov condition use **disjoint factors** $S,B,E$ and $I(S:E\mid B)=S(SB)+S(BE)-S(B)-S(SBE)=0$. Calling $B$ both a part of $S$ and a separate factor makes the expression ill typed.

@@ -9,6 +9,8 @@ Reversibility alone leaves the answer open. A stronger result comes from watchin
 
 Here *stable* means that all future answers to the declared questions agree for any states grouped together. This is the [action criterion of Autogeny](./stable-distinctions). It says nothing about relaxation times or robustness to measurement noise.
 
+The [derivation from action and observation](./action-origin) explains when these controls can be obtained from a larger repertoire. It recovers reversibility, unique refusals and the square law. It also tells us when the seven positions exhaust the sector.
+
 ## What has to be measured {#rules}
 
 Take a set of preparations with decidable equality, of unspecified size. Fix three controls $F,G,T$. These are explicit requirements [P].

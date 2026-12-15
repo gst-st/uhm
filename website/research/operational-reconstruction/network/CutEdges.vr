@@ -1,0 +1,123 @@
+// Edges are successful moves only. Completeness refers to ordered pairs
+// of distinct sites. Determinism is per input and command. The two- and
+// four-edge checks below apply to closed walks, including repetitions.
+public theorem cut_reverse(
+    site:Type,label:Type,e:fn(site,label,site)->Type,
+    reach:fn<i:meta site,j:meta site,R:meta Type>(
+        fn(fn<p:meta fn(site)->Type>(p(i))->p(j))->R,fn<t:meta label>(e(i,t,j))->R)->R,
+    two:fn<i:meta site,j:meta site,a:meta label,b:meta label,p:meta fn(label)->Type>(
+        e(i,a,j),e(j,b,i),p(b))->p(a),
+    x:site,r:label,y:site,link:e(x,r,y)):e(y,r,x)
+proof = reach(y,x,e(y,r,x),
+    |eq:fn<p:meta fn(site)->Type>(p(y))->p(x)|
+        eq(|z:site| forall h:e(z,r,y). e(y,r,x),
+            |h:e(y,r,y)| eq(|w:site| e(y,r,w),h))(link),
+    |t:label| |back:e(y,t,x)| two(x,y,r,t,|b:label| e(y,b,x),link,back,back));
+
+// The sandwich u -r-> x -q-> y -r-> v reduces to a single q.
+// If v=u, reversing the last edge forces the middle edge to be a loop.
+// Otherwise a return edge exists and the four-edge test names its label.
+public theorem cut_sandwich(
+    site:Type,label:Type,e:fn(site,label,site)->Type,
+    reach:fn<i:meta site,j:meta site,R:meta Type>(
+        fn(fn<p:meta fn(site)->Type>(p(i))->p(j))->R,fn<t:meta label>(e(i,t,j))->R)->R,
+    reverse:fn<i:meta site,a:meta label,j:meta site>(e(i,a,j))->e(j,a,i),
+    unique:fn<i:meta site,a:meta label,j:meta site,k:meta site,p:meta fn(site)->Type>(
+        e(i,a,j),e(i,a,k),p(j))->p(k),
+    moves:fn<i:meta site,a:meta label,R:meta Type>(e(i,a,i))->R,
+    four:fn<i:meta site,j:meta site,k:meta site,l:meta site,
+        a:meta label,b:meta label,c:meta label,p:meta fn(label)->Type>(
+        e(i,a,j),e(j,b,k),e(k,a,l),e(l,c,i),p(c))->p(b),
+    u:site,x:site,y:site,v:site,r:label,q:label,
+    first:e(u,r,x),middle:e(x,q,y),last:e(y,r,v)):e(u,q,v)
+proof = reach(v,u,e(u,q,v),
+    |eq:fn<p:meta fn(site)->Type>(p(v))->p(u)|
+        moves(y,q,e(u,q,v),unique(u,r,x,y,|z:site| e(z,q,y),first,
+            reverse(y,r,u,eq(|z:site| e(y,r,z),last)),middle)),
+    |t:label| |back:e(v,t,u)| four(u,x,y,v,r,q,t,|a:label| e(u,a,v),
+        first,middle,last,back,reverse(v,t,u,back)));
+
+// Three sides suffice. Reversing the two steps of one order and
+// appending the other initial edge forces the fourth side to exist.
+public theorem cut_square(
+    site:Type,label:Type,e:fn(site,label,site)->Type,
+    reverse:fn<i:meta site,a:meta label,j:meta site>(e(i,a,j))->e(j,a,i),
+    sandwich:fn<i:meta site,j:meta site,k:meta site,l:meta site,a:meta label,b:meta label>(
+        e(i,a,j),e(j,b,k),e(k,a,l))->e(i,b,l),
+    x:site,y:site,w:site,u:site,r:label,q:label,
+    xy:e(x,r,y),yu:e(y,q,u),xw:e(x,q,w)):e(w,r,u)
+proof = reverse(u,r,w,sandwich(u,y,x,w,q,r,
+    reverse(y,q,u,yu),reverse(x,r,y,xy),xw));
+
+// If q fails at u, an r edge from x to u cannot be repeated at y,
+// the target of any q edge from x.
+public theorem cut_refusal(
+    site:Type,label:Type,e:fn(site,label,site)->Type,
+    reverse:fn<i:meta site,a:meta label,j:meta site>(e(i,a,j))->e(j,a,i),
+    sandwich:fn<i:meta site,j:meta site,k:meta site,l:meta site,a:meta label,b:meta label>(
+        e(i,a,j),e(j,b,k),e(k,a,l))->e(i,b,l),
+    x:site,y:site,u:site,r:label,q:label,xu:e(x,r,u),xy:e(x,q,y),
+    blocked:fn<z:meta site,R:meta Type>(e(u,q,z))->R,
+    v:site,R:Type,last:e(y,r,v)):R
+proof = blocked(v,R,sandwich(u,x,y,v,r,q,reverse(x,r,u,xu),xy,last));
+
+// Unique rejection per input plus one success of q implies at most
+// one rejection per command. Transport compares both at that success's
+// target. The existence of a rejection is a separate counting step.
+public theorem cut_single(
+    site:Type,label:Type,e:fn(site,label,site)->Type,
+    reach:fn<i:meta site,j:meta site,R:meta Type>(
+        fn(fn<p:meta fn(site)->Type>(p(i))->p(j))->R,fn<t:meta label>(e(i,t,j))->R)->R,
+    unique:fn<i:meta site,a:meta label,j:meta site,k:meta site,p:meta fn(site)->Type>(
+        e(i,a,j),e(i,a,k),p(j))->p(k),
+    transfer:fn<i:meta site,j:meta site,k:meta site,a:meta label,b:meta label>(
+        e(i,a,k),e(i,b,j),fn<z:meta site,R:meta Type>(e(k,b,z))->R)->
+        fn<w:meta site,S:meta Type>(e(j,a,w))->S,
+    row:fn<i:meta site,a:meta label,b:meta label,p:meta fn(label)->Type>(
+        fn<z:meta site,R:meta Type>(e(i,a,z))->R,
+        fn<z:meta site,R:meta Type>(e(i,b,z))->R,p(a))->p(b),
+    x:site,y:site,q:label,xy:e(x,q,y),u:site,v:site,
+    miss_u:fn<z:meta site,R:meta Type>(e(u,q,z))->R,
+    miss_v:fn<z:meta site,R:meta Type>(e(v,q,z))->R):u==v
+proof = reach(x,u,u==v,
+    |eq:fn<p:meta fn(site)->Type>(p(x))->p(u)| miss_u(y,u==v,eq(|i:site| e(i,q,y),xy)),
+    |r:label| |xu:e(x,r,u)| reach(x,v,u==v,
+        |eq:fn<p:meta fn(site)->Type>(p(x))->p(v)| miss_v(y,u==v,eq(|j:site| e(j,q,y),xy)),
+        |s:label| |xv:e(x,s,v)| unique(x,s,u,v,|w:site| u==w,
+            row(y,r,s,|a:label| e(x,a,u),
+                transfer(x,y,u,r,q,xu,xy,miss_u),transfer(x,y,v,s,q,xv,xy,miss_v),xu),
+            xv,@builtin_refl(u))));
+
+// A defect support meets a central one. When both stops k,l lie
+// outside the centre, the intersection must use the third point.
+// This gives the safe-to-unsafe half of flag transport from incidences.
+public theorem cut_meeting(
+    site:Type,go:fn(site,site)->site,hit:fn(site)->Type,
+    k:site,l:site,miss_k:fn<R:meta Type>(hit(k))->R,miss_l:fn<R:meta Type>(hit(l))->R,
+    meet:fn<R:meta Type>(fn<w:meta site>(hit(w),
+        fn<p:meta fn(site)->Type>(p(k),p(l),p(go(k,l)))->p(w))->R)->R):hit(go(k,l))
+proof = meet(hit(go(k,l)),
+    |w:site| |in_centre:hit(w)|
+    |three:fn<p:meta fn(site)->Type>(p(k),p(l),p(go(k,l)))->p(w)|
+    three(|z:site| forall h:hit(z). hit(go(k,l)),
+        |a:hit(k)| miss_k(hit(go(k,l)),a),
+        |b:hit(l)| miss_l(hit(go(k,l)),b),
+        |c:hit(go(k,l))| c)(in_centre));
+
+// A closed subexperiment keeps every edge between its points.
+// The stop of that edge's label must itself lie in the subexperiment.
+public theorem cut_internal(
+    site:Type,label:Type,e:fn(site,label,site)->Type,
+    reach:fn<i:meta site,j:meta site,R:meta Type>(
+        fn(fn<p:meta fn(site)->Type>(p(i))->p(j))->R,fn<t:meta label>(e(i,t,j))->R)->R,
+    transfer:fn<i:meta site,j:meta site,k:meta site,a:meta label,b:meta label>(
+        e(i,a,k),e(i,b,j),fn<z:meta site,R:meta Type>(e(k,b,z))->R)->
+        fn<w:meta site,S:meta Type>(e(j,a,w))->S,
+    inside:fn(site)->Type,
+    closed:fn<i:meta site,j:meta site,k:meta site,a:meta label>(
+        inside(i),inside(j),fn<z:meta site,R:meta Type>(e(j,a,z))->R,e(i,a,k))->inside(k),
+    x:site,y:site,u:site,q:label,start:inside(x),finish:inside(y),xy:e(x,q,y),
+    blocked:fn<z:meta site,R:meta Type>(e(u,q,z))->R):inside(u)
+proof = reach(x,u,inside(u),
+    |eq:fn<p:meta fn(site)->Type>(p(x))->p(u)| eq(inside,start),
+    |r:label| |xu:e(x,r,u)| closed(x,y,u,r,start,finish,transfer(x,y,u,r,q,xu,xy,blocked),xu));

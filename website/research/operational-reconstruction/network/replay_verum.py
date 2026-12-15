@@ -665,7 +665,190 @@ def expected_safe_witness():
             ('accept',accept)]
     return telescope(world,'answer')
 
+def arity(*types):
+    """Curried nondependent function. The last argument is the codomain."""
+    return quantify([('_',t) for t in types[:-1]],types[-1])
+
+def substitution(carrier, source, target):
+    return pi('test',arrow(carrier,UNIVERSE),arrow(app('test',source),app('test',target)))
+
+def expected_cut_return():
+    def read(i):
+        return app('read',i)
+    def same(a,b):
+        return substitution('bit',a,b)
+    def implication(i,k,j,l):
+        return quantify([(z,'point') for z in 'ijkl']+[('p',arrow('bit',UNIVERSE))],
+            arity(app('edge','i','j'),app('edge','k','l'),same(read(i),read(k)),
+                  app('p',read(j)),app('p',read(l))))
+    binary = quantify([(z,'bit') for z in 'abc']+[('R',UNIVERSE)],
+        arity(arrow(same('a','b'),'R'),arrow(same('b','c'),'R'),arrow(same('a','c'),'R'),'R'))
+    world = [('point',UNIVERSE), ('bit',UNIVERSE), ('edge',arity('point','point',UNIVERSE)),
+             ('read',arrow('point','bit'))] + [(z,'point') for z in 'xyz']
+    return telescope(world + [('first',app('edge','x','y')), ('second',app('edge','y','z')),
+        ('binary',binary), ('preserve',implication('i','k','j','l')),
+        ('reflect',implication('j','l','i','k'))],same(read('x'),read('z')))
+
+def cut_world():
+    return [(z,UNIVERSE) for z in ('site','label','chain','bit')] + [
+        ('edge',arity('site','label','site',UNIVERSE))]
+
+def expected_cut_path():
+    def read(i):
+        return app('read',i)
+    def grade(c):
+        return app('grade',c)
+    def add(u,v):
+        return app('add',u,v)
+    def same(a,b):
+        return substitution('bit',a,b)
+    link = [('i','site'),('a','label'),('j','site')]
+    visit = app('edge','i','a','j')
+    family = arity('site','chain',{'Universe':{'Concrete':1}})
+    step = quantify(link+[('c','chain')],arity(visit,app('M','i','c'),
+                    app('M','j',app('append','c','a'))))
+    walk = pi('M',family,arity(step,app('M','x','empty'),app('M','y','total')))
+    base = same(grade('empty'),add(read('x'),read('x')))
+    advance = quantify([('c','chain'),('a','label')],
+        same(grade(app('append','c','a')),add(grade('c'),app('mark','a'))))
+    observed = quantify(link+[('p',arrow('bit',UNIVERSE))],
+        arity(visit,app('p',app('mark','a')),app('p',add(read('i'),read('j')))))
+    cancel = quantify([(z,'bit') for z in 'uvw'],
+        same(add(add('u','v'),add('v','w')),add('u','w')))
+    return telescope(cut_world() + [
+        ('append',arity('chain','label','chain')), ('read',arrow('site','bit')),
+        ('mark',arrow('label','bit')), ('grade',arrow('chain','bit')),
+        ('add',arity('bit','bit','bit')), ('empty','chain'), ('x','site'), ('y','site'),
+        ('total','chain'), ('walk',walk), ('base',base), ('advance',advance),
+        ('observed',observed), ('cancel',cancel)], ('id','bit',grade('total'),add(read('x'),read('y'))))
+
+def expected_cut_from_cycles():
+    def eq(a,b):
+        return ('id','bit',a,b)
+    def add(a,b):
+        return app('add',a,b)
+    def grade(c):
+        return app('grade',c)
+    def root(x):
+        return app('root_path',x)
+    close = quantify([('i','site'),('b','label'),('j','site')],
+        arrow(app('edge','i','b','j'),app('cycle',app('join',
+              app('join',root('i'),app('unit','b')),root('j')))))
+    null = pi('c','chain',arrow(app('cycle','c'),eq(grade('c'),'zero')))
+    additive = quantify([('c','chain'),('d','chain')],substitution('bit',
+        grade(app('join','c','d')),add(grade('c'),grade('d'))))
+    cancel = quantify([(z,'bit') for z in 'uvw'],
+        arrow(eq(add(add('u','v'),'w'),'zero'),eq(add('u','w'),'v')))
+    return telescope(cut_world() + [
+        ('root_path',arrow('site','chain')), ('unit',arrow('label','chain')),
+        ('join',arity('chain','chain','chain')), ('cycle',arrow('chain',UNIVERSE)),
+        ('grade',arrow('chain','bit')), ('add',arity('bit','bit','bit')), ('zero','bit'),
+        ('x','site'), ('a','label'), ('y','site'), ('link',app('edge','x','a','y')),
+        ('close',close), ('null',null), ('additive',additive), ('cancel',cancel)],
+        eq(add(grade(root('x')),grade(root('y'))),grade(app('unit','a'))))
+
+def expected_cut_block():
+    go = lambda x: app('go','a',x)
+    shift = lambda x: app('shift',x)
+    prop = arrow('site',UNIVERSE)
+    bind = [('a','key'),('x','site')]
+    step = lambda f: quantify(bind,arrow(app(f,'x'),app(f,go('x'))))
+    generate = pi('Q',prop,arity(app('Q','origin'),step('Q'),app('Q','end')))
+    commute = quantify(bind,substitution('site',go(shift('x')),shift(go('x'))))
+    return telescope([('site',UNIVERSE),('key',UNIVERSE),
+        ('go',arity('key','site','site')),('shift',arrow('site','site')),
+        ('origin','site'),('end','site'),('inside',prop),('generate',generate),
+        ('commute',commute),('seed',app('inside',shift('origin'))),
+        ('closed',step('inside'))],app('inside',shift('end')))
+
+def expected_cut_idle():
+    a = lambda x: app('go','a',x)
+    b = lambda x: app('go','b',x)
+    return telescope([('site',UNIVERSE),('key',UNIVERSE),
+        ('go',arity('key','site','site')),('x','site'),('a','key'),('b','key'),
+        ('fixed',substitution('site','x',a('x'))),
+        ('swap',substitution('site',b(a('x')),a(b('x'))))],
+        ('id','site',b('x'),a(b('x'))))
+
+def expected_cut_edge(name):
+    """One signature for edge lemmas and their use as premises downstream."""
+    def ids(sites, labels):
+        return [(z,'site') for z in sites] + [(z,'label') for z in labels]
+    def e(i,a,j):
+        return app('e',i,a,j)
+    def test(t):
+        return arrow(t,UNIVERSE)
+    def miss(i,a):
+        return quantify([('z','site'),('R',UNIVERSE)],arrow(e(i,a,'z'),'R'))
+    def clause(variables,*body):
+        return quantify(variables,arity(*body))
+    def prove(inputs,statement):
+        return telescope([('site',UNIVERSE),('label',UNIVERSE),
+                          ('e',arity('site','label','site',UNIVERSE))]+inputs,statement)
+    reach = ('reach',clause(ids('ij','')+[('R',UNIVERSE)],
+        arrow(substitution('site','i','j'),'R'),pi('a','label',arrow(e('i','a','j'),'R')),'R'))
+    two = ('two',clause(ids('ij','ab')+[('p',test('label'))],
+        e('i','a','j'),e('j','b','i'),app('p','b'),app('p','a')))
+    reverse = ('reverse',clause([('i','site'),('a','label'),('j','site')],
+        e('i','a','j'),e('j','a','i')))
+    unique = ('unique',clause([('i','site'),('a','label'),('j','site'),('k','site'),('p',test('site'))],
+        e('i','a','j'),e('i','a','k'),app('p','j'),app('p','k')))
+    moves = ('moves',clause(ids('i','a')+[('R',UNIVERSE)],e('i','a','i'),'R'))
+    four = ('four',clause(ids('ijkl','abc')+[('p',test('label'))],
+        e('i','a','j'),e('j','b','k'),e('k','a','l'),e('l','c','i'),app('p','c'),app('p','b')))
+    sandwich = ('sandwich',clause(ids('ijkl','ab'),
+        e('i','a','j'),e('j','b','k'),e('k','a','l'),e('i','b','l')))
+    transfer = ('transfer',clause(ids('ijk','ab'),
+        e('i','a','k'),e('i','b','j'),miss('k','b'),miss('j','a')))
+    row = ('row',clause(ids('i','ab')+[('p',test('label'))],
+        miss('i','a'),miss('i','b'),app('p','a'),app('p','b')))
+    if name=='reverse':
+        return prove([reach,two,('x','site'),('r','label'),('y','site'),
+            ('xy',e('x','r','y'))],e('y','r','x'))
+    if name=='sandwich':
+        return prove([reach,reverse,unique,moves,four]+ids('uxyv','rq')+[
+            ('ux',e('u','r','x')), ('xy',e('x','q','y')), ('yv',e('y','r','v'))],e('u','q','v'))
+    if name=='square':
+        return prove([reverse,sandwich]+ids('xywu','rq')+[
+            ('xy',e('x','r','y')), ('yu',e('y','q','u')), ('xw',e('x','q','w'))],e('w','r','u'))
+    if name=='refusal':
+        return prove([reverse,sandwich]+ids('xyu','rq')+[
+            ('xu',e('x','r','u')), ('xy',e('x','q','y')), ('blocked',miss('u','q'))],miss('y','r'))
+    if name=='internal':
+        inside = lambda x: app('inside',x)
+        closed = ('closed',clause(ids('ijk','a'),
+            inside('i'),inside('j'),miss('j','a'),e('i','a','k'),inside('k')))
+        return prove([reach,transfer,('inside',test('site')),closed]+ids('xyu','q')+[
+            ('start',inside('x')),('finish',inside('y')),('xy',e('x','q','y')),
+            ('blocked',miss('u','q'))],inside('u'))
+    if name=='single':
+        return prove([reach,unique,transfer,row]+ids('xy','q')+[
+            ('xy',e('x','q','y')), ('u','site'), ('v','site'),
+            ('miss_u',miss('u','q')), ('miss_v',miss('v','q'))],('id','site','u','v'))
+    raise ValueError(name)
+
+def expected_cut_meeting():
+    def hit(x):
+        return app('hit',x)
+    def miss(x):
+        return pi('R',UNIVERSE,arrow(hit(x),'R'))
+    last = app('go','k','l')
+    three = pi('p',arrow('site',UNIVERSE),
+               arity(app('p','k'),app('p','l'),app('p',last),app('p','w')))
+    meet = pi('R',UNIVERSE,arrow(pi('w','site',arity(hit('w'),three,'R')),'R'))
+    return telescope([('site',UNIVERSE), ('go',arity('site','site','site')),
+        ('hit',arrow('site',UNIVERSE)), ('k','site'), ('l','site'),
+        ('miss_k',miss('k')), ('miss_l',miss('l')), ('meet',meet)],hit(last))
+
 LOGICAL_TYPES = {
+    'cut_return': expected_cut_return,
+    'cut_block': expected_cut_block,
+    'cut_idle': expected_cut_idle,
+    'cut_path': expected_cut_path,
+    'cut_from_cycles': expected_cut_from_cycles,
+    **{'cut_'+name: (lambda lemma=name: expected_cut_edge(lemma))
+       for name in ('reverse','sandwich','square','refusal','single','internal')},
+    'cut_meeting': expected_cut_meeting,
     'square_trace': expected_square_trace,
     'meeting_walk': expected_meeting_walk,
     'refusal_triplet': expected_refusal_triplet,
@@ -793,6 +976,42 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('CutPaths.vr','pi-id','cut_return',None,
+     'yz(pred,reflect(x,y,y,z,pred,first,second,yz,start))','yz(pred,start)'),
+    ('CutPaths.vr','pi-id','cut_block',None,
+     'closed(a,shift(x),h)','closed(a,x,h)'),
+    ('CutPaths.vr','pi-id','cut_idle',None,
+     'go(b,x)==go(b,w),@builtin_refl','go(b,x)==go(a,w),@builtin_refl'),
+    ('CutPaths.vr','pi-id','cut_path',None,
+     'observed(i,a,j,|b:bit|','observed(j,a,i,|b:bit|'),
+    ('CutPaths.vr','pi-id','cut_from_cycles',None,
+     'close(x,a,y,link)','close(y,a,x,link)'),
+    ('CutEdges.vr','pi-id','cut_reverse',None,
+     'two(x,y,r,t,|b:label|','two(x,y,t,r,|b:label|'),
+    ('CutEdges.vr','pi-id','cut_sandwich',None,
+     'four(u,x,y,v,r,q,t,','four(u,x,y,v,r,t,q,'),
+    ('CutEdges.vr','pi-id','cut_square',None,
+     'reverse(y,q,u,yu),reverse(x,r,y,xy),xw','reverse(y,q,u,yu),xy,xw'),
+    ('CutEdges.vr','pi-id','cut_refusal',None,
+     'sandwich(u,x,y,v,r,q,','sandwich(u,x,y,v,q,r,'),
+    ('CutEdges.vr','pi-id','cut_single',None,
+     'row(y,r,s,|a:label|','row(x,r,s,|a:label|'),
+    ('CutEdges.vr','pi-id','cut_internal',None,
+     'closed(x,y,u,r,start,finish,','closed(x,y,u,r,finish,start,'),
+    ('CutEdges.vr','pi-id','cut_meeting',None,
+     'miss_l(hit(go(k,l)),b)','miss_k(hit(go(k,l)),b)'),
+    ('CutControls.vr','finite','cut_mask',16,
+     'let delta = x!=y','let delta = x!=z'),
+    ('CutControls.vr','finite','cut_bits',8,
+     'let cancel = (((u!=v)!=w)==false)','let cancel = (((u!=w)!=w)==false)'),
+    ('CutControls.vr','finite','cut_four',16,
+     'let fourth = d!=a','let fourth = d!=b'),
+    ('CutControls.vr','finite','star_domain',25,
+     'let l = lo(x)!=(hi(k) || lo(k))','let l = lo(x)!=lo(k)'),
+    ('CutControls.vr','finite','star_meeting',25,
+     'let ba = step(b,step(a,Node.Hub))','let ba = step(a,step(b,Node.Hub))'),
+    ('CutControls.vr','finite','star_limits',5,
+     'let missing = !same(step(k,Node.A),Node.C)','let missing = !same(step(k,Node.A),Node.B)'),
     ('PhaseControls.vr','finite','phase_rectangle',16,
      'plus && minus','plus || minus'),
     ('PhaseControls.vr','finite','phase_edge',32,

@@ -13,6 +13,18 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Testing the order of actions {#order-test}
+
+For the [minimal experiment criterion](../core/foundations/action-origin#selection), fix the sector, both roles of the objects, admissible requests, probes and rule for comparing continuations in advance. The completeness of the class list and the induced action need independent justification. Missing transitions cannot be recorded as refusals.
+
+1. Recover single transitions. Check access, path shortening and successful circuits of lengths two and four. Distinguish a failed premise from an unobserved case.
+2. From the table predict both orders for each pair of commands and each start. Record the disagreement sets and the overlap verdict before fresh trials. Also record the predictions for the other commands from the extracted triple.
+3. Independently prepare the starts and run both orders, including refusals. Compare continuations and check the predictions. In a deterministic regime one distinguishing continuation refutes a predicted equality. Finite agreement without a proved depth bound remains inconclusive.
+
+After one order disagreement, record the start and the two single-command outcomes. Each command in the repertoire is predicted to succeed at one or more of these three preparations. A command refusing at all three refutes the joint premises even without a census of the disagreement sets.
+
+Disjoint sets under the premises rule out minimality of the whole sector and are compatible with local sevens. If repeated trials of a command from the same reported class diverge, check the state description itself.
+
 ## Can actions predict a sign? {#sign-test}
 
 For [two interventions](../core/foundations/why-seven#phase), record whether any start allows both orders of the two moves. Lock this answer before measuring signs. A positive answer predicts at least one calibrated sign reversal under regrouping. A negative answer predicts none. Require all accessible trials, zero controls and equal amplitudes. A failed control counts against the joint model. Missing measurements leave the test unresolved.
