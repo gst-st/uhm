@@ -39,6 +39,62 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Independent inputs and observation refinement
+
+[JointDemand](../JointDemand.lean) starts with the original Actica evaluation and Autogeny equivalence in both slots. A candidate that displaces every member of a closed stage is an independent input. Every partial set of requirements missing an old position is met by that position. `JointDemand.stopping` proves that closure under the full finite derivation protocol is equivalent to each allowed primitive answer on old inputs having some old refusal. Reuse and composition of available inputs are explicit in this protocol. A-9 supplies a witness when the request is admissible, confined to the sector and requires these displacements. [DemandModels](../DemandModels.lean) retains all original configurations and proves the independence of admission even with identical satisfaction, evaluation and observations. The source models have a co-orbit escaping every fixed object's reach, a sufficient witness for A-8 under the extension. No closure of admissibility under conjunction is assumed.
+
+[DualNovelty](../DualNovelty.lean) constructs a separating bit from a finite census. The bits classify orbits of internal actions. [SymmetryAction](../SymmetryAction.lean) constructs involutions sending any outsider to any other while fixing the history. For nonempty histories the common fixed points are exactly the generated part. [InvariantLayer](../InvariantLayer.lean) distinguishes fixing an element from preserving a layer as a set. With an outside witness the latter is equivalent to having a single additional layer, and to additivity of the indicator of the complement on distinct inputs.
+
+[Innovation](../Innovation.lean) permits partial and multivalued primitives of arbitrary finite arity. An outside derivation exists exactly when a primitive has an outside answer on old arguments. Single-valued equivariant primitives give no escape. For equivariant relations, a single possible outside answer implies that every outsider is possible on that very call. Actual use of a parameter moved by the symmetry must be represented among the arguments. [ObservationInnovation](../ObservationInnovation.lean) treats a separate question, splitting old equivalence on a fixed source. It proves the exact conservation criterion, extracts a first separating primitive when old pairs can be resolved, and checks a genuine split by activating another slot or reading depth in a model of all thirteen conditions.
+
+Native Verum checks the parameterized joint test, issue of an admitted request and both implications of the two-input test under the stated union and cancellation laws in [JointDemand](JointDemand.vr). [Innovation](Innovation.vr) checks closure and an escape witness for the active input slots of admissible primitives, and the symmetry obstruction given pointwise equivariance and the stated fixed-point hypotheses. The transitivity proof, cardinalities and Actica models are Lean results.
+
+The following Lean control enumerates every answer in three finite models. The outputs count old positions, successful commands and whether two distinct answers and their product all succeed. The enumeration uses the same three initial positions at every width.
+
+~~~lean
+import DemandModels
+open UHM.EndogenousExamples UHM.GeneratedClosure
+def exercise (k : Nat) (w : List (Point k)) :=
+  let l := history (census k) step w
+  let passes := fun u => l.all fun x => decide (step u x ≠ x)
+  let outsiders := (census k).states.filter passes
+  let second := outsiders.any fun u =>
+    outsiders.any fun v => decide (u ≠ v) && passes (step u v)
+  (l.length, outsiders.length, second)
+#eval exercise 3 [0,1,3]
+#eval exercise 4 [0,1,3]
+#eval exercise 5 [0,1,3]
+example : exercise 3 [0,1,3] = (7,0,false) := by decide +kernel
+example : exercise 4 [0,1,3] = (7,8,false) := by decide +kernel
+example : exercise 5 [0,1,3] = (7,24,true) := by decide +kernel
+~~~
+
+The next cross-check exercises the actual shear on every ordered pair of distinct outsiders, in both census orders for saturation. A failure counts any wrong image, moved old point, broken involution or failed product equation anywhere in the sector. Each order yields (56, 0) and (552, 0) for the two sizes. This execution test complements the general proof in [SymmetryAction](../SymmetryAction.lean).
+
+~~~lean
+import DemandModels
+open UHM.EndogenousExamples UHM.GeneratedClosure UHM.DualNovelty UHM.SymmetryAction
+
+def validate (k : Nat) (w : List (Point k)) (backwards : Bool) :=
+  let c := census k
+  let base := history c step w
+  let xs := c.states
+  let others := xs.filter fun x => decide (x ∉ base)
+  let pairs := others.flatMap fun x => (others.filter (· != x)).map (x, ·)
+  let failed := pairs.filter fun (x,y) =>
+    let s := step x y
+    let kernel := saturate c step x (advance c step base s) (if backwards then xs.reverse else xs)
+    let f := fun z => decide (z ∉ kernel)
+    let g := shear c step f s
+    !(g x == y && base.all (fun z => g z == z) &&
+      xs.all (fun u => g (g u) == u && xs.all (fun v => g (step u v) == step (g u) (g v))))
+  (pairs.length, failed.length)
+#eval validate 4 [0,1,3] false
+#eval validate 4 [0,1,3] true
+#eval validate 5 [0,1,3] false
+#eval validate 5 [0,1,3] true
+~~~
+
 ## Which assumptions force the exchange laws?
 
 [ActicaCountermodels](../ActicaCountermodels.lean) and [ActicaRealization](../ActicaRealization.lean) realize arbitrary local tables inside models of all thirteen Actica conditions. [ActicaSelection](../ActicaSelection.lean) closes actual Autogeny observations under both argument slots. On a finite closed sector, access and admissible two-step requests give direct reach by A-4 and A-9. The admissibility of these requests is an extra hypothesis.
@@ -145,6 +201,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 ## Canon pages
 
 - [Generation of the first seven](../../../docs/core/foundations/generation-of-seven.md)
+- [Independent distinctions](../../../docs/core/foundations/independent-distinctions.md)
 - [Action, observation and minimality](../../../docs/core/foundations/action-origin.md)
 - [Stable distinctions and scale](../../../docs/core/foundations/stable-distinctions.md)
 - [Two interventions and the complete census](../../../docs/core/foundations/two-interventions.md)

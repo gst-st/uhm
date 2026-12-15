@@ -1,0 +1,125 @@
+// run is the actual binary evaluator. same compares raw objects by their
+// observable responses. W is the set of old positions. Calibration is only
+// needed at those positions. A successful input moves *every* old position.
+public theorem demand_outside(
+    site:Type,obj:Type,rep:fn(site)->obj,run:fn(obj,obj)->obj,
+    same:fn(obj,obj)->Type,W:fn(site)->Type,
+    cal:fn<x:meta site>(W(x))->same(run(rep(x),rep(x)),rep(x)),
+    u:site,pass:fn<x:meta site,T:meta Type>(W(x),same(run(rep(u),rep(x)),rep(x)))->T,
+    R:Type,old:W(u)):R
+proof = pass(u,R,old,cal(u,old));
+
+// For the converse, two equal responses at a fixed input reflect equality
+// of the applied objects. Distinct observable representatives then allow
+// transport of membership in W. join is symmetry followed by transitivity.
+public theorem demand_pass(
+    site:Type,obj:Type,rep:fn(site)->obj,run:fn(obj,obj)->obj,
+    same:fn(obj,obj)->Type,W:fn(site)->Type,
+    cal:fn<x:meta site>(W(x))->same(run(rep(x),rep(x)),rep(x)),
+    join:fn<a:meta obj,b:meta obj,c:meta obj>(same(a,c),same(b,c))->same(a,b),
+    reflect:fn<i:meta site,j:meta site,k:meta site>(
+        same(run(rep(i),rep(k)),run(rep(j),rep(k))))->same(rep(i),rep(j)),
+    distinct:fn<i:meta site,j:meta site,p:meta fn(site)->Type>(same(rep(i),rep(j)),p(i))->p(j),
+    u:site,outside:fn<T:meta Type>(W(u))->T,
+    x:site,R:Type,old:W(x),still:same(run(rep(u),rep(x)),rep(x))):R
+proof = outside(R,distinct(x,u,W,
+    reflect(x,u,x,join(run(rep(x),rep(x)),run(rep(u),rep(x)),rep(x),cal(x,old),still)),old));
+
+// rich is A-9 at admitted configurations. locate and shift constrain every
+// realization of q. Neither mentions fresh sites. Use one and the same raw
+// witness for its representation, all displacements and the outside result.
+public theorem demand_issue(
+    site:Type,obj:Type,rep:fn(site)->obj,run:fn(obj,obj)->obj,
+    same:fn(obj,obj)->Type,W:fn(site)->Type,
+    cal:fn<x:meta site>(W(x))->same(run(rep(x),rep(x)),rep(x)),
+    compose:fn<a:meta obj,b:meta obj,c:meta obj>(same(a,b),same(b,c))->same(a,c),
+    congruent:fn<a:meta obj,b:meta obj,x:meta obj>(same(a,b))->same(run(a,x),run(b,x)),
+    conf:Type,adm:fn(conf)->Type,sat:fn(obj,conf)->Type,
+    rich:fn<c:meta conf,T:meta Type>(adm(c),fn<a:meta obj>(sat(a,c))->T)->T,
+    q:conf,admitted:adm(q),
+    locate:fn<a:meta obj,T:meta Type>(sat(a,q),fn<u:meta site>(same(a,rep(u)))->T)->T,
+    shift:fn<a:meta obj,x:meta site,T:meta Type>(sat(a,q),W(x),same(run(a,rep(x)),rep(x)))->T,
+    R:Type,answer:fn<a:meta obj,u:meta site>(sat(a,q),same(a,rep(u)),
+        fn<x:meta site,T:meta Type>(W(x),same(run(rep(u),rep(x)),rep(x)))->T,
+        fn<T:meta Type>(W(u))->T)->R):R
+proof = rich(q,R,admitted,|a:obj| |ok:sat(a,q)|
+    locate(a,R,ok,|u:site| |matchU:same(a,rep(u))|
+        answer(a,u,ok,matchU,
+            |x:site| |target:Type| |old:W(x)| |still:same(run(rep(u),rep(x)),rep(x))|
+                shift(a,x,target,ok,old,compose(run(a,rep(x)),run(rep(u),rep(x)),rep(x),
+                    congruent(a,rep(u),rep(x),matchU),still)),
+            |target:Type| |old:W(u)|
+                shift(a,u,target,ok,old,compose(run(a,rep(u)),run(rep(u),rep(u)),rep(u),
+                    congruent(a,rep(u),rep(u),matchU),cal(u,old))))));
+
+// Given x, the enlarged region consists of W, x and all go(x,j) for old j.
+// This union is encoded by its three eliminators, with explicit transport
+// of equality. If distinct x, y and their product pass against W, then x
+// is outside W and y is outside that enlarged region. Only the cancellation
+// law is needed for the product test. The application to an actual generated
+// stage additionally uses its union description.
+public theorem demand_triple(
+    site:Type,obj:Type,rep:fn(site)->obj,run:fn(obj,obj)->obj,
+    same:fn(obj,obj)->Type,W:fn(site)->Type,
+    cal:fn<x:meta site>(W(x))->same(run(rep(x),rep(x)),rep(x)),
+    go:fn(site,site)->site,x:site,y:site,
+    undo:fn<i:meta site,j:meta site,p:meta fn(site)->Type>(p(go(i,go(i,j))))->p(j),
+    apart:fn<T:meta Type>(fn<p:meta fn(site)->Type>(p(x))->p(y))->T,
+    px:fn<k:meta site,T:meta Type>(W(k),same(run(rep(x),rep(k)),rep(k)))->T,
+    py:fn<k:meta site,T:meta Type>(W(k),same(run(rep(y),rep(k)),rep(k)))->T,
+    pxy:fn<k:meta site,T:meta Type>(W(k),same(run(rep(go(x,y)),rep(k)),rep(k)))->T,
+    R:Type,finish:fn(fn<T:meta Type>(W(x))->T,
+        fn<T:meta Type>(fn<s:meta Type>(fn(W(y))->s,
+            fn(fn<p:meta fn(site)->Type>(p(x))->p(y))->s,
+            fn<j:meta site>(W(j),fn<p:meta fn(site)->Type>(p(go(x,j)))->p(y))->s)->s)->T)->R):R
+proof = finish(|t:Type| |old:W(x)| px(x,t,old,cal(x,old)),
+    |t:Type| |member:fn<s:meta Type>(fn(W(y))->s,
+            fn(fn<p:meta fn(site)->Type>(p(x))->p(y))->s,
+            fn<j:meta site>(W(j),fn<p:meta fn(site)->Type>(p(go(x,j)))->p(y))->s)->s|
+    member(t,|h:W(y)| py(y,t,h,cal(y,h)),apart(t),
+        |j:site| |old:W(j)| |eq:fn<p:meta fn(site)->Type>(p(go(x,j)))->p(y)|
+            undo(x,j,|z:site| forall h:W(z). t,
+              |h:W(go(x,go(x,j)))| pxy(go(x,y),t,eq(|s:site| W(go(x,s)),h),
+                cal(go(x,y),eq(|s:site| W(go(x,s)),h))))(old)));
+
+// Conversely, two successive outside inputs give distinct x,y and all
+// three positive tests on the original W. No finiteness or size is assumed.
+public theorem demand_more(
+    site:Type,obj:Type,rep:fn(site)->obj,run:fn(obj,obj)->obj,
+    same:fn(obj,obj)->Type,W:fn(site)->Type,
+    cal:fn<x:meta site>(W(x))->same(run(rep(x),rep(x)),rep(x)),
+    join:fn<a:meta obj,b:meta obj,c:meta obj>(same(a,c),same(b,c))->same(a,b),
+    reflect:fn<i:meta site,j:meta site,k:meta site>(
+        same(run(rep(i),rep(k)),run(rep(j),rep(k))))->same(rep(i),rep(j)),
+    distinct:fn<i:meta site,j:meta site,p:meta fn(site)->Type>(same(rep(i),rep(j)),p(i))->p(j),
+    go:fn(site,site)->site,x:site,y:site,
+    undo:fn<i:meta site,j:meta site,p:meta fn(site)->Type>(p(go(i,go(i,j))))->p(j),
+    fresh:fn<T:meta Type>(W(x))->T,
+    extra:fn<T:meta Type>(fn<s:meta Type>(fn(W(y))->s,
+            fn(fn<p:meta fn(site)->Type>(p(x))->p(y))->s,
+            fn<j:meta site>(W(j),fn<p:meta fn(site)->Type>(p(go(x,j)))->p(y))->s)->s)->T,
+    R:Type,finish:fn(fn<T:meta Type>(fn<p:meta fn(site)->Type>(p(x))->p(y))->T,
+        fn<k:meta site,T:meta Type>(W(k),same(run(rep(x),rep(k)),rep(k)))->T,
+        fn<k:meta site,T:meta Type>(W(k),same(run(rep(y),rep(k)),rep(k)))->T,
+        fn<k:meta site,T:meta Type>(W(k),same(run(rep(go(x,y)),rep(k)),rep(k)))->T)->R):R
+proof = finish(
+    |t:Type| |eq:fn<p:meta fn(site)->Type>(p(x))->p(y)| extra(t,
+        |s:Type| |base:fn(W(y))->s|
+        |atX:fn(fn<p:meta fn(site)->Type>(p(x))->p(y))->s|
+        |hit:fn<j:meta site>(W(j),fn<p:meta fn(site)->Type>(p(go(x,j)))->p(y))->s| atX(eq)),
+    |k:site| |t:Type| |old:W(k)| |still:same(run(rep(x),rep(k)),rep(k))|
+        fresh(t,distinct(k,x,W,reflect(k,x,k,
+            join(run(rep(k),rep(k)),run(rep(x),rep(k)),rep(k),cal(k,old),still)),old)),
+    |k:site| |t:Type| |old:W(k)| |still:same(run(rep(y),rep(k)),rep(k))| extra(t,
+        |s:Type| |base:fn(W(y))->s|
+        |atX:fn(fn<p:meta fn(site)->Type>(p(x))->p(y))->s|
+        |hit:fn<j:meta site>(W(j),fn<p:meta fn(site)->Type>(p(go(x,j)))->p(y))->s|
+        base(distinct(k,y,W,reflect(k,y,k,
+            join(run(rep(k),rep(k)),run(rep(y),rep(k)),rep(k),cal(k,old),still)),old))),
+    |k:site| |t:Type| |old:W(k)| |still:same(run(rep(go(x,y)),rep(k)),rep(k))| extra(t,
+        |s:Type| |base:fn(W(y))->s|
+        |atX:fn(fn<p:meta fn(site)->Type>(p(x))->p(y))->s|
+        |hit:fn<j:meta site>(W(j),fn<p:meta fn(site)->Type>(p(go(x,j)))->p(y))->s|
+        hit(go(x,y),distinct(k,go(x,y),W,reflect(k,go(x,y),k,
+            join(run(rep(k),rep(k)),run(rep(go(x,y)),rep(k)),rep(k),cal(k,old),still)),old),
+            |p:fn(site)->Type| |h:p(go(x,go(x,y)))| undo(x,y,p,h))));

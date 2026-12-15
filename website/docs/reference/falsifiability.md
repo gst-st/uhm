@@ -13,6 +13,15 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Joint request and coverage control {#joint-demand}
+
+Before [testing independence](../core/foundations/independent-distinctions#layers), register the repertoire, observed classes, reset procedure and criterion of equality. Record denied requests, missing responses and observed refusals to change the input separately. Only the last means $m(u,x)=x$.
+
+1. Omit each of the original seven positions in turn. Use its corresponding command on the other six. Any refusal on those six contradicts the hypotheses. Then verify refusal at the omitted input.
+2. Request a single command for all seven. Rule out switching commands between inputs. On success, obtain eight new positions including that command. Test discrimination and held-out transitions using the growth protocol below.
+3. If a second command $v\ne u$ also passes, obtain $m(u,v)$ and test it as a command on the seven. Success rules out size 15. A refusal predicts that both commands generate the same extension. Check this against their closures.
+4. State what warrants exhaustive coverage of the sector. When instruments change, check [command and observation transfer](../core/foundations/independent-distinctions#probes). Without a verified correspondence between old and new classes, a size comparison cannot establish growth.
+
 ## Testing growth without choosing a dimension {#growth-test}
 
 For the [growth law](../core/foundations/generation-of-seven#growth), register how inputs, actions and outcomes will be identified. Test self-application separately for the original operation. If addressing commands by their stops, justify and fix the correspondence before testing.

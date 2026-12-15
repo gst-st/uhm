@@ -910,7 +910,155 @@ def expected_growth(name):
             old(mul(shifted,mul('u','y'))))
     raise ValueError(name)
 
+def expected_innovation(name):
+    # Independent Pi types. A slot is indexed by its operation, and a proof
+    # of activity is always required before asking for the child at that slot.
+    def neg(t):
+        return pi('void',UNIVERSE,arrow(t,'void'))
+    def W(x):
+        return app('W',x)
+    def go(i,j):
+        return app('go',i,j)
+    pred = arrow('site',UNIVERSE)
+    ordinary = [('go',arity('site','site','site'))]
+    slots = app('slots','o')
+    inputs = arrow(slots,'site')
+    op = [('o','op'),('b',inputs)]
+    ok = app('allow','o','b')
+    live = app('used','o','k')
+    arg = app('b','k')
+    out = app('emit','o','b')
+    signature = [('op',UNIVERSE),('slots',arrow('op',UNIVERSE)),
+        ('used',pi('o','op',arrow(slots,UNIVERSE))),
+        ('allow',pi('o','op',arrow(inputs,UNIVERSE))),
+        ('emit',pi('o','op',arrow(inputs,'site')))]
+    def children(p):
+        return pi('k',slots,arrow(live,app(p,arg)))
+    def primitive(p):
+        return quantify(op,arity(ok,children(p),app(p,out)))
+    pair = [('i','site'),('j','site')]
+    def action(p):
+        return quantify(pair,arity(app(p,'i'),app(p,'j'),app(p,go('i','j'))))
+    if name in ('closed','first','escape'):
+        world = [('site',UNIVERSE)] + ordinary + signature + [('W',pred),('closed',action('W'))]
+        if name == 'first':
+            by_action = quantify(pair,arity(W('i'),W('j'),substitution('site',go('i','j'),'z'),'T'))
+            def by_primitive(t):
+                return quantify(op,arity(ok,children('W'),substitution('site',out,'z'),t))
+            step = pi('T',UNIVERSE,arity(arrow(W('z'),'T'),by_action,by_primitive('T'),'T'))
+            return telescope(world+[('z','site'),('step',step),('outside',neg(W('z'))),
+                ('R',UNIVERSE),('witness',by_primitive('R'))],'R')
+        leaf = pi('i','site',arrow(W('i'),app('P','i')))
+        fold = pi('P',pred,arity(leaf,action('P'),primitive('P'),app('P','z')))
+        term = [('z','site'),('term',fold)]
+        if name == 'closed':
+            return telescope(world+[('preserve',primitive('W'))]+term,W('z'))
+        child = pi('k',slots,arity(live,arrow(W(arg),'T'),'T'))
+        visit = quantify(op+[('T',UNIVERSE)],arity(ok,child,arrow(children('W'),'T'),'T'))
+        decide = quantify(op+[('T',UNIVERSE)],arity(ok,arrow(W(out),'T'),arrow(neg(W(out)),'T'),'T'))
+        witness = quantify(op,arity(ok,children('W'),neg(W(out)),'R'))
+        return telescope(world+term+[('outside',neg(W('z'))),('visit',visit),('decide',decide),
+            ('R',UNIVERSE),('witness',witness)],'R')
+    def moved(x):
+        return app('shift','g',x)
+    def fixed(x):
+        return pi('g','sym',substitution('site',moved(x),x))
+    def same(c):
+        return quantify([('k',slots),('q',pred)],arity(live,app('q',moved(arg)),app('q',app(c,'k'))))
+    equiv = quantify([('g','sym')]+op+[('c',inputs),('p',pred)],
+        arity(ok,app('allow','o','c'),same('c'),app('p',moved(out)),app('p',app('emit','o','c'))))
+    world = [('site',UNIVERSE)] + signature + [('sym',UNIVERSE),
+        ('shift',arity('sym','site','site')),('equiv',equiv)]
+    allowed = op+[('ok',ok)]
+    if name == 'fixed':
+        return telescope(world+[('g','sym')]+allowed+[('stable',same('b'))],
+            substitution('site',moved(out),out))
+    world += [('W',pred)]
+    if name == 'obstruction':
+        excluded = quantify([('x','site'),('T',UNIVERSE)],arity(neg(W('x')),fixed('x'),'T'))
+        return telescope(world+[('excluded',excluded)]+allowed+
+            [('fixed',pi('g','sym',same('b'))),('R',UNIVERSE),('outside',neg(W(out)))],'R')
+    if name == 'barrier':
+        stable = quantify([('g','sym'),('x','site'),('q',pred)],
+            arity(W('x'),app('q',moved('x')),app('q','x')))
+        detect = pi('x','site',arrow(fixed('x'),W('x')))
+        return telescope(world+[('stable',stable),('detect',detect)]+allowed+
+            [('old',children('W'))],W(out))
+    raise ValueError(name)
+
+def expected_demand(name):
+    # All displacements in a test refer to a single applied object. Raw
+    # responses and equality of indices are deliberately different types.
+    def neg(t):
+        return pi('T',UNIVERSE,arrow(t,'T'))
+    def W(x):
+        return app('W',x)
+    def rep(x):
+        return app('rep',x)
+    def same(a,b):
+        return app('same',a,b)
+    def run(a,b):
+        return app('run',a,b)
+    def still(a,x):
+        return same(run(a,rep(x)),rep(x))
+    def success(i):
+        return quantify([('k','site'),('T',UNIVERSE)],arity(W('k'),still(rep(i),'k'),'T'))
+    def equal(x,y):
+        return substitution('site',x,y)
+    world = [('site',UNIVERSE),('obj',UNIVERSE),('rep',arrow('site','obj')),
+        ('run',arity('obj','obj','obj')),('same',arity('obj','obj',UNIVERSE)),
+        ('W',arrow('site',UNIVERSE)),('cal',pi('x','site',arrow(W('x'),still(rep('x'),'x'))))]
+    if name == 'outside':
+        return telescope(world+[('u','site'),('pass',success('u'))],neg(W('u')))
+    objects = [(s,'obj') for s in 'abc']
+    if name == 'issue':
+        compose = quantify(objects,arity(same('a','b'),same('b','c'),same('a','c')))
+        cong = quantify(objects,arrow(same('a','b'),same(run('a','c'),run('b','c'))))
+        # A-9 and the two laws of the particular question are separate.
+        rich = quantify([('c','conf'),('T',UNIVERSE)],arity(app('adm','c'),
+            pi('a','obj',arrow(app('sat','a','c'),'T')),'T'))
+        sat = app('sat','a','q')
+        represents = same('a',rep('u'))
+        locate = quantify([('a','obj'),('T',UNIVERSE)],arity(sat,
+            pi('u','site',arrow(represents,'T')),'T'))
+        shift = quantify([('a','obj'),('x','site'),('T',UNIVERSE)],
+            arity(sat,W('x'),still('a','x'),'T'))
+        answer = quantify([('a','obj'),('u','site')],
+            arity(sat,represents,success('u'),neg(W('u')),'R'))
+        return telescope(world+[('compose',compose),('congruent',cong),('conf',UNIVERSE),
+            ('adm',arrow('conf',UNIVERSE)),('sat',arity('obj','conf',UNIVERSE)),
+            ('rich',rich),('q','conf'),('admitted',app('adm','q')),('locate',locate),
+            ('shift',shift),('R',UNIVERSE),('answer',answer)],'R')
+    if name in ('pass','more'):
+        join = quantify(objects,arity(same('a','c'),same('b','c'),same('a','b')))
+        reflect = quantify([(s,'site') for s in 'ijk'],arrow(
+            same(run(rep('i'),rep('k')),run(rep('j'),rep('k'))),same(rep('i'),rep('j'))))
+        distinct = quantify([('i','site'),('j','site'),('p',arrow('site',UNIVERSE))],
+            arity(same(rep('i'),rep('j')),app('p','i'),app('p','j')))
+        world += [('join',join),('reflect',reflect),('distinct',distinct)]
+        if name == 'pass':
+            return telescope(world+[('u','site'),('outside',neg(W('u')))],success('u'))
+    def go(i,j):
+        return app('go',i,j)
+    undo = quantify([('i','site'),('j','site')],equal(go('i',go('i','j')),'j'))
+    world += [('go',arity('site','site','site')),('x','site'),('y','site'),('undo',undo)]
+    # y lies in W, equals x or equals x*j for some j in W.
+    member = pi('s',UNIVERSE,arity(arrow(W('y'),'s'),arrow(equal('x','y'),'s'),
+        pi('j','site',arity(W('j'),equal(go('x','j'),'y'),'s')),'s'))
+    triple = [('apart',neg(equal('x','y'))),('px',success('x')),('py',success('y')),
+              ('pxy',success(go('x','y')))]
+    extra = [('fresh',neg(W('x'))),('extra',neg(member))]
+    if name == 'triple':
+        return telescope(world+triple+[('R',UNIVERSE),('finish',quantify(extra,'R'))],'R')
+    if name == 'more':
+        return telescope(world+extra+[('R',UNIVERSE),('finish',quantify(triple,'R'))],'R')
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    **{'demand_'+name: (lambda lemma=name: expected_demand(lemma))
+       for name in ('outside','pass','issue','triple','more')},
+    **{'innovation_'+name: (lambda lemma=name: expected_innovation(lemma))
+       for name in ('closed','first','escape','fixed','obstruction','barrier')},
     **{'growth_'+name: (lambda lemma=name: expected_growth(lemma))
        for name in ('disjoint','avoids','injective','least','carry','mixed','pair','exchange')},
     'cut_return': expected_cut_return,
@@ -1048,6 +1196,28 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('JointDemand.vr','pi-id','demand_outside',None,
+     'pass(u,R,old,cal(u,old))','pass(u,R,old,old)'),
+    ('JointDemand.vr','pi-id','demand_pass',None,
+     'reflect(x,u,x,join','reflect(x,u,u,join'),
+    ('JointDemand.vr','pi-id','demand_issue',None,
+     'congruent(a,rep(u),rep(x),matchU)','congruent(a,rep(u),rep(u),matchU)'),
+    ('JointDemand.vr','pi-id','demand_triple',None,
+     'pxy(go(x,y),t,eq','py(go(x,y),t,eq'),
+    ('JointDemand.vr','pi-id','demand_more',None,
+     'undo(x,y,p,h)','undo(y,x,p,h)'),
+    ('Innovation.vr','pi-id','innovation_closed',None,
+     'closed(i,j,a,d),preserve','closed(j,i,d,a),preserve'),
+    ('Innovation.vr','pi-id','innovation_first',None,
+     'eq(W,closed(i,j,a,d))','eq(W,closed(j,i,d,a))'),
+    ('Innovation.vr','pi-id','innovation_escape',None,
+     'witness(o,b,ok,all,no)','witness(o,b,ok,all,outside)'),
+    ('Innovation.vr','pi-id','innovation_fixed',None,
+     'equiv(g,o,b,b,p,ok,ok,stable,h)','equiv(g,o,b,b,|x:site| p(shift(g,x)),ok,ok,stable,h)'),
+    ('Innovation.vr','pi-id','innovation_obstruction',None,
+     'equiv(g,o,b,b,p,ok,ok,fixed(g),h)','h'),
+    ('Innovation.vr','pi-id','innovation_barrier',None,
+     'stable(g,b(k),q,old(k,live),v)','stable(g,shift(g,b(k)),q,old(k,live),v)'),
     ('Growth.vr','pi-id','growth_disjoint',None,
      'undo(x,u,W,swap','undo(u,x,W,swap'),
     ('Growth.vr','pi-id','growth_avoids',None,

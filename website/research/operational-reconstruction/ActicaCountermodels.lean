@@ -114,7 +114,7 @@ theorem articulation (a x : Nat × D) :
 
 theorem injective : SatA5_inj (source T) := fun _ _ h => h
 
-private theorem orbit (n : Nat) :
+theorem orbit (n : Nat) :
     iterA (source T) (1,T.idle) n (0,T.idle) = (n,T.idle) := by
   induction n with
   | zero => rfl

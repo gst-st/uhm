@@ -1,0 +1,149 @@
+// W is the region already available. A primitive is labelled by o, with a
+// possibly empty family of active positions used(o,k). The guard allow(o,b)
+// restricts application to actual admissible tuples b. In the symmetry
+// statements o is invariant and the result must ignore inactive arguments.
+//
+// A term is presented by its fold into any family P. Leaves come from W.
+// Every ordinary action and every admissible primitive whose active inputs
+// have been constructed gives another term. Preservation holds for every
+// such fold, including each finite derivation, without a bound on depth.
+public theorem innovation_closed(
+    site:Type,go:fn(site,site)->site,op:Type,slots:fn(op)->Type,
+    used:fn<o:meta op>(slots(o))->Type,
+    allow:fn<o:meta op>(fn(slots(o))->site)->Type,
+    emit:fn<o:meta op>(fn(slots(o))->site)->site,
+    W:fn(site)->Type,closed:fn<i:meta site,j:meta site>(W(i),W(j))->W(go(i,j)),
+    preserve:fn<o:meta op,b:meta fn(slots(o))->site>(allow(o,b),
+        fn<k:meta slots(o)>(used(o,k))->W(b(k)))->W(emit(o,b)),
+    z:site,
+    term:fn<P:meta fn(site)->Type>(
+        fn<i:meta site>(W(i))->P(i),
+        fn<i:meta site,j:meta site>(P(i),P(j))->P(go(i,j)),
+        fn<o:meta op,b:meta fn(slots(o))->site>(allow(o,b),
+            fn<k:meta slots(o)>(used(o,k))->P(b(k)))->P(emit(o,b)))->P(z)):W(z)
+proof = term(W,|i:site| |h:W(i)| h,
+    |i:site| |j:site| |a:W(i)| |d:W(j)| closed(i,j,a,d),preserve);
+
+// At the first output z outside W in a dependency-respecting evaluation,
+// all operands are old. The tag, tuple, permission, old operands and exact
+// output of the primitive can be recovered without deciding W.
+public theorem innovation_first(
+    site:Type,go:fn(site,site)->site,op:Type,slots:fn(op)->Type,
+    used:fn<o:meta op>(slots(o))->Type,
+    allow:fn<o:meta op>(fn(slots(o))->site)->Type,
+    emit:fn<o:meta op>(fn(slots(o))->site)->site,
+    W:fn(site)->Type,closed:fn<i:meta site,j:meta site>(W(i),W(j))->W(go(i,j)),
+    z:site,
+    step:fn<T:meta Type>(
+        fn(W(z))->T,
+        fn<i:meta site,j:meta site>(W(i),W(j),
+            fn<p:meta fn(site)->Type>(p(go(i,j)))->p(z))->T,
+        fn<o:meta op,b:meta fn(slots(o))->site>(allow(o,b),
+            fn<k:meta slots(o)>(used(o,k))->W(b(k)),
+            fn<p:meta fn(site)->Type>(p(emit(o,b)))->p(z))->T)->T,
+    outside:fn<T:meta Type>(W(z))->T,
+    R:Type,
+    witness:fn<o:meta op,b:meta fn(slots(o))->site>(allow(o,b),
+        fn<k:meta slots(o)>(used(o,k))->W(b(k)),
+        fn<p:meta fn(site)->Type>(p(emit(o,b)))->p(z))->R):R
+proof = step(R,outside(R),
+    |i:site| |j:site| |a:W(i)| |d:W(j)|
+      |eq:fn<p:meta fn(site)->Type>(p(go(i,j)))->p(z)| outside(R,eq(W,closed(i,j,a,d))),
+    witness);
+
+// An outside final value need not itself be the first exit. Recover an
+// escaping primitive by visiting children before using their parent.
+// visit sequences continuations over the active slots (a finite traversal
+// suffices). decide tests W on admissible primitive outputs. Neither law is
+// silently assumed for arbitrary arities or arbitrary predicates.
+public theorem innovation_escape(
+    site:Type,go:fn(site,site)->site,op:Type,slots:fn(op)->Type,
+    used:fn<o:meta op>(slots(o))->Type,
+    allow:fn<o:meta op>(fn(slots(o))->site)->Type,
+    emit:fn<o:meta op>(fn(slots(o))->site)->site,
+    W:fn(site)->Type,closed:fn<i:meta site,j:meta site>(W(i),W(j))->W(go(i,j)),
+    z:site,
+    term:fn<P:meta fn(site)->Type>(
+        fn<i:meta site>(W(i))->P(i),
+        fn<i:meta site,j:meta site>(P(i),P(j))->P(go(i,j)),
+        fn<o:meta op,b:meta fn(slots(o))->site>(allow(o,b),
+            fn<k:meta slots(o)>(used(o,k))->P(b(k)))->P(emit(o,b)))->P(z),
+    outside:fn<T:meta Type>(W(z))->T,
+    visit:fn<o:meta op,b:meta fn(slots(o))->site,T:meta Type>(allow(o,b),
+        fn<k:meta slots(o)>(used(o,k),fn(W(b(k)))->T)->T,
+        fn(fn<k:meta slots(o)>(used(o,k))->W(b(k)))->T)->T,
+    decide:fn<o:meta op,b:meta fn(slots(o))->site,T:meta Type>(allow(o,b),
+        fn(W(emit(o,b)))->T,fn(fn<S:meta Type>(W(emit(o,b)))->S)->T)->T,
+    R:Type,witness:fn<o:meta op,b:meta fn(slots(o))->site>(allow(o,b),
+        fn<k:meta slots(o)>(used(o,k))->W(b(k)),fn<S:meta Type>(W(emit(o,b)))->S)->R):R
+proof = term(
+    |i:site| forall use:fn(W(i))->R. R,
+    |i:site| |h:W(i)| |use:fn(W(i))->R| use(h),
+    |i:site| |j:site| |a:fn(fn(W(i))->R)->R| |d:fn(fn(W(j))->R)->R|
+      |use:fn(W(go(i,j)))->R| a(|x:W(i)| d(|y:W(j)| use(closed(i,j,x,y)))),
+    |o:op| |b:fn(slots(o))->site| |ok:allow(o,b)|
+      |children:fn<k:meta slots(o)>(used(o,k),fn(W(b(k)))->R)->R|
+      |use:fn(W(emit(o,b)))->R| visit(o,b,R,ok,children,
+        |all:fn<k:meta slots(o)>(used(o,k))->W(b(k))|
+        decide(o,b,R,ok,use,|no:fn<S:meta Type>(W(emit(o,b)))->S| witness(o,b,ok,all,no)))
+)(outside(R));
+
+// Pointwise equivariance compares any two allowed tuples of one operation
+// related by g on every active slot. No function extensionality is used.
+public theorem innovation_fixed(
+    site:Type,op:Type,slots:fn(op)->Type,used:fn<o:meta op>(slots(o))->Type,
+    allow:fn<o:meta op>(fn(slots(o))->site)->Type,
+    emit:fn<o:meta op>(fn(slots(o))->site)->site,
+    sym:Type,shift:fn(sym,site)->site,
+    equiv:fn<g:meta sym,o:meta op,b:meta fn(slots(o))->site,c:meta fn(slots(o))->site,
+        p:meta fn(site)->Type>(allow(o,b),allow(o,c),
+        fn<k:meta slots(o),q:meta fn(site)->Type>(used(o,k),q(shift(g,b(k))))->q(c(k)),
+        p(shift(g,emit(o,b))))->p(emit(o,c)),
+    g:sym,o:op,b:fn(slots(o))->site,ok:allow(o,b),
+    stable:fn<k:meta slots(o),q:meta fn(site)->Type>(used(o,k),q(shift(g,b(k))))->q(b(k)),
+    p:fn(site)->Type,h:p(shift(g,emit(o,b)))):p(emit(o,b))
+proof = equiv(g,o,b,b,p,ok,ok,stable,h);
+
+// No common fixed point outside W. Even if membership in W is undecidable,
+// an outside output on a pointwise fixed tuple gives a contradiction.
+public theorem innovation_obstruction(
+    site:Type,op:Type,slots:fn(op)->Type,used:fn<o:meta op>(slots(o))->Type,
+    allow:fn<o:meta op>(fn(slots(o))->site)->Type,
+    emit:fn<o:meta op>(fn(slots(o))->site)->site,
+    sym:Type,shift:fn(sym,site)->site,
+    equiv:fn<g:meta sym,o:meta op,b:meta fn(slots(o))->site,c:meta fn(slots(o))->site,
+        p:meta fn(site)->Type>(allow(o,b),allow(o,c),
+        fn<k:meta slots(o),q:meta fn(site)->Type>(used(o,k),q(shift(g,b(k))))->q(c(k)),
+        p(shift(g,emit(o,b))))->p(emit(o,c)),
+    W:fn(site)->Type,
+    excluded:fn<x:meta site,T:meta Type>(fn<S:meta Type>(W(x))->S,
+        fn<g:meta sym,p:meta fn(site)->Type>(p(shift(g,x)))->p(x))->T,
+    o:op,b:fn(slots(o))->site,ok:allow(o,b),
+    fixed:fn<g:meta sym,k:meta slots(o),p:meta fn(site)->Type>(
+        used(o,k),p(shift(g,b(k))))->p(b(k)),
+    R:Type,outside:fn<S:meta Type>(W(emit(o,b)))->S):R
+proof = excluded(emit(o,b),R,outside,
+    |g:sym| |p:fn(site)->Type| |h:p(shift(g,emit(o,b)))|
+        equiv(g,o,b,b,p,ok,ok,fixed(g),h));
+
+// Positive closure, for use in innovation_closed. The symmetry family fixes
+// W pointwise, and detect puts every common fixed point in W. This latter
+// inclusion follows from the negative condition for decidable membership.
+public theorem innovation_barrier(
+    site:Type,op:Type,slots:fn(op)->Type,used:fn<o:meta op>(slots(o))->Type,
+    allow:fn<o:meta op>(fn(slots(o))->site)->Type,
+    emit:fn<o:meta op>(fn(slots(o))->site)->site,
+    sym:Type,shift:fn(sym,site)->site,
+    equiv:fn<g:meta sym,o:meta op,b:meta fn(slots(o))->site,c:meta fn(slots(o))->site,
+        p:meta fn(site)->Type>(allow(o,b),allow(o,c),
+        fn<k:meta slots(o),q:meta fn(site)->Type>(used(o,k),q(shift(g,b(k))))->q(c(k)),
+        p(shift(g,emit(o,b))))->p(emit(o,c)),
+    W:fn(site)->Type,
+    stable:fn<g:meta sym,x:meta site,q:meta fn(site)->Type>(W(x),q(shift(g,x)))->q(x),
+    detect:fn<x:meta site>(fn<g:meta sym,p:meta fn(site)->Type>(p(shift(g,x)))->p(x))->W(x),
+    o:op,b:fn(slots(o))->site,ok:allow(o,b),
+    old:fn<k:meta slots(o)>(used(o,k))->W(b(k))):W(emit(o,b))
+proof = detect(emit(o,b),|g:sym| |p:fn(site)->Type| |h:p(shift(g,emit(o,b)))|
+    equiv(g,o,b,b,p,ok,ok,
+        |k:slots(o)| |q:fn(site)->Type| |live:used(o,k)| |v:q(shift(g,b(k)))|
+            stable(g,b(k),q,old(k,live),v),h));

@@ -21,7 +21,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'CompletedCycles', 'DefectSelection', 'EndogenousActions', 'EndogenousExamples',
            'SourceGuards', 'ActicaSelection', 'ObservableCuts', 'AllActions', 'ContrastSelection',
            'ActionAtoms', 'LocalChanges', 'OrderWitness', 'UniversalProbe', 'VariationLimits',
-           'RawDiagonal', 'GeneratedClosure', 'FirstVariation', 'InformationLaws', 'InformationControls')
+           'RawDiagonal', 'GeneratedClosure', 'FirstVariation', 'InformationLaws', 'InformationControls',
+           'ObservationInnovation', 'DualNovelty', 'SymmetryAction', 'InvariantLayer',
+           'Innovation', 'JointDemand', 'DemandModels')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -57,5 +59,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update(('UHM.RefusalObservation.Rank.canonical', 'UHM.EndogenousActions.exchange',
                        'UHM.ActicaSelection.embed', 'UHM.ObservableCuts.cut', 'UHM.LocalChanges.restrict',
                        'UHM.GeneratedClosure.advance', 'UHM.GeneratedClosure.history',
-                       'UHM.GeneratedClosure.rank', 'UHM.InformationLaws.mask'))
+                       'UHM.GeneratedClosure.rank', 'UHM.InformationLaws.mask',
+                       'UHM.DualNovelty.test', 'UHM.SymmetryAction.shear',
+                       'UHM.InvariantLayer.indicator', 'UHM.DemandModels.extend'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())
