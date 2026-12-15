@@ -1,0 +1,73 @@
+// A term is its induction rule on pairs of evaluations. Constants and
+// variables share their alphabet of leaves. Each occurrence of one leaf
+// uses the same assignment. Seed instantiates reflexivity on allowed leaves.
+// Keep is the reverse transport of preservation of the action.
+public theorem symbolic_run(
+    X:Type,Y:Type,m:fn(X,X)->X,q:fn(Y,Y)->Y,e:fn(X)->Y,
+    same:fn(Y,Y)->Type,
+    congr:fn<a:meta Y,b:meta Y,c:meta Y,d:meta Y>(same(a,c),same(b,d))->same(q(a,b),q(c,d)),
+    keep:fn<a:meta X,b:meta X,p:meta fn(Y)->Type>(p(q(e(a),e(b))))->p(e(m(a,b))),
+    leaf:Type,v:fn(leaf)->X,allowed:fn(leaf)->Type,
+    seed:fn<i:meta leaf>(allowed(i))->same(e(v(i)),e(v(i))),
+    x:X,y:Y,term:fn<R:meta fn(X,Y)->Type>(
+        fn<i:meta leaf>(allowed(i))->R(v(i),e(v(i))),
+        fn<a:meta X,b:meta X,c:meta Y,d:meta Y>(R(a,c),R(b,d))->R(m(a,b),q(c,d)))->R(x,y)):same(e(x),y)
+proof = term(|a:X| |b:Y| same(e(a),b),seed,
+    |a:X| |b:X| |c:Y| |d:Y| |l:same(e(a),c)| |r:same(e(b),d)|
+    keep(a,b,|z:Y| same(z,q(c,d)),congr(e(a),e(b),c,d,l,r)));
+
+// Transport the equality atom, using the two term evaluation equations.
+// Across and back transport the two endpoints using equivalence.
+public theorem symbolic_forward(
+    X:Type,Y:Type,e:fn(X)->Y,s:fn(X,X)->Type,t:fn(Y,Y)->Type,
+    across:fn<a:meta Y,b:meta Y,c:meta Y,d:meta Y>(t(a,b),t(a,c),t(b,d))->t(c,d),
+    push:fn<a:meta X,b:meta X>(s(a,b))->t(e(a),e(b)),
+    x:X,y:X,u:Y,v:Y,left:t(e(x),u),right:t(e(y),v),test:s(x,y)):t(u,v)
+proof = across(e(x),e(y),u,v,push(x,y,test),left,right);
+
+// Reflection of the equality atom needs injectivity.
+public theorem symbolic_reflect(
+    X:Type,Y:Type,e:fn(X)->Y,s:fn(X,X)->Type,t:fn(Y,Y)->Type,
+    back:fn<a:meta Y,b:meta Y,c:meta Y,d:meta Y>(t(c,d),t(a,c),t(b,d))->t(a,b),
+    inj:fn<a:meta X,b:meta X>(t(e(a),e(b)))->s(a,b),
+    x:X,y:X,u:Y,v:Y,left:t(e(x),u),right:t(e(y),v),test:t(u,v)):s(x,y)
+proof = inj(x,y,back(e(x),e(y),u,v,test,left,right));
+
+// Induction through Boolean formulae. Instantiate with the reverse arrow
+// under negation and with the forward arrows for both conjuncts.
+public theorem symbolic_neg(A:Type,B:Type,rev:fn(B)->A,
+    no:fn<R:meta Type>(A)->R,T:Type,b:B):T
+proof = no(T,rev(b));
+
+public theorem symbolic_both(A:Type,B:Type,C:Type,D:Type,
+    l:fn(A)->C,r:fn(B)->D,pair:fn<T:meta Type>(fn(A,B)->T)->T,
+    R:Type,emit:fn(C,D)->R):R
+proof = pair(R,|a:A| |b:B| emit(l(a),r(b)));
+
+// A positive branch yields a real witness. Room is required only at tip.
+public theorem symbolic_sound(
+    X:Type,Y:Type,e:fn(X)->Y,extra:fn(Y)->Type,room:Type,
+    old:fn(X)->Type,tip:Type,actual:fn(Y)->Type,
+    known:fn<a:meta X>(old(a))->actual(e(a)),
+    extend:fn<z:meta Y>(extra(z),tip)->actual(z),
+    space:fn<T:meta Type>(room,fn<z:meta Y>(extra(z))->T)->T,
+    branch:fn<T:meta Type>(fn<a:meta X>(old(a))->T,fn(room,tip)->T)->T,
+    R:Type,emit:fn<z:meta Y>(actual(z))->R):R
+proof = branch(R,|a:X| |h:old(a)| emit(e(a),known(a,h)),
+    |openSlot:room| |yes:tip| space(R,openSlot,|z:Y| |out:extra(z)| emit(z,extend(z,out,yes))));
+
+// If all old cases fail and a free slot with a passing tip is impossible,
+// any proposed real witness gives a contradiction. No global witness,
+// ordering of Y or choice of a representative from Y is assumed.
+public theorem symbolic_complete(
+    X:Type,Y:Type,e:fn(X)->Y,extra:fn(Y)->Type,room:Type,
+    old:fn(X)->Type,tip:Type,actual:fn(Y)->Type,
+    known:fn<a:meta X>(actual(e(a)))->old(a),
+    extend:fn<z:meta Y>(extra(z),actual(z))->tip,
+    space:fn<z:meta Y>(extra(z))->room,
+    z:Y,split:fn<T:meta Type>(fn<a:meta X>(fn<p:meta fn(Y)->Type>(p(z))->p(e(a)))->T,
+        fn(extra(z))->T)->T,
+    witness:actual(z),R:Type,inside:fn<a:meta X>(old(a))->R,outside:fn(room,tip)->R):R
+proof = split(R,|a:X| |same:fn<p:meta fn(Y)->Type>(p(z))->p(e(a))|
+        inside(a,known(a,same(actual,witness))),
+    |out:extra(z)| outside(space(z,out),extend(z,out,witness)));

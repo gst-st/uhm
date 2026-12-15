@@ -23,7 +23,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActionAtoms', 'LocalChanges', 'OrderWitness', 'UniversalProbe', 'VariationLimits',
            'RawDiagonal', 'GeneratedClosure', 'FirstVariation', 'InformationLaws', 'InformationControls',
            'ObservationInnovation', 'DualNovelty', 'SymmetryAction', 'InvariantLayer',
-           'Innovation', 'JointDemand', 'DemandModels')
+           'Innovation', 'JointDemand', 'DemandModels', 'AutogenyAdmission',
+           'FreeLayer', 'LayerEmbedding', 'ActionFormula', 'ActionTuples',
+           'AdmissionThreshold', 'AdmissionBoundary', 'ProtocolClosure', 'AdmissionChecks')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -61,5 +63,10 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.GeneratedClosure.advance', 'UHM.GeneratedClosure.history',
                        'UHM.GeneratedClosure.rank', 'UHM.InformationLaws.mask',
                        'UHM.DualNovelty.test', 'UHM.SymmetryAction.shear',
-                       'UHM.InvariantLayer.indicator', 'UHM.DemandModels.extend'))
+                       'UHM.InvariantLayer.indicator', 'UHM.DemandModels.extend',
+                       'UHM.DemandModels.untested', 'UHM.DemandModels.enrich',
+                       'UHM.AutogenyAdmission.problem', 'UHM.FreeLayer.mul',
+                       'UHM.LayerEmbedding.interpret', 'UHM.ActionFormula.admit',
+                       'UHM.ActionTuples.solve', 'UHM.AdmissionThreshold.need',
+                       'UHM.ProtocolClosure.escape', 'UHM.AdmissionChecks.report'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

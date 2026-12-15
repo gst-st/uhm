@@ -39,6 +39,27 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Admission and the first exposed action
+
+[FreeLayer](../FreeLayer.lean) constructs an extension of **any** finite table satisfying `Laws`. The premises are decidable equality, self-calibration, faithful evaluation at each preparation, a common moved input for each distinct pair, separating transportable binary questions and at least two classes. [LayerEmbedding](../LayerEmbedding.lean) proves the unique embedding over the old table for **each** chosen outside point. The resulting table preserves old products. A realization by a source satisfying the thirteen Actica conditions need not preserve extra hidden structure of a particular source.
+
+[ActionFormula](../ActionFormula.lean) handles repeated unknowns, nested actions and Boolean combinations of equalities. [ActionTuples](../ActionTuples.lean) eliminates one unknown at a time by substituting known alternatives or a single new point over the current table. [AdmissionThreshold](../AdmissionThreshold.lean) computes the minimum number of fresh layers from the old data alone. `atSize` holds for any embedded finite sector in scope. `tower` and `sharp` establish attainability. The tuple source uses pointwise action to represent a simultaneous assignment. Only the component is required to satisfy `Laws`. [AdmissionBoundary](../AdmissionBoundary.lean) separates existence of an old solution from confinement of every answer. `split` compares the same maximal policy on two lawful sources. [DemandModels](../DemandModels.lean) also compares two registers on the same source. Its permission test erases tested names before any attempt to realize a request.
+
+[ProtocolClosure](../ProtocolClosure.lean) applies the minimum calculation to each rule's guard conjoined with displacement of every old input by the **output**. `firstExit` is exact at a given size and `permanent` covers all finite extensions. The protocol exposes all satisfying outputs of enabled rules with old parameters and closes under finite action. Give each exposed intermediate result its own rule. An inaccessible auxiliary value is not an available command.
+
+[AdmissionChecks](../AdmissionChecks.lean) computes the five thresholds for a single movement, full displacement, two distinct full movers, full displacement also by their product and a full mover with one prescribed old return. In the Lean environment of the bridge, both evaluations give `(some 0, some 1, some 1, some 2, none)`. The checks use kernel reduction.
+
+~~~lean
+import AdmissionChecks
+open UHM.EndogenousExamples UHM.AdmissionChecks
+#eval report (census 2) step 0 1
+#eval report (census 3) step 0 1
+~~~
+
+[AutogenyAdmission](../AutogenyAdmission.lean) feeds a row test into the Math Foundations synthesis problem and prefix search. One anchor and the square test characterize realization of the entire nonempty panel by one moving command. The negative control permutes two outputs while retaining externality and distinctness. Rejection, a remaining candidate beyond the prefix and a verified answer are distinguished. The budget counts candidates. No claim is made about candidate generation or untested inputs.
+
+[TraceAdmission](TraceAdmission.vr) checks recovery and gluing from anchored pairs, the direction of A-9, its converse with explicit completeness and transfer of response witnesses. [SymbolicAdmission](SymbolicAdmission.vr) checks transport through term evaluation, preservation and reflection of equalities, the logical steps and both directions of a single elimination given the embedding and space obligations. The construction of the layer, recursion over tuples, arithmetic of the sharp threshold and the full protocol criterion are verified in Lean. Verum replay checks named logical signatures and rejects a mutated obligation for every declaration.
+
 ## Independent inputs and observation refinement
 
 [JointDemand](../JointDemand.lean) starts with the original Actica evaluation and Autogeny equivalence in both slots. A candidate that displaces every member of a closed stage is an independent input. Every partial set of requirements missing an old position is met by that position. `JointDemand.stopping` proves that closure under the full finite derivation protocol is equivalent to each allowed primitive answer on old inputs having some old refusal. Reuse and composition of available inputs are explicit in this protocol. A-9 supplies a witness when the request is admissible, confined to the sector and requires these displacements. [DemandModels](../DemandModels.lean) retains all original configurations and proves the independence of admission even with identical satisfaction, evaluation and observations. The source models have a co-orbit escaping every fixed object's reach, a sufficient witness for A-8 under the extension. No closure of admissibility under conjunction is assumed.
@@ -202,6 +223,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 
 - [Generation of the first seven](../../../docs/core/foundations/generation-of-seven.md)
 - [Independent distinctions](../../../docs/core/foundations/independent-distinctions.md)
+- [Admission of new actions](../../../docs/core/foundations/admission-of-actions.md)
 - [Action, observation and minimality](../../../docs/core/foundations/action-origin.md)
 - [Stable distinctions and scale](../../../docs/core/foundations/stable-distinctions.md)
 - [Two interventions and the complete census](../../../docs/core/foundations/two-interventions.md)

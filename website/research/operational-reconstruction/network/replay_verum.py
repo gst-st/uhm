@@ -1054,7 +1054,168 @@ def expected_demand(name):
         return telescope(world+extra+[('R',UNIVERSE),('finish',quantify(triple,'R'))],'R')
     raise ValueError(name)
 
+def expected_trace(name):
+    # Exact outcomes are classes. A row is equality under substitution
+    # in arbitrary predicates. An anchor is an actual member of idx.
+    def go(u,x):
+        return app('go',u,x)
+    def eq(x,y):
+        return substitution('site',x,y)
+    def W(z):
+        return app('W',z)
+    def row(actor,index):
+        return eq(go(actor,app('x',index)),app('y',index))
+    world = [('site',UNIVERSE),('go',arity('site','site','site'))]
+    ab = [('a','site'),('b','site')]
+    laws = [('undo',quantify(ab,eq(go('a',go('a','b')),'b'))),
+            ('swap',quantify(ab,eq(go('a','b'),go('b','a'))))]
+    if name in ('actor','returns','glue','admit'):
+        world += laws
+    if name in ('returns','stays'):
+        world += [('W',arrow('site',UNIVERSE)),
+                  ('closed',quantify(ab,arity(W('a'),W('b'),W(go('a','b')))))]
+    if name in ('actor','returns','stays'):
+        world += [('x','site'),('y','site'),('u','site'),('row',eq(go('u','x'),'y'))]
+        if name == 'actor':
+            return telescope(world,('id','site',go('x','y'),'u'))
+        observed,conclude = ('u','y') if name == 'stays' else ('y','u')
+        return telescope(world+[('inside',W('x')),('known',W(observed))],W(conclude))
+
+    def pair(i,j,t):
+        return pi('v','site',arity(row('v',i),row('v',j),t))
+    def every(u):
+        return pi('k','idx',row(u,'k'))
+    inputs = [('idx',UNIVERSE),('x',arrow('idx','site'))]
+    records = inputs + [('y',arrow('idx','site'))]
+    if name in ('glue','admit'):
+        anchored = quantify([('i','idx'),('T',UNIVERSE)],arrow(pair('a','i','T'),'T'))
+        world += records + [('a','idx'),('pairs',anchored)]
+        if name == 'glue':
+            witness = go(app('x','a'),app('y','a'))
+            return telescope(world,every(witness))
+        return telescope(world+[('conf',UNIVERSE),('adm',arrow('conf',UNIVERSE)),('q','conf'),
+            ('complete',pi('u','site',arrow(every('u'),app('adm','q'))))],app('adm','q'))
+    two = [('i','idx'),('j','idx'),('R',UNIVERSE),('pair',pair('i','j','R'))]
+    if name == 'restrict':
+        return telescope(world+records+[('u','site'),('allRows',every('u'))]+two,'R')
+
+    # The raw realization of q and its observed actor are separate witnesses.
+    rich = quantify([('c','conf'),('T',UNIVERSE)],arity(app('adm','c'),
+        pi('b','obj',arrow(app('sat','b','c'),'T')),'T'))
+    sat = app('sat','b','q')
+    names = app('names','b','u')
+    locate = quantify([('b','obj'),('T',UNIVERSE)],arity(sat,
+        pi('u','site',arrow(names,'T')),'T'))
+    source = [('obj',UNIVERSE),('conf',UNIVERSE),('adm',arrow('conf',UNIVERSE)),
+              ('sat',arity('obj','conf',UNIVERSE)),('rich',rich),('q','conf'),
+              ('admitted',app('adm','q')),('names',arity('obj','site',UNIVERSE)),
+              ('locate',locate)]
+    bu = [('b','obj'),('u','site')]
+    if name == 'pairs':
+        sound = quantify(bu+[('k','idx'),('p',arrow('site',UNIVERSE))],arity(sat,names,
+            app('p',go('u',app('x','k'))),app('p',app('y','k'))))
+        return telescope(world+records+source+[('sound',sound)]+two,'R')
+    if name == 'lift':
+        def image(z):
+            return app('embed',z)
+        def observable(u,x):
+            return app('act',image(u),image(x))
+        preserve = quantify([('u','site'),('x','site')],
+            substitution('big',image(go('u','x')),observable('u','x')))
+        models = [('big',UNIVERSE),('act',arity('big','big','big')),('embed',arrow('site','big')),
+                  ('preserve',preserve)]
+        carry = quantify([('i','idx'),('z','site')],arrow(app('good','i','z'),
+            app('accept','i',image('z'))))
+        tests = [('good',arity('idx','site',UNIVERSE)),('accept',arity('idx','big',UNIVERSE)),
+                 ('carry',carry)]
+        sound = quantify(bu+[('i','idx')],arity(sat,names,app('good','i',go('u',app('x','i')))))
+        valid = quantify([('i','idx'),('z','big')],arrow(
+            substitution('big',observable('u',app('x','i')),'z'),app('accept','i','z')))
+        answer = pi('u','site',arrow(valid,'R'))
+        return telescope(world+models+inputs+tests+source+
+            [('sound',sound),('R',UNIVERSE),('answer',answer)],'R')
+    raise ValueError(name)
+
+def expected_symbolic(name):
+    # R in the term eliminator relates paired evaluations, not syntax.
+    def ids(seq,t):
+        return [(u,t) for u in seq]
+    def pred(t):
+        return arrow(t,UNIVERSE)
+    def result(t):
+        return arity(t,t,UNIVERSE)
+    def e(a):
+        return app('e',a)
+    def pair(A,B):
+        return pi('T',UNIVERSE,arrow(arity(A,B,'T'),'T'))
+    if name == 'neg':
+        return telescope(ids('AB',UNIVERSE)+[('rev',arrow('B','A')),
+            ('no',pi('R',UNIVERSE,arrow('A','R'))),('T',UNIVERSE),('b','B')],'T')
+    if name == 'both':
+        return telescope(ids('ABCD',UNIVERSE)+[('l',arrow('A','C')),('r',arrow('B','D')),
+            ('pair',pair('A','B')),('R',UNIVERSE),('emit',arity('C','D','R'))],'R')
+    types = ids('XY',UNIVERSE)
+    embedding = [('e',arrow('X','Y'))]
+    if name == 'run':
+        def q(a,b):
+            return app('q',a,b)
+        def same(a,b):
+            return app('same',a,b)
+        m = app('m','a','b')
+        v = app('v','i')
+        allowed = app('allowed','i')
+        congr = quantify(ids('abcd','Y'),arity(same('a','c'),same('b','d'),same(q('a','b'),q('c','d'))))
+        keep = quantify(ids('ab','X'),substitution('Y',q(e('a'),e('b')),e(m)))
+        seed = pi('i','leaf',arrow(allowed,same(e(v),e(v))))
+        base = pi('i','leaf',arrow(allowed,app('R',v,e(v))))
+        step = quantify(ids('ab','X')+ids('cd','Y'),arity(app('R','a','c'),app('R','b','d'),
+            app('R',m,q('c','d'))))
+        fold = pi('R',arity('X','Y',UNIVERSE),arity(base,step,app('R','x','y')))
+        return telescope(types+[('m',arity('X','X','X')),('q',arity('Y','Y','Y'))]+embedding+
+            [('same',result('Y')),('congr',congr),('keep',keep),('leaf',UNIVERSE),
+             ('v',arrow('leaf','X')),('allowed',pred('leaf')),('seed',seed),
+             ('x','X'),('y','Y'),('fold',fold)],same(e('x'),'y'))
+    if name in ('forward','reflect'):
+        def t(a,b):
+            return app('t',a,b)
+        def direction(a,b):
+            return (a,b) if name == 'forward' else (b,a)
+        left,right = direction(t('a','b'),t('c','d'))
+        transport = quantify(ids('abcd','Y'),arity(left,t('a','c'),t('b','d'),right))
+        move = quantify(ids('ab','X'),arrow(*direction(app('s','a','b'),t(e('a'),e('b')))))
+        source,target = direction(app('s','x','y'),t('u','v'))
+        return telescope(types+embedding+[('s',result('X')),('t',result('Y')),('transport',transport),
+            ('move',move)]+ids('xy','X')+ids('uv','Y')+[('left',t(e('x'),'u')),
+            ('right',t(e('y'),'v')),('test',source)],target)
+    world = types+embedding+[('extra',pred('Y')),('room',UNIVERSE),('old',pred('X')),
+        ('tip',UNIVERSE),('actual',pred('Y'))]
+    old,actual,out = app('old','a'),app('actual','z'),app('extra','z')
+    def inside(r):
+        return pi('a','X',arrow(old,r))
+    if name == 'sound':
+        known = pi('a','X',arrow(old,app('actual',e('a'))))
+        extend = pi('z','Y',arity(out,'tip',actual))
+        space = pi('T',UNIVERSE,arity('room',pi('z','Y',arrow(out,'T')),'T'))
+        branch = pi('T',UNIVERSE,arity(inside('T'),arity('room','tip','T'),'T'))
+        emit = pi('z','Y',arrow(actual,'R'))
+        return telescope(world+[('known',known),('extend',extend),('space',space),
+            ('branch',branch),('R',UNIVERSE),('emit',emit)],'R')
+    if name == 'complete':
+        known = pi('a','X',arrow(app('actual',e('a')),old))
+        extend = pi('z','Y',arity(out,actual,'tip'))
+        space = pi('z','Y',arrow(out,'room'))
+        split = pi('T',UNIVERSE,arity(pi('a','X',arrow(substitution('Y','z',e('a')),'T')),
+            arrow(out,'T'),'T'))
+        return telescope(world+[('known',known),('extend',extend),('space',space),('z','Y'),
+            ('split',split),('witness',actual),('R',UNIVERSE),('inside',inside('R')),
+            ('outside',arity('room','tip','R'))],'R')
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    **{'symbolic_'+name: (lambda lemma=name: expected_symbolic(lemma))
+       for name in ('run','forward','reflect','neg','both','sound','complete')},
+    **{'trace_'+name: (lambda lemma=name: expected_trace(lemma))
+       for name in ('actor','stays','returns','glue','restrict','pairs','admit','lift')},
     **{'demand_'+name: (lambda lemma=name: expected_demand(lemma))
        for name in ('outside','pass','issue','triple','more')},
     **{'innovation_'+name: (lambda lemma=name: expected_innovation(lemma))
@@ -1196,6 +1357,36 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('SymbolicAdmission.vr','pi-id','symbolic_run',None,
+     'congr(e(a),e(b),c,d,l,r)','congr(e(b),e(a),d,c,r,l)'),
+    ('SymbolicAdmission.vr','pi-id','symbolic_forward',None,
+     'push(x,y,test)','push(y,x,test)'),
+    ('SymbolicAdmission.vr','pi-id','symbolic_reflect',None,
+     'inj(x,y,back','inj(y,x,back'),
+    ('SymbolicAdmission.vr','pi-id','symbolic_neg',None,
+     'no(T,rev(b))','no(T,b)'),
+    ('SymbolicAdmission.vr','pi-id','symbolic_both',None,
+     'emit(l(a),r(b))','emit(r(b),l(a))'),
+    ('SymbolicAdmission.vr','pi-id','symbolic_sound',None,
+     'extend(z,out,yes)','extend(z,out,openSlot)'),
+    ('SymbolicAdmission.vr','pi-id','symbolic_complete',None,
+     'outside(space(z,out),extend(z,out,witness))','outside(space(z,out),witness)'),
+    ('TraceAdmission.vr','pi-id','trace_actor',None,
+     'row(|z:site| go(x,z)==u','row(|z:site| go(z,x)==u'),
+    ('TraceAdmission.vr','pi-id','trace_stays',None,
+     'closed(u,x,old,inside)','closed(x,u,inside,old)'),
+    ('TraceAdmission.vr','pi-id','trace_returns',None,
+     'swap(u,x,W,back)','swap(x,u,W,back)'),
+    ('TraceAdmission.vr','pi-id','trace_glue',None,
+     'observed(p,undo(x(a),u,','observed(p,undo(x(i),u,'),
+    ('TraceAdmission.vr','pi-id','trace_restrict',None,
+     'allRows(j,p,h)','allRows(i,p,h)'),
+    ('TraceAdmission.vr','pi-id','trace_pairs',None,
+     'sound(b,u,j,p,ok,rep,h)','sound(b,u,i,p,ok,rep,h)'),
+    ('TraceAdmission.vr','pi-id','trace_admit',None,
+     'complete(go(x(a),y(a)),','complete(go(y(a),x(a)),'),
+    ('TraceAdmission.vr','pi-id','trace_lift',None,
+     'preserve(u,x(i),|t:big|','preserve(x(i),u,|t:big|'),
     ('JointDemand.vr','pi-id','demand_outside',None,
      'pass(u,R,old,cal(u,old))','pass(u,R,old,old)'),
     ('JointDemand.vr','pi-id','demand_pass',None,

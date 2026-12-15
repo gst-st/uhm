@@ -1,0 +1,131 @@
+// All equalities used as premises are transports in arbitrary predicates.
+// A row records an input and the exact resulting class (including refusal).
+// Commutativity and return recover the acting class without a chosen solver.
+public theorem trace_actor(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    swap:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,b)))->p(go(b,a)),
+    x:site,y:site,u:site,row:fn<p:meta fn(site)->Type>(p(go(u,x)))->p(y)):go(x,y)==u
+proof = row(|z:site| go(x,z)==u,
+    undo(x,u,|z:site| go(x,go(u,x))==z,
+        swap(u,x,|z:site| go(x,go(u,x))==go(x,z),@builtin_refl(go(x,go(u,x))))));
+
+// For an old input, an old actor gives an old recorded result.
+public theorem trace_stays(
+    site:Type,go:fn(site,site)->site,
+    W:fn(site)->Type,closed:fn<a:meta site,b:meta site>(W(a),W(b))->W(go(a,b)),
+    x:site,y:site,u:site,row:fn<p:meta fn(site)->Type>(p(go(u,x)))->p(y),
+    inside:W(x),old:W(u)):W(y)
+proof = row(W,closed(u,x,old,inside));
+
+// Conversely a single old result at an old input forces an old actor.
+public theorem trace_returns(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    swap:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,b)))->p(go(b,a)),
+    W:fn(site)->Type,closed:fn<a:meta site,b:meta site>(W(a),W(b))->W(go(a,b)),
+    x:site,y:site,u:site,row:fn<p:meta fn(site)->Type>(p(go(u,x)))->p(y),
+    inside:W(x),result:W(y)):W(u)
+proof = row(|z:site| forall h:W(z). W(u),|back:W(go(u,x))|
+    undo(x,u,W,closed(x,go(x,u),inside,swap(u,x,W,back))))(result);
+
+// Each witness in pairs may depend on the requested row i. The reconstructed
+// actor only depends on the anchor a, and works for every i. No finite search,
+// decidability, choice function for pairs or global actor is assumed.
+public theorem trace_glue(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    swap:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,b)))->p(go(b,a)),
+    idx:Type,x:fn(idx)->site,y:fn(idx)->site,a:idx,
+    pairs:fn<i:meta idx,T:meta Type>(fn<u:meta site>(
+        fn<p:meta fn(site)->Type>(p(go(u,x(a))))->p(y(a)),
+        fn<p:meta fn(site)->Type>(p(go(u,x(i))))->p(y(i)))->T)->T,
+    i:idx,p:fn(site)->Type,h:p(go(go(x(a),y(a)),x(i)))):p(y(i))
+proof = pairs(i,p(y(i)),|u:site|
+    |first:fn<q:meta fn(site)->Type>(q(go(u,x(a))))->q(y(a))|
+    |observed:fn<q:meta fn(site)->Type>(q(go(u,x(i))))->q(y(i))|
+    first(|z:site| forall v:p(go(go(x(a),z),x(i))). p(y(i)),
+        |k:p(go(go(x(a),go(u,x(a))),x(i)))|
+        observed(p,undo(x(a),u,|z:site| p(go(z,x(i))),
+            swap(u,x(a),|z:site| p(go(go(x(a),z),x(i))),k))))(h));
+
+// Restrict a single exact solution to two rows, retaining the same actor.
+// This direction makes no appeal to admission.
+public theorem trace_restrict(
+    site:Type,go:fn(site,site)->site,
+    idx:Type,x:fn(idx)->site,y:fn(idx)->site,
+    u:site,allRows:fn<k:meta idx,p:meta fn(site)->Type>(p(go(u,x(k))))->p(y(k)),
+    i:idx,j:idx,R:Type,pair:fn<v:meta site>(
+        fn<p:meta fn(site)->Type>(p(go(v,x(i))))->p(y(i)),
+        fn<p:meta fn(site)->Type>(p(go(v,x(j))))->p(y(j)))->R):R
+proof = pair(u,|p:fn(site)->Type| |h:p(go(u,x(i)))| allRows(i,p,h),
+    |p:fn(site)->Type| |h:p(go(u,x(j)))| allRows(j,p,h));
+
+// A-9 at q. Every realizer has a representative and each such representative
+// obeys the recorded protocol. A raw witness is used only once, for both rows.
+public theorem trace_pairs(
+    site:Type,go:fn(site,site)->site,
+    idx:Type,x:fn(idx)->site,y:fn(idx)->site,
+    obj:Type,conf:Type,adm:fn(conf)->Type,sat:fn(obj,conf)->Type,
+    rich:fn<c:meta conf,T:meta Type>(adm(c),fn<b:meta obj>(sat(b,c))->T)->T,
+    q:conf,admitted:adm(q),
+    names:fn(obj,site)->Type,
+    locate:fn<b:meta obj,T:meta Type>(sat(b,q),fn<u:meta site>(names(b,u))->T)->T,
+    sound:fn<b:meta obj,u:meta site,k:meta idx,p:meta fn(site)->Type>(
+        sat(b,q),names(b,u),p(go(u,x(k))))->p(y(k)),
+    i:idx,j:idx,R:Type,pair:fn<u:meta site>(
+        fn<p:meta fn(site)->Type>(p(go(u,x(i))))->p(y(i)),
+        fn<p:meta fn(site)->Type>(p(go(u,x(j))))->p(y(j)))->R):R
+proof = rich(q,R,admitted,|b:obj| |ok:sat(b,q)|
+    locate(b,R,ok,|u:site| |rep:names(b,u)|
+        pair(u,|p:fn(site)->Type| |h:p(go(u,x(i)))| sound(b,u,i,p,ok,rep,h),
+            |p:fn(site)->Type| |h:p(go(u,x(j)))| sound(b,u,j,p,ok,rep,h))));
+
+// Complete is a rule licensing requests with a demonstrated exact solution.
+// It is additional to A-9. This theorem supplies its antecedent from pairs.
+public theorem trace_admit(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    swap:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,b)))->p(go(b,a)),
+    idx:Type,x:fn(idx)->site,y:fn(idx)->site,a:idx,
+    pairs:fn<i:meta idx,T:meta Type>(fn<u:meta site>(
+        fn<p:meta fn(site)->Type>(p(go(u,x(a))))->p(y(a)),
+        fn<p:meta fn(site)->Type>(p(go(u,x(i))))->p(y(i)))->T)->T,
+    conf:Type,adm:fn(conf)->Type,q:conf,
+    complete:fn<u:meta site>(fn<i:meta idx,p:meta fn(site)->Type>(
+        p(go(u,x(i))))->p(y(i)))->adm(q)):adm(q)
+proof = complete(go(x(a),y(a)),
+    |i:idx| |p:fn(site)->Type| |h:p(go(go(x(a),y(a)),x(i)))|
+    pairs(i,p(y(i)),|u:site|
+        |first:fn<q0:meta fn(site)->Type>(q0(go(u,x(a))))->q0(y(a))|
+        |second:fn<q0:meta fn(site)->Type>(q0(go(u,x(i))))->q0(y(i))|
+        first(|z:site| forall v:p(go(go(x(a),z),x(i))). p(y(i)),
+            |k:p(go(go(x(a),go(u,x(a))),x(i)))|
+            second(p,undo(x(a),u,|z:site| p(go(z,x(i))),
+                swap(u,x(a),|z:site| p(go(go(x(a),z),x(i))),k))))(h)));
+
+// Transfer the actual smaller solution along an action homomorphism.
+// Good may accept several responses per input. Preservation, not reflection,
+// suffices. No answer or permission from the larger source is used.
+public theorem trace_lift(
+    site:Type,go:fn(site,site)->site,
+    big:Type,act:fn(big,big)->big,embed:fn(site)->big,
+    preserve:fn<u:meta site,x:meta site,p:meta fn(big)->Type>(
+        p(embed(go(u,x))))->p(act(embed(u),embed(x))),
+    idx:Type,x:fn(idx)->site,
+    good:fn(idx,site)->Type,accept:fn(idx,big)->Type,
+    carry:fn<i:meta idx,z:meta site>(good(i,z))->accept(i,embed(z)),
+    obj:Type,conf:Type,adm:fn(conf)->Type,sat:fn(obj,conf)->Type,
+    rich:fn<c:meta conf,T:meta Type>(adm(c),fn<b:meta obj>(sat(b,c))->T)->T,
+    q:conf,admitted:adm(q),
+    names:fn(obj,site)->Type,
+    locate:fn<b:meta obj,T:meta Type>(sat(b,q),fn<u:meta site>(names(b,u))->T)->T,
+    sound:fn<b:meta obj,u:meta site,i:meta idx>(sat(b,q),names(b,u))->good(i,go(u,x(i))),
+    R:Type,answer:fn<u:meta site>(fn<i:meta idx,z:meta big>(
+        fn<p:meta fn(big)->Type>(p(act(embed(u),embed(x(i)))))->p(z))->accept(i,z))->R):R
+proof = rich(q,R,admitted,|b:obj| |ok:sat(b,q)|
+    locate(b,R,ok,|u:site| |rep:names(b,u)|
+        answer(u,|i:idx| |z:big|
+            |obs:fn<p:meta fn(big)->Type>(p(act(embed(u),embed(x(i)))))->p(z)|
+            obs(|t:big| accept(i,t),preserve(u,x(i),|t:big| accept(i,t),
+                carry(i,go(u,x(i)),sound(b,u,i,ok,rep)))))));

@@ -13,6 +13,12 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## One actor or a switch between replies? {#admission-test}
+
+1. Before testing, fix the old closed table, the [request and its exposed outputs](../core/foundations/admission-of-actions#threshold). Compute separate thresholds for a solution and a first external output. Record the source's admission decision. Preregister any independently established upper bound on size.
+2. Choose a reference input. Replay the transitions from identical preparations. Compare each row with the reference using the [single-command law](../core/foundations/admission-of-actions#trace). This requires measuring the action on pairs of outputs as well. If that measurement is unavailable, the test is incomplete. As a negative control, swap two replies of one external command on seven while keeping the reference fixed. Externality and pairwise distinctness survive, agreement with one command fails.
+3. One command passing the full test on seven with an independently certified size below fifteen falsifies the joint assumptions. A failure of the single-command law rules out interpreting those rows as one action in this sector. Denied admission, insufficient budget and exhaustion of a supplied list do not establish the size of the sector.
+
 ## Joint request and coverage control {#joint-demand}
 
 Before [testing independence](../core/foundations/independent-distinctions#layers), register the repertoire, observed classes, reset procedure and criterion of equality. Record denied requests, missing responses and observed refusals to change the input separately. Only the last means $m(u,x)=x$.

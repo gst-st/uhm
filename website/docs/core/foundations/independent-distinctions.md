@@ -23,7 +23,7 @@ $$
 W_u=W\sqcup\{u\}\sqcup\{m(u,x)\mid x\in W\},\qquad |W_u|=2n+1.
 $$
 
-**Does success on every partial test entail admission?** Consider two models of all thirteen Actica conditions on one sector with outside positions. Keep all original configurations. In both models an answer to a new request is correct if it passes the joint test. The first model admits the request when someone in $W$ can solve it. The second allows a solver anywhere in the sector. Both admit every partial test. They give opposite admission decisions for the full test [T].
+**Does success on every partial test entail admission?** Take two models of all thirteen Actica conditions on one sector with outside positions. Preserve the original configurations and the same criterion for answers, passing the joint test. To decide admission, cross every tested position off a fixed register. Admit the request if any name remains. This test runs no command. Its correctness follows from the unique refusal. The first register lists $W$, the second the entire sector. Both admit every partial test. Their decisions on the full test differ [T]. Nested actions have a [general admission law](./admission-of-actions#law).
 
 Both have the same dynamics, observations and correct answers even for the declined request. The construction also checks A-8, the absence of a representing object for the specified co-orbit. It holds under both policies. The counterexample concerns this particular request. Other routes to outside positions require their own checks.
 
