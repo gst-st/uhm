@@ -1,0 +1,644 @@
+// Commands are total attempts. No test for success or extra output occurs.
+// Equality throughout is substitution in arbitrary predicates.
+
+// A single attempt is injective, including at its stop.
+public theorem private_cancel(
+    X:Type,m:fn(X,X)->X,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    u:X,x:X,y:X,
+    same:fn<q:meta fn(X)->Type>(q(m(u,x)))->q(m(u,y)),
+    p:fn(X)->Type,h:p(x)):p(y)
+proof = undo(u,y,p,same(|s:X| p(m(u,s)),
+    undo(u,x,|s:X| forall k:p(s). p(m(u,m(u,x))),|k:p(m(u,m(u,x)))| k)(h)));
+
+// Induction on a word of attempts. The two runs share every command.
+public theorem private_injective(
+    X:Type,m:fn(X,X)->X,
+    cancel:fn<u:meta X,i:meta X,j:meta X>(
+        fn<q:meta fn(X)->Type>(q(m(u,i)))->q(m(u,j)))->
+        fn<p:meta fn(X)->Type>(p(i))->p(j),
+    W:Type,empty:W,snoc:fn(W,X)->W,run:fn(W,X)->X,
+    nilRun:fn<i:meta X,p:meta fn(X)->Type>(p(run(empty,i)))->p(i),
+    stepRun:fn<w:meta W,u:meta X,i:meta X,p:meta fn(X)->Type>(
+        p(run(snoc(w,u),i)))->p(m(u,run(w,i))),
+    words:fn<v:meta W,M:meta fn(W)->Type(1)>(M(empty),
+        fn<w:meta W,u:meta X>(M(w))->M(snoc(w,u)))->M(v),
+    w:W,x:X,y:X,
+    same:fn<q:meta fn(X)->Type>(q(run(w,x)))->q(run(w,y)),
+    p:fn(X)->Type,h:p(x)):p(y)
+proof = words(w,
+    |v:W| forall eq:fn<q:meta fn(X)->Type>(q(run(v,x)))->q(run(v,y)). p(y),
+    |eq:fn<q:meta fn(X)->Type>(q(run(empty,x)))->q(run(empty,y))|
+        nilRun(y,p,eq(p,nilRun(x,|s:X| forall k:p(s). p(run(empty,x)),
+            |k:p(run(empty,x))| k)(h))),
+    |v:W| |u:X|
+    |ih:fn(fn<q:meta fn(X)->Type>(q(run(v,x)))->q(run(v,y)))->p(y)|
+    |eq:fn<q:meta fn(X)->Type>(q(run(snoc(v,u),x)))->q(run(snoc(v,u),y))|
+        ih(cancel(u,run(v,x),run(v,y),
+            |q:fn(X)->Type| |k:q(m(u,run(v,x)))|
+            stepRun(v,u,y,q,eq(q,
+                stepRun(v,u,x,|s:X| forall a:q(s). q(run(snoc(v,u),x)),
+                    |a:q(run(snoc(v,u),x))| a)(k))))),
+    same);
+
+// Every two-attempt experiment can be performed and reversed on the
+// same specimen. The report halfway through is not erased by this law.
+public theorem private_restore(
+    X:Type,m:fn(X,X)->X,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    u:X,v:X,x:X,p:fn(X)->Type,h:p(m(u,m(v,m(v,m(u,x)))))):p(x)
+proof = undo(u,x,p,undo(v,m(u,x),|s:X| p(m(u,s)),h));
+
+// A lists pairs of unequal starts. Pairs may repeat. The rule build
+// is induction on this list and cases eliminates membership.
+// A transcript compares h after every prefix, including the endpoint.
+// local supplies a witness for just one pair at a time. The existential
+// word in the conclusion precedes both candidate starts.
+public theorem private_scan(
+    X:Type,W:Type,run:fn(W,X)->X,B:Type,h:fn(X)->B,
+    empty:W,join:fn(W,W)->W,pre:fn(W,W)->Type,
+    whole:fn<w:meta W,T:meta Type>(fn(pre(w,w))->T)->T,
+    keep:fn<k:meta W,w:meta W,v:meta W>(pre(k,w))->pre(k,join(w,v)),
+    compose:fn<w:meta W,v:meta W,i:meta X,p:meta fn(X)->Type>(
+        p(run(join(w,v),i)))->p(run(v,run(w,i))),
+    cancelWord:fn<w:meta W,i:meta X,j:meta X>(
+        fn<q:meta fn(X)->Type>(q(run(w,i)))->q(run(w,j)))->
+        fn<p:meta fn(X)->Type>(p(i))->p(j),
+    local:fn<i:meta X,j:meta X,T:meta Type>(
+        fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->F,
+        fn<v:meta W>(fn<F:meta Type>(
+            fn<q:meta fn(B)->Type>(q(h(run(v,i))))->q(h(run(v,j))))->F)->T)->T,
+    A:Type,nil:A,add:fn(A,X,X)->A,mem:fn(A,X,X)->Type,
+    emptyCases:fn<i:meta X,j:meta X,T:meta Type>(mem(nil,i,j))->T,
+    cases:fn<l:meta A,i:meta X,j:meta X,x:meta X,y:meta X,Q:meta fn(X,X)->Type(1)>(
+        mem(add(l,i,j),x,y),fn<a:meta X,b:meta X>(mem(l,a,b))->Q(a,b),Q(i,j))->Q(x,y),
+    pairs:A,build:fn<M:meta fn(A)->Type(1)>(M(nil),
+        fn<l:meta A,i:meta X,j:meta X>(
+            fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->F,M(l))->M(add(l,i,j)))->M(pairs),
+    R:Type,finish:fn<w:meta W>(fn<x:meta X,y:meta X,T:meta Type>(
+        mem(pairs,x,y),fn<k:meta W,p:meta fn(B)->Type>(
+            pre(k,w),p(h(run(k,x))))->p(h(run(k,y))))->T)->R):R
+proof = build(
+    |l:A| forall done:fn<w:meta W>(fn<x:meta X,y:meta X,ty:meta Type>(
+        mem(l,x,y),fn<k:meta W,p:meta fn(B)->Type>(
+            pre(k,w),p(h(run(k,x))))->p(h(run(k,y))))->ty)->R. R,
+    |done:fn<w:meta W>(fn<x:meta X,y:meta X,ty:meta Type>(
+        mem(nil,x,y),fn<k:meta W,p:meta fn(B)->Type>(
+            pre(k,w),p(h(run(k,x))))->p(h(run(k,y))))->ty)->R|
+        done(empty,|x:X| |y:X| |ty:Type| |e:mem(nil,x,y)|
+            |same:fn<k:meta W,p:meta fn(B)->Type>(
+                pre(k,empty),p(h(run(k,x))))->p(h(run(k,y)))| emptyCases(x,y,ty,e)),
+    |l:A| |i:X| |j:X| |diff:fn<fy:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->fy|
+    |ih:fn(fn<w:meta W>(fn<x:meta X,y:meta X,ty:meta Type>(
+        mem(l,x,y),fn<k:meta W,p:meta fn(B)->Type>(
+            pre(k,w),p(h(run(k,x))))->p(h(run(k,y))))->ty)->R)->R|
+    |done:fn<w:meta W>(fn<x:meta X,y:meta X,ty:meta Type>(
+        mem(add(l,i,j),x,y),fn<k:meta W,p:meta fn(B)->Type>(
+            pre(k,w),p(h(run(k,x))))->p(h(run(k,y))))->ty)->R|
+    ih(|w:W| |earlier:fn<x:meta X,y:meta X,ty:meta Type>(
+        mem(l,x,y),fn<k:meta W,p:meta fn(B)->Type>(
+            pre(k,w),p(h(run(k,x))))->p(h(run(k,y))))->ty|
+        local(run(w,i),run(w,j),R,
+            |fy:Type| |eq:fn<q:meta fn(X)->Type>(q(run(w,i)))->q(run(w,j))|
+                diff(fy,cancelWord(w,i,j,eq)),
+            |v:W| |apart:fn<fy:meta Type>(
+                fn<q:meta fn(B)->Type>(q(h(run(v,run(w,i)))))->q(h(run(v,run(w,j)))))->fy|
+            done(join(w,v),|x:X| |y:X| |ty:Type| |e:mem(add(l,i,j),x,y)|
+                cases(l,i,j,x,y,|a:X| |b:X| forall same:fn<k:meta W,p:meta fn(B)->Type>(
+                    pre(k,join(w,v)),p(h(run(k,a))))->p(h(run(k,b))). ty,e,
+                    |a:X| |b:X| |old:mem(l,a,b)|
+                    |same:fn<k:meta W,p:meta fn(B)->Type>(
+                        pre(k,join(w,v)),p(h(run(k,a))))->p(h(run(k,b)))|
+                        earlier(a,b,ty,old,|k:W| |p:fn(B)->Type| |reach:pre(k,w)|
+                            same(k,p,keep(k,w,v,reach))),
+                    |same:fn<k:meta W,p:meta fn(B)->Type>(
+                        pre(k,join(w,v)),p(h(run(k,i))))->p(h(run(k,j)))|
+                        whole(join(w,v),ty,|endpoint:pre(join(w,v),join(w,v))|
+                        apart(ty,|p:fn(B)->Type| |s:p(h(run(v,run(w,i))))|
+                            compose(w,v,j,|z:X| p(h(z)),
+                                same(join(w,v),p,endpoint,
+                                    compose(w,v,i,|z:X| forall t:p(h(z)). p(h(run(join(w,v),i))),
+                                        |t:p(h(run(join(w,v),i)))| t)(s))))))))),
+    finish);
+
+// Complete coverage reduces a valid record to one possible start.
+// The continuation can read the start, the final state, or any
+// deterministic future report from the final state.
+public theorem private_recover(
+    X:Type,W:Type,run:fn(W,X)->X,B:Type,h:fn(X)->B,
+    pre:fn(W,W)->Type,A:Type,mem:fn(A,X,X)->Type,pairs:A,
+    cover:fn<i:meta X,j:meta X,T:meta Type>(
+        fn(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,fn(mem(pairs,i,j))->T)->T,
+    w:W,separate:fn<i:meta X,j:meta X,T:meta Type>(
+        mem(pairs,i,j),fn<k:meta W,p:meta fn(B)->Type>(
+            pre(k,w),p(h(run(k,i))))->p(h(run(k,j))))->T,
+    bits:fn(W)->B,x:X,y:X,
+    actual:fn<k:meta W,p:meta fn(B)->Type>(pre(k,w),p(h(run(k,x))))->p(bits(k)),
+    valid:fn<k:meta W,p:meta fn(B)->Type>(pre(k,w),p(h(run(k,y))))->p(bits(k)),
+    Y:Type,report:fn(X,X)->Y,p:fn(Y)->Type,s:p(report(x,run(w,x)))):p(report(y,run(w,y)))
+proof = cover(x,y,p(report(y,run(w,y))),
+    |eq:fn<q:meta fn(X)->Type>(q(x))->q(y)| eq(|z:X| p(report(z,run(w,z))),s),
+    |e:mem(pairs,x,y)| separate(x,y,p(report(y,run(w,y))),e,
+        |k:W| |q:fn(B)->Type| |prefix:pre(k,w)| |a:q(h(run(k,x)))|
+        valid(k,|b:B| forall t:q(b). q(h(run(k,y))),prefix,
+            |t:q(h(run(k,y)))| t)(actual(k,q,prefix,a))));
+
+// An allowed command cannot take an outsider into a closed stage.
+// The action convention m(u,x) requires only the left undo law here.
+public theorem private_stays(
+    X:Type,m:fn(X,X)->X,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    S:fn(X)->Type,closed:fn<i:meta X,j:meta X>(S(i),S(j))->S(m(i,j)),
+    u:X,x:X,inside:S(u),outside:fn<T:meta Type>(S(x))->T,R:Type,hit:S(m(u,x))):R
+proof = outside(R,undo(u,x,S,closed(u,m(u,x),inside,hit)));
+
+// Run two copies of any deterministic controller, each with its own
+// current reading. D may retain the entire history. Neither act nor
+// next has access to X except through that reading. Induct over an
+// arbitrary finite run and compare memory and final reading together.
+public theorem private_adaptive(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,
+    stays:fn<u:meta X,i:meta X>(
+        S(u),fn<T:meta Type>(S(i))->T)->fn<R:meta Type>(S(m(u,i)))->R,
+    B:Type,h:fn(X)->B,
+    uniform:fn<i:meta X,j:meta X,p:meta fn(B)->Type>(
+        fn<T:meta Type>(S(i))->T,fn<T:meta Type>(S(j))->T,p(h(i)))->p(h(j)),
+    D:Type,act:fn(D,B)->X,next:fn(D,B)->D,
+    allowed:fn<a:meta D,b:meta B,T:meta Type>(fn(S(act(a,b)))->T)->T,
+    x:X,y:X,left:fn<T:meta Type>(S(x))->T,right:fn<T:meta Type>(S(y))->T,
+    start:D,z:X,w:X,c:D,d:D,
+    path:fn<M:meta fn(X,X,D,D)->Type(1)>(M(x,y,start,start),
+        fn<i:meta X,j:meta X,a:meta D,b:meta D>(M(i,j,a,b))->
+            M(m(act(a,h(i)),i),m(act(b,h(j)),j),next(a,h(i)),next(b,h(j))))->M(z,w,c,d),
+    p:fn(D,B)->Type,k:p(c,h(z))):p(d,h(w))
+proof = path(
+    |i:X| |j:X| |a:D| |b:D| forall t:Type. forall done:fn(
+        fn<T:meta Type>(S(i))->T,fn<T:meta Type>(S(j))->T,
+        fn<q:meta fn(D)->Type>(q(a))->q(b))->t. t,
+    |t:Type| |done:fn(fn<T:meta Type>(S(x))->T,fn<T:meta Type>(S(y))->T,
+        fn<q:meta fn(D)->Type>(q(start))->q(start))->t|
+        done(left,right,|q:fn(D)->Type| |s:q(start)| s),
+    |i:X| |j:X| |a:D| |b:D|
+    |ih:fn<r:meta Type>(fn(fn<T:meta Type>(S(i))->T,fn<T:meta Type>(S(j))->T,
+        fn<q:meta fn(D)->Type>(q(a))->q(b))->r)->r|
+    |t:Type| |done:fn(fn<T:meta Type>(S(m(act(a,h(i)),i)))->T,
+        fn<T:meta Type>(S(m(act(b,h(j)),j)))->T,
+        fn<q:meta fn(D)->Type>(q(next(a,h(i))))->q(next(b,h(j))))->t|
+        ih(t,|li:fn<T:meta Type>(S(i))->T| |rj:fn<T:meta Type>(S(j))->T|
+            |same:fn<q:meta fn(D)->Type>(q(a))->q(b)|
+            allowed(a,h(i),t,|u:S(act(a,h(i)))|
+                allowed(b,h(j),t,|v:S(act(b,h(j)))|
+                    done(stays(act(a,h(i)),i,u,li),stays(act(b,h(j)),j,v,rj),
+                        |q:fn(D)->Type| |s:q(next(a,h(i)))|
+                        uniform(i,j,|bit:B| q(next(b,bit)),li,rj,
+                            same(|f:D| q(next(f,h(i))),s)))))),
+    p(d,h(w)),|lz:fn<T:meta Type>(S(z))->T| |rw:fn<T:meta Type>(S(w))->T|
+    |eq:fn<q:meta fn(D)->Type>(q(c))->q(d)|
+        uniform(z,w,|bit:B| p(d,bit),lz,rw,eq(|a:D| p(a,h(z)),k)));
+
+// To discharge local in private_scan, take a nonconstant readout.
+// For any given state there is a reading different from its reading.
+public theorem private_contrast(
+    X:Type,B:Type,h:fn(X)->B,a:X,b:X,
+    varies:fn<T:meta Type>(fn<q:meta fn(B)->Type>(q(h(a)))->q(h(b)))->T,
+    decide:fn<i:meta B,j:meta B,T:meta Type>(
+        fn(fn<q:meta fn(B)->Type>(q(i))->q(j))->T,
+        fn(fn<F:meta Type>(fn<q:meta fn(B)->Type>(q(i))->q(j))->F)->T)->T,
+    x:X,R:Type,differ:fn<z:meta X>(
+        fn<F:meta Type>(fn<q:meta fn(B)->Type>(q(h(z)))->q(h(x)))->F)->R):R
+proof = decide(h(a),h(x),R,
+    |left:fn<q:meta fn(B)->Type>(q(h(a)))->q(h(x))|
+        differ(b,|t:Type| |right:fn<q:meta fn(B)->Type>(q(h(b)))->q(h(x))|
+            varies(t,|p:fn(B)->Type| |v:p(h(a))|
+                right(|s:B| forall k:p(s). p(h(b)),|k:p(h(b))| k)(left(p,v)))),
+    |ne:fn<F:meta Type>(fn<q:meta fn(B)->Type>(q(h(a)))->q(h(x)))->F|
+        differ(a,ne));
+
+// Let z differ from x and the label m(x,y). The attempt m(x,z)
+// succeeds on both candidates. Parallel transport keeps their label.
+// Now z fixes the first image and takes the second to that label.
+public theorem private_slide(
+    X:Type,m:fn(X,X)->X,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    swap:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,j)))->p(m(j,i)),
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    parallel:fn<u:meta X,i:meta X,j:meta X,p:meta fn(X)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,
+        p(m(m(u,i),m(u,j))))->p(m(i,j)),
+    x:X,y:X,z:X,
+    xy:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(x))->q(y))->T,
+    zx:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(z))->q(x))->T,
+    zp:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(z))->q(m(x,y)))->T,
+    R:Type,hit:fn<u:meta X>(
+        fn<q:meta fn(X)->Type>(q(m(z,m(u,x))))->q(z),
+        fn<q:meta fn(X)->Type>(q(m(z,m(u,y))))->q(m(x,y)))->R):R
+proof = (|back:fn<q:meta fn(X)->Type>(q(z))->q(m(x,m(x,z)))|
+         |first:fn<q:meta fn(X)->Type>(q(m(m(x,z),x)))->q(z)|
+    hit(m(x,z),
+        |q:fn(X)->Type| |v:q(m(z,m(m(x,z),x)))|
+            fixed(z,q,first(|s:X| q(m(z,s)),v)),
+        |q:fn(X)->Type| |v:q(m(z,m(m(x,z),y)))|
+            parallel(m(x,z),x,y,q,
+                |t:Type| |eq:fn<p:meta fn(X)->Type>(p(m(x,z)))->p(x)|
+                    zx(t,|p:fn(X)->Type| |a:p(z)|
+                        fixed(x,p,eq(|s:X| p(m(x,s)),back(p,a)))),
+                |t:Type| |eq:fn<p:meta fn(X)->Type>(p(m(x,z)))->p(y)|
+                    zp(t,|p:fn(X)->Type| |a:p(z)| eq(|s:X| p(m(x,s)),back(p,a))),
+                xy,first(|s:X| forall k:q(m(s,m(m(x,z),y))). q(m(m(m(x,z),x),m(m(x,z),y))),
+                    |k:q(m(m(m(x,z),x),m(m(x,z),y)))| k)(v))))(
+    |q:fn(X)->Type| |v:q(z)| undo(x,z,|s:X| forall k:q(s). q(m(x,m(x,z))),
+        |k:q(m(x,m(x,z)))| k)(v),
+    |q:fn(X)->Type| |v:q(m(m(x,z),x))| undo(x,z,q,swap(m(x,z),x,q,v)));
+
+// If z coincides with x, the attempt x alone suffices. Otherwise
+// private_slide supplies the two attempts. Only h at the endpoint
+// distinguishes them. This is exactly the local premise above.
+public theorem private_local(
+    X:Type,m:fn(X,X)->X,
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    decide:fn<i:meta X,j:meta X,T:meta Type>(
+        fn(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,
+        fn(fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->F)->T)->T,
+    slide:fn<i:meta X,j:meta X,z:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(z))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(z))->q(m(i,j)))->T)->
+        fn<R:meta Type>(fn<u:meta X>(
+            fn<q:meta fn(X)->Type>(q(m(z,m(u,i))))->q(z),
+            fn<q:meta fn(X)->Type>(q(m(z,m(u,j))))->q(m(i,j)))->R)->R,
+    W:Type,run:fn(W,X)->X,one:fn(X)->W,two:fn(X,X)->W,
+    first:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(run(one(u),i)))->p(m(u,i)),
+    second:fn<u:meta X,v:meta X,i:meta X,p:meta fn(X)->Type>(
+        p(run(two(u,v),i)))->p(m(v,m(u,i))),
+    B:Type,h:fn(X)->B,contrast:fn<i:meta X,T:meta Type>(fn<z:meta X>(
+        fn<F:meta Type>(fn<q:meta fn(B)->Type>(q(h(z)))->q(h(i)))->F)->T)->T,
+    x:X,y:X,R:Type,xy:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(x))->q(y))->T,
+    witness:fn<v:meta W>(fn<F:meta Type>(
+        fn<q:meta fn(B)->Type>(q(h(run(v,x))))->q(h(run(v,y))))->F)->R):R
+proof = contrast(m(x,y),R,|z:X|
+    |diff:fn<F:meta Type>(fn<q:meta fn(B)->Type>(q(h(z)))->q(h(m(x,y))))->F|
+    (|hit:fn<v:meta W>(fn<q:meta fn(X)->Type>(q(run(v,x)))->q(z),
+        fn<q:meta fn(X)->Type>(q(run(v,y)))->q(m(x,y)))->R|
+    decide(z,x,R,
+        |eq:fn<q:meta fn(X)->Type>(q(z))->q(x)|
+            hit(one(x),|q:fn(X)->Type| |k:q(run(one(x),x))|
+                eq(|s:X| forall a:q(s). q(z),|a:q(z)| a)(fixed(x,q,first(x,x,q,k))),
+                first(x,y)),
+        |zx:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(z))->q(x))->T|
+            slide(x,y,z,xy,zx,
+                |t:Type| |eq:fn<q:meta fn(X)->Type>(q(z))->q(m(x,y))|
+                    diff(t,|p:fn(B)->Type| eq(|s:X| p(h(s)))),
+                R,|u:X| |left:fn<q:meta fn(X)->Type>(q(m(z,m(u,x))))->q(z)|
+                |right:fn<q:meta fn(X)->Type>(q(m(z,m(u,y))))->q(m(x,y))|
+                    hit(two(u,z),
+                        |q:fn(X)->Type| |k:q(run(two(u,z),x))| left(q,second(u,z,x,q,k)),
+                        |q:fn(X)->Type| |k:q(run(two(u,z),y))| right(q,second(u,z,y,q,k))))))(
+    |v:W| |left:fn<q:meta fn(X)->Type>(q(run(v,x)))->q(z)|
+    |right:fn<q:meta fn(X)->Type>(q(run(v,y)))->q(m(x,y))|
+        witness(v,|t:Type|
+            |same:fn<q:meta fn(B)->Type>(q(h(run(v,x))))->q(h(run(v,y)))|
+            diff(t,|p:fn(B)->Type| |s:p(h(z))|
+                right(|i:X| p(h(i)),same(p,
+                    left(|i:X| forall k:p(h(i)). p(h(run(v,x))),
+                        |k:p(h(run(v,x)))| k)(s)))))));
+
+// Separate sparse-row calculation. At the current x, let C mean x=p,
+// U mean x=u, A mean x=m(u,p), and B mean x=m(u,q) or x=m(u,m(p,q)).
+// L and R are conflicts at the two queried entries. F is a conflict at
+// the requested entry after the attempt. Assume the incidence laws
+// L = C or U or A, R = C or B, F = A or B, with C,A,B disjoint.
+// For a successful attempt (not U), the two conflict flags agree
+// exactly when there is no new conflict. This also compares the two
+// agreement bits, since complementing both preserves equality.
+public theorem private_row(
+    C:Type,U:Type,A:Type,B:Type,L:Type,R:Type,F:Type,
+    left:fn<T:meta Type>(L,fn(C)->T,fn(U)->T,fn(A)->T)->T,
+    right:fn<T:meta Type>(R,fn(C)->T,fn(B)->T)->T,
+    target:fn<T:meta Type>(F,fn(A)->T,fn(B)->T)->T,
+    lc:fn(C)->L,la:fn(A)->L,rc:fn(C)->R,rb:fn(B)->R,fa:fn(A)->F,fb:fn(B)->F,
+    ac:fn<T:meta Type>(A,C)->T,bc:fn<T:meta Type>(B,C)->T,ab:fn<T:meta Type>(A,B)->T,
+    moved:fn<T:meta Type>(U)->T,
+    split:fn<T:meta Type>(fn(F)->T,fn(fn<Y:meta Type>(F)->Y)->T)->T,
+    T:Type,conflict:fn(F,fn<Y:meta Type>(fn(L)->R,fn(R)->L)->Y)->T,
+    agreement:fn(fn<Y:meta Type>(F)->Y,fn(L)->R,fn(R)->L)->T):T
+proof = split(T,
+    |bad:F| conflict(bad,|t:Type| |lr:fn(L)->R| |rl:fn(R)->L|
+        target(t,bad,
+            |a:A| right(t,lr(la(a)),|c:C| ac(t,a,c),|b:B| ab(t,a,b)),
+            |b:B| left(t,rl(rb(b)),|c:C| bc(t,b,c),|u:U| moved(t,u),|a:A| ab(t,a,b)))),
+    |ok:fn<Y:meta Type>(F)->Y| agreement(ok,
+        |l:L| left(R,l,rc,|u:U| moved(R,u),|a:A| ok(R,fa(a))),
+        |r:R| right(L,r,lc,|b:B| ok(L,fb(b)))));
+
+// At refusal the extra point in the first line gives a false conflict
+// prediction. The two queried entries disagree, but F cannot hold.
+public theorem private_refusal(
+    C:Type,U:Type,A:Type,B:Type,L:Type,R:Type,F:Type,
+    lu:fn(U)->L,right:fn<T:meta Type>(R,fn(C)->T,fn(B)->T)->T,
+    target:fn<T:meta Type>(F,fn(A)->T,fn(B)->T)->T,
+    uc:fn<T:meta Type>(U,C)->T,ua:fn<T:meta Type>(U,A)->T,ub:fn<T:meta Type>(U,B)->T,
+    stop:U,T:Type,witness:fn(L,fn<Y:meta Type>(R)->Y,fn<Y:meta Type>(F)->Y)->T):T
+proof = witness(lu(stop),
+    |t:Type| |r:R| right(t,r,uc(t,stop),ub(t,stop)),
+    |t:Type| |f:F| target(t,f,ua(t,stop),ub(t,stop)));
+
+// Safe learning uses only successful probes. S is the old stage,
+// B the current candidates and O the orbit relation. Its classification
+// may equivalently use m(u,i) in place of m(i,u) by symmetry.
+
+// The same command can always succeed again after a success.
+public theorem safe_return(
+    X:Type,m:fn(X,X)->X,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    u:X,x:X,ux:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T,
+    R:Type,hit:fn<q:meta fn(X)->Type>(q(u))->q(m(u,x))):R
+proof = ux(R,|p:fn(X)->Type| |k:p(u)|
+    undo(u,x,p,hit(|s:X| p(m(u,s)),
+        fixed(u,|s:X| forall h:p(s). p(m(u,u)),|h:p(m(u,u))| h)(k))));
+
+// A missing command tests the orbit and returns the unknown state.
+// The first reading is negative (old) exactly for that orbit.
+public theorem safe_test(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,O:fn(X,X)->Type,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    again:fn<u:meta X,i:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T)->
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(m(u,i)))->T,
+    tag:fn<u:meta X,i:meta X>(S(m(u,i)))->O(i,u),
+    cases:fn<u:meta X,i:meta X,T:meta Type>(
+        O(i,u),fn(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,fn(S(m(u,i)))->T)->T,
+    B:fn(X)->Type,u:X,x:X,missing:fn<T:meta Type>(B(u))->T,possible:B(x),
+    R:Type,witness:fn(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(m(u,x)))->T,
+        fn<p:meta fn(X)->Type>(p(m(u,m(u,x))))->p(x),
+        fn(S(m(u,x)))->O(x,u),fn(O(x,u))->S(m(u,x)))->R):R
+proof = (|ux:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T|
+    witness(ux,again(u,x,ux),undo(u,x),tag(u,x),
+        |pair:O(x,u)| cases(u,x,S(m(u,x)),pair,ux(S(m(u,x))),|old:S(m(u,x))| old)))(
+    |t:Type| |eq:fn<q:meta fn(X)->Type>(q(u))->q(x)|
+        missing(t,eq(|s:X| forall k:B(s). B(u),|k:B(u)| k)(possible)));
+
+// Membership in the translated candidate set at y is B(m(u,y))
+// by involutivity. A full outside orbit stays outside and remains
+// full. To pull an arbitrary new member back, first exclude y=u.
+public theorem safe_persists(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,O:fn(X,X)->Type,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    again:fn<u:meta X,i:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T)->
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(m(u,i)))->T,
+    tag:fn<u:meta X,i:meta X>(S(m(u,i)))->O(i,u),
+    cases:fn<u:meta X,i:meta X,T:meta Type>(
+        O(i,u),fn(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,fn(S(m(u,i)))->T)->T,
+    refl:fn<i:meta X,T:meta Type>(fn(O(i,i))->T)->T,
+    shift:fn<u:meta X,i:meta X,j:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        O(i,j))->O(m(u,i),m(u,j)),
+    B:fn(X)->Type,u:X,x:X,ox:fn<T:meta Type>(S(x))->T,
+    full:fn<i:meta X>(O(x,i))->B(i),
+    safe:fn<i:meta X>(B(i))->fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+    R:Type,keep:fn(fn<T:meta Type>(S(m(u,x)))->T,
+        fn<y:meta X>(O(m(u,x),y))->B(m(u,y)))->R):R
+proof = refl(x,R,|identity:O(x,x)|
+    (|back:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(m(u,x)))->T|
+        keep(|t:Type| |old:S(m(u,x))|
+            safe(u,full(u,tag(u,x,old)),t,|p:fn(X)->Type| |k:p(u)| k),
+            |y:X| |pair:O(m(u,x),y)|
+            full(m(u,y),undo(u,x,|s:X| O(s,m(u,y)),
+                shift(u,m(u,x),y,back,
+                    |t:Type| |eq:fn<q:meta fn(X)->Type>(q(u))->q(y)|
+                        cases(u,m(u,x),t,
+                            eq(|s:X| forall k:O(m(u,x),s). O(m(u,x),u),
+                                |k:O(m(u,x),u)| k)(pair),back(t),
+                            |hit:S(m(u,m(u,x)))| ox(t,undo(u,x,S,hit))),pair)))))(
+        again(u,x,safe(x,full(x,identity)))));
+
+// A common terminal prediction forces a common orbit. The split
+// is the orbit classification at (x,y). If they are apart, use
+// m(x,a) for old a. It succeeds at both starts and sends x to a.
+// An old image of y would contradict the parallel law and closure.
+public theorem safe_terminal(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,O:fn(X,X)->Type,
+    redo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(i))->p(m(u,m(u,i))),
+    swap:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,j)))->p(m(j,i)),
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    parallel:fn<u:meta X,i:meta X,j:meta X,p:meta fn(X)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,
+        p(m(m(u,i),m(u,j))))->p(m(i,j)),
+    closed:fn<i:meta X,j:meta X>(S(i),S(j))->S(m(i,j)),
+    a:X,old:S(a),
+    split:fn<i:meta X,j:meta X,T:meta Type>(fn(O(i,j))->T,
+        fn(fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->F,
+           fn<F:meta Type>(S(m(i,j)))->F)->T)->T,
+    x:X,y:X,ox:fn<T:meta Type>(S(x))->T,
+    matchRead:fn<u:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(y))->T,
+        S(m(u,x)))->S(m(u,y))):O(x,y)
+proof = split(x,y,O(x,y),|same:O(x,y)| same,
+    |diff:fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(x))->q(y))->F|
+    |apart:fn<F:meta Type>(S(m(x,y)))->F|
+    (|back:S(m(x,m(x,a)))|
+        (|ux:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(m(x,a)))->q(x))->T|
+         |uy:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(m(x,a)))->q(y))->T|
+         |hit:S(m(m(x,a),x))|
+            apart(O(x,y),parallel(m(x,a),x,y,S,ux,uy,diff,
+                closed(m(m(x,a),x),m(m(x,a),y),hit,matchRead(m(x,a),ux,uy,hit)))))(
+            |t:Type| |eq:fn<q:meta fn(X)->Type>(q(m(x,a)))->q(x)|
+                ox(t,fixed(x,S,eq(|s:X| S(m(x,s)),back))),
+            |t:Type| |eq:fn<q:meta fn(X)->Type>(q(m(x,a)))->q(y)|
+                apart(t,eq(|s:X| S(m(x,s)),back)),swap(x,m(x,a),S,back)))(
+        redo(x,a,S,old)));
+
+// Use the winning set of a probe node for B in safe_persists.
+// Every member of the moved orbit must take the outside branch.
+// The off branch may be arbitrary.
+public theorem safe_branch(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,O:fn(X,X)->Type,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    refl:fn<i:meta X,T:meta Type>(fn(O(i,i))->T)->T,
+    side:fn<i:meta X,j:meta X>(O(i,j),fn<T:meta Type>(S(i))->T)->
+        fn<T:meta Type>(S(j))->T,
+    persists:fn<B:meta fn(X)->Type,u:meta X,i:meta X>(
+        fn<T:meta Type>(S(i))->T,fn<j:meta X>(O(i,j))->B(j),
+        fn<j:meta X>(B(j))->fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T)->
+        fn<R:meta Type>(fn(fn<T:meta Type>(S(m(u,i)))->T,
+            fn<j:meta X>(O(m(u,i),j))->B(m(u,j)))->R)->R,
+    P:Type,node:fn(X,P,P)->P,win:fn(P,X)->Type,
+    succeeds:fn<u:meta X,a:meta P,b:meta P,i:meta X>(win(node(u,a,b),i))->
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+    forward:fn<u:meta X,a:meta P,b:meta P,i:meta X>(
+        win(node(u,a,b),i),fn<T:meta Type>(S(m(u,i)))->T)->win(b,m(u,i)),
+    u:X,a:P,b:P,x:X,ox:fn<T:meta Type>(S(x))->T,
+    full:fn<i:meta X>(O(x,i))->win(node(u,a,b),i),
+    R:Type,keep:fn(fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T,
+        fn<T:meta Type>(S(m(u,x)))->T,
+        fn<j:meta X>(O(m(u,x),j))->win(b,j))->R):R
+proof = persists(|i:X| win(node(u,a,b),i),u,x,ox,full,succeeds(u,a,b),R,
+    |far:fn<T:meta Type>(S(m(u,x)))->T|
+    |all:fn<j:meta X>(O(m(u,x),j))->win(node(u,a,b),m(u,j))|
+    refl(x,R,|identity:O(x,x)|
+        keep(succeeds(u,a,b,x,full(x,identity)),far,
+            |j:X| |pair:O(m(u,x),j)|
+                undo(u,j,|s:X| win(b,s),
+                    forward(u,a,b,m(u,j),all(j,pair),
+                        |t:Type| |hit:S(m(u,m(u,j)))|
+                            side(m(u,x),j,pair,far,t,undo(u,j,S,hit)))))));
+
+// Induct on any finite adaptive binary plan. At a leaf, the answers
+// must coincide on common successes. At a probe, both full outside
+// orbits survive into the same child. Hence the winning set, and
+// therefore any set of candidates on which the plan wins, contains
+// at most one full outside orbit.
+public theorem safe_necessary(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,O:fn(X,X)->Type,
+    refl:fn<i:meta X,T:meta Type>(fn(O(i,i))->T)->T,
+    reflect:fn<u:meta X,i:meta X,j:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        O(m(u,i),m(u,j)))->O(i,j),
+    terminal:fn<i:meta X,j:meta X>(fn<T:meta Type>(S(i))->T,
+        fn<u:meta X>(
+            fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+            fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+            S(m(u,i)))->S(m(u,j)))->O(i,j),
+    P:Type,node:fn(X,P,P)->P,win:fn(P,X)->Type,
+    branch:fn<u:meta X,a:meta P,b:meta P,i:meta X>(
+        fn<T:meta Type>(S(i))->T,fn<j:meta X>(O(i,j))->win(node(u,a,b),j))->
+        fn<R:meta Type>(fn(fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+            fn<T:meta Type>(S(m(u,i)))->T,fn<j:meta X>(O(m(u,i),j))->win(b,j))->R)->R,
+    D:Type,leaf:fn(D)->P,
+    common:fn<d:meta D,i:meta X,j:meta X>(win(leaf(d),i),win(leaf(d),j))->
+        fn<u:meta X>(
+            fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+            fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+            S(m(u,i)))->S(m(u,j)),
+    plan:P,build:fn<M:meta fn(P)->Type(1)>(
+        fn<d:meta D,T:meta Type(1)>(fn(M(leaf(d)))->T)->T,
+        fn<u:meta X,a:meta P,b:meta P>(M(a),M(b))->M(node(u,a,b)))->M(plan),
+    x:X,y:X,ox:fn<T:meta Type>(S(x))->T,oy:fn<T:meta Type>(S(y))->T,
+    left:fn<k:meta X>(O(x,k))->win(plan,k),right:fn<k:meta X>(O(y,k))->win(plan,k)):O(x,y)
+proof = build(
+    |v:P| forall i:X. forall j:X. forall li:fn<T:meta Type>(S(i))->T.
+        forall rj:fn<T:meta Type>(S(j))->T.
+        forall l:fn<k:meta X>(O(i,k))->win(v,k).
+        forall r:fn<k:meta X>(O(j,k))->win(v,k). O(i,j),
+    |d:D| |t:Type(1)| |done:fn(fn<i:meta X,j:meta X>(
+        fn<T:meta Type>(S(i))->T,fn<T:meta Type>(S(j))->T,
+        fn<k:meta X>(O(i,k))->win(leaf(d),k),fn<k:meta X>(O(j,k))->win(leaf(d),k))->O(i,j))->t|
+        done(|i:X| |j:X| |li:fn<T:meta Type>(S(i))->T| |rj:fn<T:meta Type>(S(j))->T|
+            |l:fn<k:meta X>(O(i,k))->win(leaf(d),k)| |r:fn<k:meta X>(O(j,k))->win(leaf(d),k)|
+            refl(i,O(i,j),|ii:O(i,i)| refl(j,O(i,j),|jj:O(j,j)|
+                terminal(i,j,li,common(d,i,j,l(i,ii),r(j,jj)))))),
+    |u:X| |a:P| |b:P|
+    |off:fn<i:meta X,j:meta X>(
+        fn<T:meta Type>(S(i))->T,fn<T:meta Type>(S(j))->T,
+        fn<k:meta X>(O(i,k))->win(a,k),fn<k:meta X>(O(j,k))->win(a,k))->O(i,j)|
+    |on:fn<i:meta X,j:meta X>(
+        fn<T:meta Type>(S(i))->T,fn<T:meta Type>(S(j))->T,
+        fn<k:meta X>(O(i,k))->win(b,k),fn<k:meta X>(O(j,k))->win(b,k))->O(i,j)|
+    |i:X| |j:X| |li:fn<T:meta Type>(S(i))->T| |rj:fn<T:meta Type>(S(j))->T|
+    |l:fn<k:meta X>(O(i,k))->win(node(u,a,b),k)| |r:fn<k:meta X>(O(j,k))->win(node(u,a,b),k)|
+        branch(u,a,b,i,li,l,O(i,j),
+            |ui:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T|
+            |fi:fn<T:meta Type>(S(m(u,i)))->T| |si:fn<k:meta X>(O(m(u,i),k))->win(b,k)|
+            branch(u,a,b,j,rj,r,O(i,j),
+                |uj:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T|
+                |fj:fn<T:meta Type>(S(m(u,j)))->T| |sj:fn<k:meta X>(O(m(u,j),k))->win(b,k)|
+                reflect(u,i,j,ui,uj,on(m(u,i),m(u,j),fi,fj,si,sj)))),
+    x,y,ox,oy,left,right);
+
+// Orbit transport on common successes. In the off-diagonal case
+// classification supplies an old product and the parallel law
+// transports it. The diagonal case only needs reflexivity.
+public theorem safe_shift(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,O:fn(X,X)->Type,
+    refl:fn<i:meta X,T:meta Type>(fn(O(i,i))->T)->T,
+    tag:fn<u:meta X,i:meta X>(S(m(u,i)))->O(i,u),
+    classify:fn<i:meta X,j:meta X,T:meta Type>(O(i,j),
+        fn(fn<q:meta fn(X)->Type>(q(j))->q(i))->T,
+        fn(fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(j))->q(i))->F,S(m(j,i)))->T)->T,
+    parallel:fn<u:meta X,i:meta X,j:meta X,p:meta fn(X)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,
+        p(m(m(u,i),m(u,j))))->p(m(i,j)),
+    u:X,x:X,y:X,
+    ux:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T,
+    uy:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(y))->T,
+    pair:O(x,y)):O(m(u,x),m(u,y))
+proof = classify(x,y,O(m(u,x),m(u,y)),pair,
+    |eq:fn<q:meta fn(X)->Type>(q(y))->q(x)|
+        refl(m(u,y),O(m(u,x),m(u,y)),|same:O(m(u,y),m(u,y))|
+            eq(|s:X| O(m(u,s),m(u,y)),same)),
+    |diff:fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(y))->q(x))->F| |old:S(m(y,x))|
+        tag(m(u,y),m(u,x),parallel(u,y,x,|s:X| forall k:S(s). S(m(m(u,y),m(u,x))),
+            uy,ux,diff,|k:S(m(m(u,y),m(u,x)))| k)(old)));
+
+// Applying transport again is legitimate because the return attempts
+// both succeed. Undo both actions to recover the original relation.
+public theorem safe_reflect(
+    X:Type,m:fn(X,X)->X,O:fn(X,X)->Type,
+    undo:fn<u:meta X,i:meta X,p:meta fn(X)->Type>(p(m(u,m(u,i))))->p(i),
+    again:fn<u:meta X,i:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T)->
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(m(u,i)))->T,
+    shift:fn<u:meta X,i:meta X,j:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        O(i,j))->O(m(u,i),m(u,j)),
+    u:X,x:X,y:X,
+    ux:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T,
+    uy:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(y))->T,
+    pair:O(m(u,x),m(u,y))):O(x,y)
+proof = undo(u,y,|s:X| O(x,s),undo(u,x,|s:X| O(s,m(u,m(u,y))),
+    shift(u,m(u,x),m(u,y),again(u,x,ux),again(u,y,uy),pair)));
+
+// G(i,j) means that the side question gives the same answer.
+// On two successful edges of one command, preservation on either
+// edge implies preservation on the other. This is the Boolean
+// consequence of Transport proved by cases in SignalAccess.lean.
+// If one internal edge flips, each exterior orbit has a missing
+// point after conditioning on the answer at x.
+public theorem safe_signal(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,O:fn(X,X)->Type,G:fn(X,X)->Type,
+    transfer:fn<u:meta X,i:meta X,j:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        G(i,m(u,i)))->G(j,m(u,j)),
+    connect:fn<u:meta X,i:meta X>(S(u))->O(i,m(u,i)),
+    u:X,i:X,x:X,old:S(u),outside:fn<T:meta Type>(S(x))->T,
+    ok:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+    flip:fn<T:meta Type>(G(i,m(u,i)))->T,
+    B:fn(X)->Type,colour:fn<j:meta X>(B(j))->G(x,j),
+    full:fn<j:meta X>(O(x,j))->B(j),R:Type):R
+proof = flip(R,transfer(u,x,i,
+    |t:Type| |eq:fn<q:meta fn(X)->Type>(q(u))->q(x)| outside(t,eq(S,old)),
+    ok,colour(m(u,x),full(m(u,x),connect(u,x,old)))));
+
+// Conversely, if all old points have the same colour, no internal
+// command can split an outside orbit. An internal success for each
+// old command is available on every stage of size at least two.
+public theorem safe_flat(
+    X:Type,m:fn(X,X)->X,S:fn(X)->Type,G:fn(X,X)->Type,
+    transfer:fn<u:meta X,i:meta X,j:meta X>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        G(i,m(u,i)))->G(j,m(u,j)),
+    closed:fn<u:meta X,i:meta X>(S(u),S(i))->S(m(u,i)),
+    edge:fn<u:meta X,T:meta Type>(S(u),fn<i:meta X>(S(i),
+        fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->F)->T)->T,
+    flat:fn<i:meta X,j:meta X>(S(i),S(j))->G(i,j),
+    u:X,x:X,old:S(u),outside:fn<T:meta Type>(S(x))->T):G(x,m(u,x))
+proof = edge(u,G(x,m(u,x)),old,|i:X| |a:S(i)|
+    |ok:fn<F:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->F|
+    transfer(u,i,x,ok,
+        |t:Type| |eq:fn<q:meta fn(X)->Type>(q(u))->q(x)| outside(t,eq(S,old)),
+        flat(i,m(u,i),a,closed(u,i,old,a))));

@@ -7,6 +7,8 @@ Try two commands in both orders. Their order matters now. After the next move it
 
 The answer determines a growth limit. When both outcomes occur and the comparison updates autonomously on every successful step, the accessible closed sector has exactly seven classes [T]. If comparisons share readings, the same foundations accommodate fifteen classes and arbitrarily large finite sectors [T].
 
+A comparison with private memory faces a different question. Can it acquire the memory it needs without risking a refusal? The [learning criterion](./private-observation#criterion) covers any initial uncertainty after agreement.
+
 ## What the source provides {#organization}
 
 Keep the [finite sector conditions](./admission-of-actions#scope) [P]. Actica supplies the action. Autogeny identifies classes by declared observations after allowed continuations, with substitution in both slots. Write the action on classes as $\star$. For distinct commands $p,q$ measure

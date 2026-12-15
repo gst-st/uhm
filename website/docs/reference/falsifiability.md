@@ -13,7 +13,16 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
-## Do comparisons need shared memory? {#selection-test}
+## Can a comparison learn without refusals? {#private-test}
+
+In the fifteen-position table compare commands 0 and 1, with names starting at zero. Agreement leaves three groups of inputs from 3 to 6, 7 to 10 and 11 to 14. Announce the exclusions in each series. Hide the actual input, trial identifiers and all other pair readings. Check each probe for success on every input still possible. Record predictions for every command before the final test. Check all successful continuations from the position where probing ended.
+
+- Exclude 3 and 7. Try command 3 and repeat it to return. If the first probe gave agreement, test 7 in the same way. Disagreement identifies the command's group. Two misses leave the third group.
+- Exclude 3 and 4. Two whole groups remain. By the [criterion](../core/foundations/private-observation#criterion), no finite tree of safe probes guarantees correct prediction on every input.
+
+All 66 pairs of exclusions were checked in the table. Prediction is possible in 48 cases and impossible in 18. Separately measure the effect of allowing a single initial reading of a [transportable question](../core/foundations/private-observation#signal) distinguishing 0 and 1. Disconnect that channel after the answer. On an external source first check the transition law and access to all preparations. Guaranteed success in the second series calls for rechecking available readings, the action law and absence of refusals. Success on a sample of inputs cannot establish that guarantee.
+
+## Is the current reading sufficient? {#selection-test}
 
 Preregister a distinct pair of commands, the preparation reset procedure and the precision for deciding equality. Record the [pair reading](../core/foundations/internal-selection#organization) before and after one fixed command on different inputs. Log successes, refusals and unavailable tests separately. The comparison requires two successful moves. Identical initial readings leading to different final readings falsify autonomous updating of this pair under the tested conditions.
 

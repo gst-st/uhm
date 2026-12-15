@@ -22,6 +22,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/independent-distinctions',
         'core/foundations/admission-of-actions',
         'core/foundations/internal-selection',
+        'core/foundations/private-observation',
         'core/foundations/why-seven',
         'core/foundations/dynamics-of-distinctions',
         'core/foundations/mathematical-foundations',

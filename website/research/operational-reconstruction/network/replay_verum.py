@@ -1298,7 +1298,318 @@ def expected_memory(name):
             ('fy',neg(W('y')))]+independent+[('z','X'),('split',split('z'))],same('z','x'))
     raise ValueError(name)
 
+def expected_private(name):
+    # Shared formulas link the conclusions to the exact premises used
+    # downstream. Witnesses are continuation-encoded existentials.
+    def vars_of(names, carrier='X'):
+        return [(z,carrier) for z in names]
+    def neg(t):
+        return pi('void',UNIVERSE,arrow(t,'void'))
+    def decision(carrier):
+        eq = substitution(carrier,'i','j')
+        return quantify(vars_of('ij',carrier)+[('T',UNIVERSE)],
+            arity(arrow(eq,'T'),arrow(neg(eq),'T'),'T'))
+    def m(i,j):
+        return app('m',i,j)
+    def run(w,i):
+        return app('run',w,i)
+    def h(i):
+        return app('h',i)
+    def eq(i,j):
+        return substitution('X',i,j)
+    def different(i,j):
+        return neg(substitution('B',h(i),h(j)))
+    def outside(i):
+        return neg(app('S',i))
+    base = [('X',UNIVERSE)]
+    action = base+[('m',arity('X','X','X'))]
+    reading = [('B',UNIVERSE),('h',arrow('X','B'))]
+    run_function = ('run',arity('W','X','X'))
+    runs = [('W',UNIVERSE),run_function]
+    undo = quantify(vars_of('ui'),eq(m('u',m('u','i')),'i'))
+    cancel = quantify(vars_of('uij'),arrow(eq(m('u','i'),m('u','j')),eq('i','j')))
+    reversible = action+[('undo',undo)]
+    if name == 'cancel':
+        return telescope(reversible,cancel)
+    if name == 'restore':
+        last = m('u',m('v',m('v',m('u','x'))))
+        return telescope(reversible+vars_of('uvx'),eq(last,'x'))
+
+    big = {'Universe':{'Concrete':1}}
+    injective = quantify([('w','W')]+vars_of('ij'),
+        arrow(eq(run('w','i'),run('w','j')),eq('i','j')))
+    if name == 'injective':
+        extend = app('snoc','w','u')
+        step = quantify([('w','W')]+vars_of('ui'),eq(run(extend,'i'),m('u',run('w','i'))))
+        induction = quantify([('v','W'),('M',arrow('W',big))],arity(app('M','empty'),
+            quantify([('w','W'),('u','X')],arrow(app('M','w'),app('M',extend))),app('M','v')))
+        return telescope(action+[('cancel',cancel),('W',UNIVERSE),('empty','W'),
+            ('snoc',arity('W','X','W')),run_function,('base',pi('i','X',eq(run('empty','i'),'i'))),
+            ('step',step),('words',induction)],injective)
+
+    # For a varying reading obtain a contrast with any specified point,
+    # steer to that pair of reports, and package a single separating word.
+    contrast = quantify([('i','X'),('T',UNIVERSE)],
+        arrow(pi('z','X',arrow(different('z','i'),'T')),'T'))
+    if name == 'contrast':
+        return telescope(base+reading+vars_of('ab')+[('varies',different('a','b')),
+            ('decide',decision('B'))],contrast)
+    fixed = pi('i','X',eq(m('i','i'),'i'))
+    def apart(i,j):
+        return neg(eq(i,j))
+    def twice(u,v,i):
+        return m(v,m(u,i))
+    hit = pi('u','X',arity(eq(twice('u','z','i'),'z'),
+        eq(twice('u','z','j'),m('i','j')),'R'))
+    slide = quantify(vars_of('ijz'),arity(apart('i','j'),apart('z','i'),apart('z',m('i','j')),
+        pi('R',UNIVERSE,arrow(hit,'R'))))
+    if name == 'slide':
+        swap = quantify(vars_of('ij'),eq(m('i','j'),m('j','i')))
+        parallel = quantify(vars_of('uij')+[('p',arrow('X',UNIVERSE))],
+            arity(apart('u','i'),apart('u','j'),apart('i','j'),
+                app('p',m(m('u','i'),m('u','j'))),app('p',m('i','j'))))
+        return telescope(reversible+[('swap',swap),('fixed',fixed),('parallel',parallel)],slide)
+    local = quantify(vars_of('ij')+[('R',UNIVERSE)],arity(apart('i','j'),
+        pi('v','W',arrow(different(run('v','i'),run('v','j')),'R')),'R'))
+    if name == 'local':
+        first = quantify(vars_of('ui'),eq(run(app('one','u'),'i'),m('u','i')))
+        second = quantify(vars_of('uvi'),eq(run(app('two','u','v'),'i'),twice('u','v','i')))
+        return telescope(action+[('fixed',fixed),('decide',decision('X')),('slide',slide)]+runs+[
+            ('one',arrow('X','W')),('two',arity('X','X','W')),('first',first),('second',second)]+
+            reading+[('contrast',contrast)],local)
+
+    # The observation transcript has one reading per prefix. The word in
+    # scan is quantified outside the two starts, exactly as in recover.
+    def pre(k,w):
+        return app('pre',k,w)
+    def matching(a,b):
+        return quantify([('k','W'),('p',arrow('B',UNIVERSE))],
+            arity(pre('k','w'),app('p',a),app('p',b)))
+    def at(i):
+        return h(run('k',i))
+    def mem(l,x,y):
+        return app('mem',l,x,y)
+    prefixes = [('pre',arity('W','W',UNIVERSE))]
+    membership = [('mem',arity('A','X','X',UNIVERSE))]
+    separate = quantify(vars_of('xy')+[('T',UNIVERSE)],
+        arity(mem('pairs','x','y'),matching(at('x'),at('y')),'T'))
+    if name == 'scan':
+        joined = app('join','w','v')
+        whole = quantify([('w','W'),('T',UNIVERSE)],arrow(arrow(pre('w','w'),'T'),'T'))
+        keep = quantify(vars_of('kwv','W'),arrow(pre('k','w'),pre('k',joined)))
+        compose = quantify(vars_of('wv','W')+[('i','X')],
+            eq(run(joined,'i'),run('v',run('w','i'))))
+        prefix_laws = [('whole',whole),('keep',keep),('compose',compose)]
+        empty = quantify(vars_of('ij')+[('T',UNIVERSE)],arrow(mem('nil','i','j'),'T'))
+        entry = [('l','A')]+vars_of('ij')
+        new = app('add','l','i','j')
+        cases = quantify(entry+vars_of('xy')+[('Q',arity('X','X',big))],
+            arity(mem(new,'x','y'),
+                quantify(vars_of('ab'),arrow(mem('l','a','b'),app('Q','a','b'))),
+                app('Q','i','j'),app('Q','x','y')))
+        step = quantify(entry,arity(apart('i','j'),app('M','l'),app('M',new)))
+        build = pi('M',arrow('A',big),arity(app('M','nil'),step,app('M','pairs')))
+        return telescope(base+runs+reading+[('empty','W'),('join',arity('W','W','W'))]+
+            prefixes+prefix_laws+[('injective',injective),('local',local),('A',UNIVERSE),
+                ('nil','A'),('add',arity('A','X','X','A'))]+membership+[
+                ('emptyCases',empty),('cases',cases),('pairs','A'),('build',build),
+                ('R',UNIVERSE),('finish',pi('w','W',arrow(separate,'R')))],'R')
+    if name == 'recover':
+        cover = quantify(vars_of('ij')+[('T',UNIVERSE)],arity(arrow(eq('i','j'),'T'),
+            arrow(mem('pairs','i','j'),'T'),'T'))
+        def result(i):
+            return app('report',i,run('w',i))
+        return telescope(base+runs+reading+prefixes+[('A',UNIVERSE)]+membership+[
+            ('pairs','A'),('cover',cover),('w','W'),('separate',separate),
+            ('bits',arrow('W','B'))]+vars_of('xy')+[
+            (i+'Valid',matching(at(i),app('bits','k'))) for i in 'xy']+[
+            ('Y',UNIVERSE),('report',arity('X','X','Y'))],
+            substitution('Y',result('x'),result('y')))
+
+    stage = [('S',arrow('X',UNIVERSE))]
+    stays = quantify(vars_of('ui'),arity(app('S','u'),outside('i'),outside(m('u','i'))))
+    if name == 'stays':
+        closed = quantify(vars_of('ij'),arity(app('S','i'),app('S','j'),app('S',m('i','j'))))
+        return telescope(reversible+stage+[('closed',closed)],stays)
+    if name == 'adaptive':
+        uniform = quantify(vars_of('ij')+[('p',arrow('B',UNIVERSE))],
+            arity(outside('i'),outside('j'),app('p',h('i')),app('p',h('j'))))
+        allowed = quantify([('a','D'),('b','B'),('T',UNIVERSE)],
+            arrow(arrow(app('S',app('act','a','b')),'T'),'T'))
+        def moved(a,i):
+            return m(app('act',a,h(i)),i)
+        def updated(a,i):
+            return app('next',a,h(i))
+        advance = quantify(vars_of('ij')+vars_of('ab','D'),arrow(app('M','i','j','a','b'),
+            app('M',moved('a','i'),moved('b','j'),updated('a','i'),updated('b','j'))))
+        path = pi('M',arity('X','X','D','D',big),arity(app('M','x','y','start','start'),
+            advance,app('M','z','w','c','d')))
+        return telescope(action+stage+[('stays',stays)]+reading+[('uniform',uniform),
+            ('D',UNIVERSE),('act',arity('D','B','X')),('next',arity('D','B','D')),
+            ('allowed',allowed)]+vars_of('xy')+[('left',outside('x')),('right',outside('y')),
+            ('start','D')]+vars_of('zw')+vars_of('cd','D')+[('path',path),
+            ('p',arity('D','B',UNIVERSE))],arrow(app('p','c',h('z')),app('p','d',h('w'))))
+    # Sparse row. The guard removes U from the first queried line.
+    # The target conflict is the disjoint union of A and B.
+    def union_elim(result,parts):
+        return pi('Y',UNIVERSE,arity(result,*(arrow(i,'Y') for i in parts),'Y'))
+    def exclusions(pairs):
+        return [(a+b,pi('Y',UNIVERSE,arity(a,b,'Y'))) for a,b in pairs]
+    regions = vars_of('CUABLRF',UNIVERSE)
+    masks = [('right',union_elim('R','CB')),('target',union_elim('F','AB'))]
+    if name == 'row':
+        maps = [(a+b,arrow(a,b)) for a,b in ('CL','AL','CR','BR','AF','BF')]
+        split = pi('Y',UNIVERSE,arity(arrow('F','Y'),arrow(neg('F'),'Y'),'Y'))
+        directions = [arrow('L','R'),arrow('R','L')]
+        disagree = pi('Y',UNIVERSE,arity(*directions,'Y'))
+        return telescope(regions+[('left',union_elim('L','CUA'))]+masks+maps+
+            exclusions(('AC','BC','AB'))+[('moved',neg('U')),('split',split),('T',UNIVERSE),
+            ('conflict',arity('F',disagree,'T')),('agreement',arity(neg('F'),*directions,'T'))],'T')
+    if name == 'refusal':
+        return telescope(regions+[('lu',arrow('U','L'))]+masks+exclusions(('UC','UA','UB'))+[
+            ('stop','U'),('T',UNIVERSE),('witness',arity('L',neg('R'),neg('F'),'T'))],'T')
+    raise ValueError(name)
+
+def expected_safe_learning(name):
+    # The full translated orbit is indexed by output y. Its inverse
+    # image m(u,y) must belong to the original candidate set B.
+    big = {'Universe':{'Concrete':1}}
+    pred = arrow('X',UNIVERSE)
+    def xs(names,carrier='X'):
+        return [(v,carrier) for v in names]
+    def neg(t):
+        return pi('F',UNIVERSE,arrow(t,'F'))
+    def eq(i,j):
+        return substitution('X',i,j)
+    def ne(i,j):
+        return neg(eq(i,j))
+    def m(i,j):
+        return app('m',i,j)
+    def old(i):
+        return app('S',i)
+    def out(i):
+        return neg(old(i))
+    def orbit(i,j):
+        return app('O',i,j)
+    def full(i,possible):
+        return pi('k','X',arrow(orbit(i,'k'),possible('k')))
+    def possible(i):
+        return app('B',i)
+    def success(i):
+        return ne('u',i)
+    def moved(i):
+        return m('u',i)
+    def both(i,j):
+        return [success(i),success(j)]
+    def displace(i,j):
+        return orbit(moved(i),moved(j))
+    action = [('X',UNIVERSE),('m',arity('X','X','X'))]
+    world = action+[('S',pred),('O',arity('X','X',UNIVERSE))]
+    twice = moved(moved('i'))
+    undo = quantify(xs('ui'),eq(twice,'i'))
+    fixed = pi('i','X',eq(m('i','i'),'i'))
+    again = quantify(xs('ui'),arrow(success('i'),success(moved('i'))))
+    if name == 'return':
+        return telescope(action+[('undo',undo),('fixed',fixed)],again)
+    if name in ('signal','flat'):
+        def same(i,j):
+            return app('G',i,j)
+        def still(i):
+            return same(i,moved(i))
+        compare = ('G',arity('X','X',UNIVERSE))
+        carry = ('transfer',quantify(xs('uij'),arity(*both('i','j'),still('i'),still('j'))))
+        if name == 'signal':
+            connect = quantify(xs('ui'),arrow(old('u'),orbit('i',moved('i'))))
+            return telescope(world+[compare,carry,('connect',connect)]+xs('uix')+[
+                ('old',old('u')),('outside',out('x')),('ok',success('i')),('flip',neg(still('i'))),
+                ('B',pred),('colour',pi('j','X',arrow(possible('j'),same('x','j')))),
+                ('full',full('x',possible)),('R',UNIVERSE)],'R')
+        closed = quantify(xs('ui'),arity(old('u'),old('i'),old(moved('i'))))
+        edge = quantify([('u','X'),('T',UNIVERSE)],arity(old('u'),
+            pi('i','X',arity(old('i'),success('i'),'T')),'T'))
+        flat = quantify(xs('ij'),arity(old('i'),old('j'),same('i','j')))
+        return telescope(action+[('S',pred),compare,carry,('closed',closed),('edge',edge),
+            ('flat',flat)]+xs('ux')+[('old',old('u')),('outside',out('x'))],still('x'))
+    tag = quantify(xs('ui'),arrow(old(moved('i')),orbit('i','u')))
+    cases = quantify(xs('ui')+[('T',UNIVERSE)],arity(orbit('i','u'),
+        arrow(eq('u','i'),'T'),arrow(old(moved('i')),'T'),'T'))
+    tests = world+[('undo',undo),('again',again),('tag',tag),('cases',cases)]
+    if name == 'test':
+        hit = old(moved('x'))
+        same = orbit('x','u')
+        witness = arity(success('x'),success(moved('x')),eq(moved(moved('x')),'x'),
+            arrow(hit,same),arrow(same,hit),'R')
+        return telescope(tests+[('B',pred)]+xs('ux')+[('missing',neg(possible('u'))),
+            ('possible',possible('x')),('R',UNIVERSE),('witness',witness)],'R')
+    refl = quantify([('i','X'),('T',UNIVERSE)],arrow(arrow(orbit('i','i'),'T'),'T'))
+    shift = quantify(xs('uij'),arity(*both('i','j'),orbit('i','j'),displace('i','j')))
+    reflect = quantify(xs('uij'),arity(*both('i','j'),displace('i','j'),orbit('i','j')))
+    safe = pi('j','X',arrow(possible('j'),success('j')))
+    translated = full(moved('i'),lambda j: possible(moved(j)))
+    persistence = quantify([('B',pred)]+xs('ui'),arity(out('i'),full('i',possible),safe,
+        pi('R',UNIVERSE,arrow(arity(out(moved('i')),translated,'R'),'R'))))
+    if name == 'persists':
+        return telescope(tests+[('refl',refl),('shift',shift)],persistence)
+    parallel = quantify(xs('uij')+[('p',pred)],arity(*both('i','j'),ne('i','j'),
+        app('p',m(moved('i'),moved('j'))),app('p',m('i','j'))))
+    if name == 'shift':
+        classify = quantify(xs('ij')+[('T',UNIVERSE)],arity(orbit('i','j'),
+            arrow(eq('j','i'),'T'),arity(ne('j','i'),old(m('j','i')),'T'),'T'))
+        return telescope(world+[('refl',refl),('tag',tag),('classify',classify),
+            ('parallel',parallel)],shift)
+    if name == 'reflect':
+        return telescope(action+[('O',arity('X','X',UNIVERSE)),('undo',undo),
+            ('again',again),('shift',shift)],reflect)
+
+    # A single answer function must give the same answer on every
+    # common success. Only one direction is needed for the old bit.
+    common_read = pi('u','X',arity(*both('i','j'),old(moved('i')),old(moved('j'))))
+    terminal = quantify(xs('ij'),arity(out('i'),common_read,orbit('i','j')))
+    if name == 'terminal':
+        redo = quantify(xs('ui'),eq('i',twice))
+        swap = quantify(xs('ij'),eq(m('i','j'),m('j','i')))
+        closed = quantify(xs('ij'),arity(old('i'),old('j'),old(m('i','j'))))
+        apart = arity(ne('i','j'),out(m('i','j')),'T')
+        split = quantify(xs('ij')+[('T',UNIVERSE)],arity(arrow(orbit('i','j'),'T'),apart,'T'))
+        return telescope(world+[('redo',redo),('swap',swap),('fixed',fixed),
+            ('parallel',parallel),('closed',closed),('a','X'),('old',old('a')),('split',split)],terminal)
+
+    plans = [('P',UNIVERSE),('node',arity('X','P','P','P')),('win',arity('P','X',UNIVERSE))]
+    node = app('node','u','a','b')
+    step = [('u','X')]+xs('ab','P')
+    def won(v,i):
+        return app('win',v,i)
+    def covered(v,i):
+        return full(i,lambda j: won(v,j))
+    probe = step+[('i','X')]
+    keep = arity(success('i'),out(moved('i')),covered('b',moved('i')),'R')
+    branch = quantify(probe,arity(out('i'),covered(node,'i'),
+        pi('R',UNIVERSE,arrow(keep,'R'))))
+    if name == 'branch':
+        side = quantify(xs('ij'),arity(orbit('i','j'),out('i'),out('j')))
+        succeeds = quantify(probe,arrow(won(node,'i'),success('i')))
+        forward = quantify(probe,arity(won(node,'i'),out(moved('i')),won('b',moved('i'))))
+        return telescope(world+[('undo',undo),('refl',refl),('side',side),
+            ('persists',persistence)]+plans+[('succeeds',succeeds),('forward',forward)],branch)
+    if name == 'necessary':
+        leaf = app('leaf','d')
+        common = quantify([('d','D')]+xs('ij'),arity(won(leaf,'i'),won(leaf,'j'),common_read))
+        base = quantify([('d','D'),('T',big)],arrow(arrow(app('M',leaf),'T'),'T'))
+        advance = quantify(step,arity(app('M','a'),app('M','b'),app('M',node)))
+        build = pi('M',arrow('P',big),arity(base,advance,app('M','plan')))
+        return telescope(world+[('refl',refl),('reflect',reflect),('terminal',terminal)]+
+            plans+[('branch',branch),('D',UNIVERSE),('leaf',arrow('D','P')),
+            ('common',common),('plan','P'),('build',build)]+xs('xy')+[
+            ('ox',out('x')),('oy',out('y')),('left',covered('plan','x')),
+            ('right',covered('plan','y'))],orbit('x','y'))
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    **{'safe_'+name: (lambda lemma=name: expected_safe_learning(lemma))
+       for name in ('return','test','persists','terminal','branch','necessary','shift','reflect','signal','flat')},
+    **{'private_'+name: (lambda lemma=name: expected_private(lemma))
+       for name in ('cancel','injective','restore','scan','recover','stays','adaptive',
+                    'contrast','slide','local','row','refusal')},
     **{'memory_'+name: (lambda lemma=name: expected_memory(lemma))
        for name in ('step','separate','outside','collapse','return','split','stop')},
     **{'symbolic_'+name: (lambda lemma=name: expected_symbolic(lemma))
@@ -1446,6 +1757,50 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('PrivateObservation.vr','pi-id','safe_signal',None,
+     'connect(u,x,old)','connect(u,i,old)'),
+    ('PrivateObservation.vr','pi-id','safe_flat',None,
+     'closed(u,i,old,a)','closed(i,u,a,old)'),
+    ('PrivateObservation.vr','pi-id','safe_return',None,
+     'undo(u,x,p,hit(|s:X| p(m(u,s))','undo(u,x,p,hit(|s:X| p(m(x,s))'),
+    ('PrivateObservation.vr','pi-id','safe_test',None,
+     'witness(ux,again(u,x,ux),undo(u,x)','witness(ux,ux,undo(u,x)'),
+    ('PrivateObservation.vr','pi-id','safe_persists',None,
+     'shift(u,m(u,x),y,back','shift(u,m(u,x),m(u,y),back'),
+    ('PrivateObservation.vr','pi-id','safe_terminal',None,
+     'matchRead(m(x,a),ux,uy,hit)','matchRead(m(y,a),ux,uy,hit)'),
+    ('PrivateObservation.vr','pi-id','safe_branch',None,
+     'forward(u,a,b,m(u,j),all(j,pair)','forward(u,a,b,j,all(j,pair)'),
+    ('PrivateObservation.vr','pi-id','safe_necessary',None,
+     'on(m(u,i),m(u,j),fi,fj,si,sj)','off(m(u,i),m(u,j),fi,fj,si,sj)'),
+    ('PrivateObservation.vr','pi-id','safe_shift',None,
+     'tag(m(u,y),m(u,x),parallel','tag(m(u,x),m(u,y),parallel'),
+    ('PrivateObservation.vr','pi-id','safe_reflect',None,
+     'again(u,x,ux),again(u,y,uy),pair','ux,uy,pair'),
+    ('PrivateObservation.vr','pi-id','private_cancel',None,
+     'same(|s:X| p(m(u,s))','same(|s:X| p(m(x,s))'),
+    ('PrivateObservation.vr','pi-id','private_injective',None,
+     'ih(cancel(u,run(v,x),run(v,y),','ih(cancel(u,run(v,y),run(v,x),'),
+    ('PrivateObservation.vr','pi-id','private_restore',None,
+     'undo(v,m(u,x),|s:X| p(m(u,s)),h)','undo(v,m(v,x),|s:X| p(m(u,s)),h)'),
+    ('PrivateObservation.vr','pi-id','private_scan',None,
+     'local(run(w,i),run(w,j),R','local(i,j,R'),
+    ('PrivateObservation.vr','pi-id','private_recover',None,
+     'actual(k,q,prefix,a)','valid(k,q,prefix,a)'),
+    ('PrivateObservation.vr','pi-id','private_stays',None,
+     'closed(u,m(u,x),inside,hit)','closed(u,u,inside,inside)'),
+    ('PrivateObservation.vr','pi-id','private_adaptive',None,
+     'same(|f:D| q(next(f,h(i))),s)','same(|f:D| q(next(f,h(j))),s)'),
+    ('PrivateObservation.vr','pi-id','private_contrast',None,
+     'differ(b,|t:Type|','differ(a,|t:Type|'),
+    ('PrivateObservation.vr','pi-id','private_slide',None,
+     'parallel(m(x,z),x,y,q','parallel(m(y,z),x,y,q'),
+    ('PrivateObservation.vr','pi-id','private_local',None,
+     'hit(two(u,z),','hit(two(z,u),'),
+    ('PrivateObservation.vr','pi-id','private_row',None,
+     'left(R,l,rc,|u:U| moved(R,u)','left(R,l,rc,|u:U| rc(u)'),
+    ('PrivateObservation.vr','pi-id','private_refusal',None,
+     'target(t,f,ua(t,stop),ub(t,stop))','target(t,f,ub(t,stop),ua(t,stop))'),
     ('SuccessfulMemory.vr','pi-id','memory_step',None,
      'same(|s:A| p(next(u,s))','same(|s:A| p(next(x,s))'),
     ('SuccessfulMemory.vr','pi-id','memory_separate',None,
