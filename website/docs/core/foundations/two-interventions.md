@@ -73,7 +73,7 @@ The general strict bound $4|D|<7|A|$ also implies closure. The threshold is know
 
 ## All patterns of change {#patterns}
 
-A [finite computation](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/intervention_experiment.py) sharpens the gap. Give the seven preparations fixed labels. Group their 21 unordered pairs by equal changes and include one reference for no change. A block with three pairs is exactly one available abstract setting. Equal nonzero changes cannot share an endpoint, so three pairs cover six sites and identify the exclusion.
+**Complete classification [T].** Fix the labels of seven distinct preparations. Group their 21 unordered pairs by equal changes and add the zero change. A nonzero change occurs on disjoint pairs, hence at most three times. Three occurrences cover six sites and determine a setting with the seventh excluded. Conversely each active setting gives such a class. Count settings by distinct exclusions.
 
 | Distinct changes including zero | Possible active settings | Labelled partitions |
 |---:|---:|---:|
@@ -83,11 +83,30 @@ A [finite computation](https://github.com/gst-st/uhm/blob/main/website/research/
 | 19 | 0 | 35 |
 | 22 | 0 | 1 |
 
-Each additional question splits existing blocks according to whether the two answers agree. Complementary questions split them identically, leaving 63 nonconstant cuts. Starting with a single block and closing under all cuts covers every finite question panel by induction on its length. Retain partitions with an isolated zero, which means the seven records are distinct. This gives 241 partitions. The counts give no probabilities for physical systems.
+Why does this cover questions of **any finite width**? Subtract the first record by XOR. The other six differences define a linear map from six formal bits. Its kernel $K$ lists exactly the vanishing even sums of records. No difference of distinct sites can belong to $K$. Conversely, quotienting the six-bit space by any such subspace realizes seven distinct records. Enumerating subspaces by adjoining whole cosets gives 248 kernels. All can be realized in at most six bits. Their restrictions to pair comparisons give exactly 241 partitions. The counts are independent of any frequency in nature.
 
-An independent check recovers exactly the same partitions by relabelling five examples. If a change repeats, its four endpoints form an affine plane. The other three profiles can occupy one, two or three further cosets. In the last case the three cosets in the quotient can sum to zero or be independent. With no repeated changes every pair is a singleton. This enumerates patterns of pairwise changes only. Higher relations can still differ.
+**A counting argument.** For each zero-sum four-set mark its complementary triple. Two triples share at most one point, since three common members of the four-sets would force the remaining two to agree. Two triples through a point force the third by adding the two zero sums. The possible degrees are 0, 1 and 3. A point of degree 3 is precisely the excluded site of a setting. Write $u,t$ for the counts of points of degrees 1 and 3. Each four-set contributes three collisions of changes, so the total is $u+3t$. A class of three pairs accounts for three collisions but reduces the number of distinct changes by only two. Thus
 
-The program also searches all 11,440 seven-element subsets of the four-bit alphabet using the equality test to find permitted permutations. In 240 panels all seven settings exist. Holding out five settings for each calibration pair gives $240\cdot21\cdot30=151200$ exact comparisons. These synthetic checks share data across splits. They are separate from the Lean proof of the gap and from measurements.
+$$
+|D|=22-u-2t.
+$$
+
+Here $3\mid u$ and $u+t\le7$. If $t>0$, a pencil of three triples covers all sites, hence $u+t=7$. A degree-one point must share its unique triple with every degree-three point, so $u>0$ implies $t\le2$. This gives exactly the five rows. [Further readings after actions](./stable-distinctions#contexts) impose another restriction.
+
+## Can equal pair patterns hide a different law? {#six}
+
+Suppose seven labelled records are measured again with another panel. The differences admit an additive map to the new differences exactly when every old zero sum remains zero, that is, $K\subseteq K'$ [T]. The condition is necessary by addition. It suffices because two descriptions of a difference then give the same output. There are only two tests on distinct profiles.
+
+1. Preserve every equality between two pair changes.
+2. Omit each label in turn. If the XOR sums of two triples on the remaining six sites agree, preserve that equality too. The grouping is immaterial.
+
+The second test is redundant as soon as any nonzero change repeats. Add its four-site relation to any six-site relation. The result has two or four sites, and two distinct records cannot sum to zero. Thus the pair tests already force the six-site relation.
+
+Only the 22-change row hides ambiguity. Its single partition represents eight kernels. There is either no further relation or exactly one vanishing six-set, with seven possible omissions. Two different vanishing six-sets would force two records to coincide. For example, take the labelled words $(0,1,2,4,8,16,31)$ and replace 31 by 32. Both panels have 21 distinct nonzero pair changes, yet $1\oplus2\oplus4=8\oplus16\oplus31=7$ while $8\oplus16\oplus32=56$. Transfer fails in this direction.
+
+**Independent checks.** Appending one question refines the pair partition. Complementing its answers has the same effect. The [refinement graph](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/seven_partition_audit.py) has 2,797 reachable partitions including intermediate panels with repeated profiles. The 64 cuts give 179,008 transitions. Exactly 241 partitions separate the zero reference from every pair.
+
+The program [intervention_experiment.py](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/intervention_experiment.py) also searches all 11,440 seven-element subsets of the four-bit alphabet using the equality test to find permitted permutations. In 240 panels all seven settings exist. Holding out five settings for each calibration pair gives $240\cdot21\cdot30=151200$ exact comparisons. These synthetic checks share data across splits. They are separate from the Lean proof of the gap and from measurements.
 
 ## Testing a new question {#experiment}
 
@@ -112,4 +131,4 @@ The domain matters. Reintroducing the excluded input as a fixed point can take t
 
 Seven is measured here. Two settings give a unique law on answers and conditional predictions for the others. The availability of five physical devices, stability of the separating questions across scales and the nature of microscopic states remain separate physical questions.
 
-The [link to Actica and Autogeny](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/ActicaLimits.lean) uses the actual Math Foundations definitions. In the [network package](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network), Lean proves the existence criteria, the two-setting threshold, counterexamples and the cardinality gap. Verum independently checks equality transport on a triangle, uniqueness under separation and finite identities for bits and the eight cube vertices.
+The [link to Actica and Autogeny](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/ActicaLimits.lean) uses the actual Math Foundations definitions. In the [network package](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network), Lean proves the full table, attainability and the exact additive transfer test. Verum checks the logical refinement step, local binary identities and the incidence count under its stated hypotheses. The finite graph is independently enumerated in Python.

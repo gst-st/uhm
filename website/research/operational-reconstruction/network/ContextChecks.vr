@@ -1,0 +1,57 @@
+// A total extra reading is a translation except at the exclusion.
+// Compare two pairs with the same old change, with a single exceptional
+// endpoint. The Boolean defect is measured at the selected bit.
+fn one_exception(x:Bool,y:Bool,z:Bool,d:Bool,bad:Bool)->Bool
+    ensures result == !bad
+{
+    let w = (x!=y)!=z;
+    let left = ((x!=d)!=bad)!=(y!=d);
+    let right = (z!=d)!=(w!=d);
+    left==right
+}
+
+// Centred image of a step. The new input must be visible and must
+// differ from the image label. Check also labels that become idle.
+fn image_step(u:Bool,v:Bool,s:Bool,t:Bool)->Bool
+    ensures result == ((u || v) && (s || t))
+{
+    let ax = u!=s;
+    let ay = v!=t;
+    (u || v) && ((u!=ax) || (v!=ay))
+}
+
+// The seven inputs indicate tested omissions at addresses 1 through 7.
+// Count surviving zero-sum four-sets with a binary adder. Compare with
+// a separate prediction using the size of the selection and whether it
+// is contained in a line. The case of two survivors must fail.
+fn survivors(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool,g:Bool)->Bool {
+    let l123 = !(d || e || f || g);
+    let l145 = !(b || c || f || g);
+    let l167 = !(b || c || d || e);
+    let l246 = !(a || c || e || g);
+    let l257 = !(a || c || d || f);
+    let l347 = !(a || b || e || f);
+    let l356 = !(a || b || d || g);
+
+    let p0 = (l123!=l145)!=l167;
+    let p1 = (l123 && l145) || ((l123!=l145) && l167);
+    let q0 = (l246!=l257)!=l347;
+    let q1 = (l246 && l257) || ((l246!=l257) && l347);
+    let r0 = (p0!=q0)!=l356;
+    let carry = (p0 && q0) || ((p0!=q0) && l356);
+    let r1 = (p1!=q1)!=carry;
+    let r2 = (p1 && q1) || ((p1!=q1) && carry);
+
+    let any = a || b || c || d || e || f || g;
+    let many = (a && (b || c || d || e || f || g))
+        || (b && (c || d || e || f || g)) || (c && (d || e || f || g))
+        || (d && (e || f || g)) || (e && (f || g)) || (f && g);
+    let in_line = l123 || l145 || l167 || l246 || l257 || l347 || l356;
+    (r2 == !any) && (r1 == !many) && (r0 == in_line)
+}
+
+// Disjoint slices over the last two bits. The replay verifies the cover.
+fn survivors_00(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool ensures result { survivors(a,b,c,d,e,false,false) }
+fn survivors_01(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool ensures result { survivors(a,b,c,d,e,false,true) }
+fn survivors_10(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool ensures result { survivors(a,b,c,d,e,true,false) }
+fn survivors_11(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool ensures result { survivors(a,b,c,d,e,true,true) }

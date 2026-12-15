@@ -1,0 +1,118 @@
+// One column partitions all edge labels by change. Complementing
+// every answer leaves the partition unchanged. An old disagreement
+// cannot disappear as more columns are appended.
+fn refine_cut(old:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result == (old && ((a!=b)==(c!=d)))
+{
+    let left = (!a)!=(!b);
+    let right = (!c)!=(!d);
+    if old { left==right } else { false }
+}
+
+// A zero-XOR four-set contributes precisely three comparisons of
+// disjoint edges, one for each splitting into two pairs.
+fn opposite(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let first = (a!=b)==(c!=d);
+    let second = (a!=c)==(b!=d);
+    let third = (a!=d)==(b!=c);
+    (first==second) && (second==third)
+}
+
+// Two distinct zero-XOR four-sets cannot share three vertices:
+// the two remaining answers must agree, in every column.
+// This also applies to two edges by taking b=c.
+fn no_shared_triple(a:Bool,b:Bool,c:Bool,x:Bool,y:Bool)->Bool
+    ensures result == (x==y)
+{
+    let left = (a!=b)==(c!=x);
+    let right = (a!=b)==(c!=y);
+    left==right
+}
+
+// Take complements of zero-XOR four-sets. Two triples through
+// a common centre use disjoint pairs of the other six points.
+// The three differences on these pairs are u,v,w. Any two
+// incidences force all three, hence degrees can only be 0,1,3.
+fn pencil(u:Bool,v:Bool,w:Bool)->Bool
+    ensures result
+{
+    let a = v==w;
+    let b = u==w;
+    let c = u==v;
+    !((a && b) || (a && c) || (b && c)) || (a && b && c)
+}
+
+// A nonzero colour occurs on disjoint edges, at most three.
+// Compare three-bit sums k+[k=3] and [k>0]+choose(k,2).
+// The all-empty case and the single zero label work as well.
+fn fibre_mass(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let k0 = (x!=y)!=z;
+    let k1 = (x && y) || (x && z) || (y && z);
+    let triple = x && y && z;
+    let a = x && y;
+    let b = x && z;
+    let c = y && z;
+    let coll0 = (a!=b)!=c;
+    let coll1 = (a && b) || (a && c) || (b && c);
+    let nonempty = x || y || z;
+    let carry_k = k0 && triple;
+    let carry_c = coll0 && nonempty;
+    ((k0!=triple)==(coll0!=nonempty))
+      && ((k1!=carry_k)==(coll1!=carry_c))
+      && ((k1 && carry_k)==(coll1 && carry_c))
+}
+
+// u = number of points on exactly one triple, t = number on
+// three. Each ranges over 0..7 (little-endian). Every centre
+// sees all other points. A degree-one point sees all centres
+// on its unique triple. The sum u+3t of the degrees is 3m.
+//
+// For a colour of multiplicity k=1,2,3 the excess k-1 equals
+// choose(k,2)-[k=3]. Each four-set gives three comparisons,
+// and each centre gives one tripled colour. Thus the number
+// of changes, including zero, is 22-u-2t. Check BOTH directions
+// between the incidence constraints and the five exact pairs.
+fn seven_spectrum(u0:Bool,u1:Bool,u2:Bool,t0:Bool,t1:Bool,t2:Bool)->Bool
+    ensures result
+{
+    let multiple = (u1==(u0!=u2)) && !(u0 && u2);
+    let no_centre = !(t0 || t1 || t2);
+    let covered = (u0!=t0) && (u1!=t1) && (u2!=t2);
+    let at_most_two = !t2 && !(t0 && t1);
+    let incidence = multiple && (no_centre || covered)
+                 && (!(u0 || u1 || u2) || at_most_two);
+
+    // a = u + 2t.
+    let a0 = u0;
+    let a1 = u1!=t0;
+    let carry = u1 && t0;
+    let a2 = (u2!=t1)!=carry;
+    let next_carry = (u2 && t1) || ((u2!=t1) && carry);
+    let a3 = t2!=next_carry;
+    let a4 = t2 && next_carry;
+
+    // d = 10110 (base 2) minus a.
+    let d0 = a0;
+    let d1 = !(a1!=a0);
+    let borrow1 = a1 && a0;
+    let d2 = !(a2!=borrow1);
+    let borrow2 = a2 && borrow1;
+    let d3 = a3!=borrow2;
+    let borrow3 = a3 || borrow2;
+    let d4 = !(a4!=borrow3);
+    let underflow = a4 && borrow3;
+
+    let eight     = !d4 &&  d3 && !d2 && !d1 && !d0;
+    let fourteen  = !d4 &&  d3 &&  d2 &&  d1 && !d0;
+    let sixteen   =  d4 && !d3 && !d2 && !d1 && !d0;
+    let nineteen  =  d4 && !d3 && !d2 &&  d1 &&  d0;
+    let twentytwo =  d4 && !d3 &&  d2 &&  d1 && !d0;
+    let spectrum = (eight && t2 && t1 && t0)
+                || (fourteen && !t2 && !t1 && t0)
+                || ((sixteen || nineteen || twentytwo) && no_centre);
+    incidence == (!underflow && spectrum)
+}

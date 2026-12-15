@@ -13,6 +13,10 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Can a new reading destroy a law? {#context-test}
+
+Start with eight changes on seven fixed profiles. For a device with defined outcomes even at the exclusions, append the full reading after each of two actions with different exclusions. Lock the predicted surviving equalities before collecting the extra readings. [The joint record](../core/foundations/stable-distinctions#contexts) must show exactly 19 changes including zero. Even one wrong equality contradicts the joint assumptions. Use fresh preparations and keep missing outputs explicit. A device with no defined outcome at a required input leaves this test undecided.
+
 ## Testing five settings on new runs {#held-out-settings}
 
 On seven stable profiles, calibrate [two interventions](../core/foundations/two-interventions#experiment) with distinct exclusions. Fix the 30 remaining transitions before testing them. A single reproducible counterexample under the declared conditions rejects the common action hypothesis. The mathematical result concerns profiles of answers. A claim about all future observations additionally needs a separating panel.

@@ -25,6 +25,14 @@ The physical continuum, a unique microscopic gauge group, a Standard Model matte
 
 Native Verum checks [substitution on triangles](ProbeTransport.vr), [binary changes](ProbeControls.vr) and [all 81 admissible local cube occupancies](CubeControls.vr). The replay binds each cube cell to the arithmetic of the eight vertices. Lean supplies the global summation, the threshold and the [operational prediction](../../../docs/core/foundations/two-interventions.md).
 
+## Observation depth and changes of scale
+
+[ObservationDepth](../ObservationDepth.lean) proves the deletion bound for one fixed detector, the local completeness criterion, sharpness at seven and an eight-state failure of inference from sample size. [ScaleOfActions](ScaleOfActions.lean) proves the affine extension and its uniqueness on the generated space, the two-row test, strict transfer and composition of restricted steps. [ContextLaw](../ContextLaw.lean) proves conservation along legal histories and the obstruction to uniform changes for total completions. [ContextSpectrum](../ContextSpectrum.lean) predicts the whole labelled partition after adding post-action readings. These cross-package proofs are checked separately by `python3 -B ../check_action_access.py /path/to/math-foundations/lean4-mf-kernel`. That script builds fresh bridge modules against the actual Autogeny definitions.
+
+[SevenAtlas](SevenAtlas.lean) reduces arbitrary widths to six formal differences and proves coverage of the subspace search. [SevenReadings](SevenReadings.lean) relates its counts to measured changes and actual row relations. [SevenRealization](SevenRealization.lean) realizes each admissible kernel. [SevenCertificate](SevenCertificate.lean) proposes finite data by reflection and checks the equalities in the kernel in blocks. [SevenCensus](SevenCensus.lean) counts the kernels and their pair patterns. [SevenClassification](SevenClassification.lean) proves necessity and attainability. [SixthRelation](SixthRelation.lean) characterizes additive transfer and exhibits the obstruction invisible to pair comparisons.
+
+[SevenRefinement](SevenRefinement.vr) checks induction conditional on a closed refinement graph and the cancellation step in double counting. [SevenIncidence](SevenIncidence.vr) checks the bit identities and the finite degree reduction. [ContextChecks](ContextChecks.vr) checks a single exceptional endpoint, the two-bit visibility test and all 128 selections of omitted addresses. Four disjoint Boolean slices cover those selections. The replay reconstructs the complementary triples from XOR and checks the slices. The [independent graph enumeration](seven_partition_audit.py) is external Python evidence. Only Lean proves the general correspondence with measured panels and the completeness of the classification.
+
 ## Distinctions carried through composition
 
 [Visible paths](DistinctionDynamics.lean) characterize when the partial exchanges on a punctured set complete to binary addition. The proof uses only visible triangles, including one starting at the second colour. A cyclic schedule satisfies all pairing premises but fails the triangle test. On four or more completed labels, a common action on visible inputs transports differences exactly iff it is affine there. [Two ports](FusionNoise.lean) reconstructs environment marks under spectator calibration and preservation within each fibre, uniquely on all realized outputs. A separate sign theorem forces both local sign functions to have the same linear part.
@@ -76,6 +84,7 @@ From this directory use Lean 4.35.0 (Std only), a Python 3 interpreter and the n
 lake build
 python3 -B audit_lean.py --replay-kernels
 python3 -B intervention_experiment.py
+python3 -B seven_partition_audit.py
 python3 -B -m unittest test_reference_trial
 python3 -B experiment.py
 python3 -B network_scale_experiment.py
@@ -90,6 +99,8 @@ Native Verum verifies source contracts for the declared logical and finite profi
 
 ## Canon pages
 
+- [Stable distinctions and scale](../../../docs/core/foundations/stable-distinctions.md)
+- [Two interventions and the complete census](../../../docs/core/foundations/two-interventions.md)
 - [Gauge transport](../../../docs/networks/three-node-transport.md)
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)

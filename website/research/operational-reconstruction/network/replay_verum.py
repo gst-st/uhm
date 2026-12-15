@@ -522,7 +522,60 @@ def expected_unique_completion():
                                ('right',substitutes(read('d'),composite)),
                                ('separate',separate)], ('id','colour','c','d'))
 
+def column_world():
+    return [('panel',UNIVERSE),('cut',UNIVERSE),
+            ('append',arrow('panel',arrow('cut','panel'))),('start','panel')]
+
+def column_rules():
+    step = quantify([('p','panel'),('c','cut')],
+                    arrow(app('P','p'),app('P',app('append','p','c'))))
+    return [('P',arrow('panel',UNIVERSE)), ('step',step), ('base',app('P','start'))]
+
+def expected_cut_empty():
+    return telescope(column_world()+column_rules(), app('P','start'))
+
+def expected_cut_append():
+    initial = [('last','panel'),('column','cut'),
+               ('trace',quantify(column_rules(),app('P','last')))]
+    return telescope(column_world()+initial+column_rules(),app('P',app('append','last','column')))
+
+def expected_cut_closure():
+    world = column_world()+[('last','panel'), ('trace',quantify(column_rules(),app('P','last')))]
+    world += [('part',UNIVERSE), ('read',arrow('panel','part')),
+              ('split',arrow('part',arrow('cut','part')))]
+    commute = quantify([('p','panel'),('c','cut'),('M',arrow('part',UNIVERSE))],
+                       arrow(app('M',app('split',app('read','p'),'c')),
+                             app('M',app('read',app('append','p','c')))))
+    closure = quantify([('s','part'),('c','cut')],
+                       arrow(app('member','s'),app('member',app('split','s','c'))))
+    world += [('commute',commute), ('member',arrow('part',UNIVERSE)),
+              ('initial',app('member',app('read','start'))), ('closed',closure)]
+    return telescope(world,app('member',app('read','last')))
+
+def expected_excess():
+    def plus(a,b):
+        return app('add',a,b)
+    def subst(x,y):
+        return pi('P',arrow('count',UNIVERSE),arrow(app('P',x),app('P',y)))
+    def eq(x,y):
+        return ('id','count',x,y)
+    diff = plus('u',plus('t','t'))
+    size = plus('colours',diff)
+    common = [('count',UNIVERSE),('add',arrow('count',arrow('count','count')))]
+    common += [(k,'count') for k in ('labels','colours','collisions','u','t')]
+    cancel = quantify([(k,'count') for k in 'xyz'],
+                      arrow(eq(plus('x','z'),plus('y','z')),eq('x','y')))
+    common += [('edges',eq(plus('labels','t'),plus('colours','collisions'))),
+               ('pencils',subst('collisions',plus(diff,'t'))),
+               ('assoc',subst(plus('colours',plus(diff,'t')),plus(size,'t'))),
+               ('cancel',cancel)]
+    return telescope(common,eq('labels',size))
+
 LOGICAL_TYPES = {
+    'cut_empty': expected_cut_empty,
+    'cut_append': expected_cut_append,
+    'cut_closure': expected_cut_closure,
+    'excess_accounting': expected_excess,
     'triangle_report': expected_triangle_report,
     'transport_report': expected_transport_report,
     'unique_completion': expected_unique_completion,
@@ -599,7 +652,62 @@ def check_cube_tables(source):
                  f'{{ cube_sumset(Pick.{choice},b,c,d) }}')
         expect(body.count(compact(fibre)) == 1,'missing cube fibre: '+choice)
 
+def check_incidence_words(source, audit):
+    """Bind the finite contract's five bit patterns to the partition census."""
+    body = compact(source)
+    names = {8:'eight', 14:'fourteen', 16:'sixteen', 19:'nineteen', 22:'twentytwo'}
+    for item in audit['partitions']:
+        n = item['changes']
+        bits = ' && '.join(('' if n >> i & 1 else '!')+f'd{i}' for i in reversed(range(5)))
+        expect(body.count(compact(f'let {names[n]} = {bits};')) == 1, 'wrong difference word')
+    expect(body.count(compact('incidence == (!underflow && spectrum)')) == 1,
+           'missing converse in incidence classification')
+
+def check_context_lines(source):
+    # Derive every surviving four-set test from addition on addresses.
+    from itertools import combinations
+    addresses = range(1, 8)
+    lines = {c for c in combinations(addresses, 3) if c[0] ^ c[1] ^ c[2] == 0}
+    expected = set()
+    for line in lines:
+        label = ''.join(map(str, line))
+        outside = ' || '.join('abcdefg'[i-1] for i in addresses if i not in line)
+        expected.add(f'let l{label} = !({outside});')
+    actual = {s.strip() for s in source.splitlines() if s.strip().startswith('let l')
+              and s.strip()[5:6].isdigit()}
+    expect(actual == expected and len(lines) == 7, 'incorrect zero-sum complements')
+    for i in range(4):
+        args = ','.join(str(bool(i & bit)).lower() for bit in (2, 1))
+        body = (f'fn survivors_{i:02b}(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool '
+                f'ensures result {{ survivors(a,b,c,d,e,{args}) }}')
+        expect(source.count(body) == 1, 'incomplete context mask cover')
+
+
 SPECS = [
+    ('ContextChecks.vr','finite','one_exception',32,
+     '((x!=d)!=bad)','(x!=d)'),
+    ('ContextChecks.vr','finite','image_step',16,
+     '(u!=ax) || (v!=ay)','(u!=ax) && (v!=ay)'),
+    *(('ContextChecks.vr','finite',f'survivors_{i:02b}',32,
+       'let r1 = (p1!=q1)!=carry','let r1 = (p1!=q1)==carry') for i in range(4)),
+    ('SevenRefinement.vr','pi-id','cut_empty',None,'proof = base;','proof = step;'),
+    ('SevenRefinement.vr','pi-id','cut_append',None,
+     'step(last,new_column,trace(P,step,base))','step(last,new_column,base)'),
+    ('SevenRefinement.vr','pi-id','cut_closure',None,
+     'intertwine(p,c,member,closed(labels(p),c,ih))','closed(labels(p),c,ih)'),
+    ('SevenRefinement.vr','pi-id','excess_accounting',None,
+     'plus(colours,x),edge_total','plus(labels,x),edge_total'),
+    ('SevenIncidence.vr','finite','refine_cut',32,
+     'if old { left==right }','if !old { left==right }'),
+    ('SevenIncidence.vr','finite','opposite',16,
+     'let third = (a!=d)==(b!=c)','let third = (a!=d)==(b!=d)'),
+    ('SevenIncidence.vr','finite','no_shared_triple',32,
+     'let right = (a!=b)==(c!=y)','let right = (a!=b)==(c!=x)'),
+    ('SevenIncidence.vr','finite','pencil',8,'let c = u==v','let c = u!=v'),
+    ('SevenIncidence.vr','finite','fibre_mass',8,
+     'let triple = x && y && z','let triple = x && y'),
+    ('SevenIncidence.vr','finite','seven_spectrum',64,
+     'let a1 = u1!=t0','let a1 = u1==t0'),
     ('ProbeTransport.vr','pi-id','triangle_report',None,
      'rewrite(telescope); rewrite(first)','rewrite(first)'),
     ('ProbeTransport.vr','pi-id','transport_report',None,'induction path; exact(input)','exact(input)'),
@@ -714,14 +822,21 @@ def replay(checker, profile, source, theorem):
     return report
 
 def main():
+    from seven_partition_audit import check_seven_partitions
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('checker',type=Path,help='verum-source-replay binary')
     p.add_argument('--report',type=Path)
     args=p.parse_args()
     checker=args.checker.resolve(strict=True)
+    check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())
-    receipt={'binary_sha256':digest(checker.read_bytes()), 'declarations':[]}
+    # External finite premise check, kept out of the native declaration list.
+    audit = check_seven_partitions()
+    check_incidence_words((ROOT/'SevenIncidence.vr').read_text(),audit)
+    audit['source_sha256'] = digest((ROOT/'seven_partition_audit.py').read_bytes())
+    receipt={'binary_sha256':digest(checker.read_bytes()), 'external_python_seven':audit,
+             'declarations':[]}
     for filename,profile,name,cases,old,new in SPECS:
         source=(ROOT/filename).read_text()
         actual=replay(checker,profile,source,name)

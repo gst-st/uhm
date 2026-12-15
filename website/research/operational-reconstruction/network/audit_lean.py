@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 
@@ -65,9 +66,16 @@ def main():
               '(includes generated and private proofs); allowed: propext, Quot.sound', flush=True)
         if args.replay_kernels:
             export = Path(tmp) / 'proofs.ndjson'
-            with export.open('wb') as out:
-                subprocess.run(['lake', 'env', 'leanexport', *modules, '--', *sorted(public)],
-                               cwd=ROOT, stdout=out, check=True)
+            # Batch the exporter's small writes on external storage. Closing
+            # the pipe on I/O failure also unblocks the producer.
+            command = ['lake', 'env', 'leanexport', *modules, '--', *sorted(public)]
+            with export.open('wb') as out, subprocess.Popen(
+                    command, cwd=ROOT, stdout=subprocess.PIPE) as producer:
+                with producer.stdout as stream:
+                    shutil.copyfileobj(stream, out, length=1024 * 1024)
+                status = producer.wait()
+                if status:
+                    raise subprocess.CalledProcessError(status, command)
             prefix = subprocess.check_output(['lake', 'env', 'lean', '--print-prefix'],
                                              cwd=ROOT, text=True).strip()
             binaries = Path(prefix) / 'bin'

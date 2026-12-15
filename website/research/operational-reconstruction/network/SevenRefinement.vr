@@ -1,0 +1,55 @@
+// A trace is sealed only by the initial panel and column append.
+// This does not require the final width to fit a finite enumeration.
+public theorem cut_empty(
+    panel:Type,cut:Type,append:fn(panel,cut)->panel,start:panel,
+    P:fn(panel)->Type,
+    step:fn<p:meta panel,c:meta cut>(P(p))->P(append(p,c)),
+    base:P(start)): P(start)
+proof = base;
+
+public theorem cut_append(
+    panel:Type,cut:Type,append:fn(panel,cut)->panel,start:panel,
+    last:panel,new_column:cut,
+    trace:fn<M:meta fn(panel)->Type>(
+        fn<p:meta panel,c:meta cut>(M(p))->M(append(p,c)),M(start))->M(last),
+    P:fn(panel)->Type,
+    step:fn<p:meta panel,c:meta cut>(P(p))->P(append(p,c)),
+    base:P(start)): P(append(last,new_column))
+proof = step(last,new_column,trace(P,step,base));
+
+// If the observation map intertwines append and partition refinement,
+// closure from the empty panel covers every finite width. The finite
+// state set and transition checks are supplied outside this telescope.
+public theorem cut_closure(
+    panel:Type,cut:Type,append:fn(panel,cut)->panel,start:panel,
+    last:panel,
+    trace:fn<M:meta fn(panel)->Type>(
+        fn<p:meta panel,c:meta cut>(M(p))->M(append(p,c)),M(start))->M(last),
+    partition:Type,labels:fn(panel)->partition,split:fn(partition,cut)->partition,
+    intertwine:fn<p:meta panel,c:meta cut,Q:meta fn(partition)->Type>(
+        Q(split(labels(p),c)))->Q(labels(append(p,c))),
+    member:fn(partition)->Type,initial:member(labels(start)),
+    closed:fn<s:meta partition,c:meta cut>(member(s))->member(split(s,c))):
+    member(labels(last))
+proof = trace(|p:panel| member(labels(p)),
+    |p:panel| |c:cut| |ih:member(labels(p))|
+        intertwine(p,c,member,closed(labels(p),c,ih)),initial);
+
+// Equality of the two counts of all collisions. Counting a change
+// of multiplicity k contributes k+[k=3] on the left and
+// 1+choose(k,2) on the right, including the single zero label.
+// Counting by complementary triples gives u+3t on the right.
+// The resulting excess is u+2t without truncated subtraction.
+public theorem excess_accounting(
+    mass:Type,plus:fn(mass,mass)->mass,labels:mass,colours:mass,
+    collisions:mass,u:mass,t:mass,
+    edge_total:Path<mass>(plus(labels,t),plus(colours,collisions)),
+    degree_total:fn<P:meta fn(mass)->Type>(P(collisions))->P(plus(plus(u,plus(t,t)),t)),
+    reassociate:fn<P:meta fn(mass)->Type>(P(plus(colours,plus(plus(u,plus(t,t)),t))))->
+        P(plus(plus(colours,plus(u,plus(t,t))),t)),
+    cancel:fn<x:meta mass,y:meta mass,z:meta mass>(
+        Path<mass>(plus(x,z),plus(y,z)))->Path<mass>(x,y)):
+    labels == plus(colours,plus(u,plus(t,t)))
+proof = cancel(labels,plus(colours,plus(u,plus(t,t))),t,
+    reassociate(|s:mass| plus(labels,t)==s,
+      degree_total(|x:mass| plus(labels,t)==plus(colours,x),edge_total)));

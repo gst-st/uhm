@@ -7,7 +7,7 @@ No random sample, choice of preferred origin or input-order fit.
 """
 from collections import Counter
 from functools import cache
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 
 
 def require(condition, evidence):
@@ -136,6 +136,37 @@ def labelled_orbits():
     return found
 
 
+def appended_readings():
+    """Test actual total completions, including every reply assignment
+    for up to three different exclusions. Larger selections refine a
+    noncollinear triple, whose pairs already have distinct changes.
+    """
+    panel = tuple(range(1, 8))
+    pairs = list(combinations(panel, 2))
+    rows = {}
+    for omitted in panel:
+        domain = tuple(x for x in panel if x != omitted)
+        answers, = tables(domain)
+        rows[omitted] = dict(zip(domain, answers))
+    collisions = [(e, h) for e, h in combinations(pairs, 2)
+                  if e[0] ^ e[1] == h[0] ^ h[1]]
+    counts = Counter()
+    for length in range(4):
+        for marks in combinations(panel, length):
+            predicted = {(e, h) for e, h in collisions if set(marks).isdisjoint(e + h)}
+            for replies in product(panel, repeat=length):
+                records = {x: (x, *(rows[a].get(x, r) for a, r in zip(marks, replies)))
+                           for x in panel}
+                changes = {edge: tuple(u ^ v for u, v in zip(records[edge[0]], records[edge[1]]))
+                           for edge in pairs}
+                actual = {(e, h) for e, h in combinations(pairs, 2) if changes[e] == changes[h]}
+                require(actual == predicted, (marks, replies, predicted ^ actual))
+                counts[length, len(set(changes.values())) + 1] += 1
+    require(sum(counts.values()) == 1 + 7*7 + 21*7**2 + 35*7**3, counts)
+    require(set(counts) == {(0, 8), (1, 14), (2, 19), (3, 19), (3, 22)}, counts)
+    return counts
+
+
 def main():
     counts = Counter()
     predictions = 0
@@ -154,6 +185,8 @@ def main():
     for (changes, rows), count in sorted(partitions.items()):
         print(f'{changes} changes, {rows} active settings: {count} labelled partitions')
     print(f'{sum(partitions.values())} distinct separating partitions across all widths')
+    for (tested, changes), count in sorted(appended_readings().items()):
+        print(f'{tested} exclusions, {changes} changes: {count} total completions')
 
 
 if __name__ == '__main__':
