@@ -13,6 +13,20 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Do comparisons need shared memory? {#selection-test}
+
+Preregister a distinct pair of commands, the preparation reset procedure and the precision for deciding equality. Record the [pair reading](../core/foundations/internal-selection#organization) before and after one fixed command on different inputs. Log successes, refusals and unavailable tests separately. The comparison requires two successful moves. Identical initial readings leading to different final readings falsify autonomous updating of this pair under the tested conditions.
+
+In the fifteen-position control table, names start at zero. Use the pair 0 and 1. Each command column starts from a fresh preparation.
+
+| Input | Initial agreement | After command 4 | After command 8 |
+|---:|:---:|:---:|:---:|
+| 3 | yes | no | yes |
+| 7 | yes | yes | no |
+| 11 | yes | yes | yes |
+
+All six moves succeed. In an external test reproduce the relations between actions. The names are arbitrary. Three different continuations require at least three states reporting agreement. Separately offer commands 3 and 7 in succession, then reverse the order. The [selection rule](../core/foundations/internal-selection#selection) predicts different accessible sevens. Joint access to both results without a reset violates this model. Successes inside a seven alone cannot establish its completeness.
+
 ## One actor or a switch between replies? {#admission-test}
 
 1. Before testing, fix the old closed table, the [request and its exposed outputs](../core/foundations/admission-of-actions#threshold). Compute separate thresholds for a solution and a first external output. Record the source's admission decision. Preregister any independently established upper bound on size.

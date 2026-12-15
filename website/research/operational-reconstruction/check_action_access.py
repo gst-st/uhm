@@ -9,6 +9,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('kernel', type=Path, help='math-foundations/lean4-mf-kernel checkout (built)')
 parser.add_argument('--replay-kernels', action='store_true',
                     help='replay the public theorems and their dependencies in three additional kernels')
+parser.add_argument('--selection-sweep', action='store_true',
+                    help='exercise all ordered pairs and first agreements in the finite control tables')
 args = parser.parse_args()
 network = ROOT / 'network'
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion'], cwd=network, check=True)
@@ -25,7 +27,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ObservationInnovation', 'DualNovelty', 'SymmetryAction', 'InvariantLayer',
            'Innovation', 'JointDemand', 'DemandModels', 'AutogenyAdmission',
            'FreeLayer', 'LayerEmbedding', 'ActionFormula', 'ActionTuples',
-           'AdmissionThreshold', 'AdmissionBoundary', 'ProtocolClosure', 'AdmissionChecks')
+           'AdmissionThreshold', 'AdmissionBoundary', 'ProtocolClosure', 'AdmissionChecks',
+           'OrbitCount', 'SuccessfulMemory', 'InternalSignal', 'ActionGate',
+           'OrderOrganization', 'ComparisonAccess', 'SelectionControls')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -34,6 +38,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run([*launch, 'lean',
                         '-DwarningAsError=true', '-R', str(ROOT),
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
+                       cwd=args.kernel.resolve(), check=True)
+    if args.selection_sweep:
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / 'SelectionSweep.lean')],
                        cwd=args.kernel.resolve(), check=True)
     from network.audit_lean import INSPECT, replay
     audit = Path(output) / 'ActionAudit.lean'
@@ -68,5 +75,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.AutogenyAdmission.problem', 'UHM.FreeLayer.mul',
                        'UHM.LayerEmbedding.interpret', 'UHM.ActionFormula.admit',
                        'UHM.ActionTuples.solve', 'UHM.AdmissionThreshold.need',
-                       'UHM.ProtocolClosure.escape', 'UHM.AdmissionChecks.report'))
+                       'UHM.ProtocolClosure.escape', 'UHM.AdmissionChecks.report',
+                       'UHM.OrbitCount.select', 'UHM.SuccessfulMemory.machine',
+                       'UHM.ActionGate.testReturn', 'UHM.OrderOrganization.accept',
+                       'UHM.ComparisonAccess.stepBoard'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

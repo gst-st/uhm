@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/generation-of-seven',
         'core/foundations/independent-distinctions',
         'core/foundations/admission-of-actions',
+        'core/foundations/internal-selection',
         'core/foundations/why-seven',
         'core/foundations/dynamics-of-distinctions',
         'core/foundations/mathematical-foundations',

@@ -39,6 +39,18 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Which internal organizations exclude a fourth distinction?
+
+[OrderOrganization](../OrderOrganization.lean) compares the two evaluation orders of distinct commands. `source` transfers the decision to the Actica representatives and Autogeny equivalence. An agreement must actually have been observed. On calibrated sectors with a faithful acting slot and separating transportable questions, the disagreeing positions are precisely the closure of the pair. [ActionGate](../ActionGate.lean) proves that a return test on the old inputs is necessary and sufficient for autonomy on the whole extension of a currently autonomous stage containing the reference family. No size, basis or hypothesized update law enters the test. The serial selector accepts the first external offer and its consequences, then excludes all remaining independent offers. Changing the first witness can change which seven are accessible.
+
+[SuccessfulMemory](../SuccessfulMemory.lean) implements an exact finite family of relative probes. For common successes, two preparations share a reachable code iff they are in the same orbit under the internal commands. No correct monitor can merge different orbits of a nonempty closed reference family. [OrbitCount](../OrbitCount.lean) constructs representatives and counts these orbits, including the empty-family exception. [InternalSignal](../InternalSignal.lean) proves the sharp lower bound for arbitrary state types and the stronger classification when the displayed values themselves are invariant under simultaneous relabelling fixing the anchors. If the update must also cover unannounced failures, any nonconstant readout requires full resolution.
+
+[ComparisonAccess](../ComparisonAccess.lean) proves the local law for all pairs and provides a joint decoder. With some agreement between distinct commands, the current preparation is the unique row that disagrees with every other command. An ambiguous board returns no position. The relabelling-compatible full board updates even on refusals. [SelectionControls](../SelectionControls.lean) constructs larger models of all thirteen Actica conditions, checks two offer orders and shows that a dedicated agreement bit plus one auxiliary bit cannot represent the fifteen-position experiment. The two-bit minimum counts freely encoded states. Pair autonomy is a further organizational condition.
+
+[SuccessfulMemory.vr](SuccessfulMemory.vr) checks the common-success step, separation, invariance on the outside, collapse with a second independent outsider, the reverse argument on old positions, the two fibres and the local obstruction. Its parametric statements expose the required parallel law and transitivity witnesses. The Lean proofs supply these, construct the attaining monitor, prove the exact count, verify the serial algorithm and recover the shared board.
+
+To reproduce the finite regression experiment in [SelectionSweep](../SelectionSweep.lean), add `--selection-sweep` to the bridge checker in [Replay](#replay). It tests every ordered pair of distinct commands, every first agreement, all next offers, orbit counts and decoding in four tables. The smallest has no agreement between distinct commands, so unique decoding must fail. The sweep uses Lean evaluation separately from the kernel proofs.
+
 ## Admission and the first exposed action
 
 [FreeLayer](../FreeLayer.lean) constructs an extension of **any** finite table satisfying `Laws`. The premises are decidable equality, self-calibration, faithful evaluation at each preparation, a common moved input for each distinct pair, separating transportable binary questions and at least two classes. [LayerEmbedding](../LayerEmbedding.lean) proves the unique embedding over the old table for **each** chosen outside point. The resulting table preserves old products. A realization by a source satisfying the thirteen Actica conditions need not preserve extra hidden structure of a particular source.
@@ -224,6 +236,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Generation of the first seven](../../../docs/core/foundations/generation-of-seven.md)
 - [Independent distinctions](../../../docs/core/foundations/independent-distinctions.md)
 - [Admission of new actions](../../../docs/core/foundations/admission-of-actions.md)
+- [Internal selection and memory](../../../docs/core/foundations/internal-selection.md)
 - [Action, observation and minimality](../../../docs/core/foundations/action-origin.md)
 - [Stable distinctions and scale](../../../docs/core/foundations/stable-distinctions.md)
 - [Two interventions and the complete census](../../../docs/core/foundations/two-interventions.md)

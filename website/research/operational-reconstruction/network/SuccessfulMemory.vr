@@ -1,0 +1,205 @@
+// Equality is substitution in arbitrary predicates. A successful command
+// differs from its input. We never require an update at a refusal.
+//
+// A deterministic update transports a collision through one common
+// successful command. The conclusion is the carry rule used below.
+public theorem memory_step(
+    X:Type,m:fn(X,X)->X,A:Type,e:fn(X)->A,next:fn(X,A)->A,
+    update:fn<u:meta X,i:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        p(e(m(u,i))))->p(next(u,e(i))),
+    u:X,x:X,y:X,p:fn(A)->Type,
+    left:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(x))->T,
+    right:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(y))->T,
+    same:fn<q:meta fn(A)->Type>(q(e(x)))->q(e(y)),
+    h:p(e(m(u,x)))):p(e(m(u,y)))
+proof = update(u,y,|s:A| forall k:p(s). p(e(m(u,y))),right,|k:p(e(m(u,y)))| k)(
+    same(|s:A| p(next(u,s)),update(u,x,p,left,h)));
+
+// Two different outsiders with outside product cannot share a memory
+// state when the readout detects W. In fact y need not be outside.
+// With u = m(x,a), the common command sends x to the chosen old a.
+// If its other result were old, closure and the parallel identity on
+// common successes would put m(x,y) in W. The law redo is involution
+// in the direction from a to m(x,m(x,a)).
+public theorem memory_separate(
+    X:Type,m:fn(X,X)->X,
+    redo:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(j))->p(m(i,m(i,j))),
+    swap:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,j)))->p(m(j,i)),
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    parallel:fn<u:meta X,i:meta X,j:meta X,p:meta fn(X)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,
+        p(m(m(u,i),m(u,j))))->p(m(i,j)),
+    W:fn(X)->Type,closed:fn<i:meta X,j:meta X>(W(i),W(j))->W(m(i,j)),
+    A:Type,e:fn(X)->A,
+    carry:fn<u:meta X,i:meta X,j:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<q:meta fn(A)->Type>(q(e(i)))->q(e(j)),p(e(m(u,i))))->p(e(m(u,j))),
+    read:fn(A)->Type,encode:fn<i:meta X>(W(i))->read(e(i)),
+    decode:fn<i:meta X>(read(e(i)))->W(i),
+    a:X,x:X,y:X,old:W(a),fresh:fn<T:meta Type>(W(x))->T,
+    diff:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(x))->q(y))->T,
+    apart:fn<T:meta Type>(W(m(x,y)))->T,
+    R:Type,same:fn<p:meta fn(A)->Type>(p(e(x)))->p(e(y))):R
+proof = (|back:W(m(x,m(x,a)))|
+    (|hit:W(m(m(x,a),x))|
+     |left:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(m(x,a)))->q(x))->T|
+     |right:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(m(x,a)))->q(y))->T|
+     apart(R,parallel(m(x,a),x,y,W,left,right,diff,
+        closed(m(m(x,a),x),m(m(x,a),y),hit,
+            decode(m(m(x,a),y),carry(m(x,a),x,y,read,left,right,same,
+                encode(m(m(x,a),x),hit)))))))(
+        swap(x,m(x,a),W,back),
+        |t:Type| |eq:fn<q:meta fn(X)->Type>(q(m(x,a)))->q(x)|
+            fresh(t,fixed(x,W,eq(|s:X| W(m(x,s)),back))),
+        |t:Type| |eq:fn<q:meta fn(X)->Type>(q(m(x,a)))->q(y)|
+            apart(t,eq(|s:X| W(m(x,s)),back))))(redo(x,a,W,old));
+
+// A symmetry family may be restricted to those fixing W pointwise.
+// Transitivity on the complement alone suffices for equal readings there.
+public theorem memory_outside(
+    X:Type,W:fn(X)->Type,A:Type,e:fn(X)->A,G:Type,g:fn(G,X)->X,
+    transit:fn<i:meta X,j:meta X,T:meta Type>(
+        fn<S:meta Type>(W(i))->S,fn<S:meta Type>(W(j))->S,
+        fn<k:meta G>(fn<q:meta fn(X)->Type>(q(g(k,i)))->q(j))->T)->T,
+    invariant:fn<k:meta G,i:meta X,p:meta fn(A)->Type>(p(e(i)))->p(e(g(k,i))),
+    x:X,y:X,p:fn(A)->Type,left:fn<T:meta Type>(W(x))->T,right:fn<T:meta Type>(W(y))->T,
+    h:p(e(x))):p(e(y))
+proof = transit(x,y,p(e(y)),left,right,|k:G| |send:fn<q:meta fn(X)->Type>(q(g(k,x)))->q(y)|
+    send(|z:X| p(e(z)),invariant(k,x,p,h)));
+
+// With two independent outsiders, an invariant predictable reading is
+// constant. For each old z the probe m(x,z) transports equality from
+// the outside pair x,y to z and an outside point. Only membership at z
+// needs a case split. No decision on equality of readings is needed.
+public theorem memory_collapse(
+    X:Type,m:fn(X,X)->X,
+    redo:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(j))->p(m(i,m(i,j))),
+    swap:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,j)))->p(m(j,i)),
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    parallel:fn<u:meta X,i:meta X,j:meta X,p:meta fn(X)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(i))->q(j))->T,
+        p(m(m(u,i),m(u,j))))->p(m(i,j)),
+    W:fn(X)->Type,closed:fn<i:meta X,j:meta X>(W(i),W(j))->W(m(i,j)),
+    A:Type,e:fn(X)->A,
+    carry:fn<u:meta X,i:meta X,j:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<q:meta fn(A)->Type>(q(e(i)))->q(e(j)),p(e(m(u,i))))->p(e(m(u,j))),
+    outside:fn<i:meta X,j:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(W(i))->T,fn<T:meta Type>(W(j))->T,p(e(i)))->p(e(j)),
+    x:X,y:X,fx:fn<T:meta Type>(W(x))->T,fy:fn<T:meta Type>(W(y))->T,
+    diff:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(x))->q(y))->T,
+    apart:fn<T:meta Type>(W(m(x,y)))->T,
+    z:X,split:fn<T:meta Type>(fn(W(z))->T,fn(fn<S:meta Type>(W(z))->S)->T)->T,
+    p:fn(A)->Type,h:p(e(z))):p(e(x))
+proof = split(p(e(x)),|old:W(z)|
+    (|back:W(m(x,m(x,z)))|
+        (|left:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(m(x,z)))->q(x))->T|
+         |right:fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(m(x,z)))->q(y))->T|
+         outside(m(m(x,z),y),x,p,
+            |r:Type| |hit:W(m(m(x,z),y))| apart(r,parallel(m(x,z),x,y,W,left,right,diff,
+                closed(m(m(x,z),x),m(m(x,z),y),swap(x,m(x,z),W,back),hit))),fx,
+            carry(m(x,z),x,y,p,left,right,
+                |q:fn(A)->Type| |v:q(e(x))| outside(x,y,q,fx,fy,v),
+                swap(x,m(x,z),|s:X| p(e(s)),redo(x,z,|s:X| p(e(s)),h)))))(
+            |t:Type| |eq:fn<q:meta fn(X)->Type>(q(m(x,z)))->q(x)|
+                fx(t,fixed(x,W,eq(|s:X| W(m(x,s)),back))),
+            |t:Type| |eq:fn<q:meta fn(X)->Type>(q(m(x,z)))->q(y)|
+                apart(t,eq(|s:X| W(m(x,s)),back))))(redo(x,z,W,old)),
+    |out:fn<T:meta Type>(W(z))->T| outside(z,x,p,out,fx,h));
+
+// A single outsider u makes all old readings equal. The two new images
+// are outside by closure and cancellation. The common successful return
+// step therefore transports equality back to the original pair.
+public theorem memory_return(
+    X:Type,m:fn(X,X)->X,
+    undo:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,m(i,j))))->p(j),
+    swap:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,j)))->p(m(j,i)),
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    W:fn(X)->Type,closed:fn<i:meta X,j:meta X>(W(i),W(j))->W(m(i,j)),
+    A:Type,e:fn(X)->A,
+    carry:fn<u:meta X,i:meta X,j:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(i))->T,
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(j))->T,
+        fn<q:meta fn(A)->Type>(q(e(i)))->q(e(j)),p(e(m(u,i))))->p(e(m(u,j))),
+    outside:fn<i:meta X,j:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(W(i))->T,fn<T:meta Type>(W(j))->T,p(e(i)))->p(e(j)),
+    u:X,fresh:fn<T:meta Type>(W(u))->T,
+    a:X,b:X,p:fn(A)->Type,left:W(a),right:W(b),h:p(e(a))):p(e(b))
+proof = (|out:fn<i:meta X,T:meta Type>(W(i),W(m(u,i)))->T|
+    |success:fn<i:meta X,T:meta Type>(W(i),fn<q:meta fn(X)->Type>(q(u))->q(m(u,i)))->T|
+    undo(u,b,|s:X| p(e(s)),carry(u,m(u,a),m(u,b),p,
+        |t:Type| success(a,t,left),|t:Type| success(b,t,right),
+        |q:fn(A)->Type| |v:q(e(m(u,a)))| outside(m(u,a),m(u,b),q,
+            |t:Type| out(a,t,left),|t:Type| out(b,t,right),v),
+        undo(u,a,|s:X| forall v:p(e(s)). p(e(m(u,m(u,a)))),
+            |v:p(e(m(u,m(u,a))))| v)(h))))(
+    |i:X| |t:Type| |old:W(i)| |hit:W(m(u,i))|
+        fresh(t,undo(i,u,W,closed(i,m(i,u),old,swap(u,i,W,hit)))),
+    |i:X| |t:Type| |old:W(i)| |eq:fn<q:meta fn(X)->Type>(q(u))->q(m(u,i))|
+        eq(|s:X| forall v:W(m(u,s)). t,|v:W(m(u,u))| fresh(t,fixed(u,W,v)))(
+            undo(u,i,|s:X| forall v:W(s). W(m(u,m(u,i))),|v:W(m(u,m(u,i)))| v)(old)));
+
+// With uniformity on each side (memory_return and memory_outside), a
+// collision across the boundary would identify any two readings. Hence
+// a nonconstant reading induces precisely the membership partition.
+public theorem memory_split(
+    X:Type,W:fn(X)->Type,A:Type,e:fn(X)->A,
+    inside:fn<i:meta X,j:meta X,p:meta fn(A)->Type>(W(i),W(j),p(e(i)))->p(e(j)),
+    outside:fn<i:meta X,j:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(W(i))->T,fn<T:meta Type>(W(j))->T,p(e(i)))->p(e(j)),
+    decide:fn<i:meta X,T:meta Type>(fn(W(i))->T,fn(fn<S:meta Type>(W(i))->S)->T)->T,
+    b:X,c:X,diff:fn<T:meta Type>(fn<q:meta fn(A)->Type>(q(e(b)))->q(e(c)))->T,
+    a:X,x:X,old:W(a),fresh:fn<T:meta Type>(W(x))->T,
+    R:Type,same:fn<q:meta fn(A)->Type>(q(e(a)))->q(e(x))):R
+proof = (|all:fn<i:meta X,p:meta fn(A)->Type>(p(e(a)))->p(e(i))|
+    diff(R,|p:fn(A)->Type| |v:p(e(b))|
+        all(c,p,all(b,|s:A| forall k:p(s). p(e(a)),|k:p(e(a))| k)(v))))(
+    |i:X| |p:fn(A)->Type| |h:p(e(a))| decide(i,p(e(i)),
+        |yes:W(i)| inside(a,i,p,old,yes,h),
+        |no:fn<T:meta Type>(W(i))->T| outside(x,i,p,fresh,no,same(p,h))));
+
+// Online obstruction. W is contained in the current closed stage S.
+// The reading detects W and has just one value off W. Take a in W and
+// b in S outside W. On adjoining u outside S the two images are both
+// outside S. Even a predictor dedicated to this u and required only
+// on successful returns from the new images leads to contradiction.
+public theorem memory_stop(
+    X:Type,m:fn(X,X)->X,
+    undo:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,m(i,j))))->p(j),
+    swap:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(p(m(i,j)))->p(m(j,i)),
+    fixed:fn<i:meta X,p:meta fn(X)->Type>(p(m(i,i)))->p(i),
+    S:fn(X)->Type,closed:fn<i:meta X,j:meta X>(S(i),S(j))->S(m(i,j)),
+    W:fn(X)->Type,subset:fn<i:meta X>(W(i))->S(i),
+    A:Type,e:fn(X)->A,read:fn(A)->Type,encode:fn<i:meta X>(W(i))->read(e(i)),
+    decode:fn<i:meta X>(read(e(i)))->W(i),
+    outside:fn<i:meta X,j:meta X,p:meta fn(A)->Type>(
+        fn<T:meta Type>(W(i))->T,fn<T:meta Type>(W(j))->T,p(e(i)))->p(e(j)),
+    a:X,b:X,old:W(a),current:S(b),other:fn<T:meta Type>(W(b))->T,
+    u:X,fresh:fn<T:meta Type>(S(u))->T,next:fn(A)->A,
+    update:fn<i:meta X,p:meta fn(A)->Type>(S(i),
+        fn<T:meta Type>(fn<q:meta fn(X)->Type>(q(u))->q(m(u,i)))->T,
+        p(e(m(u,m(u,i)))))->p(next(e(m(u,i)))),
+    R:Type):R
+proof = (|out:fn<i:meta X,T:meta Type>(S(i),S(m(u,i)))->T|
+    |success:fn<i:meta X,T:meta Type>(S(i),fn<q:meta fn(X)->Type>(q(u))->q(m(u,i)))->T|
+    other(R,decode(b,undo(u,b,|z:X| read(e(z)),
+        update(b,|s:A| forall k:read(s). read(e(m(u,m(u,b)))),current,
+            |t:Type| success(b,t,current),|k:read(e(m(u,m(u,b))))| k)(
+            outside(m(u,a),m(u,b),|s:A| read(next(s)),
+                |t:Type| |hit:W(m(u,a))| out(a,t,subset(a,old),subset(m(u,a),hit)),
+                |t:Type| |hit:W(m(u,b))| out(b,t,current,subset(m(u,b),hit)),
+                update(a,read,subset(a,old),|t:Type| success(a,t,subset(a,old)),
+                    undo(u,a,|z:X| forall v:read(e(z)). read(e(m(u,m(u,a)))),
+                        |v:read(e(m(u,m(u,a))))| v)(encode(a,old)))))))))(
+    |i:X| |t:Type| |prior:S(i)| |hit:S(m(u,i))|
+        fresh(t,undo(i,u,S,closed(i,m(i,u),prior,swap(u,i,S,hit)))),
+    |i:X| |t:Type| |prior:S(i)| |eq:fn<q:meta fn(X)->Type>(q(u))->q(m(u,i))|
+        eq(|z:X| forall v:S(m(u,z)). t,|v:S(m(u,u))| fresh(t,fixed(u,S,v)))(
+            undo(u,i,|z:X| forall v:S(z). S(m(u,m(u,i))),|v:S(m(u,m(u,i)))| v)(prior)));

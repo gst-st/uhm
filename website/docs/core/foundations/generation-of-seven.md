@@ -68,6 +68,8 @@ In the single-agreement experiment the original objects $p,q,y$ generate at most
 
 Growth can be tested by a [joint request](./independent-distinctions#demand). The same command must change every old position. Success requires an independent input. Starting from seven, a [further test](./independent-distinctions#layers) after that arrival can establish a lower bound of 31 positions.
 
+A [return-step test](./internal-selection#selection) detects an organizational stopping condition. Requiring an order comparison to update from its own reading and the successful command closes the accessible dynamics at seven once agreement occurs. Reading comparisons jointly removes this bound.
+
 Dynamics using only the positions already obtained and their internal commands stays inside the generated part. For arbitrary command names, self-application is equivalent to requiring that **every** part closed by refusal addresses is also closed under the original action of its own objects. Singletons suffice to prove necessity.
 
 The thirteen Actica conditions and the Autogeny closure rule alone do not imply the three properties. Each property has an independent control exhibiting agreement of two distinct commands [T].

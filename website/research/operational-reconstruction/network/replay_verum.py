@@ -1211,7 +1211,96 @@ def expected_symbolic(name):
             ('outside',arity('room','tip','R'))],'R')
     raise ValueError(name)
 
+def expected_memory(name):
+    # Build shared conclusions once. The transport proved by step and the
+    # uniformity proved by outside and return reappear as exact hypotheses.
+    def points(names):
+        return [(n,'X') for n in names]
+    def neg(t):
+        return pi('void',UNIVERSE,arrow(t,'void'))
+    def ne(i,j):
+        return neg(substitution('X',i,j))
+    def m(i,j):
+        return app('m',i,j)
+    def W(i):
+        return app('W',i)
+    def e(i):
+        return app('e',i)
+    def same(i,j):
+        return substitution('A',e(i),e(j))
+    def test(i):
+        return app('p',e(i))
+    def split(i):
+        return pi('T',UNIVERSE,arity(arrow(W(i),'T'),arrow(neg(W(i)),'T'),'T'))
+    def closed(stage):
+        return quantify(points('ij'),arity(app(stage,'i'),app(stage,'j'),app(stage,m('i','j'))))
+    base = [('X',UNIVERSE)]
+    action = base+[('m',arity('X','X','X'))]
+    stage = [('W',arrow('X',UNIVERSE))]
+    reading = [('A',UNIVERSE),('e',arrow('X','A'))]
+    pred = [('p',arrow('A',UNIVERSE))]
+    carry = quantify(points('uij')+pred,arity(ne('u','i'),ne('u','j'),same('i','j'),
+        test(m('u','i')),test(m('u','j'))))
+    if name == 'step':
+        update = quantify(points('ui')+pred,arity(ne('u','i'),test(m('u','i')),
+            app('p',app('next','u',e('i')))))
+        return telescope(action+reading+[('next',arity('X','A','A')),('update',update)],carry)
+
+    def uniform(side):
+        return quantify(points('ij')+pred,arity(side('i'),side('j'),test('i'),test('j')))
+    inside = uniform(W)
+    outside = uniform(lambda i: neg(W(i)))
+    if name == 'outside':
+        image = app('g','k','i')
+        send = pi('k','G',arrow(substitution('X',image,'j'),'T'))
+        transit = quantify(points('ij')+[('T',UNIVERSE)],arity(neg(W('i')),neg(W('j')),send,'T'))
+        invariant = quantify([('k','G'),('i','X')],same('i',image))
+        return telescope(base+stage+reading+[('G',UNIVERSE),('g',arity('G','X','X')),
+            ('transit',transit),('invariant',invariant)],outside)
+    if name == 'split':
+        return telescope(base+stage+reading+[('inside',inside),('outside',outside),
+            ('decide',pi('i','X',split('i')))]+points('bc')+[('diff',neg(same('b','c')))]+
+            points('ax')+[('old',W('a')),('fresh',neg(W('x')))],neg(same('a','x')))
+
+    twice = m('i',m('i','j'))
+    inverse = ('j',twice) if name in ('separate','collapse') else (twice,'j')
+    laws = [('involution',quantify(points('ij'),substitution('X',*inverse))),
+            ('swap',quantify(points('ij'),substitution('X',m('i','j'),m('j','i')))),
+            ('fixed',pi('i','X',substitution('X',m('i','i'),'i')))]
+    readout = [('read',arrow('A',UNIVERSE)),
+               ('encode',pi('i','X',arrow(W('i'),app('read',e('i'))))),
+               ('decode',pi('i','X',arrow(app('read',e('i')),W('i'))))]
+    if name == 'stop':
+        # The candidate u is fixed. The only predictor obligations concern
+        # successful returns from m(u,i) where i belongs to the current S.
+        current = [('S',arrow('X',UNIVERSE)),('closed',closed('S'))]+stage+[
+            ('subset',pi('i','X',arrow(W('i'),app('S','i'))))]
+        new = m('u','i')
+        update = quantify(points('i')+pred,arity(app('S','i'),ne('u',new),
+            test(m('u',new)),app('p',app('next',e(new)))))
+        return telescope(action+laws+current+reading+readout+[('outside',outside)]+points('ab')+[
+            ('old',W('a')),('current',app('S','b')),('other',neg(W('b'))),('u','X'),
+            ('fresh',neg(app('S','u'))),('next',arrow('A','A')),('update',update),('R',UNIVERSE)],'R')
+    machine = stage+[('closed',closed('W'))]+reading+[('carry',carry)]
+    if name == 'return':
+        return telescope(action+laws+machine+[('outside',outside),('u','X'),('fresh',neg(W('u')))],inside)
+
+    # Parallel applies only to three pairwise distinct points.
+    parallel = quantify(points('uij')+[('p',arrow('X',UNIVERSE))],arity(ne('u','i'),ne('u','j'),
+        ne('i','j'),app('p',m(m('u','i'),m('u','j'))),app('p',m('i','j'))))
+    world = action+laws+[('parallel',parallel)]+machine
+    independent = [('diff',ne('x','y')),('apart',neg(W(m('x','y'))))]
+    if name == 'separate':
+        return telescope(world+readout+points('axy')+[('old',W('a')),('fresh',neg(W('x')))]+
+            independent,neg(same('x','y')))
+    if name == 'collapse':
+        return telescope(world+[('outside',outside)]+points('xy')+[('fx',neg(W('x'))),
+            ('fy',neg(W('y')))]+independent+[('z','X'),('split',split('z'))],same('z','x'))
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    **{'memory_'+name: (lambda lemma=name: expected_memory(lemma))
+       for name in ('step','separate','outside','collapse','return','split','stop')},
     **{'symbolic_'+name: (lambda lemma=name: expected_symbolic(lemma))
        for name in ('run','forward','reflect','neg','both','sound','complete')},
     **{'trace_'+name: (lambda lemma=name: expected_trace(lemma))
@@ -1357,6 +1446,20 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('SuccessfulMemory.vr','pi-id','memory_step',None,
+     'same(|s:A| p(next(u,s))','same(|s:A| p(next(x,s))'),
+    ('SuccessfulMemory.vr','pi-id','memory_separate',None,
+     'parallel(m(x,a),x,y,W,left,right,diff','parallel(m(y,a),x,y,W,left,right,diff'),
+    ('SuccessfulMemory.vr','pi-id','memory_outside',None,
+     'invariant(k,x,p,h)','invariant(k,y,p,h)'),
+    ('SuccessfulMemory.vr','pi-id','memory_collapse',None,
+     'outside(x,y,q,fx,fy,v)','outside(x,x,q,fx,fx,v)'),
+    ('SuccessfulMemory.vr','pi-id','memory_return',None,
+     'carry(u,m(u,a),m(u,b),p','carry(u,m(u,b),m(u,a),p'),
+    ('SuccessfulMemory.vr','pi-id','memory_split',None,
+     'outside(x,i,p,fresh,no,same(p,h))','outside(x,i,p,fresh,no,h)'),
+    ('SuccessfulMemory.vr','pi-id','memory_stop',None,
+     'update(a,read,subset(a,old)','update(b,read,current'),
     ('SymbolicAdmission.vr','pi-id','symbolic_run',None,
      'congr(e(a),e(b),c,d,l,r)','congr(e(b),e(a),d,c,r,l)'),
     ('SymbolicAdmission.vr','pi-id','symbolic_forward',None,

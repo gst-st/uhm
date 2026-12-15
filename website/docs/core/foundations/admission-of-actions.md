@@ -88,7 +88,7 @@ Hence the accessible repertoire stays inside in every compatible finite extensio
 
 **Example.** A rule looks for two distinct commands that each move all seven original positions. It exposes only their product for the next step. The third row gives a threshold of 15 classes for execution. The fourth gives a threshold of 31 for escape. At size 15 both commands are external, yet all possible products stay within seven. At size 31 escape becomes possible. Exposing the individual commands would change the access threshold.
 
-This condition excludes a fourth independent distinction in the accessible dynamics of seven. It applies at other scales too. Singling out seven requires a law of the particular source that enables the earlier exits and blocks all exits here. Even a proven limit on access leaves the size of the inaccessible part open.
+This condition excludes a fourth independent distinction in the accessible dynamics of seven. It applies at other scales too. [Autonomous updating of readings](./internal-selection#selection) provides a mechanism that allows the transition from three to seven and blocks the next one. Even a proven limit on access leaves the size of the inaccessible part open.
 
 ## How to test for a single command {#trace}
 

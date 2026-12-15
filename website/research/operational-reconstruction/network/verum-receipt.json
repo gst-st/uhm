@@ -37,6 +37,69 @@
   },
   "declarations": [
     {
+      "name": "memory_step",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "4fdd8b59cd7eb42975fc6c969edd66d96f8c344978d22f0eb637ae91dda8ca4d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "34ea2ab98bf7a3b2730b651ebed79aad0212fc55e8ed4720e9d99835eda2e303",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "memory_separate",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "4fdd8b59cd7eb42975fc6c969edd66d96f8c344978d22f0eb637ae91dda8ca4d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "74cbb0cec3ccf6c446d0f6ae2f2f9a6ba8c9501394f74d1514cf784c72ca356d",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "memory_outside",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "4fdd8b59cd7eb42975fc6c969edd66d96f8c344978d22f0eb637ae91dda8ca4d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "e5c5662a4cd02691533cf9b02b0d1cda3a3f3f72936a752455d1b62998ff86cd",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "memory_collapse",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "4fdd8b59cd7eb42975fc6c969edd66d96f8c344978d22f0eb637ae91dda8ca4d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "0a862899deabd2d27970854ba9f6dea0a381f745927ac05601574d7c9db34ea2",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "memory_return",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "4fdd8b59cd7eb42975fc6c969edd66d96f8c344978d22f0eb637ae91dda8ca4d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "e94467f4addcc7961ed9d03e35e6d31504d4e791fd6078c8fff90242c3f40ace",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "memory_split",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "4fdd8b59cd7eb42975fc6c969edd66d96f8c344978d22f0eb637ae91dda8ca4d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "db176e466d693d20f2a73e41c96cdf2ede334d10717f7fd88d02621e8d276530",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "memory_stop",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "4fdd8b59cd7eb42975fc6c969edd66d96f8c344978d22f0eb637ae91dda8ca4d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "ccff69345ae4aa19fb138061156f239e154488bc69f060934d63e331b19a2476",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
       "name": "symbolic_run",
       "profile": "pi-id",
       "cases": null,
