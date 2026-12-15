@@ -1,0 +1,131 @@
+// The actions are the two completed shifts. A trace is a fold from x
+// to y with no restriction on its length, or on the size of the chart.
+// The three algebra laws are given in their Leibniz form. Since P is
+// arbitrary, this puts the endpoint in {x,Fx,Gx,FGx}. It gives an upper
+// bound on legal runs as well. A normal form need not itself be legal.
+public theorem square_trace(
+    point:Type,f:fn(point)->point,g:fn(point)->point,x:point,y:point,
+    ff:fn<z:meta point,pred:meta fn(point)->Type>(pred(z))->pred(f(f(z))),
+    gg:fn<z:meta point,pred:meta fn(point)->Type>(pred(z))->pred(g(g(z))),
+    gf:fn<z:meta point,pred:meta fn(point)->Type>(pred(f(g(z))))->pred(g(f(z))),
+    trace:fn<M:meta fn(point)->Type>(
+        fn<z:meta point>(M(z))->M(f(z)),
+        fn<z:meta point>(M(z))->M(g(z)),M(x))->M(y),
+    P:fn(point)->Type,
+    root:P(x),first:P(f(x)),second:P(g(x)),diagonal:P(f(g(x)))):P(y)
+proof = trace(
+    |z:point| forall accept:fn(P(z),P(f(z)),P(g(z)),P(f(g(z))))->P(y). P(y),
+    |z:point| |acc:fn(fn(P(z),P(f(z)),P(g(z)),P(f(g(z))))->P(y))->P(y)|
+      |accept:fn(P(f(z)),P(f(f(z))),P(g(f(z))),P(f(g(f(z)))))->P(y)|
+        acc(|a:P(z)| |b:P(f(z))| |c:P(g(z))| |d:P(f(g(z)))|
+          accept(b,ff(z,P,a),gf(z,P,d),
+                 gf(z,|w:point| P(f(w)),ff(g(z),P,c)))),
+    |z:point| |acc:fn(fn(P(z),P(f(z)),P(g(z)),P(f(g(z))))->P(y))->P(y)|
+      |accept:fn(P(g(z)),P(f(g(z))),P(g(g(z))),P(f(g(g(z)))))->P(y)|
+        acc(|a:P(z)| |b:P(f(z))| |c:P(g(z))| |d:P(f(g(z)))|
+          accept(c,d,gg(z,P,a),gg(z,|w:point| P(f(w)),b))),
+    |accept:fn(P(x),P(f(x)),P(g(x)),P(f(g(x))))->P(y)|
+      accept(root,first,second,diagonal)
+)(|a:P(y)| |b:P(f(y))| |c:P(g(y))| |d:P(f(g(y)))| a);
+
+// Two permitted walks can have different lengths. If they meet and
+// every permitted edge reverses, then every invariant propagated from
+// the first start holds at the second. This is the reachable-set fold.
+// It requires no global permutation extending the partial actions.
+public theorem meeting_walk(
+    point:Type,edge:fn(point,point)->Type,
+    x:point,y:point,meeting:point,
+    reverse:fn<a:meta point,b:meta point>(edge(a,b))->edge(b,a),
+    left:fn<M:meta fn(point)->Type>(
+        fn<a:meta point,b:meta point>(edge(a,b),M(a))->M(b),M(x))->M(meeting),
+    right:fn<M:meta fn(point)->Type>(
+        fn<a:meta point,b:meta point>(edge(a,b),M(a))->M(b),M(y))->M(meeting),
+    P:fn(point)->Type,
+    step:fn<a:meta point,b:meta point>(edge(a,b),P(a))->P(b),
+    start:P(x)):P(y)
+proof = right(
+    |z:point| forall at_z:P(z). P(y),
+    |a:point| |b:point| |link:edge(a,b)| |acc:fn(P(a))->P(y)| |at_b:P(b)|
+      acc(step(b,a,reverse(a,b,link),at_b)),
+    |at_y:P(y)| at_y
+)(left(P,step,start));
+
+// a and b are the refusal sites for f and g. The shared neighbour
+// f(b)=g(a) follows from commutation at the completed origin. Fold
+// permitted walks *out of* either refusal. Reversibility identifies
+// these endpoints with the sites from which refusal is reachable.
+// No count or closure assumption on the other sites appears here.
+public theorem refusal_triplet(
+    point:Type,f:fn(point)->point,g:fn(point)->point,
+    legal_f:fn(point)->Type,legal_g:fn(point)->Type,
+    a:point,b:point,x:point,
+    forbid_f:fn<R:meta Type>(legal_f(a))->R,
+    forbid_g:fn<R:meta Type>(legal_g(b))->R,
+    ff:fn<pred:meta fn(point)->Type>(pred(b))->pred(f(f(b))),
+    gg:fn<pred:meta fn(point)->Type>(pred(a))->pred(g(g(a))),
+    cross:fn<pred:meta fn(point)->Type>(pred(f(b)))->pred(g(a)),
+    walk:fn<M:meta fn(point)->Type(1)>(
+        fn<z:meta point>(legal_f(z),M(z))->M(f(z)),
+        fn<z:meta point>(legal_g(z),M(z))->M(g(z)),M(a),M(b))->M(x),
+    P:fn(point)->Type,first:P(a),second:P(b),middle:P(f(b))):P(x)
+proof = walk(
+    |z:point| forall pred:fn(point)->Type. forall u:pred(a). forall v:pred(b). forall w:pred(f(b)). pred(z),
+    |z:point| |ok:legal_f(z)| |acc:fn<pred:meta fn(point)->Type>(pred(a),pred(b),pred(f(b)))->pred(z)|
+      |pred:fn(point)->Type| |u:pred(a)| |v:pred(b)| |w:pred(f(b))|
+        acc(|i:point| forall h:legal_f(i). pred(f(i)),
+            |h:legal_f(a)| forbid_f(pred(f(a)),h),
+            |h:legal_f(b)| w,
+            |h:legal_f(f(b))| ff(pred,v))(ok),
+    |z:point| |ok:legal_g(z)| |acc:fn<pred:meta fn(point)->Type>(pred(a),pred(b),pred(f(b)))->pred(z)|
+      |pred:fn(point)->Type| |u:pred(a)| |v:pred(b)| |w:pred(f(b))|
+        acc(|i:point| forall h:legal_g(i). pred(g(i)),
+            |h:legal_g(a)| cross(pred,w),
+            |h:legal_g(b)| forbid_g(pred(g(b)),h),
+            |h:legal_g(f(b))| cross(
+                |i:point| forall chosen:pred(g(i)). pred(g(f(b))),
+                |chosen:pred(g(f(b)))| chosen)(gg(pred,u)))(ok),
+    |pred:fn(point)->Type| |u:pred(a)| |v:pred(b)| |w:pred(f(b))| u,
+    |pred:fn(point)->Type| |u:pred(a)| |v:pred(b)| |w:pred(f(b))| v
+)(P,first,second,middle);
+
+// A single partial involution transports the two dynamically defined
+// flags. Every safe point is the omission or the image of a permitted
+// refusal-reaching point. This uses transport only from safe to vulnerable.
+public theorem safe_cover(
+    point:Type,turn:fn(point)->point,allowed:fn(point)->Type,
+    safe:fn(point)->Type,vulnerable:fn(point)->Type,
+    omitted:point,x:point,
+    domain:fn<R:meta Type>(fn(allowed(x))->R,
+        fn(fn<pred:meta fn(point)->Type>(pred(omitted))->pred(x))->R)->R,
+    repeatable:fn<z:meta point>(allowed(z))->allowed(turn(z)),
+    flip:fn<z:meta point>(allowed(z),safe(z))->vulnerable(turn(z)),
+    undo:fn<z:meta point,pred:meta fn(point)->Type>(
+        allowed(z),pred(turn(turn(z))))->pred(z),
+    input:safe(x),P:fn(point)->Type,absent:P(omitted),
+    image:fn<z:meta point>(allowed(z),vulnerable(z))->P(turn(z))):P(x)
+proof = domain(P(x),
+    |ok:allowed(x)| undo(x,P,ok,
+        image(turn(x),repeatable(x,ok),flip(x,ok,input))),
+    |at_hole:fn<pred:meta fn(point)->Type>(pred(omitted))->pred(x)| at_hole(P,absent));
+
+// One omission cannot suppress both original refusal sites. A flip
+// in the other direction therefore constructs an actual safe witness,
+// even if no safe seed has been supplied.
+public theorem safe_witness(
+    point:Type,turn:fn(point)->point,allowed:fn(point)->Type,
+    safe:fn(point)->Type,vulnerable:fn(point)->Type,
+    omitted:point,a:point,b:point,ha:vulnerable(a),hb:vulnerable(b),
+    distinct:fn<R:meta Type>(fn<pred:meta fn(point)->Type>(pred(a))->pred(b))->R,
+    domain:fn<z:meta point,R:meta Type>(fn(allowed(z))->R,
+        fn(fn<pred:meta fn(point)->Type>(pred(omitted))->pred(z))->R)->R,
+    flip:fn<z:meta point>(allowed(z),vulnerable(z))->safe(turn(z)),
+    result_type:Type,accept:fn<z:meta point>(safe(z))->result_type):result_type
+proof = domain(a,result_type,
+    |left:allowed(a)| accept(turn(a),flip(a,left,ha)),
+    |ea:fn<pred:meta fn(point)->Type>(pred(omitted))->pred(a)|
+      domain(b,result_type,
+        |right:allowed(b)| accept(turn(b),flip(b,right,hb)),
+        |eb:fn<pred:meta fn(point)->Type>(pred(omitted))->pred(b)|
+          distinct(result_type,|pred:fn(point)->Type| |u:pred(a)|
+            eb(pred,ea(|z:point| forall w:pred(z). pred(omitted),
+                |w:pred(omitted)| w)(u)))));

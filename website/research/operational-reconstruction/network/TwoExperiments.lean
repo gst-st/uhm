@@ -8,16 +8,16 @@ namespace OperationalNetwork.ChangeSpectrum
 
 variable {n : Nat} {A D : Support n} {a b m d e : BitVec n}
 
-private def member (A : Support n) (m x : BitVec n) : Prop :=
+def member (A : Support n) (m x : BitVec n) : Prop :=
   x = 0#n ∨ A (x ^^^ m) = true
 
-private def Period (A : Support n) (m d : BitVec n) : Prop :=
+def Period (A : Support n) (m d : BitVec n) : Prop :=
   ∀ x, member A m x → member A m (x ^^^ d)
 
 private theorem twice (x y : BitVec n) : x ^^^ y ^^^ y = x := by
   rw [BitVec.xor_assoc, BitVec.xor_self, BitVec.xor_zero]
 
-private theorem periodOf {R : Experiment n} (ha : A a) (p : Row A a R)
+theorem periodOf {R : Experiment n} (ha : A a) (p : Row A a R)
     (h : Predicts R d) (eq : m = a ^^^ d) : Period A m d := by
   rintro x (rfl | hx)
   · right; rw [BitVec.zero_xor, eq, BitVec.xor_comm a, ← BitVec.xor_assoc,
@@ -81,7 +81,7 @@ private theorem enough {H : List (BitVec n)} (many : size A < 2 * H.length)
 
 /-- With enough translations and one actual edge, the computed profile
 chart gives exactly the measured spectrum of pairwise changes. -/
-private theorem exactChart (law : Complete A D) (hole : A m ≠ true)
+theorem exactChart (law : Complete A D) (hole : A m ≠ true)
     (all : ∀ x, member A m x → Period A m x) {x y : BitVec n}
     (hx : A x) (hy : A y) (ne : x ≠ y) : Chart A D m := by
   have inside {t} (h : A t) : member A m (t ^^^ m) :=

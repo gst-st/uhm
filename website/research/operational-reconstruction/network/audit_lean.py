@@ -34,6 +34,33 @@ run_cmd
 """
 
 
+def replay(command, tmp, cwd):
+    """Export the named proofs with their transitive dependencies and require all checkers."""
+    export = Path(tmp) / 'proofs.ndjson'
+    # Batch the exporter's small writes on external storage. Closing
+    # the pipe on I/O failure also unblocks the producer.
+    with export.open('wb') as out, subprocess.Popen(
+            command, cwd=cwd, stdout=subprocess.PIPE) as producer:
+        with producer.stdout as stream:
+            shutil.copyfileobj(stream, out, length=1024 * 1024)
+        status = producer.wait()
+        if status:
+            raise subprocess.CalledProcessError(status, command)
+    prefix = subprocess.check_output(['lake', 'env', 'lean', '--print-prefix'],
+                                     cwd=cwd, text=True).strip()
+    binaries = Path(prefix) / 'bin'
+    config = Path(tmp) / 'nanoda.json'
+    config.write_text(json.dumps(dict(export_file_path=str(export), use_stdin=False,
+        permitted_axioms=['propext', 'Quot.sound'], unpermitted_axiom_hard_error=True,
+        num_threads=2, nat_extension=True, string_extension=True)))
+    for name, command in [('leanchecker-paranoid', ['--silent', '--from-export', str(export)]),
+                          ('lean4lean', ['--import', str(export)]),
+                          ('nanoda_bin', [str(config)])]:
+        subprocess.run([binaries / name, *command], cwd=tmp, check=True,
+                       env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
+        print(f'{name} accepted exported theorem closures', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replay-kernels', action='store_true',
@@ -65,30 +92,8 @@ def main():
         print(f'{sum(summary.values())} theorem closures in {len(modules)} modules '
               '(includes generated and private proofs); allowed: propext, Quot.sound', flush=True)
         if args.replay_kernels:
-            export = Path(tmp) / 'proofs.ndjson'
-            # Batch the exporter's small writes on external storage. Closing
-            # the pipe on I/O failure also unblocks the producer.
             command = ['lake', 'env', 'leanexport', *modules, '--', *sorted(public)]
-            with export.open('wb') as out, subprocess.Popen(
-                    command, cwd=ROOT, stdout=subprocess.PIPE) as producer:
-                with producer.stdout as stream:
-                    shutil.copyfileobj(stream, out, length=1024 * 1024)
-                status = producer.wait()
-                if status:
-                    raise subprocess.CalledProcessError(status, command)
-            prefix = subprocess.check_output(['lake', 'env', 'lean', '--print-prefix'],
-                                             cwd=ROOT, text=True).strip()
-            binaries = Path(prefix) / 'bin'
-            config = Path(tmp) / 'nanoda.json'
-            config.write_text(json.dumps(dict(export_file_path=str(export), use_stdin=False,
-                permitted_axioms=['propext', 'Quot.sound'], unpermitted_axiom_hard_error=True,
-                num_threads=2, nat_extension=True, string_extension=True)))
-            for name, command in [('leanchecker-paranoid', ['--silent', '--from-export', str(export)]),
-                                  ('lean4lean', ['--import', str(export)]),
-                                  ('nanoda_bin', [str(config)])]:
-                subprocess.run([binaries / name, *command], cwd=tmp, check=True,
-                               env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
-                print(f'{name} accepted exported theorem closures', flush=True)
+            replay(command, tmp, ROOT)
 
 
 if __name__=='__main__':

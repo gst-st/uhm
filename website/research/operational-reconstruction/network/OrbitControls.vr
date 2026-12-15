@@ -1,0 +1,103 @@
+// One bit of each completed action. The last six comparisons determine
+// all possible coincidences among x, f(x), g(x) and f(g(x)). On whole
+// words each coincidence requires a zero or a repeated generator.
+fn orbit_bit(x:Bool,r:Bool,s:Bool)->Bool
+    ensures result
+{
+    let u = x!=r;
+    let v = x!=s;
+    let w = u!=s;
+    let squares = ((u!=r)==x) && ((v!=s)==x) && (w==(v!=r));
+    squares && ((x!=u)==r) && ((x!=v)==s) && ((x!=w)==(r!=s))
+        && ((u!=v)==(r!=s)) && ((u!=w)==s) && ((v!=w)==r)
+}
+
+// These are coordinates *within* one orbit. Only the orbit containing
+// the missing address loses the corner 00. Refusal means an edge would
+// end at an absent point, not that an edge to an absent point was run.
+fn visible(punctured:Bool,x:Bool,y:Bool)->Bool { !punctured || x || y }
+fn blocked(punctured:Bool,x:Bool,y:Bool)->Bool {
+    visible(punctured,x,y)
+        && (!visible(punctured,!x,y) || !visible(punctured,x,!y))
+}
+
+fn refusal_radius(punctured:Bool,x:Bool,y:Bool)->Bool
+    ensures result == (punctured && (x || y))
+{
+    let f = visible(punctured,!x,y) && blocked(punctured,!x,y);
+    let g = visible(punctured,x,!y) && blocked(punctured,x,!y);
+    visible(punctured,x,y) && (blocked(punctured,x,y) || f || g)
+}
+
+fn leg(punctured:Bool,x:Bool,y:Bool,s:Bool,t:Bool)->Bool {
+    visible(punctured,x,y) && visible(punctured,s,t) && ((x!=s)!=(y!=t))
+}
+
+// Every two present corners communicate via at most two permitted
+// moves. Do not use an unavailable intermediate site as a shortcut.
+fn orbit_reach(punctured:Bool,x:Bool,y:Bool,s:Bool,t:Bool)->Bool
+    ensures result == (visible(punctured,x,y) && visible(punctured,s,t))
+{
+    let stay = visible(punctured,x,y) && (x==s) && (y==t);
+    let direct = leg(punctured,x,y,s,t);
+    let fg = leg(punctured,x,y,!x,y) && leg(punctured,!x,y,s,t);
+    let gf = leg(punctured,x,y,x,!y) && leg(punctured,x,!y,s,t);
+    stay || direct || fg || gf
+}
+
+// An inverse flag-changing map cannot send four distinct permitted
+// safe sites into the three refusal-reaching sites. Test all potential
+// ordered images, including repetitions.
+type Refusal is First | Second | Joint;
+fn equal_image(x:Refusal,y:Refusal)->Bool {
+    match x {
+        Refusal.First=>match y { Refusal.First=>true,_=>false },
+        Refusal.Second=>match y { Refusal.Second=>true,_=>false },
+        Refusal.Joint=>match y { Refusal.Joint=>true,_=>false }
+    }
+}
+fn repeated_image(a:Refusal,b:Refusal,c:Refusal,d:Refusal)->Bool
+    ensures result
+{
+    equal_image(a,b) || equal_image(a,c) || equal_image(a,d)
+        || equal_image(b,c) || equal_image(b,d) || equal_image(c,d)
+}
+
+// Closure of two cosets at an arbitrary coordinate: x,y are bits of
+// elements of H and t is a bit of the representative outside H.
+fn orbit_sum(x:Bool,y:Bool,t:Bool,first:Bool,second:Bool)->Bool
+    ensures result == ((x!=y)!=(t && (first!=second)))
+{
+    let a = x!=(t && first);
+    let b = y!=(t && second);
+    a!=b
+}
+
+// Given the two cells, every desired difference is visible without
+// traversing the hole. Use the first generator, unless that would
+// put its other endpoint at the hole, then use the second.
+fn visible_difference(a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let use_second = a && !b && !c;
+    let u = !use_second;
+    let v = use_second;
+    let s = u!=a;
+    let t = v!=b;
+    (u || v) && (s || t || c) && ((u!=s)==a) && ((v!=t)==b)
+}
+
+// Translate the intact square so the third omission is 00. Any
+// reversible flag flip now pairs 01,10,11 with a permutation of the
+// same three labels. Only the identity permutation has uniform change.
+fn low(u:Refusal)->Bool { match u { Refusal.Second=>false,_=>true } }
+fn high(u:Refusal)->Bool { match u { Refusal.First=>false,_=>true } }
+fn uniform_flip(a:Refusal,b:Refusal,c:Refusal)->Bool
+    ensures result == (equal_image(a,Refusal.First) && equal_image(b,Refusal.Second)
+        && equal_image(c,Refusal.Joint))
+{
+    let repeated = equal_image(a,b) || equal_image(a,c) || equal_image(b,c);
+    let low_constant = (!low(a)==low(b)) && (low(b)==!low(c));
+    let high_constant = (high(a)==!high(b)) && (high(a)==!high(c));
+    !repeated && low_constant && high_constant
+}

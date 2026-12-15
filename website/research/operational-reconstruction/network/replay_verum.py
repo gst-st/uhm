@@ -571,7 +571,106 @@ def expected_excess():
                ('cancel',cancel)]
     return telescope(common,eq('labels',size))
 
+POINT_TEST = arrow('point', UNIVERSE)
+
+def at_point(source, target):
+    """Substitution from source to target in arbitrary point predicates."""
+    return pi('test', POINT_TEST, arrow(app('test', source), app('test', target)))
+
+def orbit_world():
+    return [('point', UNIVERSE)] + [(name, arrow('point', 'point')) for name in 'fg']
+
+def expected_square_trace():
+    def rule(f):
+        return pi('z', 'point', arrow(app('M', 'z'), app('M', app(f, 'z'))))
+    def square(f):
+        return pi('z', 'point', at_point('z', app(f, app(f, 'z'))))
+    def pair(f, g, x):
+        return app(f, app(g, x))
+    commute = pi('z', 'point', at_point(pair('f','g','z'), pair('g','f','z')))
+    trace = pi('M', POINT_TEST,
+               arrow(rule('f'), arrow(rule('g'), arrow(app('M','x'), app('M','y')))))
+    corners = ['x', app('f','x'), app('g','x'), pair('f','g','x')]
+    world = orbit_world() + [('x','point'), ('y','point'),
+                            ('ff',square('f')), ('gg',square('g')), ('gf',commute),
+                            ('walk',trace), ('P',POINT_TEST)]
+    return telescope(world + [('_',app('P',c)) for c in corners], app('P','y'))
+
+def expected_meeting_walk():
+    ends = [('i','point'), ('j','point')]
+    edge = app('edge','i','j')
+    reverse = quantify(ends, arrow(edge, app('edge','j','i')))
+    def step(p):
+        return quantify(ends, arrow(edge, arrow(app(p,'i'), app(p,'j'))))
+    def walk(x):
+        return pi('M', POINT_TEST, arrow(step('M'), arrow(app('M',x), app('M','meeting'))))
+    world = [('point',UNIVERSE), ('edge',arrow('point',POINT_TEST)),
+             ('x','point'), ('y','point'), ('meeting','point'), ('reverse',reverse),
+             ('left',walk('x')), ('right',walk('y')), ('P',POINT_TEST),
+             ('step',step('P')), ('start',app('P','x'))]
+    return telescope(world,app('P','y'))
+
+def expected_refusal_triplet():
+    def blocked(f, x):
+        return pi('R',UNIVERSE,arrow(app('legal_'+f,x),'R'))
+    def step(f):
+        return pi('z','point',arrow(app('legal_'+f,'z'),
+                                   arrow(app('M','z'),app('M',app(f,'z')))))
+    # The fold may construct an eliminator into any small point predicate.
+    family = arrow('point', {'Universe':{'Concrete':1}})
+    trace = pi('M',family,arrow(step('f'),arrow(step('g'),
+               arrow(app('M','a'),arrow(app('M','b'),app('M','x'))))))
+    middle = app('f','b')
+    world = orbit_world() + [('legal_f',POINT_TEST), ('legal_g',POINT_TEST),
+             ('a','point'), ('b','point'), ('x','point'),
+             ('bf',blocked('f','a')), ('bg',blocked('g','b')),
+             ('ff',at_point('b',app('f',middle))),
+             ('gg',at_point('a',app('g',app('g','a')))),
+             ('cross',at_point(middle,app('g','a'))), ('trace',trace),
+             ('P',POINT_TEST), ('first',app('P','a')), ('second',app('P','b')),
+             ('third',app('P',middle))]
+    return telescope(world,app('P','x'))
+
+def flag_world():
+    return [('point',UNIVERSE), ('turn',arrow('point','point')),
+            ('allowed',POINT_TEST), ('safe',POINT_TEST), ('vulnerable',POINT_TEST),
+            ('omitted','point')]
+
+def domain_test(x):
+    return pi('R',UNIVERSE,arrow(arrow(app('allowed',x),'R'),
+              arrow(arrow(at_point('omitted',x),'R'),'R')))
+
+def partial_rule(source, target):
+    return pi('z','point',arrow(app('allowed','z'),arrow(app(source,'z'),
+              app(target,app('turn','z')))))
+
+def expected_safe_cover():
+    image = app('turn','z')
+    repeat = pi('z','point',arrow(app('allowed','z'),app('allowed',image)))
+    undo = quantify([('z','point'), ('pred',POINT_TEST)],
+                    arrow(app('allowed','z'),arrow(app('pred',app('turn',image)),app('pred','z'))))
+    world = flag_world() + [('x','point'), ('domain',domain_test('x')),
+            ('repeat',repeat), ('flip',partial_rule('safe','vulnerable')), ('undo',undo),
+            ('input',app('safe','x')), ('P',POINT_TEST), ('absent',app('P','omitted')),
+            ('image',partial_rule('vulnerable','P'))]
+    return telescope(world,app('P','x'))
+
+def expected_safe_witness():
+    different = pi('R',UNIVERSE,arrow(at_point('a','b'),'R'))
+    accept = pi('z','point',arrow(app('safe','z'),'answer'))
+    world = flag_world() + [('a','point'), ('b','point'),
+            ('ha',app('vulnerable','a')), ('hb',app('vulnerable','b')),
+            ('different',different), ('domain',pi('z','point',domain_test('z'))),
+            ('flip',partial_rule('vulnerable','safe')), ('answer',UNIVERSE),
+            ('accept',accept)]
+    return telescope(world,'answer')
+
 LOGICAL_TYPES = {
+    'square_trace': expected_square_trace,
+    'meeting_walk': expected_meeting_walk,
+    'refusal_triplet': expected_refusal_triplet,
+    'safe_cover': expected_safe_cover,
+    'safe_witness': expected_safe_witness,
     'cut_empty': expected_cut_empty,
     'cut_append': expected_cut_append,
     'cut_closure': expected_cut_closure,
@@ -662,6 +761,16 @@ def check_incidence_words(source, audit):
         expect(body.count(compact(f'let {names[n]} = {bits};')) == 1, 'wrong difference word')
     expect(body.count(compact('incidence == (!underflow && spectrum)')) == 1,
            'missing converse in incidence classification')
+    # Each native declaration must forward all five free bits unchanged.
+    # The sixth bit is the only specialization. Verify both disjoint slices.
+    for bit in (0, 1):
+        wrapper = (f'fn seven_spectrum_{bit}(u0:Bool,u1:Bool,u2:Bool,t0:Bool,t1:Bool)->Bool '
+                   f'ensures result {{ seven_spectrum(u0,u1,u2,t0,t1,{str(bool(bit)).lower()}) }}')
+        expect(body.count(compact(wrapper)) == 1, 'incorrect incidence slice')
+    slices = [(name, cases) for filename, profile, name, cases, _, _ in SPECS
+              if filename == 'SevenIncidence.vr' and profile == 'finite' and name.startswith('seven_spectrum')]
+    expect(sorted(slices) == [('seven_spectrum_0', 32), ('seven_spectrum_1', 32)],
+           'incomplete incidence proof coverage')
 
 def check_context_lines(source):
     # Derive every surviving four-set test from addition on addresses.
@@ -684,6 +793,36 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('PhaseControls.vr','finite','phase_rectangle',16,
+     'plus && minus','plus || minus'),
+    ('PhaseControls.vr','finite','phase_edge',32,
+     'let right = (c!=d)!=common','let right = c!=d'),
+    ('PhaseControls.vr','finite','phase_pentagon',32,
+     'let ea = e!=a','let ea = e!=b'),
+    ('OrbitFold.vr','pi-id','square_trace',None,
+     'ff(g(z),P,c)','ff(g(z),P,b)'),
+    ('OrbitFold.vr','pi-id','meeting_walk',None,
+     'step(b,a,reverse(a,b,link),at_b)','step(b,a,link,at_b)'),
+    ('OrbitFold.vr','pi-id','refusal_triplet',None,
+     'cross(pred,w)','cross(pred,v)'),
+    ('OrbitFold.vr','pi-id','safe_cover',None,
+     'image(turn(x),repeatable(x,ok)','image(turn(x),ok'),
+    ('OrbitFold.vr','pi-id','safe_witness',None,
+     'flip(b,right,hb)','flip(b,right,ha)'),
+    ('OrbitControls.vr','finite','orbit_bit',8,
+     'let w = u!=s','let w = u!=r'),
+    ('OrbitControls.vr','finite','refusal_radius',8,
+     'blocked(punctured,x,y) || f || g','blocked(punctured,x,y) && (f || g)'),
+    ('OrbitControls.vr','finite','orbit_reach',32,
+     'direct || fg || gf','direct || (fg && gf)'),
+    ('OrbitControls.vr','finite','repeated_image',81,
+     'equal_image(a,b) || equal_image(a,c) || equal_image(a,d)','equal_image(a,c) || equal_image(a,d)'),
+    ('OrbitControls.vr','finite','orbit_sum',32,
+     'y!=(t && second)','y!=(t && first)'),
+    ('OrbitControls.vr','finite','visible_difference',8,
+     'let use_second = a && !b && !c','let use_second = !a && b && !c'),
+    ('OrbitControls.vr','finite','uniform_flip',27,
+     'let low_constant = (!low(a)==low(b))','let low_constant = (low(a)==low(b))'),
     ('ContextChecks.vr','finite','one_exception',32,
      '((x!=d)!=bad)','(x!=d)'),
     ('ContextChecks.vr','finite','image_step',16,
@@ -706,8 +845,8 @@ SPECS = [
     ('SevenIncidence.vr','finite','pencil',8,'let c = u==v','let c = u!=v'),
     ('SevenIncidence.vr','finite','fibre_mass',8,
      'let triple = x && y && z','let triple = x && y'),
-    ('SevenIncidence.vr','finite','seven_spectrum',64,
-     'let a1 = u1!=t0','let a1 = u1==t0'),
+    *(('SevenIncidence.vr','finite',f'seven_spectrum_{bit}',32,
+       'let a1 = u1!=t0','let a1 = u1==t0') for bit in (0, 1)),
     ('ProbeTransport.vr','pi-id','triangle_report',None,
      'rewrite(telescope); rewrite(first)','rewrite(first)'),
     ('ProbeTransport.vr','pi-id','transport_report',None,'induction path; exact(input)','exact(input)'),

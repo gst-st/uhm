@@ -6,7 +6,7 @@ description: Diagnosability and faithful-representation bounds; functional-role 
 
 # Minimality: exact bounds and their assumptions
 
-$N=7$ is the selected UHM dimension [P]. This page gives two rigorous lower bounds with distinct premises. The former claim that seven functional roles alone prove seven independent Hilbert coordinates is withdrawn [✗] (2026-10-03). The octonionic route supplies structure for a selected seven-dimensional frame; it does not remove the premises below.
+$N=7$ is the selected linear dimension of UHM [P]. The [refusal experiment](../../core/foundations/why-seven#rank) gives a sharp bound [T]. In the connected seven-position regime seven questions isolate seven individual states. Homogeneous linear readout of all future refusals requires seven independent vectors and a permutation representation attains this bound. A three-bit code with nonlinear decoding shows why linearity matters. The two lower bounds below have different premises.
 
 ## Functional roles and linear dimension
 

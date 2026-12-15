@@ -6,7 +6,7 @@ description: Typed AP, PH, QG and viability assumptions with exact matrix identi
 
 # Holon requirements and operational definitions
 
-The revision of 2026-10-03 replaces the former claim that AP+PH+QG+V follow automatically from a topos with a typed model specification. These are chosen requirements and interpretation bridges, not consequences of the existence of a classifier or seven matrix coordinates. The [mathematical kernel](/docs/reference/mathematical-kernel) governs their use throughout the theory.
+AP, PH, QG and V specify model requirements and interpretation rules. The [mathematical kernel](/docs/reference/mathematical-kernel) governs their use. The [refusal experiment](./why-seven) derives seven distinguishable states from conditions on actions. Identifying these states with seven independent directions of a holon needs a separate argument.
 
 ## Autonomy {#предварительное-условие-автономность}
 

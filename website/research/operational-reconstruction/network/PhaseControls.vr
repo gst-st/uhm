@@ -1,0 +1,36 @@
+// True denotes the sign -1. For equal nonzero magnitudes the sum
+// vanishes at opposite signs and the difference at equal signs.
+// Each polarity must leave at least one of the two ports bright.
+fn phase_rectangle(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result == ((a!=b)!=(c!=d))
+{
+    let plus = (a==b) || (c==d);
+    let minus = (a!=b) || (d!=c);
+    plus && minus
+}
+
+// Two adjacent bracketings contain one common multiplication.
+// Its sign may be arbitrary: it must cancel in the defect.
+fn phase_edge(a:Bool,b:Bool,c:Bool,d:Bool,common:Bool)->Bool
+    ensures result == ((a!=b)!=(c!=d))
+{
+    let left = (a!=b)!=common;
+    let right = (c!=d)!=common;
+    left!=right
+}
+
+// Complete product signs for the five bracketings in cyclic order:
+// (((xy)z)w), ((x(yz))w), (x((yz)w)), (x(y(zw))), ((xy)(zw)).
+// A negative defect is an edge joining opposite signs. The closure
+// must hold even before calibration and rules out five negative edges.
+fn phase_pentagon(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    let ab = a!=b;
+    let bc = b!=c;
+    let cd = c!=d;
+    let de = d!=e;
+    let ea = e!=a;
+    let odd = (((ab!=bc)!=cd)!=de)!=ea;
+    !odd && !(ab && bc && cd && de && ea)
+}

@@ -76,9 +76,7 @@ fn fibre_mass(x:Bool,y:Bool,z:Bool)->Bool
 // and each centre gives one tripled colour. Thus the number
 // of changes, including zero, is 22-u-2t. Check BOTH directions
 // between the incidence constraints and the five exact pairs.
-fn seven_spectrum(u0:Bool,u1:Bool,u2:Bool,t0:Bool,t1:Bool,t2:Bool)->Bool
-    ensures result
-{
+fn seven_spectrum(u0:Bool,u1:Bool,u2:Bool,t0:Bool,t1:Bool,t2:Bool)->Bool {
     let multiple = (u1==(u0!=u2)) && !(u0 && u2);
     let no_centre = !(t0 || t1 || t2);
     let covered = (u0!=t0) && (u1!=t1) && (u2!=t2);
@@ -115,4 +113,17 @@ fn seven_spectrum(u0:Bool,u1:Bool,u2:Bool,t0:Bool,t1:Bool,t2:Bool)->Bool
                 || (fourteen && !t2 && !t1 && t0)
                 || ((sixteen || nineteen || twentytwo) && no_centre);
     incidence == (!underflow && spectrum)
+}
+
+// Disjoint halves of the complete domain, split on the top bit of t.
+fn seven_spectrum_0(u0:Bool,u1:Bool,u2:Bool,t0:Bool,t1:Bool)->Bool
+    ensures result
+{
+    seven_spectrum(u0,u1,u2,t0,t1,false)
+}
+
+fn seven_spectrum_1(u0:Bool,u1:Bool,u2:Bool,t0:Bool,t1:Bool)->Bool
+    ensures result
+{
+    seven_spectrum(u0,u1,u2,t0,t1,true)
 }
