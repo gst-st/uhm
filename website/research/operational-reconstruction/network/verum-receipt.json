@@ -37,6 +37,51 @@
   },
   "declarations": [
     {
+      "name": "composition_local",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "7247c422810cbd5a0caebff4e29a4b50aeb4c205f9857001e543ab0f85364b75",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "6f19164ea6fcfc7ab2d6d481aed0ceb6d789ef163ce7224e9c34b8c3dfa14dee",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "composition_scale",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "7247c422810cbd5a0caebff4e29a4b50aeb4c205f9857001e543ab0f85364b75",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "8b84d727609e30c92a2765d62e06ae1498f487c1fc83bbec0c44e66a041cb97e",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "composition_positive",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "7247c422810cbd5a0caebff4e29a4b50aeb4c205f9857001e543ab0f85364b75",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "7adb20ce17cbc22382a61a7273a038b446fb0d079363ec159e903a02baec41f7",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "composition_minimum",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "7247c422810cbd5a0caebff4e29a4b50aeb4c205f9857001e543ab0f85364b75",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "038591c6afc4104ebc2ea4bd877bafa8ae26d34345be2e808554b5c031adc317",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "composition_erase",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "7247c422810cbd5a0caebff4e29a4b50aeb4c205f9857001e543ab0f85364b75",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "00ad1d155c0e259bd345a499993533e64f1e1c675e8a16c7a7c7ed8c4f1d16bd",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
       "name": "origin_clock",
       "profile": "pi-id",
       "cases": null,

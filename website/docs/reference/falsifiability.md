@@ -13,6 +13,17 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Testing composition {#composition-test}
+
+Before recording observations, freeze the [commands, undo sequences, settings and units](../core/foundations/composition-and-geometry). Separate interventions, calibration and held-out tests.
+
+1. Write a different label to one input while keeping the others fixed. For each output retain a witness of change. Exhaustive coverage gives the exact graph. Partial coverage identifies only necessary links.
+2. Use the empty word, singles and ordered pairs to build the increment table. Predict longer words including repetitions, order changes and undo operations. Disagreement with the instrument rejects the exact pair model in those conditions. Keep the same command boundaries after unblinding.
+3. Use independent probes for unit ratios. On the remaining overlaps check cycle closure, agreement of zeros and squared lengths of paired programs. Even if all singles agree, one differing pair rules out a shared geometry in those units.
+4. Fix a response threshold in advance. For the probes meeting it, measure their mutual corrections separately, including repetitions. Check the [bound](../core/foundations/composition-and-geometry#spread). Of 1,512 signed lists of three or four probes on three axes, 48 attain equality. These are exactly the permutations of three distinct axes with arbitrary signs.
+
+In the [computational control](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/CompositionSweep.lean), the predictor uses 21 records for four commands. All 5,440 words of lengths three to six are checked separately. A unit change and a linear drift preserve agreement on distances. Reflecting one of two inputs preserves individual squares but changes 3,344 distances between the two parts of a word. These are constructed systems. Noisy measurements require independent error bounds. Finite agreement cannot certify the law on every continuation.
+
 ## Reversal test {#inverse-test}
 
 In the [reversible protocol](../core/foundations/from-action-to-physics#inverse) fix the zero and unit in advance. Check that actions can be repeated, reordered and undone, including cancellation on different backgrounds. Reserve the readings $Q(-a)$ and $Q(-a+b+c)$ for a separate trial. From forward actions measure

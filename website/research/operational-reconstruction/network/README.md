@@ -39,6 +39,22 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Ordered actions and geometry
+
+[IntrinsicPorts](IntrinsicPorts.lean) recovers the product of heterogeneous label sets from a finite family of distinct idempotent maps, a commuting-or-overwriting pair test, a seed and mutual reachability. [ActionLocality](ActionLocality.lean) gives the two-way product criterion and an executable least graph for named ports with a common alphabet. A reversible three-bit command has complete dependence and squares to the identity. Composition gives a path bound, with no implication of short physical range.
+
+[WordResponse](WordResponse.lean) uses ordered words, a context-independent correction of the first and last commands, locally tested undo sequences and a common lower bound on integer readings. This implies symmetry in the response channel. [JointResponse](JointResponse.lean) realizes arbitrary integer combinations by actual words and derives joint positivity. [WordGeometry](WordGeometry.lean) identifies zero distance with agreement on all continuations and proves the singles-and-pairs criterion for shared programs. [InteractionBound](InteractionBound.lean) orients the probes by undo, bounds the number of strong pair effects by their measured mutual dependence, proves the quadratic cost of duplicates and transfers both sums across calibrated observers.
+
+[ResponseLocality](ResponseLocality.lean) distinguishes absent interactions in a readout from absent causal dependencies. The exact pair law forces triviality on uniformly bounded readings and on readings of final write states alone. [ActionMeter](ActionMeter.lean) characterizes that law by an online counter update. [ObservableMetric](../ObservableMetric.lean) connects the resulting future equivalence to Autogeny. [WordControls](WordControls.lean) separates the assumptions. [ResponseRealization](ResponseRealization.lean) constructs working models and the failure of single-probe calibration. [ObserverCalibration](ObserverCalibration.lean) and [ChartTransfer](ChartTransfer.lean) transport units on connected overlaps and apply the criterion where programs are shared.
+
+[CompositionTests](CompositionTests.vr) replays five component arguments natively in Verum. They cover two-step dependence, unit transport, diagonal positivity with nonnegative inputs, the minimum argument for signed readings and cancellation. The full word inductions, arbitrary finite joint tests, interaction bound and metric equivalences are Lean results. [CompositionSweep](../CompositionSweep.lean) checks raw maps, signed probes, longer words and three-observer tables independently of the proof audit.
+
+~~~sh
+# Also exercised by check_action_access.py --origins-sweep
+lake build +ActionMeter +ObserverCalibration +InteractionBound
+LEAN_ABORT_ON_PANIC=1 lake env lean -DwarningAsError=true ../CompositionSweep.lean
+~~~
+
 ## What dynamics alone can distinguish
 
 [ActionOrigins](../ActionOrigins.lean) projects and lifts command histories of the Autogeny system. Finite action and question inventories and the proven capacity bound make equality by all continuations decidable. [ActionTime](ActionTime.lean) counts changes of class, proves the path versus bounded-increase duality and computes all event-clock periods from a common root. The unrestricted calibrated Actica sector has unit distances off the diagonal and no nontrivial event clock. The argument uses the sector laws and full availability of commands.
@@ -307,6 +323,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)
 - [Cycle observations](../../../docs/networks/cycle-observations.md)
+- [Local interactions and a shared geometry](../../../docs/core/foundations/composition-and-geometry.md)
 - [How actions supply clocks and distances](../../../docs/core/foundations/from-action-to-physics.md)
 - [Networks across scales](../../../docs/geometry/network-scales.md)
 - [Common limiting distance](../../../docs/geometry/common-limit.md)

@@ -1,5 +1,6 @@
 """Compile the actual action-observation bridge against an independently built Math Foundations."""
 import argparse
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -12,11 +13,13 @@ parser.add_argument('--replay-kernels', action='store_true',
 parser.add_argument('--selection-sweep', action='store_true',
                     help='exercise comparison updates, learning, information access and event clocks on finite tables')
 parser.add_argument('--origins-sweep', action='store_true',
-                    help='compare clock and distance reconstruction with exhaustive finite searches')
+                    help='check clocks, distance, influence and composition against independent finite controls')
 args = parser.parse_args()
 network = ROOT / 'network'
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
-                '+ActionTime', '+ResponseOrder'], cwd=network, check=True)
+                '+ActionTime', '+ResponseOrder', '+ActionMeter',
+                *(['+ObserverCalibration', '+InteractionBound'] if args.origins_sweep else [])],
+               cwd=network, check=True)
 # lake supplies the external package's own dependencies. Pass local paths as
 # positional arguments rather than interpolating paths into shell source.
 # Build the bridges in dependency order, then inspect even private declarations.
@@ -36,7 +39,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'PrivateObservation', 'PrivateSource', 'AccessCut', 'SparseComparison', 'ComparisonCost',
            'SafeLearning', 'SignalAccess', 'ExposureBound', 'LocalInterface', 'RestoredProbe',
            'RiskFrontier', 'SourceBoundary', 'WeightedExposure', 'ActionExposure',
-           'ActionOrigins', 'InterferenceMemory')
+           'ActionOrigins', 'InterferenceMemory', 'ObservableMetric')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -47,8 +50,10 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
-        subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / 'OriginsSweep.lean')],
-                       cwd=args.kernel.resolve(), check=True)
+        for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean'):
+            subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
+                           cwd=args.kernel.resolve(), check=True,
+                           env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
     if args.selection_sweep:
         for sweep in ('SelectionSweep.lean', 'PrivateSweep.lean', 'RiskSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
@@ -100,5 +105,6 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ExposureBound.refusals', 'UHM.ExposureBound.exposed',
                        'UHM.ActionOrigins.events', 'UHM.ActionOrigins.compare',
                        'UHM.ActionOrigins.source', 'UHM.ActionOrigins.coincides',
-                       'UHM.InterferenceMemory.apparatus'))
+                       'UHM.InterferenceMemory.apparatus', 'UHM.ObservableMetric.Lab.read',
+                       'UHM.ObservableMetric.Lab.machine'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

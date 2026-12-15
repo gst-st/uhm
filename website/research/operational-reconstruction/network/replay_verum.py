@@ -1941,7 +1941,116 @@ def expected_origin_charge(name):
             ('start','W'),('end','W'),('history',history)],('id','G',total('start'),total('end')))
     raise ValueError(name)
 
+def expected_composition_local():
+    state = arrow('I','V')
+    def out(a,x,j):
+        return app('run',a,x,j)
+    def uses(a,i,j):
+        return app('depends',a,i,j)
+    def equal(x,y,i):
+        return ('id','V',app(x,i),app(y,i))
+    required = pi('i','I',arrow(uses('c','i','j'),equal('u','v','i')))
+    local = quantify([('c','A'),('u',state),('v',state),('j','I')],
+        arrow(required,equal(app('run','c','u'),app('run','c','v'),'j')))
+    agree = quantify([('i','I'),('j','I')],
+        arity(uses('a','i','j'),uses('b','j','k'),equal('x','y','i')))
+    def twice(x):
+        return out('b',app('run','a',x),'k')
+    return telescope([(i,UNIVERSE) for i in 'IAV']+[
+        ('run',arity('A',state,'I','V')),('depends',arity('A','I','I',UNIVERSE)),
+        ('local',local),('a','A'),('b','A'),('x',state),('y',state),('k','I'),('agree',agree)],
+        ('id','V',twice('x'),twice('y')))
+
+def expected_composition_scale():
+    def mul(x,y):
+        return app('mul',x,y)
+    def scale(i):
+        return app('scale',i)
+    link = [('i','X'),('d','G'),('j','X')]
+    edge = app('edge','i','d','j')
+    assoc = quantify([(s,'G') for s in 'uvw'],
+        substitution('G',mul(mul('u','v'),'w'),mul('u',mul('v','w'))))
+    local = quantify(link+[('p',arrow('G',UNIVERSE))],
+        arity(edge,app('p',mul(scale('i'),'d')),app('p',scale('j'))))
+    inverse = substitution('G',mul('recip',scale('start')),'one')
+    step = quantify(link+[('u','G')],arity(edge,app('m','i','u'),app('m','j',mul('u','d'))))
+    family = arity('X','G',{'Universe':{'Concrete':1}})
+    walk = pi('m',family,arity(app('m','start','one'),step,app('m','end','product')))
+    transfer = ('id','G','product',mul('recip',scale('end')))
+    cycle = arrow(substitution('X','end','start'),('id','G','product','one'))
+    return telescope([('X',UNIVERSE),('G',UNIVERSE),('edge',arity('X','G','X',UNIVERSE)),
+        ('mul',arity('G','G','G')),('one','G'),('scale',arrow('X','G')),
+        ('assoc',assoc),('calibrate',local),('start','X'),('end','X'),('recip','G'),
+        ('product','G'),('inverse',inverse),('walk',walk),('R',UNIVERSE),
+        ('emit',arity(transfer,cycle,'R'))],'R')
+
+def expected_composition_response(name):
+    def q(x):
+        return app('q',x)
+    def op(x,y):
+        return app('op',x,y)
+    def plus(x,y):
+        return app('add',x,y)
+    def eq(x,y):
+        return substitution('G',x,y)
+    def undo(x,y):
+        return substitution('X',op(x,y),'e')
+    world = [('X',UNIVERSE),('G',UNIVERSE),('op',arity('X','X','X')),('add',arity('G','G','G'))]
+    readings = [('q',arrow('X','G')),('e','X')]
+    if name == 'positive':
+        def nn(t):
+            return app('le',q('e'),t)
+        def sub(x,y):
+            return app('sub',x,y)
+        zero = pi('u','G',eq('u',plus(q('e'),'u')))
+        values = [('u','G'),('v','G')]
+        cancel = quantify(values,eq(sub(plus('u','v'),'v'),'u'))
+        pairs = plus(q(op('x','y')),plus(q(op('x','z')),q(op('y','z'))))
+        triple = q(op(op('x','y'),'z'))
+        third = quantify([(s,'X') for s in 'xyz'],
+            eq(pairs,plus(plus(triple,q('x')),plus(q('y'),q('z')))))
+        closed = quantify(values,arity(nn('u'),nn('v'),nn(plus('u','v'))))
+        diagonal = sub(q(op('a','a')),plus(q('a'),q('a')))
+        emit = arity(('id','G',diagonal,plus(q('a'),q('b'))),nn(diagonal),'R')
+        return telescope(world+[('sub',arity('G','G','G'))]+readings+[
+            ('zero',zero),('cancel',cancel),('third',third),('a','X'),('b','X'),
+            ('undo',undo('b','a')),('unit',substitution('X',op('e','a'),'a')),
+            ('le',arity('G','G',UNIVERSE)),('closed',closed),('forward',nn(q('a'))),
+            ('backward',nn(q('b'))),('R',UNIVERSE),('emit',emit)],'R')
+    if name == 'minimum':
+        def le(a,b):
+            return app('le',a,b)
+        unit = pi('t','G',eq('t',plus('zero','t')))
+        mono = quantify([(s,'G') for s in 'abcd'],
+            arity(le('a','b'),le('c','d'),le(plus('a','c'),plus('b','d'))))
+        cancel = quantify([(s,'G') for s in 'abt'],
+            arrow(le(plus('a','t'),plus('b','t')),le('a','b')))
+        diagonal = app('diag','x')
+        paired = eq(plus(q(op('x','z')),q(op('u','z'))),plus(diagonal,plus(q('z'),q('z'))))
+        least = quantify([('w','X'),('s','G')],arrow(('id','G',q('w'),'s'),le(q('z'),'s')))
+        return telescope(world+[('q',arrow('X','G')),('diag',arrow('X','G')),
+            ('zero','G'),('le',arity('G','G',UNIVERSE)),('unit',unit),('mono',mono),
+            ('cancel',cancel),('x','X'),('u','X'),('z','X'),('paired',paired),('least',least)],
+            le('zero',diagonal))
+    if name == 'erase':
+        readings.insert(1,('c',arity('X','X','G')))
+        values = [(s,'G') for s in 'vwr']
+        zero = pi('v','G',eq(plus('v',q('e')),'v'))
+        swap = quantify(values[:2],eq(plus('v','w'),plus('w','v')))
+        assoc = quantify(values,eq(plus(plus('v','w'),'r'),plus('v',plus('w','r'))))
+        split = quantify([('a','X'),('b','X')],eq(q(op('a','b')),
+            plus(q('a'),plus(q('b'),app('c','a','b')))))
+        agree = pi('z','X',eq(app('c','x','z'),app('c','y','z')))
+        return telescope(world+readings+[('zero',zero),('swap',swap),('assoc',assoc),('split',split),
+            ('x','X'),('y','X'),('u','X'),('agree',agree),('undo',undo('y','u'))],
+            ('id','G',plus(q(op('x','u')),q('y')),q('x')))
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    'composition_local': expected_composition_local,
+    'composition_scale': expected_composition_scale,
+    **{'composition_'+name: (lambda lemma=name: expected_composition_response(lemma))
+       for name in ('positive','minimum','erase')},
     **{'origin_'+name: (lambda lemma=name: expected_origin_path(lemma))
        for name in ('clock','rejoin','return','triangle','influence')},
     'origin_three_four': lambda: expected_origin_returns('ab','uvw'),
@@ -2106,6 +2215,17 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('CompositionTests.vr','pi-id','composition_local',None,
+     'depends(a,i,j),depends(b,j,k)','depends(a,i,j),depends(b,k,j)'),
+    ('CompositionTests.vr','pi-id','composition_scale',None,
+     'm(i,u))->m(j,mul(u,d))','m(i,u))->m(j,d)'),
+    ('CompositionTests.vr','pi-id','composition_positive',None,
+     'backward:le(q(e),q(b))','backward:le(q(e),q(a))'),
+    # Testing only x z fails even for q(n) = -n^2, x = 1, u = z = -1.
+    ('CompositionTests.vr','pi-id','composition_minimum',None,
+     'Path<G>(q(w),s))->le(q(z),s)','Path<G>(q(op(x,z)),s))->le(q(z),s)'),
+    ('CompositionTests.vr','pi-id','composition_erase',None,
+     'undo:fn<p:meta fn(X)->Type>(p(op(y,u)))->p(e)','undo:fn<p:meta fn(X)->Type>(p(op(x,u)))->p(e)'),
     ('ActionOrigins.vr','pi-id','origin_clock',None,
      'step(a,i,chosen(i),reach(i,m,seed,step))','step(a,i,chosen(i),reach(go(a,i),m,seed,step))'),
     ('ActionOrigins.vr','pi-id','origin_rejoin',None,

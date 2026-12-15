@@ -10,6 +10,8 @@ An experiment begins with a preparation, an intervention and a recorded outcome.
 
 **What can one action tell us?** In the unrestricted calibrated sector every pair of distinct positions is one event apart. With restricted interactions a [common phase depends on how sites are connected](../core/foundations/from-action-to-physics#wiring). A single marker experiment can then test return length and charge conservation independently.
 
+[Composing actions](../core/foundations/composition-and-geometry) yields three distinct tests. Interventions recover the necessary inputs for each output. Undo trials test joint positivity. After calibration, comparing single and paired programs determines whether distances agree on all shared histories.
+
 ## The axiomatic core {#hierarchy}
 
 The [operational state construction](../core/foundations/operational-processes) starts from permitted connections and records. The quotient by tests supports serial and parallel composition on arbitrary finite circuits. Which preparations exist and which dynamics a circuit implements are separate physical inputs. A classical family with arbitrary alphabet size satisfies the wiring requirements. QG supplies the complex density space and admissible channels as a premise.

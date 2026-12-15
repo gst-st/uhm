@@ -123,3 +123,5 @@ $$
 is nonnegative on the entire lattice, matches all eight original readings and gives $Q(-a)=10$. Reversible commands can have different readings in opposite directions. Their sum supplies a squared length on distinguishable states. A physical metric still requires identifying the actions available to the source and calibrating different probes.
 
 The [reversal experiment](../../reference/falsifiability#inverse-test) tests the predicted difference without fitting the coordinates of this realization.
+
+The [derivation from ordered actions](./composition-and-geometry#positive) tests when symmetry of the pair correction and nonnegativity of its diagonal arise without assuming an abelian group of commands. Each instrument must meet the conditions independently.
