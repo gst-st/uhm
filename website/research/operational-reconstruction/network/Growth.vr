@@ -1,0 +1,121 @@
+// The operation go(a,b) acts on b by the command with stop a.
+// It includes refusals. Apart from the local laws named explicitly,
+// no state representation, cardinality or selected generators enter.
+
+// W is closed. If u is new, each u*x for x in W is new too.
+// Otherwise x*(u*x) = x*(x*u) = u would already belong to W.
+public theorem growth_disjoint(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    swap:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,b)))->p(go(b,a)),
+    W:fn(site)->Type,closed:fn<i:meta site,j:meta site>(W(i),W(j))->W(go(i,j)),
+    u:site,x:site,fresh:fn<R:meta Type>(W(u))->R,old:W(x),R:Type,moved:W(go(u,x))):R
+proof = fresh(R,undo(x,u,W,swap(u,x,|z:site| W(go(x,z)),closed(x,go(u,x),old,moved))));
+
+// The new images are also disjoint from the generator itself.
+// Transport an old membership across any alleged equality u*x = u.
+public theorem growth_avoids(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    fixed:fn<a:meta site,p:meta fn(site)->Type>(p(go(a,a)))->p(a),
+    W:fn(site)->Type,u:site,x:site,fresh:fn<R:meta Type>(W(u))->R,old:W(x),
+    R:Type,same:fn<p:meta fn(site)->Type>(p(go(u,x)))->p(u)):R
+proof = undo(u,x,|z:site| forall h:W(z). R,
+    |h:W(go(u,go(u,x)))| fresh(R,fixed(u,W,same(|s:site| W(go(u,s)),h))))(old);
+
+// Translating old elements cannot identify two of them.
+public theorem growth_injective(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    u:site,x:site,y:site,
+    same:fn<p:meta fn(site)->Type>(p(go(u,x)))->p(go(u,y))):x==y
+proof = undo(u,x,|z:site| z==y,undo(u,y,|s:site| go(u,go(u,x))==s,
+    same(|t:site| go(u,go(u,x))==go(u,t),@builtin_refl(go(u,go(u,x))))));
+
+// Every closed V containing W and u contains the union of W,
+// the singleton u and the translated copy. Membership in the union is
+// given by elimination into any predicate. Closure of the union itself
+// needs an additional square law, not just the three identities above.
+public theorem growth_least(
+    site:Type,go:fn(site,site)->site,W:fn(site)->Type,u:site,z:site,
+    member:fn<p:meta fn(site)->Type>(fn<i:meta site>(W(i))->p(i),p(u),
+        fn<j:meta site>(W(j))->p(go(u,j)))->p(z),
+    V:fn(site)->Type,extend:fn<i:meta site>(W(i))->V(i),seed:V(u),
+    closed:fn<i:meta site,j:meta site>(V(i),V(j))->V(go(i,j))):V(z)
+proof = member(V,extend,seed,|j:site| |h:W(j)| closed(u,j,seed,extend(j,h)));
+
+// Transport the original label along an arbitrary simultaneous
+// successful path. Its two copies must follow the same command at
+// each step. The square premise is exactly the target of cut_square.
+public theorem growth_carry(
+    site:Type,label:Type,e:fn(site,label,site)->Type,
+    square:fn<i:meta site,j:meta site,k:meta site,l:meta site,a:meta label,b:meta label>(
+        e(i,a,j),e(j,b,l),e(i,b,k))->e(k,a,l),
+    x:site,y:site,z:site,w:site,r:label,initial:e(x,r,y),
+    path:fn<Q:meta fn(site,site)->Type>(Q(x,y),
+        fn<i:meta site,j:meta site,k:meta site,l:meta site,b:meta label>(
+            Q(i,j),e(i,b,k),e(j,b,l))->Q(k,l))->Q(z,w)):e(z,r,w)
+proof = path(|i:site| |j:site| e(i,r,j),initial,
+    |i:site| |j:site| |k:site| |l:site| |b:label|
+    |link:e(i,r,j)| |left:e(i,b,k)| |right:e(j,b,l)| square(i,j,k,l,r,b,link,right,left));
+
+// Off the diagonal, compare the square at y with actions x and u.
+// Only three edges are needed. Two of them are forced by freshness
+// because both y and x*y are old. Hence x*(u*y) = u*(x*y).
+public theorem growth_mixed(
+    site:Type,go:fn(site,site)->site,e:fn(site,site,site)->Type,
+    W:fn(site)->Type,closed:fn<i:meta site,j:meta site>(W(i),W(j))->W(go(i,j)),
+    step:fn<i:meta site,j:meta site>(
+        fn<R:meta Type>(fn<p:meta fn(site)->Type>(p(i))->p(j))->R)->e(i,j,go(j,i)),
+    square:fn<i:meta site,j:meta site,k:meta site,l:meta site,a:meta site,b:meta site>(
+        e(i,a,j),e(j,b,l),e(i,b,k))->e(k,a,l),
+    value:fn<i:meta site,j:meta site,a:meta site>(e(i,a,j))->Path<site>(go(a,i),j),
+    u:site,x:site,y:site,fresh:fn<R:meta Type>(W(u))->R,hx:W(x),hy:W(y),
+    apart:fn<R:meta Type>(fn<p:meta fn(site)->Type>(p(y))->p(x))->R):
+    go(x,go(u,y))==go(u,go(x,y))
+proof = value(go(u,y),go(u,go(x,y)),x,
+    square(y,go(x,y),go(u,y),go(u,go(x,y)),x,u,step(y,x,apart),
+        step(go(x,y),u,|target:Type| |eq:fn<p:meta fn(site)->Type>(p(go(x,y)))->p(u)|
+            fresh(target,eq(W,closed(x,y,hx,hy)))),
+        step(y,u,|target:Type| |eq:fn<p:meta fn(site)->Type>(p(y))->p(u)| fresh(target,eq(W,hy)))));
+
+// With labels indexed by stops, an edge between x and y has label
+// x*y. Transporting that edge through u puts the product of two
+// distinct translated points back in the old set.
+public theorem growth_pair(
+    site:Type,go:fn(site,site)->site,e:fn(site,site,site)->Type,
+    W:fn(site)->Type,closed:fn<i:meta site,j:meta site>(W(i),W(j))->W(go(i,j)),
+    step:fn<i:meta site,j:meta site>(
+        fn<R:meta Type>(fn<p:meta fn(site)->Type>(p(i))->p(j))->R)->e(i,j,go(j,i)),
+    square:fn<i:meta site,j:meta site,k:meta site,l:meta site,a:meta site,b:meta site>(
+        e(i,a,j),e(j,b,l),e(i,b,k))->e(k,a,l),
+    address:fn<i:meta site,j:meta site,a:meta site,p:meta fn(site)->Type>(
+        e(i,a,j),p(a))->p(go(i,j)),
+    u:site,x:site,y:site,fresh:fn<R:meta Type>(W(u))->R,hx:W(x),hy:W(y),
+    a:site,link:e(x,a,y)):W(go(go(u,x),go(u,y)))
+proof = address(go(u,x),go(u,y),go(x,y),W,
+    square(x,y,go(u,x),go(u,y),go(x,y),u,address(x,y,a,|b:site| e(x,b,y),link,link),
+        step(y,u,|target:Type| |eq:fn<p:meta fn(site)->Type>(p(y))->p(u)| fresh(target,eq(W,hy))),
+        step(x,u,|target:Type| |eq:fn<p:meta fn(site)->Type>(p(x))->p(u)| fresh(target,eq(W,hx)))),
+    closed(x,y,hx,hy));
+
+// Exchange of generators. Given x outside W in the enlarged region,
+// every closed V containing both W and x also contains u. This is
+// the converse needed to recover a missing generator from its image.
+public theorem growth_exchange(
+    site:Type,go:fn(site,site)->site,
+    undo:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,go(a,b))))->p(b),
+    swap:fn<a:meta site,b:meta site,p:meta fn(site)->Type>(p(go(a,b)))->p(go(b,a)),
+    W:fn(site)->Type,u:site,x:site,
+    member:fn<p:meta fn(site)->Type>(fn<i:meta site>(W(i))->p(i),p(u),
+        fn<j:meta site>(W(j))->p(go(u,j)))->p(x),
+    fresh:fn<R:meta Type>(W(x))->R,
+    V:fn(site)->Type,extend:fn<i:meta site>(W(i))->V(i),seed:V(x),
+    closed:fn<i:meta site,j:meta site>(V(i),V(j))->V(go(i,j))):V(u)
+proof = member(
+    |s:site| forall no:fn(W(s))->V(u). forall yes:V(s). V(u),
+    |i:site| |h:W(i)| |no:fn(W(i))->V(u)| |yes:V(i)| no(h),
+    |no:fn(W(u))->V(u)| |yes:V(u)| yes,
+    |j:site| |h:W(j)| |no:fn(W(go(u,j)))->V(u)| |yes:V(go(u,j))|
+        undo(j,u,V,swap(u,j,|s:site| V(go(j,s)),closed(j,go(u,j),extend(j,h),yes)))
+)(fresh(V(u)),seed);

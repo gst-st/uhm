@@ -840,7 +840,79 @@ def expected_cut_meeting():
         ('hit',arrow('site',UNIVERSE)), ('k','site'), ('l','site'),
         ('miss_k',miss('k')), ('miss_l',miss('l')), ('meet',meet)],hit(last))
 
+def expected_growth(name):
+    def var(names, carrier='site'):
+        return [(x,carrier) for x in names]
+    def mul(x,y):
+        return app('go',x,y)
+    def old(x):
+        return app('W',x)
+    def new(x):
+        return app('V',x)
+    def edge(x,a,y):
+        return app('e',x,a,y)
+    def negate(claim):
+        return pi('R',UNIVERSE,arrow(claim,'R'))
+    def equal(x,y):
+        return substitution('site',x,y)
+    def square(label):
+        return ('square',quantify(var('ijkl') + var('ab',label),arity(
+            edge('i','a','j'),edge('j','b','l'),edge('i','b','k'),edge('k','a','l'))))
+    if name == 'carry':
+        pair = arity('site','site',UNIVERSE)
+        step = quantify(var('ijkl') + var('b','label'),arity(app('Q','i','j'),
+            edge('i','b','k'),edge('j','b','l'),app('Q','k','l')))
+        path = pi('Q',pair,arity(app('Q','x','y'),step,app('Q','z','w')))
+        return telescope([('site',UNIVERSE),('label',UNIVERSE),
+            ('e',arity('site','label','site',UNIVERSE)),square('label')]
+            + var('xyzw') + [('r','label'),('initial',edge('x','r','y')),('path',path)],
+            edge('z','r','w'))
+    world = [('site',UNIVERSE),('go',arity('site','site','site'))]
+    pred = arrow('site',UNIVERSE)
+    undo = ('undo',quantify(var('ab'),equal(mul('a',mul('a','b')),'b')))
+    fresh = ('fresh',negate(old('u')))
+    W = ('W',pred)
+    closed = ('closed',quantify(var('ij'),arity(old('i'),old('j'),old(mul('i','j')))))
+    shifted = mul('u','x')
+    if name == 'disjoint':
+        swap = ('swap',quantify(var('ab'),equal(mul('a','b'),mul('b','a'))))
+        return telescope(world+[undo,swap,W,closed]+var('ux')+[fresh,('old',old('x'))],
+                         negate(old(shifted)))
+    if name == 'avoids':
+        fixed = ('fixed',pi('a','site',equal(mul('a','a'),'a')))
+        return telescope(world+[undo,fixed,W]+var('ux')+[fresh,('old',old('x'))],
+                         negate(equal(shifted,'u')))
+    if name == 'injective':
+        return telescope(world+[undo]+var('uxy')+[('same',equal(shifted,mul('u','y')))],
+                         ('id','site','x','y'))
+    if name in ('least','exchange'):
+        member = pi('p',pred,arity(pi('i','site',arrow(old('i'),app('p','i'))),
+            app('p','u'),pi('j','site',arrow(old('j'),app('p',mul('u','j')))),app('p','z')))
+        extension = ('extend',pi('i','site',arrow(old('i'),new('i'))))
+        close_v = ('closed',quantify(var('ij'),arity(new('i'),new('j'),new(mul('i','j')))))
+        if name == 'exchange':
+            swap = ('swap',quantify(var('ab'),equal(mul('a','b'),mul('b','a'))))
+            return telescope(world+[undo,swap,W]+var('uz')+[('member',member),
+                ('outside',negate(old('z'))),('V',pred),extension,('seed',new('z')),close_v],new('u'))
+        return telescope(world+[W]+var('uz')+[('member',member),('V',pred),
+            extension,('seed',new('u')),close_v],new('z'))
+    step = quantify(var('ij'),arrow(negate(equal('i','j')),edge('i','j',mul('j','i'))))
+    world += [('e',arity('site','site','site',UNIVERSE)),W,closed,('step',step),square('site')]
+    inputs = var('uxy') + [fresh,('hx',old('x')),('hy',old('y'))]
+    if name == 'mixed':
+        value = quantify(var('ija'),arrow(edge('i','a','j'),('id','site',mul('a','i'),'j')))
+        return telescope(world+[('value',value)]+inputs+[('apart',negate(equal('y','x')))],
+            ('id','site',mul('x',mul('u','y')),mul('u',mul('x','y'))))
+    if name == 'pair':
+        addr = quantify(var('ija')+[('p',pred)],arity(edge('i','a','j'),
+            app('p','a'),app('p',mul('i','j'))))
+        return telescope(world+[('address',addr)]+inputs+[('a','site'),('link',edge('x','a','y'))],
+            old(mul(shifted,mul('u','y'))))
+    raise ValueError(name)
+
 LOGICAL_TYPES = {
+    **{'growth_'+name: (lambda lemma=name: expected_growth(lemma))
+       for name in ('disjoint','avoids','injective','least','carry','mixed','pair','exchange')},
     'cut_return': expected_cut_return,
     'cut_block': expected_cut_block,
     'cut_idle': expected_cut_idle,
@@ -976,6 +1048,22 @@ def check_context_lines(source):
 
 
 SPECS = [
+    ('Growth.vr','pi-id','growth_disjoint',None,
+     'undo(x,u,W,swap','undo(u,x,W,swap'),
+    ('Growth.vr','pi-id','growth_avoids',None,
+     'fixed(u,W,same','fixed(x,W,same'),
+    ('Growth.vr','pi-id','growth_injective',None,
+     'z==y,undo(u,y,','z==y,undo(u,x,'),
+    ('Growth.vr','pi-id','growth_least',None,
+     'closed(u,j,seed,extend(j,h))','closed(j,u,extend(j,h),seed)'),
+    ('Growth.vr','pi-id','growth_carry',None,
+     'square(i,j,k,l,r,b,link,right,left)','square(i,j,k,l,b,r,link,right,left)'),
+    ('Growth.vr','pi-id','growth_mixed',None,
+     'step(y,x,apart)','step(x,y,apart)'),
+    ('Growth.vr','pi-id','growth_pair',None,
+     'address(x,y,a,|b:site|','address(y,x,a,|b:site|'),
+    ('Growth.vr','pi-id','growth_exchange',None,
+     'undo(j,u,V,swap','undo(u,j,V,swap'),
     ('CutPaths.vr','pi-id','cut_return',None,
      'yz(pred,reflect(x,y,y,z,pred,first,second,yz,start))','yz(pred,start)'),
     ('CutPaths.vr','pi-id','cut_block',None,

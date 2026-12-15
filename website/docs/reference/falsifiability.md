@@ -13,6 +13,16 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Testing growth without choosing a dimension {#growth-test}
+
+For the [growth law](../core/foundations/generation-of-seven#growth), register how inputs, actions and outcomes will be identified. Test self-application separately for the original operation. If addressing commands by their stops, justify and fix the correspondence before testing.
+
+1. Record a closed part and the first independently established position outside it. Preserve arrival order and complete closure after each arrival. Keep histories regardless of outcome.
+2. Apply the new object once to each old position to form candidate members of the new layer. Before testing the remaining products, predict no collisions, no further positions and the mixed-pair outcomes from the square law. Starting from seven, expect eight new positions including the arrival.
+3. Test the withheld transitions from fresh preparations and regenerate the extension using another representative of the new layer. Loss of an old position, a collision between predicted distinct classes or escape from the predicted union refutes the joint model under the chosen calibration. A prospective test requires independent evidence for the premises. Recomputing a fully measured table checks only internal consistency.
+
+Passing internal tests cannot certify that the entire source is closed. Probe external preparations and commands separately. Without evidence of exhaustiveness the conclusion applies only to the generated part.
+
 ## Testing the order of actions {#order-test}
 
 For the [minimal experiment criterion](../core/foundations/action-origin#selection), fix the sector, both roles of the objects, admissible requests, probes and rule for comparing continuations in advance. The completeness of the class list and the induced action need independent justification. Missing transitions cannot be recorded as refusals.

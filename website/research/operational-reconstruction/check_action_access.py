@@ -20,7 +20,8 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ContextSpectrum', 'RefusalObservation', 'ActicaCountermodels', 'ActicaRealization',
            'CompletedCycles', 'DefectSelection', 'EndogenousActions', 'EndogenousExamples',
            'SourceGuards', 'ActicaSelection', 'ObservableCuts', 'AllActions', 'ContrastSelection',
-           'ActionAtoms', 'LocalChanges', 'OrderWitness')
+           'ActionAtoms', 'LocalChanges', 'OrderWitness', 'UniversalProbe', 'VariationLimits',
+           'RawDiagonal', 'GeneratedClosure', 'FirstVariation', 'InformationLaws', 'InformationControls')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -54,5 +55,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
     if args.replay_kernels:
         # Include the constructive realizations as well as the theorem inventory.
         public.update(('UHM.RefusalObservation.Rank.canonical', 'UHM.EndogenousActions.exchange',
-                       'UHM.ActicaSelection.embed', 'UHM.ObservableCuts.cut', 'UHM.LocalChanges.restrict'))
+                       'UHM.ActicaSelection.embed', 'UHM.ObservableCuts.cut', 'UHM.LocalChanges.restrict',
+                       'UHM.GeneratedClosure.advance', 'UHM.GeneratedClosure.history',
+                       'UHM.GeneratedClosure.rank', 'UHM.InformationLaws.mask'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

@@ -7,6 +7,8 @@ At one setting of a device, two commands can trade places without affecting the 
 
 **Under the conditions below, seven are necessary and sufficient.** Every closed experiment exhibiting this variation contains a minimal one with seven distinguishable classes. When two copies move together, the smaller experiment has eight classes of change. The surrounding system can be much larger.
 
+When each object preserves its class under self-application, a [single agreement of orders](./generation-of-seven#comparison) can suffice. This gives a growth law and explains why the first part generated with variable order dependence is minimal.
+
 ## What follows from the foundations {#source}
 
 In Actica an object can act and be acted on. Apply the [Autogeny criterion](./stable-distinctions) to both roles. Two objects are equivalent when every declared probe agrees after every finite sequence of substitutions. At each step one can act on the object or let it act on a chosen argument.

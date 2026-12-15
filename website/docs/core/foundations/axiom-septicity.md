@@ -10,6 +10,8 @@ AP, PH, QG and V specify model requirements and interpretation rules. The [mathe
 
 The [least experiment with variable order dependence](./action-origin#atom) derives reversibility, unique refusals and local consistency from testable properties of the source. The thirteen Actica conditions allow other regimes too.
 
+During [sequential generation](./generation-of-seven) seven is forced at the onset of variable order dependence. Continuing closure inside the seven cannot tell it apart from part of a larger source.
+
 ## Autonomy {#предварительное-условие-автономность}
 
 First declare a system/environment tensor factorization and observation boundary. A reduced state is $\rho_S=\operatorname{Tr}_{E}\rho_{SE}$. For a quantum Markov condition use **disjoint factors** $S,B,E$ and $I(S:E\mid B)=S(SB)+S(BE)-S(B)-S(SBE)=0$. Calling $B$ both a part of $S$ and a separate factor makes the expression ill typed.
