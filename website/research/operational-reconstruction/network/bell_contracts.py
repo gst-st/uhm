@@ -99,6 +99,27 @@ def check_flow_controls(source, compact, expect):
             'else { ((c==d)==relation) && ((g==h)==relation) }) }')
 
 
+def check_registration_controls(source, compact, expect):
+    def require(fragment):
+        expect(compact(source).count(compact(fragment)) == 1,
+               'wrong Bell registration control: ' + fragment.split('{', 1)[0])
+
+    require('fn blank(x:Bool)->Bool { false }')
+    require('fn sample(t:Bool,a:Bool)->Bool { t!=a }')
+    require('fn bell_private_input(x:Bool,a:Bool)->Bool ensures result { '
+            'let y = !x; let t = blank(x); let w = blank(y); '
+            '(t==w) && (sample(t,a)==sample(w,a)) && '
+            '(sample(t,x)==x) && (sample(w,y)==y) && (sample(t,x)!=sample(w,y)) }')
+    require('fn erase(x:Bool)->Bool { false }')
+    require('fn permute(x:Bool)->Bool { !x }')
+    for control, claim in [
+        ('erased_carry', '(x!=y) && (erase(x)==erase(y)) && (erase(x)!=mark) && (erase(y)!=mark)'),
+        ('reused_birth', '(permute(x)!=permute(y)) && ((permute(x)==mark) || (permute(y)==mark))')
+    ]:
+        require(f'fn bell_{control}(x:Bool)->Bool ensures result {{ '
+                'let y = !x; let mark = true; ' + claim + ' }')
+
+
 def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
     def op(name):
         return lambda *args: app(name, *args)
@@ -395,6 +416,140 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         ]
         return telescope(types, lt(q('n'), q(s('n'))))
 
+    def expected_registration():
+        source, memory, valid, accept = map(op, ('source', 'memory', 'valid', 'accept'))
+        origin = [('a', 'A'), ('i', 'X'), ('j', 'X'), ('t', 'M')]
+        step = source('a', 'i', 'j'), valid('i', 't')
+        hop = memory('a', 't', 'w')
+        live = quantify(origin + [('F', universe)],
+                        arity(*step, pi('w', 'M', arrow(hop, 'F')), 'F'))
+        update = quantify(origin + [('w', 'M')], arity(*step, hop, valid('j', 'w')))
+
+        # The two sources receive the same letter. No record or decision
+        # is a parameter of this path.
+        m = op('m')
+        extend = pi('a', 'A', over('ijuv', 'X', arity(source('a', 'i', 'u'),
+                    source('a', 'j', 'v'), m('i', 'j'), m('u', 'v'))))
+        run = pi('m', arity('X', 'X', universe), arity(m('x', 'y'), extend, m('l', 'r')))
+        types = kinds('AXM') + [
+            ('source', arity('A', 'X', 'X', universe)), ('memory', arity('A', 'M', 'M', universe)),
+            ('valid', arity('X', 'M', universe)), ('live', live), ('update', update),
+            *((name, 'X') for name in 'xylr'), ('run', run), ('accept', arrow('M', universe)),
+            ('yes', pi('t', 'M', arrow(valid('l', 't'), accept('t')))),
+            ('no', pi('t', 'M', pi('F', universe, arity(valid('r', 't'), accept('t'), 'F')))),
+            ('t', 'M'), ('left', valid('x', 't')), ('right', valid('y', 't')), ('R', universe)
+        ]
+        return telescope(types, 'R')
+
+    def expected_clock_embedding():
+        s, m, tags, batch, records, same = map(op, ('s', 'm', 'T', 'B', 'X', 'same'))
+        nxt = s('i')
+        family = arrow('N', universe)
+        induction = quantify([('m', arrow('N', large)), ('i', 'N')],
+                             arity(m('z'), pi('j', 'N', arrow(m('j'), m(s('j')))), m('i')))
+        # Ordinary coproduct of the old ledger and this batch. Specify
+        # its recursor and the four branches of pair elimination without
+        # referring to an encoder or to the relation on records.
+        branches = [(tags('i'), 'old', 'g'), (batch('i'), 'tag', 'h')]
+
+        def rule(domain, ctor, arm):
+            image = app('e', app(ctor, 'i', 'x'))
+            return pi('x', domain, substitution('Y', image, app(arm, 'x')))
+
+        combine = quantify([('i', 'N'), ('Y', universe),
+                            *((arm, arrow(domain, 'Y')) for domain, _, arm in branches),
+                            ('F', universe)], arrow(pi('e', arrow(tags(nxt), 'Y'),
+                            arity(*(rule(*b) for b in branches), 'F')), 'F'))
+
+        def branch(left, right):
+            args = app(left[1], 'i', 'x'), app(right[1], 'i', 'y')
+            return quantify([('x', left[0]), ('y', right[0])],
+                            arrow(app('q', *args), app('r', *args)))
+
+        rel = arity(tags(nxt), tags(nxt), universe)
+        conclude = over('uv', tags(nxt), arrow(app('q', 'u', 'v'), app('r', 'u', 'v')))
+        split = quantify([('i', 'N'), ('q', rel), ('r', rel)],
+                         arity(*(branch(a, b) for a in branches for b in branches), conclude))
+
+        def separates(domain, depth, encode):
+            collision = same(depth, encode('x'), encode('y'))
+            return over('xy', domain, pi('p', arrow(domain, universe),
+                        arity(collision, app('p', 'x'), app('p', 'y'))))
+
+        def lift(x):
+            return app('carry', 'i', x)
+
+        def fresh(x):
+            return app('birth', 'i', x)
+
+        def pair(body):
+            return pi('i', 'N', over('uv', records('i'), body))
+
+        injective = over('xy', tags('n'), arrow(('id', records('n'), app('e', 'x'), app('e', 'y')),
+                                                ('id', tags('n'), 'x', 'y')))
+        types = kinds('N') + [
+            ('z', 'N'), ('s', arrow('N', 'N')), ('ind', induction), ('T', family), ('B', family),
+            *((ctor, pi('i', 'N', arrow(domain, tags(nxt)))) for domain, ctor, _ in branches),
+            ('combine', combine), ('split', split), ('X', family),
+            ('same', pi('i', 'N', arity(records('i'), records('i'), universe))),
+            ('refl', pair(arrow(('id', records('i'), 'u', 'v'), same('i', 'u', 'v')))),
+            ('sym', pair(arrow(same('i', 'u', 'v'), same('i', 'v', 'u')))),
+            ('start', arrow(tags('z'), records('z'))),
+            ('initial', separates(tags('z'), 'z', op('start'))),
+            ('carry', pi('i', 'N', arrow(records('i'), records(nxt)))),
+            ('birth', pi('i', 'N', arrow(batch('i'), records(nxt)))),
+            ('reflect', pair(arrow(same(nxt, lift('u'), lift('v')), same('i', 'u', 'v')))),
+            ('disjoint', quantify([('i', 'N'), ('u', records('i')), ('b', batch('i')), ('F', universe)],
+                                  arrow(same(nxt, lift('u'), fresh('b')), 'F'))),
+            ('distinct', pi('i', 'N', separates(batch('i'), nxt, fresh))),
+            ('n', 'N'), ('R', universe),
+            ('use', pi('e', arrow(tags('n'), records('n')),
+                       arity(separates(tags('n'), 'n', op('e')), injective, 'R')))
+        ]
+        return telescope(types, 'R')
+
+    def expected_echo_layer():
+        short, long, nxt, head, prev, branch = map(op, ('short', 'long', 'next', 'head', 'prev', 'branch'))
+        binary = arity('X', 'X', universe)
+        hit = short('i', 'origin')
+        miss = pi('F', universe, arrow(hit, 'F'))
+        choose = quantify([('i', 'X'), ('y', 'X'), ('z', 'X'), ('p', arrow('X', universe))],
+                          arity(arrow(hit, app('p', 'y')), arrow(miss, app('p', 'z')),
+                                app('p', app('choose', 'i', 'y', 'z'))))
+
+        def distinct(collision):
+            return over('ab', 'B', pi('p', arrow('B', universe),
+                        arity(collision, app('p', 'a'), app('p', 'b'))))
+
+        def exclude(collision):
+            return quantify([('b', 'B'), ('F', universe)], arrow(collision, 'F'))
+
+        # Compare n+1 blocks only through their two projections.
+        # The predecessor is needed only for a noninitial n-block.
+        head_match = substitution('D', head(branch('a')), head(branch('b')))
+        carry = op('carry')
+        reflect = over('ij', 'X', arrow(long(carry('i'), carry('j')), short('i', 'j')))
+        disjoint = pi('i', 'X', exclude(long(carry('i'), branch('b'))))
+        separate = distinct(long(branch('a'), branch('b')))
+        types = kinds('XBD') + [
+            ('short', binary), ('long', binary), ('next', arrow('X', 'X')), ('head', arrow('X', 'D')),
+            ('sym', over('ij', 'X', arrow(short('i', 'j'), short('j', 'i')))),
+            ('trans', over('ijk', 'X', arity(short('i', 'j'), short('j', 'k'), short('i', 'k')))),
+            ('suffix', over('ij', 'X', arrow(long('i', 'j'), short(nxt('i'), nxt('j'))))),
+            ('leading', over('ij', 'X', pi('p', arrow('D', universe),
+                             arity(long('i', 'j'), app('p', head('i')), app('p', head('j')))))),
+            ('origin', 'X'), ('prev', arrow('X', 'X')),
+            ('before', pi('i', 'X', arrow(miss, short(nxt(prev('i')), 'i')))),
+            ('choose', arity('X', 'X', 'X', 'X')), ('cases', choose),
+            ('anchor', 'X'), ('seen', short(nxt('anchor'), 'origin')), ('branch', arrow('B', 'X')),
+            ('echo', quantify([('b', 'B'), ('t', 'X')],
+                              arrow(('id', 'X', branch('b'), 't'), short(nxt('t'), 'origin')))),
+            ('base', arrow('D', universe)), ('home', app('base', head('anchor'))),
+            ('apart', exclude(app('base', head(branch('b'))))), ('unique', distinct(head_match)),
+            ('R', universe), ('use', pi('carry', arrow('X', 'X'), arity(reflect, disjoint, separate, 'R')))
+        ]
+        return telescope(types, 'R')
+
     def expected_slot_flow():
         add, le, edge, g, f, m = map(op, ('add', 'le', 'edge', 'g', 'f', 'm'))
         bound = quantify([('i', 'X'), ('t', 'K')], arrow(('id', 'K', g('i'), 't'), le('t', g('r'))))
@@ -483,6 +638,24 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         # can give the undo lane extra reports and preserve the sum.
         ('BellCapacity.vr', 'pi-id', 'bell_no_plateau', None,
          'test(b(s(i))))->test(q(i))', 'test(b(s(i))))->test(b(s(i)))'),
+        # A constant blank register can keep representing the old state
+        # without representing either of two distinct terminal states.
+        ('BellRegistration.vr', 'pi-id', 'bell_registration', None,
+         'memory(a,t,w))->valid(j,w)', 'memory(a,t,w))->valid(i,w)'),
+        # A one-bit store can repeatedly erase the old pair and still
+        # have a separate fresh mark, as in bell_erased_carry below.
+        ('BellRegistration.vr', 'pi-id', 'bell_clock_embedding', None,
+         'carry(i,u),carry(i,v)))->same(i,u,v)', 'carry(i,u),carry(i,v)))->same(i,u,u)'),
+        # In an alternating binary stream both symbols occur but only
+        # one precedes the initial one-symbol block. The number of
+        # distinct blocks stays two when the length grows from 1 to 2.
+        ('BellRegistration.vr', 'pi-id', 'bell_echo_layer', None,
+         'Path<X>(branch(b),t))->short(next(t),origin)', 'Path<X>(branch(b),t))->short(next(t),next(t))'),
+        ('BellRegistrationControls.vr', 'finite', 'bell_private_input', 4, '{ t!=a }', '{ t }'),
+        ('BellRegistrationControls.vr', 'finite', 'bell_erased_carry', 2,
+         'fn erase(x:Bool)->Bool { false }', 'fn erase(x:Bool)->Bool { x }'),
+        ('BellRegistrationControls.vr', 'finite', 'bell_reused_birth', 2,
+         'fn permute(x:Bool)->Bool { !x }', 'fn permute(x:Bool)->Bool { false }'),
         # Keeping the bit removes the merge. Keeping all reports
         # removes the selection effect while preserving the raw cycle.
         ('BellFlowControls.vr', 'finite', 'bell_transient', 2, '{ false }', '{ x }'),
@@ -501,4 +674,7 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         'bell_no_tail': expected_no_tail,
         'bell_slot_flow': expected_slot_flow,
         'bell_no_plateau': expected_no_plateau,
+        'bell_registration': expected_registration,
+        'bell_clock_embedding': expected_clock_embedding,
+        'bell_echo_layer': expected_echo_layer,
     }, specs

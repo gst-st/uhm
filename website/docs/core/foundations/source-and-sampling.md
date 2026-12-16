@@ -41,6 +41,8 @@ The short reset gives $q(pu)=0$ and $F(pu,a)=0$ for each letter. Additivity and 
 
 ## The cost of exact return {#capacity}
 
+[T] The [registration test](./registration-and-growth#finite) expresses preservation through finite windows. A [growing register](./registration-and-growth#construction) realizes the following repetition law by adding and retracting addresses.
+
 [T] Fix a program $x$ and a proposed undo $u$. Measure $a_i=q(x^i)$ and $b_i=q(x^i u)$. For $i\ge1$ the excess after undo and the shortage on the joint route are
 
 $$

@@ -30,6 +30,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/bell-limit',
         'core/foundations/routing-and-replay',
         'core/foundations/source-and-sampling',
+        'core/foundations/registration-and-growth',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

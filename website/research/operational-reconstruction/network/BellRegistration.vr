@@ -1,0 +1,182 @@
+// A records the entire common input available to memory at a step.
+// Both the source and the memory may branch. A valid record need
+// only be able to move when a matching source step is possible.
+// Every allowed memory move must work for each compatible source.
+//
+// The word runs on the two sources alone. Only the two terminal
+// states require a decision. A common initial record would give some
+// common valid record after every prefix, contradicting that decision.
+public theorem bell_registration(
+    A:Type,X:Type,M:Type,source:fn(A,X,X)->Type,memory:fn(A,M,M)->Type,
+    valid:fn(X,M)->Type,
+    live:fn<a:meta A,i:meta X,j:meta X,t:meta M,F:meta Type>(
+        source(a,i,j),valid(i,t),fn<w:meta M>(memory(a,t,w))->F)->F,
+    update:fn<a:meta A,i:meta X,j:meta X,t:meta M,w:meta M>(
+        source(a,i,j),valid(i,t),memory(a,t,w))->valid(j,w),
+    x:X,y:X,l:X,r:X,
+    run:fn<m:meta fn(X,X)->Type>(m(x,y),
+        fn<a:meta A,i:meta X,j:meta X,u:meta X,v:meta X>(
+            source(a,i,u),source(a,j,v),m(i,j))->m(u,v))->m(l,r),
+    accept:fn(M)->Type,
+    yes:fn<t:meta M>(valid(l,t))->accept(t),
+    no:fn<t:meta M,F:meta Type>(valid(r,t),accept(t))->F,
+    t:M,left:valid(x,t),right:valid(y,t),R:Type):R
+proof = run(
+    |i:X| |j:X| forall use:fn<h:meta M>(valid(i,h),valid(j,h))->R. R,
+    |use:fn<h:meta M>(valid(x,h),valid(y,h))->R| use(t,left,right),
+    |a:A| |i:X| |j:X| |u:X| |v:X| |p:source(a,i,u)| |q:source(a,j,v)|
+    |ih:fn(fn<h:meta M>(valid(i,h),valid(j,h))->R)->R|
+    |use:fn<h:meta M>(valid(u,h),valid(v,h))->R|
+        ih(|h:M| |first:valid(i,h)| |second:valid(j,h)|
+            live(a,i,u,h,R,p,first,|w:M| |hop:memory(a,h,w)|
+                use(w,update(a,i,u,h,w,p,first,hop),update(a,j,v,h,w,q,second,hop)))),
+    |h:M| |first:valid(l,h)| |second:valid(r,h)| no(h,R,second,yes(h,first)));
+
+// T is a ledger of names. At step i append the disjoint set B(i),
+// possibly empty, to T(i). combine is the sum recursor with both
+// computation rules. split is elimination on a pair of sum elements.
+// These rules concern names alone and make no mention of records X.
+//
+// same(i,u,v) means the two records cannot be told apart. Reflexivity
+// and symmetry suffice. The carry preserves old distinctions.
+// Every new batch has distinct records, separate from the carried
+// ones. Construct an encoder of the entire ledger into distinguishable
+// records at any depth n.
+// The sizes and the record types may vary at every step.
+public theorem bell_clock_embedding(
+    N:Type,z:N,s:fn(N)->N,
+    ind:fn<m:meta fn(N)->Type(1),i:meta N>(m(z),fn<j:meta N>(m(j))->m(s(j)))->m(i),
+    T:fn(N)->Type,B:fn(N)->Type,
+    old:fn<i:meta N>(T(i))->T(s(i)),tag:fn<i:meta N>(B(i))->T(s(i)),
+    combine:fn<i:meta N,Y:meta Type,g:meta fn(T(i))->Y,h:meta fn(B(i))->Y,F:meta Type>(
+        fn<e:meta fn(T(s(i)))->Y>(
+            fn<x:meta T(i),p:meta fn(Y)->Type>(p(e(old(i,x))))->p(g(x)),
+            fn<b:meta B(i),p:meta fn(Y)->Type>(p(e(tag(i,b))))->p(h(b)))->F)->F,
+    split:fn<i:meta N,q:meta fn(T(s(i)),T(s(i)))->Type,r:meta fn(T(s(i)),T(s(i)))->Type>(
+        fn<x:meta T(i),y:meta T(i)>(q(old(i,x),old(i,y)))->r(old(i,x),old(i,y)),
+        fn<x:meta T(i),b:meta B(i)>(q(old(i,x),tag(i,b)))->r(old(i,x),tag(i,b)),
+        fn<b:meta B(i),x:meta T(i)>(q(tag(i,b),old(i,x)))->r(tag(i,b),old(i,x)),
+        fn<a:meta B(i),b:meta B(i)>(q(tag(i,a),tag(i,b)))->r(tag(i,a),tag(i,b)))->
+        fn<u:meta T(s(i)),v:meta T(s(i))>(q(u,v))->r(u,v),
+    X:fn(N)->Type,same:fn<i:meta N>(X(i),X(i))->Type,
+    refl:fn<i:meta N,u:meta X(i),v:meta X(i)>(Path<X(i)>(u,v))->same(i,u,v),
+    sym:fn<i:meta N,u:meta X(i),v:meta X(i)>(same(i,u,v))->same(i,v,u),
+    start:fn(T(z))->X(z),
+    initial:fn<x:meta T(z),y:meta T(z),p:meta fn(T(z))->Type>(
+        same(z,start(x),start(y)),p(x))->p(y),
+    carry:fn<i:meta N>(X(i))->X(s(i)),birth:fn<i:meta N>(B(i))->X(s(i)),
+    reflect:fn<i:meta N,u:meta X(i),v:meta X(i)>(
+        same(s(i),carry(i,u),carry(i,v)))->same(i,u,v),
+    disjoint:fn<i:meta N,u:meta X(i),b:meta B(i),F:meta Type>(
+        same(s(i),carry(i,u),birth(i,b)))->F,
+    distinct:fn<i:meta N,a:meta B(i),b:meta B(i),p:meta fn(B(i))->Type>(
+        same(s(i),birth(i,a),birth(i,b)),p(a))->p(b),
+    n:N,R:Type,
+    use:fn<e:meta fn(T(n))->X(n)>(
+        fn<x:meta T(n),y:meta T(n),p:meta fn(T(n))->Type>(
+            same(n,e(x),e(y)),p(x))->p(y),
+        fn<x:meta T(n),y:meta T(n)>(Path<X(n)>(e(x),e(y)))->Path<T(n)>(x,y))->R):R
+proof = ind(
+    |i:N| forall k:fn<e:meta fn(T(i))->X(i)>(
+        fn<x:meta T(i),y:meta T(i),p:meta fn(T(i))->Type>(
+            same(i,e(x),e(y)),p(x))->p(y))->R. R,
+    n,
+    |k:fn<e:meta fn(T(z))->X(z)>(
+        fn<x:meta T(z),y:meta T(z),p:meta fn(T(z))->Type>(
+            same(z,e(x),e(y)),p(x))->p(y))->R| k(start,initial),
+    |i:N|
+    |ih:fn(fn<e:meta fn(T(i))->X(i)>(
+        fn<x:meta T(i),y:meta T(i),p:meta fn(T(i))->Type>(
+            same(i,e(x),e(y)),p(x))->p(y))->R)->R|
+    |k:fn<e:meta fn(T(s(i)))->X(s(i))>(
+        fn<x:meta T(s(i)),y:meta T(s(i)),p:meta fn(T(s(i)))->Type>(
+            same(s(i),e(x),e(y)),p(x))->p(y))->R|
+    ih(|g:fn(T(i))->X(i)|
+       |prior:fn<x:meta T(i),y:meta T(i),p:meta fn(T(i))->Type>(
+            same(i,g(x),g(y)),p(x))->p(y)|
+       combine(i,X(s(i)),|x:T(i)| carry(i,g(x)),birth(i),R,
+        |e:fn(T(s(i)))->X(s(i))|
+        |past:fn<x:meta T(i),p:meta fn(X(s(i)))->Type>(p(e(old(i,x))))->p(carry(i,g(x)))|
+        |now:fn<b:meta B(i),p:meta fn(X(s(i)))->Type>(p(e(tag(i,b))))->p(birth(i,b))|
+        k(e,|u:T(s(i))| |v:T(s(i))| |p:fn(T(s(i)))->Type|
+            split(i,|x:T(s(i))| |y:T(s(i))| same(s(i),e(x),e(y)),
+                |x:T(s(i))| |y:T(s(i))| forall h:p(x). p(y),
+                |x:T(i)| |y:T(i)| |eq:same(s(i),e(old(i,x)),e(old(i,y)))|
+                    prior(x,y,|t:T(i)| p(old(i,t)),reflect(i,g(x),g(y),
+                        past(x,|w:X(s(i))| same(s(i),w,carry(i,g(y))),
+                        past(y,|w:X(s(i))| same(s(i),e(old(i,x)),w),eq)))),
+                |x:T(i)| |b:B(i)| |eq:same(s(i),e(old(i,x)),e(tag(i,b)))| |h:p(old(i,x))|
+                    disjoint(i,g(x),b,p(tag(i,b)),
+                        past(x,|w:X(s(i))| same(s(i),w,birth(i,b)),
+                        now(b,|w:X(s(i))| same(s(i),e(old(i,x)),w),eq))),
+                |b:B(i)| |x:T(i)| |eq:same(s(i),e(tag(i,b)),e(old(i,x)))| |h:p(tag(i,b))|
+                    disjoint(i,g(x),b,p(old(i,x)),
+                        past(x,|w:X(s(i))| same(s(i),w,birth(i,b)),
+                        now(b,|w:X(s(i))| same(s(i),e(old(i,x)),w),
+                        sym(s(i),e(tag(i,b)),e(old(i,x)),eq)))),
+                |a:B(i)| |b:B(i)| |eq:same(s(i),e(tag(i,a)),e(tag(i,b)))|
+                    distinct(i,a,b,|t:B(i)| p(tag(i,t)),
+                        now(a,|w:X(s(i))| same(s(i),w,birth(i,b)),
+                        now(b,|w:X(s(i))| same(s(i),e(tag(i,a)),w),eq))),
+                u,v)))),
+    |e:fn(T(n))->X(n)|
+    |separate:fn<x:meta T(n),y:meta T(n),p:meta fn(T(n))->Type>(
+        same(n,e(x),e(y)),p(x))->p(y)|
+        use(e,separate,|x:T(n)| |y:T(n)| |eq:Path<X(n)>(e(x),e(y))|
+            separate(x,y,|t:T(n)| x==t,refl(n,e(x),e(y),eq),@builtin_refl(x))));
+
+// On a trace X indexes starts closed under next. short and long
+// compare blocks of length n and n+1. Only the two projections of a
+// long match are needed. choose branches on matching the initial
+// short block. Every start outside that class has a predecessor.
+//
+// The initial block occurs after an anchor and after each of B
+// distinct alternative first readings. Use the anchor to extend the
+// entire initial class, and the predecessor elsewhere. Removing the
+// first reading recovers the old class. No alternative can be used
+// by the extension, even if the same first reading occurs elsewhere.
+// This supplies the three local growth hypotheses of bell_clock_embedding.
+public theorem bell_echo_layer(
+    X:Type,B:Type,D:Type,short:fn(X,X)->Type,long:fn(X,X)->Type,
+    next:fn(X)->X,head:fn(X)->D,
+    sym:fn<i:meta X,j:meta X>(short(i,j))->short(j,i),
+    trans:fn<i:meta X,j:meta X,k:meta X>(short(i,j),short(j,k))->short(i,k),
+    suffix:fn<i:meta X,j:meta X>(long(i,j))->short(next(i),next(j)),
+    leading:fn<i:meta X,j:meta X,p:meta fn(D)->Type>(long(i,j),p(head(i)))->p(head(j)),
+    origin:X,prev:fn(X)->X,
+    before:fn<i:meta X>(fn<F:meta Type>(short(i,origin))->F)->short(next(prev(i)),i),
+    choose:fn(X,X,X)->X,
+    cases:fn<i:meta X,y:meta X,z:meta X,p:meta fn(X)->Type>(
+        fn(short(i,origin))->p(y),fn(fn<F:meta Type>(short(i,origin))->F)->p(z))->p(choose(i,y,z)),
+    anchor:X,seen:short(next(anchor),origin),branch:fn(B)->X,
+    echo:fn<b:meta B,t:meta X>(Path<X>(branch(b),t))->short(next(t),origin),
+    base:fn(D)->Type,home:base(head(anchor)),
+    apart:fn<b:meta B,F:meta Type>(base(head(branch(b))))->F,
+    unique:fn<a:meta B,b:meta B,p:meta fn(B)->Type>(
+        fn<q:meta fn(D)->Type>(q(head(branch(a))))->q(head(branch(b))),p(a))->p(b),
+    R:Type,use:fn<carry:meta fn(X)->X>(
+        fn<i:meta X,j:meta X>(long(carry(i),carry(j)))->short(i,j),
+        fn<i:meta X,b:meta B,F:meta Type>(long(carry(i),branch(b)))->F,
+        fn<a:meta B,b:meta B,p:meta fn(B)->Type>(long(branch(a),branch(b)),p(a))->p(b))->R):R
+proof = (|recover:fn<i:meta X,t:meta X>(short(next(choose(i,anchor,prev(i))),t))->short(i,t)|
+    use(|i:X| choose(i,anchor,prev(i)),
+        |i:X| |j:X| |eq:long(choose(i,anchor,prev(i)),choose(j,anchor,prev(j)))|
+            recover(i,j,sym(j,next(choose(i,anchor,prev(i))),
+                recover(j,next(choose(i,anchor,prev(i))),
+                    sym(next(choose(i,anchor,prev(i))),next(choose(j,anchor,prev(j))),
+                        suffix(choose(i,anchor,prev(i)),choose(j,anchor,prev(j)),eq))))),
+        |i:X| |b:B| |out:Type|
+            cases(i,anchor,prev(i),|x:X| forall eq:long(x,branch(b)). out,
+                |hit:short(i,origin)| |eq:long(anchor,branch(b))|
+                    apart(b,out,leading(anchor,branch(b),base,eq,home)),
+                |miss:fn<G:meta Type>(short(i,origin))->G| |eq:long(prev(i),branch(b))|
+                    miss(out,trans(i,next(prev(i)),origin,sym(next(prev(i)),i,before(i,miss)),
+                        trans(next(prev(i)),next(branch(b)),origin,suffix(prev(i),branch(b),eq),
+                            echo(b,branch(b),@builtin_refl(branch(b))))))),
+        |a:B| |b:B| |p:fn(B)->Type| |eq:long(branch(a),branch(b))|
+            unique(a,b,p,|q:fn(D)->Type| leading(branch(a),branch(b),q,eq))))(
+    |i:X| |t:X| cases(i,anchor,prev(i),|x:X| forall h:short(next(x),t). short(i,t),
+        |hit:short(i,origin)| |h:short(next(anchor),t)|
+            trans(i,origin,t,hit,trans(origin,next(anchor),t,sym(next(anchor),origin,seen),h)),
+        |miss:fn<G:meta Type>(short(i,origin))->G| |h:short(next(prev(i)),t)|
+            trans(i,next(prev(i)),t,sym(next(prev(i)),i,before(i,miss)),h)));

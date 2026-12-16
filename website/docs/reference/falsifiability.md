@@ -19,6 +19,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Did the original record survive? {#registration}
+
+[P] Before the [registration test](../core/foundations/registration-and-growth#finite), specify the commands and probes, register boundary, available inputs and a justified upper bound $H$ on observable classes. Prepare two states distinguished by at least one probe.
+
+1. Register. Under a common continuation request the answers that separated the preparations. Exclude access to the original sample, external clock phase, trial number and any delay chosen with prior knowledge of the answer. Include such a channel in the register if present.
+2. For one probe collect its first $H$ answers under repeated registration. Look for a repeat of the whole segment at delays from 1 through $H$ ticks. Check each preparation and each distinguishing probe. No repeat within this deadline refutes the joint hypothesis of closed finite dynamics and preservation. With unknown capacity a successful repeat alone is inconclusive.
+3. To test [growth](../core/foundations/registration-and-growth#support), identify occurrences and physical message tags in advance. Execute all 8 retention masks on three occurrences with the same surrounding context. Track the identities of disappearing, newly created and merged messages. Under fixed dependence on required occurrences alone no populated message can require all three. Totals without identity tracking cannot establish this premise.
+
+[T] After two beginnings merge, observing both repeats at length $n$ requires at least $n+1$ distinct windows on their common continuation. If the repeat starts are at most $B$, count windows starting at 0 through $B$ on an uninterrupted record of $B+n$ readings.
+
 ## Message or tick? {#sampling}
 
 [P] Before the [sampling test](../core/foundations/source-and-sampling#experiment), fix the tags, distinction rule, register capacity, program and undo, run lengths, launch sequence and stopping rule for a window. Log report entries, dwell times and every tick separately, including blanks, repetitions and filtered ticks. If two consecutive entries into the same tag are physically indistinguishable, the frames alone cannot recover the entry count.

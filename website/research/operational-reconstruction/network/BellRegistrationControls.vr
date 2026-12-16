@@ -1,0 +1,35 @@
+// The registration is blank for either preparation. A later sample
+// can reveal the bit precisely because the two inputs then differ.
+fn blank(x:Bool)->Bool { false }
+fn sample(t:Bool,a:Bool)->Bool { t!=a }
+
+fn bell_private_input(x:Bool,a:Bool)->Bool
+    ensures result
+{
+    let y = !x;
+    let t = blank(x);
+    let w = blank(y);
+    (t==w) && (sample(t,a)==sample(w,a)) &&
+    (sample(t,x)==x) && (sample(w,y)==y) && (sample(t,x)!=sample(w,y))
+}
+
+// The new mark is always true. Erasing the old pair keeps the
+// mark separate. Permuting the old pair leaves no room for it.
+fn erase(x:Bool)->Bool { false }
+fn permute(x:Bool)->Bool { !x }
+
+fn bell_erased_carry(x:Bool)->Bool
+    ensures result
+{
+    let y = !x;
+    let mark = true;
+    (x!=y) && (erase(x)==erase(y)) && (erase(x)!=mark) && (erase(y)!=mark)
+}
+
+fn bell_reused_birth(x:Bool)->Bool
+    ensures result
+{
+    let y = !x;
+    let mark = true;
+    (permute(x)!=permute(y)) && ((permute(x)==mark) || (permute(y)==mark))
+}

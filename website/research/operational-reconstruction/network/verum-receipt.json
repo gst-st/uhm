@@ -199,6 +199,60 @@
       "mutation_rejected": "ill_typed_source"
     },
     {
+      "name": "bell_registration",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "280c3fb9ab287bd43d8c0e6738129f51611171ee040d2847cbd6339a7a2980d7",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "4b84f67e7592f8c152ad34fd111c1add4093e62ee85886ec4f669693502f96f5",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_clock_embedding",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "280c3fb9ab287bd43d8c0e6738129f51611171ee040d2847cbd6339a7a2980d7",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "1bdd77b71056d18ba0eba357cc6362e25ca2fce74019f497247808c969065161",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_echo_layer",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "280c3fb9ab287bd43d8c0e6738129f51611171ee040d2847cbd6339a7a2980d7",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "0eff86d865e9deffb3b1bf74985316debecb0a02468318045b3158eed105fbdc",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_private_input",
+      "profile": "finite",
+      "cases": 4,
+      "source_sha256": "b30e65f79e83c8900ec2ce1100a93c883e80bf02a1bcce30c83abc01761e105d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "3581d5d9a7c272401d64f8fdeeb5a3fb97b46f714c5b538db8412c89a3bd39a6",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "bell_erased_carry",
+      "profile": "finite",
+      "cases": 2,
+      "source_sha256": "b30e65f79e83c8900ec2ce1100a93c883e80bf02a1bcce30c83abc01761e105d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "99211299a26edc13ddd9fb0a93de0d5d21c87e9e82720329c114e9c0c006df07",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "bell_reused_birth",
+      "profile": "finite",
+      "cases": 2,
+      "source_sha256": "b30e65f79e83c8900ec2ce1100a93c883e80bf02a1bcce30c83abc01761e105d",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "173f03f2abee4cb84ed97a81394c5091b5f9751f64e567d339012a6885a69872",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
       "name": "bell_transient",
       "profile": "finite",
       "cases": 2,
