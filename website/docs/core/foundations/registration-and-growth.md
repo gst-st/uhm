@@ -71,6 +71,8 @@ $$
 
 ## A register that grows by acting {#construction}
 
+A probe can also change access to the next probe. The [selection criterion](./selection-and-inquiry#law) distinguishes a one-time gain from the ability to keep adding distinctions while retaining earlier ones.
+
 [T] Here is one realization for a signed command. Its two one-step readings are arbitrary nonnegative integers $a,b$. Moving away from rest adds an address. On the positive side the new address reports $a$ marks of its own. Each older address contributes $a$ marks directed towards the new one and $b$ in reverse. Moving towards rest removes exactly the contacts incident to the last address. On the negative side the roles of the two palettes exchange. Each step acts on the current list. The resulting counts follow from the construction.
 
 | Quantity | Value |

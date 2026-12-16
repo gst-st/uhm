@@ -19,6 +19,14 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Can a source keep making distinctions? {#inquiry-selection}
+
+[P] Before using the [finite criterion](../core/foundations/selection-and-inquiry#law), freeze the preparations, access to the record, $N$ modes, menus and possible replies. Check on different histories that the same transition has the same retention and split labels. An unlisted observed reply refutes completeness. Absence from a finite sample does not establish impossibility.
+
+1. Freeze a command and rank for each accepted mode, a counter-reply for each live legal command at excluded modes and their removal ranks. Enumerate all possible replies separately. Merging a previously separated pair, leaving the selected region or failing to decrease the waiting rank on a quiet step refutes the proposed controller. On the other side, verify nonincrease of removal rank and strict decrease on a split for each designated reply that retains distinctions.
+2. Test [self-action](../core/foundations/selection-and-inquiry#source) with supplies $0,1,2$ hidden from the controller. Without the link the readings after steps one and four are both $(0,1,1)$. With the link expect $(0,0,0)$ after step one and $(0,1,2)$ after step four. Change only the link. A different response rejects this realization under the stated contact rules.
+3. Separate checking the finite model on every branch from sampling a few inputs. Only the former certifies the model. For the instrument justify why hidden wear, supply and external clocks cannot change the available transitions or their labels.
+
 ## Did the original record survive? {#registration}
 
 [P] Before the [registration test](../core/foundations/registration-and-growth#finite), specify the commands and probes, register boundary, available inputs and a justified upper bound $H$ on observable classes. Prepare two states distinguished by at least one probe.

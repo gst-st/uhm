@@ -1,0 +1,84 @@
+// Two legal commands. Both replies are possible except at Empty.
+// The marks on this control graph are abstract events. A growing
+// register, if required, must be modelled alongside the control.
+type Mode is Ready | Armed | Once | Flat | Empty | Unsafe;
+fn safe(i:Mode)->Bool { match i { Mode.Unsafe=>false,_=>true } }
+fn live(i:Mode)->Bool { match i { Mode.Empty=>false,_=>true } }
+fn inside(i:Mode)->Bool { match i { Mode.Ready=>true,Mode.Armed=>true,_=>false } }
+fn high(i:Mode)->Bool { match i { Mode.Ready=>true,Mode.Once=>true,_=>false } }
+fn advance(i:Mode,a:Bool,d:Bool)->Mode {
+    match i {
+        Mode.Ready=>if a { Mode.Once } else { if d { Mode.Ready } else { Mode.Armed } },
+        Mode.Armed=>if a { Mode.Ready } else { if d { Mode.Empty } else { Mode.Unsafe } },
+        Mode.Once=>if d { Mode.Flat } else { Mode.Once },
+        Mode.Flat=>Mode.Flat,
+        Mode.Empty=>Mode.Empty,
+        Mode.Unsafe=>Mode.Ready
+    }
+}
+fn mark(i:Mode,a:Bool,d:Bool)->Bool {
+    match i { Mode.Ready=>a || d, Mode.Once=>a, Mode.Flat=>false,_=>true }
+}
+
+// From Ready, command false may need an additional step at Armed.
+// All replies must stay inside. Waiting requires a strict drop.
+fn passes(i:Mode,a:Bool,d:Bool)->Bool {
+    let k = advance(i,a,d);
+    !live(i) || (inside(k) && (mark(i,a,d) || (high(i) && !high(k))))
+}
+fn admit(i:Mode,a:Bool)->Bool {
+    safe(i) && live(i) && passes(i,a,false) && passes(i,a,true)
+}
+fn inquiry_policy(i:Mode,a:Bool)->Bool
+    ensures result
+{
+    let expected = match i { Mode.Ready=>!a,Mode.Armed=>a,_=>false };
+    admit(i,a)==expected
+}
+
+// Outside, a single reply suffices. A mark requires a strict drop.
+// The opponent can allow a mark from Once and then stay in Flat.
+fn witness(i:Mode,a:Bool,d:Bool)->Bool {
+    let k = advance(i,a,d);
+    !inside(k) && (high(i) || !high(k)) && (!mark(i,a,d) || (high(i) && !high(k)))
+}
+fn block(i:Mode,a:Bool)->Bool {
+    !safe(i) || !live(i) || witness(i,a,false) || witness(i,a,true)
+}
+fn inquiry_obstacle(i:Mode)->Bool
+    ensures result
+{
+    (block(i,false) && block(i,true))==!inside(i)
+}
+
+// The first command guarantees a mark. One possible reply traps
+// the controller regardless of its next command.
+fn inquiry_once(a:Bool,d:Bool)->Bool
+    ensures result
+{
+    let k = advance(Mode.Once,true,true);
+    mark(Mode.Once,true,d) && live(k) && safe(k) && !mark(k,a,d) && witness(k,a,d)
+}
+
+// If the display merges Ready and Armed, neither common command
+// meets the certificate, though both modes pass when visible.
+fn inquiry_hidden(a:Bool)->Bool
+    ensures result
+{
+    admit(Mode.Ready,false) && admit(Mode.Armed,true) &&
+    !(admit(Mode.Ready,a) && admit(Mode.Armed,a))
+}
+
+// Overwriting the first sensor by the second splits one pair and
+// merges another. The two diagonal representatives stay distinct,
+// yet both answers of the split pair are already represented.
+fn before(x:Bool,y:Bool)->Bool { x }
+fn after(x:Bool,y:Bool)->Bool { y }
+fn inquiry_erasure(x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let split = (before(x,y)==before(x,!y)) && (after(x,y)!=after(x,!y));
+    let merge = (before(x,y)!=before(!x,y)) && (after(x,y)==after(!x,y));
+    let distinct = (before(x,y)!=before(!x,!y)) && (after(x,y)!=after(!x,!y));
+    split && merge && distinct && (after(x,!y)==after(!x,!y))
+}

@@ -1,0 +1,179 @@
+// X is the information available to the controller. D ranges over all
+// possible replies, including hidden alternatives. The same pick(i)
+// must work for every such reply. A legal command must also be live.
+// mark is a predicate on edges, with its meaning supplied separately.
+//
+// Use ordinary natural induction on the requested number of marks,
+// then well-founded induction on the state order lt while waiting for
+// the next one. There is no bound on the rank after a marked edge.
+// stop and turn are the constructors of the all-replies tree, given
+// here as a fold into an arbitrary family m. Each leaf is safe and
+// still in the invariant. The same policy works for every request.
+public theorem inquiry_rank(
+    X:Type,A:Type,D:Type,safe:fn(X)->Type,legal:fn(X,A)->Type,
+    reply:fn(X,A,D)->Type,next:fn(X,A,D)->X,mark:fn(X,A,D)->Type,
+    lt:fn(X,X)->Type,
+    wf:fn<p:meta fn(X)->Type,i:meta X>(
+        fn<j:meta X>(fn<k:meta X>(lt(k,j))->p(k))->p(j))->p(i),
+    inv:fn(X)->Type,pick:fn(X)->A,
+    protect:fn<i:meta X>(inv(i))->safe(i),
+    allow:fn<i:meta X>(inv(i))->legal(i,pick(i)),
+    live:fn<i:meta X,F:meta Type>(inv(i),fn<d:meta D>(reply(i,pick(i),d))->F)->F,
+    keep:fn<i:meta X,d:meta D>(inv(i),reply(i,pick(i),d))->inv(next(i,pick(i),d)),
+    progress:fn<i:meta X,d:meta D,F:meta Type>(inv(i),reply(i,pick(i),d),
+        fn(mark(i,pick(i),d))->F,fn(lt(next(i,pick(i),d),i))->F)->F,
+    N:Type,z:N,s:fn(N)->N,
+    ind:fn<p:meta fn(N)->Type,n:meta N>(p(z),fn<t:meta N>(p(t))->p(s(t)))->p(n),
+    n:N,x:X,start:inv(x),m:fn(N,X)->Type,
+    stop:fn<i:meta X>(inv(i),safe(i))->m(z,i),
+    turn:fn<t:meta N,i:meta X>(safe(i),legal(i,pick(i)),
+        fn<F:meta Type>(fn<d:meta D>(reply(i,pick(i),d))->F)->F,
+        fn<d:meta D,F:meta Type>(reply(i,pick(i),d),
+            fn(mark(i,pick(i),d),m(t,next(i,pick(i),d)))->F,
+            fn(m(s(t),next(i,pick(i),d)))->F)->F)->m(s(t),i)):m(n,x)
+proof = ind(|t:N| forall i:X. forall h:inv(i). m(t,i),n,
+    |i:X| |h:inv(i)| stop(i,h,protect(i,h)),
+    |t:N| |restart:fn<i:meta X>(inv(i))->m(t,i)| |u:X|
+    wf(|j:X| forall h:inv(j). m(s(t),j),u,
+        |i:X| |ih:fn<j:meta X>(lt(j,i),inv(j))->m(s(t),j)| |h:inv(i)|
+        turn(t,i,protect(i,h),allow(i,h),
+            |out:Type| live(i,out,h),
+            |d:D| |out:Type| |r:reply(i,pick(i),d)|
+            |hit:fn(mark(i,pick(i),d),m(t,next(i,pick(i),d)))->out|
+            |wait:fn(m(s(t),next(i,pick(i),d)))->out|
+            progress(i,d,out,h,r,
+                |g:mark(i,pick(i),d)| hit(g,restart(next(i,pick(i),d),keep(i,d,h,r))),
+                |l:lt(next(i,pick(i),d),i)| wait(ih(next(i,pick(i),d),l,keep(i,d,h,r)))))),
+    x,start);
+
+// Dual certificate. From a safe state in the barrier, for each legal
+// live command the opponent has one reply staying in the barrier,
+// weakly descending, and strictly descending if marked. A strict drop
+// followed backwards by any weak comparison is still strict.
+//
+// again is a candidate strategy presented one round at a time. A node
+// chooses an action, covers every reply and either finishes on a mark
+// back in the restart set or continues in the tree. The action can
+// vary across nodes. Follow the opponent inside this fold. At a finish
+// invoke the outer induction at the strictly smaller restart state.
+public theorem inquiry_barrier(
+    X:Type,A:Type,D:Type,safe:fn(X)->Type,legal:fn(X,A)->Type,
+    reply:fn(X,A,D)->Type,next:fn(X,A,D)->X,mark:fn(X,A,D)->Type,
+    lt:fn(X,X)->Type,
+    wf:fn<p:meta fn(X)->Type,i:meta X>(
+        fn<j:meta X>(fn<k:meta X>(lt(k,j))->p(k))->p(j))->p(i),
+    le:fn(X,X)->Type,
+    refl:fn<i:meta X,j:meta X>(Path<X>(i,j))->le(i,j),
+    chain:fn<i:meta X,j:meta X,k:meta X>(le(i,j),le(j,k))->le(i,k),
+    strict:fn<i:meta X,j:meta X,k:meta X>(lt(i,j),le(j,k))->lt(i,k),
+    bad:fn(X)->Type,
+    counter:fn<i:meta X,a:meta A,T:meta Type>(bad(i),safe(i),legal(i,a),
+        fn<F:meta Type>(fn<d:meta D>(reply(i,a,d))->F)->F,
+        fn<d:meta D>(reply(i,a,d),bad(next(i,a,d)),le(next(i,a,d),i),
+            fn(mark(i,a,d))->lt(next(i,a,d),i))->T)->T,
+    inv:fn(X)->Type,
+    again:fn<u:meta X,m:meta fn(X)->Type>(inv(u),
+        fn<i:meta X,a:meta A>(safe(i),legal(i,a),
+            fn<F:meta Type>(fn<d:meta D>(reply(i,a,d))->F)->F,
+            fn<d:meta D,F:meta Type>(reply(i,a,d),
+                fn(mark(i,a,d),inv(next(i,a,d)))->F,
+                fn(m(next(i,a,d)))->F)->F)->m(i))->m(u),
+    x:X,barrier:bad(x),start:inv(x),R:Type):R
+proof = wf(|u:X| forall b:bad(u). forall h:inv(u). R,x,
+    |u:X| |ih:fn<j:meta X>(lt(j,u),bad(j),inv(j))->R| |b:bad(u)| |h:inv(u)|
+    again(u,|i:X| forall k:bad(i). forall t:le(i,u). R,h,
+        |i:X| |a:A| |ok:safe(i)| |can:legal(i,a)|
+        |live:fn<F:meta Type>(fn<d:meta D>(reply(i,a,d))->F)->F|
+        |all:fn<d:meta D,F:meta Type>(reply(i,a,d),
+            fn(mark(i,a,d),inv(next(i,a,d)))->F,
+            fn(fn(bad(next(i,a,d)),le(next(i,a,d),u))->R)->F)->F|
+        |k:bad(i)| |t:le(i,u)|
+        counter(i,a,R,k,ok,can,live,
+            |d:D| |r:reply(i,a,d)| |c:bad(next(i,a,d))| |w:le(next(i,a,d),i)|
+            |fall:fn(mark(i,a,d))->lt(next(i,a,d),i)|
+            all(d,R,r,
+                |g:mark(i,a,d)| |v:inv(next(i,a,d))|
+                    ih(next(i,a,d),strict(next(i,a,d),i,u,fall(g),t),c,v),
+                |more:fn(bad(next(i,a,d)),le(next(i,a,d),u))->R|
+                    more(c,chain(next(i,a,d),i,u,w,t)))),
+        b,refl(u,u,@builtin_refl(u))),
+    barrier,start);
+
+// Interpret a mark by an actual split of two previously tied
+// preparations p,q. Agreement after an edge must imply agreement of
+// the prior record and of the reading on that edge. No converse is
+// required. Take any further reply path, possibly empty.
+//
+// At the endpoint all old distinctions remain, p,q cannot witness
+// another fresh split, and the previous tie relation cannot return.
+// Thus a finite cycle of control modes carrying marks needs a separate
+// growing record if its marks are to have this persistent meaning.
+public theorem inquiry_split(
+    X:Type,A:Type,D:Type,U:Type,B:Type,reply:fn(X,A,D)->Type,next:fn(X,A,D)->X,
+    tie:fn(X,U,U)->Type,read:fn(X,A,D,U)->B,
+    prior:fn<i:meta X,a:meta A,d:meta D,u:meta U,v:meta U>(
+        reply(i,a,d),tie(next(i,a,d),u,v))->tie(i,u,v),
+    sample:fn<i:meta X,a:meta A,d:meta D,u:meta U,v:meta U>(
+        reply(i,a,d),tie(next(i,a,d),u,v))->Path<B>(read(i,a,d,u),read(i,a,d,v)),
+    x:X,a:A,d:D,first:reply(x,a,d),p:U,q:U,old:tie(x,p,q),
+    apart:fn<F:meta Type>(Path<B>(read(x,a,d,p),read(x,a,d,q)))->F,
+    y:X,
+    path:fn<m:meta fn(X)->Type>(m(y),
+        fn<i:meta X,b:meta A,c:meta D>(reply(i,b,c),m(next(i,b,c)))->m(i))->m(next(x,a,d)),
+    R:Type,use:fn(
+        fn<u:meta U,v:meta U>(tie(y,u,v))->tie(x,u,v),
+        fn<F:meta Type>(tie(y,p,q))->F,
+        fn<F:meta Type>(fn<u:meta U,v:meta U>(tie(x,u,v))->tie(y,u,v))->F)->R):R
+proof = (|back:fn<u:meta U,v:meta U>(tie(y,u,v))->tie(next(x,a,d),u,v)|
+    (|lost:fn<F:meta Type>(tie(y,p,q))->F|
+        use(|u:U| |v:U| |h:tie(y,u,v)| prior(x,a,d,u,v,first,back(u,v,h)),
+            lost,
+            |out:Type| |restore:fn<u:meta U,v:meta U>(tie(x,u,v))->tie(y,u,v)|
+                lost(out,restore(p,q,old))))(
+        |out:Type| |h:tie(y,p,q)| apart(out,sample(x,a,d,p,q,first,back(p,q,h)))))(
+    |u:U| |v:U| |h:tie(y,u,v)|
+        path(|i:X| tie(i,u,v),h,
+            |i:X| |b:A| |c:D| |r:reply(i,b,c)| |k:tie(next(i,b,c),u,v)|
+                prior(i,b,c,u,v,r,k)));
+
+// A retained split gives an extra distinguishable representative.
+// C and D are the old and new codes. I indexes any family of
+// preparations with pairwise distinct old codes. Only membership
+// of the new code of x in the updated family has to be decidable.
+// If both new codes were represented, the old tie would force the
+// same index for both. The search has no premise about y.
+public theorem inquiry_extend(
+    U:Type,C:Type,D:Type,I:Type,before:fn(U)->C,after:fn(U)->D,rep:fn(I)->U,
+    keep:fn<a:meta U,b:meta U,p:meta fn(C)->Type>(
+        fn<q:meta fn(D)->Type>(q(after(a)))->q(after(b)),p(before(a)))->p(before(b)),
+    distinct:fn<i:meta I,j:meta I,p:meta fn(I)->Type>(
+        fn<q:meta fn(C)->Type>(q(before(rep(i))))->q(before(rep(j))),p(i))->p(j),
+    x:U,y:U,tied:fn<p:meta fn(C)->Type>(p(before(x)))->p(before(y)),
+    split:fn<F:meta Type>(fn<p:meta fn(D)->Type>(p(after(x)))->p(after(y)))->F,
+    search:fn<F:meta Type>(
+        fn<i:meta I>(fn<p:meta fn(D)->Type>(p(after(x)))->p(after(rep(i))))->F,
+        fn(fn<i:meta I,T:meta Type>(fn<p:meta fn(D)->Type>(p(after(x)))->p(after(rep(i))))->T)->F)->F,
+    R:Type,use:fn(
+        fn<i:meta I,j:meta I,p:meta fn(I)->Type>(
+            fn<q:meta fn(D)->Type>(q(after(rep(i))))->q(after(rep(j))),p(i))->p(j),
+        fn<F:meta Type>(
+            fn(fn<i:meta I,T:meta Type>(fn<p:meta fn(D)->Type>(p(after(x)))->p(after(rep(i))))->T)->F,
+            fn(fn<i:meta I,T:meta Type>(fn<p:meta fn(D)->Type>(p(after(y)))->p(after(rep(i))))->T)->F)->F)->R):R
+proof = use(
+    |i:I| |j:I| |p:fn(I)->Type|
+    |eq:fn<q:meta fn(D)->Type>(q(after(rep(i))))->q(after(rep(j)))|
+        distinct(i,j,p,|q:fn(C)->Type| keep(rep(i),rep(j),q,eq)),
+    |out:Type|
+    |freeX:fn(fn<i:meta I,T:meta Type>(fn<p:meta fn(D)->Type>(p(after(x)))->p(after(rep(i))))->T)->out|
+    |freeY:fn(fn<i:meta I,T:meta Type>(fn<p:meta fn(D)->Type>(p(after(y)))->p(after(rep(i))))->T)->out|
+    search(out,|i:I| |hitX:fn<p:meta fn(D)->Type>(p(after(x)))->p(after(rep(i)))|
+        freeY(|j:I| |ans:Type| |hitY:fn<p:meta fn(D)->Type>(p(after(y)))->p(after(rep(j)))|
+        split(ans,|p:fn(D)->Type| |h:p(after(x))|
+            hitY(|v:D| forall k:p(v). p(after(y)),|k:p(after(y))| k)(
+            distinct(i,j,|l:I| p(after(rep(l))),
+                |q:fn(C)->Type| |k:q(before(rep(i)))|
+                    keep(y,rep(j),q,hitY,tied(q,
+                        keep(x,rep(i),|v:C| forall w:q(v). q(before(x)),hitX,
+                            |w:q(before(x))| w)(k))),
+                hitX(p,h))))),
+        freeX));
