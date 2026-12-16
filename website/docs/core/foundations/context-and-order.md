@@ -7,6 +7,8 @@ Two commands give different results when their order changes. Can those commands
 
 **[T] There is an exact boundary for a finite Actica sector.** Two return experiments identify a closed system of eight actions. If a common next step preserves every undirected link, every pair with detectable order dependence generates such a system. The remaining degrees of freedom can be separated. Their presence can be tested independently.
 
+[Memory for order](./order-and-memory) derives step preservation from a condition on compression and detects it from the distribution of doubles.
+
 ## Two experiments before geometry {#pair-test}
 
 [P] Take a [closed sector](./sign-and-reciprocity#source) with an idle command $e$, consistent composition and distinguishability of commands at each preparation. Comparisons include every admissible future substitution. These properties require checks beyond the 13 Actica axioms. As in function composition, the first command executed in $ab$ is $b$.

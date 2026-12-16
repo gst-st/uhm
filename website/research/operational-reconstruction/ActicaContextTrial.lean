@@ -1,6 +1,7 @@
 import ActicaPolarity
 import ActicaSelectionTest
 import ActicaExperiment
+import ActicaBasis
 set_option autoImplicit false
 
 /-! Test the sector by actual evaluations. Endpoints are compared by
@@ -111,4 +112,65 @@ theorem chartWords {a b : A} (C : Chart (arena B sat c faith chains e silent) a 
 #print axioms returnIff
 #print axioms probeIff
 #print axioms chartWords
+
+/-- Label the output of two actual executions by the single command
+that reaches it on this same preparation. No mixed products are read. -/
+def Matched (x : A) (label : A → A) :=
+  ∀ t, R (play B [t,t] (B.rep x)) (play B [label t] (B.rep x))
+
+include sat c faith chains e silent in
+theorem matchedIff (x : A) (label : A → A) :
+    Matched B x label ↔ label = fun t => B.op t t := by
+  let G := arena B sat c faith chains e silent
+  have step (t : A) : R (play B [t,t] (B.rep x)) (B.rep (G.mul (G.mul t t) x)) := by
+    rw [G.assoc]
+    exact evaluation B sat c faith chains e silent _ _
+  have iffAt (t : A) :
+      R (play B [t,t] (B.rep x)) (play B [label t] (B.rep x)) ↔ G.mul t t = label t := by
+    rw [compare B (step t) (evaluation B sat c faith chains e silent [label t] x)]
+    exact ⟨G.sameRight,fun h => congrArg (fun a => G.mul a x) h⟩
+  exact ⟨fun h => funext fun t => ((iffAt t).mp (h t)).symm,
+    fun h t => (iffAt t).mpr (congrFun h t).symm⟩
+
+theorem matchedInventory (x : A) (label : A → A) (ok : Matched B x label) :
+    let G := arena B sat c faith chains e silent
+    inventoryFrom c.states e label = true ↔
+      (∃ a b, ¬ R (play B [b,a] (B.rep x)) (play B [a,b] (B.rep x))) ∧ Essential G := by
+  let G := arena B sat c faith chains e silent
+  have pair (a b : A) : R (play B [b,a] (B.rep x)) (B.rep (G.mul (G.mul a b) x)) := by
+    rw [G.assoc]
+    exact evaluation B sat c faith chains e silent [b,a] x
+  rw [(matchedIff B sat c faith chains e silent x label).mp ok]
+  change inventory G = true ↔ _
+  rw [resolution]
+  apply and_congr_left'
+  apply exists_congr
+  intro a
+  apply exists_congr
+  intro b
+  rw [compare B (pair a b) (pair b a)]
+  exact not_congr ⟨fun h => congrArg (fun t => G.mul t x) h,G.sameRight⟩
+
+include sat faith chains silent in
+theorem measuredRate (x : A) (label : A → A) (ok : Matched B x label) :
+    (Carries B ∧ ∃ a b, B.op a b ≠ B.op b a) ↔
+      (∀ i j, label i ≠ e → label j ≠ e → label i = label j) ∧
+      4 * (c.states.countP fun t => decide (label t = e)) ≤ c.states.length := by
+  rw [(matchedIff B sat c faith chains e silent x label).mp ok]
+  rw [transportIff B sat c faith chains e silent]
+  exact optimalIff (G := arena B sat c faith chains e silent) c.once
+
+include sat faith chains silent in
+theorem measuredPeak (x : A) (label : A → A) (ok : Matched B x label) :
+    (Carries B ∧ ∃ a b, B.op a b ≠ B.op b a) ↔
+      ∃ j, j ≠ e ∧ 4 * (c.states.countP fun t => decide (label t = j)) =
+        3 * c.states.length := by
+  rw [(matchedIff B sat c faith chains e silent x label).mp ok]
+  rw [transportIff B sat c faith chains e silent]
+  exact peakIff (G := arena B sat c faith chains e silent) c.once
+
+#print axioms measuredPeak
+#print axioms matchedIff
+#print axioms matchedInventory
+#print axioms measuredRate
 end UHM.ActicaContextTrial

@@ -16,6 +16,8 @@ An experiment begins with a preparation, an intervention and a recorded outcome.
 
 [Shared three-dimensional geometry](../core/foundations/selection-and-observers#five) follows under the deflection laws and agreement on five tests. With the same commands, observers can distinguish exactly the same states and disagree on distances.
 
+[Memory for order](../core/foundations/order-and-memory) can be studied without reading a sign. In a finite regular sector at most ¾ of all doubled commands can reach one and the same noninitial outcome. Attaining the bound implies both detectable order and preservation of steps between preparations. If only 2 commands then return to the start, every stable compression erases every order effect.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

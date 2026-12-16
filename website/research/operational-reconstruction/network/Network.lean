@@ -81,6 +81,17 @@ import ActicaCriterion
 import ActicaTriangle
 import ActicaSearch
 import ActicaSeparation
+import ActicaDiagonal
+import ActicaInventory
+import ActicaQuartet
+import ActicaFrequency
+import ActicaCycles
+import ActicaErasure
+import ActicaCover
+import ActicaRigidity
+import ActicaResolution
+import ActicaBasis
+import ActicaResolutionCases
 import WordControls
 import ResponseLocality
 import ActionMeter

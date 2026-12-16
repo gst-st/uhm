@@ -177,3 +177,63 @@ proof = (|groupLeft:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
             groupLeft(b,b,b,p,square(|w:X| p(mul(b,w)),h)))))(
     |i:X| |j:X| |k:X| |p:fn(X)->Type|
     assoc(i,j,k,|w:X| forall u:p(w). p(mul(mul(i,j),k)),|u:p(mul(mul(i,j),k))| u));
+
+// A collision with the idle state is propagated by future actions.
+// d is obtained by appending t any number of times, including zero.
+public theorem sign_orbit(
+    X:Type,mul:fn(X,X)->X,e:X,rel:fn(X,X)->Type,
+    right:fn<x:meta X,p:meta fn(X)->Type>(p(mul(x,e)))->p(x),
+    trans:fn<x:meta X,y:meta X,z:meta X>(rel(x,y),rel(y,z))->rel(x,z),
+    stable:fn<c:meta X,i:meta X,j:meta X>(rel(i,j))->rel(mul(c,i),mul(c,j)),
+    t:X,d:X,collision:rel(e,t),idle:rel(e,e),
+    orbit:fn<p:meta fn(X)->Type>(p(e),fn<u:meta X>(p(u))->p(mul(u,t)))->p(d),
+    y:X):rel(y,mul(y,d))
+proof = right(y,|z:X| rel(z,mul(y,d)),stable(y,e,d,
+    orbit(|u:X| rel(e,u),idle,
+        |u:X| |link:rel(e,u)| trans(e,u,mul(u,t),link,
+            right(u,|z:X| rel(z,mul(u,t)),stable(u,e,t,collision))))));
+
+// On a right-cancellative semigroup, equal squares imply a return.
+public theorem sign_double(
+    X:Type,mul:fn(X,X)->X,
+    assoc:fn<x:meta X,y:meta X,z:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(x,y),z)))->p(mul(x,mul(y,z))),
+    cancelR:fn<u:meta X,v:meta X,t:meta X>(
+        fn<p:meta fn(X)->Type>(p(mul(u,t)))->p(mul(v,t)))->
+        fn<p:meta fn(X)->Type>(p(u))->p(v),
+    a:X,x:X,
+    repeated:fn<p:meta fn(X)->Type>(p(mul(mul(a,x),mul(a,x))))->p(mul(x,x))):
+    mul(mul(a,x),a)==x
+proof = cancelR(mul(mul(a,x),a),x,x,
+    |p:fn(X)->Type| |h:p(mul(mul(mul(a,x),a),x))|
+    repeated(p,assoc(mul(a,x),a,x,p,h)),
+    |w:X| mul(mul(a,x),a)==w,@builtin_refl(mul(mul(a,x),a)));
+
+// For q=(ab)x we have q(ab)=x and q(ba)=a(bxb)a=axa=x.
+// Left cancellation gives ab=ba. No commutativity premise occurs.
+public theorem sign_quartet(
+    X:Type,mul:fn(X,X)->X,
+    assoc:fn<x:meta X,y:meta X,z:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(x,y),z)))->p(mul(x,mul(y,z))),
+    cancelL:fn<u:meta X,v:meta X,t:meta X>(
+        fn<p:meta fn(X)->Type>(p(mul(t,u)))->p(mul(t,v)))->
+        fn<p:meta fn(X)->Type>(p(u))->p(v),
+    a:X,b:X,x:X,
+    axa:fn<p:meta fn(X)->Type>(p(mul(mul(a,x),a)))->p(x),
+    bxb:fn<p:meta fn(X)->Type>(p(mul(mul(b,x),b)))->p(x),
+    joint:fn<p:meta fn(X)->Type>(p(mul(mul(mul(a,b),x),mul(a,b))))->p(x)):
+    mul(a,b)==mul(b,a)
+proof = (|q:X|
+    |same:fn<p:meta fn(X)->Type>(p(mul(q,mul(a,b))))->p(x)|
+    |other:fn<p:meta fn(X)->Type>(p(mul(q,mul(b,a))))->p(x)|
+    cancelL(mul(a,b),mul(b,a),q,|p:fn(X)->Type| |h:p(mul(q,mul(a,b)))|
+        other(|w:X| forall k:p(w). p(mul(q,mul(b,a))),|k:p(mul(q,mul(b,a)))| k)(
+            same(p,h)),|w:X| mul(a,b)==w,@builtin_refl(mul(a,b))))(
+    mul(mul(a,b),x),joint,
+    |p:fn(X)->Type| |h:p(mul(mul(mul(a,b),x),mul(b,a)))|
+    axa(p,bxb(|w:X| p(mul(mul(a,w),a)),
+        assoc(a,mul(b,x),b,|w:X| p(mul(w,a)),
+        assoc(a,b,x,|w:X| p(mul(mul(w,b),a)),
+        assoc(mul(mul(a,b),x),b,a,
+            |w:X| forall k:p(w). p(mul(mul(mul(mul(a,b),x),b),a)),
+            |k:p(mul(mul(mul(mul(a,b),x),b),a))| k)(h))))));

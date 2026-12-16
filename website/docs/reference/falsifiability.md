@@ -13,6 +13,13 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## What repeating a command predicts {#order-memory}
+
+1. Fix the sector, comparison under later substitutions, idle command, list of effective commands and coverage test. Check the premises of the [repeat experiment](../core/foundations/order-and-memory#trial) separately. Freeze the decision rule, replication, tolerances and grounds for an inconclusive result.
+2. On one preparation match single and doubled outcomes. Withhold every other product from the selection procedure. If one non-idle outcome attains the [¾ bound](../core/foundations/order-and-memory#peak), predict both a detectable swap and preservation of every undirected labelled step under common continuations. A smaller maximum rules out the conjunction. Exceeding the bound contradicts the sector model.
+3. Unseal mixed trials on fresh preparations. Check both orders and step preservation. At the bound with exactly 2 returns, every incomplete stable record is predicted to erase every swap. One such record retaining one swap suffices to refute that prediction. Partial command coverage supports only a local conclusion.
+4. The fraction counts distinct commands compared exactly. A success percentage over noisy trials estimates a different quantity. If admissible outcome partitions yield different decisions, leave the result unresolved.
+
 ## Two calibrations with identical single readings {#paired-calibration}
 
 1. Fix the observable states, unit, action table and test of equality under continuations. Separately test [the two returns and step preservation](../core/foundations/context-and-order#transport). Retain all failed pairs. A local match does not establish the law on the full table.

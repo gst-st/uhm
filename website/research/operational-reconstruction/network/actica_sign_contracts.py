@@ -89,6 +89,37 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
             ('undo', eq(mul('d', 'b'), 'e')), ('aba', loop('a', 'b')),
             ('square', eq(square, mul('b', 'b')))], ('id', 'X', mul(square, square), 'e'))
 
+    def expected_orbit():
+        def rel(x, y):
+            return app('rel', x, y)
+
+        trans = quantify(variables('xyz'), arity(rel('x', 'y'), rel('y', 'z'), rel('x', 'z')))
+        stable = quantify(variables('cxy'),
+                          arrow(rel('x', 'y'), rel(mul('c', 'x'), mul('c', 'y'))))
+        step = pi('u', 'X', arrow(app('p', 'u'), app('p', mul('u', 't'))))
+        orbit = pi('p', arrow('X', UNIVERSE), arity(app('p', 'e'), step, app('p', 'd')))
+        return telescope(base + [('rel', arity('X', 'X', UNIVERSE)), ('right', right),
+            ('trans', trans), ('stable', stable)] + variables('td') + [
+            ('collision', rel('e', 't')), ('idle', rel('e', 'e')), ('orbit', orbit),
+            ('y', 'X')], rel('y', mul('y', 'd')))
+
+    semigroup = [('X', UNIVERSE), ('mul', arity('X', 'X', 'X')), ('assoc', assoc)]
+
+    def expected_double():
+        cancel = quantify(variables('uvt'),
+                          arrow(eq(mul('u', 't'), mul('v', 't')), eq('u', 'v')))
+        ax = mul('a', 'x')
+        return telescope(semigroup + [('cancelR', cancel)] + variables('ax') + [
+            ('repeated', eq(mul(ax, ax), mul('x', 'x')))], ('id', 'X', mul(ax, 'a'), 'x'))
+
+    def expected_quartet():
+        cancel = quantify(variables('uvt'),
+                          arrow(eq(mul('t', 'u'), mul('t', 'v')), eq('u', 'v')))
+        ab = mul('a', 'b')
+        return telescope(semigroup + [('cancelL', cancel)] + variables('abx') + [
+            ('axa', loop('a', 'x')), ('bxb', loop('b', 'x')), ('joint', loop(ab, 'x'))],
+            ('id', 'X', ab, mul('b', 'a')))
+
     types = {
         'sign_restore': expected_restore,
         'sign_quotient': expected_quotient,
@@ -97,6 +128,9 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         'sign_loop': expected_loop,
         'sign_loop_squares': expected_loop_squares,
         'sign_loop_four': expected_loop_four,
+        'sign_orbit': expected_orbit,
+        'sign_double': expected_double,
+        'sign_quartet': expected_quartet,
     }
     specs = [
         # A successor map has a left inverse but no right inverse.
@@ -129,5 +163,16 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         ('ActicaSign.vr', 'pi-id', 'sign_loop_four', None,
          'undo:fn<p:meta fn(X)->Type>(p(mul(d,b)))->p(e)',
          'undo:fn<p:meta fn(X)->Type>(p(mul(d,b)))->p(b)'),
+        # Equality on C2 with t=d the non-idle element.
+        ('ActicaSign.vr', 'pi-id', 'sign_orbit', None,
+         'collision:rel(e,t)', 'collision:rel(t,t)'),
+        # With x=e, equality to a^2 is automatic even for a generator of C3.
+        ('ActicaSign.vr', 'pi-id', 'sign_double', None,
+         'repeated:fn<p:meta fn(X)->Type>(p(mul(mul(a,x),mul(a,x))))->p(mul(x,x))',
+         'repeated:fn<p:meta fn(X)->Type>(p(mul(mul(a,x),mul(a,x))))->p(mul(a,a))'),
+        # With x=e two distinct reflections in S3 satisfy (ab)x(ba)=x.
+        ('ActicaSign.vr', 'pi-id', 'sign_quartet', None,
+         'joint:fn<p:meta fn(X)->Type>(p(mul(mul(mul(a,b),x),mul(a,b))))',
+         'joint:fn<p:meta fn(X)->Type>(p(mul(mul(mul(a,b),x),mul(b,a))))'),
     ]
     return types, specs

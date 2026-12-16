@@ -18,9 +18,9 @@ args = parser.parse_args()
 network = ROOT / 'network'
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
-                '+ActicaSelectionTest', '+ActicaExperiment',
+                '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis',
                 *(['+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
-                   '+ActicaSearch', '+ActicaSeparation'] if args.origins_sweep else [])],
+                   '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases'] if args.origins_sweep else [])],
                cwd=network, check=True)
 # lake supplies the external package's own dependencies. Pass local paths as
 # positional arguments rather than interpolating paths into shell source.
@@ -54,7 +54,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
-                      'EchoSweep.lean', 'ActicaSweep.lean', 'ContextSweep.lean'):
+                      'EchoSweep.lean', 'ActicaSweep.lean', 'ContextSweep.lean', 'ResolutionSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
                            cwd=args.kernel.resolve(), check=True,
                            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
@@ -115,5 +115,5 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ActicaFibre.full', 'UHM.ActicaPolarity.arena', 'UHM.ActicaPolarity.sector',
                        'UHM.ActicaPolarity.completed', 'UHM.ActicaPolarity.repeatRead',
                        'UHM.ActicaContextTrial.play', 'UHM.ActicaContextTrial.Carries',
-                       'UHM.ActicaContextTrial.Returns'))
+                       'UHM.ActicaContextTrial.Returns', 'UHM.ActicaContextTrial.Matched'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())
