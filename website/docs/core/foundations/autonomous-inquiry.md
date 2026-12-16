@@ -163,7 +163,7 @@ For example, let one channel serve preparation and probing, the other only read-
 
 **In the direct construction the active coupling must be nonassociative.** The position changes at every step. A closed finite associative table would have a fixed point of self-application. Associativity still holds inside each cell. The order of composition matters at the level of their joint operation.
 
-The dynamics prepares the contents and resumes operation from an unknown phase. The wiring is constructed from specified actions and a success criterion. Explaining why a source forms this wiring among other admissible ones requires a law for changing connections. The thirteen conditions also admit stationary organization.
+This experiment assumes individually addressable cells. What if every elementary action reaches several cells at once? [Link formation](./formation-of-links) shows how the source discovers addresses, selects them through reversible probes and uses them to build a controller.
 
 Preparation is related to [synchronization of finite automata](https://doi.org/10.4213/rm10005e). Recovery from arbitrary phases is related to [Dijkstra's self-stabilization](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD426.html). The displacement law, restoration, read-back and the effects of incorrect commands are checked separately here.
 

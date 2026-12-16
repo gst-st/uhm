@@ -19,6 +19,18 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Can a selective link be detected as it forms? {#assembly}
+
+[P] Fix two [triangles](../core/foundations/formation-of-links#triangle) with identical cell contents, composition order and sensors before running the test. Each contact supports two reflections $t\mapsto d-t\pmod 4$. Offsets are $(0,1)$ on the first device and $(0,2)$ on the second. Hide internal signals. Compare only cell readings at packet boundaries. Establish repeatability, sensor contrast and reversibility of left actions in advance. Restore the initial conditions for each comparison.
+
+1. Before revealing the device type, test every word of length up to three. For each word try all actions, compare the readings before and after each action and undo it through the same address. Both devices must give the same sets of responding cells.
+2. Reserve a four-pulse word for an independent test. Alternate the first reflection on one edge with the second on an adjacent edge. Across the full probe series only the shared vertex should respond on device one and none on device two. Repeat for each vertex.
+3. Run [assembly](../core/foundations/formation-of-links#launch) at packet width four with square symmetries as contents and the image of vertex zero as readout. Check the initial state after the first complete report and retention between reports. No initial codes should produce entry on device two.
+
+Any violation under the stated conditions refutes the device model. Failure to start during a finite run cannot by itself establish impossibility at arbitrary length. The conserved product of signals gives that conclusion.
+
+[P] An independent test of the [deletion effect](../core/foundations/formation-of-links#cube) uses three contacts, all seven nonempty signatures and all eight square symmetries. Fix a maximum packet length of six. Test each target with all seven receivers present. Then physically disconnect one receiver at a time and test each remaining target. The prediction is zero successful addresses in the first case and success for all 42 ordered pairs of disconnected receiver and target in the second. Exhaustive field enumeration gives the bound of six for this device. The obstruction with seven receivers holds at every length.
+
 ## Will control recover from an unknown phase? {#autonomy}
 
 1. Freeze the [two device tables](../core/foundations/autonomous-inquiry#intervention) and rules before evaluation. Conceal the device identity, step number and state from the controller. Use an independent recorder to score every transition. The devices agree on all correct commands along the original cycle.

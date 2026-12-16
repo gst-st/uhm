@@ -441,3 +441,70 @@ public theorem sign_delivery(
     data(tryStep(tryStep(s)))==tick(data(s))
 proof = still(|v:X| data(tryStep(tryStep(s)))==tick(v),
     arrives(|u:X| data(tryStep(tryStep(s)))==u,@builtin_refl(data(tryStep(tryStep(s))))));
+
+// When the shared vertex also falls silent, multiplying the observed
+// product on the left by a and the right by b recovers ba = ab.
+public theorem sign_four(
+    X:Type,mul:fn(X,X)->X,e:X,
+    left:fn<a:meta X,p:meta fn(X)->Type>(p(a))->p(mul(e,a)),
+    right:fn<a:meta X,p:meta fn(X)->Type>(p(mul(a,e)))->p(a),
+    assoc:fn<a:meta X,b:meta X,c:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(a,b),c)))->p(mul(a,mul(b,c))),
+    a:X,b:X,
+    twiceA:fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(e),
+    twiceB:fn<p:meta fn(X)->Type>(p(mul(b,b)))->p(e),
+    dark:fn<p:meta fn(X)->Type>(p(e))->p(mul(mul(a,b),mul(a,b)))):
+    mul(a,b)==mul(b,a)
+proof = (|rev:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+             p(mul(i,mul(j,k))))->p(mul(mul(i,j),k))|
+    (|p:fn(X)->Type| |s:p(mul(a,b))|
+      left(b,|w:X| forall t:p(mul(w,a)). p(mul(b,a)),|t:p(mul(b,a))| t)(
+      twiceA(|w:X| p(mul(mul(w,b),a)),
+      rev(a,a,b,|w:X| p(mul(w,a)),
+      rev(a,mul(a,b),a,p,
+      right(a,|w:X| p(mul(a,mul(mul(a,b),w))),
+      twiceB(|w:X| p(mul(a,mul(mul(a,b),mul(a,w)))),
+      assoc(a,b,b,|w:X| p(mul(a,mul(mul(a,b),w))),
+      assoc(mul(a,b),mul(a,b),b,|w:X| p(mul(a,w)),
+      dark(|w:X| p(mul(a,mul(w,b))),
+      left(b,|w:X| p(mul(a,w)),s)))))))))))(
+        |w:X| mul(a,b)==w,@builtin_refl(mul(a,b))))(
+    |i:X| |j:X| |k:X| |p:fn(X)->Type|
+      assoc(i,j,k,|w:X| forall s:p(w). p(mul(mul(i,j),k)),|s:p(mul(mul(i,j),k))| s));
+
+// Commuting involutions cancel at the shared vertex as well.
+public theorem sign_cancel_four(
+    X:Type,mul:fn(X,X)->X,e:X,
+    left:fn<a:meta X,p:meta fn(X)->Type>(p(a))->p(mul(e,a)),
+    right:fn<a:meta X,p:meta fn(X)->Type>(p(mul(a,e)))->p(a),
+    assoc:fn<a:meta X,b:meta X,c:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(a,b),c)))->p(mul(a,mul(b,c))),
+    a:X,b:X,
+    twiceA:fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(e),
+    twiceB:fn<p:meta fn(X)->Type>(p(mul(b,b)))->p(e),
+    swapAB:fn<p:meta fn(X)->Type>(p(mul(a,b)))->p(mul(b,a))):
+    mul(mul(a,b),mul(a,b))==e
+proof = (|rev:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+             p(mul(i,mul(j,k))))->p(mul(mul(i,j),k))|
+    (|p:fn(X)->Type| |s:p(mul(mul(a,b),mul(a,b)))|
+      twiceB(p,right(b,|w:X| p(mul(w,b)),
+      twiceA(|w:X| p(mul(mul(b,w),b)),
+      assoc(b,a,a,|w:X| p(mul(w,b)),
+      rev(mul(b,a),a,b,p,
+      swapAB(|w:X| p(mul(w,mul(a,b))),s)))))))(
+        |w:X| mul(mul(a,b),mul(a,b))==w,@builtin_refl(mul(mul(a,b),mul(a,b)))))(
+    |i:X| |j:X| |k:X| |p:fn(X)->Type|
+      assoc(i,j,k,|w:X| forall s:p(w). p(mul(mul(i,j),k)),|s:p(mul(mul(i,j),k))| s));
+
+// One reversible survey reaches any chosen contrast from an unknown
+// payload x. The command is the same at every recipient.
+public theorem sign_reach(
+    X:Type,mul:fn(X,X)->X,e:X,
+    right:fn<a:meta X,p:meta fn(X)->Type>(p(mul(a,e)))->p(a),
+    assoc:fn<a:meta X,b:meta X,c:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(a,b),c)))->p(mul(a,mul(b,c))),
+    x:X,y:X,v:X,backX:fn<p:meta fn(X)->Type>(p(mul(v,x)))->p(e)):
+    mul(mul(y,v),x)==y
+proof = (|p:fn(X)->Type| |s:p(mul(mul(y,v),x))|
+    right(y,p,backX(|w:X| p(mul(y,w)),assoc(y,v,x,p,s))))(
+    |w:X| mul(mul(y,v),x)==w,@builtin_refl(mul(mul(y,v),x)));

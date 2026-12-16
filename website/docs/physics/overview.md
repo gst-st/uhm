@@ -24,6 +24,8 @@ An experiment begins with a preparation, an intervention and a recorded outcome.
 
 [Autonomous inquiry](../core/foundations/autonomous-inquiry#cycle) begins with the first complete experiment. A source can prepare memory from unknown contents, read its record with its own sensor and keep the answer during the next write. Flawless trajectories alone cannot tell us whether control recovers from a fault.
 
+[Selective links](../core/foundations/formation-of-links#triangle) can form from overlapping contacts. On a triangle with two self-inverse signals, the order of four pulses reveals whether one cell can be written while preserving its neighbours. Larger networks exhibit [an additional obstruction](../core/foundations/formation-of-links#cube).
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

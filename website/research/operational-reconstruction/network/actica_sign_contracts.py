@@ -255,7 +255,26 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
             ('still', eq(once, orig)), ('arrives', eq(twice, app('tick', once)))],
             ('id', 'X', twice, app('tick', orig)))
 
+    def expected_four():
+        ab, ba = mul('a', 'b'), mul('b', 'a')
+        return telescope(monoid + variables('ab') + [
+            ('twiceA', eq(mul('a', 'a'), 'e')), ('twiceB', eq(mul('b', 'b'), 'e')),
+            ('dark', eq('e', mul(ab, ab)))], ('id', 'X', ab, ba))
+
+    def expected_cancel_four():
+        ab = mul('a', 'b')
+        return telescope(monoid + variables('ab') + [
+            ('twiceA', eq(mul('a', 'a'), 'e')), ('twiceB', eq(mul('b', 'b'), 'e')),
+            ('swapAB', eq(ab, mul('b', 'a')))], ('id', 'X', mul(ab, ab), 'e'))
+
+    def expected_reach():
+        return telescope(base + [('right', right), ('assoc', assoc)] + variables('xyv') + [
+            ('backX', eq(mul('v', 'x'), 'e'))], ('id', 'X', mul(mul('y', 'v'), 'x'), 'y'))
+
     types = {
+        'sign_four': expected_four,
+        'sign_cancel_four': expected_cancel_four,
+        'sign_reach': expected_reach,
         'sign_silent': expected_silent,
         'sign_delivery': expected_delivery,
         'sign_displacement': expected_displacement,
@@ -282,6 +301,18 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         'sign_quartet': expected_quartet,
     }
     specs = [
+        # Two neighbouring reflections of the square. Their product
+        # and its reverse are inverse quarter turns, with a nonidle square.
+        ('ActicaSign.vr', 'pi-id', 'sign_four', None,
+         'dark:fn<p:meta fn(X)->Type>(p(e))->p(mul(mul(a,b),mul(a,b)))',
+         'dark:fn<p:meta fn(X)->Type>(p(e))->p(e)'),
+        ('ActicaSign.vr', 'pi-id', 'sign_cancel_four', None,
+         'swapAB:fn<p:meta fn(X)->Type>(p(mul(a,b)))->p(mul(b,a))',
+         'swapAB:fn<p:meta fn(X)->Type>(p(mul(a,b)))->p(mul(a,b))'),
+        # In the two-element additive group, x=1, v=y=0 breaks reach.
+        ('ActicaSign.vr', 'pi-id', 'sign_reach', None,
+         'backX:fn<p:meta fn(X)->Type>(p(mul(v,x)))->p(e)',
+         'backX:fn<p:meta fn(X)->Type>(p(mul(v,x)))->p(mul(v,x))'),
         # Two dark starts, only y turns bright. "Quiet" means a dark
         # endpoint. Ignoring the second reading would conceal a fault.
         ('ActicaSign.vr', 'pi-id', 'sign_silent', None,
