@@ -31,6 +31,24 @@ fn birth_wiring(a:Bool,x:Bool,y:Bool)->Bool
     (u!=v) && (more(l,r,u,v)==(!x && y)) && (more(u,v,l,r)==(x && !y))
 }
 
+// At two successive encounters the two preparations may exchange
+// places. The same rule p,q responds to them at both encounters.
+// Enumerate the four possible paths of length two.
+fn respond(j:Bool,p:Bool,q:Bool)->Bool { if j { q } else { p } }
+fn birth_reversal(j:Bool,k:Bool,p:Bool,q:Bool)->Bool
+    ensures result
+{
+    let a = opens(false,respond(j,p,q));
+    let b = opens(true,respond(!j,p,q));
+    let c = opens(false,respond(k,p,q));
+    let d = opens(true,respond(!k,p,q));
+    let left = (a && c) || (a && d);
+    let right = (b && c) || (b && d);
+    let all = a && b && c && d;
+    ((left || right)==((p==q) || ((j==p) && (k==p)))) &&
+    ((left!=right)==(p==q)) && (all==((p!=q) && (j==p) && (k==p)))
+}
+
 // Same contacts with the right wiring. Setup uses the marked slots
 // before the brood is counted. This changes the available positions.
 fn birth_debit(a:Bool,c:Bool,d:Bool)->Bool

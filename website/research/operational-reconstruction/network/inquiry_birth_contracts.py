@@ -147,6 +147,8 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         ('InquiryBirthControls.vr', 'finite', 'birth_table', 16,
          'best(a,b) && best(c,d)', 'best(a,b) || best(c,d)'),
         ('InquiryBirthControls.vr', 'finite', 'birth_wiring', 8, 'opens(true,y)', 'opens(true,x)'),
+        ('InquiryBirthControls.vr', 'finite', 'birth_reversal', 16,
+         'respond(!k,p,q)', 'respond(!j,p,q)'),
         ('InquiryBirthControls.vr', 'finite', 'birth_debit', 8,
          'opens(false,false) && !c', 'opens(false,false)'),
         ('InquiryBirthControls.vr', 'finite', 'birth_survival', 8, '!shared && extra', 'extra'),
@@ -179,6 +181,13 @@ def check_controls(source, compact, expect):
     test('wiring', 'axy', common +
          'let l = opens(false,x); let r = opens(true,y); '
          '(u!=v) && (more(l,r,u,v)==(!x && y)) && (more(u,v,l,r)==(x && !y))')
+    require('fn respond(j:Bool,p:Bool,q:Bool)->Bool { if j { q } else { p } }')
+    test('reversal', 'jkpq',
+         'let a=opens(false,respond(j,p,q)); let b=opens(true,respond(!j,p,q)); '
+         'let c=opens(false,respond(k,p,q)); let d=opens(true,respond(!k,p,q)); '
+         'let left=(a && c) || (a && d); let right=(b && c) || (b && d); '
+         'let all=a && b && c && d; ((left || right)==((p==q) || ((j==p) && (k==p)))) && '
+         '((left!=right)==(p==q)) && (all==((p!=q) && (j==p) && (k==p)))')
     test('debit', 'acd', common +
          'let l = opens(false,false) && !c; let r = opens(true,true) && !d; '
          '(more(l,r,u,v)==(!c && !d)) && (more(u,v,l,r)==(c && d))')

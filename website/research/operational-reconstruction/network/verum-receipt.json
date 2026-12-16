@@ -2884,7 +2884,7 @@
       "name": "birth_table",
       "profile": "finite",
       "cases": 16,
-      "source_sha256": "78508c3c01434479bb5eb0e7510a20b6cd995e5951562294853ac77d76871e13",
+      "source_sha256": "f8002a5e562ba846c6dd0f9976b5e21a95de580c44a0d10dcb65e76a7f3bc099",
       "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
       "statement_sha256": "e2be4385f1d452d19e33fc08c0eadae8bc298321166c69465aa4bdb530e2a9fb",
       "mutation_rejected": "type_mismatch"
@@ -2893,16 +2893,25 @@
       "name": "birth_wiring",
       "profile": "finite",
       "cases": 8,
-      "source_sha256": "78508c3c01434479bb5eb0e7510a20b6cd995e5951562294853ac77d76871e13",
+      "source_sha256": "f8002a5e562ba846c6dd0f9976b5e21a95de580c44a0d10dcb65e76a7f3bc099",
       "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
       "statement_sha256": "5f759885b149390da2b7414157b511be1302468c41edef1211b2a4e6f10f82e8",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "birth_reversal",
+      "profile": "finite",
+      "cases": 16,
+      "source_sha256": "f8002a5e562ba846c6dd0f9976b5e21a95de580c44a0d10dcb65e76a7f3bc099",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "346edb318b73918e212a7da6ec6cb9da3c9fc90356f6a6b0f270eb7a4df8c04a",
       "mutation_rejected": "type_mismatch"
     },
     {
       "name": "birth_debit",
       "profile": "finite",
       "cases": 8,
-      "source_sha256": "78508c3c01434479bb5eb0e7510a20b6cd995e5951562294853ac77d76871e13",
+      "source_sha256": "f8002a5e562ba846c6dd0f9976b5e21a95de580c44a0d10dcb65e76a7f3bc099",
       "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
       "statement_sha256": "59757f996533207b8c57b1c105bc32446c1252ffb88d4c66c4c26e6125ea603e",
       "mutation_rejected": "type_mismatch"
@@ -2911,7 +2920,7 @@
       "name": "birth_survival",
       "profile": "finite",
       "cases": 8,
-      "source_sha256": "78508c3c01434479bb5eb0e7510a20b6cd995e5951562294853ac77d76871e13",
+      "source_sha256": "f8002a5e562ba846c6dd0f9976b5e21a95de580c44a0d10dcb65e76a7f3bc099",
       "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
       "statement_sha256": "a544071b3e37644a5bea9d6ad7ef1ebc84a14cda6827e6e7c698e2037b7f87c9",
       "mutation_rejected": "type_mismatch"
@@ -2920,9 +2929,9 @@
       "name": "birth_triple",
       "profile": "finite",
       "cases": 9,
-      "source_sha256": "78508c3c01434479bb5eb0e7510a20b6cd995e5951562294853ac77d76871e13",
+      "source_sha256": "f8002a5e562ba846c6dd0f9976b5e21a95de580c44a0d10dcb65e76a7f3bc099",
       "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
-      "statement_sha256": "1cea85719c3255e28c290f4ac6968d8ce9a907d7d12ee395d7350620957aa10c",
+      "statement_sha256": "11f700ad644a2724265c36c8f8c4ba97ee6115a02d154ba9691db10c65658f9b",
       "mutation_rejected": "type_mismatch"
     }
   ]

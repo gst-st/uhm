@@ -1,6 +1,5 @@
 import ActicaInquirySelection
-import InquiryBrood
-import InquiryLineage
+import InquiryStream
 set_option autoImplicit false
 
 /-! One contact law, with no command from a selection oracle. A founder
@@ -201,6 +200,43 @@ theorem switch {m n : Nat} (hm : 0 < m) (hn : 0 < n) :
     (vanishes_iff hn hm (by decide)).mpr (by decide),
     (vanishes_iff hn hm (by decide)).mpr (by decide)⟩
 
+/-- Fresh beds and deadlines can vary without repeating. No early loss
+means that a single measurement step is never used with nonzero width.
+Both the evolving supply and the deadline are common to the two types. -/
+def harvest (b : Bool) (width wait : Nat → Nat) (n : Nat) :=
+  size 1 ((List.range n).map fun j => positions b id (wait j) (row (width j)))
+
+theorem ongoing (width wait : Nat → Nat)
+    (ready : ∀ j, wait j = 1 → width j = 0) :
+    Prevails (harvest true width wait) (harvest false width wait) ↔
+      ∀ i, ∃ j ≥ i, 2 ≤ width j ∧ 4 ≤ wait j := by
+  let rate := fun b j => (positions b id (wait j) (row (width j))).length
+  have exactCount (b : Bool) : harvest b width wait = Stream.count (rate b) 0 :=
+    funext fun n => (Stream.addresses n (fun j => positions b id (wait j) (row (width j)))).symm
+  have safe (j : Nat) : 0 < rate false j ∧ rate false j ≤ 2 ∧
+      rate false j ≤ rate true j ∧
+      (rate false j < rate true j ↔ 2 ≤ width j ∧ 4 ≤ wait j) := by
+    simp only [rate,rowCount,Self.depth,Bool.false_eq_true,↓reduceIte]
+    by_cases h : wait j = 1
+    · rw [ready j h,h]
+      decide
+    refine ⟨Nat.succ_pos _,by omega,by omega,?_⟩
+    constructor
+    · intro lt
+      exact ⟨by omega,by omega⟩
+    · rintro ⟨_,_⟩
+      omega
+  rw [exactCount,exactCount,Stream.bounded (rate false) (fun j => (safe j).1)
+    (fun j => (safe j).2.2.1) 2 (fun j => (safe j).2.1)]
+  constructor
+  · intro h i
+    obtain ⟨j,l,w⟩ := h i
+    exact ⟨j,l,(safe j).2.2.2.mp w⟩
+  intro h i
+  obtain ⟨j,l,w⟩ := h i
+  exact ⟨j,l,(safe j).2.2.2.mpr w⟩
+
+#print axioms ongoing
 #print axioms distinct
 #print axioms comparison
 #print axioms rowCount

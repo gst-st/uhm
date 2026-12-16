@@ -23,7 +23,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+ActicaPhase', '+ActicaRepeat', '+ActicaEpochSensor', '+ActicaRetentionMemory', '+BellReadback',
                 '+BellBlindSpot', '+BellCycles', '+BellDrift', '+BellNormalize', '+BellAmplifier',
                 '+BellOrdinal', '+BellPhase', '+BellExposure', '+BellRotor', '+BellRecovery',
-                '+BellEcho', '+BellSupport', '+BellBirthRoute', '+InquiryTransport', '+InquiryBrood', '+InquiryLineage',
+                '+BellEcho', '+BellSupport', '+BellBirthRoute', '+InquiryTransport', '+InquiryStream',
                 *(['+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)

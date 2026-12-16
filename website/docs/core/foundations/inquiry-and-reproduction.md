@@ -60,6 +60,14 @@ Give one contact a left socket and another a right socket. Connect them to prepa
 
 Apply the [continued inquiry criterion](./selection-and-inquiry#law) to a selected source with $N$ public modes. Starting at any time, within $N$ actions at least one previously unresolved pair becomes a permanent reproductive opportunity. This statement quantifies over the family of contacts. It does not guarantee that the actual environment supplies the decisive pair. The measurement clock and the generation counter are separate. Freeze the sensor at the chosen stage before each population trial.
 
+### One exchange changes the outcome {#exchange}
+
+[T] Keep the two sockets and all four inherited responses. In each generation one preparation arrives on the left and the other on the right. The sensor sees the preparation. The routing remains hidden. In every generation considered separately there is still a response capable of filling both sockets.
+
+While the order stays fixed the distinguishing group has $2^n+2$ descendants for $n\ge1$. Exchange the preparations even once. From that generation onward it has **exactly two descendants against four**, for every continuation.
+
+The two constant responses always leave one copy each. Of the two specialized responses one disappears at the first encounter and the other loses every descendant at the exchange. Restoring the original order cannot recover the missing response. Selection therefore depends on compatibility of actions along the entire path of descent. Finding a good response in each generation separately cannot guarantee this. Recovery by relearning or renewed variation would require a further mechanism.
+
 ## A forecast from the grandchildren {#forecast}
 
 [T] Keep two contacts and two commands. Allow arbitrary nonnegative numbers of copies $a,b$ from the two commands at the first contact and $c,d$ at the second. With equal representation of the four responses in each group, generation one ties for every such table. Write $F$ for the group with distinct readings and $G$ for the group with merged readings, starting with four founders each.
@@ -100,6 +108,34 @@ For periodic environments and two fixed inherited types, multiply the births acr
 | 1 and 7 | 3 | 4 |
 
 The same eight steps give opposite preferences. In the first schedule each generation multiplies the two lines by 3 and 2. In the second schedule the linked line gets only one descendant through the first deadline. That descendant can fill only three places at the second deadline. A single change of socket can also reverse the sign. Keep four steps and supplies 0, 1, 2. Change the last required stroke from 2 to 1. The linked source now makes two copies and its competitor makes three. Its extra distinction persists. Its installed rule uses it poorly.
+
+## When the contacts keep changing {#stream}
+
+[T] Periodicity can be dropped. Start one founder of each type. At generation $j$ let their actual inherited responses yield $b_j>0$ and $b_j+d_j$ copies per parent with $d_j\ge0$. Both counts may change without bound. This comparison excludes generations where the second type sacrifices births. Delays that cause losses, as in the uneven schedule, need a separate accounting.
+
+The second type prevails exactly when **after every starting time, some finite window accumulates at least half a unit of relative gain**.
+
+$$
+\forall t\quad\exists n\ge1\qquad\sum_{j=t}^{t+n-1}\frac{d_j}{b_j}\ge\frac12.
+$$
+
+The half comes from a doubling argument. In a window let $A$ and $B$ be the two products of births, with $A\ge B$, and let $H$ be the sum above. Expanding the product and comparing one factor at a time gives
+
+$$
+1-\frac{B}{A}\ \le\ H\ \le\ \frac{A}{B}-1.
+$$
+
+If the ratio eventually exceeds every bound, it must at least double from any starting point. Conversely, each such window multiplies the ratio by at least $3/2$. These windows can be taken in succession. Between them the ratio cannot fall. The proof uses only integer counts after clearing denominators.
+
+If $b_j$ is bounded, infinitely many strict gains suffice and are necessary. Gaps can grow arbitrarily long. In the socket experiment allow a different width and deadline in each generation. Exclude copying after exactly one step whenever a nonzero stroke is present. The unlinked source has at most two children. The linked one prevails exactly when at least three sockets and at least four steps occur **together** infinitely often.
+
+With no bound on the reference brood, even a gain of one child per parent **in every generation** can fail. Take $b_j=(j+1)(j+3)$ and $d_j=1$, starting at $j=0$. The second brood is $(j+2)^2$. The ratio of the two populations after $n$ generations is exactly
+
+$$
+\prod_{j=0}^{n-1}\frac{(j+2)^2}{(j+1)(j+3)}=\frac{2(n+1)}{n+2}.
+$$
+
+The second share stays below two thirds. A count of discoveries by itself misses the scale at which each discovery changes reproduction.
 
 Actica allows both outcomes. The contact law, available sites, inheritance and deadlines are observable premises. Shared bottlenecks, mutation, external assistance or noisy sensing require a new test. The model derives differential reproduction once these mechanisms operate. Why the first copy-bearing contacts form and replenish remains open.
 

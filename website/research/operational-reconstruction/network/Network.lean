@@ -203,6 +203,8 @@ import InquiryLineage
 import InquiryInheritance
 import InquiryDuality
 import InquiryCensus
+import InquiryStream
+import InquiryReversal
 import ActicaRetention
 import ActicaRetentionSensor
 import ActicaRetentionMemory

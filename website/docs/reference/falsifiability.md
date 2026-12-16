@@ -26,6 +26,7 @@ On a network with two coherent arrival paths, two contributions at the same time
 1. For contacts with rows $(a,b)$ and $(c,d)$ start one founder per assignment, four per group. The merged sensor leaves its second assignment unused. Expect equal numbers of children. Grandchildren of the distinguishing group minus grandchildren of the other must equal $2(a-b)(d-c)$. A shared best command precludes a positive difference.
 2. Reserve a three-command trial with rows $(6,5,1)$ and $(5,6,1)$ and all nine assignments per group. Expect 660 grandchildren against 738 and the distinguishing group's first strict lead in generation 16.
 3. In the [deadline intervention](../core/foundations/inquiry-and-reproduction#time) keep one type per lineage. With three sockets compare two schedules. After two generations expect 9 against 4 for intervals $(4,4)$ and 3 against 4 for $(1,7)$.
+4. In the [exchange trial](../core/foundations/inquiry-and-reproduction#exchange) use opposite sockets and four responses. Fix the switching generation in advance after at least one cycle. Expect 2 descendants against 4 immediately after the exchange. Restore the order and exclude relearning and reseeding. The counts must persist.
 
 A changed inherited response or competition for one place invalidates the premises. If the premises hold, any discrepancy in exact counts rejects the stated deterministic model. A table revised using the held-out generations needs a fresh trial. These are model predictions.
 
