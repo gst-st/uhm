@@ -95,6 +95,8 @@ $$
 
 ## Scope of the derivation {#scope}
 
+[T] For counts of signed branches, [recurrent switching](./routing-and-replay#switch) derives the response law and reduces faithful replay to one self-pair measurement. The [three-register control](./routing-and-replay#debit) passes all pair replays with nonnegative repeated responses and shared right buttons while violating that law.
+
 [P] The laws and the replay test impose a positive Gram structure on the measured correlations. This explains the connection to [Tsirelson's vector characterization](https://arxiv.org/abs/quant-ph/0404076). Other routes start with [a strongly positive joint quantum measure](https://arxiv.org/abs/quant-ph/0605008) or [macroscopic locality](https://arxiv.org/abs/0907.0372). Here positivity follows from the dynamics of repeatable commands. The choice of a channel, the dynamical laws and faithful replay remain physical hypotheses. No Hilbert space, tensor product or Born rule enters the proof.
 
 [T] A nonzero response to a repeated word excludes a fixed upper limit on the readings if the laws hold at all lengths. The supplementary sequence test has to be physically available. Ordinary Bell runs alone cannot establish it. The bound concerns exact tables admitting this extension. Statistical errors require a separate sampling model. The derivation leaves open which physical interactions realize this extension and the rest of quantum theory.

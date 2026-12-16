@@ -19,6 +19,14 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Does the third command reveal a hidden trace? {#routing}
+
+[P] Before measuring CHSH, freeze the menu of distinguishable reports, the reset, both signs of each command, the two copies, their tags, and the sampling law. Count all slots. A missing report due to a detector failure is not a verified empty branch. With random sampling specify independent runs, uncertainty intervals and a decision threshold before taking data. The exact tests below apply to complete enumerations.
+
+1. Run $-A_0,B_0$ and, on fresh starts, $-A_0,B_0,B_1$ and $B_1$. If the first count vanishes, a difference between the last two rejects [complete detection of changes](../core/foundations/routing-and-replay#silence). The three-register control predicts $0,0,1$.
+2. Prepare $p=B_0B_1$. Compare $q(pA_0)+q(p(-A_0))$ with $2q(p)+q(A_0)+q(-A_0)$. A mismatch rejects a [returning switch](../core/foundations/routing-and-replay#switch) for these routes. The three-register control predicts $5$ versus $2$. A finite match cannot establish transfer for all words.
+3. Normalize each setting by its own positive total. Test $S^2\le8$. Only if all raw totals coincide, compare the self total $D_*$ with $D$ and test [the stronger inequality and replay](../core/foundations/routing-and-replay#calibration) on independent repetitions. Keep the self run and the route tests separate from the Bell sample.
+
 ## Repeating a pair of right actions {#bell}
 
 [P] Register the [four programs and response channel](../core/foundations/bell-limit#data), preparation procedures, signs, erasers, unit gain and block sizes before revealing pair totals. Include both agreements and disagreements. Keep the right controls fixed when switching the preparation. Test the three replay readings in every pair, then read the right sequence in both preparations to calculate $g$. Absence of a sequential instrument leaves this extension untested.

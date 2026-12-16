@@ -3223,7 +3223,8 @@ def main():
     p.add_argument('--report',type=Path)
     args=p.parse_args()
     checker=args.checker.resolve(strict=True)
-    check_bell_controls((ROOT/'BellControls.vr').read_text(), compact, expect)
+    check_bell_controls((ROOT/'BellControls.vr').read_text(),
+                        (ROOT/'BellReplayControls.vr').read_text(), compact, expect)
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())

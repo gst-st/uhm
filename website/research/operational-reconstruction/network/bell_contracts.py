@@ -1,8 +1,8 @@
-"""Independent statement and negative controls for both Bell profiles."""
+"""Independent statements and negative controls for both Bell profiles."""
 
 
-def check_controls(source, compact, expect):
-    """Tie the finite contracts to the signed CHSH rows and both fair seeds."""
+def check_controls(source, replay, compact, expect):
+    """Pin the CHSH rows, fair seeds, reversible actions and lossy controls."""
     def require(fragment):
         expect(compact(source).count(compact(fragment)) == 1,
                'wrong Bell control: ' + fragment.split('{', 1)[0])
@@ -38,8 +38,43 @@ def check_controls(source, compact, expect):
     require('fn bell_pr(r:Bool)->Bool ensures result { ' +
             rows(joint) + ' positive(upper) && positive(lower) }')
 
+    def control(fragment):
+        expect(compact(replay).count(compact(fragment)) == 1,
+               'wrong Bell replay control: ' + fragment.split('{', 1)[0])
+
+    control('fn toggle(x:Bool)->Bool { !x }')
+    control('fn rising(x:Bool)->Bool { !x && toggle(x) }')
+    control('fn falling(x:Bool)->Bool { x && !toggle(x) }')
+    control('fn bell_unstable(x:Bool)->Bool ensures result { let y = toggle(x); '
+            '(toggle(y)==x) && (if x { falling(x) && rising(y) } else { rising(x) && falling(y) }) }')
+
+    # Generate both rotations and equality independently on Z/3Z.
+    dial = ('Dial.Zero', 'Dial.One', 'Dial.Two')
+    keys = (*dial[:-1], '_')
+    tests = ','.join(f'{key}=>match y {{ {value}=>true,_=>false }}'
+                     for key, value in zip(keys, dial))
+    control('fn same(x:Dial,y:Dial)->Bool { match x { ' + tests + ' } }')
+    for name, delta in [('advance', 1), ('retreat', -1)]:
+        table = ','.join(f'{key}=>{dial[(i + delta) % len(dial)]}' for i, key in enumerate(keys))
+        control(f'fn {name}(x:Dial)->Dial {{ match x {{ {table} }} }}')
+    control('fn press(row:Bool,button:Bool,x:Dial)->Dial { '
+            'if row && button { retreat(x) } else { advance(x) } }')
+    control('fn bell_failed_transfer(x:Dial)->Bool ensures result { '
+            'let y = press(true,false,x); let z = press(false,true,x); '
+            'same(press(true,true,y),x) && same(press(false,false,x),z) && '
+            '!same(press(false,true,z),x) && same(y,press(false,false,x)) && !same(press(true,true,x),z) }')
+
+    control('fn keep(x:Bool)->Bool { x }')
+    control('fn collapse(x:Bool)->Bool { false }')
+    control('fn bell_lost_mark(x:Bool)->Bool ensures result { '
+            'let u = keep(x); let v = collapse(x); '
+            '(keep(toggle(u))!=u) && (collapse(toggle(v))==v) }')
+
 
 def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
+    def op(name):
+        return lambda *args: app(name, *args)
+
     def expected_bound():
         def scalar(names, body):
             return quantify([(name, 'K') for name in names], body)
@@ -49,9 +84,6 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
 
         def equal(x, y):
             return substitution('K', x, y)
-
-        def op(name):
-            return lambda *args: app(name, *args)
 
         add, sub, mul, le = map(op, ('add', 'sub', 'mul', 'le'))
         q, c, join, diff = map(op, ('q', 'c', 'join', 'diff'))
@@ -120,6 +152,172 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         allowance = twice(mul('d', add(twice(twice('d')), gap)))
         return telescope(types + order + dynamics + rows, le(square(score), allowance))
 
+    def kinds(names):
+        return [(name, universe) for name in names]
+
+    def over(names, ty, conclusion):
+        return quantify([(name, ty) for name in names], conclusion)
+
+    def finish(carrier, before, after):
+        return [('p', arrow(carrier, universe)), ('observed', app('p', before))], app('p', after)
+
+    def expected_orbit_sign():
+        step, q, sub, lt, le = map(op, ('step', 'q', 'sub', 'lt', 'le'))
+
+        def d(i):
+            return sub(q(step(i)), q(i))
+
+        def above(i):
+            return le('b', app('f', i))
+
+        # The induction law is for any measure f and any lower bound b.
+        ih = pi('j', 'X', arity(lt(app('f', 'j'), app('f', 'i')), above('j'), app('p', 'j')))
+        wf = quantify([('f', arrow('X', 'K')), ('b', 'K'), ('p', arrow('X', universe))],
+                      arrow(pi('i', 'X', arity(above('i'), ih, app('p', 'i'))),
+                            pi('i', 'X', arrow(above('i'), app('p', 'i')))))
+        order = arity('K', 'K', universe)
+        types = kinds('XK') + [
+            ('step', arrow('X', 'X')), ('q', arrow('X', 'K')),
+            ('sub', arity('K', 'K', 'K')), ('zero', 'K'), ('lt', order), ('le', order),
+            ('compare', over('ij', 'K', pi('F', universe, arity(
+                arrow(le('i', 'j'), 'F'), arrow(lt('j', 'i'), 'F'), 'F')))),
+            ('trans', over('ijk', 'K', arity(lt('i', 'j'), lt('j', 'k'), lt('i', 'k')))),
+            ('rise', over('ij', 'K', arrow(le('j', 'i'), le('zero', sub('i', 'j'))))),
+            ('fall', over('ij', 'K', arrow(lt(sub('i', 'j'), 'zero'), lt('i', 'j')))),
+            ('wf', wf), ('low', 'K'),
+            ('safe', quantify([('i', 'X'), ('t', 'K')],
+                              arrow(('id', 'K', q('i'), 't'), le('low', 't')))),
+            ('preserve', over('ij', 'X', arrow(lt(d('i'), d('j')),
+                                                lt(d(step('i')), d(step('j')))))),
+            ('root', 'X')
+        ]
+        return telescope(types, le('zero', sub(d(step('root')), d('root'))))
+
+    def expected_return():
+        a, b, u, v, transfer = map(op, ('a', 'b', 'u', 'v', 'transfer'))
+        types = kinds('XY') + [
+            ('a', arrow('X', 'X')), ('b', arrow('X', 'X')),
+            ('u', arrow('Y', 'Y')), ('v', arrow('Y', 'Y')), ('transfer', arrow('X', 'Y'))
+        ]
+        for name, src, dst in [('first', a, u), ('second', b, v)]:
+            types.append((name, pi('i', 'X', substitution('Y', dst(transfer('i')), transfer(src('i'))))))
+        initial = transfer('x')
+        types += [('x', 'X'), ('undo', substitution('X', b(a('x')), 'x')),
+                  ('same', substitution('Y', v(initial), u(initial)))]
+        more, result = finish('Y', v(v(initial)), initial)
+        return telescope(types + more, result)
+
+    def shared_run(entries, level=0):
+        # Simultaneously fold a single word in two or three machines.
+        args, start, end, updated = zip(*entries)
+        motive = arity(*(ty for _, ty in args), {'Universe': {'Concrete': level}})
+        advance = quantify([('a', 'A'), *args],
+                           arrow(app('m', *(var for var, _ in args)), app('m', *updated)))
+        return pi('m', motive, arity(app('m', *start), advance, app('m', *end)))
+
+    def expected_replay_marks():
+        types = kinds('HAXYD') + [('step', arity('A', 'H', 'H')), ('mark', arrow('H', 'D'))]
+        entries = []
+        for ty, state, end in [('X', 'x', 'u'), ('Y', 'y', 'v')]:
+            write, read = 'write' + ty, 'read' + ty
+            types += [(write, arrow('H', ty)), (read, arrow(ty, 'H'))]
+            after = app(write, app('step', 'a', app(read, state)))
+            entries.append(((state, ty), app(write, 'seed'), end, after))
+        for ty in 'XY':
+            stored = app('read' + ty, app('write' + ty, 'i'))
+            pair = (stored, 'i') if ty == 'X' else ('i', stored)
+            types.append(('recover' + ty, pi('i', 'H', substitution('H', *pair))))
+        types += [('seed', 'H'), ('u', 'X'), ('v', 'Y'), ('run', shared_run(entries, 1))]
+        endpoints = [app('mark', app('read' + ty, end)) for ty, end in zip('XY', 'uv')]
+        more, result = finish('D', *endpoints)
+        return telescope(types + more, result)
+
+    def expected_replay_futures():
+        def column(ty, var, start, end):
+            return ((var, ty), start, end, app('f' if ty == 'X' else 'g', 'a', var))
+
+        def run(i, j):
+            return shared_run([column('X', 'h', 'x', i), column('Y', 'k', 'y', j)])
+
+        agree = quantify([('i', 'X'), ('j', 'Y'), ('p', arrow('D', universe))],
+                         arity(run('i', 'j'), app('p', app('readX', 'i')), app('p', app('readY', 'j'))))
+        tail = shared_run([column(*args) for args in zip('XYY', 'hjk', 'tuv', 'zlr')])
+        types = kinds('AXYD') + [
+            ('f', arity('A', 'X', 'X')), ('g', arity('A', 'Y', 'Y')),
+            ('readX', arrow('X', 'D')), ('readY', arrow('Y', 'D')),
+            ('x', 'X'), ('y', 'Y'), ('agree', agree), ('t', 'X'), ('u', 'Y'), ('v', 'Y'),
+            ('left', run('t', 'u')), ('right', run('t', 'v')),
+            ('z', 'X'), ('l', 'Y'), ('r', 'Y'), ('tail', tail)
+        ]
+        more, result = finish('D', app('readY', 'l'), app('readY', 'r'))
+        return telescope(types + more, result)
+
+    def expected_route_injection():
+        def before(i):
+            return app('source', 's', i)
+
+        def after(i):
+            return app('target', 't', app('route', i))
+
+        # The continuation and decoder can depend on the probe s alone.
+        decode = pi('i', 'X', substitution('D', app('decode', after('i')), before('i')))
+        witness = quantify([('t', 'T'), ('decode', arrow('E', 'D'))], arrow(decode, 'F'))
+        types = kinds('XYSTDE') + [
+            ('source', arity('S', 'X', 'D')), ('target', arity('T', 'Y', 'E')),
+            ('route', arrow('X', 'Y')),
+            ('recover', quantify([('s', 'S'), ('F', universe)], arrow(witness, 'F'))),
+            ('x', 'X'), ('y', 'X'), ('same', pi('t', 'T', substitution('E', after('x'), after('y')))),
+            ('s', 'S')
+        ]
+        more, result = finish('D', before('x'), before('y'))
+        return telescope(types + more, result)
+
+    def expected_route_diagonal():
+        q, join, add, sub = map(op, ('q', 'join', 'add', 'sub'))
+        binary = arity('K', 'K', 'K')
+        separate = add(*(add(q('t'), q(sign)) for sign in 'xu'))
+        occupied = add(*(q(join('t', sign)) for sign in 'xu'))
+        types = kinds('XK') + [
+            ('q', arrow('X', 'K')), ('join', arity('X', 'X', 'X')),
+            ('add', binary), ('sub', binary), ('e', 'X'), ('zero', 'K'),
+            ('unit', pi('i', 'K', substitution('K', add('i', 'zero'), 'i'))),
+            ('cancel', over('ij', 'K', substitution('K', 'j', sub(add('i', 'j'), 'i')))),
+            ('blank', substitution('K', q('e'), 'zero')),
+            ('x', 'X'), ('u', 'X'), ('undo', substitution('X', join('x', 'u'), 'e')),
+            ('counts', pi('t', 'X', substitution('K', separate, occupied)))
+        ]
+        response = sub(q(join('x', 'x')), add(q('x'), q('x')))
+        more, result = finish('K', add(q('x'), q('u')), response)
+        return telescope(types + more, result)
+
+    def expected_silent():
+        x, u, y, v = map(op, 'xuyv')
+        types = kinds('X') + [(name, arrow('X', 'X')) for name in 'xuyv'] + [
+            ('undo', pi('i', 'X', substitution('X', 'i', u(x('i'))))),
+            ('mp', pi('i', 'X', substitution('X', y(u('i')), 'i'))),
+            ('pm', pi('i', 'X', substitution('X', v(x('i')), 'i'))),
+            ('t', 'X'), ('p', arity('X', 'X', universe)),
+            ('observed', app('p', y('t'), v('t')))
+        ]
+        return telescope(types, app('p', x('t'), u('t')))
+
+    def expected_recurrent():
+        f = op('f')
+        m = op('m')
+        motive = arrow('X', {'Universe': {'Concrete': 1}})
+        step = pi('i', 'X', arrow(m('i'), m(f('i'))))
+
+        def returns(i):
+            return pi('m', motive, arity(m(f(i)), step, m(i)))
+
+        types = kinds('X') + [
+            ('f', arrow('X', 'X')), ('x', 'X'), ('y', 'X'),
+            ('back', returns('x')), ('other', returns('y')),
+            ('meet', substitution('X', f('y'), f('x')))
+        ]
+        more, result = finish('X', 'y', 'x')
+        return telescope(types + more, result)
+
     specs = [
         # On Z^4 take the symmetric form with identity diagonal blocks
         # and cross block [[1,1],[1,-1]]. Coordinate programs have d=1,
@@ -132,5 +330,48 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         ('BellControls.vr', 'finite', 'bell_uniform', 4, 'r!=(x && y)', '(x && y)'),
         # This change preserves both uniform marginals but flips 01 and 10.
         ('BellControls.vr', 'finite', 'bell_pr', 2, 'r!=(x && y)', 'r!=(x || y)'),
+        # Reversing order admits the two-state toggle.
+        ('BellReplay.vr', 'pi-id', 'bell_orbit_sign', None,
+         'lt(sub(q(step(i)),q(i)),sub(q(step(j)),q(j)))',
+         'lt(sub(q(step(j)),q(j)),sub(q(step(i)),q(i)))'),
+        # Without transport of button 1 the dial below has a live repeat.
+        ('BellReplay.vr', 'pi-id', 'bell_return', None,
+         'p(v(transfer(i))))->p(transfer(b(i)))', 'p(v(transfer(i))))->p(v(transfer(i)))'),
+        # A constant encoder forgets the stored bit.
+        ('BellReplay.vr', 'pi-id', 'bell_replay_marks', None,
+         'p(i))->p(readY(writeY(i)))', 'p(i))->p(i)'),
+        # Agreement only at the start cannot control other words.
+        ('BellReplay.vr', 'pi-id', 'bell_replay_futures', None,
+         'p(readX(i)))->p(readY(j))', 'p(readX(x)))->p(readY(y))'),
+        # A report-dependent decoder could return the original report
+        # even if every report went to the very same destination.
+        ('BellReplay.vr', 'pi-id', 'bell_route_injection', None,
+         'decode:meta fn(E)->D>(\n            fn<i:meta X,p:meta fn(D)->Type>(p(decode(target',
+         'decode:meta fn(X,E)->D>(\n            fn<i:meta X,p:meta fn(D)->Type>(p(decode(i,target'),
+        # On Z, q(t)=|t| and u=-x pass the two-copy test at rest only.
+        ('BellReplay.vr', 'pi-id', 'bell_route_diagonal', None,
+         'p(add(add(q(t),q(x)),add(q(t),q(u)))))->\n        p(add(q(join(t,x)),q(join(t,u))))',
+         'p(add(add(q(e),q(x)),add(q(e),q(u)))))->\n        p(add(q(join(e,x)),q(join(e,u))))'),
+        # A constant map merges a transient x into its fixed point y.
+        # A zero-length walk from x to x does not imply recurrence.
+        ('BellReplay.vr', 'pi-id', 'bell_recurrent', None,
+         'm(f(x)),fn<i:meta X>(m(i))->m(f(i)))->m(x)',
+         'm(x),fn<i:meta X>(m(i))->m(f(i)))->m(x)'),
+        # With only the other silent branch, v can be any action.
+        ('BellReplay.vr', 'pi-id', 'bell_silent', None,
+         'p(v(x(i))))->p(i)', 'p(x(i)))->p(x(i))'),
+        ('BellReplayControls.vr', 'finite', 'bell_unstable', 2, '{ !x }', '{ x }'),
+        ('BellReplayControls.vr', 'finite', 'bell_failed_transfer', 3, 'row && button', 'button'),
+        ('BellReplayControls.vr', 'finite', 'bell_lost_mark', 2, 'Bool { false }', 'Bool { x }'),
     ]
-    return {'bell_quadratic': expected_bound}, specs
+    return {
+        'bell_quadratic': expected_bound,
+        'bell_orbit_sign': expected_orbit_sign,
+        'bell_return': expected_return,
+        'bell_replay_marks': expected_replay_marks,
+        'bell_replay_futures': expected_replay_futures,
+        'bell_route_injection': expected_route_injection,
+        'bell_route_diagonal': expected_route_diagonal,
+        'bell_recurrent': expected_recurrent,
+        'bell_silent': expected_silent,
+    }, specs

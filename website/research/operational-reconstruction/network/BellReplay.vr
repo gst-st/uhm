@@ -1,0 +1,245 @@
+// X may consist of just the powers of one executable word from one
+// preparation. The reading q has a floor on X. The common step need
+// only preserve strict comparisons of increments, not their sizes.
+// wf is induction on an arbitrary integer measure above any floor.
+//
+// Suppose d(step(i)) < d(i). The inequality propagates to step(i).
+// While d is nonnegative, descend on d with lower bound zero. Once d
+// is negative, it stays negative, so descend on q with lower bound low.
+// Neither descent needs an inverse, a least increment or an upper bound.
+public theorem bell_orbit_sign(
+    X:Type,K:Type,step:fn(X)->X,q:fn(X)->K,sub:fn(K,K)->K,zero:K,
+    lt:fn(K,K)->Type,le:fn(K,K)->Type,
+    compare:fn<i:meta K,j:meta K,F:meta Type>(fn(le(i,j))->F,fn(lt(j,i))->F)->F,
+    trans:fn<i:meta K,j:meta K,k:meta K>(lt(i,j),lt(j,k))->lt(i,k),
+    rise:fn<i:meta K,j:meta K>(le(j,i))->le(zero,sub(i,j)),
+    fall:fn<i:meta K,j:meta K>(lt(sub(i,j),zero))->lt(i,j),
+    wf:fn<f:meta fn(X)->K,b:meta K,p:meta fn(X)->Type>(
+        fn<i:meta X>(le(b,f(i)),fn<j:meta X>(lt(f(j),f(i)),le(b,f(j)))->p(j))->p(i))->
+        fn<i:meta X>(le(b,f(i)))->p(i),
+    low:K,safe:fn<i:meta X,t:meta K>(Path<K>(q(i),t))->le(low,t),
+    preserve:fn<i:meta X,j:meta X>(
+        lt(sub(q(step(i)),q(i)),sub(q(step(j)),q(j))))->
+        lt(sub(q(step(step(i))),q(step(i))),sub(q(step(step(j))),q(step(j)))),
+    root:X):
+    le(zero,sub(sub(q(step(step(root))),q(step(root))),sub(q(step(root)),q(root))))
+proof = (|d:fn(X)->K|
+    |shift:fn<i:meta X,j:meta X>(lt(d(i),d(j)))->lt(d(step(i)),d(step(j)))|
+    |drop:fn<i:meta X>(lt(d(i),zero))->lt(q(step(i)),q(i))|
+    |claim:Type| |done:fn(le(d(root),d(step(root))))->claim|
+    (|negative:fn<i:meta X>(lt(d(step(i)),d(i)),lt(d(i),zero))->claim|
+        compare(d(root),d(step(root)),claim,done,
+        |start:lt(d(step(root)),d(root))|
+            compare(zero,d(root),claim,
+            |ok:le(zero,d(root))|
+                wf(d,zero,|i:X| forall h:lt(d(step(i)),d(i)). claim,
+                    |i:X| |bound:le(zero,d(i))|
+                    |ih:fn<j:meta X>(lt(d(j),d(i)),le(zero,d(j)),lt(d(step(j)),d(j)))->claim|
+                    |h:lt(d(step(i)),d(i))|
+                        compare(zero,d(step(i)),claim,
+                            |pos:le(zero,d(step(i)))| ih(step(i),h,pos,shift(step(i),i,h)),
+                            |neg:lt(d(step(i)),zero)| negative(step(i),shift(step(i),i,h),neg)),
+                    root,ok,start),
+            |bad:lt(d(root),zero)| negative(root,start,bad))))(
+        |i:X| wf(q,low,|j:X| forall h:lt(d(step(j)),d(j)). forall k:lt(d(j),zero). claim,
+            |j:X| |bound:le(low,q(j))|
+            |ih:fn<k:meta X>(lt(q(k),q(j)),le(low,q(k)),lt(d(step(k)),d(k)),lt(d(k),zero))->claim|
+            |h:lt(d(step(j)),d(j))| |k:lt(d(j),zero)|
+                ih(step(j),drop(j,k),safe(step(j),q(step(j)),@builtin_refl(q(step(j)))),
+                    shift(step(j),j,h),trans(d(step(j)),d(j),zero,h,k)),
+            i,safe(i,q(i),@builtin_refl(q(i))))))(
+    |i:X| sub(q(step(i)),q(i)),preserve,
+    |i:X| fall(q(step(i)),q(i)),
+    le(zero,sub(sub(q(step(step(root))),q(step(root))),sub(q(step(root)),q(root)))),
+    rise(sub(q(step(step(root))),q(step(root))),sub(q(step(root)),q(root))));
+
+// X and Y are states identified by all subsequent observations within
+// their respective rows. a,b (respectively u,v) are the two right
+// actions on X (respectively Y). x starts row 1 and transfer(x) starts row 0.
+// A return under a then b and equality of u and v on the prepared
+// state force a double v to return. The two one-step squares suffice.
+// There is no hypothesis about joint readings or a bijection of states.
+public theorem bell_return(
+    X:Type,Y:Type,a:fn(X)->X,b:fn(X)->X,u:fn(Y)->Y,v:fn(Y)->Y,transfer:fn(X)->Y,
+    first:fn<i:meta X,p:meta fn(Y)->Type>(p(u(transfer(i))))->p(transfer(a(i))),
+    second:fn<i:meta X,p:meta fn(Y)->Type>(p(v(transfer(i))))->p(transfer(b(i))),
+    x:X,undo:fn<p:meta fn(X)->Type>(p(b(a(x))))->p(x),
+    same:fn<p:meta fn(Y)->Type>(p(v(transfer(x))))->p(u(transfer(x))),
+    p:fn(Y)->Type,observed:p(v(v(transfer(x))))):p(transfer(x))
+proof = undo(|i:X| p(transfer(i)),
+    second(a(x),p,first(x,|j:Y| p(v(j)),same(|j:Y| p(v(j)),observed))));
+
+// H is the state of a record, A a command and mark any observation
+// on H. The devices X,Y each store the record reversibly. Run the
+// very same update in each representation by reading, stepping and
+// writing again. No pairwise equality of device readings or responses
+// is an input. The joint fold ranges over all finite command words.
+//
+// The conclusion transports every test of the mark. For example,
+// take p(t) = (t differs from the blank) for a one-pulse test,
+// or p(t) = (the mark measured by the first device equals t).
+public theorem bell_replay_marks(
+    H:Type,A:Type,X:Type,Y:Type,D:Type,step:fn(A,H)->H,mark:fn(H)->D,
+    writeX:fn(H)->X,readX:fn(X)->H,writeY:fn(H)->Y,readY:fn(Y)->H,
+    recoverX:fn<i:meta H,p:meta fn(H)->Type>(p(readX(writeX(i))))->p(i),
+    recoverY:fn<i:meta H,p:meta fn(H)->Type>(p(i))->p(readY(writeY(i))),
+    seed:H,u:X,v:Y,
+    run:fn<m:meta fn(X,Y)->Type(1)>(m(writeX(seed),writeY(seed)),
+        fn<a:meta A,x:meta X,y:meta Y>(m(x,y))->
+            m(writeX(step(a,readX(x))),writeY(step(a,readY(y)))))->m(u,v),
+    p:fn(D)->Type,observed:p(mark(readX(u)))):p(mark(readY(v)))
+proof = run(
+    |x:X| |y:Y| forall test:fn(H)->Type. forall h:test(readX(x)). test(readY(y)),
+    |test:fn(H)->Type| |h:test(readX(writeX(seed)))|
+        recoverY(seed,test,recoverX(seed,test,h)),
+    |a:A| |x:X| |y:Y| |ih:fn<test:meta fn(H)->Type>(test(readX(x)))->test(readY(y))|
+    |test:fn(H)->Type| |h:test(readX(writeX(step(a,readX(x)))))|
+        recoverY(step(a,readY(y)),test,
+            ih(|i:H| test(step(a,i)),recoverX(step(a,readX(x)),test,h))),
+    |i:H| p(mark(i)),observed);
+
+// Conversely assume only equal readings on common finite words. Two
+// histories reaching the same state t in the first device can leave
+// distinct states u,v in the second one. Any common continuation from
+// t,u,v gives the same observations from u and v. Thus paired histories
+// determine a map to future classes, even without an inverse encoder.
+public theorem bell_replay_futures(
+    A:Type,X:Type,Y:Type,D:Type,f:fn(A,X)->X,g:fn(A,Y)->Y,
+    readX:fn(X)->D,readY:fn(Y)->D,x:X,y:Y,
+    agree:fn<i:meta X,j:meta Y,p:meta fn(D)->Type>(
+        fn<m:meta fn(X,Y)->Type>(m(x,y),
+            fn<a:meta A,h:meta X,k:meta Y>(m(h,k))->m(f(a,h),g(a,k)))->m(i,j),
+        p(readX(i)))->p(readY(j)),
+    t:X,u:Y,v:Y,
+    left:fn<m:meta fn(X,Y)->Type>(m(x,y),
+        fn<a:meta A,h:meta X,k:meta Y>(m(h,k))->m(f(a,h),g(a,k)))->m(t,u),
+    right:fn<m:meta fn(X,Y)->Type>(m(x,y),
+        fn<a:meta A,h:meta X,k:meta Y>(m(h,k))->m(f(a,h),g(a,k)))->m(t,v),
+    z:X,l:Y,r:Y,
+    tail:fn<m:meta fn(X,Y,Y)->Type>(m(t,u,v),
+        fn<a:meta A,h:meta X,j:meta Y,k:meta Y>(m(h,j,k))->
+            m(f(a,h),g(a,j),g(a,k)))->m(z,l,r),
+    p:fn(D)->Type,observed:p(readY(l))):p(readY(r))
+proof = agree(z,r,p,
+    |m:fn(X,Y)->Type| |seed:m(x,y)|
+    |step:fn<a:meta A,h:meta X,k:meta Y>(m(h,k))->m(f(a,h),g(a,k))|
+        tail(|h:X| |j:Y| |k:Y| m(h,k),right(m,seed,step),
+            |a:A| |h:X| |j:Y| |k:Y| step(a,h,k)),
+    agree(z,l,|d:D| forall seen:p(d). p(readX(z)),
+        |m:fn(X,Y)->Type| |seed:m(x,y)|
+        |step:fn<a:meta A,h:meta X,k:meta Y>(m(h,k))->m(f(a,h),g(a,k))|
+            tail(|h:X| |j:Y| |k:Y| m(h,j),left(m,seed,step),
+                |a:A| |h:X| |j:Y| |k:Y| step(a,h,j)),
+        |seen:p(readX(z))| seen)(observed));
+
+// A routing sends reports to a second device. For each source probe
+// there is a destination continuation and decoder, uniform across
+// reports. Two routed reports with the same observable future could
+// not have differed before routing. Choosing one representative from
+// each source class therefore injects into destination classes. The
+// opposite routing can use completely different probes and decoders.
+public theorem bell_route_injection(
+    X:Type,Y:Type,S:Type,T:Type,D:Type,E:Type,
+    source:fn(S,X)->D,target:fn(T,Y)->E,route:fn(X)->Y,
+    recover:fn<s:meta S,F:meta Type>(
+        fn<t:meta T,decode:meta fn(E)->D>(
+            fn<i:meta X,p:meta fn(D)->Type>(p(decode(target(t,route(i)))))->p(source(s,i)))->F)->F,
+    x:X,y:X,
+    same:fn<t:meta T,p:meta fn(E)->Type>(p(target(t,route(x))))->p(target(t,route(y))),
+    s:S,p:fn(D)->Type,observed:p(source(s,x))):p(source(s,y))
+proof = recover(s,p(source(s,y)),
+    |t:T| |decode:fn(E)->D|
+    |back:fn<i:meta X,test:meta fn(D)->Type>(test(decode(target(t,route(i)))))->test(source(s,i))|
+    back(y,p,same(t,|e:E| p(decode(e)),
+        back(x,|d:D| forall seen:p(d). p(decode(target(t,route(x)))),
+             |seen:p(decode(target(t,route(x))))| seen)(observed))));
+
+// At a silent right boundary, equality of tagged report counts compares
+// putting the signed action on an occupied copy to using an empty one.
+// Start the occupied copy at x. Undo and silence remove the x u term.
+// Transport any test of the sum of the two single counts to Q(x).
+// In particular use nonnegativity, closed under addition, for counts.
+public theorem bell_route_diagonal(
+    X:Type,K:Type,q:fn(X)->K,join:fn(X,X)->X,add:fn(K,K)->K,sub:fn(K,K)->K,
+    e:X,zero:K,
+    unit:fn<i:meta K,p:meta fn(K)->Type>(p(add(i,zero)))->p(i),
+    cancel:fn<i:meta K,j:meta K,p:meta fn(K)->Type>(p(j))->p(sub(add(i,j),i)),
+    blank:fn<p:meta fn(K)->Type>(p(q(e)))->p(zero),
+    x:X,u:X,undo:fn<p:meta fn(X)->Type>(p(join(x,u)))->p(e),
+    counts:fn<t:meta X,p:meta fn(K)->Type>(p(add(add(q(t),q(x)),add(q(t),q(u)))))->
+        p(add(q(join(t,x)),q(join(t,u)))),
+    p:fn(K)->Type,observed:p(add(q(x),q(u)))):
+    p(sub(q(join(x,x)),add(q(x),q(x))))
+proof = (|test:fn(K)->Type| |start:test(add(add(q(x),q(x)),add(q(x),q(u))))|
+    unit(q(join(x,x)),test,
+        blank(|i:K| test(add(q(join(x,x)),i)),
+            undo(|t:X| test(add(q(join(x,x)),q(t))),counts(x,test,start)))))(
+    |i:K| p(sub(i,add(q(x),q(x)))),
+    cancel(add(q(x),q(x)),add(q(x),q(u)),p,observed));
+
+// X consists of future classes. The step f has no assumed inverse.
+// Both classes return after a positive number of steps. The first
+// return is a walk from f(x) to x. The second uses a power g of f
+// from f(y) to y, with no relation between the two return times.
+//
+// Folding powers proves f g = g f. Thus i = g(f(i)) propagates to
+// f(i). Start with y, pass to f(y) = f(x), then follow the first
+// return to x. Now applying g to the common successor recovers both.
+public theorem bell_recurrent(
+    X:Type,f:fn(X)->X,x:X,y:X,
+    back:fn<m:meta fn(X)->Type(1)>(m(f(x)),fn<i:meta X>(m(i))->m(f(i)))->m(x),
+    other:fn<m:meta fn(X)->Type(1)>(m(f(y)),fn<i:meta X>(m(i))->m(f(i)))->m(y),
+    meet:fn<p:meta fn(X)->Type>(p(f(y)))->p(f(x)),
+    p:fn(X)->Type,observed:p(y)):p(x)
+proof = other(
+    |z:X| forall out:Type. forall k:fn<g:meta fn(X)->X>(
+        fn<i:meta X,t:meta fn(X)->Type>(t(f(g(i))))->t(g(f(i))),
+        fn<t:meta fn(X)->Type>(t(z))->t(g(f(y))))->out. out,
+    |out:Type| |k:fn<g:meta fn(X)->X>(
+        fn<i:meta X,t:meta fn(X)->Type>(t(f(g(i))))->t(g(f(i))),
+        fn<t:meta fn(X)->Type>(t(f(y)))->t(g(f(y))))->out|
+        k(|i:X| i,|i:X| |t:fn(X)->Type| |h:t(f(i))| h,|t:fn(X)->Type| |h:t(f(y))| h),
+    |z:X| |ih:fn<out:meta Type>(fn<g:meta fn(X)->X>(
+        fn<i:meta X,t:meta fn(X)->Type>(t(f(g(i))))->t(g(f(i))),
+        fn<t:meta fn(X)->Type>(t(z))->t(g(f(y))))->out)->out|
+    |out:Type| |k:fn<g:meta fn(X)->X>(
+        fn<i:meta X,t:meta fn(X)->Type>(t(f(g(i))))->t(g(f(i))),
+        fn<t:meta fn(X)->Type>(t(f(z)))->t(g(f(y))))->out|
+        ih(out,|g:fn(X)->X| |comm:fn<i:meta X,t:meta fn(X)->Type>(t(f(g(i))))->t(g(f(i)))|
+            |atZ:fn<t:meta fn(X)->Type>(t(z))->t(g(f(y)))|
+            k(|i:X| f(g(i)),
+                |i:X| |t:fn(X)->Type| comm(i,|j:X| t(f(j))),
+                |t:fn(X)->Type| atZ(|j:X| t(f(j))))),
+    p(x),|g:fn(X)->X| |comm:fn<i:meta X,t:meta fn(X)->Type>(t(f(g(i))))->t(g(f(i)))|
+    |cycle:fn<t:meta fn(X)->Type>(t(y))->t(g(f(y)))|
+    (|push:fn<i:meta X>(fn<t:meta fn(X)->Type>(t(i))->t(g(f(i))))->
+             fn<t:meta fn(X)->Type>(t(f(i)))->t(g(f(f(i))))|
+    back(|i:X| forall t:fn(X)->Type. forall h:t(i). t(g(f(i))),
+        |t:fn(X)->Type| |h:t(f(x))|
+            meet(|j:X| t(g(f(j))),
+                push(y,cycle,t,meet(|j:X| forall k:t(j). t(f(y)),|k:t(f(y))| k)(h))),
+        push,|i:X| forall h:p(i). p(x),|h:p(x)| h)(
+            meet(|i:X| p(g(i)),cycle(p,observed))))(
+    |i:X| |prior:fn<t:meta fn(X)->Type>(t(i))->t(g(f(i)))|
+    |t:fn(X)->Type| |h:t(f(i))|
+        comm(f(i),t,prior(|j:X| t(f(j)),h))));
+
+// X is the quotient by every future observation. Actions x,u
+// and y,v are opposite moves of the two ports. The empty branches
+// u then y and x then v preserve the future in each preparation.
+// Both right actions can now be replaced by the anchor actions in
+// any test. No positivity or global inverse function is assumed.
+public theorem bell_silent(
+    X:Type,x:fn(X)->X,u:fn(X)->X,y:fn(X)->X,v:fn(X)->X,
+    undo:fn<i:meta X,p:meta fn(X)->Type>(p(i))->p(u(x(i))),
+    mp:fn<i:meta X,p:meta fn(X)->Type>(p(y(u(i))))->p(i),
+    pm:fn<i:meta X,p:meta fn(X)->Type>(p(v(x(i))))->p(i),
+    t:X,p:fn(X,X)->Type,observed:p(y(t),v(t))):p(x(t),u(t))
+proof = (|forward:fn<i:meta X,f:meta fn(X)->Type>(f(y(i)))->f(x(i))|
+    pm(u(t),|z:X| p(x(t),z),
+        forward(u(t),|z:X| p(x(t),v(z)),
+            mp(t,|z:X| forall a:p(x(t),v(z)). p(x(t),v(y(u(t)))),
+                |a:p(x(t),v(y(u(t))))| a)(
+                    forward(t,|z:X| p(z,v(t)),observed)))))(
+    |i:X| |f:fn(X)->Type| |seen:f(y(i))|
+        mp(x(i),f,undo(i,|z:X| f(y(z)),seen)));

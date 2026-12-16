@@ -73,6 +73,105 @@
       "mutation_rejected": "type_mismatch"
     },
     {
+      "name": "bell_orbit_sign",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "3e05ec369ffd7cd2ca10a8a8e1b00895e5b8a8c18f770d8ef5689bd09d1defa2",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_return",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "d71c7d61f4af210c8269c315963aa7a4a46350834e3823dac3b7b2e476aa619e",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_replay_marks",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "6d4bd9b23c976d6a636eab43a055a19b0022504826b25b863bd7ac6d0f4de055",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_replay_futures",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "4adfc0108781472c21320921178106dd56b11b872b104e320864cc6c0223f298",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_route_injection",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "d98646d95c22a3851fee1f6615ecdc35b6952d12d3641258cf1cf85e80ad4f45",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_route_diagonal",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "dc4cc2dc3ce1bd2d25ecf3e1e32c3dfde3a56f1ecd83ebb0b4cbefa754e68815",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_recurrent",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "63e224b54d75fb4dc2fcdc4c79ba878b9f71c4e9450740192b1e58366a8c6d74",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_silent",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "54d23b7e69011504bd21aae0b872412f6f6a6745f3dd7fc2ccbd596765dc6fe4",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "9162a5c6800a5837beaf468329abc1a5500b071cb82b4086fb0bbea039a03d8d",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_unstable",
+      "profile": "finite",
+      "cases": 2,
+      "source_sha256": "0e50957fa0ed30a7e2530c8b99e6756492926328277d0c6ce71746faab7615cd",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "8d22b9f48f11126563851216eb010d399c41ad5418c7a2dd9afa703de63e0d71",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "bell_failed_transfer",
+      "profile": "finite",
+      "cases": 3,
+      "source_sha256": "0e50957fa0ed30a7e2530c8b99e6756492926328277d0c6ce71746faab7615cd",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "e3abe4992cf24805e95e8089a6fdb566181af4d902a1dbfd9a92e1ad5397562d",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "bell_lost_mark",
+      "profile": "finite",
+      "cases": 2,
+      "source_sha256": "0e50957fa0ed30a7e2530c8b99e6756492926328277d0c6ce71746faab7615cd",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "85221cbf05bfef8cc2b27d73ab93a3bc34a716cf880de7866b3dbc6042e83812",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
       "name": "sign_response",
       "profile": "pi-id",
       "cases": null,

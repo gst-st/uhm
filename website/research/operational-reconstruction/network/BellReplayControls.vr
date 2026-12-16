@@ -1,0 +1,60 @@
+// The raw meter reads its bit as 0 or 1. Its only command is its
+// own inverse. From 0 the first increments are +1 and -1, hence Q=-2.
+// The next command reverses their strict comparison.
+fn toggle(x:Bool)->Bool { !x }
+fn rising(x:Bool)->Bool { !x && toggle(x) }
+fn falling(x:Bool)->Bool { x && !toggle(x) }
+
+fn bell_unstable(x:Bool)->Bool
+    ensures result
+{
+    let y = toggle(x);
+    (toggle(y)==x) &&
+    (if x { falling(x) && rising(y) } else { rising(x) && falling(y) })
+}
+
+// A three-state control for the return obstruction alone. The state
+// itself is visible. In the second row the second button runs in reverse.
+// Both row tests hold, yet a double press in the first row is live.
+// The identity transfer respects button 0 and fails on button 1.
+// This cyclic dial is not an all-word calibrated counter.
+type Dial is Zero | One | Two;
+fn same(x:Dial,y:Dial)->Bool {
+    match x {
+        Dial.Zero=>match y { Dial.Zero=>true, _=>false },
+        Dial.One=>match y { Dial.One=>true, _=>false },
+        _=>match y { Dial.Two=>true, _=>false }
+    }
+}
+fn advance(x:Dial)->Dial {
+    match x { Dial.Zero=>Dial.One, Dial.One=>Dial.Two, _=>Dial.Zero }
+}
+fn retreat(x:Dial)->Dial {
+    match x { Dial.Zero=>Dial.Two, Dial.One=>Dial.Zero, _=>Dial.One }
+}
+fn press(row:Bool,button:Bool,x:Dial)->Dial {
+    if row && button { retreat(x) } else { advance(x) }
+}
+
+fn bell_failed_transfer(x:Dial)->Bool
+    ensures result
+{
+    let y = press(true,false,x);
+    let z = press(false,true,x);
+    same(press(true,true,y),x) && same(press(false,false,x),z) &&
+    !same(press(false,true,z),x) && same(y,press(false,false,x)) && !same(press(true,true,x),z)
+}
+
+// One channel loses a stored sign. The same reversible pulse is
+// issued in both channels. With the collapsing representation,
+// a visible transition in the first channel is invisible in the second.
+fn keep(x:Bool)->Bool { x }
+fn collapse(x:Bool)->Bool { false }
+
+fn bell_lost_mark(x:Bool)->Bool
+    ensures result
+{
+    let u = keep(x);
+    let v = collapse(x);
+    (keep(toggle(u))!=u) && (collapse(toggle(v))==v)
+}
