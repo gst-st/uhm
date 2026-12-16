@@ -4,6 +4,7 @@ from actica_sign_contracts import install as sign_contracts
 from bell_contracts import (install as bell_contracts, check_controls as check_bell_controls,
                             check_flow_controls, check_registration_controls)
 from inquiry_contracts import install as inquiry_contracts, check_controls as check_inquiry_controls
+from inquiry_birth_contracts import install as birth_contracts, check_controls as check_birth_controls
 import hashlib
 import json
 from pathlib import Path
@@ -2587,7 +2588,10 @@ BELL_TYPES, BELL_SPECS = bell_contracts(app,arity,pi,arrow,quantify,telescope,su
 
 INQUIRY_TYPES, INQUIRY_SPECS = inquiry_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
 
+BIRTH_TYPES, BIRTH_SPECS = birth_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
+
 LOGICAL_TYPES = {
+    **BIRTH_TYPES,
     **INQUIRY_TYPES,
     **BELL_TYPES,
     **SIGN_TYPES,
@@ -3211,6 +3215,7 @@ SPECS = [
     ('VisibleControls.vr','finite','cyclic_walk',8,
      'let w = reflect(Label.A,Label.C)','let w = reflect(Label.A,Label.B)'),
     *INQUIRY_SPECS,
+    *BIRTH_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3234,6 +3239,7 @@ def main():
     check_flow_controls((ROOT/'BellFlowControls.vr').read_text(), compact, expect)
     check_registration_controls((ROOT/'BellRegistrationControls.vr').read_text(), compact, expect)
     check_inquiry_controls((ROOT/'InquiryControls.vr').read_text(), compact, expect)
+    check_birth_controls((ROOT/'InquiryBirthControls.vr').read_text(), compact, expect)
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())

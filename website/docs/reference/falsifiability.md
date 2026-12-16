@@ -19,6 +19,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## When does an inquiring lineage leave more descendants? {#offspring}
+
+[P] Before the [reproduction trial](../core/foundations/inquiry-and-reproduction#contact), fix the contacts, places, commands, deadlines and number of founders of each type. Check separately that each parent receives its own resources, that places can be filled together and that both sensor and response are inherited exactly. Mask contact side apart from the reading. Measure copies under each command on separate preparations. Freeze the forecast before counting the held-out generations.
+
+1. For contacts with rows $(a,b)$ and $(c,d)$ start one founder per assignment, four per group. The merged sensor leaves its second assignment unused. Expect equal numbers of children. Grandchildren of the distinguishing group minus grandchildren of the other must equal $2(a-b)(d-c)$. A shared best command precludes a positive difference.
+2. Reserve a three-command trial with rows $(6,5,1)$ and $(5,6,1)$ and all nine assignments per group. Expect 660 grandchildren against 738 and the distinguishing group's first strict lead in generation 16.
+3. In the [deadline intervention](../core/foundations/inquiry-and-reproduction#time) keep one type per lineage. With three sockets compare two schedules. After two generations expect 9 against 4 for intervals $(4,4)$ and 3 against 4 for $(1,7)$.
+
+A changed inherited response or competition for one place invalidates the premises. If the premises hold, any discrepancy in exact counts rejects the stated deterministic model. A table revised using the held-out generations needs a fresh trial. These are model predictions.
+
 ## Can a source keep making distinctions? {#inquiry-selection}
 
 [P] Before using the [finite criterion](../core/foundations/selection-and-inquiry#law), freeze the preparations, access to the record, $N$ modes, menus and possible replies. Check on different histories that the same transition has the same retention and split labels. An unlisted observed reply refutes completeness. Absence from a finite sample does not establish impossibility.

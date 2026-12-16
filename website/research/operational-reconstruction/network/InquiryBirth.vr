@@ -1,0 +1,174 @@
+// rep chooses a preparation at each reachable fine code. Its values
+// elsewhere are unrestricted. Refinement makes the old answer at
+// that representative independent of the choice. Replay one command
+// per code. Transport in both directions works for any predicate on
+// commands, including admission of a specified birth slot at w.
+public theorem birth_replay(
+    W:Type,C:Type,D:Type,A:Type,old:fn(W)->C,fine:fn(W)->D,rep:fn(D)->W,
+    section:fn<w:meta W,p:meta fn(D)->Type>(p(fine(w)))->p(fine(rep(fine(w)))),
+    keep:fn<u:meta W,v:meta W,p:meta fn(C)->Type>(
+        fn<q:meta fn(D)->Type>(q(fine(u)))->q(fine(v)),p(old(u)))->p(old(v)),
+    pick:fn(C)->A,R:Type,use:fn<act:meta fn(D)->A>(
+        fn<w:meta W,p:meta fn(A)->Type>(p(pick(old(w))))->p(act(fine(w))),
+        fn<w:meta W,p:meta fn(A)->Type>(p(act(fine(w))))->p(pick(old(w))))->R):R
+proof = use(|d:D| pick(old(rep(d))),
+    |w:W| |p:fn(A)->Type| keep(w,rep(fine(w)),|c:C| p(pick(c)),section(w)),
+    |w:W| |p:fn(A)->Type|
+        keep(w,rep(fine(w)),|c:C| forall h:p(pick(c)). p(pick(old(w))),
+            section(w),|h:p(pick(old(w)))| h));
+
+// I ranges over the fine classes in ONE old class. count(i,b) is
+// the number of independent birth slots in class i under command b.
+// pick realizes a maximum in each fine class. The old command a is
+// arbitrary. The two totals are taken over the same census. fold
+// enumerates it from zero. first allows each i to be counted first
+// and the rest in any order. Repetitions do not affect the argument.
+//
+// For natural counts cancel follows by replacing the larger last
+// summand by the smaller one and cancelling. The old total is at
+// most the new one. The reverse bound holds exactly when a itself
+// maximizes every fine class, including when maxima are nonunique.
+public theorem birth_common(
+    I:Type,A:Type,K:Type,zero:K,add:fn(K,K)->K,le:fn(K,K)->Type,
+    refl:le(zero,zero),
+    trans:fn<u:meta K,v:meta K,w:meta K>(le(u,v),le(v,w))->le(u,w),
+    mono:fn<u:meta K,v:meta K,c:meta K,d:meta K>(
+        le(u,v),le(c,d))->le(add(u,c),add(v,d)),
+    cancel:fn<u:meta K,v:meta K,c:meta K,d:meta K>(
+        le(c,d),le(add(v,d),add(u,c)))->le(v,u),
+    count:fn(I,A)->K,pick:fn(I)->A,
+    best:fn<i:meta I,b:meta A,t:meta K>(Path<K>(count(i,b),t))->le(t,count(i,pick(i))),
+    a:A,lo:K,hi:K,
+    fold:fn<m:meta fn(K,K)->Type>(m(zero,zero),
+        fn<i:meta I,u:meta K,v:meta K>(m(u,v))->m(add(u,count(i,a)),add(v,count(i,pick(i)))))->m(lo,hi),
+    first:fn<j:meta I,m:meta fn(K,K)->Type>(m(count(j,a),count(j,pick(j))),
+        fn<i:meta I,u:meta K,v:meta K>(m(u,v))->m(add(u,count(i,a)),add(v,count(i,pick(i)))))->m(lo,hi),
+    R:Type,use:fn(
+        le(lo,hi),
+        fn<j:meta I,b:meta A>(le(hi,lo))->le(count(j,b),count(j,a)),
+        fn(fn<i:meta I,b:meta A,t:meta K>(Path<K>(count(i,b),t))->le(t,count(i,a)))->le(hi,lo))->R):R
+proof = use(
+    fold(le,refl,|i:I| |u:K| |v:K| |h:le(u,v)|
+        mono(u,v,count(i,a),count(i,pick(i)),h,best(i,a,count(i,a),@builtin_refl(count(i,a))))),
+    |j:I| |b:A| |reverse:le(hi,lo)|
+        trans(count(j,b),count(j,pick(j)),count(j,a),best(j,b,count(j,b),@builtin_refl(count(j,b))),
+            first(j,|u:K| |v:K| forall h:le(v,u). le(count(j,pick(j)),count(j,a)),
+                |h:le(count(j,pick(j)),count(j,a))| h,
+                |i:I| |u:K| |v:K| |ih:fn(le(v,u))->le(count(j,pick(j)),count(j,a))|
+                |h:le(add(v,count(i,pick(i))),add(u,count(i,a)))|
+                    ih(cancel(u,v,count(i,a),count(i,pick(i)),best(i,a,count(i,a),@builtin_refl(count(i,a))),h)),
+                reverse)),
+    |common:fn<i:meta I,b:meta A,t:meta K>(Path<K>(count(i,b),t))->le(t,count(i,a))|
+        fold(|u:K| |v:K| le(v,u),refl,|i:I| |u:K| |v:K| |h:le(v,u)|
+            mono(v,u,count(i,pick(i)),count(i,a),h,
+                common(i,pick(i),count(i,pick(i)),@builtin_refl(count(i,pick(i)))))));
+
+// X and Y are generations of individuals. Each child has one parent.
+// send commutes with parenthood and separates siblings. The map on
+// generation zero is injective. B marks any set of excluded roots
+// and a subset of their descendants. The induction proves injectivity
+// at every depth and excludes every surviving B individual from the
+// image. A strict count requires finite generations and a B survivor.
+public theorem birth_lineage(
+    N:Type,z:N,s:fn(N)->N,
+    ind:fn<m:meta fn(N)->Type,i:meta N>(m(z),fn<j:meta N>(m(j))->m(s(j)))->m(i),
+    X:fn(N)->Type,Y:fn(N)->Type,send:fn<i:meta N>(X(i))->Y(i),
+    px:fn<i:meta N>(X(s(i)))->X(i),py:fn<i:meta N>(Y(s(i)))->Y(i),
+    subst:fn<i:meta N,u:meta Y(i),v:meta Y(i),p:meta fn(Y(i))->Type>(
+        Path<Y(i)>(u,v),p(u))->p(v),
+    commute:fn<i:meta N,u:meta X(s(i)),p:meta fn(Y(i))->Type>(
+        p(py(i,send(s(i),u))))->p(send(i,px(i,u))),
+    roots:fn<u:meta X(z),v:meta X(z)>(
+        Path<Y(z)>(send(z,u),send(z,v)))->Path<X(z)>(u,v),
+    siblings:fn<i:meta N,u:meta X(s(i)),v:meta X(s(i))>(
+        Path<X(i)>(px(i,u),px(i,v)),Path<Y(s(i))>(send(s(i),u),send(s(i),v)))->Path<X(s(i))>(u,v),
+    B:fn<i:meta N>(Y(i))->Type,
+    gap:fn<u:meta X(z),F:meta Type>(B(z,send(z,u)))->F,
+    prior:fn<i:meta N,y:meta Y(s(i))>(B(s(i),y))->B(i,py(i,y)),
+    n:N,R:Type,use:fn(
+        fn<u:meta X(n),v:meta X(n)>(Path<Y(n)>(send(n,u),send(n,v)))->Path<X(n)>(u,v),
+        fn<u:meta X(n),F:meta Type>(B(n,send(n,u)))->F)->R):R
+proof = use(
+    ind(|i:N| forall u:X(i). forall v:X(i). forall h:Path<Y(i)>(send(i,u),send(i,v)). u==v,
+        n,roots,
+        |i:N| |ih:fn<u:meta X(i),v:meta X(i)>(Path<Y(i)>(send(i,u),send(i,v)))->Path<X(i)>(u,v)|
+        |u:X(s(i))| |v:X(s(i))| |h:Path<Y(s(i))>(send(s(i),u),send(s(i),v))|
+        siblings(i,u,v,
+            ih(px(i,u),px(i,v),
+                commute(i,u,|y:Y(i)| y==send(i,px(i,v)),
+                commute(i,v,|y:Y(i)| py(i,send(s(i),u))==y,
+                    subst(s(i),send(s(i),u),send(s(i),v),
+                        |w:Y(s(i))| py(i,send(s(i),u))==py(i,w),h,@builtin_refl(py(i,send(s(i),u))))))),h)),
+    |x:X(n)| |out:Type|
+    ind(|i:N| forall u:X(i). forall b:B(i,send(i,u)). out,
+        n,|u:X(z)| gap(u,out),
+        |i:N| |ih:fn<u:meta X(i)>(B(i,send(i,u)))->out| |u:X(s(i))| |b:B(s(i),send(s(i),u))|
+            ih(px(i,u),commute(i,u,B(i),prior(i,send(s(i),u),b))),x));
+
+// Generations with replacement. Each parent of the first type has
+// a births and each parent of the second has b. The rates and both
+// recurrences are premises. For natural counts, arbitrary k and
+// every n >= k*b, the second population exceeds k times the first,
+// provided the second starts alive and at least as large.
+//
+// Induct on i to show i*x(i) < y(i)*b. In the successor step
+// multiply the old comparison weakly by a (possibly zero), then
+// add x(i+1) < y(i+1). Bound a+1 by b. No division or limiting
+// assumption enters. The only discrete order rule is gap.
+public theorem birth_growth(
+    N:Type,z:N,s:fn(N)->N,
+    ind:fn<m:meta fn(N)->Type,i:meta N>(m(z),fn<j:meta N>(m(j))->m(s(j)))->m(i),
+    add:fn(N,N)->N,mul:fn(N,N)->N,le:fn(N,N)->Type,lt:fn(N,N)->Type,
+    refl:fn<u:meta N,v:meta N>(Path<N>(u,v))->le(u,v),
+    weak:fn<u:meta N,v:meta N>(lt(u,v))->le(u,v),
+    gap:fn<u:meta N,v:meta N>(lt(u,v))->le(s(u),v),
+    below:fn<u:meta N,v:meta N,w:meta N>(le(u,v),lt(v,w))->lt(u,w),
+    above:fn<u:meta N,v:meta N,w:meta N>(lt(u,v),le(v,w))->lt(u,w),
+    mono:fn<u:meta N,v:meta N,c:meta N,d:meta N>(le(u,v),le(c,d))->le(mul(u,c),mul(v,d)),
+    scale:fn<u:meta N,c:meta N,d:meta N>(lt(z,u),lt(c,d))->lt(mul(u,c),mul(u,d)),
+    positive:fn<u:meta N,v:meta N>(lt(z,u),lt(z,v))->lt(z,mul(u,v)),
+    cancel:fn<u:meta N,v:meta N,w:meta N>(lt(mul(u,w),mul(v,w)))->lt(u,v),
+    combine:fn<u:meta N,v:meta N,c:meta N,d:meta N>(le(u,v),lt(c,d))->lt(add(u,c),add(v,d)),
+    zero:fn<u:meta N,p:meta fn(N)->Type>(p(z))->p(mul(z,u)),
+    left:fn<u:meta N,v:meta N,p:meta fn(N)->Type>(p(add(mul(u,v),v)))->p(mul(s(u),v)),
+    right:fn<u:meta N,v:meta N,p:meta fn(N)->Type>(p(add(mul(u,v),u)))->p(mul(u,s(v))),
+    assoc:fn<u:meta N,v:meta N,w:meta N,p:meta fn(N)->Type>(p(mul(mul(u,v),w)))->p(mul(u,mul(v,w))),
+    swap:fn<u:meta N,v:meta N,w:meta N,p:meta fn(N)->Type>(p(mul(mul(u,v),w)))->p(mul(mul(u,w),v)),
+    a:N,b:N,nonneg:le(z,a),more:lt(a,b),
+    x:fn(N)->N,y:fn(N)->N,initial:le(x(z),y(z)),live:lt(z,y(z)),
+    birthX:fn<i:meta N,p:meta fn(N)->Type>(p(mul(x(i),a)))->p(x(s(i))),
+    birthY:fn<i:meta N,p:meta fn(N)->Type>(p(mul(y(i),b)))->p(y(s(i))),
+    k:N,n:N,time:le(mul(k,b),n)):lt(mul(k,x(n)),y(n))
+proof = (|alive:lt(z,b)|
+    cancel(mul(k,x(n)),y(n),b,
+        swap(k,b,x(n),|u:N| lt(u,mul(y(n),b)),
+        below(mul(mul(k,b),x(n)),mul(n,x(n)),mul(y(n),b),
+            mono(mul(k,b),n,x(n),x(n),time,refl(x(n),x(n),@builtin_refl(x(n)))),
+            ind(|i:N| lt(mul(i,x(i)),mul(y(i),b)),n,
+                zero(x(z),|u:N| lt(u,mul(y(z),b)),positive(y(z),b,live,alive)),
+                |i:N| |ih:lt(mul(i,x(i)),mul(y(i),b))|
+                (|prior:le(x(i),y(i))| |viable:lt(z,y(i))|
+                    above(mul(s(i),x(s(i))),mul(y(s(i)),s(a)),mul(y(s(i)),b),
+                        left(i,x(s(i)),|u:N| lt(u,mul(y(s(i)),s(a))),
+                        right(y(s(i)),a,|v:N| lt(add(mul(i,x(s(i))),x(s(i))),v),
+                            combine(mul(i,x(s(i))),mul(y(s(i)),a),x(s(i)),y(s(i)),
+                                birthX(i,|u:N| le(mul(i,u),mul(y(s(i)),a)),
+                                birthY(i,|v:N| le(mul(i,mul(x(i),a)),mul(v,a)),
+                                assoc(i,x(i),a,|u:N| le(u,mul(mul(y(i),b),a)),
+                                    mono(mul(i,x(i)),mul(y(i),b),a,a,
+                                        weak(mul(i,x(i)),mul(y(i),b),ih),refl(a,a,@builtin_refl(a)))))),
+                                birthX(i,|u:N| lt(u,y(s(i))),
+                                birthY(i,|v:N| lt(mul(x(i),a),v),
+                                    below(mul(x(i),a),mul(y(i),a),mul(y(i),b),
+                                        mono(x(i),y(i),a,a,prior,refl(a,a,@builtin_refl(a))),
+                                        scale(y(i),a,b,viable,more))))))),
+                        mono(y(s(i)),y(s(i)),s(a),b,
+                            refl(y(s(i)),y(s(i)),@builtin_refl(y(s(i)))),gap(a,b,more))))(
+                    ind(|j:N| le(x(j),y(j)),i,initial,
+                        |j:N| |h:le(x(j),y(j))|
+                        birthX(j,|u:N| le(u,y(s(j))),
+                        birthY(j,|v:N| le(mul(x(j),a),v),
+                            mono(x(j),y(j),a,b,h,weak(a,b,more))))),
+                    ind(|j:N| lt(z,y(j)),i,live,
+                        |j:N| |h:lt(z,y(j))| birthY(j,|v:N| lt(z,v),positive(y(j),b,h,alive)))))))))(
+    below(z,a,b,nonneg,more));

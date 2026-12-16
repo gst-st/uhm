@@ -1,0 +1,76 @@
+// Compare two pairs of independent zero-or-one birth counts via
+// their thresholds of one and two. A row optimum need not be unique.
+fn more(x:Bool,y:Bool,u:Bool,v:Bool)->Bool {
+    ((x || y) && !(u || v)) || ((x && y) && !(u && v))
+}
+fn best(x:Bool,y:Bool)->Bool { x || !y }
+
+// All two-site, two-action, single-slot tables. Commands are columns
+// (a,c) and (b,d). With a split the sites can choose independently.
+fn birth_table(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let x = a || b;
+    let y = c || d;
+    let left = best(a,b) && best(c,d);
+    let right = best(b,a) && best(d,c);
+    !more(a,c,x,y) && !more(b,d,x,y) &&
+    (more(x,y,a,c)==!left) && (more(x,y,b,d)==!right)
+}
+
+// Opposing contacts. If a single wiring is installed after the split,
+// it can gain one, break even, or lose one to either shared action.
+fn opens(site:Bool,a:Bool)->Bool { site==a }
+fn birth_wiring(a:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let u = opens(false,a);
+    let v = opens(true,a);
+    let l = opens(false,x);
+    let r = opens(true,y);
+    (u!=v) && (more(l,r,u,v)==(!x && y)) && (more(u,v,l,r)==(x && !y))
+}
+
+// Same contacts with the right wiring. Setup uses the marked slots
+// before the brood is counted. This changes the available positions.
+fn birth_debit(a:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let u = opens(false,a);
+    let v = opens(true,a);
+    let l = opens(false,false) && !c;
+    let r = opens(true,true) && !d;
+    (more(l,r,u,v)==(!c && !d)) && (more(u,v,l,r)==(c && d))
+}
+
+// A matched root and an extra one can each leave one descendant.
+// If the two parents reuse a single physical slot, only one can fill
+// it. A living extra branch alone no longer ensures a strict gain.
+fn birth_survival(base:Bool,extra:Bool,shared:Bool)->Bool
+    ensures result
+{
+    let first = base || (shared && extra);
+    let second = !shared && extra;
+    !more(base,false,first,second) &&
+    (more(first,second,base,false)==(extra && !(base && shared)))
+}
+
+// Three sites, three commands. A command misses just its namesake.
+// Every pair of sites shares a maximizing action. No single action
+// reaches the three births possible with separate choices.
+type Port is A | B | C;
+fn admits(i:Port,a:Port)->Bool {
+    match i {
+        Port.A=>match a { Port.A=>false,_=>true },
+        Port.B=>match a { Port.B=>false,_=>true },
+        Port.C=>match a { Port.C=>false,_=>true }
+    }
+}
+fn both(i:Port,j:Port,a:Port)->Bool { admits(i,a) && admits(j,a) }
+fn birth_triple(i:Port,j:Port)->Bool
+    ensures result
+{
+    (both(i,j,Port.A) || both(i,j,Port.B) || both(i,j,Port.C)) &&
+    !(admits(Port.A,i) && admits(Port.B,i) && admits(Port.C,i)) &&
+    admits(Port.A,Port.B) && admits(Port.B,Port.C) && admits(Port.C,Port.A)
+}

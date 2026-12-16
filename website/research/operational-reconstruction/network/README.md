@@ -51,6 +51,17 @@ example : trace [0,1,2,3,1,6,7] =
 * [ActicaSign.vr](ActicaSign.vr) independently proves the local unfolding, folding, prefix and single-branch recovery arguments in native Verum. [Logical contracts](actica_sign_contracts.py) pin all premises and require rejection of a change to each of these four obligations. The full tree and graph arguments are checked in Lean.
 * [ResolutionSweep](../ResolutionSweep.lean), run by `--origins-sweep`, compares the graph and cycle decisions to independent enumeration of stable partitions on seven tables. It checks all 32,768 combinations of a binary sensor and an ordered pair across two eight-state tables against unrestricted two-sided contexts. Each has 240 order-sensitive sensors. Left commands alone recover the full profile for 192 of these on the square and all 240 on the quaternion table.
 
+## Inquiry and reproduction
+
+[When does discovery leave more descendants?](../../../docs/core/foundations/inquiry-and-reproduction.md) distinguishes an available experiment from the contacts that actually occur. The observer need not compute reproductive value. Each occupied slot carries a copy of its parent's sensor and response. Fresh independent slots per parent and exact inheritance are explicit premises.
+
+* [Brood](InquiryBrood.lean) counts simultaneous births. [Conflict](InquiryConflict.lean) gives the common maximizer criterion on occupied codes. [Contact](InquiryContact.lean) realizes a separating trial on any pair.
+* [Lineage](InquiryLineage.lean) counts descendant addresses and proves the periodic test including extinction and intermediate times. [Inheritance](InquiryInheritance.lean) sums the contributions of all founders, derives the asymptotic criterion and identifies its exact relation to a conflict under full coverage of reactions.
+* [Duality](InquiryDuality.lean) recovers retention and splitting from pair trials and transfers the continued inquiry bound. With two commands and two contacts it proves the second-generation sign test. With a third command the first lead can be arbitrarily late. [Census](InquiryCensus.lean) proves that the first 2m exact totals, starting at generation zero, suffice for m founders under stationary copying.
+* [Actica realization](../ActicaOffspring.lean) evaluates preparation, self-action and deposition in the same source. It proves inheritance via stroke cancellation, the contact deadline, and reversals under changes of timing or wiring at the same thirteen conditions.
+* [OffspringSweep](../OffspringSweep.lean), included in `--origins-sweep`, checks all 625 two-contact tables with entries from 0 to 4, 3,234 individual contact outcomes, 162 schedule counts and a third-command example with the first lead at generation 16.
+* [Native Verum](InquiryBirth.vr) checks replay, the common optimum argument, transport of descendant addresses and a growth bound under their stated premises. [Finite controls](InquiryBirthControls.vr) cover 49 inputs. [Contracts](inquiry_birth_contracts.py) specify the obligations, altered cases and control semantics. The full duality, delays, census and Actica realization are Lean results.
+
 ## Selection and inquiry
 
 [Selection and inquiry](../../../docs/core/foundations/selection-and-inquiry.md) asks when a source can keep refining the distinctions available in its own record. The result is about capability and trajectories. No fitness function or population law is assumed.

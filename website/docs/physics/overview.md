@@ -36,6 +36,8 @@ The [local clock](../core/foundations/common-start#epoch) reconstructs a common 
 
 [T] [Source selection](../core/foundations/selection-and-inquiry#source) separates the capacity to continue measuring from its realization. In one Actica source two internal wirings preserve every acquired distinction. Only the one using the contact phase continues refining the partition of preparations. The physical formation of that connection requires a separate explanation.
 
+[T] [Reproduction deadlines](../core/foundations/inquiry-and-reproduction#time) can reverse selection at fixed total time. In an Actica model with three fresh sockets per parent, two intervals of four steps give the inquiring lineage 9 descendants against 4. Intervals of one and seven steps give 3 against 4. Physical application requires independent checks of copying and socket availability.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

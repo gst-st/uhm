@@ -196,6 +196,13 @@ import InquiryRefinement
 import InquiryRecurrence
 import InquiryTransport
 import InquirySharp
+import InquiryBrood
+import InquiryConflict
+import InquiryContact
+import InquiryLineage
+import InquiryInheritance
+import InquiryDuality
+import InquiryCensus
 import ActicaRetention
 import ActicaRetentionSensor
 import ActicaRetentionMemory
