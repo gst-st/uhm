@@ -1,0 +1,68 @@
+// On an orbit of relabellings, two equivariant laws agreeing at
+// one representative agree throughout. The comparison may be with
+// identity or complementation. The orbit and both equivariances are
+// inputs. No transitivity outside the given orbit is needed.
+public theorem assembly_orbit(
+    S:Type,A:Type,route:fn(A,S)->S,gate:fn(S)->S,model:fn(S)->S,
+    first:fn<a:meta A,i:meta S,p:meta fn(S)->Type>(
+        p(route(a,gate(i))))->p(gate(route(a,i))),
+    second:fn<a:meta A,i:meta S,p:meta fn(S)->Type>(
+        p(route(a,model(i))))->p(model(route(a,i))),
+    x:S,y:S,seed:fn<p:meta fn(S)->Type>(p(gate(x)))->p(model(x)),
+    path:fn<m:meta fn(S)->Type(1)>(m(x),fn<a:meta A,i:meta S>(m(i))->m(route(a,i)))->m(y)):
+    gate(y)==model(y)
+proof = path(|i:S| forall p:fn(S)->Type. forall h:p(gate(i)). p(model(i)),seed,
+    |a:A| |i:S| |ih:fn<p:meta fn(S)->Type>(p(gate(i)))->p(model(i))|
+    |p:fn(S)->Type| |h:p(gate(route(a,i)))|
+        second(a,i,p,ih(|u:S| p(route(a,u)),
+            first(a,i,|v:S| forall k:p(v). p(route(a,gate(i))),|k:p(route(a,gate(i)))| k,h))),
+    |u:S| gate(y)==u,@builtin_refl(gate(y)));
+
+// A single calibration act(x,e)=x is enough. Associativity puts
+// act(e,z) and z behind the same left translation by x. Cancel x
+// and reassociate to show that the detached result act(y,e) acts
+// like y on every z. This need not identify act(y,e) with y.
+public theorem assembly_neutral(
+    A:Type,act:fn(A,A)->A,
+    assoc:fn<i:meta A,j:meta A,k:meta A,p:meta fn(A)->Type>(
+        p(act(act(i,j),k)))->p(act(i,act(j,k))),
+    cancel:fn<i:meta A,j:meta A,k:meta A>(
+        Path<A>(act(i,j),act(i,k)))->Path<A>(j,k),
+    subst:fn<i:meta A,j:meta A,p:meta fn(A)->Type>(Path<A>(i,j),p(i))->p(j),
+    x:A,e:A,seed:Path<A>(act(x,e),x),y:A,z:A,R:Type,
+    use:fn(Path<A>(act(e,z),z),Path<A>(act(act(y,e),z),act(y,z)))->R):R
+proof = (|neutral:Path<A>(act(e,z),z)|
+    use(neutral,subst(act(e,z),z,|u:A| act(act(y,e),z)==act(y,u),neutral,
+        assoc(y,e,z,|v:A| act(act(y,e),z)==v,@builtin_refl(act(act(y,e),z))))))(
+    cancel(x,act(e,z),z,
+        subst(act(x,e),x,|u:A| act(x,act(e,z))==act(u,z),seed,
+            assoc(x,e,z,|v:A| v==act(act(x,e),z),@builtin_refl(act(act(x,e),z))))));
+
+// A physical state S encodes a signal A relative to an arbitrary
+// reference R. The local law concerns only encoded cells. The next
+// source is the previous target alone. Each blank may have a new
+// reference. detach is the action equality from assembly_neutral.
+// At any depth, acting on an arbitrary fresh target produces the
+// exact physical output of the founder at that target's reference.
+public theorem assembly_line(
+    S:Type,A:Type,R:Type,pack:fn(R,A)->S,contact:fn(S,S)->S,
+    act:fn(A,A)->A,e:A,
+    local:fn<r:meta R,s:meta R,x:meta A,y:meta A,p:meta fn(S)->Type>(
+        p(contact(pack(r,x),pack(s,y))))->p(pack(s,act(x,y))),
+    detach:fn<x:meta A,y:meta A,p:meta fn(A)->Type>(
+        p(act(act(x,e),y)))->p(act(x,y)),
+    r:R,x:A,last:S,
+    run:fn<m:meta fn(S)->Type(1)>(m(pack(r,x)),
+        fn<u:meta S,t:meta R>(m(u))->m(contact(u,pack(t,e))))->m(last),
+    s:R,z:A):contact(last,pack(s,z))==pack(s,act(x,z))
+proof = run(
+    |u:S| forall j:R. forall y:A. forall p:fn(S)->Type.
+        forall h:p(contact(u,pack(j,y))). p(pack(j,act(x,y))),
+    |j:R| |y:A| local(r,j,x,y),
+    |u:S| |t:R|
+    |ih:fn<j:meta R,y:meta A,p:meta fn(S)->Type>(
+        p(contact(u,pack(j,y))))->p(pack(j,act(x,y)))|
+    |j:R| |y:A| |p:fn(S)->Type| |h:p(contact(contact(u,pack(t,e)),pack(j,y)))|
+        detach(x,y,|a:A| p(pack(j,a)),
+            local(t,j,act(x,e),y,p,ih(t,e,|w:S| p(contact(w,pack(j,y))),h))),
+    s,z,|v:S| contact(last,pack(s,z))==v,@builtin_refl(contact(last,pack(s,z))));

@@ -1,0 +1,175 @@
+// H reads the same four physical bits once. Each output bit is its
+// input XOR the common decision. The cases below are respectively
+// one mark in each pair, or both marks in exactly one pair.
+fn half(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    ((a!=b) && (c!=d)) || ((a==b) && (c==d) && (a!=c))
+}
+fn out(bit:Bool,flip:Bool)->Bool { bit!=flip }
+
+// Check the decision independently via count thresholds. Comparing
+// all four thresholds checks the total before and after H.
+fn two(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    (a && b) || (c && d) || ((a || b) && (c || d))
+}
+fn three(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    (a && b && (c || d)) || (c && d && (a || b))
+}
+fn assembly_balance(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let f = half(a,b,c,d);
+    let i = out(a,f);
+    let j = out(b,f);
+    let k = out(c,f);
+    let l = out(d,f);
+    let g = half(i,j,k,l);
+    (f==(two(a,b,c,d) && !three(a,b,c,d))) &&
+    ((a || b || c || d)==(i || j || k || l)) &&
+    (two(a,b,c,d)==two(i,j,k,l)) && (three(a,b,c,d)==three(i,j,k,l)) &&
+    ((a && b && c && d)==(i && j && k && l)) &&
+    (out(i,g)==a) && (out(j,g)==b) && (out(k,g)==c) && (out(l,g)==d)
+}
+
+// All 24 orders of the input. The same out function acts at every
+// position, so only the common decision can depend on the ordering.
+fn assembly_symmetry(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let f = half(a,b,c,d);
+    (f==half(a,b,d,c)) && (f==half(a,c,b,d)) && (f==half(a,c,d,b)) &&
+    (f==half(a,d,b,c)) && (f==half(a,d,c,b)) && (f==half(b,a,c,d)) &&
+    (f==half(b,a,d,c)) && (f==half(b,c,a,d)) && (f==half(b,c,d,a)) &&
+    (f==half(b,d,a,c)) && (f==half(b,d,c,a)) && (f==half(c,a,b,d)) &&
+    (f==half(c,a,d,b)) && (f==half(c,b,a,d)) && (f==half(c,b,d,a)) &&
+    (f==half(c,d,a,b)) && (f==half(c,d,b,a)) && (f==half(d,a,b,c)) &&
+    (f==half(d,a,c,b)) && (f==half(d,b,a,c)) && (f==half(d,b,c,a)) &&
+    (f==half(d,c,a,b)) && (f==half(d,c,b,a))
+}
+
+// pack(r,x) has three fields code(r,x), mirror(r,x), r.
+fn code(r:Bool,x:Bool)->Bool { x!=r }
+fn mirror(r:Bool,x:Bool)->Bool { !code(r,x) }
+fn packed(a:Bool,b:Bool,c:Bool,r:Bool,x:Bool)->Bool {
+    (a==code(r,x)) && (b==mirror(r,x)) && (c==r)
+}
+
+// Use only the four routed inputs. The parent's unused mirror and
+// the target reference bypass H. Return the two outer ports crossed.
+fn assembly_contact(r:Bool,s:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let f = half(code(r,x),code(s,y),mirror(s,y),r);
+    let a = out(code(r,x),f);
+    let b = out(code(s,y),f);
+    let c = out(mirror(s,y),f);
+    let d = out(r,f);
+    packed(d,mirror(r,x),a,r,x) && packed(b,c,s,s,x!=y) &&
+    (packed(a,mirror(r,x),d,r,x)==!x)
+}
+
+// Change either reference or both, re-encoding each signal. Compare
+// the same decoded target under the four choices.
+fn result_bit(r:Bool,s:Bool,x:Bool,y:Bool)->Bool {
+    let f = half(code(r,x),code(s,y),mirror(s,y),r);
+    out(code(s,y),f)!=s
+}
+fn assembly_reference(r:Bool,s:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let v = result_bit(r,s,x,y);
+    (v==result_bit(!r,s,x,y)) && (v==result_bit(r,!s,x,y)) &&
+    (v==result_bit(!r,!s,x,y)) && (v==(x!=y))
+}
+
+// The second contact is driven by the actual first target. It has
+// no input wire from the founder. The new target can carry any z.
+fn assembly_detached(r:Bool,s:Bool,t:Bool,x:Bool,z:Bool)->Bool
+    ensures result
+{
+    let f = half(code(r,x),code(s,false),mirror(s,false),r);
+    let child = out(code(s,false),f);
+    let other = out(mirror(s,false),f);
+    let g = half(child,code(t,z),mirror(t,z),s);
+    let a = out(child,g);
+    let b = out(code(t,z),g);
+    let c = out(mirror(t,z),g);
+    let d = out(s,g);
+    packed(child,other,s,s,x) && packed(d,other,a,s,x) &&
+    packed(b,c,t,t,x!=z) && ((b!=t)==result_bit(r,t,x,z))
+}
+
+// With arbitrary target rails the output may fail readiness, and
+// the crossed return may disturb the parent. Determine exactly when.
+fn assembly_boundary(r:Bool,x:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let f = half(code(r,x),b,c,r);
+    let intact = packed(out(r,f),mirror(r,x),out(code(r,x),f),r,x);
+    let valid = out(b,f)!=out(c,f);
+    (valid==(b!=c)) && (intact==(valid || (!x && (r==b))))
+}
+
+// Three uses of H. Compute a switch, act on the target, then
+// uncompute the switch. Check the controls and every work port.
+fn assembly_switch(x:Bool,p:Bool,y:Bool,r:Bool)->Bool
+    ensures result
+{
+    let first = half(x,p,r,r);
+    let a = out(x,first);
+    let b = out(p,first);
+    let c = out(r,first);
+    let d = out(r,first);
+    let second = half(c,y,!y,r);
+    let e = out(c,second);
+    let u = out(y,second);
+    let v = out(!y,second);
+    let f = out(r,second);
+    let third = half(a,b,f,d);
+    let g = out(f,third);
+    let h = out(d,third);
+    let z = y!=((x!=r) && (p!=r));
+    (out(a,third)==x) && (out(b,third)==p) && (g==r) && (h==r) && (e==r) &&
+    (u==z) && (v==!z)
+}
+
+// Left rail of the switch at reference zero. The third contact
+// restores the source and scratch and never touches this rail.
+fn send(x:Bool,p:Bool,y:Bool)->Bool {
+    let f = half(x,p,false,false);
+    let c = out(false,f);
+    let g = half(c,y,!y,false);
+    out(y,g)
+}
+
+// Both controls start off. The two supplies are independent inputs.
+// Use each activated control to transfer the other onto a fresh board.
+fn assembly_seed(u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let f = half(false,false,u,v);
+    let a = out(false,f);
+    let b = out(false,f);
+    (out(u,f)==(u && !v)) && (out(v,f)==(v && !u)) &&
+    (a==(u && v)) && (b==a) && (send(a,b,false)==a) && (send(b,a,false)==b)
+}
+
+// The equal pair at the interface can be off or on. Reproduction
+// and an unrelated message are both checked on the returned control.
+fn assembly_inherit(p:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let l = send(p,p,false);
+    (l==p) && (send(l,l,false)==l) && (send(x,l,y)==(y!=(x && p)))
+}
+
+// Left translations of the right projection are identities. The
+// detached result has identical action but can differ from the source.
+fn project(x:Bool,y:Bool)->Bool { y }
+fn assembly_projection(e:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let child = project(y,e);
+    (project(e,e)==e) && (project(e,z)!=project(e,!z)) &&
+    (project(project(e,y),z)==project(e,project(y,z))) &&
+    (project(e,z)==z) && (project(child,z)==project(y,z)) && ((child==y)==(y==e))
+}

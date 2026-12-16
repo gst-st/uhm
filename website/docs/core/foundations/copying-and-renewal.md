@@ -95,6 +95,6 @@ This distinguishes sustained copying from unbounded accumulation. Each additiona
 
 The construction belongs to the setting of [conservative logic](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/fredkin_toffoli82.pdf) and [reversible computation](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html). The results concern distinguishable binary states. The conserved count is a model invariant. Identifying it with mass, energy or a thermodynamic cost would require a separate derivation and evidence.
 
-Actica alone selects neither a particular interaction nor a distribution of starting states. The construction exhibits an autonomous copying orbit, its basin of eligible preparations and a finite mechanism of inheritance. It leaves open how the medium produces its own couplings, interpreter and first usable correlations. The shared apparatus is not itself reproduced.
+Actica admits different interactions and starting distributions. The ring gives an autonomous copying orbit, its eligible preparations and a finite mechanism of inheritance. Its transfer apparatus is fixed. The [four-position experiment](./origin-of-the-copier#contact) tests the first correlations and the reproduction of the active circuit itself.
 
 [Tests and rejection conditions](../../reference/falsifiability#renewal) · [Proofs and controls](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#copying-and-renewal)

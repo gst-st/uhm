@@ -40,6 +40,8 @@ The [local clock](../core/foundations/common-start#epoch) reconstructs a common 
 
 [T] The [local copying mechanism](../core/foundations/copying-and-renewal#probe) distinguishes the motion of one mark from that of one vacancy. On three positions with reversible conservation of mark count, a difference between the routes is necessary and sufficient for bit transfer with fixed wiring. Whole words also require phase coordination. Physical realization of such a contact remains to be tested.
 
+[T] With complete site symmetry and conserved mark count, [branching first becomes possible](../core/foundations/origin-of-the-copier#contact) at width four. For independent full-support inputs with unequal odds, this contact makes the sum of pair covariances negative. The gain in working pairs depends on the probability difference of two specific inputs. These statements concern the binary model.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

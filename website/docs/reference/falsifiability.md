@@ -19,6 +19,18 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Does the active circuit reproduce? {#loom}
+
+[P] Before the [switch experiment](../core/foundations/origin-of-the-copier#switch), freeze site order, control positions, readout time, scratch preparation and visit order. Retain all outcomes.
+
+1. Test all 16 contact inputs. Exchange the two pairs. The unchanged side of a one-sided change must follow the uniform pair. Read after the internal exchange in each pair.
+2. For the statistical test use the original output order. Present all 16 inputs with the multiplicities of the two [product tables](../core/foundations/origin-of-the-copier#birth). Expect exactly 24 working pairs out of 81 and 12 out of 36. Equalizing all odds should eliminate both the covariance sum and net growth.
+   Separately, [turn both switches off](../core/foundations/origin-of-the-copier#empty). Try all four supply pairs. Only two marks together should install a working link and both must leave their supply sites.
+3. Check scratch and stock before contact. Detach the parent. Send each single input pulse through the child and read both copies of each link. Supply a blank board. Disable one switch on one live link and repeat with a fresh receiver. Only this link should disappear in the next generation.
+4. As a negative control, leave one active site without an enabler. Preload the corresponding receiver position. An apparent match will persist even with a blank parent.
+
+Given the premises, any failed exact prediction rejects the implementation. Noisy tests need a separate error model and a rejection threshold set in advance. Exact counts apply to complete enumeration.
+
 ## Does the motion itself make copies? {#renewal}
 
 [P] Before the [three-position experiment](../core/foundations/copying-and-renewal#probe), fix the system boundary, degrees of freedom, readout time and port order. Check all eight inputs for conserved mark count and unique outputs. Measure both singleton routes. Use them to choose one wiring and freeze it before testing fresh preparations.
