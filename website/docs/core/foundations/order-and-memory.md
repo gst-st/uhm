@@ -7,6 +7,8 @@ Suppose a device can tell a rotation followed by a reflection from the same two 
 
 We can tell these cases apart before comparing different commands. The experiment repeats each command twice.
 
+[An experiment with feedback](./feedback-and-identification) separates two questions. Can we distinguish every pair on fresh preparations? Can we identify an unknown state in a single run?
+
 ## Measurements {#trial}
 
 [P] Take a [finite sector of Actica](./sign-and-reciprocity#source) closed under composition. Require an idle command $e$, associativity and distinguishability of distinct commands at every preparation. Equality accounts for all admissible later substitutions in both slots of the action. Each command then has an inverse, and exactly one effective command takes any preparation to any other. In $ab$ the first command executed is $b$.

@@ -39,6 +39,18 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Feedback and identification
+
+[Can one run identify the state?](../../../docs/core/foundations/feedback-and-identification.md) uses left commands and application of the current state to itself. Exact decisions are on a finite regular sector. The ordinary commands may depend on previous readings. Distinct tests in a family require fresh preparations.
+
+* [ActicaFeedback](ActicaFeedback.lean) proves the pointwise prefix identity, the coarsest refinement stable in both argument slots and the split of the order-memory criterion. `cyclicSelf` tests stability under self-application using cyclic orbits.
+* [ActicaTrials](ActicaTrials.lean) reduces all expression trees with duplicated inputs to experiments of depth at most three, or two for stable readouts. `Trial.separate` returns an actual witness. [ActicaFeedbackCases](ActicaFeedbackCases.lean) and [ActicaDepth](ActicaDepth.lean) prove both depth bounds sharp and separate the two compression laws.
+* [ActicaChains](ActicaChains.lean) compares connected components of the endpoint graphs. `Trial.counter` extracts a binary separator of a swap that provably misses the specified pair for every expression. `Trial.inventoryParts` relates the two executable tests to selection from doubles.
+* [ActicaSingleRun](ActicaSingleRun.lean) proves the one-trajectory criterion for at most one self-application by induction on adaptive trees. `optimal` gives necessity and sufficiency, `squarePlan` identifies the eight square symmetries, and `Four.fresh` and `Four.oneRun` distinguish fresh tests from a single trajectory with unrestricted finite feedback on the permutations of four points.
+* [ActicaFeedTrial](../ActicaFeedTrial.lean) passes the actual output of evaluation to both slots. `singleProbe` quantifies over every binary recoding of the sector. `allPrograms` and `identifies` work with a specified source observation and sector constants. `Reset.obstruction` exhibits an irreversible countermodel satisfying all 13 conditions.
+* [ActicaSign.vr](ActicaSign.vr) independently proves the local unfolding, folding, prefix and single-branch recovery arguments in native Verum. [Logical contracts](actica_sign_contracts.py) pin all premises and require rejection of a change to each of these four obligations. The full tree and graph arguments are checked in Lean.
+* [ResolutionSweep](../ResolutionSweep.lean), run by `--origins-sweep`, compares the graph and cycle decisions to independent enumeration of stable partitions on seven tables. It checks all 32,768 combinations of a binary sensor and an ordered pair across two eight-state tables against unrestricted two-sided contexts. Each has 240 order-sensitive sensors. Left commands alone recover the full profile for 192 of these on the square and all 240 on the quaternion table.
+
 ## Order and memory
 
 [How much memory does order require?](../../../docs/core/foundations/order-and-memory.md) works on the finite regular sector of [ActicaPolarity](../ActicaPolarity.lean). Regularity, the measurement convention and coverage remain explicit. In particular, the 13 axioms alone do not select a physical realization.

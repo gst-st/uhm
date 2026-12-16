@@ -237,3 +237,86 @@ proof = (|q:X|
         assoc(mul(mul(a,b),x),b,a,
             |w:X| forall k:p(w). p(mul(mul(mul(mul(a,b),x),b),a)),
             |k:p(mul(mul(mul(mul(a,b),x),b),a))| k)(h))))));
+
+// Unfold a matched square at one prefix a. The local restorer d
+// is enough to cancel a. No global choice of inverses is required.
+public theorem sign_feedback(
+    X:Type,mul:fn(X,X)->X,e:X,rel:fn(X,X)->Type,
+    unit:fn<u:meta X,p:meta fn(X)->Type>(p(mul(e,u)))->p(u),
+    assoc:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(i,j),k)))->p(mul(i,mul(j,k))),
+    step:fn<c:meta X,u:meta X,v:meta X>(rel(u,v))->rel(mul(c,u),mul(c,v)),
+    chain:fn<i:meta X,j:meta X,k:meta X>(rel(i,j),rel(j,k))->rel(i,k),
+    sym:fn<i:meta X,j:meta X>(rel(i,j))->rel(j,i),
+    a:X,d:X,x:X,y:X,back:fn<p:meta fn(X)->Type>(p(mul(d,a)))->p(e),
+    tied:rel(x,y),echo:rel(mul(mul(a,x),mul(a,x)),mul(mul(a,y),mul(a,y)))):
+    rel(mul(x,mul(a,x)),mul(y,mul(a,x)))
+proof = (|cancel:fn<u:meta X,p:meta fn(X)->Type>(p(mul(d,mul(a,u))))->p(u)|
+    (|z:X| |both:rel(mul(mul(a,x),z),mul(mul(a,y),z))|
+      cancel(mul(x,z),|w:X| rel(w,mul(y,z)),
+      cancel(mul(y,z),|w:X| rel(mul(d,mul(a,mul(x,z))),w),
+      step(d,mul(a,mul(x,z)),mul(a,mul(y,z)),
+      assoc(a,x,z,|w:X| rel(w,mul(a,mul(y,z))),
+      assoc(a,y,z,|w:X| rel(mul(mul(a,x),z),w),both))))))(
+        mul(a,x),chain(mul(mul(a,x),mul(a,x)),mul(mul(a,y),mul(a,y)),mul(mul(a,y),mul(a,x)),
+            echo,sym(mul(mul(a,y),mul(a,x)),mul(mul(a,y),mul(a,y)),
+            step(mul(a,y),mul(a,x),mul(a,y),step(a,x,y,tied))))))(
+    |u:X| |p:fn(X)->Type| |s:p(mul(d,mul(a,u)))|
+      unit(u,p,back(|w:X| p(mul(w,u)),
+      assoc(d,a,u,|w:X| forall h:p(w). p(mul(mul(d,a),u)),
+          |h:p(mul(mul(d,a),u))| h)(s))));
+
+// Conversely, equality on the input a*x gives the square trial.
+// This direction needs neither symmetry nor an inverse.
+public theorem sign_fold(
+    X:Type,mul:fn(X,X)->X,rel:fn(X,X)->Type,
+    assoc:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(i,j),k)))->p(mul(i,mul(j,k))),
+    step:fn<c:meta X,u:meta X,v:meta X>(rel(u,v))->rel(mul(c,u),mul(c,v)),
+    chain:fn<i:meta X,j:meta X,k:meta X>(rel(i,j),rel(j,k))->rel(i,k),
+    a:X,x:X,y:X,initial:rel(x,y),context:rel(mul(x,mul(a,x)),mul(y,mul(a,x)))):
+    rel(mul(mul(a,x),mul(a,x)),mul(mul(a,y),mul(a,y)))
+proof = (|rev:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+             p(mul(i,mul(j,k))))->p(mul(mul(i,j),k))|
+    chain(mul(mul(a,x),mul(a,x)),mul(mul(a,y),mul(a,x)),mul(mul(a,y),mul(a,y)),
+        rev(a,x,mul(a,x),|w:X| rel(w,mul(mul(a,y),mul(a,x))),
+        rev(a,y,mul(a,x),|w:X| rel(mul(a,mul(x,mul(a,x))),w),
+        step(a,mul(x,mul(a,x)),mul(y,mul(a,x)),context))),
+        step(mul(a,y),mul(a,x),mul(a,y),step(a,x,y,initial))))(
+    |i:X| |j:X| |k:X| |p:fn(X)->Type|
+      assoc(i,j,k,|w:X| forall s:p(w). p(mul(mul(i,j),k)),|s:p(mul(mul(i,j),k))| s));
+
+// To reach any input z, take a = z*b with b*x = e.
+public theorem sign_prefix(
+    X:Type,mul:fn(X,X)->X,e:X,rel:fn(X,X)->Type,
+    unit:fn<u:meta X,p:meta fn(X)->Type>(p(mul(u,e)))->p(u),
+    assoc:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(i,j),k)))->p(mul(i,mul(j,k))),
+    b:X,x:X,y:X,z:X,restoreX:fn<p:meta fn(X)->Type>(p(mul(b,x)))->p(e),
+    atPrefix:rel(mul(x,mul(mul(z,b),x)),mul(y,mul(mul(z,b),x)))):rel(mul(x,z),mul(y,z))
+proof = unit(z,|w:X| rel(mul(x,w),mul(y,w)),
+    restoreX(|w:X| rel(mul(x,mul(z,w)),mul(y,mul(z,w))),
+    assoc(z,b,x,|w:X| rel(mul(x,w),mul(y,w)),atPrefix)));
+
+// One branch of a single run. d transports two possible states
+// backwards to the input class, a brings them to the probe. The
+// decoder is required to work only on these two inputs.
+public theorem sign_single(
+    X:Type,mul:fn(X,X)->X,rel:fn(X,X)->Type,a:X,d:X,x:X,y:X,
+    stableD:fn<i:meta X,j:meta X>(rel(i,j))->rel(mul(d,i),mul(d,j)),
+    reachX:fn<p:meta fn(X)->Type>(p(mul(a,mul(d,x))))->p(x),
+    reachY:fn<p:meta fn(X)->Type>(p(mul(a,mul(d,y))))->p(y),
+    sameClass:rel(x,y),sameAfter:rel(mul(x,x),mul(y,y)),
+    decode:fn<p:meta fn(X)->Type>(rel(mul(d,x),mul(d,y)),
+        rel(mul(mul(a,mul(d,x)),mul(a,mul(d,x))),mul(mul(a,mul(d,y)),mul(a,mul(d,y)))),
+        p(mul(d,x)))->p(mul(d,y))):x==y
+proof = (|p:fn(X)->Type| |s:p(x)|
+    reachY(p,decode(|w:X| p(mul(a,w)),stableD(x,y,sameClass),
+        reachX(|w:X| forall h:rel(mul(w,w),mul(y,y)).
+            rel(mul(mul(a,mul(d,x)),mul(a,mul(d,x))),mul(mul(a,mul(d,y)),mul(a,mul(d,y)))),
+            |h:rel(mul(mul(a,mul(d,x)),mul(a,mul(d,x))),mul(y,y))|
+            reachY(|v:X| forall k:rel(mul(mul(a,mul(d,x)),mul(a,mul(d,x))),mul(v,v)).
+                rel(mul(mul(a,mul(d,x)),mul(a,mul(d,x))),mul(mul(a,mul(d,y)),mul(a,mul(d,y)))),
+                |k:rel(mul(mul(a,mul(d,x)),mul(a,mul(d,x))),mul(mul(a,mul(d,y)),mul(a,mul(d,y))))| k)(h))(sameAfter),
+        reachX(|w:X| forall t:p(w). p(mul(a,mul(d,x))),|t:p(mul(a,mul(d,x)))| t)(s))))(
+    |w:X| x==w,@builtin_refl(x));

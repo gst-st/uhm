@@ -18,9 +18,9 @@ args = parser.parse_args()
 network = ROOT / 'network'
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
-                '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis',
+                '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains',
                 *(['+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
-                   '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases'] if args.origins_sweep else [])],
+                   '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
 # lake supplies the external package's own dependencies. Pass local paths as
 # positional arguments rather than interpolating paths into shell source.
@@ -42,7 +42,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'SafeLearning', 'SignalAccess', 'ExposureBound', 'LocalInterface', 'RestoredProbe',
            'RiskFrontier', 'SourceBoundary', 'WeightedExposure', 'ActionExposure',
            'ActionOrigins', 'InterferenceMemory', 'ObservableMetric',
-           'ActicaTranslation', 'ActicaFibre', 'ActicaPolarity', 'ActicaContextTrial')
+           'ActicaTranslation', 'ActicaFibre', 'ActicaPolarity', 'ActicaContextTrial', 'ActicaFeedTrial')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',

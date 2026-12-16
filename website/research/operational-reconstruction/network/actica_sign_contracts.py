@@ -120,7 +120,54 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
             ('axa', loop('a', 'x')), ('bxb', loop('b', 'x')), ('joint', loop(ab, 'x'))],
             ('id', 'X', ab, mul('b', 'a')))
 
+    def rel(u, v):
+        return app('rel', u, v)
+
+    relation = [('rel', arity('X', 'X', UNIVERSE))]
+    ac = [('assoc', assoc)]
+    shift = quantify(variables('cuv'), arrow(rel('u', 'v'), rel(mul('c', 'u'), mul('c', 'v'))))
+    chain = quantify(variables('ijk'), arity(rel('i', 'j'), rel('j', 'k'), rel('i', 'k')))
+    stable = [('step', shift), ('chain', chain)]
+    inputs = rel('x', 'y')
+    ax, ay = mul('a', 'x'), mul('a', 'y')
+    echo = rel(mul(ax, ax), mul(ay, ay))
+
+    def at(z):
+        return rel(mul('x', z), mul('y', z))
+
+    def expected_feedback():
+        unit = pi('u', 'X', eq(mul('e', 'u'), 'u'))
+        sym = quantify(variables('ij'), arrow(rel('i', 'j'), rel('j', 'i')))
+        return telescope(base + relation + [('unit', unit)] + ac + stable + [('sym', sym)] +
+                         variables('adxy') + [('back', eq(mul('d', 'a'), 'e')),
+                         ('tied', inputs), ('echo', echo)], at(ax))
+
+    def expected_fold():
+        return telescope(base[:2] + relation + ac + stable + variables('axy') +
+                         [('initial', inputs), ('context', at(ax))], echo)
+
+    def expected_prefix():
+        return telescope(base + relation + [('unit', right)] + ac + variables('bxyz') +
+                         [('restoreX', eq(mul('b', 'x'), 'e')),
+                          ('atPrefix', at(mul(mul('z', 'b'), 'x')))], at('z'))
+
+    def expected_single():
+        dx, dy = mul('d', 'x'), mul('d', 'y')
+        u, v = mul('a', dx), mul('a', dy)
+        reads = rel(mul(u, u), mul(v, v))
+        pred = arrow('X', UNIVERSE)
+        decode = pi('p', pred, arity(rel(dx, dy), reads, app('p', dx), app('p', dy)))
+        back = quantify(variables('ij'), arrow(rel('i', 'j'), rel(mul('d', 'i'), mul('d', 'j'))))
+        return telescope(base[:2] + relation + variables('adxy') + [
+            ('stableD', back), ('reachX', eq(u, 'x')), ('reachY', eq(v, 'y')),
+            ('sameClass', inputs), ('sameAfter', rel(mul('x', 'x'), mul('y', 'y'))),
+            ('decode', decode)], ('id', 'X', 'x', 'y'))
+
     types = {
+        'sign_single': expected_single,
+        'sign_feedback': expected_feedback,
+        'sign_fold': expected_fold,
+        'sign_prefix': expected_prefix,
         'sign_restore': expected_restore,
         'sign_quotient': expected_quotient,
         'sign_class': expected_class,
@@ -133,6 +180,25 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         'sign_quartet': expected_quartet,
     }
     specs = [
+        # In {e,0} with the universal relation, a=d=x=0, y=e,
+        # both alleged preimages coincide but a(d y) fails to reach y.
+        ('ActicaSign.vr', 'pi-id', 'sign_single', None,
+         'reachY:fn<p:meta fn(X)->Type>(p(mul(a,mul(d,y))))->p(y)',
+         'reachY:fn<p:meta fn(X)->Type>(p(mul(a,mul(d,y))))->p(mul(a,mul(d,y)))'),
+        # Identity and two resets. The bit "reset to true" ties x=e to
+        # y=reset-false. Prefix a=reset-true hides the distinction on
+        # squares, but x a and y a differ. Prefix cancellation matters.
+        ('ActicaSign.vr', 'pi-id', 'sign_feedback', None,
+         'back:fn<p:meta fn(X)->Type>(p(mul(d,a)))->p(e)',
+         'back:fn<p:meta fn(X)->Type>(p(mul(d,a)))->p(mul(d,a))'),
+        # In {e,0}, equality, x=0 and y=a=e. Both act alike on 0.
+        ('ActicaSign.vr', 'pi-id', 'sign_fold', None,
+         'initial:rel(x,y)', 'initial:rel(x,x)'),
+        # In {e,0}, equality, x=0 and y=b=z=e. The prefix reaches
+        # 0, not z. The commands agree on 0 and disagree on e.
+        ('ActicaSign.vr', 'pi-id', 'sign_prefix', None,
+         'restoreX:fn<p:meta fn(X)->Type>(p(mul(b,x)))->p(e)',
+         'restoreX:fn<p:meta fn(X)->Type>(p(mul(b,x)))->p(mul(b,x))'),
         # A successor map has a left inverse but no right inverse.
         ('ActicaSign.vr', 'pi-id', 'sign_restore', None,
          'p(mul(b,a)))->p(e))->R', 'p(mul(b,x)))->p(e))->R'),

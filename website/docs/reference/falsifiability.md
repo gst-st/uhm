@@ -13,6 +13,12 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
+## Does the probe change distinguishability? {#feedback}
+
+1. Fix the full command set, the reversibility check, sensor, comparison rule and repeat count. Separate fresh preparations from single trajectories. Check that the device can feed its output to both slots. Independently establish readout stability for the one-run criterion.
+2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
+3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
+
 ## What repeating a command predicts {#order-memory}
 
 1. Fix the sector, comparison under later substitutions, idle command, list of effective commands and coverage test. Check the premises of the [repeat experiment](../core/foundations/order-and-memory#trial) separately. Freeze the decision rule, replication, tolerances and grounds for an inconclusive result.

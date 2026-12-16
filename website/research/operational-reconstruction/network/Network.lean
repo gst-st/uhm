@@ -92,6 +92,12 @@ import ActicaRigidity
 import ActicaResolution
 import ActicaBasis
 import ActicaResolutionCases
+import ActicaFeedback
+import ActicaTrials
+import ActicaChains
+import ActicaFeedbackCases
+import ActicaDepth
+import ActicaSingleRun
 import WordControls
 import ResponseLocality
 import ActionMeter

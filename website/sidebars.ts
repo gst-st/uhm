@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/selection-and-observers',
         'core/foundations/context-and-order',
         'core/foundations/order-and-memory',
+        'core/foundations/feedback-and-identification',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',
