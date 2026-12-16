@@ -71,6 +71,34 @@ def check_controls(source, replay, compact, expect):
             '(keep(toggle(u))!=u) && (collapse(toggle(v))==v) }')
 
 
+def check_flow_controls(source, compact, expect):
+    def require(fragment):
+        expect(compact(source).count(compact(fragment)) == 1,
+               'wrong Bell flow control: ' + fragment.split('{', 1)[0])
+
+    require('fn switch_bit(x:Bool)->Bool { false }')
+    require('fn bell_transient(lane:Bool)->Bool ensures result { '
+            'let other = !lane; let merged = switch_bit(true); '
+            '(other!=lane) && ((!other)==lane) && (merged==switch_bit(false)) && '
+            '!merged && (switch_bit(merged)==merged) }')
+
+    require('fn cycle_left(a:Bool,b:Bool)->Bool { b }')
+    require('fn cycle_right(a:Bool,b:Bool)->Bool { !a }')
+    require('fn record(a:Bool,b:Bool,relation:Bool)->Bool { (a==b)==relation }')
+    pairs = ('ab', 'cd', 'ef', 'gh')
+    steps = ''.join(f'let {v} = cycle_{side}({x},{y});'
+                    for (x, y), nxt in zip(pairs, pairs[1:])
+                    for v, side in zip(nxt, ('left', 'right')))
+    gate = ''.join(f'let {name} = record({x},{y},relation);'
+                   for name, (x, y) in zip(('first', 'second', 'third', 'fourth'), pairs))
+    require('fn bell_filtered(a:Bool,b:Bool,relation:Bool)->Bool ensures result { ' + steps + gate +
+            '(cycle_left(g,h)==a) && (cycle_right(g,h)==b) && '
+            '(a!=e) && (b!=f) && (c!=g) && (d!=h) && ((a==b)!=(c==d)) && '
+            '(first!=second) && (first==third) && (second==fourth) && '
+            '(if first { ((a==b)==relation) && ((e==f)==relation) } '
+            'else { ((c==d)==relation) && ((g==h)==relation) }) }')
+
+
 def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
     def op(name):
         return lambda *args: app(name, *args)
@@ -318,6 +346,87 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         more, result = finish('X', 'y', 'x')
         return telescope(types + more, result)
 
+    large = {'Universe': {'Concrete': 1}}
+
+    def expected_no_tail():
+        a, s, f, run, m = map(op, ('a', 's', 'f', 'run', 'm'))
+
+        def transport(left, right):
+            return pi('p', arrow('X', large), arrow(app('p', left), app('p', right)))
+
+        # Any stream collides. Start one clock at a positive gap and
+        # advance both together, so the second time is strictly later.
+        positive = pi('m', arrow('N', large), arity(m(s('z')),
+                      pi('k', 'N', arrow(m('k'), m(s('k')))), m('g')))
+        together = over('uv', 'N', arrow(m('u', 'v'), m(s('u'), s('v'))))
+        prefix = pi('m', arity('N', 'N', large), arity(m('z', 'g'), together, m('i', 'j')))
+        meeting = over('gij', 'N', arity(positive, prefix, ('id', 'X', a('j'), a('i')), 'F'))
+        finite = quantify([('a', arrow('N', 'X')), ('F', large)], arrow(meeting, 'F'))
+        types = kinds('XN') + [
+            ('z', 'N'), ('s', arrow('N', 'N')), ('finite', finite),
+            ('f', arrow('X', 'X')), ('run', arrow('N', 'X')),
+            ('advance', pi('i', 'N', transport(f(run('i')), run(s('i'))))),
+            ('reflect', over('uv', 'X', arrow(('id', 'X', f('u'), f('v')), ('id', 'X', 'u', 'v')))),
+            ('subst', over('uv', 'X', pi('p', arrow('X', large),
+                      arity(('id', 'X', 'u', 'v'), app('p', 'u'), app('p', 'v'))))),
+            ('p', arrow('X', large)), ('first', app('p', f(run('z')))),
+            ('step', pi('x', 'X', arrow(app('p', 'x'), app('p', f('x')))))
+        ]
+        return telescope(types, app('p', run('z')))
+
+    def expected_no_plateau():
+        q, b, s, m, lt, add = map(op, ('q', 'b', 's', 'm', 'lt', 'add'))
+        step = pi('j', 'N', arrow(m('j'), m(s('j'))))
+        induction = quantify([('m', arrow('N', universe)), ('i', 'N')],
+                             arity(m('z'), step, m('i')))
+        before = add(add(q('i'), q(s('z'))), add(q('i'), b('z')))
+        after = add(q(s('i')), b('i'))
+        types = kinds('NK') + [
+            ('z', 'N'), ('s', arrow('N', 'N')), ('ind', induction),
+            ('q', arrow('N', 'K')), ('b', arrow('N', 'K')),
+            ('add', arity('K', 'K', 'K')), ('lt', arity('K', 'K', universe)),
+            ('shift', over('acd', 'K', arrow(lt('c', 'd'), lt(add('a', 'c'), add('a', 'd'))))),
+            ('pad', over('acdeh', 'K', arrow(lt('a', add('c', 'd')),
+                                           lt('a', add(add('c', 'e'), add('d', 'h')))))),
+            ('cancel', over('acd', 'K', arrow(lt(add('c', 'a'), add('d', 'a')), lt('c', 'd')))),
+            ('undo', pi('i', 'N', substitution('K', b(s('i')), q('i')))),
+            ('route', pi('i', 'N', substitution('K', before, after))),
+            ('first', lt(q('z'), q(s('z')))), ('n', 'N')
+        ]
+        return telescope(types, lt(q('n'), q(s('n'))))
+
+    def expected_slot_flow():
+        add, le, edge, g, f, m = map(op, ('add', 'le', 'edge', 'g', 'f', 'm'))
+        bound = quantify([('i', 'X'), ('t', 'K')], arrow(('id', 'K', g('i'), 't'), le('t', g('r'))))
+        maximum = quantify([('g', arrow('X', 'K')), ('F', universe)],
+                           arrow(pi('r', 'X', arrow(bound, 'F')), 'F'))
+        backward = over('ij', 'X', arity(edge('i', 'j'), m('j'), m('i')))
+        path = over('xy', 'X', pi('m', arrow('X', universe), arity(m('y'), backward, m('x'))))
+
+        # Delete the tested edge and one outgoing copy, pairing all
+        # remaining predecessor fluxes with the local outgoing flux.
+        collect = pi('h', 'X', over('uv', 'K', arity(edge('h', 'j'), m('u', 'v'),
+                    m(add('u', f('h')), add('v', f('j'))))))
+        rest = pi('m', arity('K', 'K', universe), arity(m('zero', 'zero'), collect, m('a', 'b')))
+        due, received = app('due', 'j'), app('received', 'j')
+        sums = over('ab', 'K', arity(rest, substitution('K', add('b', f('j')), due),
+                                     substitution('K', received, add('a', f('i'))), 'F'))
+        slots = over('ij', 'X', pi('F', universe, arity(edge('i', 'j'), sums, 'F')))
+        types = kinds('XK') + [
+            ('edge', arity('X', 'X', universe)), ('add', arity('K', 'K', 'K')), ('zero', 'K'),
+            ('le', arity('K', 'K', universe)),
+            ('refl', over('uv', 'K', arrow(('id', 'K', 'u', 'v'), le('u', 'v')))),
+            ('trans', over('uvw', 'K', arity(le('u', 'v'), le('v', 'w'), le('u', 'w')))),
+            ('anti', over('uv', 'K', arity(le('u', 'v'), le('v', 'u'), ('id', 'K', 'u', 'v')))),
+            ('mono', over('abcd', 'K', arity(le('a', 'b'), le('c', 'd'),
+                                              le(add('a', 'c'), add('b', 'd'))))),
+            ('cancel', over('acd', 'K', arrow(le(add('a', 'c'), add('a', 'd')), le('c', 'd')))),
+            ('maximum', maximum), ('path', path), ('f', arrow('X', 'K')),
+            ('due', arrow('X', 'K')), ('received', arrow('X', 'K')), ('slots', slots),
+            ('stationary', pi('j', 'X', substitution('K', due, received))), ('x', 'X'), ('y', 'X')
+        ]
+        return telescope(types, ('id', 'K', f('x'), f('y')))
+
     specs = [
         # On Z^4 take the symmetric form with identity diagonal blocks
         # and cross block [[1,1],[1,-1]]. Coordinate programs have d=1,
@@ -363,6 +472,21 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         ('BellReplayControls.vr', 'finite', 'bell_unstable', 2, '{ !x }', '{ x }'),
         ('BellReplayControls.vr', 'finite', 'bell_failed_transfer', 3, 'row && button', 'button'),
         ('BellReplayControls.vr', 'finite', 'bell_lost_mark', 2, 'Bool { false }', 'Bool { x }'),
+        # A constant step merges a nonrecurrent point into its fixed point.
+        ('BellFlow.vr', 'pi-id', 'bell_no_tail', None,
+         'Path<X>(f(u),f(v)))->Path<X>(u,v)', 'Path<X>(f(u),f(v)))->Path<X>(f(u),f(v))'),
+        # A directed two-cycle with unequal per-slot fluxes is balanced
+        # and communicates, but it does not conserve the local totals.
+        ('BellFlow.vr', 'pi-id', 'bell_slot_flow', None,
+         'p(due(j)))->p(received(j))', 'p(due(j)))->p(due(j))'),
+        # Without the return of the previous count, a saturated menu
+        # can give the undo lane extra reports and preserve the sum.
+        ('BellCapacity.vr', 'pi-id', 'bell_no_plateau', None,
+         'test(b(s(i))))->test(q(i))', 'test(b(s(i))))->test(b(s(i)))'),
+        # Keeping the bit removes the merge. Keeping all reports
+        # removes the selection effect while preserving the raw cycle.
+        ('BellFlowControls.vr', 'finite', 'bell_transient', 2, '{ false }', '{ x }'),
+        ('BellFlowControls.vr', 'finite', 'bell_filtered', 8, '{ (a==b)==relation }', '{ true }'),
     ]
     return {
         'bell_quadratic': expected_bound,
@@ -374,4 +498,7 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, universe):
         'bell_route_diagonal': expected_route_diagonal,
         'bell_recurrent': expected_recurrent,
         'bell_silent': expected_silent,
+        'bell_no_tail': expected_no_tail,
+        'bell_slot_flow': expected_slot_flow,
+        'bell_no_plateau': expected_no_plateau,
     }, specs

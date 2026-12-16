@@ -1,7 +1,7 @@
 """Elaborate registered source, replay native judgments and require semantic mutation failures."""
 import argparse
 from actica_sign_contracts import install as sign_contracts
-from bell_contracts import install as bell_contracts, check_controls as check_bell_controls
+from bell_contracts import install as bell_contracts, check_controls as check_bell_controls, check_flow_controls
 import hashlib
 import json
 from pathlib import Path
@@ -3225,6 +3225,7 @@ def main():
     checker=args.checker.resolve(strict=True)
     check_bell_controls((ROOT/'BellControls.vr').read_text(),
                         (ROOT/'BellReplayControls.vr').read_text(), compact, expect)
+    check_flow_controls((ROOT/'BellFlowControls.vr').read_text(), compact, expect)
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())

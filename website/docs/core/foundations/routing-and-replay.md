@@ -109,6 +109,8 @@ $$
 
 ## What the tests decide {#checks}
 
+[T] [Three local tests](./source-and-sampling#local) characterize the possibility of switching. The installed switch and the sampling law have separate tests. With limited capacity the [deadline for a defect](./source-and-sampling#capacity) can be set before the experiment.
+
 | Verified property | Consequence | Control |
 | --- | --- | --- |
 | Restoring moves, no signalling and a matched self total | The repeated response can still be negative | An eight-position dial has $S=4$ and $Q(1)=-1$ |

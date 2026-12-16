@@ -1,0 +1,24 @@
+// N indexes repetitions, q(i) counts after i copies, b(i) after i
+// copies followed by the candidate undo. K has the order properties
+// of natural counts. Padding either lane cannot reduce a strict lead.
+// Induct on the prefix, using transfer at the NEXT prefix each time.
+// A positive first response precludes even one saturated step.
+public theorem bell_no_plateau(
+    N:Type,K:Type,z:N,s:fn(N)->N,
+    ind:fn<m:meta fn(N)->Type,i:meta N>(m(z),fn<j:meta N>(m(j))->m(s(j)))->m(i),
+    q:fn(N)->K,b:fn(N)->K,add:fn(K,K)->K,lt:fn(K,K)->Type,
+    shift:fn<a:meta K,c:meta K,d:meta K>(lt(c,d))->lt(add(a,c),add(a,d)),
+    pad:fn<a:meta K,c:meta K,d:meta K,e:meta K,h:meta K>(
+        lt(a,add(c,d)))->lt(a,add(add(c,e),add(d,h))),
+    cancel:fn<a:meta K,c:meta K,d:meta K>(lt(add(c,a),add(d,a)))->lt(c,d),
+    undo:fn<i:meta N,test:meta fn(K)->Type>(test(b(s(i))))->test(q(i)),
+    route:fn<i:meta N,test:meta fn(K)->Type>(
+        test(add(add(q(i),q(s(z))),add(q(i),b(z)))))->test(add(q(s(i)),b(i))),
+    first:lt(q(z),q(s(z))),n:N):lt(q(n),q(s(n)))
+proof = ind(|i:N| lt(q(i),q(s(i))),n,first,
+    |i:N| |prev:lt(q(i),q(s(i)))|
+    cancel(q(i),q(s(i)),q(s(s(i))),
+        undo(i,|x:K| lt(add(q(s(i)),q(i)),add(q(s(s(i))),x)),
+            route(s(i),|x:K| lt(add(q(s(i)),q(i)),x),
+                pad(add(q(s(i)),q(i)),q(s(i)),q(s(i)),q(s(z)),b(z),
+                    shift(q(s(i)),q(i),q(s(i)),prev))))));

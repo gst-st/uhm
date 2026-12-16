@@ -1,0 +1,86 @@
+// X consists of observable classes, closed under a deterministic step.
+// Finiteness is used only as pigeonhole for arbitrary streams on X.
+// The colliding times i,j result from advancing 0 and a positive gap
+// by a common prefix. No hypothesis puts the first collision at zero.
+//
+// Cancel that prefix in reverse order. The remaining gap witnesses a
+// walk from f(run(0)) back to run(0), including a possible fixed point.
+// Only reflection of equality is needed, e.g. from decoding all probes.
+public theorem bell_no_tail(
+    X:Type,N:Type,z:N,s:fn(N)->N,
+    finite:fn<a:meta fn(N)->X,F:meta Type(1)>(
+        fn<g:meta N,i:meta N,j:meta N>(
+            fn<m:meta fn(N)->Type(1)>(m(s(z)),fn<k:meta N>(m(k))->m(s(k)))->m(g),
+            fn<m:meta fn(N,N)->Type(1)>(m(z,g),
+                fn<u:meta N,v:meta N>(m(u,v))->m(s(u),s(v)))->m(i,j),
+            Path<X>(a(j),a(i)))->F)->F,
+    f:fn(X)->X,run:fn(N)->X,
+    advance:fn<i:meta N,p:meta fn(X)->Type(1)>(p(f(run(i))))->p(run(s(i))),
+    reflect:fn<u:meta X,v:meta X>(Path<X>(f(u),f(v)))->Path<X>(u,v),
+    subst:fn<u:meta X,v:meta X,p:meta fn(X)->Type(1)>(Path<X>(u,v),p(u))->p(v),
+    p:fn(X)->Type(1),first:p(f(run(z))),step:fn<x:meta X>(p(x))->p(f(x))):p(run(z))
+proof = finite(run,p(run(z)),|g:N| |i:N| |j:N|
+    |positive:fn<m:meta fn(N)->Type(1)>(m(s(z)),fn<k:meta N>(m(k))->m(s(k)))->m(g)|
+    |prefix:fn<m:meta fn(N,N)->Type(1)>(m(z,g),
+        fn<u:meta N,v:meta N>(m(u,v))->m(s(u),s(v)))->m(i,j)|
+    |meet:Path<X>(run(j),run(i))|
+    prefix(|u:N| |v:N| forall h:Path<X>(run(v),run(u)). p(run(z)),
+        |h:Path<X>(run(g),run(z))| subst(run(g),run(z),p,h,
+            positive(|k:N| p(run(k)),advance(z,p,first),
+                |k:N| |seen:p(run(k))| advance(k,p,step(run(k),seen)))),
+        |u:N| |v:N| |ih:fn(Path<X>(run(v),run(u)))->p(run(z))|
+        advance(v,|x:X| forall e:Path<X>(x,run(s(u))). p(run(z)),
+            advance(u,|x:X| forall e:Path<X>(f(run(v)),x). p(run(z)),
+                |e:Path<X>(f(run(v)),f(run(u)))| ih(reflect(run(v),run(u),e)))),meet));
+
+// f(i) is the flux per outgoing slot at i. For each edge i -> j,
+// remove one such incoming slot at j and one outgoing slot there.
+// The fold adds the remaining incoming fluxes and one copy of f(j)
+// for each. Thus slots encodes matching degrees, independently of
+// stationarity (the equality of total due and total received).
+// Parallel edges and loops are allowed. There is no regularity premise.
+//
+// At a maximum, each remaining predecessor contributes at most f(j).
+// Cancel the smaller prefix to force f(j) <= f(i). Follow incoming
+// edges backwards from a maximum to both given vertices. This forces
+// constant per-slot flux, not equal vertex totals at unequal degrees.
+public theorem bell_slot_flow(
+    X:Type,K:Type,edge:fn(X,X)->Type,add:fn(K,K)->K,zero:K,le:fn(K,K)->Type,
+    refl:fn<u:meta K,v:meta K>(Path<K>(u,v))->le(u,v),
+    trans:fn<u:meta K,v:meta K,w:meta K>(le(u,v),le(v,w))->le(u,w),
+    anti:fn<u:meta K,v:meta K>(le(u,v),le(v,u))->Path<K>(u,v),
+    mono:fn<a:meta K,b:meta K,c:meta K,d:meta K>(le(a,b),le(c,d))->le(add(a,c),add(b,d)),
+    cancel:fn<a:meta K,c:meta K,d:meta K>(le(add(a,c),add(a,d)))->le(c,d),
+    maximum:fn<g:meta fn(X)->K,F:meta Type>(
+        fn<r:meta X>(fn<i:meta X,t:meta K>(Path<K>(g(i),t))->le(t,g(r)))->F)->F,
+    path:fn<x:meta X,y:meta X,m:meta fn(X)->Type>(m(y),
+        fn<i:meta X,j:meta X>(edge(i,j),m(j))->m(i))->m(x),
+    f:fn(X)->K,due:fn(X)->K,received:fn(X)->K,
+    slots:fn<i:meta X,j:meta X,F:meta Type>(edge(i,j),fn<a:meta K,b:meta K>(
+        fn<m:meta fn(K,K)->Type>(m(zero,zero),
+            fn<h:meta X,u:meta K,v:meta K>(edge(h,j),m(u,v))->m(add(u,f(h)),add(v,f(j))))->m(a,b),
+        fn<p:meta fn(K)->Type>(p(add(b,f(j))))->p(due(j)),
+        fn<p:meta fn(K)->Type>(p(received(j)))->p(add(a,f(i))))->F)->F,
+    stationary:fn<j:meta X,p:meta fn(K)->Type>(p(due(j)))->p(received(j)),
+    x:X,y:X):f(x)==f(y)
+proof = maximum(f,f(x)==f(y),|r:X| |bound:fn<i:meta X,t:meta K>(Path<K>(f(i),t))->le(t,f(r))|
+    (|spread:fn<i:meta X,j:meta X>(edge(i,j),le(f(r),f(j)))->le(f(r),f(i))|
+        anti(f(x),f(y),
+            trans(f(x),f(r),f(y),bound(x,f(x),@builtin_refl(f(x))),
+                path(y,r,|k:X| le(f(r),f(k)),refl(f(r),f(r),@builtin_refl(f(r))),spread)),
+            trans(f(y),f(r),f(x),bound(y,f(y),@builtin_refl(f(y))),
+                path(x,r,|k:X| le(f(r),f(k)),refl(f(r),f(r),@builtin_refl(f(r))),spread))))(
+    |i:X| |j:X| |link:edge(i,j)| |at:le(f(r),f(j))|
+    slots(i,j,le(f(r),f(i)),link,|a:K| |b:K|
+        |fold:fn<m:meta fn(K,K)->Type>(m(zero,zero),
+            fn<h:meta X,u:meta K,v:meta K>(edge(h,j),m(u,v))->m(add(u,f(h)),add(v,f(j))))->m(a,b)|
+        |out:fn<p:meta fn(K)->Type>(p(add(b,f(j))))->p(due(j))|
+        |into:fn<p:meta fn(K)->Type>(p(received(j)))->p(add(a,f(i)))|
+        cancel(a,f(r),f(i),
+            into(|t:K| le(add(a,f(r)),t),stationary(j,|t:K| le(add(a,f(r)),t),
+            out(|t:K| le(add(a,f(r)),t),
+                mono(a,b,f(r),f(j),
+                    fold(le,refl(zero,zero,@builtin_refl(zero)),
+                        |h:X| |u:K| |v:K| |e:edge(h,j)| |ih:le(u,v)|
+                        mono(u,v,f(h),f(j),ih,
+                            trans(f(h),f(r),f(j),bound(h,f(h),@builtin_refl(f(h))),at))),at))))))));

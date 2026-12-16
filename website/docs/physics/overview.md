@@ -30,6 +30,8 @@ The [local clock](../core/foundations/common-start#epoch) reconstructs a common 
 
 [T] A [third action](../core/foundations/routing-and-replay#debit) can reveal a trace hidden by a zero reading. Excluding all such traces rules out the perfect pattern. Preserving distinguishable reports when a signed action changes copies gives the sharper [bound for unequal totals](../core/foundations/routing-and-replay#bound). The transfer law and the sampling of reports are distinct physical questions.
 
+[T] [Recurrent switching](../core/foundations/source-and-sampling#capacity) has a cost. Over arbitrarily long programs a nonzero response requires unbounded capacity. [Clock dynamics](../core/foundations/source-and-sampling#clock) determine report frequencies. With the same actions, counting events and measuring exposure can give different correlations with identical local sign fractions.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

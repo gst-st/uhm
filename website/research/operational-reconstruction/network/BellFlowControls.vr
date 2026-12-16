@@ -1,0 +1,41 @@
+// The two lanes alternate. Both reports in the first lane enter
+// the same state in the other. The lost bit never returns, although
+// all states stay in the finite union of the two banks.
+fn switch_bit(x:Bool)->Bool { false }
+
+fn bell_transient(lane:Bool)->Bool
+    ensures result
+{
+    let other = !lane;
+    let merged = switch_bit(true);
+    (other!=lane) && ((!other)==lane) &&
+    (merged==switch_bit(false)) && !merged && (switch_bit(merged)==merged)
+}
+
+// Four successive raw reports are (a,b), (b,!a), (!a,!b), (!b,a).
+// This is a single cycle through all four pairs. A gate recording
+// just one relation keeps two opposite pairs, so both one-bit
+// marginals stay uniform while the retained relation is constant.
+fn cycle_left(a:Bool,b:Bool)->Bool { b }
+fn cycle_right(a:Bool,b:Bool)->Bool { !a }
+fn record(a:Bool,b:Bool,relation:Bool)->Bool { (a==b)==relation }
+
+fn bell_filtered(a:Bool,b:Bool,relation:Bool)->Bool
+    ensures result
+{
+    let c = cycle_left(a,b);
+    let d = cycle_right(a,b);
+    let e = cycle_left(c,d);
+    let f = cycle_right(c,d);
+    let g = cycle_left(e,f);
+    let h = cycle_right(e,f);
+    let first = record(a,b,relation);
+    let second = record(c,d,relation);
+    let third = record(e,f,relation);
+    let fourth = record(g,h,relation);
+    (cycle_left(g,h)==a) && (cycle_right(g,h)==b) &&
+    (a!=e) && (b!=f) && (c!=g) && (d!=h) && ((a==b)!=(c==d)) &&
+    (first!=second) && (first==third) && (second==fourth) &&
+    (if first { ((a==b)==relation) && ((e==f)==relation) }
+     else { ((c==d)==relation) && ((g==h)==relation) })
+}

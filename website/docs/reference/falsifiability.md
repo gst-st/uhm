@@ -19,6 +19,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Message or tick? {#sampling}
+
+[P] Before the [sampling test](../core/foundations/source-and-sampling#experiment), fix the tags, distinction rule, register capacity, program and undo, run lengths, launch sequence and stopping rule for a window. Log report entries, dwell times and every tick separately, including blanks, repetitions and filtered ticks. If two consecutive entries into the same tag are physically indistinguishable, the frames alone cannot recover the entry count.
+
+1. Compare the residue after undo with the preceding state and independently measure the difference between the two routes. Check the [deadline for a defect](../core/foundations/source-and-sampling#capacity) from the rated capacity. Two errors can cancel.
+2. Look for two occurrences of one tag with different successors. For a register of $N$ distinct tags a repeat within $N$ ticks refutes exact coverage at one tag per tick. With hidden memory close the internal phase as well.
+3. Shift the trigger a tick at a time over the entire cycle. Compare the entry frequencies, frame frequencies and both local sign fractions. Test delay invariance of the event weight separately for a one-shot probability.
+
+[T] The control register yields $8/3$ by entries and $48/13$ by frames when the dwell time equals the branch size. Both scores have balanced local signs. These numbers apply to this register. Unknown losses or an unidentified message boundary leave the source law unresolved.
+
 ## Does the third command reveal a hidden trace? {#routing}
 
 [P] Before measuring CHSH, freeze the menu of distinguishable reports, the reset, both signs of each command, the two copies, their tags, and the sampling law. Count all slots. A missing report due to a detector failure is not a verified empty branch. With random sampling specify independent runs, uncertainty intervals and a decision threshold before taking data. The exact tests below apply to complete enumerations.

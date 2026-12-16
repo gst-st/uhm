@@ -172,6 +172,51 @@
       "mutation_rejected": "type_mismatch"
     },
     {
+      "name": "bell_no_tail",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "0e2a5c4193e90aaa7900429710c4755763dd0477fa6e6881f823f1f35a0fc12c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "b10654b2208879b4c5da080b3b62844aded7b48ac609436ede545e495c759c8a",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_slot_flow",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "0e2a5c4193e90aaa7900429710c4755763dd0477fa6e6881f823f1f35a0fc12c",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "e9c86589dbd82fd20ee801688a857b534ad2545e86a69693ee3e3e9ff8b17935",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_no_plateau",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b2d669a73e7c8483f0ce311b2bba27260c9870df9f5a1d404a3027223d189829",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "c5b09396ccbe00b863c178eb25f858db727ebf5276dc70fdcf472308ed57626a",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "bell_transient",
+      "profile": "finite",
+      "cases": 2,
+      "source_sha256": "c7f3db9662d993056bf0b87192229cabbaf7fc098814b4d98d83a2aea92888ba",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "b9beabc8741238cace37aa786ffa2649ac602db6fcaf6c5a6037c33a1501bc5c",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "bell_filtered",
+      "profile": "finite",
+      "cases": 8,
+      "source_sha256": "c7f3db9662d993056bf0b87192229cabbaf7fc098814b4d98d83a2aea92888ba",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "c16b670c18a3e5f33b3e260a337673854415faef43d5dd787272ca98110d804a",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
       "name": "sign_response",
       "profile": "pi-id",
       "cases": null,
