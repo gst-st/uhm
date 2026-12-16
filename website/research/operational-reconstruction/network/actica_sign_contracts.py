@@ -344,7 +344,70 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
             ('pass', app('accept', 'u', 'v')), ('firstHit', substitution('B', 'u', before)),
             ('lastHit', substitution('B', 'v', after))], app('goal', 'x'))
 
+    def expected_response():
+        def respond(x, y):
+            return app('respond', x, y)
+
+        unit = pi('i', 'X', eq('i', mul('i', 'e')))
+        covariant = quantify(variables('aij'),
+            eq(respond(mul('a', 'i'), 'j'), mul('a', respond('i', 'j'))))
+        common = quantify(variables('aij'),
+            eq(respond('i', 'j'), respond(mul('i', 'a'), mul('j', 'a'))))
+        return telescope(base + [('respond', arity('X', 'X', 'X')), ('unit', unit),
+            ('assoc', assoc), ('covariant', covariant), ('common', common)] + variables('xyv') +
+            [('undo', eq(mul('y', 'v'), 'e'))],
+            ('id', 'X', respond('x', 'y'), mul('x', mul('v', respond('e', 'e')))))
+
+    def probe(z):
+        return mul('x', mul('d', z))
+
+    def expected_compare():
+        cancel = quantify(variables('ijt'), arrow(eq(mul('i', 't'), mul('j', 't')),
+                                                   ('id', 'X', 'i', 'j')))
+        forward = arrow(eq(probe('z'), 'z'), ('id', 'X', 'x', 'y'))
+        reverse = arrow(eq('x', 'y'), ('id', 'X', probe('z'), 'z'))
+        return telescope(base[:2] + variables('xydz') + [
+            ('redo', eq(mul('y', mul('d', 'z')), 'z')), ('cancelR', cancel),
+            ('R', UNIVERSE), ('emit', arity(forward, reverse, 'R'))], 'R')
+
+    undone = ('undo', eq(mul('d', mul('y', 't')), 't'))
+
+    def expected_compare_needed():
+        detect = pi('z', 'X', arrow(eq(probe('z'), 'z'), ('id', 'X', 'x', 'y')))
+        return telescope(base[:2] + variables('xydt') + [undone, ('detect', detect),
+            ('tied', eq(mul('x', 't'), mul('y', 't')))], ('id', 'X', 'x', 'y'))
+
+    def expected_dark():
+        def preserve(predicate):
+            return pi('u', 'X', arrow(app(predicate, 'u'), app(predicate, probe('u'))))
+
+        start = mul('y', 't')
+        cycle = pi('p', arrow('X', UNIVERSE),
+                   arity(app('p', probe(start)), preserve('p'), app('p', start)))
+        return telescope(base[:2] + [('dark', arrow('X', UNIVERSE))] + variables('xydt') + [
+            undone, ('quiet', preserve('dark')), ('cycle', cycle),
+            ('after', app('dark', mul('x', 't')))], app('dark', start))
+
+    def expected_epoch():
+        def at(function, i):
+            return app(function, app('code', i))
+
+        same = eq(app('finish', 'i'), app('finish', 'j'))
+        step = quantify([('i', 'P'), ('j', 'P')], arity(same, at('m', 'i'), at('m', 'j')))
+        linked = pi('m', arrow('C', UNIVERSE), arity(at('m', 's'), step, at('m', 't')))
+        sound = pi('i', 'P', substitution('B', at('pulse', 'i'), app('event', app('finish', 'i'))))
+        return telescope([(name, UNIVERSE) for name in 'PCXB'] + [
+            ('code', arrow('P', 'C')), ('finish', arrow('P', 'X')),
+            ('pulse', arrow('C', 'B')), ('event', arrow('X', 'B')),
+            ('sound', sound), ('s', 'P'), ('t', 'P'), ('linked', linked)],
+            ('id', 'B', at('pulse', 's'), at('pulse', 't')))
+
     types = {
+        'sign_response': expected_response,
+        'sign_compare': expected_compare,
+        'sign_compare_needed': expected_compare_needed,
+        'sign_dark': expected_dark,
+        'sign_epoch': expected_epoch,
         'sign_probe_fix': expected_probe_fix,
         'sign_loop_fix': expected_loop_fix,
         'sign_precedence': expected_precedence,
@@ -379,6 +442,28 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         'sign_quartet': expected_quartet,
     }
     specs = [
+        # On C2, respond(i,j)=i is covariant. At x=0, y=v=1 it
+        # misses the response formula without the common preparation.
+        ('ActicaSign.vr', 'pi-id', 'sign_response', None,
+         'p(respond(i,j)))->p(respond(mul(i,a),mul(j,a)))',
+         'p(respond(i,j)))->p(respond(i,j))'),
+        # Right projection fixes every preparation for distinct x and y.
+        ('ActicaSign.vr', 'pi-id', 'sign_compare', None,
+         'p(mul(j,t)))->Path<X>(i,j)', 'p(mul(j,t)))->Path<X>(mul(i,t),mul(j,t))'),
+        # On C3 take mul(i,j)=j+1. All commands tie and the two-step
+        # probe has no fixed point. No d undoes a step.
+        ('ActicaSign.vr', 'pi-id', 'sign_compare_needed', None,
+         'p(mul(d,mul(y,t))))->p(t),\n    detect:',
+         'p(mul(d,mul(y,t))))->p(mul(d,mul(y,t))),\n    detect:'),
+        # Left projection with x=1 and y=d=t=0. Only 1 is dark.
+        # The probe takes 0 to 1 forever, so the return is essential.
+        ('ActicaSign.vr', 'pi-id', 'sign_dark', None,
+         'p(mul(x,mul(d,u))))->p(mul(y,t))',
+         'p(mul(x,mul(d,u))))->p(mul(x,mul(d,mul(y,t))))'),
+        # Two distinct codes share an endpoint but the detector just
+        # copies the code. Its outputs differ on this one link.
+        ('ActicaSign.vr', 'pi-id', 'sign_epoch', None,
+         'q(test(code(i))))->q(event(finish(i)))', 'q(test(code(i))))->q(test(code(i)))'),
         # On two points let shift and turn exchange them and choose be identity.
         # The policy is equivariant, but neither history is fixed.
         ('ActicaSign.vr', 'pi-id', 'sign_probe_fix', None,

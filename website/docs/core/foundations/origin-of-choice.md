@@ -104,6 +104,6 @@ Reassigning roles preserves feasibility. The first complete report refers to the
 
 ## What the experiment takes as given {#boundary}
 
-[P] The system needs persistent line identity, equality tests, a common recording start, input types, storage for the record, a way to execute the rule, a known law of local commands and a retention objective. Watching the marker leaves the cells undisturbed. The construction proves realizability in Actica. Freedom of the projected transition rules out necessity for every source. The next question is which interactions let the system establish a common starting event and recover it after disruption.
+[P] The system needs persistent line identity, equality tests, a common recording start, input types, storage for the record, a way to execute the rule, a known law of local commands and a retention objective. Watching the marker leaves the cells undisturbed. The construction proves realizability in Actica. Freedom of the projected transition rules out necessity for every source. [Recovering a common starting event](./common-start#epoch) gives the condition for replacing the shared start. The [probe experiment](./common-start#contact) implements the comparisons on suitable inputs.
 
 [Experimental test](../../reference/falsifiability#temporal-choice) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#origin-of-choice)

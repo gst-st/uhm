@@ -1,6 +1,7 @@
 """Elaborate registered source, replay native judgments and require semantic mutation failures."""
 import argparse
 from actica_sign_contracts import install as sign_contracts
+from bell_contracts import install as bell_contracts, check_controls as check_bell_controls
 import hashlib
 import json
 from pathlib import Path
@@ -2580,7 +2581,10 @@ def expected_interaction_transport():
 
 SIGN_TYPES, SIGN_SPECS = sign_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
 
+BELL_TYPES, BELL_SPECS = bell_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
+
 LOGICAL_TYPES = {
+    **BELL_TYPES,
     **SIGN_TYPES,
     'interaction_transport': expected_interaction_transport,
     **{'interaction_'+name: (lambda lemma=name: expected_action_interaction(lemma))
@@ -2768,6 +2772,7 @@ def check_context_lines(source):
 
 
 SPECS = [
+    *BELL_SPECS,
     *SIGN_SPECS,
     # Dropping the second ordered contribution halves the double commutator.
     # The reversed order in the second pass cannot be dropped.
@@ -3218,6 +3223,7 @@ def main():
     p.add_argument('--report',type=Path)
     args=p.parse_args()
     checker=args.checker.resolve(strict=True)
+    check_bell_controls((ROOT/'BellControls.vr').read_text(), compact, expect)
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())

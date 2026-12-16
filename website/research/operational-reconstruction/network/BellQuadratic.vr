@@ -1,0 +1,96 @@
+// The two rows l,r can have different carriers A(l),A(r) and different
+// cost and response functions q,c. The signed discrepancy is
+// g = q(l,u+v) - q(r,w+z). This proof uses the individual costs
+// of the right programs only in row r.
+//
+// expansion eliminates a local witness of s*x - t*y in row h. The
+// continuation tests every attainable cost. No choice of trial words
+// is needed. The scalar laws hold over the integers. cancelD reflects
+// order under multiplication by a positive calibration d.
+// Insert s=c(h,x,y), t=d at q(h,x)=d. Subtract
+// d*s^2 and cancel d to obtain s^2 <= d*q(h,y). Use y=u+v in row l
+// and y=w-z in row r. Insert q(r,w+z) and apply the parallelogram
+// law there. The two squares sum to at most d*(4*d+g). The scalar
+// parallelogram law and a nonnegative square then give
+// (c(l,a,u)+c(l,a,v)+c(r,b,w)-c(r,b,z))^2 <= 8*d^2 + 2*d*g.
+// In particular g=0 gives the usual bound without taking roots.
+public theorem bell_quadratic(
+    I:Type,A:fn(I)->Type,K:Type,
+    q:fn<h:meta I>(A(h))->K,c:fn<h:meta I>(A(h),A(h))->K,
+    join:fn<h:meta I>(A(h),A(h))->A(h),diff:fn<h:meta I>(A(h),A(h))->A(h),
+    add:fn(K,K)->K,sub:fn(K,K)->K,mul:fn(K,K)->K,zero:K,le:fn(K,K)->Type,
+    grow:fn<i:meta K,j:meta K>(le(zero,i))->le(j,add(i,j)),
+    cancel:fn<i:meta K,j:meta K,k:meta K>(le(add(k,i),add(k,j)))->le(i,j),
+    mono:fn<i:meta K,j:meta K,k:meta K,m:meta K>(
+        le(i,j),le(k,m))->le(add(i,k),add(j,m)),
+    chain:fn<i:meta K,j:meta K,k:meta K>(le(i,j),le(j,k))->le(i,k),
+    dist:fn<i:meta K,j:meta K,k:meta K,p:meta fn(K)->Type>(
+        p(add(mul(i,j),mul(i,k))))->p(mul(i,add(j,k))),
+    insert:fn<i:meta K,j:meta K,k:meta K,p:meta fn(K)->Type>(
+        p(add(i,j)))->p(add(add(k,j),sub(i,k))),
+    square:fn<i:meta K,t:meta K>(Path<K>(mul(i,i),t))->le(zero,t),
+    scalar:fn<i:meta K,j:meta K,p:meta fn(K)->Type>(
+        p(add(mul(sub(i,j),sub(i,j)),mul(add(i,j),add(i,j)))))->
+        p(add(add(mul(i,i),mul(j,j)),add(mul(i,i),mul(j,j)))),
+    nonnegative:fn<h:meta I,x:meta A(h),t:meta K>(Path<K>(q(h,x),t))->le(zero,t),
+    expansion:fn<h:meta I,s:meta K,x:meta A(h),t:meta K,y:meta A(h),p:meta fn(K)->Type>(
+        fn<word:meta A(h),cost:meta K>(Path<K>(q(h,word),cost))->
+            p(add(cost,add(mul(t,mul(s,c(h,x,y))),mul(t,mul(s,c(h,x,y)))))))->
+        p(add(mul(q(h,x),mul(s,s)),mul(t,mul(t,q(h,y))))),
+    plus:fn<h:meta I,x:meta A(h),y:meta A(h),n:meta A(h),p:meta fn(K)->Type>(
+        p(c(h,x,join(h,y,n))))->p(add(c(h,x,y),c(h,x,n))),
+    minus:fn<h:meta I,x:meta A(h),y:meta A(h),n:meta A(h),p:meta fn(K)->Type>(
+        p(c(h,x,diff(h,y,n))))->p(sub(c(h,x,y),c(h,x,n))),
+    vector:fn<h:meta I,y:meta A(h),n:meta A(h),p:meta fn(K)->Type>(
+        p(add(q(h,join(h,y,n)),q(h,diff(h,y,n)))))->p(add(add(q(h,y),q(h,n)),add(q(h,y),q(h,n)))),
+    l:I,r:I,a:A(l),u:A(l),v:A(l),b:A(r),w:A(r),z:A(r),d:K,
+    cancelD:fn<i:meta K,j:meta K>(le(mul(d,i),mul(d,j)))->le(i,j),
+    qa:fn<p:meta fn(K)->Type>(p(q(l,a)))->p(d),
+    qb:fn<p:meta fn(K)->Type>(p(q(r,b)))->p(d),
+    qw:fn<p:meta fn(K)->Type>(p(q(r,w)))->p(d),
+    qz:fn<p:meta fn(K)->Type>(p(q(r,z)))->p(d)):
+    le(mul(add(add(c(l,a,u),c(l,a,v)),sub(c(r,b,w),c(r,b,z))),
+           add(add(c(l,a,u),c(l,a,v)),sub(c(r,b,w),c(r,b,z)))),
+       add(mul(d,add(add(add(d,d),add(d,d)),sub(q(l,join(l,u,v)),q(r,join(r,w,z))))),
+           mul(d,add(add(add(d,d),add(d,d)),sub(q(l,join(l,u,v)),q(r,join(r,w,z)))))))
+proof = (|gram:fn<h:meta I,x:meta A(h),y:meta A(h)>(
+        fn<p:meta fn(K)->Type>(p(q(h,x)))->p(d))->le(mul(c(h,x,y),c(h,x,y)),mul(d,q(h,y)))|
+    (|combine:fn<i:meta K,j:meta K,t:meta K>(
+        le(add(mul(i,i),mul(j,j)),t))->le(mul(add(i,j),add(i,j)),add(t,t))|
+    (|i:K| |j:K| |bound:K| |sum:le(add(mul(i,i),mul(j,j)),bound)|
+     |up:fn<p:meta fn(K)->Type>(p(i))->p(add(c(l,a,u),c(l,a,v)))|
+     |down:fn<p:meta fn(K)->Type>(p(j))->p(sub(c(r,b,w),c(r,b,z)))|
+        down(|k:K| le(mul(add(add(c(l,a,u),c(l,a,v)),k),add(add(c(l,a,u),c(l,a,v)),k)),add(bound,bound)),
+        up(|k:K| le(mul(add(k,j),add(k,j)),add(bound,bound)),combine(i,j,bound,sum))))(
+    c(l,a,join(l,u,v)),c(r,b,diff(r,w,z)),
+    mul(d,add(add(add(d,d),add(d,d)),sub(q(l,join(l,u,v)),q(r,join(r,w,z))))),
+    (|t:K| |step:le(t,add(mul(d,q(l,join(l,u,v))),mul(d,q(r,diff(r,w,z)))))|
+        (|gap:K| |raw:le(t,mul(d,add(add(q(r,join(r,w,z)),q(r,diff(r,w,z))),gap)))|
+            qz(|k:K| le(t,mul(d,add(add(add(d,k),add(d,k)),gap))),
+            qw(|k:K| le(t,mul(d,add(add(add(k,q(r,z)),add(k,q(r,z))),gap))),
+            vector(r,w,z,|k:K| le(t,mul(d,add(k,gap))),raw))))(
+        sub(q(l,join(l,u,v)),q(r,join(r,w,z))),
+        insert(q(l,join(l,u,v)),q(r,diff(r,w,z)),q(r,join(r,w,z)),|k:K| le(t,mul(d,k)),
+        dist(d,q(l,join(l,u,v)),q(r,diff(r,w,z)),|k:K| le(t,k),step))))(
+    add(mul(c(l,a,join(l,u,v)),c(l,a,join(l,u,v))),mul(c(r,b,diff(r,w,z)),c(r,b,diff(r,w,z)))),
+    mono(mul(c(l,a,join(l,u,v)),c(l,a,join(l,u,v))),mul(d,q(l,join(l,u,v))),
+         mul(c(r,b,diff(r,w,z)),c(r,b,diff(r,w,z))),mul(d,q(r,diff(r,w,z))),
+         gram(l,a,join(l,u,v),qa),gram(r,b,diff(r,w,z),qb))),
+    plus(l,a,u,v),minus(r,b,w,z)))(
+    |i:K| |j:K| |t:K| |h:le(add(mul(i,i),mul(j,j)),t)|
+    (|n:K| |step:le(n,t)| |start:le(mul(add(i,j),add(i,j)),add(n,n))|
+        chain(mul(add(i,j),add(i,j)),add(n,n),add(t,t),start,mono(n,t,n,t,step,step)))(
+        add(mul(i,i),mul(j,j)),h,
+        scalar(i,j,|k:K| le(mul(add(i,j),add(i,j)),k),
+        grow(mul(sub(i,j),sub(i,j)),mul(add(i,j),add(i,j)),
+        square(sub(i,j),mul(sub(i,j),sub(i,j)),@builtin_refl(mul(sub(i,j),sub(i,j)))))))))(
+    |h:I| |x:A(h)| |y:A(h)| |unit:fn<p:meta fn(K)->Type>(p(q(h,x)))->p(d)|
+    (|s:K| |step:le(add(mul(d,mul(s,s)),mul(d,mul(s,s))),add(mul(q(h,x),mul(s,s)),mul(d,mul(d,q(h,y)))))|
+        cancelD(mul(s,s),mul(d,q(h,y)),
+        cancel(mul(d,mul(s,s)),mul(d,mul(d,q(h,y))),mul(d,mul(s,s)),
+        unit(|k:K| le(add(mul(d,mul(s,s)),mul(d,mul(s,s))),add(mul(k,mul(s,s)),mul(d,mul(d,q(h,y))))),step))))(
+    c(h,x,y),
+    expansion(h,c(h,x,y),x,d,y,|k:K| le(add(mul(d,mul(c(h,x,y),c(h,x,y))),mul(d,mul(c(h,x,y),c(h,x,y)))),k),
+        |word:A(h)| |cost:K| |same:Path<K>(q(h,word),cost)|
+        grow(cost,add(mul(d,mul(c(h,x,y),c(h,x,y))),mul(d,mul(c(h,x,y),c(h,x,y)))),
+            nonnegative(h,word,cost,same)))));

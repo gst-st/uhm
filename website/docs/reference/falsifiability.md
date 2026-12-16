@@ -19,6 +19,19 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Repeating a pair of right actions {#bell}
+
+[P] Register the [four programs and response channel](../core/foundations/bell-limit#data), preparation procedures, signs, erasers, unit gain and block sizes before revealing pair totals. Include both agreements and disagreements. Keep the right controls fixed when switching the preparation. Test the three replay readings in every pair, then read the right sequence in both preparations to calculate $g$. Absence of a sequential instrument leaves this extension untested.
+
+1. Independently execute the [two residual programs](../core/foundations/bell-limit#bound) with $(m,n)=(7,5)$ and $(-7,5)$. Check both responses for nonnegativity and their sum against the predicted integer identity for each sign.
+2. With $g=0$ these two finite checks give $70\lvert T\rvert\le198D$. They cannot certify the all-word law. With $g\ne0$ add $25g$ to the right side. A failed identity or a negative response rejects the conjunction of the specified instrument laws and calibration for that experiment.
+3. Under the common-response hypothesis, check [the mixed reading](../core/foundations/bell-limit#rigidity) independently even for scores below the limit. At the algebraic maximum with separate preparations, try to distinguish the two buttons by a subsequent action in row zero, or their sequence from rest in row one. A single exact separation contradicts the proposed realization.
+4. For noisy measurements specify uncertainty, dependence between repeats, losses and a joint rejection rule in advance. A fluctuation in a finite CHSH estimate alone cannot decide the test.
+
+## Local recovery after a reset {#common-start}
+
+[P] Fix [both contact layouts](../core/foundations/common-start#epoch) before starting. Vary the initial phase, old logs, polarity and joining delays independently. Record every transition after joining. For the three-line layout compare each local pulse from the third reading onwards with the physical visit to position 1. Verify restoration of the comparison probe after each scan. A disagreement rejects the specified realization. A skipped transition falls outside this protocol. For the retention test keep the input hidden and check the same controller at different delays, including the control with a flipping bit.
+
 ## Moving the start of the record {#temporal-choice}
 
 [P] Fix the [comparison rule](../core/foundations/origin-of-choice#order), an 11-frame record and marker motion $x\mapsto 2x\bmod 11$ before collecting results. At each of the 11 positions keep only comparisons of its own readings. Test every start including zero. Reorder the inventory and independently reverse sensor polarities on repeats.

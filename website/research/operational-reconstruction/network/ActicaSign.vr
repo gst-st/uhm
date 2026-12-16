@@ -589,3 +589,84 @@ public theorem sign_screen_max(
     lastHit:fn<p:meta fn(B)->Type>(p(v))->p(read(probe(x)))):goal(x)
 proof = undoAll(x,goal,sound(x,lastHit(|b:B| accept(read(x),b),
     firstHit(|a:B| accept(a,v),pass))));
+
+// A common right preparation removes the second command using y v=e.
+// Covariance moves the remaining product outside Q. Only this one
+// restorer and the response on two idle inputs enter the resulting form.
+public theorem sign_response(
+    X:Type,mul:fn(X,X)->X,e:X,respond:fn(X,X)->X,
+    unit:fn<i:meta X,p:meta fn(X)->Type>(p(i))->p(mul(i,e)),
+    assoc:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(i,j),k)))->p(mul(i,mul(j,k))),
+    covariant:fn<a:meta X,i:meta X,j:meta X,p:meta fn(X)->Type>(
+        p(respond(mul(a,i),j)))->p(mul(a,respond(i,j))),
+    common:fn<a:meta X,i:meta X,j:meta X,p:meta fn(X)->Type>(
+        p(respond(i,j)))->p(respond(mul(i,a),mul(j,a))),
+    x:X,y:X,v:X,undo:fn<p:meta fn(X)->Type>(p(mul(y,v)))->p(e)):
+    respond(x,y)==mul(x,mul(v,respond(e,e)))
+proof = assoc(x,v,respond(e,e),|w:X| respond(x,y)==w,
+    covariant(mul(x,v),e,e,|w:X| respond(x,y)==w,
+    unit(mul(x,v),|w:X| respond(x,y)==respond(w,e),
+    undo(|w:X| respond(x,y)==respond(mul(x,v),w),
+    common(v,x,y,|w:X| respond(x,y)==w,@builtin_refl(respond(x,y)))))));
+
+// A probe x (d z) fixes z exactly when x=y. Redoing y after d
+// needs to work only at z. Right cancellation tests the common
+// preparation d z, without assuming cancellation of left actions.
+public theorem sign_compare(
+    X:Type,mul:fn(X,X)->X,x:X,y:X,d:X,z:X,
+    redo:fn<p:meta fn(X)->Type>(p(mul(y,mul(d,z))))->p(z),
+    cancelR:fn<i:meta X,j:meta X,t:meta X>(
+        fn<p:meta fn(X)->Type>(p(mul(i,t)))->p(mul(j,t)))->Path<X>(i,j),
+    R:Type,emit:fn(
+        fn(fn<p:meta fn(X)->Type>(p(mul(x,mul(d,z))))->p(z))->Path<X>(x,y),
+        fn(fn<p:meta fn(X)->Type>(p(x))->p(y))->Path<X>(mul(x,mul(d,z)),z))->R):R
+proof = emit(
+    |fixed:fn<p:meta fn(X)->Type>(p(mul(x,mul(d,z))))->p(z)|
+        cancelR(x,y,mul(d,z),|p:fn(X)->Type| |h:p(mul(x,mul(d,z)))|
+            redo(|w:X| forall k:p(w). p(mul(y,mul(d,z))),|k:p(mul(y,mul(d,z)))| k)(fixed(p,h))),
+    |same:fn<p:meta fn(X)->Type>(p(x))->p(y)|
+        redo(|w:X| mul(x,mul(d,z))==w,
+        same(|w:X| mul(x,mul(d,z))==mul(w,mul(d,z)),@builtin_refl(mul(x,mul(d,z))))));
+
+// Conversely, any detector of equality by a fixed probe at all inputs
+// implies right cancellation. Test the detector at the actual output y t.
+public theorem sign_compare_needed(
+    X:Type,mul:fn(X,X)->X,x:X,y:X,d:X,t:X,
+    undo:fn<p:meta fn(X)->Type>(p(mul(d,mul(y,t))))->p(t),
+    detect:fn<z:meta X>(fn<p:meta fn(X)->Type>(p(mul(x,mul(d,z))))->p(z))->Path<X>(x,y),
+    tied:fn<p:meta fn(X)->Type>(p(mul(x,t)))->p(mul(y,t))):x==y
+proof = detect(mul(y,t),|p:fn(X)->Type| |h:p(mul(x,mul(d,mul(y,t))))|
+    tied(p,undo(|w:X| p(mul(x,w)),h)));
+
+// For a prescribed viewing context let dark(u) mean that the sensor
+// is off at u. Absence of dark-to-light edges preserves this predicate.
+// A positive return to y t under the probe P(u)=x (d u) then reflects
+// darkness from P(y t)=x t, even when the sensor is not faithful.
+public theorem sign_dark(
+    X:Type,mul:fn(X,X)->X,dark:fn(X)->Type,x:X,y:X,d:X,t:X,
+    undo:fn<p:meta fn(X)->Type>(p(mul(d,mul(y,t))))->p(t),
+    quiet:fn<u:meta X>(dark(u))->dark(mul(x,mul(d,u))),
+    cycle:fn<p:meta fn(X)->Type>(
+        p(mul(x,mul(d,mul(y,t)))),fn<u:meta X>(p(u))->p(mul(x,mul(d,u))))->p(mul(y,t)),
+    after:dark(mul(x,t))):dark(mul(y,t))
+proof = cycle(dark,undo(|w:X| forall h:dark(mul(x,w)). dark(mul(x,mul(d,mul(y,t)))),
+    |h:dark(mul(x,mul(d,mul(y,t))))| h)(after),quiet);
+
+// p indexes a start and a line. Links join the two observed codes
+// whenever the final states coincide. Every detector reporting the
+// same event on every line is constant throughout a generated component.
+public theorem sign_epoch(
+    P:Type,C:Type,X:Type,B:Type,code:fn(P)->C,finish:fn(P)->X,
+    test:fn(C)->B,event:fn(X)->B,
+    sound:fn<i:meta P,q:meta fn(B)->Type>(q(test(code(i))))->q(event(finish(i))),
+    s:P,t:P,
+    linked:fn<m:meta fn(C)->Type>(m(code(s)),fn<i:meta P,j:meta P>(
+        fn<p:meta fn(X)->Type>(p(finish(i)))->p(finish(j)),m(code(i)))->m(code(j)))->m(code(t))):
+    test(code(s))==test(code(t))
+proof = linked(|u:C| test(code(s))==test(u),@builtin_refl(test(code(s))),
+    |i:P| |j:P| |same:fn<p:meta fn(X)->Type>(p(finish(i)))->p(finish(j))|
+    |h:Path<B>(test(code(s)),test(code(i)))|
+    sound(j,|w:B| forall k:Path<B>(test(code(s)),w). test(code(s))==test(code(j)),
+        |k:Path<B>(test(code(s)),test(code(j)))| k)(
+        same(|z:X| test(code(s))==event(z),sound(i,|w:B| test(code(s))==w,h))));

@@ -1,0 +1,46 @@
+// A true bit records a positive signed contribution. The first three
+// are agreements and the last is a disagreement. Two equal signs sum
+// to +2 or -2. Opposite signs cancel.
+type PairSum is Pos | Zero | Neg;
+fn pair_sum(first:Bool,second:Bool)->PairSum {
+    if first { if second { PairSum.Pos } else { PairSum.Zero } }
+    else { if second { PairSum.Zero } else { PairSum.Neg } }
+}
+
+fn zero(s:PairSum)->Bool { match s { PairSum.Zero=>true,_=>false } }
+fn positive(s:PairSum)->Bool { match s { PairSum.Pos=>true,_=>false } }
+
+// Every deterministic local assignment has |S| = 2. Exhaust all 16
+// assignments, using the same answer to a setting in both contexts.
+fn bell_local(a0:Bool,a1:Bool,b0:Bool,b1:Bool)->Bool
+    ensures result
+{
+    let upper = pair_sum(a0==b0,a0==b1);
+    let lower = pair_sum(a1==b0,a1!=b1);
+    zero(upper)!=zero(lower)
+}
+
+// One fair seed bit r. The right output can depend on both settings.
+fn pr_left(x:Bool,y:Bool,r:Bool)->Bool { r }
+fn pr_right(x:Bool,y:Bool,r:Bool)->Bool { r!=(x && y) }
+
+// Each projection takes both values once at every setting pair.
+// This checks the two one-site laws without assuming locality.
+fn bell_uniform(x:Bool,y:Bool)->Bool
+    ensures result
+{
+    (pr_left(x,y,false)!=pr_left(x,y,true)) &&
+    (pr_right(x,y,false)!=pr_right(x,y,true))
+}
+
+fn agrees(x:Bool,y:Bool,r:Bool)->Bool { pr_left(x,y,r)==pr_right(x,y,r) }
+
+// For each of the two seeds, both signed sums are +2. Their total
+// averages to +4 even though both individual marginals are uniform.
+fn bell_pr(r:Bool)->Bool
+    ensures result
+{
+    let upper = pair_sum(agrees(false,false,r),agrees(false,true,r));
+    let lower = pair_sum(agrees(true,false,r),!agrees(true,true,r));
+    positive(upper) && positive(lower)
+}
