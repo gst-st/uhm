@@ -39,6 +39,19 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Context and order
+
+[When two actions suffice](../../../docs/core/foundations/context-and-order.md) distinguishes detection inside a sector, a law on the entire sector, and the identification of an instrument. A successful local test alone implies neither global condition.
+
+1. [ActicaTrack](ActicaTrack.lean) reduces preservation of an undirected labelled step by every common continuation to a test at the start. [ActicaContextTrial](../ActicaContextTrial.lean) checks this and the return test against actual `eval`, `act` and the full two-slot context closure. The sector hypotheses are those of [ActicaPolarity](../ActicaPolarity.lean).
+2. [ActicaChart](ActicaChart.lean) embeds the eight actions from two noncommuting commands and their two length-three return equations. [ActicaExperiment](ActicaExperiment.lean) proves minimality, exact simulation and reflection of outcomes at every start, and compatibility with population transport. Its claims about restriction of the signed instrument explicitly require paired ports.
+3. [ActicaContext](ActicaContext.lean) and [ActicaFactor](ActicaFactor.lean) recover the centre by testing order against just the two references. [ActicaCharacters](ActicaCharacters.lean) proves existence of a separating binary character on a finite central subgroup of exponent two. [ActicaProjection](ActicaProjection.lean) proves existence of a multiplicative projection fixing the chart. The central remainder is multiplicative, with reconstruction and a two-sided inverse on pairs consisting of a chart element and an element of the projection kernel. This is the familiar [Hamiltonian 2-group structure](https://www.cs.uleth.ca/~morris/Research/Color%20Automorphism%20Group-jaco-final-revision.pdf#page=5). The proof uses no group classification library.
+4. [ActicaReorder](ActicaReorder.lean) allows arbitrary permutations of arbitrarily long words. Its products are written outermost command first. [ActicaExperiment](ActicaExperiment.lean) lists commands in execution order. [ActicaSelectionTest](ActicaSelectionTest.lean) and [ActicaCriterion](ActicaCriterion.lean) prove the exact record criterion, including existence of a visible bit, pairing, two distinct projections for any independent switch and the equivalence of local cancellation to generation of the centre by reordering.
+5. [ActicaSearch](ActicaSearch.lean) exposes `localPairs` and `selected` with soundness and completeness proofs. The second function first finds a noncommuting pair. Running `probe` on an arbitrary commuting reference would lose this guarantee. Both searches use at most quadratically many table lookups. The slower complete binary enumeration remains an independent specification.
+6. [ActicaSeparation](ActicaSeparation.lean) applies the existing double pass to the projected commands with the same frame and unit preparation. All singles agree. All programs inside the chart agree. For any distinct projections a mixed pair separates them by 16 versus 0. This is an active comparison of two specified calibrations. The result does not identify an unknown calibration in a single universal trial.
+7. [ActicaTriangle](ActicaTriangle.lean) and [ActicaTransportCases](ActicaTransportCases.lean) give strict negative examples. The `--origins-sweep` option runs [ContextSweep](../ContextSweep.lean) on five tables using independent forward saturation and return counts. It also compares two projections on every singleton and ordered pair for the extra switch. [Native Verum](ActicaSign.vr) separately checks transport through an inverse, the common square and the fourth return with independently specified types and premise mutations.
+
+
 ## Sign and reciprocity
 
 [The record tests](../../../docs/core/foundations/sign-and-reciprocity.md) start with preparations, commands and equality of observations. [ActicaPolarity](../ActicaPolarity.lean) builds the finite action table from an Actica sector satisfying `Reflects`, `Chains` and a left idle. It realizes every such regular table under all thirteen axioms using self-application and the actual two-slot context closure. [ActicaFibre](../ActicaFibre.lean) independently realizes arbitrary command/state tables with fixed-point probes and includes resets in the ambient action alphabet. A command can erase a detectable distinction. [ActicaTranslation](../ActicaTranslation.lean) completes the calibrated refusal table with a neutral position. A projection to that completion is a separate premise. The refusal table itself cannot be a nontrivial regular command table.
@@ -384,6 +397,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)
 - [Cycle observations](../../../docs/networks/cycle-observations.md)
+- [Context and order](../../../docs/core/foundations/context-and-order.md)
 - [Sign and reciprocity](../../../docs/core/foundations/sign-and-reciprocity.md)
 - [Interaction and orientation](../../../docs/core/foundations/interaction-and-orientation.md)
 - [Source selection and common observers](../../../docs/core/foundations/selection-and-observers.md)

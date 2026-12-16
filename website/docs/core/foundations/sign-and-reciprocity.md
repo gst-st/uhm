@@ -7,6 +7,8 @@ Press two buttons in sequence. Now undo what would have happened had you pressed
 
 **[T] If exactly two preparations give each reading, this procedure exchanges the members of every pair.** It produces an opposite before anyone chooses which side to call positive. Reciprocity calls for a return experiment. Cancellation between outputs turns on a question about information. Can two incomplete records together recover everything?
 
+[When two actions suffice](./context-and-order) derives both information-loss tests from experiments with neighbouring states and permutations of commands. It also gives a test for interaction inside a larger source.
+
 ## From action to a repeatable experiment {#source}
 
 [P] Select a finite closed sector of Actica. Identify two objects when the available probes cannot distinguish them under any further substitutions into either argument of the action. A class can act and can serve as a preparation. In $ab$, command $b$ acts first. Check three properties on these classes.
@@ -105,4 +107,4 @@ Order matters in all three cases. The relation between generalized quaternions a
 
 A separate control preserves four visible ports after **every** word by replacing the first table with three-bit addition. In that control the full family of binary questions distinguishes eight states. All 4140 partitions were checked on each table. The counts of incomplete stable records were 5 and 15. The counts of ordered pairs giving complete recovery were 0 and 98. Visible routing alone is insufficient.
 
-[Testing on fresh preparations](../../reference/falsifiability#sign-test) separates the inference from instrument selection. The [machine proofs](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#sign-and-reciprocity) specify the exact premises. Whether such a sector exists in nature remains an independent question.
+[Testing on fresh preparations](../../reference/falsifiability#signal-origin) separates the inference from instrument selection. The [machine proofs](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#sign-and-reciprocity) specify the exact premises. Whether such a sector exists in nature remains an independent question.

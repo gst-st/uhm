@@ -18,8 +18,9 @@ args = parser.parse_args()
 network = ROOT / 'network'
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
-                '+ActicaCore', '+ActicaContrast',
-                *(['+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho'] if args.origins_sweep else [])],
+                '+ActicaSelectionTest', '+ActicaExperiment',
+                *(['+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
+                   '+ActicaSearch', '+ActicaSeparation'] if args.origins_sweep else [])],
                cwd=network, check=True)
 # lake supplies the external package's own dependencies. Pass local paths as
 # positional arguments rather than interpolating paths into shell source.
@@ -41,7 +42,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'SafeLearning', 'SignalAccess', 'ExposureBound', 'LocalInterface', 'RestoredProbe',
            'RiskFrontier', 'SourceBoundary', 'WeightedExposure', 'ActionExposure',
            'ActionOrigins', 'InterferenceMemory', 'ObservableMetric',
-           'ActicaTranslation', 'ActicaFibre', 'ActicaPolarity')
+           'ActicaTranslation', 'ActicaFibre', 'ActicaPolarity', 'ActicaContextTrial')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -53,7 +54,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
-                      'EchoSweep.lean', 'ActicaSweep.lean'):
+                      'EchoSweep.lean', 'ActicaSweep.lean', 'ContextSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
                            cwd=args.kernel.resolve(), check=True,
                            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
@@ -112,5 +113,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ObservableMetric.Lab.machine', 'UHM.ObservableMetric.Lab.attains',
                        'UHM.ObservableMetric.Devices.instrument', 'UHM.ActicaTranslation.add',
                        'UHM.ActicaFibre.full', 'UHM.ActicaPolarity.arena', 'UHM.ActicaPolarity.sector',
-                       'UHM.ActicaPolarity.completed', 'UHM.ActicaPolarity.repeatRead'))
+                       'UHM.ActicaPolarity.completed', 'UHM.ActicaPolarity.repeatRead',
+                       'UHM.ActicaContextTrial.play', 'UHM.ActicaContextTrial.Carries',
+                       'UHM.ActicaContextTrial.Returns'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

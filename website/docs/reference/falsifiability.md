@@ -13,7 +13,14 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
-## Testing the origin of sign {#sign-test}
+## Two calibrations with identical single readings {#paired-calibration}
+
+1. Fix the observable states, unit, action table and test of equality under continuations. Separately test [the two returns and step preservation](../core/foundations/context-and-order#transport). Retain all failed pairs. A local match does not establish the law on the full table.
+2. If an independent switch is found, freeze two product-preserving projections onto the same reference group before measuring joint responses. Compute their [separating pair](../core/foundations/context-and-order#contrast) in advance. Test the first command and its switched version separately. Both should read 4 in the specified units.
+3. Sum the forward-minus-reverse drives on the same preparation and repeat the pass with the same sum. Read at the reference port. Compare with the preassigned predictions of 16 and 0. A control doubling the first command should give 16. Serial execution of the two commands tests a different claim.
+4. Prespecify tolerances, independent repetitions and a stopping rule. Retain outcomes that reject both hypotheses. If the instrument cannot resolve the difference, leave the choice open. These numbers refer to the meter with unit preparation.
+
+## Testing the origin of sign {#signal-origin}
 
 1. Fix the available commands, substitutions, preparation probes, replication, tolerances and stopping rule before testing. Recover the [action table](../core/foundations/sign-and-reciprocity#source) in a separate series. Check closure, composition, an idle command and distinguishability. Record unknown or inconsistent outcomes.
 2. From that table alone construct all stable binary questions and their joint partition. If nonconstant and incomplete, compare the square of each visible command with every nonidentity hidden command. For paired ports, name a violating command in advance if a visible square is the identity. Freeze the prediction, including failures.

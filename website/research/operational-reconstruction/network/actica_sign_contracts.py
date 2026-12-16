@@ -65,11 +65,38 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
             ('involution', eq(mul('j', 'j'), 'e')), ('flip', flip), ('v', 'V')],
             ('id', 'V', act('b', 'v'), app('neg', act('a', 'v'))))
 
+    def loop(a, b):
+        return eq(mul(mul(a, b), a), b)
+
+    def expected_loop():
+        return telescope(base + [('right', right), ('assoc', assoc)] + variables('abc') + [
+            ('undo', eq(mul('c', 'a'), 'e')), ('cross', eq(mul('a', 'b'), mul('b', 'c')))],
+            loop('a', 'b'))
+
+    def expected_loop_squares():
+        product = mul('a', 'b')
+        square = mul('a', 'a')
+        emit = arity(eq(mul(product, product), square), eq(square, mul('b', 'b')), 'R')
+        semigroup = [('X', UNIVERSE), ('mul', arity('X', 'X', 'X')), ('assoc', assoc)]
+        return telescope(semigroup + variables('ab') + [
+            ('aba', loop('a', 'b')), ('bab', loop('b', 'a')),
+            ('R', UNIVERSE), ('emit', emit)], 'R')
+
+    def expected_loop_four():
+        unit = pi('x', 'X', eq(mul('e', 'x'), 'x'))
+        square = mul('a', 'a')
+        return telescope(base + [('left', unit), ('assoc', assoc)] + variables('abd') + [
+            ('undo', eq(mul('d', 'b'), 'e')), ('aba', loop('a', 'b')),
+            ('square', eq(square, mul('b', 'b')))], ('id', 'X', mul(square, square), 'e'))
+
     types = {
         'sign_restore': expected_restore,
         'sign_quotient': expected_quotient,
         'sign_class': expected_class,
         'sign_opposite': expected_opposite,
+        'sign_loop': expected_loop,
+        'sign_loop_squares': expected_loop_squares,
+        'sign_loop_four': expected_loop_four,
     }
     specs = [
         # A successor map has a left inverse but no right inverse.
@@ -87,5 +114,20 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         ('ActicaSign.vr', 'pi-id', 'sign_opposite', None,
          'measured:fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(j)',
          'measured:fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(e)'),
+        # Commutation alone allows a generator a of C3 with b = e
+        # and c = a^-1, for which a b a differs from b.
+        ('ActicaSign.vr', 'pi-id', 'sign_loop', None,
+         'cross:fn<p:meta fn(X)->Type>(p(mul(a,b)))->p(mul(b,c))',
+         'cross:fn<p:meta fn(X)->Type>(p(mul(a,b)))->p(mul(b,a))'),
+        # If the second return only gives b a a = b, take a = e
+        # and b a generator of C3. The two squares then differ.
+        ('ActicaSign.vr', 'pi-id', 'sign_loop_squares', None,
+         'bab:fn<p:meta fn(X)->Type>(p(mul(mul(b,a),b)))->p(a)',
+         'bab:fn<p:meta fn(X)->Type>(p(mul(mul(b,a),a)))->p(b)'),
+        # A stabilizer d b = b cannot cancel b. In the monoid {e,0}
+        # with absorbing zero, choose a = b = 0 and d = e.
+        ('ActicaSign.vr', 'pi-id', 'sign_loop_four', None,
+         'undo:fn<p:meta fn(X)->Type>(p(mul(d,b)))->p(e)',
+         'undo:fn<p:meta fn(X)->Type>(p(mul(d,b)))->p(b)'),
     ]
     return types, specs

@@ -103,3 +103,77 @@ proof = (|twice:fn<s:meta V,p:meta fn(V)->Type>(
         unit(s,p,undo(|x:X| p(act(x,s)),compose(b,a,s,p,h)))))(
     |s:V| |p:fn(V)->Type| |h:p(act(a,act(a,s)))|
     measured(|x:X| p(act(x,s)),compose(a,a,s,p,h)));
+
+// Moving a through b replaces it by a left inverse c. The return
+// (a b) a = (b c) a = b (c a) = b needs only the right unit.
+// Give the equality as transport for use in the two reductions below.
+public theorem sign_loop(
+    X:Type,mul:fn(X,X)->X,e:X,
+    right:fn<x:meta X,p:meta fn(X)->Type>(p(mul(x,e)))->p(x),
+    assoc:fn<x:meta X,y:meta X,z:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(x,y),z)))->p(mul(x,mul(y,z))),
+    a:X,b:X,c:X,undo:fn<p:meta fn(X)->Type>(p(mul(c,a)))->p(e),
+    cross:fn<p:meta fn(X)->Type>(p(mul(a,b)))->p(mul(b,c)),
+    p:fn(X)->Type,h:p(mul(mul(a,b),a))):p(b)
+proof = right(b,p,undo(|w:X| p(mul(b,w)),
+    assoc(b,c,a,p,cross(|w:X| p(mul(w,a)),h))));
+
+// Reduce a b a b first at b a b, then at a b a. These give the
+// transports (a b)^2 = a^2 and a^2 = b^2 even in a semigroup.
+public theorem sign_loop_squares(
+    X:Type,mul:fn(X,X)->X,
+    assoc:fn<x:meta X,y:meta X,z:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(x,y),z)))->p(mul(x,mul(y,z))),
+    a:X,b:X,
+    aba:fn<p:meta fn(X)->Type>(p(mul(mul(a,b),a)))->p(b),
+    bab:fn<p:meta fn(X)->Type>(p(mul(mul(b,a),b)))->p(a),
+    R:Type,emit:fn(
+        fn<p:meta fn(X)->Type>(p(mul(mul(a,b),mul(a,b))))->p(mul(a,a)),
+        fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(mul(b,b)))->R):R
+proof = (|groupLeft:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(i,mul(j,k))))->p(mul(mul(i,j),k))|
+    (|viaB:fn<p:meta fn(X)->Type>(p(mul(mul(a,b),mul(a,b))))->p(mul(a,a))|
+        emit(viaB,|p:fn(X)->Type| |h:p(mul(a,a))|
+            aba(|w:X| p(mul(w,b)),groupLeft(mul(a,b),a,b,p,
+            viaB(|w:X| forall k:p(w). p(mul(mul(a,b),mul(a,b))),
+                |k:p(mul(mul(a,b),mul(a,b)))| k)(h)))))(
+        |p:fn(X)->Type| |h:p(mul(mul(a,b),mul(a,b)))|
+        bab(|w:X| p(mul(a,w)),groupLeft(b,a,b,|w:X| p(mul(a,w)),
+            assoc(a,b,mul(a,b),p,h)))))(
+    |i:X| |j:X| |k:X| |p:fn(X)->Type|
+    assoc(i,j,k,|w:X| forall u:p(w). p(mul(mul(i,j),k)),|u:p(mul(mul(i,j),k))| u));
+
+// Since a^2 = b^2, b commutes with a^2. Thus b a^4 = a^2 b a^2
+// = a (a b a) a = b. Cancel this b with its given left inverse d.
+// The fourth power returns to e, with no claim of minimal period.
+public theorem sign_loop_four(
+    X:Type,mul:fn(X,X)->X,e:X,
+    left:fn<x:meta X,p:meta fn(X)->Type>(p(mul(e,x)))->p(x),
+    assoc:fn<x:meta X,y:meta X,z:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(x,y),z)))->p(mul(x,mul(y,z))),
+    a:X,b:X,d:X,undo:fn<p:meta fn(X)->Type>(p(mul(d,b)))->p(e),
+    aba:fn<p:meta fn(X)->Type>(p(mul(mul(a,b),a)))->p(b),
+    square:fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(mul(b,b))):
+    mul(mul(a,a),mul(a,a))==e
+proof = (|groupLeft:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(i,mul(j,k))))->p(mul(mul(i,j),k))|
+    (|commute:fn<p:meta fn(X)->Type>(p(mul(b,mul(a,a))))->p(mul(mul(a,a),b))|
+    (|reduce:fn<p:meta fn(X)->Type>(p(mul(b,mul(mul(a,a),mul(a,a)))))->p(b)|
+    (|cancel:fn<t:meta X,p:meta fn(X)->Type>(p(mul(d,mul(b,t))))->p(t)|
+        cancel(mul(mul(a,a),mul(a,a)),|w:X| w==e,
+        undo(|w:X| mul(d,mul(b,mul(mul(a,a),mul(a,a))))==w,
+        reduce(|w:X| mul(d,mul(b,mul(mul(a,a),mul(a,a))))==mul(d,w),
+            @builtin_refl(mul(d,mul(b,mul(mul(a,a),mul(a,a)))))))))(
+        |t:X| |p:fn(X)->Type| |h:p(mul(d,mul(b,t)))|
+        left(t,p,undo(|w:X| p(mul(w,t)),groupLeft(d,b,t,p,h)))))(
+        |p:fn(X)->Type| |h:p(mul(b,mul(mul(a,a),mul(a,a))))|
+        aba(p,aba(|w:X| p(mul(mul(a,w),a)),
+        assoc(a,mul(a,b),a,|w:X| p(mul(w,a)),
+        groupLeft(mul(a,mul(a,b)),a,a,p,
+        assoc(a,a,b,|w:X| p(mul(w,mul(a,a))),
+        commute(|w:X| p(mul(w,mul(a,a))),groupLeft(b,mul(a,a),mul(a,a),p,h)))))))))(
+        |p:fn(X)->Type| |h:p(mul(b,mul(a,a)))|
+        square(|w:X| forall k:p(mul(w,b)). p(mul(mul(a,a),b)),|k:p(mul(mul(a,a),b))| k)(
+            groupLeft(b,b,b,p,square(|w:X| p(mul(b,w)),h)))))(
+    |i:X| |j:X| |k:X| |p:fn(X)->Type|
+    assoc(i,j,k,|w:X| forall u:p(w). p(mul(mul(i,j),k)),|u:p(mul(mul(i,j),k))| u));
