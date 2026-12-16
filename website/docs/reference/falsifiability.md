@@ -19,6 +19,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Moving the start of the record {#temporal-choice}
+
+[P] Fix the [comparison rule](../core/foundations/origin-of-choice#order), an 11-frame record and marker motion $x\mapsto 2x\bmod 11$ before collecting results. At each of the 11 positions keep only comparisons of its own readings. Test every start including zero. Reorder the inventory and independently reverse sensor polarities on repeats.
+
+1. Starting from zero should tie all profiles. Each nonzero start should separate all 11. Physical input order at a given start must be independent of enumeration and polarity.
+2. Shift the start by five steps without changing the wiring. The profile at position $i$ should match the new profile at $-i$. Preservation of every physical rank across the shift would refute the model.
+3. Connect the [triangle](../core/foundations/origin-of-choice#launch) with three cells at positions 1, 2, 3, six pulses at positions 0 through 5 and eight commands at positions 0 through 7. Use reflection offsets 0 and 1 and width four. At nonzero starts the previous record must survive until the first complete report. That report must uniquely recover the selected cell’s initial contents. Then place two lines of one type at the same position. With only repetitions visible the recorder must withhold a full order.
+
+Failure with the stated premises refutes the device description or algorithm. Shared polarity or access to indices would change the experiment.
+
 ## Can a selective link be detected as it forms? {#assembly}
 
 [P] Fix two [triangles](../core/foundations/formation-of-links#triangle) with identical cell contents, composition order and sensors before running the test. Each contact supports two reflections $t\mapsto d-t\pmod 4$. Offsets are $(0,1)$ on the first device and $(0,2)$ on the second. Hide internal signals. Compare only cell readings at packet boundaries. Establish repeatability, sensor contrast and reversibility of left actions in advance. Restore the initial conditions for each comparison.

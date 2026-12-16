@@ -20,6 +20,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
                 '+ActicaOrigin', '+ActicaAlarm', '+ActicaWireExperiment', '+ActicaOrientation',
+                '+ActicaPhase', '+ActicaRepeat',
                 *(['+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -44,7 +45,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'RiskFrontier', 'SourceBoundary', 'WeightedExposure', 'ActionExposure',
            'ActionOrigins', 'InterferenceMemory', 'ObservableMetric',
            'ActicaTranslation', 'ActicaFibre', 'ActicaPolarity', 'ActicaContextTrial', 'ActicaFeedTrial',
-           'ActicaContinuation', 'ActicaBoard', 'ActicaRoutes', 'ActicaAssembly')
+           'ActicaContinuation', 'ActicaBoard', 'ActicaRoutes', 'ActicaAssembly', 'ActicaInitiation')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -57,7 +58,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
     if args.origins_sweep:
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
                       'EchoSweep.lean', 'ActicaSweep.lean', 'ContextSweep.lean', 'ResolutionSweep.lean',
-                      'InquirySweep.lean', 'AutonomySweep.lean', 'AssemblySweep.lean'):
+                      'InquirySweep.lean', 'AutonomySweep.lean', 'AssemblySweep.lean', 'InitiationSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
                            cwd=args.kernel.resolve(), check=True,
                            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})

@@ -271,7 +271,85 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         return telescope(base + [('right', right), ('assoc', assoc)] + variables('xyv') + [
             ('backX', eq(mul('v', 'x'), 'e'))], ('id', 'X', mul(mul('y', 'v'), 'x'), 'y'))
 
+    symmetry = [('H', UNIVERSE), ('A', UNIVERSE)]
+    renamings = [('shift', arrow('H', 'H')), ('turn', arrow('A', 'A'))]
+    choose = ('choose', arrow('H', 'A'))
+
+    def fixed_history(x):
+        return substitution('H', app('shift', x), x)
+
+    policy = pi('u', 'H', substitution('A', app('turn', app('choose', 'u')),
+                                        app('choose', app('shift', 'u'))))
+
+    def expected_probe_fix():
+        action = app('choose', 'h')
+        return telescope(symmetry + renamings + [choose, ('h', 'H'), ('natural', policy),
+            ('steady', fixed_history('h'))], ('id', 'A', app('turn', action), action))
+
+    def expected_loop_fix():
+        sensor = quantify([('u', 'H'), ('a', 'A')], substitution('B',
+            app('rename', app('watch', 'u', 'a')),
+            app('watch', app('shift', 'u'), app('turn', 'a'))))
+        update = quantify([('u', 'H'), ('a', 'A'), ('b', 'B')], substitution('H',
+            app('shift', app('store', 'u', 'a', 'b')),
+            app('store', app('shift', 'u'), app('turn', 'a'), app('rename', 'b'))))
+        picked = app('choose', 'u')
+        step = app('store', 'u', picked, app('watch', 'u', picked))
+        closed = pi('u', 'H', arrow(app('M', 'u'), app('M', step)))
+        trace = pi('M', arrow('H', {"Universe": {"Concrete": 1}}),
+                   arity(app('M', 'root'), closed, app('M', 'h')))
+        return telescope(symmetry + [('B', UNIVERSE)] + renamings + [
+            ('rename', arrow('B', 'B')), choose, ('watch', arity('H', 'A', 'B')),
+            ('store', arity('H', 'A', 'B', 'H')), ('root', 'H'), ('h', 'H'),
+            ('policy', policy), ('sensor', sensor), ('update', update),
+            ('seed', fixed_history('root')), ('trace', trace)],
+            ('id', 'H', app('shift', 'h'), 'h'))
+
+    def expected_precedence():
+        def earlier(h, i, j):
+            return app('earlier', h, i, j)
+
+        preserved = quantify([('u', 'H'), ('i', 'A'), ('j', 'A')],
+            arrow(earlier('u', 'i', 'j'), earlier(app('shift', 'u'),
+                app('turn', 'i'), app('turn', 'j'))))
+        return telescope(symmetry + renamings + [
+            ('earlier', arity('H', 'A', 'A', UNIVERSE)), ('h', 'H'), ('a', 'A'), ('b', 'A'),
+            ('covariant', preserved), ('held', fixed_history('h')),
+            ('swapA', substitution('A', app('turn', 'a'), 'b')),
+            ('swapB', substitution('A', app('turn', 'b'), 'a')),
+            ('before', earlier('h', 'a', 'b'))], earlier('h', 'b', 'a'))
+
+    screen = [('X', UNIVERSE), ('B', UNIVERSE), ('read', arrow('X', 'B')),
+              ('probe', arrow('X', 'X')), ('cancel', arrow('X', 'X')),
+              ('goal', arrow('X', UNIVERSE))]
+
+    def resumed(x):
+        return app('cancel', app('probe', x))
+
+    def readings(x):
+        return app('read', x), app('read', app('probe', x))
+
+    def expected_screen_safe():
+        same = [substitution('B', x, y) for x, y in zip(readings('x'), readings('z'))]
+        guard = pi('z', 'X', arity(*same, app('goal', 'z')))
+        return telescope(screen + [('x', 'X'), ('undoAt', eq(resumed('x'), 'x')),
+            ('guard', guard)], app('goal', resumed('x')))
+
+    def expected_screen_max():
+        before, after = readings('x')
+        sound = pi('z', 'X', arrow(app('accept', *readings('z')), app('goal', resumed('z'))))
+        return telescope(screen + [('accept', arity('B', 'B', UNIVERSE)),
+            ('u', 'B'), ('v', 'B'), ('x', 'X'),
+            ('undoAll', pi('z', 'X', eq(resumed('z'), 'z'))), ('sound', sound),
+            ('pass', app('accept', 'u', 'v')), ('firstHit', substitution('B', 'u', before)),
+            ('lastHit', substitution('B', 'v', after))], app('goal', 'x'))
+
     types = {
+        'sign_probe_fix': expected_probe_fix,
+        'sign_loop_fix': expected_loop_fix,
+        'sign_precedence': expected_precedence,
+        'sign_screen_safe': expected_screen_safe,
+        'sign_screen_max': expected_screen_max,
         'sign_four': expected_four,
         'sign_cancel_four': expected_cancel_four,
         'sign_reach': expected_reach,
@@ -301,6 +379,30 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         'sign_quartet': expected_quartet,
     }
     specs = [
+        # On two points let shift and turn exchange them and choose be identity.
+        # The policy is equivariant, but neither history is fixed.
+        ('ActicaSign.vr', 'pi-id', 'sign_probe_fix', None,
+         'steady:fn<p:meta fn(H)->Type>(p(shift(h)))->p(h)',
+         'steady:fn<p:meta fn(H)->Type>(p(shift(h)))->p(shift(h))'),
+        # H=B={centre,left,right} with a reflection and a single action.
+        # Copying a constant left reading moves the fixed centre to the left.
+        ('ActicaSign.vr', 'pi-id', 'sign_loop_fix', None,
+         'p(rename(watch(u,a))))->p(watch(shift(u),turn(a)))',
+         'p(rename(watch(u,a))))->p(rename(watch(u,a)))'),
+        # On two points exchanged by shift and turn, order the history
+        # itself first. This is covariant but the reverse at h fails.
+        ('ActicaSign.vr', 'pi-id', 'sign_precedence', None,
+         'held:fn<p:meta fn(H)->Type>(p(shift(h)))->p(h)',
+         'held:fn<p:meta fn(H)->Type>(p(shift(h)))->p(shift(h))'),
+        # Identity read and probe, x=0 the only goal, cancellation writes 1.
+        ('ActicaSign.vr', 'pi-id', 'sign_screen_safe', None,
+         'undoAt:fn<p:meta fn(X)->Type>(p(cancel(probe(x))))->p(x)',
+         'undoAt:fn<p:meta fn(X)->Type>(p(cancel(probe(x))))->p(cancel(probe(x)))'),
+        # Probe adds one modulo three, read=[0,0,1], cancellation subtracts
+        # one. Only 1 satisfies the goal. The sound pair (0,1) misses x=0.
+        ('ActicaSign.vr', 'pi-id', 'sign_screen_max', None,
+         'lastHit:fn<p:meta fn(B)->Type>(p(v))->p(read(probe(x)))',
+         'lastHit:fn<p:meta fn(B)->Type>(p(v))->p(v)'),
         # Two neighbouring reflections of the square. Their product
         # and its reverse are inverse quarter turns, with a nonidle square.
         ('ActicaSign.vr', 'pi-id', 'sign_four', None,

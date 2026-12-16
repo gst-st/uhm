@@ -25,6 +25,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/continued-inquiry',
         'core/foundations/autonomous-inquiry',
         'core/foundations/formation-of-links',
+        'core/foundations/origin-of-choice',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

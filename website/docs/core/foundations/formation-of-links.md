@@ -145,6 +145,6 @@ For one initial mark the exact criterion is that the mark be 1 or 3. Four shifts
 
 [P] The source has separate read ports, initial cell roles, packet accumulation, writable code storage, a probe order, a validation rule and a goal specifying the distinctions to preserve. The initial assembly state supplies no addresses known to work, sensor table or executable tree. Assembly is a distinguished mode. For an already assembled program [recovery from arbitrary admissible phases](./autonomous-inquiry#cycle) gives a guarantee relative to the first complete experimental boundary.
 
-The next question is the origin of asymmetry itself. Which prior action histories can leave an orientation mark accessible to the source and preserved across changes of scale?
+[Histories of repetitions](./origin-of-choice#order) can supply roles and probe order from the dynamics. [The memory requirement](./origin-of-choice#loss) determines which links qualify.
 
 [Experimental test](../../reference/falsifiability#assembly) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#formation-of-links)
