@@ -1,0 +1,117 @@
+// In a fixed source state x, a reversible contact acts on the target.
+// An exact copy from t is equivalent to recovering t from the copy.
+// No second initial target u can give this same copy. The inverse
+// need not be the forward contact, except for involutions.
+public theorem exchange_resource(
+    X:Type,T:Type,code:fn(X)->T,act:fn(X,T)->T,back:fn(X,T)->T,
+    undo:fn<x:meta X,u:meta T,p:meta fn(T)->Type>(p(back(x,act(x,u))))->p(u),
+    redo:fn<x:meta X,u:meta T,p:meta fn(T)->Type>(p(act(x,back(x,u))))->p(u),
+    x:X,t:T,R:Type,use:fn(
+        fn(fn<p:meta fn(T)->Type>(p(act(x,t)))->p(code(x)))->Path<T>(back(x,code(x)),t),
+        fn(fn<p:meta fn(T)->Type>(p(back(x,code(x))))->p(t))->Path<T>(act(x,t),code(x)),
+        fn<u:meta T>(fn<p:meta fn(T)->Type>(p(act(x,t)))->p(code(x)),
+            fn<p:meta fn(T)->Type>(p(act(x,u)))->p(code(x)))->Path<T>(u,t))->R):R
+proof = use(
+    |copy:fn<p:meta fn(T)->Type>(p(act(x,t)))->p(code(x))|
+        copy(|v:T| back(x,v)==t,
+            undo(x,t,|v:T| back(x,act(x,t))==v,@builtin_refl(back(x,act(x,t))))),
+    |reset:fn<p:meta fn(T)->Type>(p(back(x,code(x))))->p(t)|
+        reset(|v:T| act(x,v)==code(x),
+            redo(x,code(x),|v:T| act(x,back(x,code(x)))==v,@builtin_refl(act(x,back(x,code(x)))))),
+    |u:T| |copy:fn<p:meta fn(T)->Type>(p(act(x,t)))->p(code(x))|
+    |again:fn<p:meta fn(T)->Type>(p(act(x,u)))->p(code(x))|
+        again(|v:T| forall h:Path<T>(back(x,v),t). u==t,
+            |h:Path<T>(back(x,act(x,u)),t)| undo(x,u,|v:T| v==t,h),
+            copy(|v:T| back(x,v)==t,
+                undo(x,t,|v:T| back(x,act(x,t))==v,@builtin_refl(back(x,act(x,t)))))));
+
+// D is the initial content being displaced. Every other initial
+// register may be fixed. A is the common external command. The
+// transition need only have a unique predecessor at fixed command.
+// Follow two executions of the same arbitrary word. If the final
+// visible outputs coincide, the remaining state must distinguish
+// every pair of distinct initial contents. Include all other memory,
+// including any control history, in the remaining state.
+public theorem exchange_trace(
+    D:Type,S:Type,A:Type,V:Type,E:Type,init:fn(D)->S,
+    distinct:fn<d:meta D,e:meta D>(Path<S>(init(d),init(e)))->Path<D>(d,e),
+    edge:fn(A,S,S)->Type,
+    reverse:fn<a:meta A,i:meta S,j:meta S,u:meta S,v:meta S>(
+        edge(a,i,u),edge(a,j,v),Path<S>(u,v))->Path<S>(i,j),
+    visible:fn(S)->V,rest:fn(S)->E,
+    joint:fn<u:meta S,v:meta S>(
+        Path<V>(visible(u),visible(v)),Path<E>(rest(u),rest(v)))->Path<S>(u,v),
+    d:D,e:D,l:S,r:S,
+    run:fn<m:meta fn(S,S)->Type>(m(init(d),init(e)),
+        fn<a:meta A,i:meta S,j:meta S,u:meta S,v:meta S>(
+            edge(a,i,u),edge(a,j,v),m(i,j))->m(u,v))->m(l,r),
+    same:Path<V>(visible(l),visible(r)),lost:Path<E>(rest(l),rest(r))):d==e
+proof = run(|i:S| |j:S| forall h:Path<S>(i,j). d==e,
+    distinct(d,e),|a:A| |i:S| |j:S| |u:S| |v:S|
+    |left:edge(a,i,u)| |right:edge(a,j,v)| |ih:fn(Path<S>(i,j))->Path<D>(d,e)|
+    |hit:Path<S>(u,v)| ih(reverse(a,i,j,u,v,left,right,hit)),
+    joint(l,r,same,lost));
+
+// A relay appends a fresh target at every hop and retains the source
+// used there. Labels I may repeat, with a new cell at each occurrence.
+// Each local encoder and blank can depend on the label. For any
+// forward path obtain the terminal code and a reverse path restoring
+// each target to its own blank while its source is still available.
+// The reverse path is a fold into an arbitrary predicate m.
+public theorem exchange_relay(
+    I:Type,X:Type,T:Type,wire:fn(I,I)->Type,code:fn(I,X)->T,blank:fn(I)->T,
+    act:fn(I,I,T,T)->T,back:fn(I,I,T,T)->T,
+    subst:fn<a:meta T,b:meta T,p:meta fn(T)->Type>(Path<T>(a,b),p(a))->p(b),
+    copy:fn<i:meta I,j:meta I,x:meta X>(wire(i,j))->
+        Path<T>(act(i,j,code(i,x),blank(j)),code(j,x)),
+    undo:fn<i:meta I,j:meta I,a:meta T,b:meta T>(wire(i,j))->
+        Path<T>(back(i,j,a,act(i,j,a,b)),b),
+    x:X,src:I,dst:I,y:T,
+    run:fn<m:meta fn(I,T)->Type>(m(src,code(src,x)),
+        fn<i:meta I,j:meta I,a:meta T>(wire(i,j),m(i,a))->m(j,act(i,j,a,blank(j))))->m(dst,y),
+    R:Type,use:fn(Path<T>(y,code(dst,x)),
+        fn<m:meta fn(I,T)->Type>(m(dst,y),
+            fn<i:meta I,j:meta I,a:meta T>(wire(i,j),
+                Path<T>(back(i,j,a,act(i,j,a,blank(j))),blank(j)),
+                m(j,act(i,j,a,blank(j))))->m(i,a))->m(src,code(src,x)))->R):R
+proof = use(
+    run(|i:I| |a:T| a==code(i,x),@builtin_refl(code(src,x)),
+        |i:I| |j:I| |a:T| |e:wire(i,j)| |h:Path<T>(a,code(i,x))|
+        subst(a,code(i,x),|b:T| forall hit:Path<T>(act(i,j,b,blank(j)),code(j,x)).
+            act(i,j,a,blank(j))==code(j,x),h,
+            |hit:Path<T>(act(i,j,a,blank(j)),code(j,x))| hit,copy(i,j,x,e))),
+    |m:fn(I,T)->Type| |last:m(dst,y)|
+    |step:fn<i:meta I,j:meta I,a:meta T>(wire(i,j),
+        Path<T>(back(i,j,a,act(i,j,a,blank(j))),blank(j)),m(j,act(i,j,a,blank(j))))->m(i,a)|
+    run(|i:I| |a:T| forall h:m(i,a). m(src,code(src,x)),
+        |h:m(src,code(src,x))| h,
+        |i:I| |j:I| |a:T| |e:wire(i,j)| |ih:fn(m(i,a))->m(src,code(src,x))|
+        |h:m(j,act(i,j,a,blank(j)))| ih(step(i,j,a,e,undo(i,j,a,blank(j),e),h)),
+        last));
+
+// Keep one protected source outside the bookkeeping. The other
+// positions hold blanks or copies. Start with b blanks and c copies.
+// Forward contact requires a blank, recycling requires a copy, and
+// supply adds r blanks to the stock and r to the external budget.
+// The budget equals the occupied and free positions together after
+// every feasible word. In particular recycling cannot grow this sum.
+public theorem exchange_stock(
+    N:Type,s:fn(N)->N,add:fn(N,N)->N,
+    shift:fn<i:meta N,j:meta N,p:meta fn(N)->Type>(
+        p(add(s(i),j)))->p(add(i,s(j))),
+    reorder:fn<i:meta N,j:meta N,r:meta N,p:meta fn(N)->Type>(
+        p(add(add(i,j),r)))->p(add(add(i,r),j)),
+    extend:fn<i:meta N,j:meta N,r:meta N>(Path<N>(i,j))->Path<N>(add(i,r),add(j,r)),
+    b:N,c:N,u:N,v:N,budget:N,
+    run:fn<m:meta fn(N,N,N)->Type>(m(b,c,add(b,c)),
+        fn<i:meta N,j:meta N,k:meta N>(m(s(i),j,k))->m(i,s(j),k),
+        fn<i:meta N,j:meta N,k:meta N>(m(i,s(j),k))->m(s(i),j,k),
+        fn<i:meta N,j:meta N,k:meta N,r:meta N>(m(i,j,k))->m(add(i,r),j,add(k,r)))->m(u,v,budget)):
+    add(u,v)==budget
+proof = run(|i:N| |j:N| |k:N| add(i,j)==k,@builtin_refl(add(b,c)),
+    |i:N| |j:N| |k:N| |h:Path<N>(add(s(i),j),k)| shift(i,j,|a:N| a==k,h),
+    |i:N| |j:N| |k:N| |h:Path<N>(add(i,s(j)),k)|
+        shift(i,j,|a:N| forall e:Path<N>(a,k). add(s(i),j)==k,
+            |e:Path<N>(add(s(i),j),k)| e,h),
+    |i:N| |j:N| |k:N| |r:N| |h:Path<N>(add(i,j),k)|
+        reorder(i,j,r,|a:N| a==add(k,r),extend(add(i,j),k,r,h)));

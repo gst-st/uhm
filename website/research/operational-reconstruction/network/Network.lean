@@ -205,6 +205,13 @@ import InquiryDuality
 import InquiryCensus
 import InquiryStream
 import InquiryReversal
+import InquirySynchrony
+import InquiryRotor
+import InquiryBranching
+import InquiryWorkshop
+import InquiryCarrier
+import InquiryCollision
+import InquiryReserve
 import ActicaRetention
 import ActicaRetentionSensor
 import ActicaRetentionMemory

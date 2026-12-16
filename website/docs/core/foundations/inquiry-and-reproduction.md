@@ -137,6 +137,6 @@ $$
 
 The second share stays below two thirds. A count of discoveries by itself misses the scale at which each discovery changes reproduction.
 
-Actica allows both outcomes. The contact law, available sites, inheritance and deadlines are observable premises. Shared bottlenecks, mutation, external assistance or noisy sensing require a new test. The model derives differential reproduction once these mechanisms operate. Why the first copy-bearing contacts form and replenish remains open.
+Actica allows both outcomes. The contact law, available sites, inheritance and deadlines are observable premises. Shared bottlenecks, mutation, external assistance or noisy sensing require a new test. The model derives differential reproduction once these mechanisms operate. [Copying and renewal](./copying-and-renewal#program) derives finite program transfer and carrier recovery from reversible local steps. The formation of the couplings and first suitable preparations remains open.
 
 [Interventions and rejection criteria](../../reference/falsifiability#offspring) · [Proofs and controls](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#inquiry-and-reproduction)

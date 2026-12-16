@@ -33,6 +33,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/registration-and-growth',
         'core/foundations/selection-and-inquiry',
         'core/foundations/inquiry-and-reproduction',
+        'core/foundations/copying-and-renewal',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

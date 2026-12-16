@@ -19,6 +19,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Does the motion itself make copies? {#renewal}
+
+[P] Before the [three-position experiment](../core/foundations/copying-and-renewal#probe), fix the system boundary, degrees of freedom, readout time and port order. Check all eight inputs for conserved mark count and unique outputs. Measure both singleton routes. Use them to choose one wiring and freeze it before testing fresh preparations.
+
+1. With differing routes test both unknown bits blind, including the third output. Continue to the initial configuration within six steps from the start. With identical routes no fixed wiring should copy both values. Substitute a pair of unknown orientation for the prepared pair and track residual information in the surroundings.
+2. On the ring shift one of two one bits by one phase. The state must recur at three ticks without joint readiness. When forcing alignment of four independent offsets with the reference unchanged, check that all 81 residual states can be distinguished.
+3. Transfer a finite program across two generations. Disconnect the original table when consulting the descendant. Compare every command in range. With one blank, two consecutive requests without a return must fail on the second request. Both should succeed with an intervening return.
+
+Loss of reversibility or hidden external switching invalidates the criterion's premises. With the premises confirmed, a disagreement with the predicted records rejects this realization. Enumerating formal tables cannot establish that a physical system implements them.
+
 ## When does an inquiring lineage leave more descendants? {#offspring}
 
 [P] Before the [reproduction trial](../core/foundations/inquiry-and-reproduction#contact), fix the contacts, places, commands, deadlines and number of founders of each type. Check separately that each parent receives its own resources, that places can be filled together and that both sensor and response are inherited exactly. Mask contact side apart from the reading. Measure copies under each command on separate preparations. Freeze the forecast before counting the held-out generations.

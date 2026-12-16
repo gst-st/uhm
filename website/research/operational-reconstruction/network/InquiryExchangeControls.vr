@@ -1,0 +1,70 @@
+// One fixed value of the preserved control. The inputs to the contact
+// in order are 00, 01, 10, 11. Enumerate every output table, including
+// lossy ones. Equal weight and injectivity force identity or exchange.
+fn apart(a:Bool,b:Bool,c:Bool,d:Bool)->Bool { (a!=c) || (b!=d) }
+fn exchange_table(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool,g:Bool,h:Bool)->Bool
+    ensures result
+{
+    let weight = !a && !b && (c!=d) && (e!=f) && g && h;
+    let injective = apart(a,b,c,d) && apart(a,b,e,f) && apart(a,b,g,h) &&
+        apart(c,d,e,f) && apart(c,d,g,h) && apart(e,f,g,h);
+    let identity = !a && !b && !c && d && e && !f && g && h;
+    let swap = !a && !b && c && !d && !e && f && g && h;
+    (weight && injective)==(identity || swap)
+}
+
+// A branch flag selects exchange, independently at x=false and x=true.
+// Keep both rails until the one-mark representation has been checked.
+fn route(a:Bool,b:Bool,swap:Bool)->Bool { if swap { b } else { a } }
+fn flag(x:Bool,l:Bool,r:Bool)->Bool { if x { r } else { l } }
+fn turn(x:Bool,t:Bool,l:Bool,r:Bool)->Bool { route(t,!t,flag(x,l,r)) }
+fn exchange_rails(x:Bool,t:Bool,l:Bool,r:Bool)->Bool
+    ensures result
+{
+    let mode = flag(x,l,r);
+    let first = turn(x,t,l,r);
+    let second = route(!t,t,mode);
+    (first!=second) && (first==(t!=mode)) && (turn(x,first,l,r)==t)
+}
+
+// All four pairs of branch flags and both common initial targets.
+// Test copying and restoring on both sources without a promise about
+// calibration. A second unknown orientation prevents universal copying.
+fn exchange_calibration(l:Bool,r:Bool,t:Bool)->Bool
+    ensures result
+{
+    let copy = !turn(false,t,l,r) && turn(true,t,l,r);
+    let reset = (turn(false,false,l,r)==t) && (turn(true,true,l,r)==t);
+    let other = !turn(false,!t,l,r) && turn(true,!t,l,r);
+    (copy==((l!=r) && (t==l))) && (copy==reset) && !(copy && other)
+}
+
+// Two independently calibrated contacts. Resetting in reverse order
+// restores both targets. Resetting the middle copy first loses the
+// command for the last reset whenever the source differs from t.
+fn exchange_order(x:Bool,t:Bool,u:Bool)->Bool
+    ensures result
+{
+    let middle = turn(x,t,t,!t);
+    let last = turn(middle,u,u,!u);
+    let end = turn(middle,last,u,!u);
+    let home = turn(x,middle,t,!t);
+    let early = turn(home,last,u,!u);
+    (middle==x) && (last==x) && (end==u) && (home==t) && ((early==u)==(x==t))
+}
+
+// A dirty target is either left alone or exchanged with a prepared
+// environment cell. Check both possible dirty values. Only exchange
+// copies for both, and precisely then the two residual cells differ.
+// Undo the contact before exchanging the cells back.
+fn exchange_residue(x:Bool,t:Bool,d:Bool,swap:Bool)->Bool
+    ensures result
+{
+    let left = turn(x,route(d,t,swap),t,!t);
+    let right = turn(x,route(!d,t,swap),t,!t);
+    let first = route(t,d,swap);
+    let second = route(t,!d,swap);
+    let undone = turn(x,left,t,!t);
+    (((left==x) && (right==x))==swap) && ((first!=second)==swap) &&
+    (route(undone,first,swap)==d) && (route(first,undone,swap)==t)
+}
