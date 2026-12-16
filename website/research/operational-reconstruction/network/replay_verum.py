@@ -7,6 +7,7 @@ from inquiry_contracts import install as inquiry_contracts, check_controls as ch
 from inquiry_birth_contracts import install as birth_contracts, check_controls as check_birth_controls
 from inquiry_exchange_contracts import install as exchange_contracts, check_controls as check_exchange_controls
 from inquiry_assembly_gate_contracts import install as gate_contracts, check_controls as check_gate_controls
+from inquiry_substrate_contracts import install as substrate_contracts, check_controls as check_substrate_controls
 import hashlib
 import json
 from pathlib import Path
@@ -2596,7 +2597,10 @@ EXCHANGE_TYPES, EXCHANGE_SPECS = exchange_contracts(app,arity,pi,arrow,quantify,
 
 GATE_TYPES, GATE_SPECS = gate_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
 
+SUBSTRATE_TYPES, SUBSTRATE_SPECS = substrate_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
+
 LOGICAL_TYPES = {
+    **SUBSTRATE_TYPES,
     **GATE_TYPES,
     **EXCHANGE_TYPES,
     **BIRTH_TYPES,
@@ -3226,6 +3230,7 @@ SPECS = [
     *BIRTH_SPECS,
     *EXCHANGE_SPECS,
     *GATE_SPECS,
+    *SUBSTRATE_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3252,6 +3257,7 @@ def main():
     check_birth_controls((ROOT/'InquiryBirthControls.vr').read_text(), compact, expect)
     check_exchange_controls((ROOT/'InquiryExchangeControls.vr').read_text(), compact, expect)
     check_gate_controls((ROOT/'InquiryAssemblyGateControls.vr').read_text(), compact, expect)
+    check_substrate_controls((ROOT/'InquirySubstrateControls.vr').read_text(), compact, expect)
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())

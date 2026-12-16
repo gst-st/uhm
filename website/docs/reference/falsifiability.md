@@ -19,6 +19,14 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Where do connections and free carriers come from? {#medium}
+
+[P] For the [medium experiment](../core/foundations/origin-of-the-medium#source), freeze the table, state discrimination, probe convention and origin in advance. Retain stuttering outcomes. Score entry before removing any carrier.
+
+1. On a square, use single flips as probes and two controlled flips as executors. With origin $00$ the shortest pure exchange takes three commands. Remove one controlled flip. The exchange must disappear. Moving the origin to $01$ changes the sign of the old word.
+2. Check both words on all 32 fillings and every exterior background. Reject a program that changes any outside port at an operation boundary. Run four rounds without conditioning the next command on any observation. Counts of first live entries should be $6,6,4,4$. The remaining 12 rows never enter. Check restoration of all 20 eligible rows and both free sides during every successful round.
+3. For two links enumerate all 256 initial switch states on two boards with correctly prepared rails and workspace. Within 12 scans, 50 cases show a whole free side including the starting phase. Exactly 24 have least period 12. Test all links on the same side at the same time. A [new blank](../core/foundations/origin-of-the-medium#scarcity) appears in 19 of the 225 cases that start with both boards occupied.
+
 ## Does the active circuit reproduce? {#loom}
 
 [P] Before the [switch experiment](../core/foundations/origin-of-the-copier#switch), freeze site order, control positions, readout time, scratch preparation and visit order. Retain all outcomes.

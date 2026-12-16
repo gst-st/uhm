@@ -1,0 +1,232 @@
+// The two source switches must both conduct to toggle a target bit.
+// A tick produces (write(a,b,c), write(a,b,d), a, b). The entire
+// previous source becomes the target of the next tick.
+fn write(a:Bool,b:Bool,t:Bool)->Bool { t!=(a && b) }
+fn same(a:Bool,b:Bool,c:Bool,d:Bool)->Bool { (a==c) && (b==d) }
+fn blank(a:Bool,b:Bool)->Bool { !a && !b }
+fn substrate_inverse(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let u = write(a,b,c);
+    let v = write(a,b,d);
+    let i = write(c,d,a);
+    let j = write(c,d,b);
+    same(write(a,b,u),write(a,b,v),c,d) && same(write(c,d,i),write(c,d,j),a,b)
+}
+
+// Return tests at times one through four determine the least period.
+// Both pairs internally matched gives a return at three. A full pair
+// with a mismatched one gives period four. With no full pair a tick
+// just exchanges the two boards.
+fn substrate_period(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let u = write(a,b,c);
+    let v = write(a,b,d);
+    let w = write(u,v,a);
+    let x = write(u,v,b);
+    let y = write(w,x,u);
+    let z = write(w,x,v);
+    let i = write(y,z,w);
+    let j = write(y,z,x);
+    let one = same(u,v,a,b) && same(a,b,c,d);
+    let two = same(w,x,a,b) && same(u,v,c,d);
+    let three = same(y,z,a,b) && same(w,x,c,d);
+    let four = same(i,j,a,b) && same(y,z,c,d);
+    let matched = (a==b) && (c==d);
+    (one==(same(a,b,c,d) && !(a && b))) &&
+    (two==(!(a && b) && !(c && d))) &&
+    (three==(one || matched)) && (four==(!matched || (!a && !c))) &&
+    (one || two || three || four)
+}
+
+// The first four configurations cover a whole orbit. Test whether
+// an empty board ever occurs on either side. A mismatch can persist
+// forever with neither board empty. Both full boards can free one.
+fn substrate_empty(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let u = write(a,b,c);
+    let v = write(a,b,d);
+    let w = write(u,v,a);
+    let x = write(u,v,b);
+    let y = write(w,x,u);
+    let z = write(w,x,v);
+    let initial = blank(a,b) || blank(c,d);
+    let seen = initial || blank(u,v) || blank(w,x) || blank(y,z);
+    (seen==(initial || (a && b && c && d))) && (seen==(initial || blank(u,v)))
+}
+
+// An initially empty target is used only once as input. With a
+// complete live source both boards become live, then the empty board
+// moves through the source side and returns to its original role.
+fn substrate_renew(a:Bool,b:Bool)->Bool
+    ensures result
+{
+    let u = write(a,b,false);
+    let v = write(a,b,false);
+    let w = write(u,v,a);
+    let x = write(u,v,b);
+    let y = write(w,x,u);
+    let z = write(w,x,v);
+    ((u && v)==(a && b)) && (blank(w,x)==(a==b)) &&
+    ((same(y,z,a,b) && blank(w,x))==(a==b)) &&
+    ((same(w,x,a,b) && blank(u,v))==!(a && b))
+}
+
+// A directed three-cycle. Distances are zero, one or two. Compare
+// two starts at the same goal using the two positive thresholds.
+type Site is A | B | C;
+fn next(i:Site)->Site {
+    match i { Site.A=>Site.B,Site.B=>Site.C,Site.C=>Site.A }
+}
+fn equal(i:Site,j:Site)->Bool {
+    match i {
+        Site.A=>match j { Site.A=>true,_=>false },
+        Site.B=>match j { Site.B=>true,_=>false },
+        Site.C=>match j { Site.C=>true,_=>false }
+    }
+}
+fn far(i:Site,j:Site)->Bool { !equal(i,j) && !equal(next(i),j) }
+fn closer(i:Site,j:Site,t:Site)->Bool {
+    (!equal(i,t) && equal(j,t)) || (far(i,t) && !far(j,t))
+}
+fn cut(i:Site,t:Site,base:Site)->Bool {
+    closer(i,next(i),t)!=closer(i,next(i),base)
+}
+
+// One cut separates every different goal from i.
+fn substrate_ports(i:Site,t:Site,base:Site)->Bool
+    ensures result
+{
+    !cut(i,base,base) && ((cut(i,i,base)!=cut(i,t,base))==!equal(i,t))
+}
+
+// A single step changes two distinct tests. Separation alone does
+// not imply that each step edits only one port.
+fn substrate_width(i:Site,base:Site)->Bool
+    ensures result
+{
+    let j = next(i);
+    let k = next(j);
+    let f = closer(i,j,base);
+    let g = closer(j,k,base);
+    let a = closer(i,j,i)!=f;
+    let b = closer(i,j,j)!=f;
+    let c = closer(j,k,i)!=g;
+    let d = closer(j,k,j)!=g;
+    (a!=b) && (c!=d) && ((closer(i,j,k)!=f)==b) && ((closer(j,k,k)!=g)==c)
+}
+
+// Track every position under two successive exchanges and the
+// return edge. Omitting that edge works only at the first position.
+fn swap(i:Site,j:Site,t:Site)->Site {
+    if equal(t,i) { j } else { if equal(t,j) { i } else { t } }
+}
+fn substrate_bridge(i:Site,t:Site)->Bool
+    ensures result
+{
+    let j = next(i);
+    let k = next(j);
+    let u = swap(i,j,t);
+    let v = swap(j,k,u);
+    let w = swap(i,j,v);
+    equal(w,swap(i,k,t)) && (equal(v,swap(i,k,t))==equal(t,i))
+}
+
+// Five bits. balanced is weight two among the four bits entering H.
+// twice tests weight at least two. Testing it on both polarities
+// selects the two middle layers of the five-bit cube.
+fn balanced(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    ((a!=b) && (c!=d)) || ((a==b) && (c==d) && (a!=c))
+}
+fn eligible(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    (a!=b) && (c!=d) && ((a!=e) || (c!=e))
+}
+fn twice(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    (a && b) || (c && d) || ((a || b) && (c || d)) || (e && (a || b || c || d))
+}
+fn middle(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    twice(a,b,c,d,e) && twice(!a,!b,!c,!d,!e)
+}
+fn parity(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    ((a!=b)!=(c!=d))!=e
+}
+fn pulse(m:Bool,r:Bool,b:Bool)->Bool { m && (b==r) }
+fn choose(m:Bool,a:Bool,b:Bool)->Bool { if m { a } else { b } }
+fn encoded(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,r:Bool,x:Bool,y:Bool)->Bool {
+    (a==(x!=r)) && (b==!(x!=r)) && (c==(y!=r)) && (d==!(y!=r)) && (e==r)
+}
+
+// One step applies H to a,c,d,e and routes (v,w,t,b,u).
+fn substrate_encode(r:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let a = x!=r;
+    let b = !a;
+    let c = y!=r;
+    let d = !c;
+    let f = balanced(a,c,d,r);
+    encoded(c!=f,d!=f,r!=f,b,a!=f,r,x!=y,x) && (eligible(a,b,c,d,r)==(x || y))
+}
+
+// For each raw row check the exact gate predicate in terms of b
+// and two conserved bits. No input encoding is required here.
+fn substrate_dispatch(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    let m = middle(a,b,c,d,e);
+    let r = parity(a,b,c,d,e);
+    let f = balanced(a,c,d,e);
+    (f==pulse(m,r,b)) && (middle(c!=f,d!=f,e!=f,b,a!=f)==m) &&
+    (parity(c!=f,d!=f,e!=f,b,a!=f)==r)
+}
+
+// After each step the bit missing from H is successively b, d XOR f,
+// b XOR g. The three-cycle a,c,e toggles every member on each pulse,
+// so q ranges over any of those wires. Allow independent m and r.
+fn substrate_triple(m:Bool,r:Bool,b:Bool,d:Bool,q:Bool)->Bool
+    ensures result
+{
+    let f = pulse(m,r,b);
+    let g = pulse(m,r,d!=f);
+    let h = pulse(m,r,b!=g);
+    let b3 = (d!=f)!=h;
+    let d3 = b!=g;
+    ((((q!=f)!=g)!=h)==q) &&
+    (b3==choose(m,b,d)) && (d3==choose(m,d,b))
+}
+
+// Rotate the three-step output to (c,b1,c1,e,a). Both permutations
+// preserve the layer, so the same choice is used for all four rounds.
+// Check even the unused choice for each row.
+fn substrate_orbit(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,m:Bool)->Bool
+    ensures result
+{
+    let b1 = choose(m,b,d);
+    let c1 = choose(m,d,b);
+    let b2 = choose(m,b1,e);
+    let c2 = choose(m,e,b1);
+    let b3 = choose(m,b2,a);
+    let c3 = choose(m,a,b2);
+    let b4 = choose(m,b3,c);
+    let c4 = choose(m,c,b3);
+    let returned = (c3==a) && (b4==b) && (c4==c) && (c1==d) && (c2==e);
+    let layer = middle(a,b,c,d,e);
+    (middle(c,b1,c1,e,a)==layer) &&
+    (returned==(m || ((a==b) && (a==c) && (a==d) && (a==e))))
+}
+
+// Use the actual layer at entry. Check the start of rounds 0,1,2,3
+// for each row, including those outside both middle layers.
+fn substrate_window(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    let m = middle(a,b,c,d,e);
+    let seen = eligible(a,b,c,d,e) || (if m {
+        eligible(c,b,d,e,a) || eligible(d,b,e,a,c) || eligible(e,b,a,c,d)
+    } else {
+        eligible(c,d,b,e,a) || eligible(b,e,d,a,c) || eligible(d,a,e,c,b)
+    });
+    seen==m
+}

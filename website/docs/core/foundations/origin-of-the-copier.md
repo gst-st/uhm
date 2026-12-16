@@ -171,6 +171,8 @@ In the Actica realization a carrier can be an operand or the address of an actio
 
 The model reproduces the **active configuration of a copying network**. It uses the same local contact for assembly and for the subsequent copying of messages. The potential connections, order of contacts, timing of removal, compatible stock and boundary between boards are specified. The [cost of fresh carriers](./copying-and-renewal#phase) still applies. The calculation does not establish that these supports assemble themselves or that physical nature selects this law. The identity update satisfies the same primitive symmetry and conservation conditions.
 
+A separate experiment [recovers connections and tests blank renewal](./origin-of-the-medium). Retaining both boards makes their joint output the input to the next contact.
+
 The distinction between a law of the medium and an organization reproduced in it matters in [conservative logic](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/fredkin_toffoli82.pdf) and [cellular self-reproduction](https://fab.cba.mit.edu/classes/MAS.865/topics/self_replication/Langton.pdf). Here the observable is the full action on messages after detachment. A universal constructor would have to meet a stronger test.
 
 [Experiments and rejection criteria](../../reference/falsifiability#loom) · [Formal proofs and independent checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#origin-of-the-copier)

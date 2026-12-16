@@ -42,6 +42,8 @@ The [local clock](../core/foundations/common-start#epoch) reconstructs a common 
 
 [T] With complete site symmetry and conserved mark count, [branching first becomes possible](../core/foundations/origin-of-the-copier#contact) at width four. For independent full-support inputs with unequal odds, this contact makes the sum of pair covariances negative. The gain in working pairs depends on the probability difference of two specific inputs. These statements concern the binary model.
 
+[T] [Available connections](../core/foundations/origin-of-the-medium#routes) can be recovered from the joint action of commands on all inputs. Two retained installed boards yield a whole free board exactly when one starts empty or their matrices coincide. Every individual position may still clear on two distinct occupied boards.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

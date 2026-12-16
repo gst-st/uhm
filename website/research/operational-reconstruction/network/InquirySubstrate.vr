@@ -1,0 +1,163 @@
+// A path ends with the edge y--z. Prepend edges i--j whose endpoints
+// avoid z. On a discrete set apart is inequality and cases compares a
+// site with the intermediate j. The edge transposition moves only its
+// two endpoints. Build a word using a single edge and the operation
+// of putting the same edge before and after a word. The wrap rule
+// specifies ordinary composition pointwise, with no endpoint law.
+//
+// The constructed permutation exchanges x and z and fixes every other
+// position. In the induction f exchanges j and z. At the intermediate
+// j the outer swaps take j to i and back, while f fixes i.
+public theorem substrate_path(
+    X:Type,edge:fn(X,X)->Type,apart:fn(X,X)->Type,
+    sym:fn<i:meta X,j:meta X>(apart(i,j))->apart(j,i),
+    distinct:fn<i:meta X,j:meta X>(edge(i,j))->apart(i,j),
+    cases:fn<k:meta X,j:meta X,p:meta fn(X)->Type>(p(j),fn(apart(k,j))->p(k))->p(k),
+    swap:fn(X,X,X)->X,
+    left:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(edge(i,j),p(j))->p(swap(i,j,i)),
+    right:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(edge(i,j),p(i))->p(swap(i,j,j)),
+    fixed:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        edge(i,j),apart(k,i),apart(k,j),p(k))->p(swap(i,j,k)),
+    x:X,y:X,z:X,last:edge(y,z),
+    path:fn<m:meta fn(X)->Type(1)>(m(y),
+        fn<i:meta X,j:meta X>(edge(i,j),apart(i,z),apart(j,z),m(j))->m(i))->m(x),
+    word:fn(fn(X)->X)->Type,
+    single:fn<i:meta X,j:meta X>(edge(i,j))->word(swap(i,j)),
+    wrap:fn<i:meta X,j:meta X,f:meta fn(X)->X,g:meta fn(X)->X>(edge(i,j),word(f),
+        fn<k:meta X,p:meta fn(X)->Type>(p(swap(i,j,f(swap(i,j,k)))))->p(g(k)))->word(g),
+    R:Type,use:fn<g:meta fn(X)->X>(word(g),
+        fn<p:meta fn(X)->Type>(p(z))->p(g(x)),
+        fn<p:meta fn(X)->Type>(p(x))->p(g(z)),
+        fn<k:meta X,p:meta fn(X)->Type>(apart(k,x),apart(k,z),p(k))->p(g(k)))->R):R
+proof = path(
+    |u:X| forall send:fn<g:meta fn(X)->X>(word(g),
+        fn<p:meta fn(X)->Type>(p(z))->p(g(u)),
+        fn<p:meta fn(X)->Type>(p(u))->p(g(z)),
+        fn<k:meta X,p:meta fn(X)->Type>(apart(k,u),apart(k,z),p(k))->p(g(k)))->R. R,
+    |send:fn<g:meta fn(X)->X>(word(g),
+        fn<p:meta fn(X)->Type>(p(z))->p(g(y)),
+        fn<p:meta fn(X)->Type>(p(y))->p(g(z)),
+        fn<k:meta X,p:meta fn(X)->Type>(apart(k,y),apart(k,z),p(k))->p(g(k)))->R|
+        send(swap(y,z),single(y,z,last),|p:fn(X)->Type| left(y,z,p,last),
+            |p:fn(X)->Type| right(y,z,p,last),|k:X| |p:fn(X)->Type| fixed(y,z,k,p,last)),
+    |i:X| |j:X| |link:edge(i,j)| |iz:apart(i,z)| |jz:apart(j,z)|
+    |ih:fn(fn<f:meta fn(X)->X>(word(f),
+        fn<p:meta fn(X)->Type>(p(z))->p(f(j)),
+        fn<p:meta fn(X)->Type>(p(j))->p(f(z)),
+        fn<k:meta X,p:meta fn(X)->Type>(apart(k,j),apart(k,z),p(k))->p(f(k)))->R)->R|
+    |send:fn<g:meta fn(X)->X>(word(g),
+        fn<p:meta fn(X)->Type>(p(z))->p(g(i)),
+        fn<p:meta fn(X)->Type>(p(i))->p(g(z)),
+        fn<k:meta X,p:meta fn(X)->Type>(apart(k,i),apart(k,z),p(k))->p(g(k)))->R|
+    ih(|f:fn(X)->X| |built:word(f)|
+       |there:fn<p:meta fn(X)->Type>(p(z))->p(f(j))|
+       |back:fn<p:meta fn(X)->Type>(p(j))->p(f(z))|
+       |rest:fn<k:meta X,p:meta fn(X)->Type>(apart(k,j),apart(k,z),p(k))->p(f(k))|
+       send(|k:X| swap(i,j,f(swap(i,j,k))),
+            wrap(i,j,f,|k:X| swap(i,j,f(swap(i,j,k))),link,built,
+                |k:X| |p:fn(X)->Type| |h:p(swap(i,j,f(swap(i,j,k))))| h),
+            |p:fn(X)->Type| |h:p(z)|
+                left(i,j,|a:X| p(swap(i,j,f(a))),link,there(|a:X| p(swap(i,j,a)),
+                    fixed(i,j,z,p,link,sym(i,z,iz),sym(j,z,jz),h))),
+            |p:fn(X)->Type| |h:p(i)|
+                fixed(i,j,z,|a:X| p(swap(i,j,f(a))),link,sym(i,z,iz),sym(j,z,jz),
+                    back(|a:X| p(swap(i,j,a)),right(i,j,p,link,h))),
+            |k:X| |p:fn(X)->Type| |ki:apart(k,i)| |kz:apart(k,z)|
+                cases(k,j,|a:X| forall h:p(a). p(swap(i,j,f(swap(i,j,a)))),
+                    |h:p(j)| right(i,j,|a:X| p(swap(i,j,f(a))),link,
+                        rest(i,|a:X| p(swap(i,j,a)),distinct(i,j,link),iz,left(i,j,p,link,h))),
+                    |kj:apart(k,j)| |h:p(k)| fixed(i,j,k,|a:X| p(swap(i,j,f(a))),link,ki,kj,
+                        rest(k,|a:X| p(swap(i,j,a)),kj,kz,fixed(i,j,k,p,link,ki,kj,h)))))),
+    use);
+
+// Directed distances. The cut for i -> b tests d(b,v) < d(i,v).
+// bound is the one-edge upper estimate followed by a suffix bound.
+// Fold the shortest word from x to y to recover its first action and
+// prove the strict comparison at y. At x the same test is false. The
+// action cannot be a loop and its own endpoint b also tests true.
+// No edge in the opposite direction is required.
+public theorem substrate_cut(
+    X:Type,N:Type,z:N,s:fn(N)->N,lt:fn(N,N)->Type,le:fn(N,N)->Type,
+    base:le(z,z),strict:fn<u:meta N,v:meta N>(le(u,v))->lt(u,s(v)),
+    floor:fn<v:meta N,F:meta Type>(lt(v,z))->F,
+    irrefl:fn<v:meta N,F:meta Type>(lt(v,v))->F,
+    edge:fn(X,X)->Type,d:fn(X,X)->N,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    diagonal:fn<i:meta X,p:meta fn(N)->Type>(p(z))->p(d(i,i)),
+    positive:fn<i:meta X,j:meta X>(fn<F:meta Type>(Path<X>(i,j))->F)->lt(z,d(i,j)),
+    bound:fn<i:meta X,j:meta X,w:meta X,t:meta N>(edge(i,j),le(d(j,w),t))->le(d(i,w),s(t)),
+    x:X,y:X,apart:fn<F:meta Type>(Path<X>(x,y))->F,
+    shortest:fn<m:meta fn(X,N)->Type(1)>(m(y,z),
+        fn<i:meta X,j:meta X,t:meta N>(edge(i,j),m(j,t))->m(i,s(t)))->m(x,d(x,y)),
+    R:Type,use:fn<b:meta X>(edge(x,b),lt(d(b,y),d(x,y)),
+        fn<F:meta Type>(lt(d(b,x),d(x,x)))->F,lt(d(b,b),d(x,b)))->R):R
+proof = shortest(
+    |i:X| |t:N| forall k:fn(le(d(i,y),t),
+        fn<F:meta Type>(fn(Path<X>(i,y))->F,
+            fn<b:meta X>(edge(i,b),lt(d(b,y),t))->F)->F)->R. R,
+    |k:fn(le(d(y,y),z),fn<F:meta Type>(fn(Path<X>(y,y))->F,
+        fn<b:meta X>(edge(y,b),lt(d(b,y),z))->F)->F)->R|
+        k(diagonal(y,|t:N| le(t,z),base),|out:Type| |same:fn(Path<X>(y,y))->out|
+            |next:fn<b:meta X>(edge(y,b),lt(d(b,y),z))->out| same(@builtin_refl(y))),
+    |i:X| |j:X| |t:N| |link:edge(i,j)|
+    |ih:fn(fn(le(d(j,y),t),fn<F:meta Type>(fn(Path<X>(j,y))->F,
+        fn<b:meta X>(edge(j,b),lt(d(b,y),t))->F)->F)->R)->R|
+    |k:fn(le(d(i,y),s(t)),fn<F:meta Type>(fn(Path<X>(i,y))->F,
+        fn<b:meta X>(edge(i,b),lt(d(b,y),s(t)))->F)->F)->R|
+        ih(|before:le(d(j,y),t)|
+            |prior:fn<F:meta Type>(fn(Path<X>(j,y))->F,
+                fn<b:meta X>(edge(j,b),lt(d(b,y),t))->F)->F|
+            k(bound(i,j,y,t,link,before),|out:Type| |same:fn(Path<X>(i,y))->out|
+                |next:fn<b:meta X>(edge(i,b),lt(d(b,y),s(t)))->out|
+                next(j,link,strict(d(j,y),t,before)))),
+    |whole:le(d(x,y),d(x,y))|
+    |first:fn<F:meta Type>(fn(Path<X>(x,y))->F,
+        fn<b:meta X>(edge(x,b),lt(d(b,y),d(x,y)))->F)->F|
+        first(R,apart(R),|b:X| |link:edge(x,b)| |near:lt(d(b,y),d(x,y))|
+            use(b,link,near,
+                |out:Type| diagonal(x,|v:N| forall h:lt(d(b,x),v). out,floor(d(b,x),out)),
+                diagonal(b,|v:N| lt(v,d(x,b)),
+                    positive(x,b,|out:Type| |eq:Path<X>(x,b)|
+                        subst(x,b,|i:X| forall h:lt(d(i,y),d(x,y)). out,
+                            eq,irrefl(d(x,y),out),near))))));
+
+// Finite pigeonhole for any stream on X. The two times are a
+// positive gap k apart, after an arbitrary common prefix. There
+// is no assumption that the start returns. Cancel this prefix by
+// injectivity, then propagate the same gap from every later time.
+public theorem substrate_return(
+    X:Type,N:Type,z:N,s:fn(N)->N,
+    finite:fn<f:meta fn(N)->X,F:meta Type>(
+        fn<k:meta N,i:meta N,j:meta N>(
+            fn<m:meta fn(N)->Type>(m(s(z)),fn<t:meta N>(m(t))->m(s(t)))->m(k),
+            fn<m:meta fn(N,N)->Type>(m(z,k),
+                fn<a:meta N,b:meta N>(m(a,b))->m(s(a),s(b)))->m(i,j),
+            Path<X>(f(i),f(j)))->F)->F,
+    tick:fn(X)->X,run:fn(N)->X,
+    step:fn<t:meta N,p:meta fn(X)->Type>(p(tick(run(t))))->p(run(s(t))),
+    reflect:fn<u:meta X,v:meta X>(Path<X>(tick(u),tick(v)))->Path<X>(u,v),
+    congr:fn<u:meta X,v:meta X>(Path<X>(u,v))->Path<X>(tick(u),tick(v)),
+    R:Type,use:fn<k:meta N>(
+        fn<m:meta fn(N)->Type>(m(s(z)),fn<t:meta N>(m(t))->m(s(t)))->m(k),
+        Path<X>(run(z),run(k)),
+        fn<i:meta N,j:meta N>(fn<m:meta fn(N,N)->Type>(m(z,k),
+            fn<a:meta N,b:meta N>(m(a,b))->m(s(a),s(b)))->m(i,j))->Path<X>(run(i),run(j)))->R):R
+proof = finite(run,R,|k:N| |i:N| |j:N|
+    |positive:fn<m:meta fn(N)->Type>(m(s(z)),fn<t:meta N>(m(t))->m(s(t)))->m(k)|
+    |prefix:fn<m:meta fn(N,N)->Type>(m(z,k),
+        fn<a:meta N,b:meta N>(m(a,b))->m(s(a),s(b)))->m(i,j)|
+    |meet:Path<X>(run(i),run(j))|
+    (|start:Path<X>(run(z),run(k))|
+        use(k,positive,start,|u:N| |v:N|
+            |later:fn<m:meta fn(N,N)->Type>(m(z,k),
+                fn<a:meta N,b:meta N>(m(a,b))->m(s(a),s(b)))->m(u,v)|
+            later(|a:N| |b:N| run(a)==run(b),start,
+                |a:N| |b:N| |hit:Path<X>(run(a),run(b))|
+                step(a,|x:X| x==run(s(b)),step(b,|y:X| tick(run(a))==y,
+                    congr(run(a),run(b),hit))))))(
+        prefix(|a:N| |b:N| forall h:Path<X>(run(a),run(b)). run(z)==run(k),
+            |h:Path<X>(run(z),run(k))| h,
+            |a:N| |b:N| |ih:fn(Path<X>(run(a),run(b)))->Path<X>(run(z),run(k))|
+                step(a,|x:X| forall h:Path<X>(x,run(s(b))). run(z)==run(k),
+                step(b,|y:X| forall h:Path<X>(tick(run(a)),y). run(z)==run(k),
+                    |h:Path<X>(tick(run(a)),tick(run(b)))| ih(reflect(run(a),run(b),h)))),meet)));

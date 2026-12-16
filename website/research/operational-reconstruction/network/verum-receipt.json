@@ -3131,6 +3131,141 @@
       "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
       "statement_sha256": "a6ce7419002ba1a4a9485cee1d04959739018c48441bdda0b2747106b5b77774",
       "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_path",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "430dbd6bc3c0c3b8d68d4b05b1e37401a1db33a9b763819e75776c1fc8954735",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "dbfdaaa9d4a2b0f36c4dfa8f7bcf128b615474a60e50dfa101247b718c5329cd",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "substrate_cut",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "430dbd6bc3c0c3b8d68d4b05b1e37401a1db33a9b763819e75776c1fc8954735",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "c0455a89cd6206e92e5218b847412da8e92ee9cb6ac4e5eba30fa02e79c68dd4",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "substrate_return",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "430dbd6bc3c0c3b8d68d4b05b1e37401a1db33a9b763819e75776c1fc8954735",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "da175fddc1a5ffcb2ce924cf25db1131550a5c2d476abc4833b977cf8437fcd6",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "substrate_inverse",
+      "profile": "finite",
+      "cases": 16,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "bbe0a3fad1ea2d27f3c00feda25c1f1855a6c8c2460b4d3afa6b264c78fa44e9",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_period",
+      "profile": "finite",
+      "cases": 16,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "2e8447ec0e36e5d8f63c27106764da716dd9e6210377eb73eb6c9382a9a62dcb",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_empty",
+      "profile": "finite",
+      "cases": 16,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "d61c6c782b886320d07691dc5a18bbf4e4e9e070df068ca66bf8badabc214df2",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_renew",
+      "profile": "finite",
+      "cases": 4,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "95833c8404def95e335c056e989f1a47f2922b052dc5c8b0a0bd0df8fe061c36",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_ports",
+      "profile": "finite",
+      "cases": 27,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "998872e5a0649eb782c1777a5366bb9a50cea7df971a527194cc0065af28fa90",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_width",
+      "profile": "finite",
+      "cases": 9,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "a8a3e0e0b810da8f611cedc745f6ce411d48a1e33a1a093d973a774f28c79ac7",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_bridge",
+      "profile": "finite",
+      "cases": 9,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "dd58f69e0c452bdef3fdba87cf19b6e111e6d88a79003e729d0fef46fe1b5f11",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_encode",
+      "profile": "finite",
+      "cases": 8,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "7db592320c491b8be64eb82c44aeb2ea181446a067f108ddbae85299c0e7503b",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_dispatch",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "44eecb2b519ab70bfb2afe66f59c4c205ad6830d2a0319ce8cb7ee9cdf322bf7",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_triple",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "bbd07c3e39b8c461f6fc2c840d365f3df9f8a1497819ba5fae8cfc47c6f8f420",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_orbit",
+      "profile": "finite",
+      "cases": 64,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "4ba86fb11a0cdbe7b5041fa915802abfae3d238e7f15d8e1aa5df9214e90727f",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "substrate_window",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "7190f6c9f92c985755ad8c8d714b328a2dc0ed8fbc5ea92bbef9c9f30f9b99c1",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "ede3575fa20fb1efffd9f5ab01000517273283fbec9426ffc9bd693a569e6f9f",
+      "mutation_rejected": "type_mismatch"
     }
   ]
 }

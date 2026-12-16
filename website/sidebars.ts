@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/inquiry-and-reproduction',
         'core/foundations/copying-and-renewal',
         'core/foundations/origin-of-the-copier',
+        'core/foundations/origin-of-the-medium',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',
