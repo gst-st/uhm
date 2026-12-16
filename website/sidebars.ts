@@ -23,6 +23,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/order-and-memory',
         'core/foundations/feedback-and-identification',
         'core/foundations/continued-inquiry',
+        'core/foundations/autonomous-inquiry',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

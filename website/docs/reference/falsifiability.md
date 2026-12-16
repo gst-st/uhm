@@ -19,6 +19,13 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Will control recover from an unknown phase? {#autonomy}
+
+1. Freeze the [two device tables](../core/foundations/autonomous-inquiry#intervention) and rules before evaluation. Conceal the device identity, step number and state from the controller. Use an independent recorder to score every transition. The devices agree on all correct commands along the original cycle.
+2. Set state 0 and a zero history. Issue command 1. The first device must read 1, the second 0. Repeat from every pair of state and previous reading under the rule “command 1 on two zeros”. On device one every transition from step 5 onward is correct, counting from zero. On device two the all-zero start is trapped.
+3. Keep the same sensor and replace the history by a [writable bit](../core/foundations/autonomous-inquiry#selection). On device two all six starts must have correct transitions from step 2 onward. Test separately which constant commands, 0 or 1, expose a distinguishing triple. A hidden clock or state access changes the experiment.
+4. In the [memory experiment](../core/foundations/autonomous-inquiry#cycle), vary the starting position and all three values. Log the first boundary separately from the first complete report. Any later false report, loss of the readable class between publications or violation of the $2Hr$ startup bound under verified coverage and harmless misses rejects the device model. Success on one instrument does not establish a law of nature.
+
 ## Can the answer survive the experiment? {#inquiry}
 
 1. Freeze the [commands, sensor and future tests](../core/foundations/continued-inquiry#source) before evaluation. Use separate calibration preparations to specify the table, action policy, search depth and available memory. Keep evaluation preparations out of calibration.

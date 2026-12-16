@@ -134,6 +134,6 @@ If every prior cell value is possible and every write is onto, different answers
 
 [P] Given a second independently controlled copy of the sector at $e$, apply the representative $u$ chosen from the report to it.
 
-[T] The same protocol on this cell reproduces the original report and preserves the written class. This construction requires prepared memory and control over two components. Whether those capabilities themselves emerge from Actica's conditions is a separate question.
+[T] The same protocol on this cell reproduces the original report and preserves the written class. This construction requires prepared memory and control over two components. [Memory preparation and control](./autonomous-inquiry) can be derived for explicit couplings within the source. The choice of those couplings requires separate justification.
 
 [Experimental protocol](../../reference/falsifiability#inquiry) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#continued-inquiry)

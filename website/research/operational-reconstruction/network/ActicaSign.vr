@@ -368,3 +368,76 @@ public theorem sign_register(
     hitY:fn<p:meta fn(M)->Type>(p(write(y,j)))->p(m)):rel(x,y)
 proof = decode(x,y,i,j,tied,|p:fn(M)->Type| |s:p(write(x,i))|
     hitY(|w:M| forall z:p(w). p(write(y,j)),|z:p(write(y,j))| z)(hitX(p,s)));
+
+// A calibrated right inverse transports displacement h through one
+// self-application. No commutativity or right identity is used.
+public theorem sign_displacement(
+    X:Type,mul:fn(X,X)->X,e:X,
+    unit:fn<u:meta X,p:meta fn(X)->Type>(p(mul(e,u)))->p(u),
+    assoc:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(i,j),k)))->p(mul(i,mul(j,k))),
+    t:X,h:X,b:X,rightBack:fn<p:meta fn(X)->Type>(p(mul(t,b)))->p(e)):
+    mul(mul(t,t),mul(mul(mul(b,h),t),h))==mul(mul(t,h),mul(t,h))
+proof = (|rev:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+             p(mul(i,mul(j,k))))->p(mul(mul(i,j),k))|
+    (|p:fn(X)->Type| |s:p(mul(mul(t,t),mul(mul(mul(b,h),t),h)))|
+      rev(t,h,mul(t,h),p,
+      unit(h,|w:X| p(mul(t,mul(w,mul(t,h)))),
+      rightBack(|w:X| p(mul(t,mul(mul(w,h),mul(t,h)))),
+      rev(t,b,h,|w:X| p(mul(t,mul(w,mul(t,h)))),
+      rev(t,mul(b,h),mul(t,h),|w:X| p(mul(t,w)),
+      assoc(t,t,mul(mul(b,h),mul(t,h)),p,
+      assoc(mul(b,h),t,h,|w:X| p(mul(mul(t,t),w)),s))))))))(
+        |w:X| mul(mul(t,t),mul(mul(mul(b,h),t),h))==w,
+        @builtin_refl(mul(mul(t,t),mul(mul(mul(b,h),t),h)))))(
+    |i:X| |j:X| |k:X| |p:fn(X)->Type|
+      assoc(i,j,k,|w:X| forall s:p(w). p(mul(mul(i,j),k)),|s:p(mul(mul(i,j),k))| s));
+
+// Two starts sharing a late output cannot have distinct permanent targets.
+public theorem sign_tail(
+    X:Type,K:Type,next:fn(X)->X,report:fn(X)->K,goal:fn(X)->K,x:X,z:X,
+    firstTail:fn<p:meta fn(K)->Type>(p(report(z)))->p(goal(x)),
+    nextTail:fn<p:meta fn(K)->Type>(p(report(z)))->p(goal(next(x)))):
+    goal(x)==goal(next(x))
+proof = nextTail(|w:K| goal(x)==w,
+    firstTail(|w:K| w==report(z),@builtin_refl(report(z))));
+
+// No phase advance at an idempotent forced through the same physical port.
+public theorem sign_fixed(
+    X:Type,mul:fn(X,X)->X,K:Type,phase:fn(X)->K,advance:fn(K)->K,z:X,
+    squareIdle:fn<p:meta fn(X)->Type>(p(mul(z,z)))->p(z),
+    clock:fn<p:meta fn(K)->Type>(p(phase(mul(z,z))))->p(advance(phase(z)))):
+    advance(phase(z))==phase(z)
+proof = clock(|w:K| w==phase(z),
+    squareIdle(|u:X| phase(mul(z,z))==phase(u),@builtin_refl(phase(mul(z,z)))));
+
+// A wrong move on a closed two-step orbit prevents eventual control.
+// The continuation repeats a step of that orbit after its proposed delay.
+public theorem sign_lock(
+    X:Type,next:fn(X)->X,valid:fn(X)->Type,bad:X,late:X,R:Type,
+    aligned:fn<p:meta fn(X)->Type>(p(next(next(late))))->p(bad),
+    suffix:valid(next(next(late))),miss:fn(valid(bad))->R):R
+proof = miss(aligned(valid,suffix));
+
+// Fix the command. A sound local detector must remain quiet on any
+// transition matching both visible ends of a valid transition.
+public theorem sign_silent(
+    X:Type,B:Type,showAt:fn(X)->B,act:fn(X)->X,want:fn(X)->X,
+    quiet:fn(B,B)->Type,x:X,y:X,
+    accepts:fn<z:meta X>(fn<p:meta fn(X)->Type>(p(act(z)))->p(want(z)))->quiet(showAt(z),showAt(act(z))),
+    correct:fn<p:meta fn(X)->Type>(p(act(x)))->p(want(x)),
+    before:fn<p:meta fn(B)->Type>(p(showAt(x)))->p(showAt(y)),
+    after:fn<p:meta fn(B)->Type>(p(showAt(act(x))))->p(showAt(act(y)))):
+    quiet(showAt(y),showAt(act(y)))
+proof = after(|b:B| quiet(showAt(y),b),
+    before(|b:B| quiet(b,showAt(act(x))),accepts(x,correct)));
+
+// Discarding a missed attempt preserves the next delivered projection.
+// The selector can change even while the experimental data stand still.
+public theorem sign_delivery(
+    S:Type,X:Type,data:fn(S)->X,tryStep:fn(S)->S,tick:fn(X)->X,s:S,
+    still:fn<p:meta fn(X)->Type>(p(data(tryStep(s))))->p(data(s)),
+    arrives:fn<p:meta fn(X)->Type>(p(data(tryStep(tryStep(s)))))->p(tick(data(tryStep(s))))):
+    data(tryStep(tryStep(s)))==tick(data(s))
+proof = still(|v:X| data(tryStep(tryStep(s)))==tick(v),
+    arrives(|u:X| data(tryStep(tryStep(s)))==u,@builtin_refl(data(tryStep(tryStep(s))))));

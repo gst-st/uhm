@@ -201,7 +201,67 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
             ('tied', app('display', 'x', 'y')), ('hitX', substitution('M', cell('x', 'i'), 'm')),
             ('hitY', substitution('M', cell('y', 'j'), 'm'))], inputs)
 
+    def expected_displacement():
+        unit = pi('u', 'X', eq(mul('e', 'u'), 'u'))
+        change = mul(mul(mul('b', 'h'), 't'), 'h')
+        th = mul('t', 'h')
+        return telescope(base + [('unit', unit)] + ac + variables('thb') + [
+            ('rightBack', eq(mul('t', 'b'), 'e'))],
+            ('id', 'X', mul(mul('t', 't'), change), mul(th, th)))
+
+    def expected_tail():
+        observed = app('report', 'z')
+        first, later = app('goal', 'x'), app('goal', app('next', 'x'))
+        return telescope([('X', UNIVERSE), ('K', UNIVERSE), ('next', arrow('X', 'X')),
+            ('report', arrow('X', 'K')), ('goal', arrow('X', 'K'))] + variables('xz') + [
+            ('firstTail', substitution('K', observed, first)),
+            ('nextTail', substitution('K', observed, later))], ('id', 'K', first, later))
+
+    def expected_fixed():
+        phase = app('phase', 'z')
+        later = app('advance', phase)
+        square = mul('z', 'z')
+        return telescope(base[:2] + [('K', UNIVERSE), ('phase', arrow('X', 'K')),
+            ('advance', arrow('K', 'K')), ('z', 'X'), ('squareIdle', eq(square, 'z')),
+            ('clock', substitution('K', app('phase', square), later))], ('id', 'K', later, phase))
+
+    def expected_lock():
+        revisit = app('next', app('next', 'late'))
+        return telescope([('X', UNIVERSE), ('next', arrow('X', 'X')),
+            ('valid', arrow('X', UNIVERSE)), ('bad', 'X'), ('late', 'X'), ('R', UNIVERSE),
+            ('aligned', eq(revisit, 'bad')), ('suffix', app('valid', revisit)),
+            ('miss', arrow(app('valid', 'bad'), 'R'))], 'R')
+
+    def expected_silent():
+        def fit(z):
+            return eq(app('act', z), app('want', z))
+
+        def ends(z):
+            return app('showAt', z), app('showAt', app('act', z))
+
+        accepts = pi('z', 'X', arrow(fit('z'), app('quiet', *ends('z'))))
+        before, after = (substitution('B', x, y) for x, y in zip(ends('x'), ends('y')))
+        return telescope([('X', UNIVERSE), ('B', UNIVERSE), ('showAt', arrow('X', 'B')),
+            ('act', arrow('X', 'X')), ('want', arrow('X', 'X')),
+            ('quiet', arity('B', 'B', UNIVERSE))] + variables('xy') + [
+            ('accepts', accepts), ('correct', fit('x')), ('before', before),
+            ('after', after)], app('quiet', *ends('y')))
+
+    def expected_delivery():
+        first_step = app('tryStep', 's')
+        orig, once, twice = (app('data', z) for z in ('s', first_step, app('tryStep', first_step)))
+        return telescope([('S', UNIVERSE), ('X', UNIVERSE), ('data', arrow('S', 'X')),
+            ('tryStep', arrow('S', 'S')), ('tick', arrow('X', 'X')), ('s', 'S'),
+            ('still', eq(once, orig)), ('arrives', eq(twice, app('tick', once)))],
+            ('id', 'X', twice, app('tick', orig)))
+
     types = {
+        'sign_silent': expected_silent,
+        'sign_delivery': expected_delivery,
+        'sign_displacement': expected_displacement,
+        'sign_tail': expected_tail,
+        'sign_fixed': expected_fixed,
+        'sign_lock': expected_lock,
         'sign_reversal': expected_reversal,
         'sign_repair': expected_repair,
         'sign_keep': expected_keep,
@@ -222,6 +282,34 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         'sign_quartet': expected_quartet,
     }
     specs = [
+        # Two dark starts, only y turns bright. "Quiet" means a dark
+        # endpoint. Ignoring the second reading would conceal a fault.
+        ('ActicaSign.vr', 'pi-id', 'sign_silent', None,
+         'after:fn<p:meta fn(B)->Type>(p(showAt(act(x))))->p(showAt(act(y)))',
+         'after:fn<p:meta fn(B)->Type>(p(showAt(act(x))))->p(showAt(act(x)))'),
+        # The first attempt toggles the payload. The second and tick
+        # leave it invariant. Dropping the first changes the result.
+        ('ActicaSign.vr', 'pi-id', 'sign_delivery', None,
+         'still:fn<p:meta fn(X)->Type>(p(data(tryStep(s))))->p(data(s))',
+         'still:fn<p:meta fn(X)->Type>(p(data(tryStep(s))))->p(data(tryStep(s)))'),
+        # In the two-element additive group take t=h=0, b=1.
+        # Omitting the inverse test changes the displacement.
+        ('ActicaSign.vr', 'pi-id', 'sign_displacement', None,
+         'rightBack:fn<p:meta fn(X)->Type>(p(mul(t,b)))->p(e)',
+         'rightBack:fn<p:meta fn(X)->Type>(p(mul(t,b)))->p(mul(t,b))'),
+        # Boolean toggle, identity goal, report(z)=x. Only the first
+        # origin is identified by this observation.
+        ('ActicaSign.vr', 'pi-id', 'sign_tail', None,
+         'nextTail:fn<p:meta fn(K)->Type>(p(report(z)))->p(goal(next(x)))',
+         'nextTail:fn<p:meta fn(K)->Type>(p(report(z)))->p(goal(x))'),
+        # Constant zero product, z=1, phase identity, advance to zero.
+        ('ActicaSign.vr', 'pi-id', 'sign_fixed', None,
+         'squareIdle:fn<p:meta fn(X)->Type>(p(mul(z,z)))->p(z)',
+         'squareIdle:fn<p:meta fn(X)->Type>(p(mul(z,z)))->p(mul(z,z))'),
+        # Two disjoint fixed points, only late is valid, R is empty.
+        ('ActicaSign.vr', 'pi-id', 'sign_lock', None,
+         'aligned:fn<p:meta fn(X)->Type>(p(next(next(late))))->p(bad)',
+         'aligned:fn<p:meta fn(X)->Type>(p(next(next(late))))->p(late)'),
         # Constant-zero semigroup, equality, x = 1. Squares coalesce
         # but h*x*h = 0. Weakening cancellation to transport fails.
         ('ActicaSign.vr', 'pi-id', 'sign_reversal', None,

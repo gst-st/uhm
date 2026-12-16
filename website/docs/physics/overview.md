@@ -22,6 +22,8 @@ An experiment begins with a preparation, an intervention and a recorded outcome.
 
 [Inquiry with restoration](../core/foundations/continued-inquiry) preserves every original test. In a regular sector, a complete report determines a single corrective command. In an irreversible source, even a perfectly informative test can make restoration impossible.
 
+[Autonomous inquiry](../core/foundations/autonomous-inquiry#cycle) begins with the first complete experiment. A source can prepare memory from unknown contents, read its record with its own sensor and keep the answer during the next write. Flawless trajectories alone cannot tell us whether control recovers from a fault.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.
