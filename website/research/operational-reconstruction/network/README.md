@@ -39,6 +39,17 @@ example : trace [0,1,2,3,1,6,7] =
 #eval (history (census 4) step [0,1,2,3,1,6,14]).map fun a => a.val+1
 ~~~
 
+## Sign and reciprocity
+
+[The record tests](../../../docs/core/foundations/sign-and-reciprocity.md) start with preparations, commands and equality of observations. [ActicaPolarity](../ActicaPolarity.lean) builds the finite action table from an Actica sector satisfying `Reflects`, `Chains` and a left idle. It realizes every such regular table under all thirteen axioms using self-application and the actual two-slot context closure. [ActicaFibre](../ActicaFibre.lean) independently realizes arbitrary command/state tables with fixed-point probes and includes resets in the ambient action alphabet. A command can erase a detectable distinction. [ActicaTranslation](../ActicaTranslation.lean) completes the calibrated refusal table with a neutral position. A projection to that completion is a separate premise. The refusal table itself cannot be a nontrivial regular command table.
+
+* [Arena](ActicaArena.lean) finds the inverse by a finite search. [Questions](ActicaQuestions.lean) enumerates all stable binary functions without duplication and proves that they see neither order nor squares. Enumeration is exponential in the number of distinct commands.
+* [Loss](ActicaLoss.lean) proves `lossIff` for **all** incomplete left-stable partitions, including ones that need not support right actions. [Fusion](ActicaFusion.lean) factors the criterion into `Missing` and `Maximal`. On paired fibres `splitTest` finds a visible involution exactly when cancellation fails, and `splitSound` turns it into an explicit complementary record. For an arbitrary admissible view the square test in [Local](ActicaLocal.lean) uses at most quadratically many table entries after the view has been constructed.
+* [Pair](ActicaPair.lean) derives the two endpoints and transports nonnegative populations. [Order](ActicaOrder.lean) proves that undoing one order after the other produces the partner at every preparation and that reversing order negates all additive comparative readings. [Balance](ActicaBalance.lean) identifies the stable quotient of counts. [Contrast](ActicaContrast.lean) derives its cancellation law by exchange and gives the exact common-unit test on transported populations.
+* [Pulse](ActicaPulse.lean) characterizes reversal by the signed impulse matrix. [Local](ActicaLocal.lean) proves the converse from one starting port. [Core](ActicaCore.lean) reconstructs the instrument from the joint binary record and identifies order dependence with cubic growth. `ActicaPolarity.observers` uses the actual history closure of two positively calibrated instruments.
+* [Witness](ActicaWitness.lean) gives equal projected paths for every word in two distinct tables. [Parallel](ActicaParallel.lean) and [Refinement](ActicaRefinement.lean) separate the two record tests even under order dependence. [ActicaSweep](../ActicaSweep.lean), run by `--origins-sweep`, checks 4140 partitions per eight-element table, 5 versus 15 incomplete stable records, 0 versus 98 ordered recovering pairs, and 4 versus 8 distinct complete bit records. Both short tests use the **same four-port projection** on the two tables.
+* [ActicaSign.vr](ActicaSign.vr) independently checks a one-sided return, the square of a quotient by a central element, propagation of a lost distinction and the opposite transfer for a command squaring to the exchange. [Contract checks](actica_sign_contracts.py) specify each parametric type independently and perturb the premises. Lean covers the complete classification. Neither audit supplies an empirical identification of a physical source.
+
 ## Orientation from raw devices
 
 [What to measure](../../../docs/core/foundations/interaction-and-orientation.md) starts with a finite nonempty set of ports, a finite menu of additive maps on integer signals, reversal of labels and closure under cascades. A command and its reverse need not be inverses. Test reciprocity on unit pulses and cancellation of the two readings across distinct ports, including the cascades. The local test constrains no diagonal gain directly. Connectedness refers to the paths along which nonzero impulses pass. Histories of repeated trials can grow without bound even when there are only finitely many routing maps.
@@ -373,6 +384,7 @@ Native Verum verifies source contracts for the declared logical and finite profi
 - [Distance from response](../../../docs/geometry/response-metric.md)
 - [Practice and report](../../../docs/consciousness/empirical/practice-and-report.md)
 - [Cycle observations](../../../docs/networks/cycle-observations.md)
+- [Sign and reciprocity](../../../docs/core/foundations/sign-and-reciprocity.md)
 - [Interaction and orientation](../../../docs/core/foundations/interaction-and-orientation.md)
 - [Source selection and common observers](../../../docs/core/foundations/selection-and-observers.md)
 - [Response laws, dimension and causal geometry](../../../docs/core/foundations/dimension-and-causality.md)

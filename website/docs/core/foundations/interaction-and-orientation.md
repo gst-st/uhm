@@ -7,6 +7,8 @@ Send a single pulse. One command delivers it to one output. Another delivers it 
 
 **[T] For the sources defined below, that fork suffices.** Connect the commands in either order. The pulse will reach the same fourth port with opposite signs. Comparing the two orders gives a third independent direction. All instruments with positive calibration see cubic growth in the number of distinguishable histories. Conversely, cubic growth makes a fork detectable at every port.
 
+[Preparing an opposite signal](./sign-and-reciprocity) derives both transfer rules for a finite Actica sector using a return experiment, paired comparisons and tests for information loss. Below they can also be tested directly on a device.
+
 ## What the source must support {#devices}
 
 [P] A port lets us inject and read a signal. The set of ports is finite and nonempty. Signals are integer valued and the response $R_a$ to a command is additive. The full finite menu is repeatable and closed under two operations.
@@ -87,4 +89,4 @@ This is the quaternion group $Q_8$. We count actions on signals. Labels can repe
 * Two independently controlled copies obey both local rules. A trial reads 4 in one bank and 0 in the other. Distances cease to be proportional.
 * Restrict access to two programs and their sums. A scalar square is still possible. Without closure under cascades the order contrast can be unavailable.
 
-The ability to act alone does not imply these premises. Dimension here concerns distinguishable histories. A physical interpretation requires independent identification of such a source, a link to displacements of bodies, [stability across scales](../../geometry/common-limit) and signal propagation tests. See the [test protocol](../../reference/falsifiability#order-test) and [machine proofs](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#orientation-from-raw-devices).
+The ability to act alone does not imply these premises. Dimension here concerns distinguishable histories. A physical interpretation requires independent identification of such a source, a link to displacements of bodies, [stability across scales](../../geometry/common-limit) and signal propagation tests. See the [test protocol](../../reference/falsifiability#pulse-test) and [machine proofs](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#orientation-from-raw-devices).

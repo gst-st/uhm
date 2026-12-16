@@ -1,0 +1,105 @@
+// Each element admits some left inverse. Apply this once to the given
+// restorer y. Its witness z satisfies z y = e, so x = (z y) x = z.
+// No simultaneous choice of inverses or cancellation rule is assumed.
+public theorem sign_restore(
+    X:Type,mul:fn(X,X)->X,e:X,
+    left:fn<a:meta X,p:meta fn(X)->Type>(p(a))->p(mul(e,a)),
+    right:fn<a:meta X,p:meta fn(X)->Type>(p(mul(a,e)))->p(a),
+    assoc:fn<a:meta X,b:meta X,c:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(a,b),c)))->p(mul(a,mul(b,c))),
+    x:X,y:X,undo:fn<p:meta fn(X)->Type>(p(mul(y,x)))->p(e),
+    restore:fn<a:meta X,R:meta Type>(
+        fn<b:meta X>(fn<p:meta fn(X)->Type>(p(mul(b,a)))->p(e))->R)->R):
+    mul(x,y)==e
+proof = restore(y,mul(x,y)==e,
+    |z:X| |back:fn<p:meta fn(X)->Type>(p(mul(z,y)))->p(e)|
+    back(|w:X| mul(x,y)==w,
+        (|p:fn(X)->Type| |h:p(x)|
+            right(z,p,undo(|w:X| p(mul(z,w)),
+                assoc(z,y,x,p,
+                    back(|w:X| forall k:p(mul(w,x)). p(mul(mul(z,y),x)),
+                        |k:p(mul(mul(z,y),x))| k)(left(x,p,h))))))(
+            |w:X| mul(x,y)==mul(w,y),@builtin_refl(mul(x,y)))));
+
+// Let b h = e. Centrality of h gives h b = e, and hence
+// x b = (b h)(x b) = b ((x h) b) = b x. Replace the first x b
+// by b x to expose x x. The square identity now leaves b h = e.
+// Only h is required to commute with the other elements.
+public theorem sign_quotient(
+    X:Type,mul:fn(X,X)->X,e:X,
+    left:fn<a:meta X,p:meta fn(X)->Type>(p(a))->p(mul(e,a)),
+    right:fn<a:meta X,p:meta fn(X)->Type>(p(mul(a,e)))->p(a),
+    assoc:fn<a:meta X,b:meta X,c:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(a,b),c)))->p(mul(a,mul(b,c))),
+    x:X,h:X,b:X,undo:fn<p:meta fn(X)->Type>(p(mul(b,h)))->p(e),
+    central:fn<a:meta X,p:meta fn(X)->Type>(p(mul(h,a)))->p(mul(a,h)),
+    square:fn<p:meta fn(X)->Type>(p(mul(x,x)))->p(mul(h,h))):
+    mul(mul(x,b),mul(x,b))==e
+proof = (|groupLeft:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(i,mul(j,k))))->p(mul(mul(i,j),k))|
+    (|cancel:fn<p:meta fn(X)->Type>(p(mul(h,b)))->p(e)|
+    (|commute:fn<p:meta fn(X)->Type>(p(mul(x,b)))->p(mul(b,x))|
+        (|p:fn(X)->Type| |s:p(mul(mul(x,b),mul(x,b)))|
+            undo(p,right(h,|w:X| p(mul(b,w)),
+            cancel(|w:X| p(mul(b,mul(h,w))),
+            assoc(h,h,b,|w:X| p(mul(b,w)),
+            square(|w:X| p(mul(b,mul(w,b))),
+            groupLeft(x,x,b,|w:X| p(mul(b,w)),
+            assoc(b,x,mul(x,b),p,commute(|w:X| p(mul(w,mul(x,b))),s)))))))))(
+            |w:X| mul(mul(x,b),mul(x,b))==w,@builtin_refl(mul(mul(x,b),mul(x,b)))))(
+        |p:fn(X)->Type| |s:p(mul(x,b))|
+        right(x,|w:X| p(mul(b,w)),
+        cancel(|w:X| p(mul(b,mul(x,w))),
+        assoc(x,h,b,|w:X| p(mul(b,w)),
+        central(x,|w:X| p(mul(b,mul(w,b))),
+        groupLeft(h,x,b,|w:X| p(mul(b,w)),
+        assoc(b,h,mul(x,b),p,
+            undo(|w:X| forall k:p(mul(w,mul(x,b))). p(mul(mul(b,h),mul(x,b))),
+                |k:p(mul(mul(b,h),mul(x,b)))| k)(left(mul(x,b),p,s))))))))))(
+        |p:fn(X)->Type| |s:p(mul(h,b))| undo(p,central(b,p,s))))(
+    |i:X| |j:X| |k:X| |p:fn(X)->Type|
+    assoc(i,j,k,|w:X| forall u:p(w). p(mul(mul(i,j),k)),|u:p(mul(mul(i,j),k))| u));
+
+// A common left action takes e ~ a to a e ~ a a. Compose the two
+// comparisons before identifying the square with its measured label j.
+// Transitivity and the right unit suffice. Symmetry is not needed.
+public theorem sign_class(
+    X:Type,mul:fn(X,X)->X,e:X,rel:fn(X,X)->Type,
+    right:fn<x:meta X,p:meta fn(X)->Type>(p(mul(x,e)))->p(x),
+    trans:fn<x:meta X,y:meta X,z:meta X>(rel(x,y),rel(y,z))->rel(x,z),
+    stable:fn<c:meta X,x:meta X,y:meta X>(rel(x,y))->rel(mul(c,x),mul(c,y)),
+    a:X,j:X,same:rel(e,a),square:fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(j),
+    R:Type,emit:fn(rel(e,mul(a,a)),rel(e,j))->R):R
+proof = (|twice:rel(e,mul(a,a))| emit(twice,square(|x:X| rel(e,x),twice)))(
+    trans(e,a,mul(a,a),same,right(a,|x:X| rel(x,mul(a,a)),stable(a,e,a,same))));
+
+// Write A, B, J for the three actions. A^2 = J and J^2 = id give
+// A^4 v = v. Reduce B(A^4 v) in two ways: B v and (B A)(A^3 v).
+// The latter is A^3 v = J(A v). No faithfulness of the action is used.
+public theorem sign_opposite(
+    X:Type,mul:fn(X,X)->X,e:X,V:Type,act:fn(X,V)->V,neg:fn(V)->V,
+    compose:fn<x:meta X,y:meta X,s:meta V,p:meta fn(V)->Type>(
+        p(act(x,act(y,s))))->p(act(mul(x,y),s)),
+    unit:fn<s:meta V,p:meta fn(V)->Type>(p(act(e,s)))->p(s),
+    a:X,b:X,j:X,
+    measured:fn<p:meta fn(X)->Type>(p(mul(a,a)))->p(j),
+    undo:fn<p:meta fn(X)->Type>(p(mul(b,a)))->p(e),
+    involution:fn<p:meta fn(X)->Type>(p(mul(j,j)))->p(e),
+    flip:fn<s:meta V,p:meta fn(V)->Type>(p(act(j,s)))->p(neg(s)),
+    v:V):act(b,v)==neg(act(a,v))
+proof = (|twice:fn<s:meta V,p:meta fn(V)->Type>(
+        p(act(a,act(a,s))))->p(act(j,s))|
+    (|cancel:fn<s:meta V,p:meta fn(V)->Type>(p(act(b,act(a,s))))->p(s)|
+    (|four:fn<p:meta fn(V)->Type>(p(act(a,act(a,act(a,act(a,v))))))->p(v)|
+        flip(act(a,v),|s:V| act(b,v)==s,
+        twice(act(a,v),|s:V| act(b,v)==s,
+        cancel(act(a,act(a,act(a,v))),|s:V| act(b,v)==s,
+        four(|s:V| act(b,s)==act(b,act(a,act(a,act(a,act(a,v))))),
+            @builtin_refl(act(b,act(a,act(a,act(a,act(a,v)))))))))))(
+        |p:fn(V)->Type| |h:p(act(a,act(a,act(a,act(a,v)))))|
+        unit(v,p,involution(|x:X| p(act(x,v)),compose(j,j,v,p,
+            twice(v,|s:V| p(act(j,s)),twice(act(a,act(a,v)),p,h)))))))(
+        |s:V| |p:fn(V)->Type| |h:p(act(b,act(a,s)))|
+        unit(s,p,undo(|x:X| p(act(x,s)),compose(b,a,s,p,h)))))(
+    |s:V| |p:fn(V)->Type| |h:p(act(a,act(a,s)))|
+    measured(|x:X| p(act(x,s)),compose(a,a,s,p,h)));

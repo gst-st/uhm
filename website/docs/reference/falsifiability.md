@@ -13,7 +13,14 @@ An experimental claim needs a preparation, allowed interventions, recorded outco
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).
 
-## Testing the model with a single pulse {#order-test}
+## Testing the origin of sign {#sign-test}
+
+1. Fix the available commands, substitutions, preparation probes, replication, tolerances and stopping rule before testing. Recover the [action table](../core/foundations/sign-and-reciprocity#source) in a separate series. Check closure, composition, an idle command and distinguishability. Record unknown or inconsistent outcomes.
+2. From that table alone construct all stable binary questions and their joint partition. If nonconstant and incomplete, compare the square of each visible command with every nonidentity hidden command. For paired ports, name a violating command in advance if a visible square is the identity. Freeze the prediction, including failures.
+3. Select two distinguishable orders. On fresh preparations perform one and undo the other. Check exchange of partners, return on repetition and comparative readings under equal additions to both sides. Measure each side independently. Zero contrast on the two singleton inputs makes the meter blind to the exchange.
+4. Calibrate each output independently. For reciprocity swap input and output on the reverse run. For cancellation keep both fixed. Check the predicted destination from the start for each visible command and repeat from other ports. Keep every violation. A noisy source requires a separate prespecified statistical model.
+
+## Testing the model with a single pulse {#pulse-test}
 
 1. Before measuring, fix the ports, full menu, reversal, wiring table and units. Check the [source rules](../core/foundations/interaction-and-orientation#devices) on separate runs. Keep failed trials. Additivity on arbitrary integer inputs remains a premise.
 2. Select a fork using only single-trial destinations. Name the fourth port before revealing the joint trials. On a connected device with a fork it must be the only remaining port. Absence of a fork across the entire menu rules out cubic growth in this class.

@@ -37,6 +37,42 @@
   },
   "declarations": [
     {
+      "name": "sign_restore",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "2aac4659fce39f1041abda1694be70cdb78320c2e0ff9bb9bcf70f80e65b5dec",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "3b22710bfdff6409b754da9a97daec56b858b8bf786308100521258cf7c2d373",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "sign_quotient",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "2aac4659fce39f1041abda1694be70cdb78320c2e0ff9bb9bcf70f80e65b5dec",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "8e6e7b0f71991e01ee544d0f78c6fc8682fab941504ec68a8542b1623d5298a0",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "sign_class",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "2aac4659fce39f1041abda1694be70cdb78320c2e0ff9bb9bcf70f80e65b5dec",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "ad4ca892e0d9b083aabc5446d1cc766ebbc1af029ed8e6a25d2d2c810bd8b27c",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "sign_opposite",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "2aac4659fce39f1041abda1694be70cdb78320c2e0ff9bb9bcf70f80e65b5dec",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "36d63b7058bb7e55c36460f822dfe93547c764d94a728140a0b92aedf4ff08ea",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
       "name": "interaction_transport",
       "profile": "pi-id",
       "cases": null,

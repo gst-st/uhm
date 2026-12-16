@@ -1,5 +1,6 @@
 """Elaborate registered source, replay native judgments and require semantic mutation failures."""
 import argparse
+from actica_sign_contracts import install as sign_contracts
 import hashlib
 import json
 from pathlib import Path
@@ -2577,7 +2578,10 @@ def expected_interaction_transport():
     return telescope(terms,('id','D',app('outward','x'),app('inward','x')))
 
 
+SIGN_TYPES, SIGN_SPECS = sign_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
+
 LOGICAL_TYPES = {
+    **SIGN_TYPES,
     'interaction_transport': expected_interaction_transport,
     **{'interaction_'+name: (lambda lemma=name: expected_action_interaction(lemma))
        for name in ('commutator','polar','wiring','orthogonal')},
@@ -2764,6 +2768,7 @@ def check_context_lines(source):
 
 
 SPECS = [
+    *SIGN_SPECS,
     # Dropping the second ordered contribution halves the double commutator.
     # The reversed order in the second pass cannot be dropped.
     ('ActionInteraction.vr','pi-id','interaction_transport',None,
