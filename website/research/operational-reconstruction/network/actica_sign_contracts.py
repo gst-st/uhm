@@ -163,7 +163,49 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
             ('sameClass', inputs), ('sameAfter', rel(mul('x', 'x'), mul('y', 'y'))),
             ('decode', decode)], ('id', 'X', 'x', 'y'))
 
+    def expected_reversal():
+        reflect = quantify(variables('ij'), arrow(
+            rel(mul('x', 'i'), mul('x', 'j')), rel('i', 'j')))
+        xh = mul('x', 'h')
+        return telescope(base[:2] + relation + ac + variables('xh') + [
+            ('reflectX', reflect), ('lost', rel(mul(xh, xh), mul('x', 'x')))],
+            rel(mul(mul('h', 'x'), 'h'), 'x'))
+
+    def expected_repair():
+        return telescope(base[:2] + relation + stable + variables('auvij') + [
+            ('calibrated', eq(mul('a', 'i'), 'u')), ('before', rel('u', 'v')),
+            ('after', rel('j', 'i'))], rel(mul('a', 'j'), 'v'))
+
+    def expected_keep():
+        def protection(test, motion):
+            return quantify(variables('ij'), arity(app(test, 'i', 'j'),
+                rel(app(motion, 'i'), app(motion, 'j')), rel('i', 'j')))
+        f = arrow('X', 'X')
+        test = arity('X', 'X', UNIVERSE)
+        u, v = app('f', 'x'), app('f', 'y')
+        return telescope(base[:1] + relation + [('f', f), ('g', f), ('first', test),
+            ('second', test), ('protectF', protection('first', 'f')),
+            ('protectG', protection('second', 'g'))] + variables('xy') + [
+            ('sameF', app('first', 'x', 'y')), ('sameG', app('second', u, v)),
+            ('finish', rel(app('g', u), app('g', v)))], inputs)
+
+    def expected_register():
+        def cell(x, i):
+            return app('write', x, i)
+        decode = quantify(variables('ab') + [('s', 'M'), ('t', 'M')],
+            arity(app('display', 'a', 'b'), substitution('M', cell('a', 's'), cell('b', 't')),
+                  rel('a', 'b')))
+        return telescope(base[:1] + [('M', UNIVERSE)] + relation + [
+            ('display', arity('X', 'X', UNIVERSE)), ('write', arity('X', 'M', 'M'))] +
+            variables('xy') + [('i', 'M'), ('j', 'M'), ('m', 'M'), ('decode', decode),
+            ('tied', app('display', 'x', 'y')), ('hitX', substitution('M', cell('x', 'i'), 'm')),
+            ('hitY', substitution('M', cell('y', 'j'), 'm'))], inputs)
+
     types = {
+        'sign_reversal': expected_reversal,
+        'sign_repair': expected_repair,
+        'sign_keep': expected_keep,
+        'sign_register': expected_register,
         'sign_single': expected_single,
         'sign_feedback': expected_feedback,
         'sign_fold': expected_fold,
@@ -180,6 +222,25 @@ def install(app, arity, pi, arrow, quantify, telescope, substitution, UNIVERSE):
         'sign_quartet': expected_quartet,
     }
     specs = [
+        # Constant-zero semigroup, equality, x = 1. Squares coalesce
+        # but h*x*h = 0. Weakening cancellation to transport fails.
+        ('ActicaSign.vr', 'pi-id', 'sign_reversal', None,
+         'reflectX:fn<i:meta X,j:meta X>(rel(mul(x,i),mul(x,j)))->rel(i,j)',
+         'reflectX:fn<i:meta X,j:meta X>(rel(mul(x,i),mul(x,j)))->rel(mul(x,i),mul(x,j))'),
+        # Equality, constant-zero product, u = v = 1. The command
+        # never compensates even its own reference endpoint.
+        ('ActicaSign.vr', 'pi-id', 'sign_repair', None,
+         'calibrated:fn<p:meta fn(X)->Type>(p(mul(a,i)))->p(u)',
+         'calibrated:fn<p:meta fn(X)->Type>(p(mul(a,i)))->p(mul(a,i))'),
+        # Equality, identity f, constant g. Only the second trace
+        # differs. Forgetting it makes protection impossible.
+        ('ActicaSign.vr', 'pi-id', 'sign_keep', None,
+         'sameG:second(f(x),f(y))', 'sameG:second(f(x),f(x))'),
+        # Blind display, write(a,s) = a, equality, x = m != y.
+        # A second hit on a different cell proves nothing.
+        ('ActicaSign.vr', 'pi-id', 'sign_register', None,
+         'hitY:fn<p:meta fn(M)->Type>(p(write(y,j)))->p(m)',
+         'hitY:fn<p:meta fn(M)->Type>(p(write(y,j)))->p(write(y,j))'),
         # In {e,0} with the universal relation, a=d=x=0, y=e,
         # both alleged preimages coincide but a(d y) fails to reach y.
         ('ActicaSign.vr', 'pi-id', 'sign_single', None,

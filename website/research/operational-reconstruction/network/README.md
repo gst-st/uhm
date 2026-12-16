@@ -51,6 +51,27 @@ example : trace [0,1,2,3,1,6,7] =
 * [ActicaSign.vr](ActicaSign.vr) independently proves the local unfolding, folding, prefix and single-branch recovery arguments in native Verum. [Logical contracts](actica_sign_contracts.py) pin all premises and require rejection of a change to each of these four obligations. The full tree and graph arguments are checked in Lean.
 * [ResolutionSweep](../ResolutionSweep.lean), run by `--origins-sweep`, compares the graph and cycle decisions to independent enumeration of stable partitions on seven tables. It checks all 32,768 combinations of a binary sensor and an ordered pair across two eight-state tables against unrestricted two-sided contexts. Each has 240 order-sensitive sensors. Left commands alone recover the full profile for 192 of these on the square and all 240 on the quaternion table.
 
+## Continued inquiry
+
+[What can a source learn without losing the next experiment?](../../../docs/core/foundations/continued-inquiry.md)
+
+* [ActicaContinuation](../ActicaContinuation.lean) tracks the relation from original to current objects. `Raw.criterion` characterizes finite adaptive identification with return by the least closure of stop and command rules. It needs no group law. `Fuse.obstruction` realizes one-step identification without the possibility of return in an associative source satisfying all thirteen conditions, injectivity and homogeneity.
+* [ActicaFeedTrial](../ActicaFeedTrial.lean) runs a tree with the source's actual evaluation. `simulation` relates both its record and its endpoint to the sector. `continuation` covers every expression using the chosen sensor and sector constants. `readBack` executes the write and subsequent read on a separately prepared object.
+* [ActicaInquiry](ActicaInquiry.lean) decides identification within an action budget and constructs a tree. [ActicaTraps](ActicaTraps.lean) proves saturation, a complete trap characterization and the exact test for prescribing a first command after a reading. A collapsed pair remains a demand. Failure at small depth alone carries no unbounded verdict.
+* [ActicaInquiryWord](ActicaInquiryWord.lean) characterizes lossless scanning before self-application. [ActicaOdd](ActicaOdd.lean) and [ActicaReturnLoop](ActicaReturnLoop.lean) derive sufficient return laws, including an equivalence on the observable quotient. [ActicaInquiryTrace](ActicaInquiryTrace.lean) compiles a single fixed sequence by moving the remaining pairs. `cost` bounds the number of actions before correction.
+* [ActicaRestore](ActicaRestore.lean) proves that globally protective comparisons for each pair suffice for identification with return. [ActicaRecovery](ActicaRecovery.lean) provides `obstructionAt` for the fixed construction and `synthesize` for adaptive plans. `strict` distinguishes the two. [ActicaSignTrap](ActicaSignTrap.lean) proves a collision for every start of every finite adaptive tree despite fresh separability and the availability of a safe test.
+* [ActicaRegister](ActicaRegister.lean) separates the persistent cell from controller memory. `capacity`, `tight` and `noBlank` concern independent prior values. `internalIff` assumes a second independently writable, initialized copy. `replay` reads it through the same interface. `synthesizedWithin` charges the final correction.
+* [InquirySweep](../InquirySweep.lean) checks the diagnostic against direct two-sided products for all 256 binary sensors on square symmetries, runs all 208 guarded policies with endpoint checks and synthesizes the separate four-valued example. It enumerates fresh tests, translations and square images on the 108-state trap.
+* Native [Verum](ActicaSign.vr) checks four local implications independently. They cover the relative displacement in a square collision, repair on a compatible representative, composition of protective records and ambiguity of a shared cell. [Independent signatures and countermodels](actica_sign_contracts.py) constrain the checked statements. The full tree induction and census are Lean results.
+
+Run from this directory with a built Math Foundations kernel and Verum source replay binary.
+
+```sh
+python3 -B audit_lean.py --replay-kernels
+python3 -B ../check_action_access.py "$MF_KERNEL" --origins-sweep --replay-kernels
+python3 -B replay_verum.py "$VERUM_SOURCE_REPLAY" --report verum-receipt.json
+```
+
 ## Order and memory
 
 [How much memory does order require?](../../../docs/core/foundations/order-and-memory.md) works on the finite regular sector of [ActicaPolarity](../ActicaPolarity.lean). Regularity, the measurement convention and coverage remain explicit. In particular, the 13 axioms alone do not select a physical realization.

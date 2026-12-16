@@ -320,3 +320,51 @@ proof = (|p:fn(X)->Type| |s:p(x)|
                 |k:rel(mul(mul(a,mul(d,x)),mul(a,mul(d,x))),mul(mul(a,mul(d,y)),mul(a,mul(d,y))))| k)(h))(sameAfter),
         reachX(|w:X| forall t:p(w). p(mul(a,mul(d,x))),|t:p(mul(a,mul(d,x)))| t)(s))))(
     |w:X| x==w,@builtin_refl(x));
+
+// Loss under squaring, expressed in terms of the relative displacement.
+// Only cancellation under x is needed, even for a nontrivial quotient.
+public theorem sign_reversal(
+    X:Type,mul:fn(X,X)->X,rel:fn(X,X)->Type,
+    assoc:fn<i:meta X,j:meta X,k:meta X,p:meta fn(X)->Type>(
+        p(mul(mul(i,j),k)))->p(mul(i,mul(j,k))),
+    x:X,h:X,
+    reflectX:fn<i:meta X,j:meta X>(rel(mul(x,i),mul(x,j)))->rel(i,j),
+    lost:rel(mul(mul(x,h),mul(x,h)),mul(x,x))):rel(mul(mul(h,x),h),x)
+proof = assoc(h,x,h,|w:X| forall s:rel(w,x). rel(mul(mul(h,x),h),x),
+    |s:rel(mul(mul(h,x),h),x)| s)(
+    reflectX(mul(h,mul(x,h)),x,assoc(x,h,mul(x,h),|w:X| rel(w,mul(x,x)),lost)));
+
+// Repair calculated for u after reaching i also works for v after j.
+public theorem sign_repair(
+    X:Type,mul:fn(X,X)->X,rel:fn(X,X)->Type,
+    step:fn<c:meta X,u:meta X,v:meta X>(rel(u,v))->rel(mul(c,u),mul(c,v)),
+    chain:fn<i:meta X,j:meta X,k:meta X>(rel(i,j),rel(j,k))->rel(i,k),
+    a:X,u:X,v:X,i:X,j:X,
+    calibrated:fn<p:meta fn(X)->Type>(p(mul(a,i)))->p(u),
+    before:rel(u,v),after:rel(j,i)):rel(mul(a,j),v)
+proof = chain(mul(a,j),u,v,
+    calibrated(|w:X| rel(mul(a,j),w),step(a,j,i,after)),before);
+
+// Moving a pending pair through two protecting runs. Agreement of the
+// concatenated report supplies agreement of each retained part.
+public theorem sign_keep(
+    X:Type,rel:fn(X,X)->Type,f:fn(X)->X,g:fn(X)->X,
+    first:fn(X,X)->Type,second:fn(X,X)->Type,
+    protectF:fn<i:meta X,j:meta X>(first(i,j),rel(f(i),f(j)))->rel(i,j),
+    protectG:fn<i:meta X,j:meta X>(second(i,j),rel(g(i),g(j)))->rel(i,j),
+    x:X,y:X,sameF:first(x,y),sameG:second(f(x),f(y)),
+    finish:rel(g(f(x)),g(f(y)))):rel(x,y)
+proof = protectF(x,y,sameF,protectG(f(x),f(y),sameG,finish));
+
+// Two possible initial register contents landing on a common cell.
+// The decoder here sees both the display and the final register.
+public theorem sign_register(
+    X:Type,M:Type,rel:fn(X,X)->Type,display:fn(X,X)->Type,
+    write:fn(X,M)->M,x:X,y:X,i:M,j:M,m:M,
+    decode:fn<a:meta X,b:meta X,s:meta M,t:meta M>(
+        display(a,b),fn<p:meta fn(M)->Type>(p(write(a,s)))->p(write(b,t)))->rel(a,b),
+    tied:display(x,y),
+    hitX:fn<p:meta fn(M)->Type>(p(write(x,i)))->p(m),
+    hitY:fn<p:meta fn(M)->Type>(p(write(y,j)))->p(m)):rel(x,y)
+proof = decode(x,y,i,j,tied,|p:fn(M)->Type| |s:p(write(x,i))|
+    hitY(|w:M| forall z:p(w). p(write(y,j)),|z:p(write(y,j))| z)(hitX(p,s)));

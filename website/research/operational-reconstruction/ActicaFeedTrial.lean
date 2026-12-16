@@ -1,5 +1,6 @@
 import ActicaPolarity
 import ActicaChains
+import ActicaRegister
 set_option autoImplicit false
 
 /-! Feed the result of the actual evaluation back as both inputs.
@@ -54,10 +55,12 @@ local notation "R" => Equivalent (contexts S r)
 
 def fire (S : Actica13Sig) (u v : S.C.Obj) := (S.eval (S.ρ u)).obj v
 
-def tree (x : A) : Trial.Program A → S.C.Obj
-  | .input => B.rep x
+def fromObject (z : S.C.Obj) : Trial.Program A → S.C.Obj
+  | .input => z
   | .fixed a => B.rep a
-  | .act p q => fire S (tree x p) (tree x q)
+  | .act p q => fire S (fromObject z p) (fromObject z q)
+
+abbrev tree (x : A) := fromObject B (B.rep x)
 
 def experiment (x : A) : A × Option A → S.C.Obj
   | (b,none) => fire S (B.rep b) (B.rep x)
@@ -71,14 +74,19 @@ variable [DecidableEq A] (sat : SatAll13Act S) (c : Census A) (faith : Reflects 
 
 local notation "G" => arena B sat c faith chains e silent
 
-theorem treeRep (x : A) (p : Trial.Program A) :
-    R (tree B x p) (B.rep (Trial.eval G x p)) := by
+theorem fromRep {z : S.C.Obj} {x : A} (h : R z (B.rep x)) (p : Trial.Program A) :
+    R (fromObject B z p) (B.rep (Trial.eval G x p)) := by
   have ev : SatA4 S := sat.2.2.2.2.1
   induction p with
-  | input | fixed => exact equivalent_refl _ _
+  | input => exact h
+  | fixed => exact equivalent_refl _ _
   | act _ _ a b =>
-    rw [tree,fire,← ev]
+    rw [fromObject,fire,← ev]
     exact representative B a b
+
+theorem treeRep (x : A) (p : Trial.Program A) :
+    R (tree B x p) (B.rep (Trial.eval G x p)) :=
+  fromRep B sat c faith chains e silent (equivalent_refl _ _) p
 
 theorem actual (x : A) (w : A × Option A) :
     R (experiment B x w) (B.rep (Trial.run G x w)) := by
@@ -115,6 +123,88 @@ theorem singleProbe :
   rw [resolution,leftBitIff]
   rfl
 
+open OperationalNetwork.Actica.SingleRun OperationalNetwork.Actica.SingleRun.Inquiry
+
+/-- No re-preparation or oracle for the sector name. Execute on the raw object. -/
+def advance {X : Type} (S : Actica13Sig) (rep : X → S.C.Obj) (cmd : Option X) (z : S.C.Obj) :=
+  match cmd with
+  | none => fire S z z
+  | some a => fire S (rep a) z
+
+def execute {C X : Type} (S : Actica13Sig) (rep : X → S.C.Obj) (f : S.C.Obj → Bool) :
+    Plan X Bool C → S.C.Obj → C × S.C.Obj
+  | .done g,z => (g (f z),z)
+  | .query choose next,z =>
+    execute S rep f (next (f z)) (advance S rep (choose (f z)) z)
+
+abbrev drive {C : Type} (o : O) := execute (C := C) S B.rep (r o)
+
+theorem simulation {C : Type} (o : O) (p : Plan A Bool C) {z : S.C.Obj} {x : A}
+    (hz : R z (B.rep x)) :
+    (drive B o p z).1 = answer G (fun y => r o (B.rep y)) p x ∧
+      R (drive B o p z).2 (B.rep (endState G (fun y => r o (B.rep y)) p x)) := by
+  have ev : SatA4 S := sat.2.2.2.2.1
+  induction p generalizing x z with
+  | done f => exact ⟨congrArg f (hz _ (.seed o)),hz⟩
+  | query choose next ih =>
+    have bit : r o z = r o (B.rep x) := hz _ (.seed o)
+    unfold drive
+    rw [execute,move,endState,bit]
+    cases choose (r o (B.rep x)) with
+    | none =>
+      apply ih
+      change R (fire S z z) (B.rep (B.op x x))
+      rw [fire,← ev]
+      exact representative B hz hz
+    | some a =>
+      apply ih
+      change R (fire S (B.rep a) z) (B.rep (B.op a x))
+      rw [fire,← ev]
+      exact representative B (equivalent_refl _ (B.rep a)) hz
+
+/-- The report identifies exactly the tests of this sensor, and running
+any such test on the returned object yields its original reading. -/
+theorem continuation (o : O) (p : Plan A Bool (List Bool))
+    (back : Restores G (fun y => r o (B.rep y)) p)
+    (readout : ∀ x y, answer G (fun y => r o (B.rep y)) p x =
+      answer G (fun y => r o (B.rep y)) p y ↔ Same G (fun y => r o (B.rep y)) x y)
+    {z w : S.C.Obj} {x y : A} (hz : R z (B.rep x)) (hw : R w (B.rep y)) :
+    ((drive B o p z).1 = (drive B o p w).1 ↔
+      ∀ t, r o (fromObject B z t) = r o (fromObject B w t)) ∧
+    (∀ t, r o (fromObject B (drive B o p z).2 t) = r o (fromObject B z t)) := by
+  obtain ⟨first,last⟩ := simulation B sat c faith chains e silent o p hz
+  have reading {u : S.C.Obj} {a : A} (h : R u (B.rep a)) (t : Trial.Program A) :
+      r o (fromObject B u t) = r o (B.rep (Trial.eval G a t)) :=
+    fromRep B sat c faith chains e silent h t _ (.seed o)
+  constructor
+  · rw [first,(simulation B sat c faith chains e silent o p hw).1,readout]
+    simp only [reading hz,reading hw]
+    exact Trial.complete
+  intro t
+  rw [reading last,reading hz]
+  exact Trial.complete.mp (back x) t
+
+/-- Write to an independent, idle copy by one ordinary evaluation.
+The original sensor and protocol read it back, even when raw objects
+have no public names. This is a two-component capability assumption. -/
+theorem readBack (o : O) (p : Plan A Bool (List Bool)) {z m : S.C.Obj} {x : A}
+    (hz : R z (B.rep x)) (hm : R m (B.rep e)) :
+    let f := fun y => r o (B.rep y)
+    let s := (drive B o p z).1
+    (drive B o p (fire S (B.rep (labelFor G f p s)) m)).1 = s := by
+  let f := fun y => r o (B.rep y)
+  let s := (drive B o p z).1
+  have ev : SatA4 S := sat.2.2.2.2.1
+  have stored : R (fire S (B.rep (labelFor G f p s)) m) (B.rep (inscribe G f p s (G).e)) := by
+    rw [fire,← ev]
+    exact representative B (equivalent_refl _ (B.rep (labelFor G f p s))) hm
+  have h : s = answer G f p x := (simulation B sat c faith chains e silent o p hz).1
+  apply (simulation B sat c faith chains e silent o p stored).1.trans
+  change answer G f p (inscribe G f p s (G).e) = s
+  rw [h,replay]
+
+#print axioms readBack
+#print axioms continuation
 #print axioms leftBitIff
 #print axioms singleProbe
 #print axioms allPrograms

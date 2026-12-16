@@ -98,6 +98,16 @@ import ActicaChains
 import ActicaFeedbackCases
 import ActicaDepth
 import ActicaSingleRun
+import ActicaOdd
+import ActicaReturnLoop
+import ActicaSignTrap
+import ActicaInquiry
+import ActicaTraps
+import ActicaInquiryWord
+import ActicaInquiryTrace
+import ActicaRestore
+import ActicaRecovery
+import ActicaRegister
 import WordControls
 import ResponseLocality
 import ActionMeter

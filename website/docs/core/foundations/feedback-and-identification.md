@@ -100,6 +100,10 @@ The census covers all $2^8=256$ binary sensors on each source and all 64 ordered
 
 On the square, 48 sensors go from four distinct response profiles to eight. In $Q_8\times C_2$ memory remains consistent, but a sensor reading only the first coordinate can miss the independent switch forever. The square realizes the opposite combination of the two requirements.
 
+## What remains after the experiment? {#next}
+
+[The continuation criterion](./continued-inquiry) asks whether a source can preserve all future test results and store what it learned. It allows any finite number of self-applications and choices based on the record.
+
 ## Where the reduction fails {#boundary}
 
 Take idle and two reset commands. The last reset determines the result. The sensor reports whether the command resets to 1. Idle and reset-to-0 agree under all ordinary moves and self-applications. Yet as commands acting on reset-to-1 they give distinct answers. This table occurs in a source satisfying all 13 Actica conditions with injective representation and homogeneity. No common later command can undo a reset.

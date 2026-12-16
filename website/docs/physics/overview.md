@@ -20,6 +20,8 @@ An experiment begins with a preparation, an intervention and a recorded outcome.
 
 [Feedback](../core/foundations/feedback-and-identification#single) can reveal one hidden distinction and destroy another in the same trial. Tracking one vertex suffices to identify an unknown square symmetry in one run. Allowing every permutation of the vertices makes fresh preparations necessary.
 
+[Inquiry with restoration](../core/foundations/continued-inquiry) preserves every original test. In a regular sector, a complete report determines a single corrective command. In an irreversible source, even a perfectly informative test can make restoration impossible.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

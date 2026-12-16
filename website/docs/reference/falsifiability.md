@@ -19,6 +19,12 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Can the answer survive the experiment? {#inquiry}
+
+1. Freeze the [commands, sensor and future tests](../core/foundations/continued-inquiry#source) before evaluation. Use separate calibration preparations to specify the table, action policy, search depth and available memory. Keep evaluation preparations out of calibration.
+2. On each held-out run, expose only readings to the controller. Compare the report to an independently logged start. Test restoration separately, comparing post-correction readings against the original ones on matched runs. In a finite regular sector all two-sided translations suffice. Discard the working transcript and read the dedicated register with the same protocol.
+3. The [sign example](../core/foundations/continued-inquiry#trap) predicts nine distinct endpoints with one reading for neutral signs and three endpoints with three readings for two reversed signs. Any other count under the stated conditions rejects the instrument model. Distinguishing all starts under unchanged conditions contradicts the trap certificate. Failure of a single policy does not establish a trap.
+
 ## What repeating a command predicts {#order-memory}
 
 1. Fix the sector, comparison under later substitutions, idle command, list of effective commands and coverage test. Check the premises of the [repeat experiment](../core/foundations/order-and-memory#trial) separately. Freeze the decision rule, replication, tolerances and grounds for an inconclusive result.
