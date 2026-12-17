@@ -97,4 +97,4 @@ The construction belongs to the setting of [conservative logic](https://www.cs.p
 
 Actica admits different interactions and starting distributions. The ring gives an autonomous copying orbit, its eligible preparations and a finite mechanism of inheritance. Its transfer apparatus is fixed. The [four-position experiment](./origin-of-the-copier#contact) tests the first correlations and the reproduction of the active circuit itself.
 
-[Tests and rejection conditions](../../reference/falsifiability#renewal) · [Proofs and controls](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#copying-and-renewal)
+[Tests and rejection conditions](../../reference/falsifiability#renewal) · [Proofs and controls](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#copying-and-renewal)

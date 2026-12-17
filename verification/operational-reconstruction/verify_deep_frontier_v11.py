@@ -1387,8 +1387,8 @@ def suite_v114_stratified_ontology_and_cross_doc_audit(rge_out):
         assert forbidden not in stratum_a_text
 
     # 2. Cross-file numerical consistency check inside holon repo:
-    root = Path(__file__).resolve().parents[2]  # holon/website
-    v10_text = (root / "research" / "operational-reconstruction" / "verify_deep_frontier_v10.py").read_text(encoding="utf-8")
+    root = Path(__file__).resolve().parents[2] / "website"  # holon/website
+    v10_text = (Path(__file__).parent / "verify_deep_frontier_v10.py").read_text(encoding="utf-8")
     rg_text  = (root / "docs" / "physics" / "gauge-symmetry" / "rg-flow.md").read_text(encoding="utf-8")
     pd_text  = (root / "docs" / "physics" / "particle-physics" / "proton-decay.md").read_text(encoding="utf-8")
 

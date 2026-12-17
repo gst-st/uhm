@@ -147,4 +147,4 @@ For one initial mark the exact criterion is that the mark be 1 or 3. Four shifts
 
 [Histories of repetitions](./origin-of-choice#order) can supply roles and probe order from the dynamics. [The memory requirement](./origin-of-choice#loss) determines which links qualify.
 
-[Experimental test](../../reference/falsifiability#assembly) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#formation-of-links)
+[Experimental test](../../reference/falsifiability#assembly) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#formation-of-links)

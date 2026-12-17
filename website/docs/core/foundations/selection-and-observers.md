@@ -70,7 +70,7 @@ $$
 
 Why is there no fourth direction? For a mutually perpendicular quadruple use $xz$ to deflect $y,t$. Two diagonal terms in the expansion vanish. Exchanging the first arguments reverses sign, making two terms of the Jacobi identity equal. Cycling makes all three equal. Their sum vanishes, hence each vanishes. For an orthogonal triple the program $t=T(T(x,y),z)$ is perpendicular to the whole triple. Substitution and cyclicity give $S(t)=0$. A live $z$ perpendicular also to $T(x,y)$ would force the same square to be positive.
 
-An [executable model](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/TurnModel.lean) uses three signed step pairs and the sum of squares. Three probes determine the deflection. This witnesses consistency. The dimension proof assumes no coordinates, multiplication table or formula for the magnitude of a deflection.
+An [executable model](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TurnModel.lean) uses three signed step pairs and the sum of squares. Three probes determine the deflection. This witnesses consistency. The dimension proof assumes no coordinates, multiplication table or formula for the magnitude of a deflection.
 
 ## What repetition cannot build {#span}
 
@@ -123,7 +123,7 @@ The first two tests make row $z$ vanish on a full frame. The third and fourth cl
 
 [T] Give the same machine positive diagonal weights $(1,2,1)$ and $(2,1,2)$ on the squared coordinates. All distinguishability classes agree. The readings add to three times the sum of squares on every word. Yet deflecting the sum of the first two axes by the third yields longitudinal contributions of $-2$ and $+2$. A pooled reading misses both errors.
 
-[P] In a [control experiment](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/TurnSweep.lean) the first instrument has a symmetric matrix with diagonal entries in $\{3,4\}$ and off-diagonal entries in $\{-1,0,1\}$. The second completes it to $7I$. Strict diagonal dominance and positive diagonals make both positive definite. Of 216 pairs two passed and 214 disagreed. Checks at 24 additional positions per pair gave the same decisions. Omitting each measurement in turn yielded $4,4,4,2,2$ false agreements. This establishes the role of each test in this set. The shortest possible experiment remains a separate question.
+[P] In a [control experiment](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/TurnSweep.lean) the first instrument has a symmetric matrix with diagonal entries in $\{3,4\}$ and off-diagonal entries in $\{-1,0,1\}$. The second completes it to $7I$. Strict diagonal dominance and positive diagonals make both positive definite. Of 216 pairs two passed and 214 disagreed. Checks at 24 additional positions per pair gave the same decisions. Omitting each measurement in turn yielded $4,4,4,2,2$ false agreements. This establishes the role of each test in this set. The shortest possible experiment remains a separate question.
 
 ## When deflection is unavailable {#comparison}
 
@@ -147,4 +147,4 @@ A finite sample of short histories alone cannot certify [laws on all continuatio
 
 [Müller and Masanes](https://arxiv.org/abs/1206.0630) study dimensionality through minimal direction carriers and continuous reversible interaction. The [classical cross product problem](https://arxiv.org/abs/1212.3515) imposes length and orthogonality rules in a real vector space. The starting quantities here are outcomes of finite programs. Growth, proportionality of distances and physical interpretation have distinct requirements.
 
-[Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#source-selection-and-common-observers) include the general Lean theorems, parametric Verum steps and numerical controls.
+[Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#source-selection-and-common-observers) include the general Lean theorems, parametric Verum steps and numerical controls.

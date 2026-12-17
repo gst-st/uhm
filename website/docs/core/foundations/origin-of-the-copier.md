@@ -175,4 +175,4 @@ A separate experiment [recovers connections and tests blank renewal](./origin-of
 
 The distinction between a law of the medium and an organization reproduced in it matters in [conservative logic](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/fredkin_toffoli82.pdf) and [cellular self-reproduction](https://fab.cba.mit.edu/classes/MAS.865/topics/self_replication/Langton.pdf). Here the observable is the full action on messages after detachment. A universal constructor would have to meet a stronger test.
 
-[Experiments and rejection criteria](../../reference/falsifiability#loom) · [Formal proofs and independent checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#origin-of-the-copier)
+[Experiments and rejection criteria](../../reference/falsifiability#loom) · [Formal proofs and independent checks](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#origin-of-the-copier)

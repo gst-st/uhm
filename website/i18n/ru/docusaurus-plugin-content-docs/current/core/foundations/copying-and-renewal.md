@@ -97,4 +97,4 @@ $$
 
 Актика допускает разные взаимодействия и разные распределения входов. Кольцо даёт автономный цикл копирования, множество допустимых приготовлений и конечный механизм наследования. Общий аппарат передачи остаётся заданным. [Опыт на четырёх позициях](./origin-of-the-copier#contact) позволяет исследовать первые корреляции и проверить воспроизведение самой действующей схемы.
 
-[Опыты и условия опровержения](../../reference/falsifiability#renewal) · [Доказательства и контрольные примеры](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#copying-and-renewal)
+[Опыты и условия опровержения](../../reference/falsifiability#renewal) · [Доказательства и контрольные примеры](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#copying-and-renewal)

@@ -14,6 +14,7 @@ from inquiry_waiting_contracts import install as waiting_contracts, check_contro
 from inquiry_retention_contracts import install as retention_contracts, check_controls as check_retention_controls
 from inquiry_selection_law_contracts import (install as selection_law_contracts,
                                               check_controls as check_selection_law_controls)
+from triple_contracts import install as triple_contracts, check_minor, check_moments, orientation_source
 import hashlib
 import json
 from pathlib import Path
@@ -2615,8 +2616,10 @@ RETENTION_TYPES, RETENTION_SPECS = retention_contracts(app,arity,pi,arrow,quanti
 
 SELECTION_LAW_TYPES, SELECTION_LAW_SPECS = selection_law_contracts(
     app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
+TRIPLE_TYPES, TRIPLE_SPECS = triple_contracts(app,arity,pi,arrow,telescope,UNIVERSE)
 
 LOGICAL_TYPES = {
+    **TRIPLE_TYPES,
     **SELECTION_LAW_TYPES,
     **RETENTION_TYPES,
     **WAITING_TYPES,
@@ -3278,6 +3281,7 @@ SPECS = [
     *WAITING_SPECS,
     *RETENTION_SPECS,
     *SELECTION_LAW_SPECS,
+    *TRIPLE_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3312,6 +3316,9 @@ def main():
     retention['source_sha256'] = digest((ROOT/'inquiry_retention_contracts.py').read_bytes())
     selection = check_selection_law_controls((ROOT/'InquirySelectionLawControls.vr').read_text(), compact, expect)
     selection['source_sha256'] = digest((ROOT/'inquiry_selection_law_contracts.py').read_bytes())
+    check_minor((ROOT/'TripleMinor.vr').read_text(), expect)
+    check_moments((ROOT/'TripleMoments.vr').read_text(), expect)
+    expect((ROOT/'TripleOrientation.vr').read_text() == orientation_source(), 'wrong cofactor signs')
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())
@@ -3322,6 +3329,7 @@ def main():
     receipt={'binary_sha256':digest(checker.read_bytes()), 'external_python_seven':audit,
              'external_python_retention':retention,
              'external_python_selection_law':selection,
+             'triple_contracts_sha256':digest((ROOT/'triple_contracts.py').read_bytes()),
              'declarations':[]}
     for filename,profile,name,cases,old,new in SPECS:
         source=(ROOT/filename).read_text()

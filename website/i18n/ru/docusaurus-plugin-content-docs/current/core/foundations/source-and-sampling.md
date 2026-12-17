@@ -109,4 +109,4 @@ $$
 
 [Т] При трёх локальных условиях, часах с полным обходом исходных меток и положительных объёмах всех четырёх настроек одно полное окно на каждую пару даёт [границу](./routing-and-replay#bound) $S^2\le8$ даже при разных длинах окон. Сами аксиомы источника оставляют способ выдачи, управление и часы неопределёнными.
 
-[Протокол опыта](../../reference/falsifiability#sampling) · [Доказательства и границы вывода](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#source-and-sampling)
+[Протокол опыта](../../reference/falsifiability#sampling) · [Доказательства и границы вывода](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#source-and-sampling)

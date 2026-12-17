@@ -87,4 +87,4 @@ A probe can also change access to the next probe. The [selection criterion](./se
 
 The distinction matters. Window counts measure possible futures. Menu size measures alternatives within one preparation. Bits measure storage of a choice among alternatives. None of these counts alone gives the physical memory, energy or time needed to build the device.
 
-[How to test it](../../reference/falsifiability#registration) · [Proofs, controls and scope](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#registration-and-growth)
+[How to test it](../../reference/falsifiability#registration) · [Proofs, controls and scope](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#registration-and-growth)

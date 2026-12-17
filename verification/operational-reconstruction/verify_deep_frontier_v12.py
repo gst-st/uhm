@@ -3693,9 +3693,9 @@ def suite_v124_cross_wall_synthesis(cc: _CheckCounter, s1: dict, s2: dict, s3: d
     # V12.4.8: 3-Stratum Ontology & Cross-Doc Legacy Typo Guard
     stratum_a = "7D coherence space Fano PG(2,2) G_2=Aut(O) SU(3)_C x U(1) T-186..T-217 F-1..F-35 T-48a T-74 T-163 T-333"
     stratum_clean = all(tok not in stratum_a for tok in ("Pati-Salam", "Regge", "126bar", "SU(2)_d", "FIMP"))
-    web_root = Path(__file__).resolve().parents[2]
-    v10_text = (web_root / "research" / "operational-reconstruction" / "verify_deep_frontier_v10.py").read_text(encoding="utf-8")
-    v11_text = (web_root / "research" / "operational-reconstruction" / "verify_deep_frontier_v11.py").read_text(encoding="utf-8")
+    web_root = Path(__file__).resolve().parents[2] / "website"
+    v10_text = (Path(__file__).parent / "verify_deep_frontier_v10.py").read_text(encoding="utf-8")
+    v11_text = (Path(__file__).parent / "verify_deep_frontier_v11.py").read_text(encoding="utf-8")
     rg_text = (web_root / "docs" / "physics" / "gauge-symmetry" / "rg-flow.md").read_text(encoding="utf-8")
     pd_text = (web_root / "docs" / "physics" / "particle-physics" / "proton-decay.md").read_text(encoding="utf-8")
     ledger_en_text = (web_root / "docs" / "reference" / "frontier-ledger.md").read_text(encoding="utf-8")

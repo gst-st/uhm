@@ -30,8 +30,8 @@ TOOLS = ["check_theorem_refs.py", "check_status_markers.py",
 SITE_TOOLS = [Path("website") / "scripts" / "render_lint.py",
               Path("website") / "scripts" / "check_status_consistency.py",
               Path("website") / "scripts" / "check_canon_content.py",
-              Path("website/research/operational-reconstruction/network/audit_lean.py"),
-              Path("website/research/operational-reconstruction/network/check_pages.py")]
+              Path("verification/operational-reconstruction/network/audit_lean.py"),
+              Path("verification/operational-reconstruction/network/check_pages.py")]
 
 
 # ОХВАТ. Прибор, не назвавший, сколько файлов он прочитал, объявляет чистым

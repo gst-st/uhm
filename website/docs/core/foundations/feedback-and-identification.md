@@ -108,4 +108,4 @@ On the square, 48 sensors go from four distinct response profiles to eight. In $
 
 Take idle and two reset commands. The last reset determines the result. The sensor reports whether the command resets to 1. Idle and reset-to-0 agree under all ordinary moves and self-applications. Yet as commands acting on reset-to-1 they give distinct answers. This table occurs in a source satisfying all 13 Actica conditions with injective representation and homogeneity. No common later command can undo a reset.
 
-[Experimental protocol](../../reference/falsifiability#feedback) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#feedback-and-identification)
+[Experimental protocol](../../reference/falsifiability#feedback) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#feedback-and-identification)

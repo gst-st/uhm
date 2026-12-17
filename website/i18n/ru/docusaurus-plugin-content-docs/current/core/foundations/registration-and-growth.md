@@ -87,4 +87,4 @@ $$
 
 Число окон измеряет разнообразие возможных продолжений. Размер списка измеряет число альтернатив при одной подготовке. Биты измеряют объём записи выбора между альтернативами. Ни одно из этих чисел само по себе не определяет физический объём памяти, энергию или время работы прибора.
 
-[Как проверить](../../reference/falsifiability#registration) · [Доказательства, контроли и границы вывода](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#registration-and-growth)
+[Как проверить](../../reference/falsifiability#registration) · [Доказательства, контроли и границы вывода](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#registration-and-growth)

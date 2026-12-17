@@ -1,0 +1,94 @@
+// Moving the three increasing axes of B to the front costs
+// sum(B)-3 transpositions in zero-based labelling. For a pair
+// E this costs sum(E)-1. Factor out the pair sign to obtain
+// the alternating five-term cofactor signs for every edge.
+type Edge is AB | AC | AD | AE | AF | AG | BC | BD | BE | BF | BG | CD | CE | CF | CG | DE | DF | DG | EF | EG | FG;
+type Axis is A | B | C | D | E | F | G;
+type Rank is A | B | C | D | E;
+
+fn below(x:Axis,y:Axis)->Bool {
+    match y {
+        Axis.A=>false,
+        Axis.B=>match x { Axis.A=>true,_=>false },
+        Axis.C=>match x { Axis.A=>true,Axis.B=>true,_=>false },
+        Axis.D=>match x { Axis.A=>true,Axis.B=>true,Axis.C=>true,_=>false },
+        Axis.E=>match x { Axis.A=>true,Axis.B=>true,Axis.C=>true,Axis.D=>true,_=>false },
+        Axis.F=>match x { Axis.A=>true,Axis.B=>true,Axis.C=>true,Axis.D=>true,Axis.E=>true,_=>false },
+        Axis.G=>match x { Axis.A=>true,Axis.B=>true,Axis.C=>true,Axis.D=>true,Axis.E=>true,Axis.F=>true,_=>false }
+    }
+}
+
+fn odd_axis(x:Axis)->Bool {
+    match x { Axis.B=>true,Axis.D=>true,Axis.F=>true,_=>false }
+}
+fn odd_rank(r:Rank)->Bool {
+    match r { Rank.B=>true,Rank.D=>true,_=>false }
+}
+
+fn first(e:Edge)->Axis {
+    match e {
+        Edge.AB=>Axis.A,Edge.AC=>Axis.A,Edge.AD=>Axis.A,Edge.AE=>Axis.A,Edge.AF=>Axis.A,Edge.AG=>Axis.A,Edge.BC=>Axis.B,
+        Edge.BD=>Axis.B,Edge.BE=>Axis.B,Edge.BF=>Axis.B,Edge.BG=>Axis.B,Edge.CD=>Axis.C,Edge.CE=>Axis.C,Edge.CF=>Axis.C,
+        Edge.CG=>Axis.C,Edge.DE=>Axis.D,Edge.DF=>Axis.D,Edge.DG=>Axis.D,Edge.EF=>Axis.E,Edge.EG=>Axis.E,Edge.FG=>Axis.F
+    }
+}
+
+fn second(e:Edge)->Axis {
+    match e {
+        Edge.AB=>Axis.B,Edge.AC=>Axis.C,Edge.AD=>Axis.D,Edge.AE=>Axis.E,Edge.AF=>Axis.F,Edge.AG=>Axis.G,Edge.BC=>Axis.C,
+        Edge.BD=>Axis.D,Edge.BE=>Axis.E,Edge.BF=>Axis.F,Edge.BG=>Axis.G,Edge.CD=>Axis.D,Edge.CE=>Axis.E,Edge.CF=>Axis.F,
+        Edge.CG=>Axis.G,Edge.DE=>Axis.E,Edge.DF=>Axis.F,Edge.DG=>Axis.G,Edge.EF=>Axis.F,Edge.EG=>Axis.G,Edge.FG=>Axis.G
+    }
+}
+
+fn out_A(e:Edge)->Axis {
+    match e {
+        Edge.AB=>Axis.C,Edge.AC=>Axis.B,Edge.AD=>Axis.B,Edge.AE=>Axis.B,Edge.AF=>Axis.B,Edge.AG=>Axis.B,Edge.BC=>Axis.A,
+        Edge.BD=>Axis.A,Edge.BE=>Axis.A,Edge.BF=>Axis.A,Edge.BG=>Axis.A,Edge.CD=>Axis.A,Edge.CE=>Axis.A,Edge.CF=>Axis.A,
+        Edge.CG=>Axis.A,Edge.DE=>Axis.A,Edge.DF=>Axis.A,Edge.DG=>Axis.A,Edge.EF=>Axis.A,Edge.EG=>Axis.A,Edge.FG=>Axis.A
+    }
+}
+
+fn out_B(e:Edge)->Axis {
+    match e {
+        Edge.AB=>Axis.D,Edge.AC=>Axis.D,Edge.AD=>Axis.C,Edge.AE=>Axis.C,Edge.AF=>Axis.C,Edge.AG=>Axis.C,Edge.BC=>Axis.D,
+        Edge.BD=>Axis.C,Edge.BE=>Axis.C,Edge.BF=>Axis.C,Edge.BG=>Axis.C,Edge.CD=>Axis.B,Edge.CE=>Axis.B,Edge.CF=>Axis.B,
+        Edge.CG=>Axis.B,Edge.DE=>Axis.B,Edge.DF=>Axis.B,Edge.DG=>Axis.B,Edge.EF=>Axis.B,Edge.EG=>Axis.B,Edge.FG=>Axis.B
+    }
+}
+
+fn out_C(e:Edge)->Axis {
+    match e {
+        Edge.AB=>Axis.E,Edge.AC=>Axis.E,Edge.AD=>Axis.E,Edge.AE=>Axis.D,Edge.AF=>Axis.D,Edge.AG=>Axis.D,Edge.BC=>Axis.E,
+        Edge.BD=>Axis.E,Edge.BE=>Axis.D,Edge.BF=>Axis.D,Edge.BG=>Axis.D,Edge.CD=>Axis.E,Edge.CE=>Axis.D,Edge.CF=>Axis.D,
+        Edge.CG=>Axis.D,Edge.DE=>Axis.C,Edge.DF=>Axis.C,Edge.DG=>Axis.C,Edge.EF=>Axis.C,Edge.EG=>Axis.C,Edge.FG=>Axis.C
+    }
+}
+
+fn out_D(e:Edge)->Axis {
+    match e {
+        Edge.AB=>Axis.F,Edge.AC=>Axis.F,Edge.AD=>Axis.F,Edge.AE=>Axis.F,Edge.AF=>Axis.E,Edge.AG=>Axis.E,Edge.BC=>Axis.F,
+        Edge.BD=>Axis.F,Edge.BE=>Axis.F,Edge.BF=>Axis.E,Edge.BG=>Axis.E,Edge.CD=>Axis.F,Edge.CE=>Axis.F,Edge.CF=>Axis.E,
+        Edge.CG=>Axis.E,Edge.DE=>Axis.F,Edge.DF=>Axis.E,Edge.DG=>Axis.E,Edge.EF=>Axis.D,Edge.EG=>Axis.D,Edge.FG=>Axis.D
+    }
+}
+
+fn out_E(e:Edge)->Axis {
+    match e {
+        Edge.AB=>Axis.G,Edge.AC=>Axis.G,Edge.AD=>Axis.G,Edge.AE=>Axis.G,Edge.AF=>Axis.G,Edge.AG=>Axis.F,Edge.BC=>Axis.G,
+        Edge.BD=>Axis.G,Edge.BE=>Axis.G,Edge.BF=>Axis.G,Edge.BG=>Axis.F,Edge.CD=>Axis.G,Edge.CE=>Axis.G,Edge.CF=>Axis.G,
+        Edge.CG=>Axis.F,Edge.DE=>Axis.G,Edge.DF=>Axis.G,Edge.DG=>Axis.F,Edge.EF=>Axis.G,Edge.EG=>Axis.F,Edge.FG=>Axis.E
+    }
+}
+
+fn triple_orientation(e:Edge,r:Rank)->Bool
+    ensures result
+{
+    let i = first(e);
+    let j = second(e);
+    let k = match r { Rank.A=>out_A(e),Rank.B=>out_B(e),Rank.C=>out_C(e),Rank.D=>out_D(e),Rank.E=>out_E(e) };
+    let pair = !(odd_axis(i)!=odd_axis(j));
+    let triple = pair!=odd_axis(k);
+    let unsorted = below(k,i)!=below(k,j);
+    (triple!=unsorted)==(pair!=odd_rank(r))
+}

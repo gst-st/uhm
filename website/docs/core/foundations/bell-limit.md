@@ -28,7 +28,7 @@ $$
 2. Each command has a follow-up that restores the initial reading and the next increment of every single probe.
 3. Some reachable preparation admits no further decrease by any continuation.
 
-[T] Integer gaps then stay exactly the same. A change of scale would give a smaller positive gap by tracing the smallest gap either forward or back. The resulting law for the two ends of a word, restoration and the lower bound imply that $F(x,y)=q(xy)-q(x)-q(y)$ is symmetric and additive in both programs, erasers realize negatives, and $Q(w)=F(w,w)\ge 0$. A negative quadratic term would drive repeated readings below every floor. Additivity cancels $p$ from $Q_p$. See [exchange](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/SourceExchange.lean), [descent](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/SourceDescent.lean) and [word response](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/WordResponse.lean).
+[T] Integer gaps then stay exactly the same. A change of scale would give a smaller positive gap by tracing the smallest gap either forward or back. The resulting law for the two ends of a word, restoration and the lower bound imply that $F(x,y)=q(xy)-q(x)-q(y)$ is symmetric and additive in both programs, erasers realize negatives, and $Q(w)=F(w,w)\ge 0$. A negative quadratic term would drive repeated readings below every floor. Additivity cancels $p$ from $Q_p$. See [exchange](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SourceExchange.lean), [descent](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SourceDescent.lean) and [word response](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/WordResponse.lean).
 
 ## How the signs enter the dynamics {#replay}
 
@@ -101,4 +101,4 @@ $$
 
 [T] A nonzero response to a repeated word excludes a fixed upper limit on the readings if the laws hold at all lengths. The supplementary sequence test has to be physically available. Ordinary Bell runs alone cannot establish it. The bound concerns exact tables admitting this extension. Statistical errors require a separate sampling model. The derivation leaves open which physical interactions realize this extension and the rest of quantum theory.
 
-[Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#correlations-and-replay)
+[Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#correlations-and-replay)

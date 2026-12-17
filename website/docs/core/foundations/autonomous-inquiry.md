@@ -167,4 +167,4 @@ This experiment assumes individually addressable cells. What if every elementary
 
 Preparation is related to [synchronization of finite automata](https://doi.org/10.4213/rm10005e). Recovery from arbitrary phases is related to [Dijkstra's self-stabilization](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD426.html). The displacement law, restoration, read-back and the effects of incorrect commands are checked separately here.
 
-[Experimental protocol](../../reference/falsifiability#autonomy) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#autonomous-inquiry)
+[Experimental protocol](../../reference/falsifiability#autonomy) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#autonomous-inquiry)

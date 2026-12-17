@@ -60,4 +60,4 @@ $$
 
 [T] A working controller finds two reference preparations with different contact readings. It compares the unknown input with the first. If a difference is visible it can safely undo the first. Otherwise it can safely undo the second. The original probe is restored and continues moving. If the motion ignores the preparation entirely, one fixed command can suffice without a memory. The conditional necessity comes from incompatibility of future actions. The requirement to keep moving is explicit. An unconditional imperative to learn would need a further argument.
 
-[Experimental test](../../reference/falsifiability#common-start) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#common-start)
+[Experimental test](../../reference/falsifiability#common-start) · [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#common-start)

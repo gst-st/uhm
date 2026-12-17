@@ -14,9 +14,9 @@ from measure import measure
 from timing import clock_diagnostic
 
 HERE = Path(__file__).resolve().parent
-SITE = HERE.parents[2]
+PACKAGE = HERE.parent
 COUNTS = {'even': (4, 6, 8, 10), 'odd': (3, 5, 9, 11)}
-PROTOCOL = 'breath-observers/1'
+PROTOCOL = 'breath-observers/2'
 PILOT_PER_ARM = 20
 PILOT_UNKNOWN_MAX = 6
 SOURCES = [HERE / name for name in ('study.py', 'analysis.py', 'measure.py', 'acquisition.py', 'timing.py', 'README.md')]
@@ -29,7 +29,7 @@ def digest(path):
 
 
 def code_hashes():
-    return {str(path.relative_to(SITE)): digest(path) for path in SOURCES}
+    return {str(path.relative_to(PACKAGE)): digest(path) for path in SOURCES}
 
 
 def tag(secret, *values):

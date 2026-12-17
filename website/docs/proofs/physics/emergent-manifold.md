@@ -9,7 +9,7 @@ description: "Exact mathematical scope of T-117–T-121: global site averages, d
 
 This chapter states the exact mathematical content and limitations of `T-117`–`T-121` and `T-120b`. Together, a depth-register mesh limit (`T-118`) and fluctuations of a hand-picked maximal torus of $\mathfrak{u}(3)$ (`T-119`) build the commutative algebra $C_0(\mathbb{R}) \otimes C(S^3)$, which combines with an externally supplied Riemannian metric and spin Dirac operator on $\mathbb{R}\times S^3$ (`T-120`). Because **two of the three charge coordinates in `T-119(d)` are colour Cartan generators $\subset \mathrm{SU}(3)_C \subset G_2$**, interpreting this spectrum as physical space encounters a direct **Coleman–Mandula obstruction**.
 
-The genuine constructive path to operational spacetime geometry — free of colour-charged coordinates and imported continuum metrics — is the 3D palindromic Strang Weyl QCA IR Lorentzian light-cone construction verified in `website/research/operational-reconstruction/verify_foundational_bounds.py`, together with [Common Limiting Metric](/docs/geometry/common-limit) and [Verified Network Results](/docs/reference/network-results).
+The genuine constructive path to operational spacetime geometry — free of colour-charged coordinates and imported continuum metrics — is the 3D palindromic Strang Weyl QCA IR Lorentzian light-cone construction verified in [the reproducible calculation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/verify_foundational_bounds.py), together with [Common Limiting Metric](/docs/geometry/common-limit) and [Verified Network Results](/docs/reference/network-results).
 
 ---
 
@@ -169,7 +169,7 @@ Positive $\Lambda$ equally admits flat ($k=0$, $a(t) = a_0 e^{Ht}$) and open ($k
 
 Because `T-119`–`T-120` rely on colour-charged coordinates and externally supplied continuum Dirac operators, they do **not** provide a physically viable derivation of spacetime. The constructive path pursued in the operational reconstruction builds geometry directly from local finite-dimensional dynamics and intervention protocols:
 
-1. **3D palindromic Strang Weyl QCA IR Lorentzian light cone:** Verified directly in `website/research/operational-reconstruction/verify_foundational_bounds.py`, a 3D palindromic Strang-split Weyl quantum cellular automaton produces an emergent infrared Lorentzian dispersion cone ($\omega^2 \approx c_{\mathrm{eff}}^2 |\mathbf{k}|^2$) from strictly local, discrete unitary lattice steps — without invoking colour Cartan coordinates or importing a continuum spin Dirac operator.
+1. **3D palindromic Strang Weyl QCA IR Lorentzian light cone:** Verified directly in [the reproducible calculation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/verify_foundational_bounds.py), a 3D palindromic Strang-split Weyl quantum cellular automaton produces an emergent infrared Lorentzian dispersion cone ($\omega^2 \approx c_{\mathrm{eff}}^2 |\mathbf{k}|^2$) from strictly local, discrete unitary lattice steps — without invoking colour Cartan coordinates or importing a continuum spin Dirac operator.
 2. **Operational network metrics:** Minimal intervention costs and first-arrival timing define directed/symmetric metrics and constructive scaling limits on finite and limiting networks ([Response Metric](/docs/geometry/response-metric), [Common Limiting Metric](/docs/geometry/common-limit), [Verified Network Results](/docs/reference/network-results)).
 
 ---

@@ -99,6 +99,6 @@ Without intermediate writes two branches may cancel. With three labels, even wit
 
 ## What could refute the model {#test}
 
-The [held-out history protocol](../../reference/falsifiability#dimension-test) separates a broken response law, a lost observable direction and excess propagation speed. The [proofs and reproducible experiments](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#response-laws-dimension-and-causality) treat these outcomes separately.
+The [held-out history protocol](../../reference/falsifiability#dimension-test) separates a broken response law, a lost observable direction and excess propagation speed. The [proofs and reproducible experiments](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#response-laws-dimension-and-causality) treat these outcomes separately.
 
 Ball growth is related to the [geometry of words in free abelian groups](https://arxiv.org/abs/1004.0053). Here the directions are constructed from readings and undo sequences. [Lieb–Robinson estimates](https://arxiv.org/abs/0712.3318) constrain propagation in quantum systems. Our criterion tests exact disappearance of a contrast outside the cone in discrete trials. The physical origin of a specific ruler, the number of spatial dimensions of our universe, Lorentz symmetry and the numerical limiting speed require further premises.

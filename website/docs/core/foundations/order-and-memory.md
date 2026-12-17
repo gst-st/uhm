@@ -97,4 +97,4 @@ Every incomplete stable partition was independently enumerated for each table. T
 | $Q_8\times C_2$ | 16 | 12 | 4 | 18 | 0/96 |
 | $Q_{16}$ | 16 | 10 | 2 | 10 | 48/144 |
 
-The last row shows why testing one chosen pair is insufficient. Each table can be realized in a model satisfying all 13 Actica axioms. The axioms admit multiple memory regimes. Selecting a regime for a physical source requires a [separate experiment](../../reference/falsifiability#order-memory). [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#order-and-memory).
+The last row shows why testing one chosen pair is insufficient. Each table can be realized in a model satisfying all 13 Actica axioms. The axioms admit multiple memory regimes. Selecting a regime for a physical source requires a [separate experiment](../../reference/falsifiability#order-memory). [Proofs and reproduction](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#order-and-memory).

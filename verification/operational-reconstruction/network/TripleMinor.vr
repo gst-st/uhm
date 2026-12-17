@@ -1,0 +1,828 @@
+// Produced by triple_contracts.rank_source. Each obligation proves a row of
+// C D = I modulo seven for the integer minor C after clearing columns.
+// Col names the 21 P pairs and the 14 Q pairs. wXYZ is row XYZ of D.
+// addK(a,b) = a + K b. No division in this finite calculation.
+type Col is P12 | P13 | P14 | P15 | P16 | P17 | P23 | P24 | P25 | P26 | P27 | P34 | P35 | P36 | P37 | P45 | P46 | P47 | P56 | P57 | P67 | Q12 | Q13 | Q14 | Q15 | Q16 | Q23 | Q24 | Q25 | Q26 | Q34 | Q35 | Q36 | Q45 | Q46;
+type R is N0 | N1 | N2 | N3 | N4 | N5 | N6;
+fn accept(diagonal:Bool,x:R)->Bool {
+    match x { R.N0=>!diagonal,R.N1=>diagonal,_=>false }
+}
+
+fn add1(a:R,b:R)->R {
+    match b {
+        R.N0=>match a { R.N0=>R.N0,R.N1=>R.N1,R.N2=>R.N2,R.N3=>R.N3,R.N4=>R.N4,R.N5=>R.N5,R.N6=>R.N6 },
+        R.N1=>match a { R.N0=>R.N1,R.N1=>R.N2,R.N2=>R.N3,R.N3=>R.N4,R.N4=>R.N5,R.N5=>R.N6,R.N6=>R.N0 },
+        R.N2=>match a { R.N0=>R.N2,R.N1=>R.N3,R.N2=>R.N4,R.N3=>R.N5,R.N4=>R.N6,R.N5=>R.N0,R.N6=>R.N1 },
+        R.N3=>match a { R.N0=>R.N3,R.N1=>R.N4,R.N2=>R.N5,R.N3=>R.N6,R.N4=>R.N0,R.N5=>R.N1,R.N6=>R.N2 },
+        R.N4=>match a { R.N0=>R.N4,R.N1=>R.N5,R.N2=>R.N6,R.N3=>R.N0,R.N4=>R.N1,R.N5=>R.N2,R.N6=>R.N3 },
+        R.N5=>match a { R.N0=>R.N5,R.N1=>R.N6,R.N2=>R.N0,R.N3=>R.N1,R.N4=>R.N2,R.N5=>R.N3,R.N6=>R.N4 },
+        R.N6=>match a { R.N0=>R.N6,R.N1=>R.N0,R.N2=>R.N1,R.N3=>R.N2,R.N4=>R.N3,R.N5=>R.N4,R.N6=>R.N5 }
+    }
+}
+
+fn add2(a:R,b:R)->R {
+    match b {
+        R.N0=>match a { R.N0=>R.N0,R.N1=>R.N1,R.N2=>R.N2,R.N3=>R.N3,R.N4=>R.N4,R.N5=>R.N5,R.N6=>R.N6 },
+        R.N1=>match a { R.N0=>R.N2,R.N1=>R.N3,R.N2=>R.N4,R.N3=>R.N5,R.N4=>R.N6,R.N5=>R.N0,R.N6=>R.N1 },
+        R.N2=>match a { R.N0=>R.N4,R.N1=>R.N5,R.N2=>R.N6,R.N3=>R.N0,R.N4=>R.N1,R.N5=>R.N2,R.N6=>R.N3 },
+        R.N3=>match a { R.N0=>R.N6,R.N1=>R.N0,R.N2=>R.N1,R.N3=>R.N2,R.N4=>R.N3,R.N5=>R.N4,R.N6=>R.N5 },
+        R.N4=>match a { R.N0=>R.N1,R.N1=>R.N2,R.N2=>R.N3,R.N3=>R.N4,R.N4=>R.N5,R.N5=>R.N6,R.N6=>R.N0 },
+        R.N5=>match a { R.N0=>R.N3,R.N1=>R.N4,R.N2=>R.N5,R.N3=>R.N6,R.N4=>R.N0,R.N5=>R.N1,R.N6=>R.N2 },
+        R.N6=>match a { R.N0=>R.N5,R.N1=>R.N6,R.N2=>R.N0,R.N3=>R.N1,R.N4=>R.N2,R.N5=>R.N3,R.N6=>R.N4 }
+    }
+}
+
+fn add3(a:R,b:R)->R {
+    match b {
+        R.N0=>match a { R.N0=>R.N0,R.N1=>R.N1,R.N2=>R.N2,R.N3=>R.N3,R.N4=>R.N4,R.N5=>R.N5,R.N6=>R.N6 },
+        R.N1=>match a { R.N0=>R.N3,R.N1=>R.N4,R.N2=>R.N5,R.N3=>R.N6,R.N4=>R.N0,R.N5=>R.N1,R.N6=>R.N2 },
+        R.N2=>match a { R.N0=>R.N6,R.N1=>R.N0,R.N2=>R.N1,R.N3=>R.N2,R.N4=>R.N3,R.N5=>R.N4,R.N6=>R.N5 },
+        R.N3=>match a { R.N0=>R.N2,R.N1=>R.N3,R.N2=>R.N4,R.N3=>R.N5,R.N4=>R.N6,R.N5=>R.N0,R.N6=>R.N1 },
+        R.N4=>match a { R.N0=>R.N5,R.N1=>R.N6,R.N2=>R.N0,R.N3=>R.N1,R.N4=>R.N2,R.N5=>R.N3,R.N6=>R.N4 },
+        R.N5=>match a { R.N0=>R.N1,R.N1=>R.N2,R.N2=>R.N3,R.N3=>R.N4,R.N4=>R.N5,R.N5=>R.N6,R.N6=>R.N0 },
+        R.N6=>match a { R.N0=>R.N4,R.N1=>R.N5,R.N2=>R.N6,R.N3=>R.N0,R.N4=>R.N1,R.N5=>R.N2,R.N6=>R.N3 }
+    }
+}
+
+fn add4(a:R,b:R)->R {
+    match b {
+        R.N0=>match a { R.N0=>R.N0,R.N1=>R.N1,R.N2=>R.N2,R.N3=>R.N3,R.N4=>R.N4,R.N5=>R.N5,R.N6=>R.N6 },
+        R.N1=>match a { R.N0=>R.N4,R.N1=>R.N5,R.N2=>R.N6,R.N3=>R.N0,R.N4=>R.N1,R.N5=>R.N2,R.N6=>R.N3 },
+        R.N2=>match a { R.N0=>R.N1,R.N1=>R.N2,R.N2=>R.N3,R.N3=>R.N4,R.N4=>R.N5,R.N5=>R.N6,R.N6=>R.N0 },
+        R.N3=>match a { R.N0=>R.N5,R.N1=>R.N6,R.N2=>R.N0,R.N3=>R.N1,R.N4=>R.N2,R.N5=>R.N3,R.N6=>R.N4 },
+        R.N4=>match a { R.N0=>R.N2,R.N1=>R.N3,R.N2=>R.N4,R.N3=>R.N5,R.N4=>R.N6,R.N5=>R.N0,R.N6=>R.N1 },
+        R.N5=>match a { R.N0=>R.N6,R.N1=>R.N0,R.N2=>R.N1,R.N3=>R.N2,R.N4=>R.N3,R.N5=>R.N4,R.N6=>R.N5 },
+        R.N6=>match a { R.N0=>R.N3,R.N1=>R.N4,R.N2=>R.N5,R.N3=>R.N6,R.N4=>R.N0,R.N5=>R.N1,R.N6=>R.N2 }
+    }
+}
+
+fn add5(a:R,b:R)->R {
+    match b {
+        R.N0=>match a { R.N0=>R.N0,R.N1=>R.N1,R.N2=>R.N2,R.N3=>R.N3,R.N4=>R.N4,R.N5=>R.N5,R.N6=>R.N6 },
+        R.N1=>match a { R.N0=>R.N5,R.N1=>R.N6,R.N2=>R.N0,R.N3=>R.N1,R.N4=>R.N2,R.N5=>R.N3,R.N6=>R.N4 },
+        R.N2=>match a { R.N0=>R.N3,R.N1=>R.N4,R.N2=>R.N5,R.N3=>R.N6,R.N4=>R.N0,R.N5=>R.N1,R.N6=>R.N2 },
+        R.N3=>match a { R.N0=>R.N1,R.N1=>R.N2,R.N2=>R.N3,R.N3=>R.N4,R.N4=>R.N5,R.N5=>R.N6,R.N6=>R.N0 },
+        R.N4=>match a { R.N0=>R.N6,R.N1=>R.N0,R.N2=>R.N1,R.N3=>R.N2,R.N4=>R.N3,R.N5=>R.N4,R.N6=>R.N5 },
+        R.N5=>match a { R.N0=>R.N4,R.N1=>R.N5,R.N2=>R.N6,R.N3=>R.N0,R.N4=>R.N1,R.N5=>R.N2,R.N6=>R.N3 },
+        R.N6=>match a { R.N0=>R.N2,R.N1=>R.N3,R.N2=>R.N4,R.N3=>R.N5,R.N4=>R.N6,R.N5=>R.N0,R.N6=>R.N1 }
+    }
+}
+
+fn add6(a:R,b:R)->R {
+    match b {
+        R.N0=>match a { R.N0=>R.N0,R.N1=>R.N1,R.N2=>R.N2,R.N3=>R.N3,R.N4=>R.N4,R.N5=>R.N5,R.N6=>R.N6 },
+        R.N1=>match a { R.N0=>R.N6,R.N1=>R.N0,R.N2=>R.N1,R.N3=>R.N2,R.N4=>R.N3,R.N5=>R.N4,R.N6=>R.N5 },
+        R.N2=>match a { R.N0=>R.N5,R.N1=>R.N6,R.N2=>R.N0,R.N3=>R.N1,R.N4=>R.N2,R.N5=>R.N3,R.N6=>R.N4 },
+        R.N3=>match a { R.N0=>R.N4,R.N1=>R.N5,R.N2=>R.N6,R.N3=>R.N0,R.N4=>R.N1,R.N5=>R.N2,R.N6=>R.N3 },
+        R.N4=>match a { R.N0=>R.N3,R.N1=>R.N4,R.N2=>R.N5,R.N3=>R.N6,R.N4=>R.N0,R.N5=>R.N1,R.N6=>R.N2 },
+        R.N5=>match a { R.N0=>R.N2,R.N1=>R.N3,R.N2=>R.N4,R.N3=>R.N5,R.N4=>R.N6,R.N5=>R.N0,R.N6=>R.N1 },
+        R.N6=>match a { R.N0=>R.N1,R.N1=>R.N2,R.N2=>R.N3,R.N3=>R.N4,R.N4=>R.N5,R.N5=>R.N6,R.N6=>R.N0 }
+    }
+}
+
+fn w123(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N4,Col.P14=>R.N2,Col.P15=>R.N3,Col.P16=>R.N0,Col.P17=>R.N6,Col.P23=>R.N4,
+        Col.P24=>R.N3,Col.P25=>R.N2,Col.P26=>R.N3,Col.P27=>R.N3,Col.P34=>R.N2,Col.P35=>R.N3,Col.P36=>R.N0,
+        Col.P37=>R.N0,Col.P45=>R.N3,Col.P46=>R.N5,Col.P47=>R.N5,Col.P56=>R.N4,Col.P57=>R.N2,Col.P67=>R.N1,
+        Col.Q12=>R.N2,Col.Q13=>R.N1,Col.Q14=>R.N1,Col.Q15=>R.N5,Col.Q16=>R.N2,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N3,Col.Q35=>R.N1,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N4
+    }
+}
+
+fn w124(c:Col)->R {
+    match c {
+        Col.P12=>R.N0,Col.P13=>R.N5,Col.P14=>R.N1,Col.P15=>R.N1,Col.P16=>R.N4,Col.P17=>R.N0,Col.P23=>R.N0,
+        Col.P24=>R.N4,Col.P25=>R.N4,Col.P26=>R.N0,Col.P27=>R.N4,Col.P34=>R.N0,Col.P35=>R.N0,Col.P36=>R.N2,
+        Col.P37=>R.N6,Col.P45=>R.N2,Col.P46=>R.N1,Col.P47=>R.N1,Col.P56=>R.N5,Col.P57=>R.N6,Col.P67=>R.N3,
+        Col.Q12=>R.N2,Col.Q13=>R.N6,Col.Q14=>R.N5,Col.Q15=>R.N0,Col.Q16=>R.N4,Col.Q23=>R.N1,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N5,Col.Q35=>R.N1,Col.Q36=>R.N0,Col.Q45=>R.N6,Col.Q46=>R.N5
+    }
+}
+
+fn w125(c:Col)->R {
+    match c {
+        Col.P12=>R.N5,Col.P13=>R.N3,Col.P14=>R.N2,Col.P15=>R.N2,Col.P16=>R.N1,Col.P17=>R.N0,Col.P23=>R.N2,
+        Col.P24=>R.N0,Col.P25=>R.N2,Col.P26=>R.N1,Col.P27=>R.N0,Col.P34=>R.N0,Col.P35=>R.N0,Col.P36=>R.N4,
+        Col.P37=>R.N5,Col.P45=>R.N4,Col.P46=>R.N2,Col.P47=>R.N2,Col.P56=>R.N3,Col.P57=>R.N5,Col.P67=>R.N6,
+        Col.Q12=>R.N6,Col.Q13=>R.N5,Col.Q14=>R.N3,Col.Q15=>R.N0,Col.Q16=>R.N1,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N3,Col.Q35=>R.N2,Col.Q36=>R.N0,Col.Q45=>R.N5,Col.Q46=>R.N3
+    }
+}
+
+fn w126(c:Col)->R {
+    match c {
+        Col.P12=>R.N0,Col.P13=>R.N5,Col.P14=>R.N5,Col.P15=>R.N6,Col.P16=>R.N5,Col.P17=>R.N6,Col.P23=>R.N2,
+        Col.P24=>R.N2,Col.P25=>R.N6,Col.P26=>R.N2,Col.P27=>R.N2,Col.P34=>R.N2,Col.P35=>R.N3,Col.P36=>R.N6,
+        Col.P37=>R.N4,Col.P45=>R.N2,Col.P46=>R.N1,Col.P47=>R.N1,Col.P56=>R.N5,Col.P57=>R.N6,Col.P67=>R.N3,
+        Col.Q12=>R.N4,Col.Q13=>R.N5,Col.Q14=>R.N2,Col.Q15=>R.N5,Col.Q16=>R.N0,Col.Q23=>R.N5,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N4,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N6,Col.Q46=>R.N5
+    }
+}
+
+fn w127(c:Col)->R {
+    match c {
+        Col.P12=>R.N6,Col.P13=>R.N4,Col.P14=>R.N6,Col.P15=>R.N1,Col.P16=>R.N1,Col.P17=>R.N5,Col.P23=>R.N4,
+        Col.P24=>R.N2,Col.P25=>R.N3,Col.P26=>R.N4,Col.P27=>R.N2,Col.P34=>R.N4,Col.P35=>R.N6,Col.P36=>R.N4,
+        Col.P37=>R.N5,Col.P45=>R.N3,Col.P46=>R.N5,Col.P47=>R.N5,Col.P56=>R.N4,Col.P57=>R.N2,Col.P67=>R.N1,
+        Col.Q12=>R.N1,Col.Q13=>R.N0,Col.Q14=>R.N5,Col.Q15=>R.N3,Col.Q16=>R.N5,Col.Q23=>R.N6,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N2,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N4
+    }
+}
+
+fn w134(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N4,Col.P14=>R.N5,Col.P15=>R.N5,Col.P16=>R.N3,Col.P17=>R.N1,Col.P23=>R.N1,
+        Col.P24=>R.N0,Col.P25=>R.N2,Col.P26=>R.N3,Col.P27=>R.N5,Col.P34=>R.N4,Col.P35=>R.N0,Col.P36=>R.N3,
+        Col.P37=>R.N6,Col.P45=>R.N2,Col.P46=>R.N5,Col.P47=>R.N4,Col.P56=>R.N4,Col.P57=>R.N0,Col.P67=>R.N3,
+        Col.Q12=>R.N4,Col.Q13=>R.N6,Col.Q14=>R.N4,Col.Q15=>R.N4,Col.Q16=>R.N5,Col.Q23=>R.N4,Col.Q24=>R.N0,
+        Col.Q25=>R.N4,Col.Q26=>R.N3,Col.Q34=>R.N0,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N4,Col.Q46=>R.N5
+    }
+}
+
+fn w135(c:Col)->R {
+    match c {
+        Col.P12=>R.N6,Col.P13=>R.N3,Col.P14=>R.N6,Col.P15=>R.N2,Col.P16=>R.N0,Col.P17=>R.N4,Col.P23=>R.N2,
+        Col.P24=>R.N2,Col.P25=>R.N6,Col.P26=>R.N2,Col.P27=>R.N2,Col.P34=>R.N2,Col.P35=>R.N3,Col.P36=>R.N6,
+        Col.P37=>R.N4,Col.P45=>R.N2,Col.P46=>R.N1,Col.P47=>R.N1,Col.P56=>R.N5,Col.P57=>R.N6,Col.P67=>R.N3,
+        Col.Q12=>R.N6,Col.Q13=>R.N6,Col.Q14=>R.N3,Col.Q15=>R.N1,Col.Q16=>R.N6,Col.Q23=>R.N5,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N4,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N6,Col.Q46=>R.N5
+    }
+}
+
+fn w136(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N4,Col.P14=>R.N2,Col.P15=>R.N3,Col.P16=>R.N0,Col.P17=>R.N6,Col.P23=>R.N1,
+        Col.P24=>R.N3,Col.P25=>R.N2,Col.P26=>R.N3,Col.P27=>R.N3,Col.P34=>R.N5,Col.P35=>R.N4,Col.P36=>R.N6,
+        Col.P37=>R.N4,Col.P45=>R.N3,Col.P46=>R.N5,Col.P47=>R.N5,Col.P56=>R.N4,Col.P57=>R.N2,Col.P67=>R.N1,
+        Col.Q12=>R.N2,Col.Q13=>R.N0,Col.Q14=>R.N1,Col.Q15=>R.N5,Col.Q16=>R.N2,Col.Q23=>R.N5,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N5,Col.Q35=>R.N2,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N4
+    }
+}
+
+fn w137(c:Col)->R {
+    match c {
+        Col.P12=>R.N6,Col.P13=>R.N6,Col.P14=>R.N0,Col.P15=>R.N5,Col.P16=>R.N1,Col.P17=>R.N0,Col.P23=>R.N6,
+        Col.P24=>R.N1,Col.P25=>R.N6,Col.P26=>R.N2,Col.P27=>R.N5,Col.P34=>R.N0,Col.P35=>R.N5,Col.P36=>R.N4,
+        Col.P37=>R.N4,Col.P45=>R.N4,Col.P46=>R.N1,Col.P47=>R.N3,Col.P56=>R.N5,Col.P57=>R.N3,Col.P67=>R.N6,
+        Col.Q12=>R.N2,Col.Q13=>R.N3,Col.Q14=>R.N4,Col.Q15=>R.N3,Col.Q16=>R.N0,Col.Q23=>R.N5,Col.Q24=>R.N0,
+        Col.Q25=>R.N6,Col.Q26=>R.N1,Col.Q34=>R.N2,Col.Q35=>R.N1,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N3
+    }
+}
+
+fn w145(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N4,Col.P14=>R.N3,Col.P15=>R.N3,Col.P16=>R.N6,Col.P17=>R.N1,Col.P23=>R.N6,
+        Col.P24=>R.N2,Col.P25=>R.N0,Col.P26=>R.N3,Col.P27=>R.N5,Col.P34=>R.N5,Col.P35=>R.N6,Col.P36=>R.N3,
+        Col.P37=>R.N3,Col.P45=>R.N0,Col.P46=>R.N1,Col.P47=>R.N6,Col.P56=>R.N5,Col.P57=>R.N2,Col.P67=>R.N0,
+        Col.Q12=>R.N4,Col.Q13=>R.N5,Col.Q14=>R.N4,Col.Q15=>R.N4,Col.Q16=>R.N3,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N1,Col.Q26=>R.N6,Col.Q34=>R.N2,Col.Q35=>R.N5,Col.Q36=>R.N0,Col.Q45=>R.N3,Col.Q46=>R.N0
+    }
+}
+
+fn w146(c:Col)->R {
+    match c {
+        Col.P12=>R.N1,Col.P13=>R.N4,Col.P14=>R.N6,Col.P15=>R.N1,Col.P16=>R.N0,Col.P17=>R.N4,Col.P23=>R.N0,
+        Col.P24=>R.N0,Col.P25=>R.N0,Col.P26=>R.N5,Col.P27=>R.N2,Col.P34=>R.N4,Col.P35=>R.N5,Col.P36=>R.N3,
+        Col.P37=>R.N5,Col.P45=>R.N2,Col.P46=>R.N4,Col.P47=>R.N5,Col.P56=>R.N6,Col.P57=>R.N5,Col.P67=>R.N3,
+        Col.Q12=>R.N0,Col.Q13=>R.N2,Col.Q14=>R.N6,Col.Q15=>R.N2,Col.Q16=>R.N5,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N3,Col.Q26=>R.N4,Col.Q34=>R.N6,Col.Q35=>R.N3,Col.Q36=>R.N0,Col.Q45=>R.N1,Col.Q46=>R.N5
+    }
+}
+
+fn w147(c:Col)->R {
+    match c {
+        Col.P12=>R.N6,Col.P13=>R.N2,Col.P14=>R.N5,Col.P15=>R.N2,Col.P16=>R.N0,Col.P17=>R.N3,Col.P23=>R.N6,
+        Col.P24=>R.N3,Col.P25=>R.N1,Col.P26=>R.N2,Col.P27=>R.N0,Col.P34=>R.N0,Col.P35=>R.N5,Col.P36=>R.N5,
+        Col.P37=>R.N0,Col.P45=>R.N5,Col.P46=>R.N5,Col.P47=>R.N0,Col.P56=>R.N4,Col.P57=>R.N6,Col.P67=>R.N4,
+        Col.Q12=>R.N1,Col.Q13=>R.N4,Col.Q14=>R.N2,Col.Q15=>R.N5,Col.Q16=>R.N3,Col.Q23=>R.N2,Col.Q24=>R.N0,
+        Col.Q25=>R.N6,Col.Q26=>R.N1,Col.Q34=>R.N1,Col.Q35=>R.N5,Col.Q36=>R.N0,Col.Q45=>R.N5,Col.Q46=>R.N2
+    }
+}
+
+fn w156(c:Col)->R {
+    match c {
+        Col.P12=>R.N5,Col.P13=>R.N5,Col.P14=>R.N6,Col.P15=>R.N2,Col.P16=>R.N5,Col.P17=>R.N2,Col.P23=>R.N0,
+        Col.P24=>R.N3,Col.P25=>R.N2,Col.P26=>R.N6,Col.P27=>R.N0,Col.P34=>R.N0,Col.P35=>R.N5,Col.P36=>R.N0,
+        Col.P37=>R.N6,Col.P45=>R.N0,Col.P46=>R.N6,Col.P47=>R.N1,Col.P56=>R.N2,Col.P57=>R.N5,Col.P67=>R.N0,
+        Col.Q12=>R.N0,Col.Q13=>R.N2,Col.Q14=>R.N5,Col.Q15=>R.N6,Col.Q16=>R.N2,Col.Q23=>R.N2,Col.Q24=>R.N0,
+        Col.Q25=>R.N6,Col.Q26=>R.N1,Col.Q34=>R.N6,Col.Q35=>R.N6,Col.Q36=>R.N0,Col.Q45=>R.N4,Col.Q46=>R.N0
+    }
+}
+
+fn w157(c:Col)->R {
+    match c {
+        Col.P12=>R.N6,Col.P13=>R.N4,Col.P14=>R.N4,Col.P15=>R.N4,Col.P16=>R.N2,Col.P17=>R.N0,Col.P23=>R.N3,
+        Col.P24=>R.N4,Col.P25=>R.N3,Col.P26=>R.N2,Col.P27=>R.N5,Col.P34=>R.N5,Col.P35=>R.N0,Col.P36=>R.N4,
+        Col.P37=>R.N3,Col.P45=>R.N1,Col.P46=>R.N2,Col.P47=>R.N6,Col.P56=>R.N3,Col.P57=>R.N6,Col.P67=>R.N5,
+        Col.Q12=>R.N2,Col.Q13=>R.N0,Col.Q14=>R.N4,Col.Q15=>R.N1,Col.Q16=>R.N4,Col.Q23=>R.N6,Col.Q24=>R.N0,
+        Col.Q25=>R.N5,Col.Q26=>R.N2,Col.Q34=>R.N5,Col.Q35=>R.N6,Col.Q36=>R.N0,Col.Q45=>R.N4,Col.Q46=>R.N6
+    }
+}
+
+fn w167(c:Col)->R {
+    match c {
+        Col.P12=>R.N3,Col.P13=>R.N1,Col.P14=>R.N0,Col.P15=>R.N1,Col.P16=>R.N2,Col.P17=>R.N3,Col.P23=>R.N4,
+        Col.P24=>R.N4,Col.P25=>R.N5,Col.P26=>R.N5,Col.P27=>R.N3,Col.P34=>R.N2,Col.P35=>R.N0,Col.P36=>R.N0,
+        Col.P37=>R.N2,Col.P45=>R.N3,Col.P46=>R.N0,Col.P47=>R.N3,Col.P56=>R.N0,Col.P57=>R.N6,Col.P67=>R.N1,
+        Col.Q12=>R.N1,Col.Q13=>R.N2,Col.Q14=>R.N1,Col.Q15=>R.N2,Col.Q16=>R.N2,Col.Q23=>R.N3,Col.Q24=>R.N0,
+        Col.Q25=>R.N2,Col.Q26=>R.N5,Col.Q34=>R.N5,Col.Q35=>R.N3,Col.Q36=>R.N0,Col.Q45=>R.N1,Col.Q46=>R.N4
+    }
+}
+
+fn w234(c:Col)->R {
+    match c {
+        Col.P12=>R.N4,Col.P13=>R.N4,Col.P14=>R.N5,Col.P15=>R.N3,Col.P16=>R.N4,Col.P17=>R.N1,Col.P23=>R.N3,
+        Col.P24=>R.N5,Col.P25=>R.N6,Col.P26=>R.N6,Col.P27=>R.N0,Col.P34=>R.N2,Col.P35=>R.N6,Col.P36=>R.N4,
+        Col.P37=>R.N2,Col.P45=>R.N2,Col.P46=>R.N2,Col.P47=>R.N3,Col.P56=>R.N4,Col.P57=>R.N1,Col.P67=>R.N2,
+        Col.Q12=>R.N6,Col.Q13=>R.N0,Col.Q14=>R.N5,Col.Q15=>R.N1,Col.Q16=>R.N2,Col.Q23=>R.N4,Col.Q24=>R.N0,
+        Col.Q25=>R.N1,Col.Q26=>R.N6,Col.Q34=>R.N1,Col.Q35=>R.N6,Col.Q36=>R.N0,Col.Q45=>R.N4,Col.Q46=>R.N0
+    }
+}
+
+fn w235(c:Col)->R {
+    match c {
+        Col.P12=>R.N1,Col.P13=>R.N5,Col.P14=>R.N2,Col.P15=>R.N5,Col.P16=>R.N1,Col.P17=>R.N1,Col.P23=>R.N0,
+        Col.P24=>R.N4,Col.P25=>R.N2,Col.P26=>R.N5,Col.P27=>R.N2,Col.P34=>R.N0,Col.P35=>R.N2,Col.P36=>R.N6,
+        Col.P37=>R.N5,Col.P45=>R.N6,Col.P46=>R.N2,Col.P47=>R.N2,Col.P56=>R.N6,Col.P57=>R.N3,Col.P67=>R.N5,
+        Col.Q12=>R.N2,Col.Q13=>R.N6,Col.Q14=>R.N2,Col.Q15=>R.N6,Col.Q16=>R.N3,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N5,Col.Q26=>R.N2,Col.Q34=>R.N6,Col.Q35=>R.N2,Col.Q36=>R.N0,Col.Q45=>R.N5,Col.Q46=>R.N2
+    }
+}
+
+fn w236(c:Col)->R {
+    match c {
+        Col.P12=>R.N4,Col.P13=>R.N4,Col.P14=>R.N5,Col.P15=>R.N6,Col.P16=>R.N1,Col.P17=>R.N3,Col.P23=>R.N1,
+        Col.P24=>R.N5,Col.P25=>R.N5,Col.P26=>R.N6,Col.P27=>R.N3,Col.P34=>R.N3,Col.P35=>R.N3,Col.P36=>R.N6,
+        Col.P37=>R.N5,Col.P45=>R.N0,Col.P46=>R.N6,Col.P47=>R.N6,Col.P56=>R.N5,Col.P57=>R.N6,Col.P67=>R.N3,
+        Col.Q12=>R.N5,Col.Q13=>R.N4,Col.Q14=>R.N0,Col.Q15=>R.N3,Col.Q16=>R.N6,Col.Q23=>R.N3,Col.Q24=>R.N0,
+        Col.Q25=>R.N5,Col.Q26=>R.N2,Col.Q34=>R.N0,Col.Q35=>R.N0,Col.Q36=>R.N0,Col.Q45=>R.N1,Col.Q46=>R.N1
+    }
+}
+
+fn w237(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N0,Col.P14=>R.N3,Col.P15=>R.N0,Col.P16=>R.N4,Col.P17=>R.N2,Col.P23=>R.N3,
+        Col.P24=>R.N2,Col.P25=>R.N4,Col.P26=>R.N3,Col.P27=>R.N4,Col.P34=>R.N0,Col.P35=>R.N3,Col.P36=>R.N4,
+        Col.P37=>R.N2,Col.P45=>R.N6,Col.P46=>R.N4,Col.P47=>R.N5,Col.P56=>R.N0,Col.P57=>R.N6,Col.P67=>R.N1,
+        Col.Q12=>R.N4,Col.Q13=>R.N6,Col.Q14=>R.N4,Col.Q15=>R.N3,Col.Q16=>R.N0,Col.Q23=>R.N6,Col.Q24=>R.N0,
+        Col.Q25=>R.N1,Col.Q26=>R.N6,Col.Q34=>R.N5,Col.Q35=>R.N5,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N3
+    }
+}
+
+fn w245(c:Col)->R {
+    match c {
+        Col.P12=>R.N1,Col.P13=>R.N5,Col.P14=>R.N5,Col.P15=>R.N5,Col.P16=>R.N1,Col.P17=>R.N3,Col.P23=>R.N4,
+        Col.P24=>R.N1,Col.P25=>R.N2,Col.P26=>R.N5,Col.P27=>R.N3,Col.P34=>R.N5,Col.P35=>R.N2,Col.P36=>R.N3,
+        Col.P37=>R.N2,Col.P45=>R.N5,Col.P46=>R.N1,Col.P47=>R.N0,Col.P56=>R.N2,Col.P57=>R.N2,Col.P67=>R.N3,
+        Col.Q12=>R.N0,Col.Q13=>R.N1,Col.Q14=>R.N6,Col.Q15=>R.N2,Col.Q16=>R.N4,Col.Q23=>R.N3,Col.Q24=>R.N0,
+        Col.Q25=>R.N4,Col.Q26=>R.N3,Col.Q34=>R.N5,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N0,Col.Q46=>R.N4
+    }
+}
+
+fn w246(c:Col)->R {
+    match c {
+        Col.P12=>R.N3,Col.P13=>R.N1,Col.P14=>R.N5,Col.P15=>R.N2,Col.P16=>R.N4,Col.P17=>R.N3,Col.P23=>R.N3,
+        Col.P24=>R.N6,Col.P25=>R.N4,Col.P26=>R.N1,Col.P27=>R.N6,Col.P34=>R.N2,Col.P35=>R.N3,Col.P36=>R.N1,
+        Col.P37=>R.N2,Col.P45=>R.N6,Col.P46=>R.N2,Col.P47=>R.N3,Col.P56=>R.N3,Col.P57=>R.N4,Col.P67=>R.N0,
+        Col.Q12=>R.N6,Col.Q13=>R.N2,Col.Q14=>R.N3,Col.Q15=>R.N6,Col.Q16=>R.N6,Col.Q23=>R.N6,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N0,Col.Q35=>R.N6,Col.Q36=>R.N0,Col.Q45=>R.N4,Col.Q46=>R.N5
+    }
+}
+
+fn w247(c:Col)->R {
+    match c {
+        Col.P12=>R.N6,Col.P13=>R.N5,Col.P14=>R.N6,Col.P15=>R.N1,Col.P16=>R.N4,Col.P17=>R.N1,Col.P23=>R.N2,
+        Col.P24=>R.N2,Col.P25=>R.N5,Col.P26=>R.N2,Col.P27=>R.N0,Col.P34=>R.N6,Col.P35=>R.N0,Col.P36=>R.N4,
+        Col.P37=>R.N1,Col.P45=>R.N5,Col.P46=>R.N4,Col.P47=>R.N0,Col.P56=>R.N3,Col.P57=>R.N2,Col.P67=>R.N2,
+        Col.Q12=>R.N0,Col.Q13=>R.N0,Col.Q14=>R.N0,Col.Q15=>R.N5,Col.Q16=>R.N1,Col.Q23=>R.N1,Col.Q24=>R.N6,
+        Col.Q25=>R.N4,Col.Q26=>R.N3,Col.Q34=>R.N1,Col.Q35=>R.N2,Col.Q36=>R.N0,Col.Q45=>R.N0,Col.Q46=>R.N6
+    }
+}
+
+fn w256(c:Col)->R {
+    match c {
+        Col.P12=>R.N5,Col.P13=>R.N3,Col.P14=>R.N0,Col.P15=>R.N2,Col.P16=>R.N1,Col.P17=>R.N1,Col.P23=>R.N4,
+        Col.P24=>R.N2,Col.P25=>R.N2,Col.P26=>R.N1,Col.P27=>R.N4,Col.P34=>R.N6,Col.P35=>R.N0,Col.P36=>R.N6,
+        Col.P37=>R.N0,Col.P45=>R.N0,Col.P46=>R.N5,Col.P47=>R.N1,Col.P56=>R.N1,Col.P57=>R.N1,Col.P67=>R.N5,
+        Col.Q12=>R.N5,Col.Q13=>R.N6,Col.Q14=>R.N5,Col.Q15=>R.N5,Col.Q16=>R.N5,Col.Q23=>R.N5,Col.Q24=>R.N0,
+        Col.Q25=>R.N2,Col.Q26=>R.N4,Col.Q34=>R.N6,Col.Q35=>R.N3,Col.Q36=>R.N0,Col.Q45=>R.N6,Col.Q46=>R.N4
+    }
+}
+
+fn w257(c:Col)->R {
+    match c {
+        Col.P12=>R.N3,Col.P13=>R.N4,Col.P14=>R.N4,Col.P15=>R.N0,Col.P16=>R.N1,Col.P17=>R.N3,Col.P23=>R.N6,
+        Col.P24=>R.N0,Col.P25=>R.N5,Col.P26=>R.N3,Col.P27=>R.N4,Col.P34=>R.N1,Col.P35=>R.N1,Col.P36=>R.N3,
+        Col.P37=>R.N3,Col.P45=>R.N2,Col.P46=>R.N6,Col.P47=>R.N3,Col.P56=>R.N3,Col.P57=>R.N1,Col.P67=>R.N3,
+        Col.Q12=>R.N5,Col.Q13=>R.N1,Col.Q14=>R.N4,Col.Q15=>R.N5,Col.Q16=>R.N5,Col.Q23=>R.N2,Col.Q24=>R.N0,
+        Col.Q25=>R.N3,Col.Q26=>R.N4,Col.Q34=>R.N5,Col.Q35=>R.N1,Col.Q36=>R.N0,Col.Q45=>R.N4,Col.Q46=>R.N5
+    }
+}
+
+fn w267(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N0,Col.P14=>R.N1,Col.P15=>R.N5,Col.P16=>R.N2,Col.P17=>R.N4,Col.P23=>R.N2,
+        Col.P24=>R.N4,Col.P25=>R.N6,Col.P26=>R.N3,Col.P27=>R.N0,Col.P34=>R.N1,Col.P35=>R.N2,Col.P36=>R.N0,
+        Col.P37=>R.N4,Col.P45=>R.N1,Col.P46=>R.N4,Col.P47=>R.N2,Col.P56=>R.N5,Col.P57=>R.N1,Col.P67=>R.N1,
+        Col.Q12=>R.N3,Col.Q13=>R.N5,Col.Q14=>R.N0,Col.Q15=>R.N2,Col.Q16=>R.N0,Col.Q23=>R.N2,Col.Q24=>R.N0,
+        Col.Q25=>R.N3,Col.Q26=>R.N4,Col.Q34=>R.N5,Col.Q35=>R.N0,Col.Q36=>R.N0,Col.Q45=>R.N5,Col.Q46=>R.N0
+    }
+}
+
+fn w345(c:Col)->R {
+    match c {
+        Col.P12=>R.N3,Col.P13=>R.N6,Col.P14=>R.N2,Col.P15=>R.N4,Col.P16=>R.N5,Col.P17=>R.N1,Col.P23=>R.N3,
+        Col.P24=>R.N2,Col.P25=>R.N1,Col.P26=>R.N1,Col.P27=>R.N2,Col.P34=>R.N5,Col.P35=>R.N0,Col.P36=>R.N5,
+        Col.P37=>R.N3,Col.P45=>R.N0,Col.P46=>R.N5,Col.P47=>R.N6,Col.P56=>R.N2,Col.P57=>R.N4,Col.P67=>R.N1,
+        Col.Q12=>R.N3,Col.Q13=>R.N1,Col.Q14=>R.N5,Col.Q15=>R.N6,Col.Q16=>R.N4,Col.Q23=>R.N5,Col.Q24=>R.N0,
+        Col.Q25=>R.N4,Col.Q26=>R.N3,Col.Q34=>R.N3,Col.Q35=>R.N0,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N5
+    }
+}
+
+fn w346(c:Col)->R {
+    match c {
+        Col.P12=>R.N4,Col.P13=>R.N0,Col.P14=>R.N4,Col.P15=>R.N3,Col.P16=>R.N1,Col.P17=>R.N1,Col.P23=>R.N1,
+        Col.P24=>R.N6,Col.P25=>R.N5,Col.P26=>R.N6,Col.P27=>R.N1,Col.P34=>R.N5,Col.P35=>R.N5,Col.P36=>R.N1,
+        Col.P37=>R.N4,Col.P45=>R.N6,Col.P46=>R.N6,Col.P47=>R.N5,Col.P56=>R.N1,Col.P57=>R.N1,Col.P67=>R.N5,
+        Col.Q12=>R.N3,Col.Q13=>R.N4,Col.Q14=>R.N4,Col.Q15=>R.N1,Col.Q16=>R.N1,Col.Q23=>R.N2,Col.Q24=>R.N0,
+        Col.Q25=>R.N5,Col.Q26=>R.N2,Col.Q34=>R.N2,Col.Q35=>R.N2,Col.Q36=>R.N0,Col.Q45=>R.N1,Col.Q46=>R.N2
+    }
+}
+
+fn w347(c:Col)->R {
+    match c {
+        Col.P12=>R.N4,Col.P13=>R.N5,Col.P14=>R.N2,Col.P15=>R.N3,Col.P16=>R.N6,Col.P17=>R.N5,Col.P23=>R.N2,
+        Col.P24=>R.N1,Col.P25=>R.N3,Col.P26=>R.N6,Col.P27=>R.N0,Col.P34=>R.N3,Col.P35=>R.N1,Col.P36=>R.N6,
+        Col.P37=>R.N4,Col.P45=>R.N4,Col.P46=>R.N0,Col.P47=>R.N6,Col.P56=>R.N0,Col.P57=>R.N4,Col.P67=>R.N3,
+        Col.Q12=>R.N1,Col.Q13=>R.N0,Col.Q14=>R.N1,Col.Q15=>R.N1,Col.Q16=>R.N4,Col.Q23=>R.N2,Col.Q24=>R.N0,
+        Col.Q25=>R.N2,Col.Q26=>R.N5,Col.Q34=>R.N0,Col.Q35=>R.N6,Col.Q36=>R.N0,Col.Q45=>R.N0,Col.Q46=>R.N2
+    }
+}
+
+fn w356(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N4,Col.P14=>R.N0,Col.P15=>R.N0,Col.P16=>R.N6,Col.P17=>R.N6,Col.P23=>R.N2,
+        Col.P24=>R.N5,Col.P25=>R.N1,Col.P26=>R.N3,Col.P27=>R.N4,Col.P34=>R.N0,Col.P35=>R.N4,Col.P36=>R.N6,
+        Col.P37=>R.N6,Col.P45=>R.N1,Col.P46=>R.N2,Col.P47=>R.N1,Col.P56=>R.N3,Col.P57=>R.N2,Col.P67=>R.N2,
+        Col.Q12=>R.N6,Col.Q13=>R.N3,Col.Q14=>R.N0,Col.Q15=>R.N3,Col.Q16=>R.N2,Col.Q23=>R.N4,Col.Q24=>R.N0,
+        Col.Q25=>R.N2,Col.Q26=>R.N5,Col.Q34=>R.N3,Col.Q35=>R.N1,Col.Q36=>R.N0,Col.Q45=>R.N5,Col.Q46=>R.N5
+    }
+}
+
+fn w357(c:Col)->R {
+    match c {
+        Col.P12=>R.N5,Col.P13=>R.N5,Col.P14=>R.N0,Col.P15=>R.N3,Col.P16=>R.N0,Col.P17=>R.N5,Col.P23=>R.N2,
+        Col.P24=>R.N2,Col.P25=>R.N5,Col.P26=>R.N4,Col.P27=>R.N1,Col.P34=>R.N6,Col.P35=>R.N2,Col.P36=>R.N1,
+        Col.P37=>R.N4,Col.P45=>R.N6,Col.P46=>R.N2,Col.P47=>R.N4,Col.P56=>R.N4,Col.P57=>R.N1,Col.P67=>R.N2,
+        Col.Q12=>R.N2,Col.Q13=>R.N0,Col.Q14=>R.N5,Col.Q15=>R.N6,Col.Q16=>R.N1,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N0,Col.Q26=>R.N0,Col.Q34=>R.N1,Col.Q35=>R.N1,Col.Q36=>R.N0,Col.Q45=>R.N5,Col.Q46=>R.N1
+    }
+}
+
+fn w367(c:Col)->R {
+    match c {
+        Col.P12=>R.N5,Col.P13=>R.N0,Col.P14=>R.N3,Col.P15=>R.N6,Col.P16=>R.N2,Col.P17=>R.N3,Col.P23=>R.N4,
+        Col.P24=>R.N6,Col.P25=>R.N0,Col.P26=>R.N4,Col.P27=>R.N4,Col.P34=>R.N3,Col.P35=>R.N1,Col.P36=>R.N4,
+        Col.P37=>R.N0,Col.P45=>R.N2,Col.P46=>R.N1,Col.P47=>R.N4,Col.P56=>R.N2,Col.P57=>R.N3,Col.P67=>R.N2,
+        Col.Q12=>R.N6,Col.Q13=>R.N1,Col.Q14=>R.N4,Col.Q15=>R.N1,Col.Q16=>R.N3,Col.Q23=>R.N5,Col.Q24=>R.N0,
+        Col.Q25=>R.N3,Col.Q26=>R.N4,Col.Q34=>R.N4,Col.Q35=>R.N5,Col.Q36=>R.N4,Col.Q45=>R.N6,Col.Q46=>R.N0
+    }
+}
+
+fn w456(c:Col)->R {
+    match c {
+        Col.P12=>R.N6,Col.P13=>R.N3,Col.P14=>R.N1,Col.P15=>R.N6,Col.P16=>R.N0,Col.P17=>R.N3,Col.P23=>R.N0,
+        Col.P24=>R.N0,Col.P25=>R.N0,Col.P26=>R.N2,Col.P27=>R.N5,Col.P34=>R.N3,Col.P35=>R.N2,Col.P36=>R.N4,
+        Col.P37=>R.N2,Col.P45=>R.N5,Col.P46=>R.N5,Col.P47=>R.N2,Col.P56=>R.N1,Col.P57=>R.N2,Col.P67=>R.N4,
+        Col.Q12=>R.N0,Col.Q13=>R.N5,Col.Q14=>R.N1,Col.Q15=>R.N5,Col.Q16=>R.N2,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N4,Col.Q26=>R.N3,Col.Q34=>R.N1,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N6,Col.Q46=>R.N4
+    }
+}
+
+fn w457(c:Col)->R {
+    match c {
+        Col.P12=>R.N2,Col.P13=>R.N6,Col.P14=>R.N1,Col.P15=>R.N4,Col.P16=>R.N1,Col.P17=>R.N6,Col.P23=>R.N0,
+        Col.P24=>R.N4,Col.P25=>R.N4,Col.P26=>R.N3,Col.P27=>R.N0,Col.P34=>R.N0,Col.P35=>R.N0,Col.P36=>R.N3,
+        Col.P37=>R.N4,Col.P45=>R.N5,Col.P46=>R.N6,Col.P47=>R.N3,Col.P56=>R.N4,Col.P57=>R.N3,Col.P67=>R.N0,
+        Col.Q12=>R.N4,Col.Q13=>R.N3,Col.Q14=>R.N4,Col.Q15=>R.N4,Col.Q16=>R.N1,Col.Q23=>R.N6,Col.Q24=>R.N0,
+        Col.Q25=>R.N3,Col.Q26=>R.N4,Col.Q34=>R.N0,Col.Q35=>R.N0,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N2
+    }
+}
+
+fn w467(c:Col)->R {
+    match c {
+        Col.P12=>R.N0,Col.P13=>R.N6,Col.P14=>R.N1,Col.P15=>R.N6,Col.P16=>R.N3,Col.P17=>R.N3,Col.P23=>R.N0,
+        Col.P24=>R.N6,Col.P25=>R.N2,Col.P26=>R.N0,Col.P27=>R.N0,Col.P34=>R.N6,Col.P35=>R.N1,Col.P36=>R.N5,
+        Col.P37=>R.N0,Col.P45=>R.N4,Col.P46=>R.N1,Col.P47=>R.N1,Col.P56=>R.N1,Col.P57=>R.N5,Col.P67=>R.N1,
+        Col.Q12=>R.N5,Col.Q13=>R.N3,Col.Q14=>R.N2,Col.Q15=>R.N0,Col.Q16=>R.N4,Col.Q23=>R.N0,Col.Q24=>R.N0,
+        Col.Q25=>R.N1,Col.Q26=>R.N6,Col.Q34=>R.N4,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N2,Col.Q46=>R.N1
+    }
+}
+
+fn w567(c:Col)->R {
+    match c {
+        Col.P12=>R.N4,Col.P13=>R.N6,Col.P14=>R.N1,Col.P15=>R.N0,Col.P16=>R.N1,Col.P17=>R.N4,Col.P23=>R.N1,
+        Col.P24=>R.N2,Col.P25=>R.N6,Col.P26=>R.N1,Col.P27=>R.N5,Col.P34=>R.N6,Col.P35=>R.N4,Col.P36=>R.N4,
+        Col.P37=>R.N6,Col.P45=>R.N0,Col.P46=>R.N3,Col.P47=>R.N2,Col.P56=>R.N6,Col.P57=>R.N3,Col.P67=>R.N2,
+        Col.Q12=>R.N3,Col.Q13=>R.N3,Col.Q14=>R.N0,Col.Q15=>R.N0,Col.Q16=>R.N0,Col.Q23=>R.N4,Col.Q24=>R.N0,
+        Col.Q25=>R.N1,Col.Q26=>R.N6,Col.Q34=>R.N6,Col.Q35=>R.N4,Col.Q36=>R.N0,Col.Q45=>R.N1,Col.Q46=>R.N0
+    }
+}
+
+fn minor_P12(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P12=>true,_=>false };
+    let v123 = add6(R.N0,w123(c));
+    let v124 = add3(v123,w124(c));
+    let v125 = add1(v124,w125(c));
+    let v126 = add4(v125,w126(c));
+    let v127 = add2(v126,w127(c));
+    accept(diagonal,v127)
+}
+
+fn minor_P13(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P13=>true,_=>false };
+    let v123 = add6(R.N0,w123(c));
+    let v134 = add2(v123,w134(c));
+    let v136 = add3(v134,w136(c));
+    let v137 = add1(v136,w137(c));
+    accept(diagonal,v137)
+}
+
+fn minor_P14(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P14=>true,_=>false };
+    let v124 = add3(R.N0,w124(c));
+    let v134 = add2(v124,w134(c));
+    let v145 = add4(v134,w145(c));
+    let v147 = add5(v145,w147(c));
+    accept(diagonal,v147)
+}
+
+fn minor_P15(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P15=>true,_=>false };
+    let v125 = add1(R.N0,w125(c));
+    let v145 = add4(v125,w145(c));
+    let v156 = add5(v145,w156(c));
+    let v157 = add3(v156,w157(c));
+    accept(diagonal,v157)
+}
+
+fn minor_P16(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P16=>true,_=>false };
+    let v126 = add4(R.N0,w126(c));
+    let v136 = add3(v126,w136(c));
+    let v156 = add5(v136,w156(c));
+    let v167 = add6(v156,w167(c));
+    accept(diagonal,v167)
+}
+
+fn minor_P17(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P17=>true,_=>false };
+    let v127 = add2(R.N0,w127(c));
+    let v137 = add1(v127,w137(c));
+    let v147 = add5(v137,w147(c));
+    let v157 = add3(v147,w157(c));
+    let v167 = add6(v157,w167(c));
+    accept(diagonal,v167)
+}
+
+fn minor_P23(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P23=>true,_=>false };
+    let v123 = add6(R.N0,w123(c));
+    let v234 = add4(v123,w234(c));
+    let v235 = add2(v234,w235(c));
+    let v236 = add5(v235,w236(c));
+    let v237 = add3(v236,w237(c));
+    accept(diagonal,v237)
+}
+
+fn minor_P24(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P24=>true,_=>false };
+    let v124 = add3(R.N0,w124(c));
+    let v234 = add4(v124,w234(c));
+    let v245 = add6(v234,w245(c));
+    let v246 = add2(v245,w246(c));
+    accept(diagonal,v246)
+}
+
+fn minor_P25(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P25=>true,_=>false };
+    let v125 = add1(R.N0,w125(c));
+    let v235 = add2(v125,w235(c));
+    let v245 = add6(v235,w245(c));
+    let v257 = add5(v245,w257(c));
+    accept(diagonal,v257)
+}
+
+fn minor_P26(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P26=>true,_=>false };
+    let v126 = add4(R.N0,w126(c));
+    let v236 = add5(v126,w236(c));
+    let v246 = add2(v236,w246(c));
+    let v267 = add1(v246,w267(c));
+    accept(diagonal,v267)
+}
+
+fn minor_P27(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P27=>true,_=>false };
+    let v127 = add2(R.N0,w127(c));
+    let v237 = add3(v127,w237(c));
+    let v257 = add5(v237,w257(c));
+    let v267 = add1(v257,w267(c));
+    accept(diagonal,v267)
+}
+
+fn minor_P34(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P34=>true,_=>false };
+    let v134 = add2(R.N0,w134(c));
+    let v234 = add4(v134,w234(c));
+    let v345 = add5(v234,w345(c));
+    let v346 = add1(v345,w346(c));
+    let v347 = add6(v346,w347(c));
+    accept(diagonal,v347)
+}
+
+fn minor_P35(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P35=>true,_=>false };
+    let v235 = add2(R.N0,w235(c));
+    let v345 = add5(v235,w345(c));
+    let v356 = add6(v345,w356(c));
+    let v357 = add4(v356,w357(c));
+    accept(diagonal,v357)
+}
+
+fn minor_P36(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P36=>true,_=>false };
+    let v136 = add3(R.N0,w136(c));
+    let v236 = add5(v136,w236(c));
+    let v346 = add1(v236,w346(c));
+    let v356 = add6(v346,w356(c));
+    accept(diagonal,v356)
+}
+
+fn minor_P37(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P37=>true,_=>false };
+    let v137 = add1(R.N0,w137(c));
+    let v237 = add3(v137,w237(c));
+    let v347 = add6(v237,w347(c));
+    let v357 = add4(v347,w357(c));
+    accept(diagonal,v357)
+}
+
+fn minor_P45(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P45=>true,_=>false };
+    let v145 = add4(R.N0,w145(c));
+    let v245 = add6(v145,w245(c));
+    let v345 = add5(v245,w345(c));
+    let v456 = add3(v345,w456(c));
+    let v457 = add1(v456,w457(c));
+    accept(diagonal,v457)
+}
+
+fn minor_P46(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P46=>true,_=>false };
+    let v246 = add2(R.N0,w246(c));
+    let v346 = add1(v246,w346(c));
+    let v456 = add3(v346,w456(c));
+    let v467 = add4(v456,w467(c));
+    accept(diagonal,v467)
+}
+
+fn minor_P47(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P47=>true,_=>false };
+    let v147 = add5(R.N0,w147(c));
+    let v347 = add6(v147,w347(c));
+    let v457 = add1(v347,w457(c));
+    let v467 = add4(v457,w467(c));
+    accept(diagonal,v467)
+}
+
+fn minor_P56(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P56=>true,_=>false };
+    let v156 = add5(R.N0,w156(c));
+    let v356 = add6(v156,w356(c));
+    let v456 = add3(v356,w456(c));
+    let v567 = add2(v456,w567(c));
+    accept(diagonal,v567)
+}
+
+fn minor_P57(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P57=>true,_=>false };
+    let v157 = add3(R.N0,w157(c));
+    let v257 = add5(v157,w257(c));
+    let v357 = add4(v257,w357(c));
+    let v457 = add1(v357,w457(c));
+    let v567 = add2(v457,w567(c));
+    accept(diagonal,v567)
+}
+
+fn minor_P67(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.P67=>true,_=>false };
+    let v167 = add6(R.N0,w167(c));
+    let v267 = add1(v167,w267(c));
+    let v467 = add4(v267,w467(c));
+    let v567 = add2(v467,w567(c));
+    accept(diagonal,v567)
+}
+
+fn minor_Q12(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q12=>true,_=>false };
+    let v123 = add6(R.N0,w123(c));
+    let v125 = add1(v123,w125(c));
+    let v126 = add2(v125,w126(c));
+    let v127 = add3(v126,w127(c));
+    accept(diagonal,v127)
+}
+
+fn minor_Q13(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q13=>true,_=>false };
+    let v123 = add6(R.N0,w123(c));
+    let v134 = add1(v123,w134(c));
+    let v135 = add2(v134,w135(c));
+    let v136 = add3(v135,w136(c));
+    let v137 = add4(v136,w137(c));
+    accept(diagonal,v137)
+}
+
+fn minor_Q14(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q14=>true,_=>false };
+    let v134 = add1(R.N0,w134(c));
+    let v145 = add3(v134,w145(c));
+    let v146 = add4(v145,w146(c));
+    let v147 = add5(v146,w147(c));
+    accept(diagonal,v147)
+}
+
+fn minor_Q15(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q15=>true,_=>false };
+    let v125 = add1(R.N0,w125(c));
+    let v135 = add2(v125,w135(c));
+    let v145 = add3(v135,w145(c));
+    let v156 = add5(v145,w156(c));
+    let v157 = add6(v156,w157(c));
+    accept(diagonal,v157)
+}
+
+fn minor_Q16(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q16=>true,_=>false };
+    let v126 = add2(R.N0,w126(c));
+    let v136 = add3(v126,w136(c));
+    let v146 = add4(v136,w146(c));
+    let v156 = add5(v146,w156(c));
+    accept(diagonal,v156)
+}
+
+fn minor_Q23(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q23=>true,_=>false };
+    let v123 = add6(R.N0,w123(c));
+    let v234 = add2(v123,w234(c));
+    let v235 = add3(v234,w235(c));
+    let v236 = add4(v235,w236(c));
+    let v237 = add5(v236,w237(c));
+    accept(diagonal,v237)
+}
+
+fn minor_Q24(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q24=>true,_=>false };
+    let v234 = add2(R.N0,w234(c));
+    let v245 = add4(v234,w245(c));
+    let v246 = add5(v245,w246(c));
+    let v247 = add6(v246,w247(c));
+    accept(diagonal,v247)
+}
+
+fn minor_Q25(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q25=>true,_=>false };
+    let v125 = add1(R.N0,w125(c));
+    let v235 = add3(v125,w235(c));
+    let v245 = add4(v235,w245(c));
+    let v256 = add6(v245,w256(c));
+    accept(diagonal,v256)
+}
+
+fn minor_Q26(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q26=>true,_=>false };
+    let v126 = add2(R.N0,w126(c));
+    let v236 = add4(v126,w236(c));
+    let v246 = add5(v236,w246(c));
+    let v256 = add6(v246,w256(c));
+    let v267 = add1(v256,w267(c));
+    accept(diagonal,v267)
+}
+
+fn minor_Q34(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q34=>true,_=>false };
+    let v134 = add1(R.N0,w134(c));
+    let v234 = add2(v134,w234(c));
+    let v345 = add5(v234,w345(c));
+    let v346 = add6(v345,w346(c));
+    accept(diagonal,v346)
+}
+
+fn minor_Q35(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q35=>true,_=>false };
+    let v135 = add2(R.N0,w135(c));
+    let v235 = add3(v135,w235(c));
+    let v345 = add5(v235,w345(c));
+    let v357 = add1(v345,w357(c));
+    accept(diagonal,v357)
+}
+
+fn minor_Q36(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q36=>true,_=>false };
+    let v136 = add3(R.N0,w136(c));
+    let v236 = add4(v136,w236(c));
+    let v346 = add6(v236,w346(c));
+    let v367 = add2(v346,w367(c));
+    accept(diagonal,v367)
+}
+
+fn minor_Q45(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q45=>true,_=>false };
+    let v145 = add3(R.N0,w145(c));
+    let v245 = add4(v145,w245(c));
+    let v345 = add5(v245,w345(c));
+    let v456 = add1(v345,w456(c));
+    let v457 = add2(v456,w457(c));
+    accept(diagonal,v457)
+}
+
+fn minor_Q46(c:Col)->Bool
+    ensures result
+{
+    let diagonal = match c { Col.Q46=>true,_=>false };
+    let v146 = add4(R.N0,w146(c));
+    let v246 = add5(v146,w246(c));
+    let v346 = add6(v246,w346(c));
+    let v456 = add1(v346,w456(c));
+    let v467 = add3(v456,w467(c));
+    accept(diagonal,v467)
+}

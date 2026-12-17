@@ -106,4 +106,4 @@ $$
 
 [Автономное управление](./autonomous-inquiry#boundary) позволяет продолжать исследование. [Критерий преобладания](./inquiry-and-reproduction#criterion) связывает обнаруженные различия с числом потомков. Для этого нужно отдельно задать контакт, при котором команда приводит к появлению наследующей её копии, и проверить сроки такого контакта.
 
-[Как проверить](../../reference/falsifiability#inquiry-selection) · [Доказательства и контрольные примеры](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#selection-and-inquiry)
+[Как проверить](../../reference/falsifiability#inquiry-selection) · [Доказательства и контрольные примеры](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#selection-and-inquiry)

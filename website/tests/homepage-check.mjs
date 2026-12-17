@@ -34,6 +34,20 @@ try {
   for (const locale of ['en', 'ru']) {
     const docs = base + (locale === 'ru' ? '/ru/docs/' : '/docs/');
     const tab = await browser.newPage();
+    for (const slug of ['intro', 'proofs/gap/fano-channel#two-inputs']) {
+      const response = await tab.goto(docs + slug, {waitUntil: 'domcontentloaded'});
+      assert.equal(response.status(), 200, docs + slug);
+      const article = tab.locator('article').first();
+      await article.locator('h1').first().waitFor();
+      assert.doesNotMatch(await article.innerText(), /website\/research\//);
+      assert.equal(await article.locator('a[href*="website/research/"]').count(), 0);
+      if (slug === 'intro') {
+        assert(await article.locator('a[href$="/docs/core/foundations/operational-processes"]').count());
+      } else {
+        assert.equal(await article.locator('#two-inputs').count(), 1);
+        assert.equal(await article.locator('a[href$="/verification/operational-reconstruction/network/TripleIdentification.lean"]').count(), 1);
+      }
+    }
     const paths = {
       ...moves,
       '': moves['measurement-protocol'],

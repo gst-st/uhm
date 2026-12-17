@@ -146,4 +146,4 @@ $$
 
 [P] A persistent distinction can now be traced to a specific transfer law, and indefinite capacity to a closed resource balance. The strict interface permits erasure, a stationary diagonal and exhaustion. A claim about the first physical occurrence would still have to explain why the relevant activation is realized by the source, why its resources recur, and why a further execution takes place. Assuming an endless sequence of requests would put that conclusion in the premises.
 
-[Discriminating experiments](../../reference/falsifiability#retention) · [Proofs and checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#retention)
+[Discriminating experiments](../../reference/falsifiability#retention) · [Proofs and checks](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#retention)

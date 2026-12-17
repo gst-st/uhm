@@ -175,4 +175,4 @@ $$
 
 Различие между законом среды и воспроизводимой в ней организацией важно в [консервативной логике](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/fredkin_toffoli82.pdf) и [теории самовоспроизводящихся автоматов](https://fab.cba.mit.edu/classes/MAS.865/topics/self_replication/Langton.pdf). Здесь наблюдаемая величина — полное действие на сообщениях после отделения. Для универсального конструктора нужна более сильная проверка.
 
-[Опыт и условия опровержения](../../reference/falsifiability#loom) · [Формальные доказательства и независимые проверки](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#origin-of-the-copier)
+[Опыт и условия опровержения](../../reference/falsifiability#loom) · [Формальные доказательства и независимые проверки](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#origin-of-the-copier)

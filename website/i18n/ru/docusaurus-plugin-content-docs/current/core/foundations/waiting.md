@@ -124,4 +124,4 @@ $$
 
 [Откуда берётся сама запись?](./retention#transfer) Проверим, какие различия переживают перенос и на сколько исполнений хватит ресурса.
 
-[Проверяемые опыты](../../reference/falsifiability#waiting) · [Доказательства и проверки](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#waiting)
+[Проверяемые опыты](../../reference/falsifiability#waiting) · [Доказательства и проверки](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#waiting)

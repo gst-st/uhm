@@ -109,4 +109,4 @@ $
 
 [Что исключает вечное ожидание?](./waiting#deadline) Если полное состояние меняется, а прибор молчит, срок первого сигнала зависит от скрытых возвратов и высоты цепочки.
 
-[Проверяемые различия](../../reference/falsifiability#first-event) · [Доказательства и область проверки](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#first-event)
+[Проверяемые различия](../../reference/falsifiability#first-event) · [Доказательства и область проверки](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#first-event)

@@ -167,4 +167,4 @@ $$
 
 Постановка о подготовке связана с [синхронизацией конечных автоматов](https://doi.org/10.4213/rm10005e), а требование выхода из произвольной фазы — с [самостабилизацией Дейкстры](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD426.html). Здесь отдельно проверяются закон относительного различия, возврат исследуемой части, повторное чтение записи и последствия ошибочных команд.
 
-[Проверяемый опыт](../../reference/falsifiability#autonomy) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#autonomous-inquiry)
+[Проверяемый опыт](../../reference/falsifiability#autonomy) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#autonomous-inquiry)

@@ -28,7 +28,7 @@ $$
 2. После каждой команды есть продолжение, возвращающее начальное показание и следующее приращение любой одиночной пробы.
 3. Достижима подготовка, из которой никакое продолжение уже не уменьшает показание.
 
-[Т] Целые разности тогда сохраняются точно. При смене масштаба из наименьшей положительной разности получилась бы ещё меньшая при движении вперёд или назад. Отсюда следует закон для двух концов слова. Вместе с восстановлением и нижней гранью он даёт симметрию и аддитивность по обоим аргументам для $F(x,y)=q(xy)-q(x)-q(y)$. Стирающие продолжения реализуют минусы, а $Q(w)=F(w,w)\ge 0$. Отрицательный квадратичный член при повторах увёл бы показания ниже любой границы. Аддитивность устраняет $p$ из $Q_p$. Доказательства охватывают [сравнение](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/SourceExchange.lean), [спуск](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/SourceDescent.lean) и [отклик на слова](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/WordResponse.lean).
+[Т] Целые разности тогда сохраняются точно. При смене масштаба из наименьшей положительной разности получилась бы ещё меньшая при движении вперёд или назад. Отсюда следует закон для двух концов слова. Вместе с восстановлением и нижней гранью он даёт симметрию и аддитивность по обоим аргументам для $F(x,y)=q(xy)-q(x)-q(y)$. Стирающие продолжения реализуют минусы, а $Q(w)=F(w,w)\ge 0$. Отрицательный квадратичный член при повторах увёл бы показания ниже любой границы. Аддитивность устраняет $p$ из $Q_p$. Доказательства охватывают [сравнение](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SourceExchange.lean), [спуск](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SourceDescent.lean) и [отклик на слова](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/WordResponse.lean).
 
 ## Как знаки входят в динамику {#replay}
 
@@ -101,4 +101,4 @@ $$
 
 [Т] При действии законов на всех длинах ненулевой отклик на повтор исключает фиксированную верхнюю границу показаний. Дополнительный последовательный опыт должен быть физически доступен. Обычные испытания Белла сами по себе его не обеспечивают. Граница относится к точным таблицам, допускающим такое расширение. Для статистических погрешностей нужна отдельная модель выборки. Открыт вопрос о том, какие физические взаимодействия реализуют это расширение и остальные закономерности квантовой теории.
 
-[Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#correlations-and-replay)
+[Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#correlations-and-replay)

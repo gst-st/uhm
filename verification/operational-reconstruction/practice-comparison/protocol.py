@@ -27,7 +27,7 @@ def digest(path):
 def version(study):
     base = [HERE / f for f in ('README.md', 'protocol.py', 'score.py', 'capacity_score.py')]
     base.extend(HERE.parent / 'network' / f for f in PROOFS)
-    return {'design': study, 'version': 1, 'source_sha256': {p.name: digest(p) for p in base}}
+    return {'design': study, 'version': 2, 'source_sha256': {p.name: digest(p) for p in base}}
 
 
 def tag(secret, *parts):

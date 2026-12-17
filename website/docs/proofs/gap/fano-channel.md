@@ -443,30 +443,54 @@ At $n=7$, $k=3$, $a=b>0$, adding the triple channel multiplies the metric trace 
 
 ### How many preparations determine the triples? {#two-inputs}
 
-**Theorem [T].** For arbitrary normalized nonnegative weights on the 35 labelled triples, two freely chosen preparations suffice and one cannot suffice. Requiring one of the two to be uniform makes recovery impossible in general. From any given positive preparation, two further single-coordinate perturbations suffice.
+**Theorem [T].** Two freely chosen preparations are necessary and sufficient to recover all 35 labelled triple weights. If the first is uniform, the minimum rises to **three**, even when the second is chosen after seeing the first measurement.
 
-Assume exact population covariances, known $b>0$, fixed weights, and the block component isolated (subtract any known atomic contribution). Covariance rows sum to zero. Expanding the off-diagonal entries gives the linear measurements
+Assume strictly positive normalized preparations, fixed nonnegative weights with unit sum through each site, known rate $b>0$ and exact population covariance of the block component. Subtract any known atomic contribution first. The result concerns the information in this covariance alone.
+
+**From jumps to data.** The mean posterior equals the initial population. Expanding the centered products gives, for $i\ne j$,
 
 $$
 M_{ij}(p)=1+\frac{K_{ij}}{bp_i p_j}
 =\sum_{B\supseteq\{i,j\}}\frac{w_B}{s_B(p)}.
 $$
 
+The diagonal carries no extra information. For any array $z$, summing its pair sums over the partners of a site counts every incident triple twice. This recovers the diagonal of the uncentered second moment by taking $z_B=w_B/s_B(p)$.
+
 **What a prior assumption buys.** If the detector is known to use a labelled Fano plane with weight $1/3$ on each line, every pair belongs to just one triple. Then $p_l=1/(3M_{ij})-p_i-p_j$ determines its third label from a single preparation with distinct populations. This conclusion relies on the restriction to that model class.
 
-**Free choice.** One input gives 21 equations. Even with seven normalization equations there is a nonzero kernel direction, and a small perturbation of $w_B=1/15$ in either direction remains admissible. For two inputs take $28p=(1,2,3,4,5,6,7)$ and $28q=(1,3,2,6,4,7,5)$. Stack all rows for $p$ and the pairs among the first six labels except $(5,6)$ for $q$. Multiply column $B$ by $28s_B(p)s_B(q)$. In lexicographic order the resulting integer determinant is $-280882082409623964352512000$. Thus the weights are unique. The same minor is nonzero on an open dense set, since clearing denominators gives a nonzero polynomial.
-
-**A blind preparation.** Let $u$ be uniform and first suppose the components of $p$ are distinct. Set
+**An exact decoder.** Take $28p=(1,2,3,4,5,6,7)$ and $28q=(1,3,2,6,4,7,5)$. Form $y$ from all 21 rows at $p$, then the 14 rows at $q$ among the first six labels excluding $(5,6)$, in lexicographic order. Set $c_B=28s_B(p)s_B(q)$. Multiplying each measurement column by $c_B$ produces an integer matrix $A$. Its nonzero entries in the two groups are $28s_B(q)$ and $28s_B(p)$ respectively. An integer matrix $L$ satisfies
 
 $$
-\lambda_i=\frac1{\prod_{j\ne i}(p_i-p_j)},\qquad
-z_B=\prod_{i\in B}\lambda_i\prod_{i<j,\ i,j\in B}(p_i-p_j)^2,\qquad
-\delta w_B=s_B(p)z_B .
+LA=23922434764800\,I,\qquad w_B=\frac{c_B(Ly)_B}{23922434764800}.
 $$
 
-For any pair $i,j$, both $\sum_{k\ne i,j}z_{ijk}$ and $\sum_{k\ne i,j}p_kz_{ijk}$ vanish. Indeed the leading coefficient in Lagrange interpolation gives $\sum_k\lambda_k f(p_k)=0$ for degree at most five. Use $(x-p_i)^2(x-p_j)^2$ and its product with $x$. Hence $\delta w$ is invisible at $p$ and at $u$, where the denominators are constant. Its pair sums vanish, so summing over partners and dividing by two also preserves each normalization. When coordinates coincide, all maximal minors of the stacked system including normalization still vanish by continuity. A small two-sided perturbation about the positive cover again yields distinct admissible models.
+The kernel checks all 1,225 entries of the first identity. This suffices for recovery, including covers with zero weights. The same minor is generically invertible since the cleared determinant is a polynomial nonzero at this pair of inputs.
 
-**Controlled recovery.** Probe $p'=(1-t)p+t e_l$, $0<t<1$. For $l\notin\{i,j\}$ the blocks missing $l$ cancel. For $B=\{i,j,l\}$ this leaves
+**The uniform obstruction.** Write $u_i=1/7$. Fix any second input $p$. Let $V$ be the Vandermonde product in increasing label order and $\epsilon_B$ the sign of listing the triple before its complement, each sorted. Put
+
+$$
+z_B=-\epsilon_B V(p_B)V(p_{B^c}),\qquad
+V(p_S)=\prod_{i<j,\ i,j\in S}(p_j-p_i).
+$$
+
+Hold a pair fixed and vary its third coordinate. The triple factor has degree at most two in that coordinate, or three after multiplication by the triple mass. The five complementary minors, with alternating signs, annihilate every cubic by expansion of a determinant with a repeated row. Hence
+
+$$
+\sum_{B\supseteq\{i,j\}}z_B=0,\qquad
+\sum_{B\supseteq\{i,j\}}s_B(p)z_B=0 .
+$$
+
+**Coincident coordinates.** The displayed vector can vanish. Evaluate it on $p(t)=p+t(a-p)$ with $a=(0,1,2,0,1,2,3)$. This is an auxiliary polynomial calculation. No experiment uses $a$. Each component has degree at most nine and the first equals $-24$ at $t=1$. Remove the largest common power of $t$ from the components. Both identities persist after cancellation, including at zero by polynomial identity. Evaluation at zero gives a nonzero vector satisfying both equations for the original preparation.
+
+Set $d_B=s_B(p)z_B$ using this nonzero vector. The first equation makes the change invisible at $p$, the second at $u$, where masses are constant. Double counting gives zero change in every site sum. For $m>\max(0,\max_B d_B)$ the two covers
+
+$$
+w_B=1/15,\qquad v_B=(m-d_B)/(15m)
+$$
+
+are distinct, strictly positive and indistinguishable at both inputs. This also rules out every single input. For an adaptive rule, feed it the uniform covariance of the fixed central cover, then construct the rival for the input it chooses. Both covers induce the same choice and the same second response.
+
+**Controlled recovery.** From any positive input use $p'=(1-t)p+t e_l$, $0<t<1$. For a pair excluding $l$, all terms except $B=\{i,j,l\}$ cancel in the difference. Thus
 
 $$
 z_B^*=\frac{w_B}{s_B(p)}
@@ -474,9 +498,9 @@ z_B^*=\frac{w_B}{s_B(p)}
 \big[M_{ij}(p)-(1-t)M_{ij}(p')\big].
 $$
 
-Use two distinct axes. Subtract all recovered terms from the base table. Among the five remaining labels index a triple by its omitted pair. The residual table is $h=Az^*$ where $A$ is disjointness of pairs. A pair has three disjoint neighbours. Two distinct pairs have one common neighbour if they meet and none otherwise. Thus $A^2+A=2I+J$ for the all-ones matrix $J$ and $JA=3J$. Consequently $6z^*=3(Ah+h)-Jh$. Multiplication by the known masses recovers all weights. This proves identifiability with exact data. With noise, small $t$ magnifies errors. Report the smallest singular value on the normalization kernel and test an unused preparation.
+Repeat on a different axis. Subtract the identified terms from the original table. On the remaining five labels each triple omits a unique pair. Its weight divided by mass is the residual total minus the two omitted site sums plus their pair sum. The site sums are half the incident pair sums, and the total is one third of the sum over all pairs. This gives the third-input upper bound for the uniform start. With noise, small $t$ amplifies error. Check conditioning on the normalization kernel and reserve an unused input for validation.
 
-[Lean](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/ObservedNoise.lean) verifies the five-label inverse after clearing denominators. [Exact arithmetic](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/check_observed_noise.py) checks the determinant, indistinguishable positive covers and all 30 labelled Fano planes. For a different instrument measuring dephasing rates, see [Fano tomography](/docs/applied/coherence-cybernetics/fano-fingerprint).
+[Lean theorem and exact minima](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIdentification.lean) · [Covariance decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDecoder.lean) · [Coincident inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleBlindPolynomial.lean) · [Two controlled changes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleTilts.lean). [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIdentifiability.vr) checks the logical implications and [finite certificates](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_contracts.py) for the inverse modulo seven, orientations and alternating moments. The [exact arithmetic checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_observed_noise.py) also cover all 30 labelled Fano planes. For an instrument measuring dephasing rates see [Fano tomography](/docs/applied/coherence-cybernetics/fano-fingerprint).
 
 ## 11. $S_7$-Equivariance and Uniform Contraction [T] {#s7-эквивариантность}
 

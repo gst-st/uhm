@@ -121,4 +121,4 @@ $$
 
 [P] For the dial, a contact reports one slot at circular distance one or two from home. The two left steps are one and two ticks, the right steps five and one. This counterexample was located by finite search. Neither the upper bound nor its sharpness uses the search. The [experimental protocol](../../reference/falsifiability#routing) gives short ways to reject the hypotheses. It remains open which interactions realize the required switch and sampling law.
 
-[Proofs, implementations and independent checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#route-switching)
+[Proofs, implementations and independent checks](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#route-switching)

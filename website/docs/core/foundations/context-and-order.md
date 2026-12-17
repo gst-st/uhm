@@ -96,4 +96,4 @@ Every ordered pair of commands was tested on five finite tables. The short test 
 
 In the fourth case two fixed interpretations of the extra switch agreed on 16 single trials. Of 256 ordered pairs, 24 distinguished them. In the fifth case the interaction occurs inside the source even though step preservation fails globally.
 
-These results give a [discriminating experiment](../../reference/falsifiability#paired-calibration) and [machine-checked criteria](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#context-and-order). The shared three-dimensional geometry concerns distinguishable histories of the specified instrument. The Actica axioms alone do not select such a physical source.
+These results give a [discriminating experiment](../../reference/falsifiability#paired-calibration) and [machine-checked criteria](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#context-and-order). The shared three-dimensional geometry concerns distinguishable histories of the specified instrument. The Actica axioms alone do not select such a physical source.

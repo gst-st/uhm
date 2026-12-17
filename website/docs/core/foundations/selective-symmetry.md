@@ -96,4 +96,4 @@ $$
 
 [P] These tests concern accessible distinctions and the actions they support. Identifying a report with subjective experience, selecting a particular physical source and explaining why an available action occurs remain separate questions.
 
-[Experimental protocol](../../reference/falsifiability#selection) · [Proofs in Lean and Verum](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#selective-symmetry)
+[Experimental protocol](../../reference/falsifiability#selection) · [Proofs in Lean and Verum](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#selective-symmetry)

@@ -4,8 +4,8 @@ from pathlib import Path
 import os
 import re
 
-SITE=Path(__file__).resolve().parents[3]
-PAGES=('core/foundations/selective-symmetry', 'consciousness/overview',
+SITE=Path(__file__).resolve().parents[3]/'website'
+PAGES=('proofs/gap/fano-channel', 'core/foundations/selective-symmetry', 'consciousness/overview',
        'applied/coherence-cybernetics/axiomatics', 'applied/coherence-cybernetics/introduction', 'applied/coherence-cybernetics/sensorimotor',
        'applied/coherence-cybernetics/model-theory', 'consciousness/foundations/phenomenal-distinction','networks/reference-comparison','proofs/physics/physics-correspondence','core/foundations/operational-processes','physics/overview','networks/three-node-transport','geometry/response-metric','reference/network-results',
        'consciousness/empirical/practice-and-report','networks/cycle-observations','geometry/network-scales','geometry/common-limit',
@@ -52,6 +52,12 @@ def main():
         pair=[]
         for locale,docs in [('',SITE/'docs'),('ru',SITE/'i18n/ru/docusaurus-plugin-content-docs/current')]:
             src=(docs/(name+'.md')).read_text()
+            if name == 'proofs/gap/fano-channel':
+                # The paired theorem has a stable anchor inside two longer chapters.
+                marker = '{#two-inputs}'
+                if src.count(marker) != 1:
+                    raise ValueError(f'{locale}/{name}: missing or duplicate theorem')
+                src = marker + src.split(marker)[1].split('\n## ')[0]
             spec=scope(src)
             pair.append(spec)
             build=Path(os.environ.get('UHM_BUILD_DIR', SITE/'build'))/locale/'docs'

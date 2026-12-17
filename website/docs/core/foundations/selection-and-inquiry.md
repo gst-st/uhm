@@ -106,4 +106,4 @@ The second hypothesis is strong edge fairness. Two fair runs can enter different
 
 [Autonomous control](./autonomous-inquiry#boundary) can sustain inquiry. The [criterion for predominance](./inquiry-and-reproduction#criterion) connects new distinctions to the number of descendants. It requires a contact that turns an action into a copy inheriting the response rule, and a check of the contact deadlines.
 
-[Experimental test](../../reference/falsifiability#inquiry-selection) · [Proofs and controls](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#selection-and-inquiry)
+[Experimental test](../../reference/falsifiability#inquiry-selection) · [Proofs and controls](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#selection-and-inquiry)

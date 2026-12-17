@@ -108,4 +108,4 @@ $$
 
 У источника с покоем и двумя командами сброса результат определяет последний сброс. Датчик сообщает, выполнен ли сброс в 1. Покой и сброс в 0 неразличимы при любых обычных командах и самоприменениях. Но как действия на входе «сброс в 1» они дают разные ответы. Такая таблица реализована в источнике, удовлетворяющем всем 13 условиям Актики, с инъективным представлением и однородностью. Здесь невозможно отменить сброс общей последующей командой.
 
-[Протокол проверки](../../reference/falsifiability#feedback) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#feedback-and-identification)
+[Протокол проверки](../../reference/falsifiability#feedback) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#feedback-and-identification)

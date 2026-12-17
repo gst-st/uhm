@@ -204,7 +204,7 @@ $$
 \Gamma_{AB} \in \mathcal D(\mathcal H_A \otimes \mathcal H_B), \qquad \Gamma_{AB} \notin \operatorname{conv}\{\rho_A \otimes \rho_B\},
 $$
 
-с редуцированными состояниями $\Gamma_A = \mathrm{Tr}_B(\Gamma_{AB})$ и $\Gamma_B = \mathrm{Tr}_A(\Gamma_{AB})$ ([составные системы](../dynamics/composite-systems)). Только несепарабельные составные состояния при локальной томографии могут нарушать неравенства Белла (см. также верифицированный 3-узловой билокальный свидетель в `website/research/operational-reconstruction/verify_foundational_bounds.py`).
+с редуцированными состояниями $\Gamma_A = \mathrm{Tr}_B(\Gamma_{AB})$ и $\Gamma_B = \mathrm{Tr}_A(\Gamma_{AB})$ ([составные системы](../dynamics/composite-systems)). Только несепарабельные составные состояния при локальной томографии могут нарушать неравенства Белла (см. также верифицированный 3-узловой билокальный свидетель в [воспроизводимом расчёте](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/verify_foundational_bounds.py)).
 
 ## Связь с физикой
 

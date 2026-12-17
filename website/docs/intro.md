@@ -12,7 +12,7 @@ description: A mathematical research programme on state dynamics, physical measu
 
 UHM is a mathematical research programme on organization, state dynamics and consciousness. It proposes a seven-role numerical model together with a psychophysical interpretation. Its verified constructions, chosen definitions and unverified physical bridges have different statuses; the [mathematical kernel](/docs/reference/mathematical-kernel) and [premise ledger](/docs/reference/premises) make these distinctions explicit.
 
-Start with the [operational construction of states and composition](/docs/core/foundations/operational-processes) (and its verified codebase under `website/research/operational-reconstruction/`) as the honest operational entry point prior to quantum modelling.
+Start with [states and composition](/docs/core/foundations/operational-processes). Which experiments can tell two preparations apart? What follows from connecting devices before we choose a quantum model?
 
 ## What is mathematically specified
 

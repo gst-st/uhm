@@ -97,4 +97,4 @@ $$
 | $Q_8\times C_2$ | 16 | 12 | 4 | 18 | 0/96 |
 | $Q_{16}$ | 16 | 10 | 2 | 10 | 48/144 |
 
-Последняя строка показывает, почему одной выбранной пары недостаточно. Эти таблицы реализуемы в моделях всех 13 аксиом Актики. Аксиомы допускают разные режимы памяти. Выбор режима в физической системе требует [отдельного опыта](../../reference/falsifiability#order-memory). [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#order-and-memory).
+Последняя строка показывает, почему одной выбранной пары недостаточно. Эти таблицы реализуемы в моделях всех 13 аксиом Актики. Аксиомы допускают разные режимы памяти. Выбор режима в физической системе требует [отдельного опыта](../../reference/falsifiability#order-memory). [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#order-and-memory).

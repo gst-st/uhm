@@ -139,4 +139,4 @@ $$
 
 Актика допускает оба исхода. Закон контакта, доступные места, наследование и сроки выступают наблюдаемыми предпосылками. Общие ограниченные ресурсы, мутации, внешние подсказки и шум датчиков требуют новой проверки. Из действующих механизмов выведена разница в воспроизводстве. [Копирование и возобновление](./copying-and-renewal#program) выводит передачу конечной программы и возврат носителей из обратимых локальных шагов. Происхождение самих связей и первых пригодных приготовлений остаётся открытым.
 
-[Вмешательства и условия опровержения](../../reference/falsifiability#offspring) · [Доказательства и контрольные примеры](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#inquiry-and-reproduction)
+[Вмешательства и условия опровержения](../../reference/falsifiability#offspring) · [Доказательства и контрольные примеры](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#inquiry-and-reproduction)

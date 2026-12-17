@@ -13,7 +13,7 @@ The Russian 1:1 companion specification lives in [`../architecture-ru/`](../arch
 
 1. **Canonical Singer cyclic Fano plane $\mathrm{PG}(2,2)$** on `(A, S, D, L, E, U, O) = (1..7)` (0-indexed `0..6`):
    - Seven lines: `{A,S,L}`, `{S,D,E}`, `{D,L,U}`, `{L,E,O}`, `{E,U,A}`, `{U,O,S}`, `{O,A,D}`.
-   - Uniqueness at $N=7$ across all prime powers $q \ge 2$ via binary incidence-code fusion (`FoundationalBounds.pg2_5_refutes_N31_hamming_fusion`, `FoundationalBounds.pg2EvenHammingUniqueSeven`, verified in `website/research/operational-reconstruction/verify_foundational_bounds.py`).
+   - Uniqueness at $N=7$ across all prime powers $q \ge 2$ via binary incidence-code fusion (`FoundationalBounds.pg2_5_refutes_N31_hamming_fusion`, `FoundationalBounds.pg2EvenHammingUniqueSeven`, verified in `verification/operational-reconstruction/verify_foundational_bounds.py`).
 2. **Binary coding duality over $\mathbb{F}_2$:**
    - The $7 \times 7$ Fano incidence matrix $M$ ($\operatorname{rank}_{\mathbb{F}_2}(M)=4$, rows = weight-3 lines) generates the Hamming $[7,4,3]$ code.
    - The $3 \times 7$ parity-check matrix $H$ ($\operatorname{rank}_{\mathbb{F}_2}(H)=3$, rows = three independent weight-4 line complements spanning the dual simplex code $[7,3,4]$) satisfies $H M^T \equiv 0 \pmod 2$ and uniquely maps all 7 single-sector faults to distinct nonzero 3-bit syndromes.

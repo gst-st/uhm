@@ -1,0 +1,24 @@
+// W is the ambient parameter space. A(w) restricts the recovery law to
+// admissible covers. No inverse property on arbitrary table pairs is used.
+public theorem triple_identifiable(
+    W:Type,X:Type,Y:Type,A:fn(W)->Type,f:fn(W)->X,g:fn(W)->Y,
+    recover:fn(X,Y)->W,
+    exact_on:fn<w:meta W>(A(w))->Path<W>(w,recover(f(w),g(w))),
+    u:W,v:W,hu:A(u),hv:A(v),first:Path<X>(f(u),f(v)),second:Path<Y>(g(u),g(v))):
+    u==v
+proof by rewrite(exact_on(u,hu)); rewrite(exact_on(v,hv));
+    rewrite(first); rewrite(second); reflexivity;
+
+// c is the first table of the central cover u. Pick the second preparation
+// from this table, even adaptively. A rival v in the same fibre which also
+// agrees at that preparation defeats any exact reconstruction of both.
+// Taking f constant gives the corresponding one-preparation obstruction.
+public theorem triple_adaptive_obstruction(
+    W:Type,X:Type,Y:Type,P:Type,A:fn(W)->Type,
+    f:fn(W)->X,g:fn(P,W)->Y,choose:fn(X)->P,recover:fn(X,Y)->W,
+    law:fn<w:meta W>(A(w))->Path<W>(w,recover(f(w),g(choose(f(w)),w))),
+    c:X,u:W,v:W,hu:A(u),hv:A(v),center:Path<X>(f(u),c),rival:Path<X>(f(v),c),
+    blind:Path<Y>(g(choose(c),u),g(choose(c),v))):
+    u==v
+proof by rewrite(law(u,hu)); rewrite(law(v,hv));
+    rewrite(center); rewrite(rival); rewrite(blind); reflexivity;

@@ -109,4 +109,4 @@ Indeed, equal readings remain equal, so undos transfer. If $F_q(x,y)=0$, appendi
 
 [T] Under the three local conditions, live clocks on the original tags and positive totals in all four settings, one full window per setting gives the [bound](./routing-and-replay#bound) $S^2\le8$ even for unequal window sizes. The source axioms alone leave the menu, control and clock undetermined.
 
-[Experimental protocol](../../reference/falsifiability#sampling) · [Proofs and scope](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#source-and-sampling)
+[Experimental protocol](../../reference/falsifiability#sampling) · [Proofs and scope](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#source-and-sampling)

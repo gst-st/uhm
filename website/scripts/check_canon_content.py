@@ -10,6 +10,10 @@ import sys
 
 SITE = Path(__file__).resolve().parents[1]
 ROOTS = (SITE/'docs', SITE/'i18n/ru/docusaurus-plugin-content-docs/current')
+RETIRED = re.compile(r'website/research(?:/|\b)|/docs/(?:applied/)?research(?:[/#?)\s]|$)')
+PROOF = re.compile(
+    r'https://github\.com/gst-st/uhm/(blob|tree)/main/'
+    r'(verification/operational-reconstruction(?:/[^\s)#?]*)?)')
 EDITION = re.compile(
     r'<summary>\s*(?:historical (?:calculations|model)|archived (?:model|calculation)|'
     r'исторические (?:расч[её]ты|выкладки)|архивн(?:ая модель|ые расч[её]ты))'
@@ -18,6 +22,7 @@ EDITION = re.compile(
     r'|\b(?:an earlier version of this|в ранних версиях корпуса)\b', re.I)
 errors = []
 pages = 0
+proofs = set()
 for root in ROOTS:
     for path in sorted(root.rglob('*')):
         if path.suffix not in ('.md', '.mdx'):
@@ -26,6 +31,13 @@ for root in ROOTS:
         for n, line in enumerate(path.read_text().splitlines(), 1):
             if EDITION.search(line):
                 errors.append(f'{path.relative_to(SITE)}:{n}: edition history belongs in Git')
+            if RETIRED.search(line):
+                errors.append(f'{path.relative_to(SITE)}:{n}: retired research path')
+            for kind, relative in PROOF.findall(line):
+                target = SITE.parent / relative
+                if not (target.is_file() if kind == 'blob' else target.is_dir()):
+                    errors.append(f'{path.relative_to(SITE)}:{n}: missing {kind} {relative}')
+                proofs.add(relative)
 if errors:
     sys.exit('\n'.join(errors))
-print(f'{pages} canon pages: no explicit archive panels or edition-log headings')
+print(f'{pages} canon pages: no edition logs or retired paths, {len(proofs)} proof targets checked')

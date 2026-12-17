@@ -229,7 +229,7 @@ Fix the commands, channel, starting preparation, admissible writes and their pri
 2. A single nonzero third difference rejects the exact pair law. Until the source conditions are established, a short-table exponent remains a hypothesis. For noisy data set an error model in advance. Arbitrary rounding of small diagonal entries changes the conclusion.
 3. For the link with the greatest distance per tick, retain two preparations differing at one input. Test the proposed bound at new network sizes. To test arrival at the front repeat the experiment with and without common intermediate writes.
 
-In the [computational control](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/DimensionSweep.lean) the instrument saw scalar responses only for words of length at most two. For 625 pairs of integer grid displacements an independent determinant and search through four steps gave one point, 128 lines and 496 planes. Another 63 instruments matched short calibration and departed on the first step past their respective marks. These are constructed examples.
+In the [computational control](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/DimensionSweep.lean) the instrument saw scalar responses only for words of length at most two. For 625 pairs of integer grid displacements an independent determinant and search through four steps gave one point, 128 lines and 496 planes. Another 63 instruments matched short calibration and departed on the first step past their respective marks. These are constructed examples.
 
 ## Testing composition {#composition-test}
 
@@ -240,7 +240,7 @@ Before recording observations, freeze the [commands, undo sequences, settings an
 3. Use independent probes for unit ratios. On the remaining overlaps check cycle closure, agreement of zeros and squared lengths of paired programs. Even if all singles agree, one differing pair rules out a shared geometry in those units.
 4. Fix a response threshold in advance. For the probes meeting it, measure their mutual corrections separately, including repetitions. Check the [bound](../core/foundations/composition-and-geometry#spread). Of 1,512 signed lists of three or four probes on three axes, 48 attain equality. These are exactly the permutations of three distinct axes with arbitrary signs.
 
-In the [computational control](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/CompositionSweep.lean), the predictor uses 21 records for four commands. All 5,440 words of lengths three to six are checked separately. A unit change and a linear drift preserve agreement on distances. Reflecting one of two inputs preserves individual squares but changes 3,344 distances between the two parts of a word. These are constructed systems. Noisy measurements require independent error bounds. Finite agreement cannot certify the law on every continuation.
+In the [computational control](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/CompositionSweep.lean), the predictor uses 21 records for four commands. All 5,440 words of lengths three to six are checked separately. A unit change and a linear drift preserve agreement on distances. Reflecting one of two inputs preserves individual squares but changes 3,344 distances between the two parts of a word. These are constructed systems. Noisy measurements require independent error bounds. Finite agreement cannot certify the law on every continuation.
 
 ## Reversal test {#inverse-test}
 

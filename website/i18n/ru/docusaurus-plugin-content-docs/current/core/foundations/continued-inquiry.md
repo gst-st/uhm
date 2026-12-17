@@ -136,4 +136,4 @@ $$
 
 [Т] Тот же протокол на этой ячейке воспроизводит исходный отчёт и сохраняет записанный класс. Здесь явно нужны подготовленная память и управление двумя компонентами. [Подготовка памяти и управление](./autonomous-inquiry) выводятся для определённых связей в самом источнике. Выбор этих связей требует отдельного обоснования.
 
-[Протокол проверки](../../reference/falsifiability#inquiry) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#continued-inquiry)
+[Протокол проверки](../../reference/falsifiability#inquiry) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#continued-inquiry)

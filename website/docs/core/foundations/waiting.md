@@ -124,4 +124,4 @@ $$
 
 [Where does the record come from?](./retention#transfer) The next test asks which distinctions survive a transfer and whether the supply lasts.
 
-[Experiments](../../reference/falsifiability#waiting) · [Proofs and checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#waiting)
+[Experiments](../../reference/falsifiability#waiting) · [Proofs and checks](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#waiting)

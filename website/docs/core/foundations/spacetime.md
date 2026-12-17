@@ -204,7 +204,7 @@ $$
 \Gamma_{AB} \in \mathcal D(\mathcal H_A \otimes \mathcal H_B), \qquad \Gamma_{AB} \notin \operatorname{conv}\{\rho_A \otimes \rho_B\},
 $$
 
-with reduced states $\Gamma_A = \mathrm{Tr}_B(\Gamma_{AB})$ and $\Gamma_B = \mathrm{Tr}_A(\Gamma_{AB})$ ([composite systems](../dynamics/composite-systems)). Only non-separable composite states under local tomography can violate Bell inequalities (see also the verified 3-node bilocal witness in `website/research/operational-reconstruction/verify_foundational_bounds.py`).
+with reduced states $\Gamma_A = \mathrm{Tr}_B(\Gamma_{AB})$ and $\Gamma_B = \mathrm{Tr}_A(\Gamma_{AB})$ ([composite systems](../dynamics/composite-systems)). Only non-separable composite states under local tomography can violate Bell inequalities (see also the verified 3-node bilocal witness in [the reproducible calculation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/verify_foundational_bounds.py)).
 
 ## Relation to physics
 

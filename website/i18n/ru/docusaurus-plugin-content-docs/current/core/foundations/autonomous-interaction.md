@@ -132,4 +132,4 @@ $$
 
 [Может ли источник остаться неподвижным?](./first-event) Действие может различать всё новые состояния при повторной пробе и сохранять собственное имя при самоприменении.
 
-[Независимые проверки](../../reference/falsifiability#activation) · [Доказательства и границы верификации](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#autonomous-motion)
+[Независимые проверки](../../reference/falsifiability#activation) · [Доказательства и границы верификации](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#autonomous-motion)

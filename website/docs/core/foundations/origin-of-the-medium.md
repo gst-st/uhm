@@ -159,10 +159,10 @@ The fraction $B_n/16^n$ is at most $6/4^n$. This becomes a frequency prediction 
 
 In the finite control the table has 32 states and eight commands. Five single flips supply the probes. The remaining commands are the four-site contact, the rotation and a passive three-cycle. The search recovers a three-command tick and a one-command rotation. Replaying them on all inputs checks the effect independently of the search. This is a reconstruction test on a deliberately constructed table.
 
-The [Actica realization](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/ActicaMedium.lean) evaluates the probes and program letters through the same action source. All thirteen conditions and action injectivity hold. Replacing the executive responses by identity keeps those conditions and the same designated probe geometry, yet destroys every exchange between distinct positions.
+The [Actica realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMedium.lean) evaluates the probes and program letters through the same action source. All thirteen conditions and action injectivity hold. Replacing the executive responses by identity keeps those conditions and the same designated probe geometry, yet destroys every exchange between distinct positions.
 
 The dynamics can determine an operational medium once a sector, a probe convention and a reference are specified. It can make a blank available again without an incoming stream of blank boards. These facts do not force the existence of a nontrivial sector, the choice of this local law or a clock that executes the word. The five-site cycle frees capacity by retaining one copy. It does not increase the number of physical carriers.
 
 [When does the source run a program on its own?](./autonomous-interaction#cycle) The decisive link is between a prepared state and the address it supplies for the next action.
 
-[Experiments and rejection criteria](../../reference/falsifiability#medium) · [Proofs and independent checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#origin-of-the-medium)
+[Experiments and rejection criteria](../../reference/falsifiability#medium) · [Proofs and independent checks](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#origin-of-the-medium)

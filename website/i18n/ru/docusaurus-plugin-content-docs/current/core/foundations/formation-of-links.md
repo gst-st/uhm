@@ -147,4 +147,4 @@ $$
 
 [Истории повторов](./origin-of-choice#order) позволяют получить роли и порядок проб из динамики. [Требование к памяти](./origin-of-choice#loss) определяет, какие связи допустимы.
 
-[Различающий опыт](../../reference/falsifiability#assembly) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#formation-of-links)
+[Различающий опыт](../../reference/falsifiability#assembly) · [Доказательства и воспроизведение](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#formation-of-links)

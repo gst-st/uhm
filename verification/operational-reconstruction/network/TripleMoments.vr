@@ -1,0 +1,142 @@
+// Columns of the five-row alternant have powers (m,0,1,2,3).
+// Pick the unordered pair of sites carrying the repeated power m,
+// then a bijection of the remaining three sites to the other powers.
+// Each case compares the two possible orders of the repeated sites.
+type Site is A | B | C | D | E;
+type Duo is AB | AC | AD | AE | BC | BD | BE | CD | CE | DE;
+type Tail is RST | RTS | SRT | STR | TRS | TSR;
+
+fn greater(x:Site,y:Site)->Bool {
+    match x {
+        Site.A=>false,
+        Site.B=>match y { Site.A=>true,_=>false },
+        Site.C=>match y { Site.A=>true,Site.B=>true,_=>false },
+        Site.D=>match y { Site.A=>true,Site.B=>true,Site.C=>true,_=>false },
+        Site.E=>match y { Site.A=>true,Site.B=>true,Site.C=>true,Site.D=>true,_=>false }
+    }
+}
+
+fn odd(a:Site,b:Site,c:Site,d:Site,e:Site)->Bool {
+    let v0 = greater(a,b);
+    let v1 = v0 != greater(a,c);
+    let v2 = v1 != greater(a,d);
+    let v3 = v2 != greater(a,e);
+    let v4 = v3 != greater(b,c);
+    let v5 = v4 != greater(b,d);
+    let v6 = v5 != greater(b,e);
+    let v7 = v6 != greater(c,d);
+    let v8 = v7 != greater(c,e);
+    let v9 = v8 != greater(d,e);
+    v9
+}
+
+fn low(p:Duo)->Site {
+    match p {
+        Duo.AB=>Site.A,Duo.AC=>Site.A,Duo.AD=>Site.A,Duo.AE=>Site.A,Duo.BC=>Site.B,
+        Duo.BD=>Site.B,Duo.BE=>Site.B,Duo.CD=>Site.C,Duo.CE=>Site.C,Duo.DE=>Site.D
+    }
+}
+
+fn high(p:Duo)->Site {
+    match p {
+        Duo.AB=>Site.B,Duo.AC=>Site.C,Duo.AD=>Site.D,Duo.AE=>Site.E,Duo.BC=>Site.C,
+        Duo.BD=>Site.D,Duo.BE=>Site.E,Duo.CD=>Site.D,Duo.CE=>Site.E,Duo.DE=>Site.E
+    }
+}
+
+fn one(p:Duo)->Site {
+    match p {
+        Duo.AB=>Site.C,Duo.AC=>Site.B,Duo.AD=>Site.B,Duo.AE=>Site.B,Duo.BC=>Site.A,
+        Duo.BD=>Site.A,Duo.BE=>Site.A,Duo.CD=>Site.A,Duo.CE=>Site.A,Duo.DE=>Site.A
+    }
+}
+
+fn two(p:Duo)->Site {
+    match p {
+        Duo.AB=>Site.D,Duo.AC=>Site.D,Duo.AD=>Site.C,Duo.AE=>Site.C,Duo.BC=>Site.D,
+        Duo.BD=>Site.C,Duo.BE=>Site.C,Duo.CD=>Site.B,Duo.CE=>Site.B,Duo.DE=>Site.B
+    }
+}
+
+fn three(p:Duo)->Site {
+    match p {
+        Duo.AB=>Site.E,Duo.AC=>Site.E,Duo.AD=>Site.E,Duo.AE=>Site.D,Duo.BC=>Site.E,
+        Duo.BD=>Site.E,Duo.BE=>Site.D,Duo.CD=>Site.E,Duo.CE=>Site.D,Duo.DE=>Site.C
+    }
+}
+
+fn first(order:Tail,r:Site,s:Site,t:Site)->Site {
+    match order { Tail.RST=>r,Tail.RTS=>r,Tail.SRT=>s,Tail.STR=>s,Tail.TRS=>t,Tail.TSR=>t }
+}
+
+fn second(order:Tail,r:Site,s:Site,t:Site)->Site {
+    match order { Tail.RST=>s,Tail.RTS=>t,Tail.SRT=>r,Tail.STR=>t,Tail.TRS=>r,Tail.TSR=>s }
+}
+
+fn third(order:Tail,r:Site,s:Site,t:Site)->Site {
+    match order { Tail.RST=>t,Tail.RTS=>s,Tail.SRT=>t,Tail.STR=>r,Tail.TRS=>s,Tail.TSR=>r }
+}
+
+fn moment_0(p:Duo,order:Tail)->Bool
+    ensures result
+{
+    let x = low(p);
+    let y = high(p);
+    let a = one(p);
+    let b = two(p);
+    let c = three(p);
+    let r = first(order,a,b,c);
+    let s = second(order,a,b,c);
+    let t = third(order,a,b,c);
+    let forward = odd(x,y,r,s,t);
+    let reverse = odd(y,x,r,s,t);
+    forward != reverse
+}
+
+fn moment_1(p:Duo,order:Tail)->Bool
+    ensures result
+{
+    let x = low(p);
+    let y = high(p);
+    let a = one(p);
+    let b = two(p);
+    let c = three(p);
+    let r = first(order,a,b,c);
+    let s = second(order,a,b,c);
+    let t = third(order,a,b,c);
+    let forward = odd(x,r,y,s,t);
+    let reverse = odd(y,r,x,s,t);
+    forward != reverse
+}
+
+fn moment_2(p:Duo,order:Tail)->Bool
+    ensures result
+{
+    let x = low(p);
+    let y = high(p);
+    let a = one(p);
+    let b = two(p);
+    let c = three(p);
+    let r = first(order,a,b,c);
+    let s = second(order,a,b,c);
+    let t = third(order,a,b,c);
+    let forward = odd(x,r,s,y,t);
+    let reverse = odd(y,r,s,x,t);
+    forward != reverse
+}
+
+fn moment_3(p:Duo,order:Tail)->Bool
+    ensures result
+{
+    let x = low(p);
+    let y = high(p);
+    let a = one(p);
+    let b = two(p);
+    let c = three(p);
+    let r = first(order,a,b,c);
+    let s = second(order,a,b,c);
+    let t = third(order,a,b,c);
+    let forward = odd(x,r,s,t,y);
+    let reverse = odd(y,r,s,t,x);
+    forward != reverse
+}

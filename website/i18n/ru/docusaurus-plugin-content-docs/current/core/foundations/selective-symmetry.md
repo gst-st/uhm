@@ -96,4 +96,4 @@ $$
 
 [П] Проверки касаются доступных различий и возможных на их основе действий. Отождествление отчёта с переживанием, выбор конкретного физического источника и объяснение того, почему доступное действие совершается, остаются самостоятельными вопросами.
 
-[Протокол опыта](../../reference/falsifiability#selection) · [Доказательства в Lean и Verum](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#selective-symmetry)
+[Протокол опыта](../../reference/falsifiability#selection) · [Доказательства в Lean и Verum](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#selective-symmetry)
