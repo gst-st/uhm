@@ -249,6 +249,34 @@ $$
 
 The first four powers in this basis give signature $(2,2)$. When the third moment vanishes the fifth direction is in the radical after a change of basis. For an arithmetic progression the certificate exhibits a perturbation with cubic gain. This concerns conditioning near a singular pair. It does not establish where the maximum lies.
 
+**A blind pair can look well separated.** In fact every positive $q$ with distinct entries admits blind partners arbitrarily close to uniform, even if the points lie on a strictly convex graph. Use unnormalized $p_i=1+\varepsilon q_i^2+c\varepsilon^3q_i^5$. With the normalization of $H$ above the pure fourth-order coefficient is $\sum_i q_i$, and $H_{25}=-21/4$. Dividing the alternating determinant by the same constant and Vandermonde gives
+
+$$
+\varepsilon^4\left(\sum_i q_i-\frac{21}{2}c\right)+O_q(\varepsilon^5),
+\qquad 0\le c\le\sum_i q_i.
+$$
+
+The two endpoints have opposite signs for all sufficiently small positive $\varepsilon$. By continuity some intermediate $c$ makes the pair blind. Throughout the interval both orderings are fixed and no three points are collinear. A search that keeps only one representative per ordering can miss such a zero.
+
+**Four exact losses on a single curve.** For $i=1,\dots,7$ take $q_i=i/28$ and $p_i=(a+3i^2)/(7a+420)$ with $a\ge-3$. The finite blind parameters are exactly
+
+$$
+a\in\{28,34,52,322\}.
+$$
+
+At each of these settings both preparations are strictly positive, all seven ratios are different, and precisely one direction in the weights is lost. The gain returns linearly with $|a-a_*|$. [Lean checks explicit witnesses](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleParabola.lean) for all four zeros, including node balance, both normalized responses and nonvanishing of the direction.
+
+Only fourteen determinant columns depend on $a$, each affinely before normalization. Up to a nonzero factor the determinant is the product of the four linear factors and
+
+$$
+\begin{aligned}
+T(a)={}&3a^6-610a^5+56651a^4-3007368a^3\\
+ &+92001364a^2-1480240160a+9851950080.
+\end{aligned}
+$$
+
+[Exact elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_parabola.py) verifies the identity at the fifteen integers from $0$ to $14$ and checks ranks at the roots. [Lean proves](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleParabolaFactor.lean) the interpolation implication and $T(a)>0$ over the entire real line by a positive constant plus three weighted squares. The determinant samples and degree bound are external inputs. At $a=-3$ only one site is dark. On $\ker N$ the node identity below recovers every missing pair equation from the bright pairs, so the determinant test still applies.
+
 **Two nearly dark sites.** Let $x\ge y$ be the two smallest populations of either preparation $p$. Then $\gamma^2\le(569/1280)(x+y)^2$, regardless of the other preparation $q$. To see why, take the kernel of the pair-versus-triple incidence matrix and multiply each component by its triple mass at $q$. These at least fourteen independent directions annihilate $A(q)$ and belong to $\ker N$ by the vanishing pair sums. Setting the ten bright rows of $A(p)$ to zero leaves a subspace of dimension at least four.
 
 Write $R_{ij}=(A(p)z)_{ij}/(p_i p_j)$. Each incident triple contributes its weight once to $\sum_{j\ne i}(p_j+p_i/2)R_{ij}=0$. At a bright site of mass $h$ the remaining two outputs are multiples of $h(R_{ix}-R_{iy})$ with absolute multipliers summing to at most $(x+y)/2$. The [projection and coefficient calculations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) bound the sum of squared norms of these five difference rows on $\ker N$ by 14 and the squared norm of the last row by $81(x+y)^2/1440$. Average over four orthonormal directions and both settings to get the bound.

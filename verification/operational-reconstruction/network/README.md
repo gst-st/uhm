@@ -767,6 +767,16 @@ or a fixed cost per switch changes the design problem.
   and the kernel argument for perturbations of the uniform input. The
   determinant of the transverse quadratic form factors through the
   variance and third central moment of the other preparation.
+* [Parabolic path](triple_parabola.py). With q proportional to i and
+  p proportional to a+3i² on the seven labels, the only finite blind
+  parameters for a ≥ −3 are 28, 34, 52 and 322. Each loses one direction.
+  [Lean witnesses](TripleParabola.lean) verify both normalized shots
+  and the actual common kernel without invoking a determinant.
+  [Interpolation](TripleParabolaFactor.lean) uses the degree bound and
+  fifteen values of the normalized polynomial as inputs. It proves the
+  sextic factor strictly positive by a weighted sum of squares plus a
+  positive constant. The independent integer replay checks all fifteen
+  determinants, the four ranks and positivity by interval transformations.
 * [Interval replay](checks/TripleReplay.lean) recomputes the full
   [integer calculation](TripleEnclosure.lean) from [dyadic input](TripleWitness.lean)
   and checks every output against the [record](TripleRecord.lean).
@@ -842,6 +852,7 @@ python3 -B triple_pair_rounding.py
 python3 -B triple_pair_explore.py --limit 2636
 python3 -B triple_pair_explore.py --limit 2636 --pressure
 python3 -B triple_pair_challenge.py
+python3 -B triple_parabola.py
 python3 -B -m unittest discover -p 'test_triple*.py'
 python3 -B -m unittest test_reference_trial
 python3 -B experiment.py
