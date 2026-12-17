@@ -9,8 +9,8 @@ namespace UHM.Triples.Exposure
 open Lean.Grind AddCommGroup
 
 def apart (i j : Fin 21) : Bool :=
-  (pair i).1 != (pair j).1 && (pair i).2 != (pair j).1 &&
-  (pair i).1 != (pair j).2 && (pair i).2 != (pair j).2
+  !((pair i).1.val == (pair j).1.val || (pair i).2.val == (pair j).1.val ||
+    (pair i).1.val == (pair j).2.val || (pair i).2.val == (pair j).2.val)
 
 def matching (i j k : Fin 21) : Bool :=
   apart i j && apart i k && apart j k
