@@ -59,6 +59,92 @@
     ],
     "source_sha256": "5c61b616cf6cabdef27383bd541b510f99b0d91698b2e7eab7e4d955762ced25"
   },
+  "external_python_selection_law": {
+    "states": 3,
+    "action": {
+      "tables": 19683,
+      "pairs": 118098,
+      "refusal_invariant": 26766,
+      "equivariant": 19980,
+      "in_scope": 1536,
+      "in_scope_equivariant": 528,
+      "failures_without_support": 1404,
+      "failures_without_successor_transport": 93
+    },
+    "stabilizers": [
+      {
+        "group": [
+          "012"
+        ],
+        "invariant_relations": 512,
+        "selectable": 343,
+        "selections": 1728
+      },
+      {
+        "group": [
+          "012",
+          "210"
+        ],
+        "invariant_relations": 32,
+        "selectable": 14,
+        "selections": 24
+      },
+      {
+        "group": [
+          "012",
+          "120",
+          "201"
+        ],
+        "invariant_relations": 8,
+        "selectable": 7,
+        "selections": 12
+      },
+      {
+        "group": [
+          "012",
+          "102"
+        ],
+        "invariant_relations": 32,
+        "selectable": 14,
+        "selections": 24
+      },
+      {
+        "group": [
+          "012",
+          "021"
+        ],
+        "invariant_relations": 32,
+        "selectable": 14,
+        "selections": 24
+      },
+      {
+        "group": [
+          "012",
+          "021",
+          "102",
+          "120",
+          "201",
+          "210"
+        ],
+        "invariant_relations": 4,
+        "selectable": 2,
+        "selections": 2
+      }
+    ],
+    "panel": [
+      {
+        "destructive": false,
+        "realizable": 16,
+        "parity": true
+      },
+      {
+        "destructive": true,
+        "realizable": 6,
+        "parity": false
+      }
+    ],
+    "source_sha256": "8232e772c27a5cc32802d754911cd74df8a0954ad6bcd7a6034136cd3f57bd2f"
+  },
   "declarations": [
     {
       "name": "bell_quadratic",
@@ -3659,6 +3745,96 @@
       "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
       "statement_sha256": "1c48b6d35efda53444aa415971f48f389e6540f9671e9c72454061cdb66cc1c2",
       "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "selection_recover",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9c6794be18d4b9d1ff9db6cb08f314b93e3f9326e61a359db9df322ae732eb35",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "923c7f755b6dca2447f89db849646dfb42b21b09a9008c5b83b2dfcebda3112b",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "selection_trace",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9c6794be18d4b9d1ff9db6cb08f314b93e3f9326e61a359db9df322ae732eb35",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "4e2c9f90a32fc829ee497c7ee6b08f6b1901fffb5566bb8c7ec9d0a919d193ca",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "selection_refusal",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9c6794be18d4b9d1ff9db6cb08f314b93e3f9326e61a359db9df322ae732eb35",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "e3d93856a91f3a3f3a771765caf60a0a9eed879acb2e88daeb0f039aa9cf65c0",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "selection_production",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9c6794be18d4b9d1ff9db6cb08f314b93e3f9326e61a359db9df322ae732eb35",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "ac14578c3f2ea7fa8a40be69c189efbf99391b6dd761a62a429dbbc7d494116c",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "selection_fixed",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9c6794be18d4b9d1ff9db6cb08f314b93e3f9326e61a359db9df322ae732eb35",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "74343b96d3d3ab064553abb6022872511e407797d2db8797438404df691bf947",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "selection_paths",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9c6794be18d4b9d1ff9db6cb08f314b93e3f9326e61a359db9df322ae732eb35",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "b4d45b65ef787476507c4f97b74a1b30040d2c2ab971f6442c7a5bf133121274",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "selection_fibre",
+      "profile": "finite",
+      "cases": 162,
+      "source_sha256": "7724c740fc19b2a1db35675e74092f6ce61db5ac85e6d1378f4833e00e4b39b5",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "abe8035f28a388ba1642cf11ff8e1eabb77dba91233500c2c891272334f863a9",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "selection_routes",
+      "profile": "finite",
+      "cases": 324,
+      "source_sha256": "7724c740fc19b2a1db35675e74092f6ce61db5ac85e6d1378f4833e00e4b39b5",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "31c10fba5179d8e6633f887c30278e9c478886f0d25721484e34e8c6994e0b3d",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "selection_panel",
+      "profile": "finite",
+      "cases": 16,
+      "source_sha256": "7724c740fc19b2a1db35675e74092f6ce61db5ac85e6d1378f4833e00e4b39b5",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "72b53556181b20be2dcfcf2436bd554582970ef907135f5ca5cd76aaa9ec15bb",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "selection_parity",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "7724c740fc19b2a1db35675e74092f6ce61db5ac85e6d1378f4833e00e4b39b5",
+      "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+      "statement_sha256": "1e8e5a44d3d043c92d6b20d183426c90bb5869b96129def577851ad9ebe97462",
+      "mutation_rejected": "type_mismatch"
     }
   ]
 }

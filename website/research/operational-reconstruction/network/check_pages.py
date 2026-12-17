@@ -1,10 +1,13 @@
 """Compare new EN/RU proof links, equation tokens and anchors against both published HTML trees."""
 from html.parser import HTMLParser
 from pathlib import Path
+import os
 import re
 
 SITE=Path(__file__).resolve().parents[3]
-PAGES=('consciousness/foundations/phenomenal-distinction','networks/reference-comparison','proofs/physics/physics-correspondence','core/foundations/operational-processes','physics/overview','networks/three-node-transport','geometry/response-metric','reference/network-results',
+PAGES=('core/foundations/selective-symmetry', 'consciousness/overview',
+       'applied/coherence-cybernetics/axiomatics', 'applied/coherence-cybernetics/introduction', 'applied/coherence-cybernetics/sensorimotor',
+       'applied/coherence-cybernetics/model-theory', 'consciousness/foundations/phenomenal-distinction','networks/reference-comparison','proofs/physics/physics-correspondence','core/foundations/operational-processes','physics/overview','networks/three-node-transport','geometry/response-metric','reference/network-results',
        'consciousness/empirical/practice-and-report','networks/cycle-observations','geometry/network-scales','geometry/common-limit',
        'consciousness/empirical/breath-observers','consciousness/empirical/practice-models')
 
@@ -29,12 +32,20 @@ class Page(HTMLParser):
             self.active.append(text)
 
 def scope(text):
-    # Only the one translated prose quantifier is allowed inside these equations.
-    text=text.replace(r'\text{для каждого }',r'\text{for every }')
+    # Compare all math and status labels. Only translate complete prose
+    # labels in TeX and the corpus's paired status codes inside backticks.
+    for ru,en in [('для каждого ', 'for every '), ('репер', 'frame'),
+                  ('часовое расширение', 'clock extension'), ('закон наблюдения', 'observation law')]:
+        text=text.replace(r'\text{'+ru+'}',r'\text{'+en+'}')
+    def code(match):
+        value=match[1]
+        for ru,en in [('О','D'), ('Т','T'), ('П','P'), ('И','I'), ('Г','H')]:
+            value=value.replace('['+ru+']','['+en+']')
+        return value
     return (re.findall(r'\{#([^}]+)\}',text),
             re.findall(r'\]\(([^)]+)\)',text),
             re.findall(r'\$\$(.+?)\$\$|(?<!\$)\$([^\n$]+)\$(?!\$)',text,re.S),
-            re.findall(r'`([^\n`]+)`',text))
+            [code(m) for m in re.finditer(r'`([^\n`]+)`',text)])
 
 def main():
     for name in PAGES:
@@ -43,7 +54,7 @@ def main():
             src=(docs/(name+'.md')).read_text()
             spec=scope(src)
             pair.append(spec)
-            build=SITE/'build'/locale/'docs'
+            build=Path(os.environ.get('UHM_BUILD_DIR', SITE/'build'))/locale/'docs'
             html=build/(name+'.html')
             if not html.is_file():
                 html=build/name/'index.html'

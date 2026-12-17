@@ -6,7 +6,7 @@ description: Typed observation, admissible control, and conditional information 
 
 # Sensorimotor Theory
 
-A sensorimotor model specifies observations, state reconstruction, controls, and a loss. Its existence is a design choice [D], and its identification with a physical system is an independently testable bridge. The revised model follows [the mathematical kernel](/docs/reference/mathematical-kernel) and [identifiability protocol](/docs/applied/research/reconstruction-identifiability).
+The controller receives readings and issues commands. State reconstruction is optional. The choice of observations, controls, loss and safety constraints is part of the model [D]. Their physical calibration requires independent checks. See [the mathematical kernel](/docs/reference/mathematical-kernel) and [identifiability protocol](/docs/applied/research/reconstruction-identifiability).
 
 ## Admissible environmental influence {#теорема-полнота-трёх-членов}
 
@@ -18,9 +18,52 @@ A signed difference of two generators need not itself be admissible. Validate th
 
 Specify a sample space $\mathcal Y$ and probability law $p_\rho(y\mid u)$ for each preparation or intervention $u$. An estimator $G:\mathcal Y^m\to\mathcal D_7$ outputs a candidate state and an uncertainty set. The map $G$ is a classical estimator, not a CPTP map between quantum matrix algebras. Positive parametrisation is useful but does not establish identifiability.
 
-For a quantum instrument, specify its positive measurement maps and the probability of each outcome. Comparisons of encoders require common calibration and an observation law.
+For a quantum instrument, specify completely positive outcome maps whose sum preserves trace. Their output traces give the outcome probabilities. Comparisons of encoders require common calibration and an observation law.
 
 Calling Enc a functor requires explicit source and target categories, identity preservation, and compatibility with composition. A collection of state-indexed perturbations does not supply these laws automatically. An ordinary statistical model is sufficient when no categorical composition is used.
+
+## When does a safe rule respect renaming? {#selection}
+
+Use the [feedback model](./introduction#feedback). Write $s\leadsto o$ when state $s$ can produce reading $o$. Include any stored information available to the controller in the reading. If sampling alters the plant, use the post-sampling state when specifying transitions. A command is safe at $s$ when it admits a successor and **all** its possible successors remain in the prescribed region $V$. Let $K(o)$ be the intersection of these command sets over the live states giving $o$. Take the observation alphabet to be the readings possible in the region. For a larger alphabet a total rule must respect renaming even on unused symbols.
+
+[P] The allowed renamings act reversibly on readings and commands and are closed under composition and inverse. Each $g$ has a surjective map of states $s\mapsto gs$ satisfying
+
+$$
+gs\in V\iff s\in V,\qquad
+gs\leadsto go\iff s\leadsto o,\qquad
+gt\in T(gs,gu)\iff t\in T(s,u).
+$$
+
+These are tests on the controlled process. A change of labels that changes the wiring or hides a possible outcome can violate them. They imply $u\in K(o)\Rightarrow gu\in K(go)$. Indeed every compatible state and every successor after renaming has a preimage. A possible transition also gives a possible renamed transition.
+
+Choose a representative $o_i$ for each orbit of readings. Supply an index constant on each orbit and, for each $o$, a route $g_o$ taking its representative to it.
+
+**Selection criterion [T].** A safe deterministic controller with $k(go)=gk(o)$ exists precisely when one can supply a family of commands $u_i$ satisfying
+
+$$
+u_i\in K(o_i),\qquad \forall h,\quad ho_i=o_i\ \Longrightarrow\ hu_i=u_i.
+$$
+
+Necessity follows by evaluating the controller at the representatives. For sufficiency put $k(o)=g_o u_i$. If two routes arrive at the same reading, undoing the second after the first fixes the representative. This loop fixes its command, so the two routes give the same output. Taking one route followed by any further renaming proves the required equation. Safety follows by transport. The construction uses the supplied family and routes, including for infinite alphabets. It does not assume a choice oracle.
+
+### Two independent failures {#obstructions}
+
+| Data | What fails | What would change the test |
+|---|---|---|
+| Three states give one reading. State $i$ forbids only command $i$ among three. | Each pair shares a safe command. The intersection over all three is empty. | A second reading that splits this class into a singleton and a pair restores ordinary safe control. |
+| Two commands keep one state safe. Their exchange leaves its only reading fixed. | Every deterministic rule is safe, yet none respects the exchange. | Add a physical orientation mark that also changes under exchange, or supply an invariant safe command. |
+
+### What survives registration? {#relay}
+
+Suppose a downstream recorder can return $r$ from $o$ whenever $C(o,r)$ holds. It has no other input. Then
+
+$$
+K_{\rm reg}(r)=\bigcap_{o:\,C(o,r)} K(o).
+$$
+
+Expand compatibility with a record as existence of an intermediate observation. Demanding safety for every compatible state gives exactly this intersection. If an implementation $f$ with $C(o,f(o))$ is supplied, every safe downstream rule pulls back to the safe rule $k\circ f$. Thus failure of ordinary safe control already at the original sensor transfers to this registration. Transfer of the *symmetry* obstruction additionally requires that the implementation commute with renaming. A recorder with independent memory or another clock needs a new state description.
+
+The [Lean module](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/InquiryExperienceControl.lean) proves `Plant.feedback_iff` using [equivariant selection](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/InquirySymmetry.lean), finite-run preservation (`Plant.invariance`), the incompatible-pair obstruction (`Plant.collision`), the pullback (`Plant.relay`) and both examples. It treats deterministic policies on the supplied readings. Randomized policies, finding a smaller invariant region and discovering a memory update are separate questions.
 
 ## Action and optimisation {#теорема-оптимальное-действие}
 
@@ -30,7 +73,7 @@ $$
 u^*\in\operatorname*{argmin}_{u\in\mathcal U}\ell(\Lambda_u(\rho)).
 $$
 
-For finite $\mathcal U$, an optimum exists by enumeration. For compact $\mathcal U$ and continuous objective, it exists by the extreme-value theorem. Neither hypothesis establishes uniqueness, convexity, global polynomial-time optimisation, or viability of the selected action. A safety guarantee requires a feasible safe action and a verified invariant condition on the full trajectory under the specified disturbances.
+For nonempty finite $\mathcal U$, an optimum exists by enumeration. For nonempty compact $\mathcal U$ and continuous objective, it exists by the extreme-value theorem. Neither hypothesis establishes uniqueness, convexity, global polynomial-time optimisation, or viability of the selected action. A safety guarantee requires a feasible safe action and a verified invariant condition on the full trajectory under the specified disturbances.
 
 For the four-condition gate use $P>2/7$, $R\ge1/3$, $\Phi\ge1$, and the declared $D_{\rm diff}\ge2$. The selected seven-component stress panel is not equivalent to this gate. A minimax stress objective is a design loss [D].
 

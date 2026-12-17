@@ -40,6 +40,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/first-event',
         'core/foundations/waiting',
         'core/foundations/retention',
+        'core/foundations/selective-symmetry',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

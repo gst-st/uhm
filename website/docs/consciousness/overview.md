@@ -1,17 +1,40 @@
 ---
 sidebar_position: 0
 title: "Consciousness: Overview"
-description: "Typed model of consciousness, operational capability criteria and independently tested interpretive bridges"
+description: "What can be learned from a report, a memory trace or a later choice? Protocols, limits of inference and the seven-dimensional model."
 slug: /consciousness/overview
 ---
 
-# Consciousness in UHM: Model, Interpretation and Tests
+# Consciousness, experience and evidence
 
-Start with [experience and access](./foundations/phenomenal-distinction): what someone can distinguish, how we learn it, and which questions the evidence leaves open.
+You notice that your attention has wandered. You return to the task and press a key. A minute later you remember making the correction, yet cannot tell which word you missed. **What survived the interruption?** The answer depends on who asks, when they ask and what they can still do.
 
-UHM develops a matrix/category model and proposes that physical and experiential descriptions are aspects of one structure **[I]**. The mathematical results concern explicitly defined states, maps, metrics and operational predicates. A mathematical content record does not itself establish that the represented system feels. Biological, clinical and philosophical identifications require additional premises and independent observations.
+## One episode, several kinds of evidence {#episode}
 
-The [typed kernel](/docs/reference/mathematical-kernel) is the common reference: it distinguishes a numerical density matrix, a genuine Bures site, a sheaf object, a logical support reflector, a fixed linear channel and a nonlinear numerical self-model. These types cannot be interchanged merely because they all describe the same proposed holon.
+| What we ask about | What could be available | A distinction to check |
+|---|---|---|
+| Experience | Your account of what appeared and how it changed | Noticing the return and dating the onset of the lapse are different judgements. |
+| Report | A word, comparison or gesture produced under an instruction | Change the response assignment after the episode. Does the answer follow the event or the familiar key? |
+| Trace | A difference in the present that affects a permitted later test | A person may recognize the missed word among alternatives after failing to recall it freely. |
+| Registration | A record that another reader can actually retrieve | The device can lose, merge or delay marks. Its timestamp dates the operation that it records. |
+
+These distinctions describe access from different positions. A person can make a comparison for which the investigator has no channel. A recording can also preserve a difference the person can no longer use. Keep an unanswered question, a declared uncertainty and a lost signal separate in [the report protocol](./empirical/practice-and-report). The first change in a reading can occur long after the source started to change, even under [deterministic evolution](/docs/core/foundations/first-event#time).
+
+## Which information reaches a decision? {#access}
+
+Consider two histories followed by the same inhalation, one after four completed exhalations and one after five. Present phase answers the question “in or out?” Both histories look the same to this reader. The correct parity answers differ. A remembered bit toggled at every completion suffices for the second question if it was initialized correctly, every completion was counted and there were no extra toggles. [Counting and following](./empirical/breath-observers) uses this contrast to separate a current reading from retained history.
+
+**[T]** With deterministic probes, if every permitted sequence ends in the same reading from both preparations, even an adaptive interviewer must reach the same answer. At each step the same reply selects the same next question. If the two preparations require incompatible final actions, the interviewer cannot always succeed. [The proof and a counterexample to using only the current reply](./foundations/phenomenal-distinction#adaptive) specify what must change to make a new distinction available.
+
+A replay of the right sequence can also occur after erasure. [The registration experiment](/docs/core/foundations/registration-and-growth#finite) gives a finite test under a closed-register assumption and a counterexample without it. Whenever a delayed question has a correct answer, record **who retained the information used to answer it**. A transcript visible to the examiner may be unavailable to the participant.
+
+Two goals now separate. Recovering a property requires it to agree within each observable class. Acting safely only requires a command that works for the entire class. [Coherence cybernetics](/docs/applied/coherence-cybernetics/introduction#feedback) adds a further test when changing the names of the controls should leave the physical choice unchanged.
+
+## What would count against a model? {#comparison}
+
+[H] Compare the same two questions with a real, sham or omitted question in between. A difference can reveal an effect of asking. Its mechanism remains open. In [a proposed comparison of practice models](./empirical/practice-models#reports), two adjacent agreement probabilities of $0.90$ lead to predictions of $0.64$ or $0.82$ when the middle question is omitted under two different laws. An ordinary memory updated by the question can reproduce the former value too. These are conditional predictions. No human result is claimed.
+
+UHM interprets physical description and experience as aspects of a common structure **[I]**. This interpretation motivates the model below. To connect its quantities to the episode we must specify a preparation, how a question changes the state, what gives rise to a report and how the report is registered. Fitting a state to that report and reading the report back cannot validate the interpretation. The [typed kernel](/docs/reference/mathematical-kernel) distinguishes numerical states and channels from categorical constructions.
 
 ## Numerical state and readout
 
@@ -88,7 +111,7 @@ At a fixed state and basis, $\Phi=P/Q-1$ does not depend on the chosen topology.
 
 ## Dynamics versus level labels
 
-Crossing a numerical boundary need not change attractor count or stability. A fold, cusp, swallowtail or Hopf requires a specified flow, nondegeneracy and appropriate control transversality. The $A_4$ potential germ is quintic and its quartic derivative has at most two nondegenerate interior minima; an even sextic tricritical germ is $A_5$. Neither supplies a universal three-level cognitive hierarchy.
+Crossing a numerical boundary need not change attractor count or stability. A fold, cusp, swallowtail or Hopf requires a specified flow, nondegeneracy and appropriate control transversality. In the polynomial $A_4$ normal form the potential is quintic. Its quartic derivative has at most four roots, so the potential has at most two nondegenerate interior minima. An even sextic tricritical germ is $A_5$. Neither supplies a universal three-level cognitive hierarchy.
 
 Classical tricritical exponents are exact for the declared tuned sextic mean-field model. Their applicability to neural or phenomenal measurements requires a separate reduction, observation bridge and control of fluctuations/finite size. Clinical labels cannot be read from a static purity or phase array. See [conditional transitions](./hierarchy/swallowtail-transitions) and [the phase diagram](/docs/core/dynamics/gap-phase-diagram).
 

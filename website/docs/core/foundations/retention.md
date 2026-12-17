@@ -113,6 +113,8 @@ $$
 
 [T] The [integer source](./first-event#pair) at offset one realizes the distinction. Its top address shifts finite levels by one, fixes the endpoints, is surjective and preserves the operation. The address zero fails the displayed identity at input zero. The two sides give one and two. Thus the selected symmetry and a moving diagonal coexist.
 
+[T] The [selection criterion](./selective-symmetry#intrinsic) recovers the unit step from the bare operation in this family. Even perfect agreement on the diagonal can hide a failure on two different inputs.
+
 ## Can the next call be paid for? {#supply}
 
 [P] Consider a closed account of interchangeable units. State $x$ needs $c(x)$ units **before** it can use the certified input. A successful call returns $r(x)$ units. If the account falls short there is no successor. Assume a funded call is executed whenever requested. This supplies neither a clock nor a cause of the request.

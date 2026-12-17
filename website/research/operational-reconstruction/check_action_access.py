@@ -28,7 +28,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryTurnover', '+InquirySurvey', '+InquiryBus', '+InquiryAlphabet',
                 '+InquiryPort', '+InquiryNucleation', '+InquiryRack', '+InquiryCircuit', '+InquiryMixing',
                 '+InquiryCofinal', '+InquiryEventBoundary', '+InquiryThreshold', '+InquiryCompression',
-                '+InquiryOccurrence', '+InquiryWaiting', '+InquiryWaitingTime', '+InquiryCarry', '+InquiryProvision',
+                '+InquiryOccurrence', '+InquiryWaiting', '+InquiryWaitingTime', '+InquiryCarry', '+InquiryProvision', '+InquirySymmetry',
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -59,7 +59,8 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRegistration', 'ActicaEcho', 'ActicaBirth', 'ActicaInquirySelection', 'ActicaOffspring', 'ActicaRenewal', 'ActicaLoom', 'ActicaMedium', 'ActicaStart', 'ActicaWheel',
            'ActicaThreshold', 'ActicaSupport', 'ActicaIteration', 'ActicaProduction', 'ActicaHeight',
            'ActicaWaiting', 'ActicaHorizon', 'ActicaWaitingCycle', 'ActicaWaitingTrial', 'ActicaActionRecord',
-           'ActicaAbsorber', 'ActicaRetention', 'ActicaSelfTrace', 'ActicaTraceControls', 'ActicaRooted', 'ActicaCovariance')
+           'ActicaAbsorber', 'ActicaRetention', 'ActicaSelfTrace', 'ActicaTraceControls', 'ActicaRooted', 'ActicaCovariance',
+           'ActicaShiftGroup', 'ActicaSelective', 'ActicaTransportLaw')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',

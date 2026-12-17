@@ -48,6 +48,8 @@ The [local clock](../core/foundations/common-start#epoch) reconstructs a common 
 
 [T] [First change](../core/foundations/first-event#height) depends on which stages the action name can reach. A chain of strict distinctions escapes any interval of finite height. At its supremum, if also the greatest element, the name must stay fixed. A [first reading](../core/foundations/first-event#time) can arise from motion without a first moment.
 
+[T] [How to recognize an activation](../core/foundations/selective-symmetry#test). With only two possible replies, unchanged or advanced, one bit per trial tests whether an injective shift preserves the operation. A physical implementation needs an independently calibrated set of replies.
+
 [T] [What survives an act](../core/foundations/retention#absorber). A two-object source satisfies all thirteen strict conditions and its activation changes the anchor just once. For a calibrated self-update, two finite comparisons give persistent distinctions. Supplying arbitrarily many updates also requires an adequate balance.
 
 [T] [When an available response is inevitable](../core/foundations/waiting#deadline). With convex reading fibers and finite grade $n$, a signal inevitable in all complete histories arrives by step $n+1$. [Without finite height](../core/foundations/waiting#passive) two systems can agree on every possible finite record and disagree on the possibility of perpetual silence.

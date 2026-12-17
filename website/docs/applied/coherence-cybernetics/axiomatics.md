@@ -6,61 +6,9 @@ description: Axiomatic foundations of Coherence Cybernetics
 
 # Axiomatics of Coherence Cybernetics
 
-:::info Bridge from the Previous Chapter
-In the [previous chapter](./introduction) we learned *what* Coherence Cybernetics is: a unified formalism describing dynamics, structure, and interiority through the coherence matrix $\Gamma$. We saw the evolution equation, the seven dimensions, the viability thresholds, and the hierarchy of interiority. But where does all of this come from? Why are the formulas exactly as they are? Now we must look into the **foundation** — the axiomatic base from which all CC constructions are derived.
-:::
+The [feedback criterion](./introduction#feedback) needs observations, admissible transitions and a region to maintain. A controller can be checked with these data alone. To calculate the transitions from a coherence matrix we add a representation, dynamics and a clock. To interpret a reading as evidence of experience we need a further observation model and independent tests.
 
-:::tip Chapter Roadmap
-In this chapter we:
-1. **Understand why axiomatics is needed** — the lesson of Euclid, Kolmogorov, and Hilbert (section "Why Is Axiomatics Needed?")
-2. **Examine three levels of rigor** in derivation: deductive, categorical, constructive (section "[What Does 'Strictly Derived' Mean?](#что-значит-строго-выводится)")
-3. **Meet the typed foundational architecture** — the sheaf $\infty$-topos envelope and explicit model record (section "[The Typed Architecture](#единственный-примитив)")
-4. **Walk through the five axioms** of Ω⁷ (`A1`–`A5`) and the separate Holon requirements (`AP`, `PH`, `QG`, `V`) (section "[Axiomatic Base](#аксиоматическая-база-краткая-справка)")
-5. **Audit the construction chain** — clearly distinguishing proved theorems `[T]` from explicit operator/rate definitions `[D]` and withdrawn derivations `[✗]` (section "[Construction Chain](#цепочка-вывода)")
-6. **Examine the bootstrap rate convention** and how $\kappa_{\text{bootstrap}} > 0$ operates dynamically `[D]` (section "[Bootstrap Paradox](#bootstrap-парадокс)")
-7. **Audit E-accentuation** — explaining why the former diagonal-only proof fails for coherent states and what actually holds (section "[E-Accentuation](#e-акцентуация)")
-:::
-
-:::note On Notation
-In this document:
-- $\Gamma$ — [coherence matrix](/docs/core/dynamics/coherence-matrix)
-- $\mathcal{H} = \mathbb{C}^7$ — Hilbert space
-- $\mathcal{D}[\Gamma]$ — [dissipative term](/docs/core/dynamics/evolution#логический-лиувиллиан)
-- $\mathcal{R}[\Gamma, E]$ — [regenerative term](/docs/core/dynamics/evolution#3-регенеративный-член)
-- $\varphi$ — [self-modeling operator](/docs/proofs/categorical/formalization-phi)
-:::
-
-## Why Is Axiomatics Needed?
-
-### The Lesson of Euclid
-
-Two and a half thousand years ago, Euclid accomplished one of the greatest intellectual feats in history: he took geometry, which the Egyptians and Babylonians knew as a collection of practical recipes, and showed that all of it grows from **five** statements accepted without proof. Five postulates — and from them, like a tree from a seed, the whole of plane geometry grew.
-
-This was not merely a systematization of knowledge. It was the first time humanity discovered **the power of the axiomatic method**: if the foundation is chosen correctly, all consequences are strictly necessary. Not "we think so" and not "this seems plausible," but **it cannot be otherwise**, as long as the axioms hold.
-
-### Kolmogorov and Probability
-
-In 1933 Kolmogorov did for probability theory what Euclid did for geometry. Before Kolmogorov, probability was a collection of intuitions: the frequency approach, geometric probability, Bayesian degree of belief. Kolmogorov proposed three axioms (a sigma-algebra of events, normalization, additivity) — and from them derived the whole of probability theory. All paradoxes evaporated. All schools unified within a single language.
-
-Kolmogorov's lesson: **axiomatics does not constrain but liberates**. It allows one to separate substantive questions from terminological disputes.
-
-### The Hilbert Program and Its Legacy
-
-The Hilbert program (1920s) attempted to axiomatize all of mathematics. Gödel in 1931 showed that this was impossible in full: any sufficiently rich consistent system contains undecidable statements. But Hilbert's program was not in vain — it gave rise to the modern understanding of **what it means** to build a theory rigorously.
-
-That understanding is as follows: a theory is considered rigorous if:
-1. **Primitives** (undefined concepts) are named explicitly
-2. **Axioms** (statements accepted without proof) are listed exhaustively
-3. **Everything else** is derived from the axioms by the rules of logic
-4. **There are no hidden assumptions** — every assumption is noted and labeled
-
-### Why Does Coherence Cybernetics Need Axiomatics?
-
-Cybernetics, unlike physics and mathematics, has largely remained a **pre-axiomatic** discipline to this day. Wiener's cybernetics, Ashby's cybernetics, von Foerster's second-order cybernetics — all of these are valuable conceptual frameworks, but none has a formal axiomatics from which all statements would be derived.
-
-**Coherence Cybernetics (CC)** aims to formalize cybernetics with explicit status stratification. Every statement in CC carries one of the canonical registry markers — **[T]** (theorem), **[C]** (conditional), **[H]** (hypothesis), **[P]** (postulate), **[Pr]** (research programme), **[D]** (definition), **[I]** (interpretation), or **[✗]** (retracted) — separating what is postulated or defined from what is strictly proven. The complete status system is maintained in the [Status Registry](/docs/reference/status-registry).
-
----
+We use the [status registry](/docs/reference/status-registry) to distinguish premises [P], definitions [D], deductions [T], hypotheses [H], interpretations [I] and withdrawn claims [✗].
 
 ## What Does "Strictly Derived" Mean? {#что-значит-строго-выводится}
 
@@ -80,19 +28,11 @@ Derivation **does not mean** collapsing independent modelling choices into a sin
 
 ---
 
-## Metatheoretical Status
+## Which reductions follow? {#reduction}
 
-**Coherence Cybernetics (CC)** is the unique complete cybernetics strictly derivable from Unitary Holonomic Monism (UHM). It is not yet another cybernetics in the line of existing ones — it is a **metatheory** from which all particular cybernetics are derived as projections.
+The general claim that every cybernetic theory follows by projecting onto a subset of axes is withdrawn [✗]. Even within a single matrix model, the diagonal can fail to determine the diagonal after a command.
 
-What does this mean in practice? Imagine white light. Pass it through a prism — and you get red, orange, yellow... each of these colors is real and useful, but none of them is complete light. Wiener's cybernetics is the "red ray" of CC (feedback, information). Maturana and Varela's autopoiesis is the "green ray" (self-organization, boundary). Tononi's Integrated Information Theory is the "violet ray" (integration, $\Phi$). CC is the white light from which all of them are obtained by restriction to a subset of dimensions.
-
-:::info Key Statement
-Any correct theory of systems described by $\Gamma$ is a projection of CC onto a subset of dimensions or dynamic regimes.
-:::
-
-This statement is not a declaration but a **theorem** (more precisely, a family of theorems), proven for each specific theory by explicitly constructing the projection. For more detail: [Comparative Analysis of Consciousness Theories](/docs/consciousness/comparative/consciousness-theories).
-
----
+Take orthonormal basis vectors $e_0,e_1$ and the two pure states along $(e_0\pm e_1)/\sqrt2$. Their diagonal readings agree. A common unitary sending the plus and minus vectors to $e_0$ and $e_1$ respectively gives different diagonal readings. Thus no deterministic update of the original diagonal alone implements that command for both states. The [model reduction criterion](./model-theory#переводимость) states the additional test. A [comparison of consciousness theories](/docs/consciousness/comparative/consciousness-theories) also requires common interventions and predictions.
 
 ## The Typed Primitive and Explicit Model Record {#единственный-примитив}
 
@@ -147,7 +87,7 @@ Let us examine each input accurately.
 
 **Formally:** $\mathcal{E}_7 = \operatorname{Sh}_\infty(\operatorname{Open}_B(D_7), J_{\mathrm{open}}) \simeq \operatorname{Sh}_\infty(B^{48})$ over the Bures open-cover site of $D_7$.
 
-**What follows from it `[T]`:** By **Giraud's theorem** for Grothendieck topoi, the underlying sheaf 1-topos possesses a subobject classifier $\Omega$ (with $\Omega(U) = \operatorname{Open}(U)$). What does **not** follow automatically: $\Omega$ is a classifier of open subobjects, NOT a Hilbert space, density matrix, or forced set of Lindblad operators (`T-41k [✗]`, `T-181 [✗]`, `T-190 [✗]`).
+**What follows from it `[T]`:** By **Giraud's theorem** for Grothendieck topoi, the underlying sheaf 1-topos possesses a subobject classifier $\Omega$ (with $\Omega(U) = \operatorname{Open}(U)$). Its sections on an open set describe open subsets of that set. The classifier alone determines no Hilbert space, density matrix or Lindblad operators (`T-41k [✗]`, `T-181 [✗]`, `T-190 [✗]`).
 
 ### Axiom 2 (`A2`): Metric — Bures Geometry (`T-187`)
 
@@ -159,7 +99,7 @@ Let us examine each input accurately.
 
 **Formally:** $\mathcal{H} = \mathbb{C}^7$ equipped with the canonical semantic orthonormal frame **A (Articulation), S (Structure), D (Dynamics), L (Logic), E (Interiority), O (Ground), U (Unity)** and specified Fano/octonion structure.
 
-**Exact status:** Fixing $\mathcal{H} = \mathbb{C}^7$ is a frame postulate `[P]/[D]`. Unconditional seven-role minimality (`T-40f [✗]`) and automatic operational derivation of seven roles (`T-190 [✗]`) are withdrawn; what stands rigorously is **diagnosability rigidity (`T-224 [T]`)**: requiring perfect single-fault localizability together with a nontrivial state grammar forces $n = 2^r - 1 \ge 7$ and selects the unique Hamming $H(7,4)$ / Fano plane $\mathrm{PG}(2,2)$ grammar at $n = 7$.
+**Exact status:** Fixing $\mathcal{H} = \mathbb{C}^7$ is a frame postulate `[P]/[D]`. Unconditional seven-role minimality (`T-40f [✗]`) and automatic operational derivation of seven roles (`T-190 [✗]`) are withdrawn; what stands rigorously is **diagnosability rigidity (`T-224 [T]`)**: requiring perfect single-fault localizability together with a nontrivial state grammar forces $n = 2^r - 1 \ge 7$ and at $n = 7$ selects the unique Hamming $H(7,4)$ / Fano plane $\mathrm{PG}(2,2)$ grammar.
 
 ### Axiom 4 (`A4`): Scale — Calibrated Frequency $\omega_0 > 0$
 
@@ -215,29 +155,13 @@ $$
 \frac{d\Gamma(\tau)}{d\tau} = -i[H_{\text{eff}}, \Gamma] + \mathcal{D}[\Gamma] + \mathcal{R}[\Gamma, E]
 $$
 
-### Three Forces That Shape Life
+### What the three terms preserve
 
-The evolution equation is not merely a formula. It is a description of **three fundamental forces** acting on any coherent system:
+* **Unitary evolution** preserves eigenvalues and purity. The example above changes both diagonal readings and the basis-dependent coherence score.
+* **Dissipation** depends on the generator. With $\mathcal D(\Gamma)=\mathrm{diag}(\Gamma)-\Gamma$, every diagonal state is stationary, even a pure one. Convergence to $I/7$ needs additional hypotheses.
+* **Replacement** by a target $\sigma$ at rate $a\ge0$ contributes $2a(\mathrm{Tr}(\Gamma\sigma)-P)$ to the purity derivative. A target equal to the current state gives zero. A maximally mixed target lowers purity whenever $a>0$ and $P>1/7$. A positive rate therefore cannot serve as a test for life or experience.
 
-**1. Unitary term: $-i[H_{\text{eff}}, \Gamma]$**
-
-This is the system's "inertia" — free evolution preserving coherence. If only this term were active, the system would rotate forever, neither gaining nor losing organization. Like a planet in an ideal orbit: neither accelerating nor decelerating.
-
-**2. Dissipative term: $\mathcal{D}[\Gamma]$**
-
-This is "friction" — the loss of coherence due to the system's interaction with its own structure of distinctions. Without opposition, dissipation turns any state into the maximally mixed $I/N$ (heat death). Like a house without maintenance: it gradually deteriorates and crumbles.
-
-**3. Regenerative term: $\mathcal{R}[\Gamma, E]$**
-
-This is "repair" — the restoration of coherence. It is precisely this term that distinguishes the living from the non-living. A stone obeys only the first two terms. A cell, an organism, a society — add the third.
-
-Complete derivation and description of each term: [Evolution](/docs/core/dynamics/evolution).
-
-### Evolution in Metaphors
-
-Imagine a fountain. Water (coherence) jets upward (regeneration), gravity pulls it down (dissipation), and the shape of the stream is determined by the geometry of the nozzle (unitary evolution). A living system is a fountain that **itself** builds its own nozzle and **itself** pumps the water. If the pressure drops below a critical level — the fountain runs dry (the system exits the viability region $\mathcal{V}$).
-
----
+The [evolution model](/docs/core/dynamics/evolution) makes this particular grouping of the terms explicit. Further admissible channels can be included.
 
 ## CC Specifics: Projective Instrument, Rate Convention, and E-Accentuation
 
@@ -292,9 +216,9 @@ Full audited dependency interface: [Axiom Ω⁷](/docs/core/foundations/axiom-om
 
 ## Bootstrap Rate Convention and Dynamics {#bootstrap-парадокс}
 
-### The Problem: Baron Münchhausen
+### A rate and a change of state
 
-If a regenerative rate depended *purely* on $\mathrm{Coh}_E(\Gamma)$ with $\kappa(\Gamma) = \kappa_0\,\mathrm{Coh}_E(\Gamma)$, a state starting near $\mathrm{Coh}_E = 0$ would experience vanishing regeneration and could never self-ignite. Adding a positive baseline rate $\kappa_{\text{bootstrap}} > 0$ avoids this degeneracy in dynamical models.
+A term proportional to $\mathrm{Coh}_E(\Gamma)$ vanishes when that share is zero. Another term can move the system away from that set. A positive baseline changes the rate at zero, while the actual drift also depends on the target and the gate.
 
 ### Connection Between Regeneration and E-Coherence {#связь-регенерации-и-e-когерентности}
 
@@ -308,11 +232,9 @@ where:
 - $\kappa_{\text{bootstrap}} = \omega_0 / 7 > 0$ is a **chosen baseline rate convention `[D]`** (the former categorical derivation $\kappa_{\text{bootstrap}} = \|\mathrm{unit}(\mathcal{D}_\Omega \dashv \mathcal{R})\|$ and $\kappa_0 = \|\mathrm{Nat}(\mathcal{D}_\Omega, \mathcal{R})\|$ is **withdrawn `[✗]`** per `T-39f [✗]`, `T-39g [✗]`, `T-39h [✗]` and [Holon Requirements](/docs/core/foundations/axiom-septicity#структурный-анзац-kappa0): a categorical adjunction does not define a norm on a hom-set of natural transformations).
 - $\mathrm{Coh}_E(\Gamma) \in [0, 1]$ is the Hilbert–Schmidt share of the $E$ row and column ([definitions](./definitions#e-когерентность)). Note per **`T-38a [✗]`** that the former universal floor $\mathrm{Coh}_E(\Gamma) > 1/7$ on all viable states (universal No-Zombie necessity) is **withdrawn**: stationary externally supported counterexamples exist, and an interiority lower bound holds only under explicitly restricted purity-flux hypotheses.
 
-### Dynamical Role of $\kappa_{\text{bootstrap}} > 0$
+### When can the process start?
 
-In model simulations ([model systems](/docs/applied/coherence-cybernetics/model-systems)), setting $\kappa_{\text{bootstrap}} > 0$ as a constitutive input `[D]` provides a positive baseline drift even when $\mathrm{Coh}_E$ is small, allowing a three-stage numerical trajectory (inception $\to$ positive-feedback amplification $\to$ balance against dissipation) whenever the target state and total regeneration exceed the dissipation threshold.
-
----
+At $\Gamma=I/7$ the commutator and any unital dissipator vanish. If a gate makes the replacement rate zero there, or the target equals this state, it is stationary even with a positive baseline coefficient. To infer departure one must check the full field. To infer crossing a boundary one must also follow the trajectory. See [purity flux](./stability).
 
 ## E-Accentuation: Audit of the Former Diagonal-Only Claim {#e-акцентуация}
 
@@ -447,7 +369,7 @@ Let us summarize the audited axiomatic foundations of CC:
 
 3. **Definitional thresholds `[D]` vs. theorems `[T]`:** $R_{\text{th}} = 1/3$, $\Phi_{\text{th}} = 1$ (`T-129`), $C = \Phi R$ (`T-140`), and $\kappa_{\text{bootstrap}} = \omega_0/7$ are **definitional/constitutive conventions `[D]`**; $P_{\text{crit}} = 2/7$ is an algebraic `[T]` *after* choosing structural majority `[D]`; while `T-224`, `T-187`, `T-39a`, `T-334`, and `CC-5` are genuine theorems `[T]` with explicitly stated hypotheses.
 
-4. **Refutation of diagonal-only E-accentuation:** Coherent states with uniform diagonal $w_i = 1/7$ (such as the `T-334 [T]` anchor family) satisfy all L2 conditions $P \in (2/7, 3/7]$, $R \ge 1/3$, $\Phi \ge 1$, refuting the former diagonal-only "Theorem 2.2", while the universal $E$-floor `T-38a [✗]` is withdrawn.
+4. **Uniform populations.** The [Fourier example](./introduction#что-такое-кибернетика-когерентности) has $w_E=1/7$ and passes all four numerical tests with the stated proxy. An entropy-based test needs a separate lift.
 
 5. **Canonical seven axes:** Throughout CC, the seven axes are **A (Articulation), S (Structure), D (Dynamics), L (Logic), E (Interiority), O (Ground), U (Unity)**.
 

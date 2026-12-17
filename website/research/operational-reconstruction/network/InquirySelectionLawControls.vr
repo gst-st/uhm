@@ -1,0 +1,86 @@
+// On three states every permutation is z -> k + z or z -> k - z
+// modulo three. The second family reverses the cyclic successor.
+type Site is A | B | C;
+fn succ(i:Site)->Site {
+    match i { Site.A=>Site.B,Site.B=>Site.C,Site.C=>Site.A }
+}
+fn flip(i:Site)->Site {
+    match i { Site.A=>Site.A,Site.B=>Site.C,Site.C=>Site.B }
+}
+fn route(k:Site,r:Bool,i:Site)->Site {
+    let j = if r { flip(i) } else { i };
+    match k { Site.A=>j,Site.B=>succ(j),Site.C=>succ(succ(j)) }
+}
+fn same(i:Site,j:Site)->Bool {
+    match i {
+        Site.A=>match j { Site.A=>true,_=>false },
+        Site.B=>match j { Site.B=>true,_=>false },
+        Site.C=>match j { Site.C=>true,_=>false }
+    }
+}
+
+// u and v are independent candidate results over y and its image.
+// With the cyclic two-value support, a false positive for refusal
+// invariance occurs precisely at two advances under a reflection.
+fn selection_fibre(k:Site,r:Bool,y:Site,u:Site,v:Site)->Bool
+    ensures result
+{
+    let z = route(k,r,y);
+    let valid = (same(y,u) || same(succ(y),u)) && (same(z,v) || same(succ(z),v));
+    let trace = same(y,u)==same(z,v);
+    let law = same(route(k,r,u),v);
+    let carry = same(route(k,r,succ(y)),succ(z));
+    (carry==!r) && (!law || trace) &&
+        (!valid || ((trace && !law)==(r && !same(y,u) && !same(z,v))))
+}
+
+// Two routes with a common endpoint at x differ by a reflection
+// fixing x unless the routes agree everywhere. Test every y.
+fn selection_routes(k:Site,r:Bool,l:Site,s:Bool,x:Site,y:Site)->Bool
+    ensures result
+{
+    let meet = same(route(k,r,x),route(l,s,x));
+    let agree = same(route(k,r,y),route(l,s,y));
+    !meet || (agree==((r==s) || same(x,y)))
+}
+
+// The initial display is blank on every preparation. After either
+// query the display is occupied and overwritten by the selected bit.
+// The other two functions give the complete remaining storage.
+fn shown(q:Bool,a:Bool,b:Bool)->Bool { if q { b } else { a } }
+fn left_after(d:Bool,q:Bool,a:Bool,b:Bool)->Bool { false }
+fn right_after(d:Bool,q:Bool,a:Bool,b:Bool)->Bool { !d && !q && b }
+
+// Compare both orders, both modes and separate fresh trials.
+// In left-first preserving mode even a cleared left bit is harmless.
+fn selection_panel(a:Bool,b:Bool,d:Bool,q:Bool)->Bool
+    ensures result
+{
+    let first = shown(q,a,b);
+    let fresh = shown(!q,a,b);
+    let l = left_after(d,q,a,b);
+    let r = right_after(d,q,a,b);
+    let next = shown(!q,l,r);
+    let lost = if q { a } else { d && b };
+    ((first!=fresh)==(a!=b)) && ((next!=fresh)==lost) &&
+        ((first!=next)==((a!=b)!=lost)) && !l && (r==(!d && !q && b))
+}
+
+// With a blank initial display any plan stops with a constant or
+// fixes its first query q. In destructive mode both storage bits
+// are then zero. Even an arbitrary continuation is determined by
+// its answers lo and hi on the two possible occupied displays.
+fn selection_parity(stop:Bool,q:Bool,lo:Bool,hi:Bool,z:Bool)->Bool
+    ensures result
+{
+    let a = z!=q;
+    let b = z==q;
+    let even = shown(q,z,z);
+    let other = shown(q,a,b);
+    let merged = (even==other) &&
+        (left_after(true,q,z,z)==left_after(true,q,a,b)) &&
+        (right_after(true,q,z,z)==right_after(true,q,a,b));
+    let out0 = if stop || !even { lo } else { hi };
+    let out1 = if stop || !other { lo } else { hi };
+    merged && (a!=b) && (out0 || (out1!=(a!=b)))
+}

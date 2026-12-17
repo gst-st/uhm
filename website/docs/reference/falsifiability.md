@@ -19,6 +19,12 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Does a change of address preserve the response? {#selection}
+
+[P] Fix the command, the input scale, the two possible replies and the reset procedure before testing the [three laws](../core/foundations/selective-symmetry#family). Compare a step after action with action on both stepped inputs. Record both results, including failures to return. Use the pairs $(0,0)$ and $(1,2)$ in that order. The affine rule passes both, the first bend fails the first and the second bend passes the first but fails the second. Unlisted responses invalidate the two-reply protocol. Passing both trials cannot certify an arbitrary unknown rule.
+
+[P] In the [mirror test](../core/foundations/selective-symmetry#selection), reverse the supplied resource while holding the initial blank fixed. Check the full output, separately from the organizational bit. A fixed side under repeated trials calls for an audit of the selector and reference frame. A symmetric distribution alone cannot establish a symmetric deterministic choice.
+
 ## What can a later observer read? {#retention}
 
 [P] Fix the preparation, the system boundary, the event and the readout before collecting data. Keep a separate execution log inaccessible to the decoder. The experiments have different rejection conditions.

@@ -1,0 +1,102 @@
+// Fix an address x and a target y. R(i,j,z) admits a possible
+// output z. It can contain many values. The two executions only
+// witness membership, and carry acts on every allowed value.
+// Compare their readings, then separate in the target fibre alone.
+public theorem selection_recover(
+    X:Type,B:Type,m:fn(X,X)->X,a:fn(X)->X,t:fn(X,X)->B,
+    R:fn(X,X,X)->Type,x:X,y:X,
+    first:R(x,y,m(x,y)),second:R(a(x),a(y),m(a(x),a(y))),
+    carry:fn<z:meta X>(R(x,y,z))->R(a(x),a(y),a(z)),
+    separate:fn<u:meta X,v:meta X>(R(a(x),a(y),u),R(a(x),a(y),v),
+        Path<B>(t(a(y),u),t(a(y),v)))->Path<X>(u,v),
+    stable:fn<z:meta X>(R(x,y,z))->Path<B>(t(y,z),t(a(y),a(z))),
+    subst:fn<i:meta B,j:meta B,p:meta fn(B)->Type>(Path<B>(i,j),p(i))->p(j),
+    trace:Path<B>(t(y,m(x,y)),t(a(y),m(a(x),a(y))))):
+    a(m(x,y))==m(a(x),a(y))
+proof = separate(a(m(x,y)),m(a(x),a(y)),carry(m(x,y),first),second,
+    subst(t(y,m(x,y)),t(a(y),a(m(x,y))),|b:B| b==t(a(y),m(a(x),a(y))),
+        stable(m(x,y),first),trace));
+
+// Conversely transport of the result preserves its reading.
+// Neither separation nor any law on the target fibre is needed.
+public theorem selection_trace(
+    X:Type,B:Type,m:fn(X,X)->X,a:fn(X)->X,t:fn(X,X)->B,
+    R:fn(X,X,X)->Type,x:X,y:X,first:R(x,y,m(x,y)),
+    stable:fn<z:meta X>(R(x,y,z))->Path<B>(t(y,z),t(a(y),a(z))),
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    moved:Path<X>(a(m(x,y)),m(a(x),a(y)))):
+    t(y,m(x,y))==t(a(y),m(a(x),a(y)))
+proof = subst(a(m(x,y)),m(a(x),a(y)),|z:X| t(y,m(x,y))==t(a(y),z),
+    moved,stable(m(x,y),first));
+
+// Refusal means the output equals the target. Otherwise the
+// only possible value is s(y), for a separately given successor s.
+// An unchanged refusal in both directions suffices. The proof
+// allows s(y)=y and does not require a to be injective.
+public theorem selection_refusal(
+    X:Type,m:fn(X,X)->X,a:fn(X)->X,s:fn(X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    x:X,y:X,advance:Path<X>(a(s(y)),s(a(y))),
+    first:fn<F:meta Type>(fn(Path<X>(y,m(x,y)))->F,fn(Path<X>(s(y),m(x,y)))->F)->F,
+    second:fn<F:meta Type>(fn(Path<X>(a(y),m(a(x),a(y))))->F,
+        fn(Path<X>(s(a(y)),m(a(x),a(y))))->F)->F,
+    keep:fn(Path<X>(y,m(x,y)))->Path<X>(a(y),m(a(x),a(y))),
+    reflect:fn(Path<X>(a(y),m(a(x),a(y))))->Path<X>(y,m(x,y))):
+    a(m(x,y))==m(a(x),a(y))
+proof = (|rest:fn(Path<X>(y,m(x,y)))->Path<X>(a(m(x,y)),m(a(x),a(y)))|
+    first(a(m(x,y))==m(a(x),a(y)),rest,
+        |step:Path<X>(s(y),m(x,y))|
+        second(a(m(x,y))==m(a(x),a(y)),
+            |idle:Path<X>(a(y),m(a(x),a(y)))| rest(reflect(idle)),
+            |next:Path<X>(s(a(y)),m(a(x),a(y)))|
+                subst(s(y),m(x,y),|u:X| a(u)==m(a(x),a(y)),step,
+                    subst(s(a(y)),m(a(x),a(y)),|v:X| a(s(y))==v,next,advance)))))(
+    |idle:Path<X>(y,m(x,y))|
+        subst(y,m(x,y),|u:X| a(u)==m(a(x),a(y)),idle,keep(idle)));
+
+// For Autogeny, prod(i,p,r,j) means a successful call with
+// result j. The two calls at x and a(x) use their own descriptions
+// and witness resources. Transport names and resources separately,
+// then use determinacy at identical arguments. This also applies
+// when the actual update d(i) is a diagonal m(i,i).
+public theorem selection_production(
+    X:Type,P:Type,R:Type,prod:fn(X,P,R,X)->Type,
+    desc:fn(X)->P,res:fn(X)->R,d:fn(X)->X,
+    a:fn(X)->X,b:fn(P)->P,c:fn(R)->R,
+    carry:fn<i:meta X,p:meta P,r:meta R,j:meta X>(
+        prod(i,p,r,j))->prod(a(i),b(p),c(r),a(j)),
+    unique:fn<i:meta X,p:meta P,r:meta R,u:meta X,v:meta X>(
+        prod(i,p,r,u),prod(i,p,r,v))->Path<X>(u,v),
+    x:X,name:fn<q:meta fn(P)->Type>(q(b(desc(x))))->q(desc(a(x))),
+    fuel:fn<q:meta fn(R)->Type>(q(c(res(x))))->q(res(a(x))),
+    first:prod(x,desc(x),res(x),d(x)),second:prod(a(x),desc(a(x)),res(a(x)),d(a(x)))):
+    a(d(x))==d(a(x))
+proof = unique(a(x),desc(a(x)),res(a(x)),a(d(x)),d(a(x)),
+    fuel(|r:R| prod(a(x),desc(a(x)),r,a(d(x))),
+        name(|p:P| prod(a(x),p,c(res(x)),a(d(x))),
+            carry(x,desc(x),res(x),d(x),first))),second);
+
+// Every element fixing the input fixes the selected output.
+public theorem selection_fixed(
+    X:Type,d:fn(X)->X,g:fn(X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    x:X,law:Path<X>(g(d(x)),d(g(x))),fixed:Path<X>(g(x),x)):
+    g(d(x))==d(x)
+proof = subst(g(x),x,|u:X| g(d(x))==d(u),fixed,law);
+
+// Conversely choose y over a representative x. Given two routes
+// u,v to the same input, take w inverse to v. The only stabilizer
+// element queried is w after u. The choice of route drops out.
+public theorem selection_paths(
+    X:Type,u:fn(X)->X,v:fn(X)->X,w:fn(X)->X,
+    left:fn<i:meta X,p:meta fn(X)->Type>(p(w(v(i))))->p(i),
+    right:fn<i:meta X,p:meta fn(X)->Type>(p(v(w(i))))->p(i),
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    x:X,y:X,meet:Path<X>(v(x),u(x)),
+    fixed:fn(Path<X>(w(u(x)),x))->Path<X>(w(u(y)),y)):
+    u(y)==v(y)
+proof = right(u(y),|z:X| z==v(y),
+    subst(w(u(y)),y,|z:X| v(w(u(y)))==v(z),
+        fixed(subst(v(x),u(x),|z:X| w(z)==x,meet,
+            left(x,|z:X| w(v(x))==z,@builtin_refl(w(v(x)))))),
+        @builtin_refl(v(w(u(y))))));

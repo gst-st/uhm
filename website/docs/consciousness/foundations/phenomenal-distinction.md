@@ -17,6 +17,43 @@ In [Autogeny](https://github.com/old8man/math-foundations/blob/main/lean4-mf-ker
 
 A sharp counterexample is `noHiddenDecoder`: extend any nonempty system by an extra bit, keep it across every action and let no reading consult it. Even unlimited choice of finite probes cannot recover it. Calling the bit “experience” would change nothing about the experiment. This does not establish an unconscious double or imply that real experience is causally silent. It tells the researcher exactly what to add: a coupling to an independently measurable consequence, with a competing explanation for that consequence.
 
+## Can the next question depend on the answer? {#adaptive}
+
+Two people both say “I don't recall.” One later recognizes the word among alternatives. A shared report **now** says little about all **future** reports. To ask a sharper question, fix one reader, the permitted probes $u$, a deterministic update $T_u$ and the reading $b$. A preparation includes every trace that these operations can consult. Write $T_w$ for successive updates along a word, including the empty word.
+
+**[T]** The following conditions are equivalent (`Access.blind_iff`).
+
+1. For every finite word $w$, we have $b(T_w x)=b(T_w y)$.
+2. Every terminating question tree with answers in the reading alphabet gives the same final answer from $x$ and $y$. At each node the reader either returns a function of the current reading or chooses a probe and a subtree using that reading.
+
+The empty word gives equal current readings. Both runs therefore finish together or select the same probe $u$. Every remaining word after this step is a continuation of $u$, so the premise remains true for the two successors. Induction down the tree gives agreement even for a final answer in another alphabet. Conversely, run a fixed word and return the last reading. This tree is one of the allowed tests.
+
+**Where inaccessibility transfers.** If two preparations need disjoint sets of correct decisions about the *original episode*, no such tree can always decide correctly (`Access.adaptive_block`). This covers a delayed interviewer, a written summary of the interview and any deterministic interpretation of that summary. A cue stored outside the agreed record, or a new intervention, changes the premise. Pairwise distinguishability also leaves open whether one interview can identify **every** preparation. An early question can erase another distinction. [A four-state example](/docs/core/foundations/feedback-and-identification) makes that difference explicit.
+
+### One preparation or several? {#panel}
+
+Imagine an interview in which the first cue can change what will be recalled after the next cue. Testing each question on a fresh preparation gives a list of answers. Can one obtain that same list in **one** interview?
+
+[T] Fix an ordered finite panel of nonempty probe words. After each reading the protocol may run a finite recovery word selected from that reading, including doing nothing. Write $H_L(s)$ for the readings of the questions in list $L$, each taken separately from $s$. Let $B_t(s)$ be the state after trial $t$ including recovery. The single run agrees with the separate trials for **every starting state and every suffix of the panel** exactly when, for each trial and its remaining list,
+
+$$
+H_L(B_t(s))=H_L(s)\qquad(\forall s).
+$$
+
+[T] The first reading is the same in both runs. Apply the assertion for the shorter list starting from $B_t(s)$. The remaining readings now agree precisely under the displayed equality. Induct from the empty list. This allows a trial to erase the very bit just recorded. Necessity uses the possibility of starting at each suffix. A single successful run from one preparation cannot justify it.
+
+[T] The construction [`Panel.compile`](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/InquiryPanel.lean) runs the panel as a question tree. Supply a function returning a representative state for each attainable answer list, with arbitrary values elsewhere. Under the criterion, the panel can reproduce the terminal reading of **every** adaptive tree exactly when equal lists imply agreement on every probe word, including the empty word. Evaluate the tree on the representative and use `Access.blind_iff`. Conversely each fixed word is a tree. The result concerns terminal answers. It does not conserve intervention cost or the final physical state.
+
+[T] Two bits start behind a blank display. Asking left shows the left bit and clears it. Asking right shows the right bit and clears both. Left then right works. Reversing the order loses the left bit. Change only the left command so it also erases both bits. All separate readings stay identical, yet no adaptive tree on one copy can even decide whether the bits differ. Whichever question is asked first, two inputs with opposite correct answers now give the same whole state. This is a deterministic counterexample. A study of recall would also have to control preparation differences and noise.
+
+### A trace in a relation {#trace}
+
+Let a mark be $m\in\{0,1\}$ and an independent, equally likely key be $k$. Record $r=m\oplus k$ and keep $k$ in a second register. For either mark the report alone is evenly split, and so is the key alone. A reader with both reconstructs $m=r\oplus k$. If only $r$ survives and every future operation uses that record alone, the preparations $(m,k)=(0,0)$ and $(1,1)$ are indistinguishable forever. The impossibility is conditional on losing access to the second register. Neither a null effect in one channel nor a successful joint decoder locates a subject of experience.
+
+[Proposed test] Randomize the mapping from two physical targets to keys after presentation, and escrow the assignment separately. Score the stored keypress alone, the assignment alone, and the paired record against the physical target on held-out trials. Shuffle the assignments across trials as a control. The idealized prediction of chance performance from either component requires balanced targets, fresh independent assignments and faithful responding. Record omissions and inspect timing separately. Repeat with a question about the participant’s impression. Here the paired record identifies the answer they gave under that assignment. It supplies no independent ground truth for their impression.
+
+[Proof of adaptive access and control](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/InquiryExperienceControl.lean) · [When registration permits safe feedback](/docs/applied/coherence-cybernetics/sensorimotor#selection)
+
 ## What survives a change of vocabulary {#translation}
 
 Take two catalogues describing the **same episodes**. Each name has a recorded example. Suppose two episodes receive the same name in the first catalogue exactly when they receive the same name in the second. Then there is one and only one translation compatible with all the paired examples; its inverse exists. To translate a name, take its example and read the other catalogue. The agreement condition makes the result independent of which example was selected (`sameDistinctions`). A single pair grouped together on one side and distinguished on the other refutes exact translation.
