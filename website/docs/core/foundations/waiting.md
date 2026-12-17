@@ -122,4 +122,6 @@ $$
 
 [P] The inference from availability to inevitability concerns every complete history of a specified source. The existence of these mathematical histories cannot supply the physical occurrence of an opportunity. A claim about the first event in the universe must independently account for the preparation, the availability of a next opportunity, the treatment of pauses and what counts as a record. A timer already ticking in silence is an instance of motion.
 
+[Where does the record come from?](./retention#transfer) The next test asks which distinctions survive a transfer and whether the supply lasts.
+
 [Experiments](../../reference/falsifiability#waiting) · [Proofs and checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#waiting)

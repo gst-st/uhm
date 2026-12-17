@@ -11,6 +11,7 @@ from inquiry_substrate_contracts import install as substrate_contracts, check_co
 from inquiry_activation_contracts import install as activation_contracts, check_controls as check_activation_controls
 from inquiry_first_contracts import install as first_contracts, check_controls as check_first_controls
 from inquiry_waiting_contracts import install as waiting_contracts, check_controls as check_waiting_controls
+from inquiry_retention_contracts import install as retention_contracts, check_controls as check_retention_controls
 import hashlib
 import json
 from pathlib import Path
@@ -2608,7 +2609,10 @@ FIRST_TYPES, FIRST_SPECS = first_contracts(app,arity,pi,arrow,quantify,telescope
 
 WAITING_TYPES, WAITING_SPECS = waiting_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
 
+RETENTION_TYPES, RETENTION_SPECS = retention_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
+
 LOGICAL_TYPES = {
+    **RETENTION_TYPES,
     **WAITING_TYPES,
     **FIRST_TYPES,
     **ACTIVATION_TYPES,
@@ -3246,6 +3250,7 @@ SPECS = [
     *ACTIVATION_SPECS,
     *FIRST_SPECS,
     *WAITING_SPECS,
+    *RETENTION_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3276,6 +3281,8 @@ def main():
     check_activation_controls((ROOT/'InquiryActivationControls.vr').read_text(), compact, expect)
     check_first_controls((ROOT/'InquiryFirstControls.vr').read_text(), compact, expect)
     check_waiting_controls((ROOT/'InquiryWaitingControls.vr').read_text(), compact, expect)
+    retention = check_retention_controls((ROOT/'InquiryRetentionControls.vr').read_text(), compact, expect)
+    retention['source_sha256'] = digest((ROOT/'inquiry_retention_contracts.py').read_bytes())
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())
@@ -3284,6 +3291,7 @@ def main():
     check_incidence_words((ROOT/'SevenIncidence.vr').read_text(),audit)
     audit['source_sha256'] = digest((ROOT/'seven_partition_audit.py').read_bytes())
     receipt={'binary_sha256':digest(checker.read_bytes()), 'external_python_seven':audit,
+             'external_python_retention':retention,
              'declarations':[]}
     for filename,profile,name,cases,old,new in SPECS:
         source=(ROOT/filename).read_text()

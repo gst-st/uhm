@@ -1,0 +1,22 @@
+// Row-major masks abcd and uvwt describe misses and hits on {0,1}.
+// Both labels are allowed on the same ordered pair. A miss preserves
+// the bit, so the two miss loops a,d impose no restriction.
+fn retention_graph(a:Bool,b:Bool,c:Bool,d:Bool,u:Bool,v:Bool,w:Bool,t:Bool)->Bool
+    ensures result
+{
+    // H0 is 0 and also 1 if b. Take the first hit from H0, then
+    // close under either edge. At most one more step adds a state.
+    let p = u || (b && w);
+    let q = v || (b && t);
+    let seen0 = p || (q && (c || w));
+    let seen1 = q || (p && (b || v));
+    let merge = seen0 || (b && seen1);
+
+    // Direct edge constraints for the two candidate readers 00, 01.
+    // The row of 1 is relevant only when it is reachable.
+    let low = !u && !v && (!(b || v) || (!w && !t));
+    let high = !u && !b && (!(b || v) || (!c && !w));
+    let canonical = !seen0 && ((!seen1 && low) || (seen1 && high));
+    ((low || high)==!merge) && (canonical==!merge) &&
+        ((low && high)==!(u || b || v))
+}

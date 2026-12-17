@@ -1,0 +1,112 @@
+// Fix the command of interest. A miss is a step without that event,
+// a hit is an execution of the command. Both may connect the same
+// ordered pair of states. A dead end needs no outgoing step.
+//
+// H0(x) is the fold from s to x using only misses. H1(x) has two
+// predicates p and q for histories before and after the first hit.
+// Either kind of edge preserves q. The extra index classifies proofs
+// of histories and does not add a bit to the underlying state X.
+
+// First verify a proposed local reader on H0. The auxiliary predicate
+// live may be ordinary reachability. No law is imposed outside it.
+// Carry both liveness and the reading by passing them to a consumer.
+public theorem retention_before(
+    X:Type,miss:fn(X,X)->Type,s:X,
+    live:fn(X)->Type,base:live(s),
+    close:fn<i:meta X,j:meta X>(miss(i,j),live(i))->live(j),
+    B:Type,zero:B,read:fn(X)->B,start:Path<B>(read(s),zero),
+    keep:fn<i:meta X,j:meta X>(miss(i,j),live(i),Path<B>(read(i),zero))->Path<B>(read(j),zero),
+    x:X,before:fn<p:meta fn(X)->Type>(
+        p(s),fn<i:meta X,j:meta X>(miss(i,j),p(i))->p(j))->p(x)):read(x)==zero
+proof = before(|i:X| forall k:fn(live(i),Path<B>(read(i),zero))->Path<B>(read(x),zero). read(x)==zero,
+    |k:fn(live(s),Path<B>(read(s),zero))->Path<B>(read(x),zero)| k(base,start),
+    |i:X| |j:X| |e:miss(i,j)|
+    |ih:fn(fn(live(i),Path<B>(read(i),zero))->Path<B>(read(x),zero))->Path<B>(read(x),zero)|
+    |k:fn(live(j),Path<B>(read(j),zero))->Path<B>(read(x),zero)|
+        ih(|a:live(i)| |eq:Path<B>(read(i),zero)| k(close(i,j,e,a),keep(i,j,e,a,eq))),
+    |a:live(x)| |eq:Path<B>(read(x),zero)| eq);
+
+// The hit rule writes one on every reachable hit. Before the first
+// hit only liveness is needed. Afterwards keep one on misses and
+// write it again on repeated hits. No initial reading is assumed.
+public theorem retention_after(
+    X:Type,miss:fn(X,X)->Type,hit:fn(X,X)->Type,s:X,
+    live:fn(X)->Type,base:live(s),
+    quiet:fn<i:meta X,j:meta X>(miss(i,j),live(i))->live(j),
+    fired:fn<i:meta X,j:meta X>(hit(i,j),live(i))->live(j),
+    B:Type,one:B,read:fn(X)->B,
+    keep:fn<i:meta X,j:meta X>(miss(i,j),live(i),Path<B>(read(i),one))->Path<B>(read(j),one),
+    mark:fn<i:meta X,j:meta X>(hit(i,j),live(i))->Path<B>(read(j),one),
+    x:X,after:fn<p:meta fn(X)->Type,q:meta fn(X)->Type>(
+        p(s),fn<i:meta X,j:meta X>(miss(i,j),p(i))->p(j),
+        fn<i:meta X,j:meta X>(hit(i,j),p(i))->q(j),
+        fn<i:meta X,j:meta X>(miss(i,j),q(i))->q(j),
+        fn<i:meta X,j:meta X>(hit(i,j),q(i))->q(j))->q(x)):read(x)==one
+proof = after(live,|i:X| forall k:fn(live(i),Path<B>(read(i),one))->Path<B>(read(x),one). read(x)==one,
+    base,quiet,
+    |i:X| |j:X| |e:hit(i,j)| |a:live(i)|
+    |k:fn(live(j),Path<B>(read(j),one))->Path<B>(read(x),one)|
+        k(fired(i,j,e,a),mark(i,j,e,a)),
+    |i:X| |j:X| |e:miss(i,j)|
+    |ih:fn(fn(live(i),Path<B>(read(i),one))->Path<B>(read(x),one))->Path<B>(read(x),one)|
+    |k:fn(live(j),Path<B>(read(j),one))->Path<B>(read(x),one)|
+        ih(|a:live(i)| |eq:Path<B>(read(i),one)| k(quiet(i,j,e,a),keep(i,j,e,a,eq))),
+    |i:X| |j:X| |e:hit(i,j)|
+    |ih:fn(fn(live(i),Path<B>(read(i),one))->Path<B>(read(x),one))->Path<B>(read(x),one)|
+    |k:fn(live(j),Path<B>(read(j),one))->Path<B>(read(x),one)|
+        ih(|a:live(i)| |eq:Path<B>(read(i),one)| k(fired(i,j,e,a),mark(i,j,e,a))),
+    |a:live(x)| |eq:Path<B>(read(x),one)| eq);
+
+// Append any finite suffix to a hit history. The conclusion is H1(y)
+// with its two predicates and four step rules exposed. This is true
+// even when no one can infer the event from the endpoint.
+public theorem retention_extend(
+    X:Type,miss:fn(X,X)->Type,hit:fn(X,X)->Type,s:X,
+    x:X,after:fn<p:meta fn(X)->Type,q:meta fn(X)->Type>(
+        p(s),fn<i:meta X,j:meta X>(miss(i,j),p(i))->p(j),
+        fn<i:meta X,j:meta X>(hit(i,j),p(i))->q(j),
+        fn<i:meta X,j:meta X>(miss(i,j),q(i))->q(j),
+        fn<i:meta X,j:meta X>(hit(i,j),q(i))->q(j))->q(x),
+    y:X,tail:fn<m:meta fn(X)->Type>(m(x),
+        fn<i:meta X,j:meta X>(miss(i,j),m(i))->m(j),
+        fn<i:meta X,j:meta X>(hit(i,j),m(i))->m(j))->m(y),
+    p:fn(X)->Type,q:fn(X)->Type,base:p(s),
+    quiet:fn<i:meta X,j:meta X>(miss(i,j),p(i))->p(j),
+    first:fn<i:meta X,j:meta X>(hit(i,j),p(i))->q(j),
+    keep:fn<i:meta X,j:meta X>(miss(i,j),q(i))->q(j),
+    repeat:fn<i:meta X,j:meta X>(hit(i,j),q(i))->q(j)):q(y)
+proof = tail(q,after(p,q,base,quiet,first,keep,repeat),keep,repeat);
+
+// These two implications apply to any classes, in particular the
+// two history folds above. An exact function of the endpoint must
+// separate H0 and H1. Equality elimination on B suffices.
+public theorem retention_merge(
+    X:Type,h0:fn(X)->Type(1),h1:fn(X)->Type(1),B:Type,zero:B,one:B,
+    subst:fn<a:meta B,b:meta B,p:meta fn(B)->Type>(Path<B>(a,b),p(a))->p(b),
+    apart:fn<F:meta Type>(Path<B>(zero,one))->F,
+    read:fn(X)->B,
+    off:fn<i:meta X>(h0(i))->Path<B>(read(i),zero),
+    on:fn<i:meta X>(h1(i))->Path<B>(read(i),one),
+    x:X,before:h0(x),after:h1(x),R:Type):R
+proof = apart(R,subst(read(x),zero,|b:B| b==one,off(x,before),on(x,after)));
+
+// Conversely take the decision bit for H1. The cases certify the bit
+// against H1 alone, without any reference to H0. The disjointness
+// premise rules out a positive answer on H0. No decision procedure
+// for arbitrary reachability is derived here.
+public theorem retention_classifier(
+    X:Type,h0:fn(X)->Type(1),h1:fn(X)->Type(1),B:Type,zero:B,one:B,
+    disjoint:fn<i:meta X,F:meta Type>(h0(i),h1(i))->F,
+    test:fn(X)->B,cases:fn<i:meta X,F:meta Type>(
+        fn(h1(i),Path<B>(test(i),one))->F,
+        fn(fn<R:meta Type>(h1(i))->R,Path<B>(test(i),zero))->F)->F,
+    out:Type,use:fn<read:meta fn(X)->B>(
+        fn<i:meta X>(h0(i))->Path<B>(read(i),zero),
+        fn<i:meta X>(h1(i))->Path<B>(read(i),one))->out):out
+proof = use(test,
+    |i:X| |a:h0(i)| cases(i,test(i)==zero,
+        |b:h1(i)| |eq:Path<B>(test(i),one)| disjoint(i,test(i)==zero,a,b),
+        |absent:fn<R:meta Type>(h1(i))->R| |eq:Path<B>(test(i),zero)| eq),
+    |i:X| |b:h1(i)| cases(i,test(i)==one,
+        |yes:h1(i)| |eq:Path<B>(test(i),one)| eq,
+        |absent:fn<R:meta Type>(h1(i))->R| |eq:Path<B>(test(i),zero)| absent(test(i)==one,b)));

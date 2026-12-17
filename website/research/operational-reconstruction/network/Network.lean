@@ -222,6 +222,8 @@ import InquiryTurnover
 import InquiryScarcity
 import InquiryTraceCapacity
 import InquiryPassive
+import InquiryCarry
+import InquiryProvision
 import InquiryWaitingTime
 import InquiryWaiting
 import InquiryOccurrence

@@ -1,0 +1,59 @@
+// Composition c(i,j,k,p,f) is f after p. A step from i to j carries
+// a co-arrow p : H(j,i). Only these arrows have to be epic. Transport
+// two records with the same target by precomposing both at each step.
+// The fold covers any finite chain, including the empty chain.
+public theorem retention_epi(
+    X:Type,H:fn(X,X)->Type,c:fn<i:meta X,j:meta X,k:meta X>(H(i,j),H(j,k))->H(i,k),
+    step:fn<i:meta X,j:meta X>(H(j,i))->Type,
+    epi:fn<i:meta X,j:meta X,p:meta H(j,i),a:meta X,u:meta H(i,a),v:meta H(i,a)>(
+        step(i,j,p),Path<H(j,a)>(c(j,i,a,p,u),c(j,i,a,p,v)))->Path<H(i,a)>(u,v),
+    a:X,x:X,f:H(x,a),g:H(x,a),apart:fn<F:meta Type>(Path<H(x,a)>(f,g))->F,
+    y:X,b:H(y,a),d:H(y,a),
+    chain:fn<m:meta fn<i:meta X>(H(i,a),H(i,a))->Type>(m(x,f,g),
+        fn<i:meta X,j:meta X,p:meta H(j,i),u:meta H(i,a),v:meta H(i,a)>(
+            step(i,j,p),m(i,u,v))->m(j,c(j,i,a,p,u),c(j,i,a,p,v)))->m(y,b,d),
+    R:Type,merged:Path<H(y,a)>(b,d)):R
+proof = chain(|i:X| |u:H(i,a)| |v:H(i,a)| forall same:Path<H(i,a)>(u,v). R,
+    apart(R),
+    |i:X| |j:X| |p:H(j,i)| |u:H(i,a)| |v:H(i,a)| |e:step(i,j,p)|
+    |ih:fn(Path<H(i,a)>(u,v))->R| |same:Path<H(j,a)>(c(j,i,a,p,u),c(j,i,a,p,v))|
+        ih(epi(i,j,p,a,u,v,e,same)),
+    merged);
+
+// A trial starts simultaneously at a(x) and x. Both components take
+// the same finite number of d steps. Only the forward inequality of
+// the square and monotonicity of d are needed to slide the trial.
+public theorem retention_slide(
+    X:Type,a:fn(X)->X,d:fn(X)->X,rel:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(rel(i,j),rel(j,k))->rel(i,k),
+    mono:fn<i:meta X,j:meta X>(rel(i,j))->rel(d(i),d(j)),
+    square:fn<i:meta X>(Path<X>(i,i))->rel(d(a(i)),a(d(i))),
+    x:X,base:rel(a(x),a(x)),u:X,v:X,
+    trial:fn<m:meta fn(X,X)->Type>(m(a(x),x),
+        fn<i:meta X,j:meta X>(m(i,j))->m(d(i),d(j)))->m(u,v)):rel(u,a(v))
+proof = trial(|i:X| |j:X| rel(i,a(j)),base,
+    |i:X| |j:X| |ih:rel(i,a(j))|
+        trans(d(i),d(a(j)),a(d(j)),mono(i,a(j),ih),square(j,@builtin_refl(j))));
+
+// Fix p : x -> y and a candidate old f : y -> x. To rule out an
+// old preimage of id(x), cancellation is needed only with target y.
+// Supply the unit laws as substitution along equalities. If f after
+// p is id(x), associativity gives p after f after p = p. Cancelling
+// p gives the other inverse law, contradicting strict noninvertibility.
+public theorem retention_fresh(
+    X:Type,H:fn(X,X)->Type,c:fn<i:meta X,j:meta X,k:meta X>(H(i,j),H(j,k))->H(i,k),
+    x:X,y:X,p:H(x,y),idx:H(x,x),idy:H(y,y),
+    epi:fn<u:meta H(y,y),v:meta H(y,y)>(
+        Path<H(x,y)>(c(x,y,y,p,u),c(x,y,y,p,v)))->Path<H(y,y)>(u,v),
+    proper:fn<r:meta H(y,x),F:meta Type>(
+        Path<H(x,x)>(c(x,y,x,p,r),idx),Path<H(y,y)>(c(y,x,y,r,p),idy))->F,
+    subst:fn<u:meta H(x,x),v:meta H(x,x),m:meta fn(H(x,x))->Type>(
+        Path<H(x,x)>(u,v),m(u))->m(v),
+    left:fn<m:meta fn(H(x,y))->Type>(m(c(x,x,y,idx,p)))->m(p),
+    right:fn<m:meta fn(H(x,y))->Type>(m(p))->m(c(x,y,y,p,idy)),
+    f:H(y,x),assoc:Path<H(x,y)>(c(x,y,y,p,c(y,x,y,f,p)),c(x,x,y,c(x,y,x,p,f),p)),
+    R:Type,old:Path<H(x,x)>(c(x,y,x,p,f),idx)):R
+proof = proper(f,R,old,epi(c(y,x,y,f,p),idy,
+    right(|v:H(x,y)| c(x,y,y,p,c(y,x,y,f,p))==v,
+        left(|v:H(x,y)| c(x,y,y,p,c(y,x,y,f,p))==v,
+            subst(c(x,y,x,p,f),idx,|u:H(x,x)| c(x,y,y,p,c(y,x,y,f,p))==c(x,x,y,u,p),old,assoc)))));

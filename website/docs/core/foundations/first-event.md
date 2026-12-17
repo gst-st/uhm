@@ -41,6 +41,8 @@ $$
 
 ## From possible actions to an ordered sequence {#stages}
 
+[T] The [two-object example](./retention#absorber) shows why the restriction in the next argument matters. The same activation can witness A-6 at the anchor and A-8 while its object orbit stabilizes after a single change.
+
 [T] Write $u\succeq v$ when there is an arrow $u\to v$. For the preorder models with the specified two 2-cells, A-8 for the chosen activation and anchor says precisely that the set of targets reachable from some stage $A^n e$ is not the set reachable from any one object. In the reverse implication of this equivalence the comparison maps retain each 2-cell label, using a common later stage. We make no such reduction for an arbitrary two-category.
 
 [T] The co-step $Ae\succeq e$ propagates forward. If any earlier stage reached a later one, applying $A$ repeatedly would fold every subsequent stage back into a finite prefix. The last stage of the prefix would have the entire reach, contradicting A-8.

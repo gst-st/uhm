@@ -19,6 +19,15 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## What can a later observer read? {#retention}
+
+[P] Fix the preparation, the system boundary, the event and the readout before collecting data. Keep a separate execution log inaccessible to the decoder. The experiments have different rejection conditions.
+
+1. Compare the preparation with the [two-switch return](../core/foundations/retention#organization). Record the post-payment balance as well. A matched current reading with conflicting event labels refutes exact recovery. Include the empty history. To control for duration compare the [two one-step commands](../core/foundations/retention#event) too.
+2. Check the [transport law](../core/foundations/retention#pilot) independently of the two comparisons. In the capped control at $k$ the two orders of application give $k$ and $k+1$. In the roof control the upper test fails. On infinite carriers a finite run alone cannot certify the law.
+3. With unit debit and initial stock $B>0$ compare no return to a one-unit return. The former must reject the next request after exactly $B$ successes. The latter must serve every finite series under the declared payment rule. Refusing despite adequate funds rejects that rule. A missing request tests neither case.
+4. At address zero in the integer model, compare [applying that address twice and applying its self-image on the second call](../core/foundations/retention#symmetry). Both start at zero. The expected final levels are one and two. Equality would falsify this particular model, independently of the resource accounting.
+
 ## Can the signal be postponed forever? {#waiting}
 
 [P] Before testing, fix the complete state, the unit of opportunity, the allowed commands and the event test. Count a command as executed only with a transition receipt. A lost record is missing data.
