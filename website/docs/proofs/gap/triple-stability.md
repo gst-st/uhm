@@ -4,7 +4,7 @@ slug: /proofs/gap/triple-stability
 description: "A sharp error bound, a 21-setting design and the optimum for integer percentages in population covariance measurements."
 ---
 
-# How to measure the weights of all 35 triples {#design}
+# How to measure the weights of all 35 triples
 
 [Two preparations](/docs/proofs/gap/fano-channel#two-inputs) can distinguish any two covers in exact arithmetic. Yet the most weakly visible change of weights can disappear in the last digits of a measurement. The design problem is to make that change as visible as possible **before any data are collected**.
 
