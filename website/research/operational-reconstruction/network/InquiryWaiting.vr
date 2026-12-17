@@ -1,0 +1,130 @@
+// An edge is a step of the complete record. Include the padding
+// self-loop at each dead end. A waiting step is an edge with equal
+// readings. No restriction is placed on the other possible edges.
+//
+// Lift accessibility at rank(x) to accessibility at x. Only waiting
+// steps must decrease, and induction is required only below the
+// initial rank. There need not be a uniform finite bound on delays.
+public theorem waiting_rank(
+    X:Type,Y:Type,edge:fn(X,X)->Type,read:fn(X)->Y,
+    L:Type,lt:fn(L,L)->Type,rank:fn(X)->L,
+    subst:fn<a:meta L,b:meta L,p:meta fn(L)->Type>(Path<L>(a,b),p(a))->p(b),
+    drop:fn<i:meta X,j:meta X>(edge(i,j),Path<Y>(read(i),read(j)))->lt(rank(j),rank(i)),
+    x:X,ind:fn<q:meta fn(L)->Type(1)>(
+        fn<a:meta L>(fn<b:meta L>(lt(b,a))->q(b))->q(a))->q(rank(x)),
+    p:fn(X)->Type(1),step:fn<i:meta X>(
+        fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)))->p(j))->p(i)):p(x)
+proof = ind(|a:L| forall i:X. forall eq:Path<L>(rank(i),a). p(i),
+    |a:L| |ih:fn<b:meta L>(lt(b,a))->fn<j:meta X>(Path<L>(rank(j),b))->p(j)|
+    |i:X| |eq:Path<L>(rank(i),a)|
+        step(i,|j:X| |e:edge(i,j)| |quiet:Path<Y>(read(i),read(j))|
+            ih(rank(j),subst(rank(i),a,|u:L| lt(rank(j),u),eq,drop(i,j,e,quiet)),
+                j,@builtin_refl(rank(j)))),
+    x,@builtin_refl(rank(x)));
+
+// Each occupied member of the trap has at least one waiting
+// successor in it. Visible exits may also exist. Induction over all
+// waiting successors rules out such a trap containing the start.
+public theorem waiting_exclude(
+    X:Type,Y:Type,edge:fn(X,X)->Type,read:fn(X)->Y,
+    x:X,acc:fn<p:meta fn(X)->Type(1)>(fn<i:meta X>(
+        fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)))->p(j))->p(i))->p(x),
+    trap:fn(X)->Type(1),start:trap(x),
+    inside:fn<i:meta X,F:meta Type>(trap(i),
+        fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)),trap(j))->F)->F,
+    R:Type):R
+proof = acc(|i:X| forall member:trap(i). R,
+    |i:X| |ih:fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)),trap(j))->R|
+    |member:trap(i)| inside(i,R,member,ih),
+    start);
+
+// For a silent record h take the image of h. Membership of i is
+// the existential witness of some index t with h(t)=i. Use exactly
+// the next index s(t) to obtain a successor, even for repeated states.
+// The predicate lives in Type(1) because it quantifies over result types.
+public theorem waiting_history(
+    X:Type,Y:Type,edge:fn(X,X)->Type,read:fn(X)->Y,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    N:Type,z:N,s:fn(N)->N,h:fn(N)->X,
+    record:fn<t:meta N,F:meta Type>(
+        fn(edge(h(t),h(s(t))),Path<Y>(read(h(t)),read(h(s(t)))))->F)->F,
+    R:Type,use:fn<trap:meta fn(X)->Type(1)>(trap(h(z)),
+        fn<i:meta X,F:meta Type>(trap(i),
+            fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)),trap(j))->F)->F)->R):R
+proof = use(
+    |i:X| forall out:Type. forall k:fn<t:meta N>(Path<X>(h(t),i))->out. out,
+    |out:Type| |k:fn<t:meta N>(Path<X>(h(t),h(z)))->out| k(z,@builtin_refl(h(z))),
+    |i:X| |out:Type|
+    |member:fn<f:meta Type>(fn<t:meta N>(Path<X>(h(t),i))->f)->f|
+    |give:fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)),
+        fn<f:meta Type>(fn<t:meta N>(Path<X>(h(t),j))->f)->f)->out|
+        member(out,|t:N| |eq:Path<X>(h(t),i)|
+            record(t,out,|e:edge(h(t),h(s(t)))| |quiet:Path<Y>(read(h(t)),read(h(s(t))))|
+                give(h(s(t)),subst(h(t),i,|u:X| edge(u,h(s(t))),eq,e),
+                    subst(h(t),i,|u:X| read(u)==read(h(s(t))),eq,quiet),
+                    |f:Type| |k:fn<n:meta N>(Path<X>(h(n),h(s(t))))->f|
+                        k(s(t),@builtin_refl(h(s(t))))))));
+
+// Extract the first change on the supplied record. At every index
+// either the readings differ or the record gives one of the waiting
+// successors covered by the induction hypothesis. Equality of the
+// readings must be decidable here. No choice of a new path is made.
+public theorem waiting_first(
+    X:Type,Y:Type,edge:fn(X,X)->Type,read:fn(X)->Y,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    N:Type,z:N,s:fn(N)->N,h:fn(N)->X,
+    record:fn<t:meta N,F:meta Type>(fn(edge(h(t),h(s(t))))->F)->F,
+    acc:fn<p:meta fn(X)->Type(1)>(fn<i:meta X>(
+        fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)))->p(j))->p(i))->p(h(z)),
+    decide:fn<a:meta Y,b:meta Y,R:meta Type>(
+        fn(Path<Y>(a,b))->R,fn(fn<F:meta Type>(Path<Y>(a,b))->F)->R)->R,
+    m:fn(N)->Type,
+    now:fn<t:meta N>(fn<F:meta Type>(Path<Y>(read(h(t)),read(h(s(t)))))->F)->m(t),
+    later:fn<t:meta N>(Path<Y>(read(h(t)),read(h(s(t)))),m(s(t)))->m(t)):m(z)
+proof = acc(|i:X| forall t:N. forall eq:Path<X>(h(t),i).
+        forall out:Type. forall k:fn(m(t))->out. out,
+    |i:X| |ih:fn<j:meta X>(edge(i,j),Path<Y>(read(i),read(j)))->
+        fn<t:meta N>(Path<X>(h(t),j))->fn<out:meta Type>(fn(m(t))->out)->out|
+    |t:N| |eq:Path<X>(h(t),i)| |out:Type| |k:fn(m(t))->out|
+        decide(read(h(t)),read(h(s(t))),out,
+            |quiet:Path<Y>(read(h(t)),read(h(s(t))))|
+                record(t,out,|e:edge(h(t),h(s(t)))|
+                    ih(h(s(t)),
+                        subst(h(t),i,|u:X| edge(u,h(s(t))),eq,e),
+                        subst(h(t),i,|u:X| read(u)==read(h(s(t))),eq,quiet),
+                        s(t),@builtin_refl(h(s(t))),out,|tail:m(s(t))| k(later(t,quiet,tail)))),
+            |apart:fn<F:meta Type>(Path<Y>(read(h(t)),read(h(s(t)))))->F| k(now(t,apart))),
+    z,@builtin_refl(h(z)),m(z),|hit:m(z)| hit);
+
+// Fold a finite silent prefix backwards from its actual endpoint y.
+// On each step, payment plus the remaining stock cannot exceed the
+// previous stock plus that step's refill. The only lower bound needed
+// is nonnegativity of the final stock. Gross payments are bounded by
+// initial stock plus total refills. Refills themselves are unrestricted.
+public theorem waiting_balance(
+    X:Type,Y:Type,edge:fn(X,X)->Type,read:fn(X)->Y,
+    N:Type,z:N,add:fn(N,N)->N,le:fn(N,N)->Type,
+    unit:fn<a:meta N,p:meta fn(N)->Type>(p(a))->p(add(a,z)),
+    assoc:fn<a:meta N,b:meta N,c:meta N,p:meta fn(N)->Type>(
+        p(add(add(a,b),c)))->p(add(a,add(b,c))),
+    left:fn<a:meta N,b:meta N,c:meta N>(le(b,c))->le(add(a,b),add(a,c)),
+    right:fn<a:meta N,b:meta N,c:meta N>(le(a,b))->le(add(a,c),add(b,c)),
+    trans:fn<a:meta N,b:meta N,c:meta N>(le(a,b),le(b,c))->le(a,c),
+    stock:fn(X)->N,pay:fn(X,X)->N,fill:fn(X,X)->N,
+    local:fn<i:meta X,j:meta X>(edge(i,j),Path<Y>(read(i),read(j)))->
+        le(add(pay(i,j),stock(j)),add(stock(i),fill(i,j))),
+    x:X,y:X,nonneg:le(z,stock(y)),bill:N,credit:N,
+    run:fn<m:meta fn(X,N,N)->Type>(m(y,z,z),
+        fn<i:meta X,j:meta X,t:meta N,c:meta N>(
+            edge(i,j),Path<Y>(read(i),read(j)),m(j,t,c))->
+            m(i,add(pay(i,j),t),add(fill(i,j),c)))->m(x,bill,credit)):
+    le(bill,add(stock(x),credit))
+proof = run(|i:X| |t:N| |c:N| le(t,add(stock(i),c)),
+    unit(stock(y),|a:N| le(z,a),nonneg),
+    |i:X| |j:X| |t:N| |c:N| |e:edge(i,j)| |quiet:Path<Y>(read(i),read(j))|
+    |ih:le(t,add(stock(j),c))|
+        trans(add(pay(i,j),t),add(pay(i,j),add(stock(j),c)),add(stock(i),add(fill(i,j),c)),
+            left(pay(i,j),t,add(stock(j),c),ih),
+            assoc(pay(i,j),stock(j),c,|u:N| le(u,add(stock(i),add(fill(i,j),c))),
+                assoc(stock(i),fill(i,j),c,|v:N| le(add(add(pay(i,j),stock(j)),c),v),
+                    right(add(pay(i,j),stock(j)),add(stock(i),fill(i,j)),c,local(i,j,e,quiet))))));

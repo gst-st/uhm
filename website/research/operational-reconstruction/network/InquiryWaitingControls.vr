@@ -1,0 +1,33 @@
+// States 0 and 1 share a reading. The last state has a different
+// reading. Rows (a,b,u) and (c,d,v) list all edges out of 0 and 1.
+// Pad each empty row with its own loop. Starting at 0, test the
+// two candidate trap sets {0} and {0,1} against two waiting steps
+// and a separate criterion for forced exit in the unpadded table.
+fn waiting_graph(a:Bool,b:Bool,u:Bool,c:Bool,d:Bool,v:Bool)->Bool
+    ensures result
+{
+    let l = a || !(a || b || u);
+    let r = d || !(c || d || v);
+    let trap = l || ((l || b) && (c || r));
+    let two = (l && (l || b)) || (b && (c || r));
+    let forced = !a && (u || b) && (!b || (!c && !d && v));
+    let possible = u || (b && v);
+    (trap==two) && (forced==!trap) && (!forced || possible)
+}
+
+// Binary stocks x,y,z and binary refills a,b. Each edge pays one
+// unit. Check the two-step budget 2+z <= x+a+b and attainability via
+// some middle stock. A closed pair of paying steps is possible
+// exactly for equal stocks and two refills.
+fn paid(x:Bool,y:Bool,a:Bool)->Bool {
+    (x || a) && (!y || (x && a))
+}
+fn waiting_fuel(x:Bool,y:Bool,z:Bool,a:Bool,b:Bool)->Bool
+    ensures result
+{
+    let path = paid(x,y,a) && paid(y,z,b);
+    let via = (paid(x,false,a) && paid(false,z,b)) || (paid(x,true,a) && paid(true,z,b));
+    let covers = ((x && a) || (x && b) || (a && b)) && (!z || (x && a && b));
+    let cycle = paid(x,y,a) && paid(y,x,b);
+    (!path || covers) && (via==covers) && (cycle==((x==y) && a && b))
+}

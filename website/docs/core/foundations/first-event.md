@@ -105,4 +105,6 @@ At a dead end or with a self-loop the constant history is complete. Otherwise ev
 
 [P] The unresolved physical input is a rule that selects a realized history, its preparation and which distinctions can be registered. Counting possible evaluations supplies none of these. The deterministic argument about rest also cannot be applied to an incomplete state, a randomly timed transition or an externally varying law without further assumptions.
 
+[What rules out waiting forever?](./waiting#deadline) When the state changes but the instrument remains silent, the first signal depends on hidden return paths and chain height.
+
 [Experimental tests](../../reference/falsifiability#first-event) · [Proofs and scope](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#first-event)

@@ -38,6 +38,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/origin-of-the-medium',
         'core/foundations/autonomous-interaction',
         'core/foundations/first-event',
+        'core/foundations/waiting',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

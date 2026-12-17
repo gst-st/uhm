@@ -19,6 +19,14 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Can the signal be postponed forever? {#waiting}
+
+[P] Before testing, fix the complete state, the unit of opportunity, the allowed commands and the event test. Count a command as executed only with a transition receipt. A lost record is missing data.
+
+1. Independently of the trial trace, recover reachability and verify convexity, [grade $n$ and the three exit conditions](../core/foundations/waiting#deadline). Check that continuations exist. For a particular command compute the grade on the [persistent record](../core/foundations/waiting#record).
+2. In the [integer example](../core/foundations/waiting#machine) choose threshold $b+1$. Self-application should first signal at step $b+1$. In a second trial use the bottom command at every opportunity, keeping the resource supply. The level should remain zero. Reachability is unchanged.
+3. Under verified grade $n$ and convexity, $n+1$ silent steps refute universal response. Reconstruct a return path at one of these steps and exhibit a repeatable circuit or a dead end. If all three exit conditions were independently confirmed, the model, measurement or execution is inconsistent. A series of successful runs alone cannot establish inevitability.
+
 ## Can the available command move the source? {#first-event}
 
 [P] For the [paired sources](../core/foundations/first-event#pair), calibrate the physical threshold on independent preparations. Separate instrument addresses from the names used by the source. Fix the finite level $i$, threshold $i+1$, two hypotheses $k=0,1$ and a record of execution in advance. Without evidence that a step occurred, silence cannot distinguish rest from a missed trigger.

@@ -220,6 +220,10 @@ import InquiryDiscovery
 import InquiryBus
 import InquiryTurnover
 import InquiryScarcity
+import InquiryTraceCapacity
+import InquiryPassive
+import InquiryWaitingTime
+import InquiryWaiting
 import InquiryOccurrence
 import InquiryCompression
 import InquiryEventBoundary
