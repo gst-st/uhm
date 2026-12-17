@@ -18,12 +18,13 @@ KaTeX (там лежит исходный TeX формулы, а не то, чт
 прибор в этом случае ПАДАЕТ и говорит, чего не хватает. Прибор, молчащий на
 устаревших данных, хуже отсутствующего — он выдаёт незнание за проверку.
 """
+import os
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BUILD = ROOT / "build"
+BUILD = pathlib.Path(os.environ.get("UHM_BUILD_DIR", ROOT / "build"))
 DOCS = ROOT / "docs"
 # ОХВАТ: страницы этого сайта пишутся и в `.md`, и в `.mdx`. Образец `*.md`
 # видел 177 файлов там, где их 178, — и страница `coherence-matrix.mdx` была

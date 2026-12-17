@@ -28,9 +28,9 @@
 .home a:hover { text-decoration: none; }
 .home :is(a, button, input):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 4px; }
 .home :is(h1, h2, h3) { color: var(--home-ink); }
-.section h2 { font-size: clamp(1.78rem, 2.7vw, 2.5rem); line-height: 1.18; letter-spacing: -.035em; font-weight: 500; }
+.sectionIntro h2 { font-size: clamp(1.78rem, 2.7vw, 2.5rem); line-height: 1.18; letter-spacing: -.035em; font-weight: 500; }
 .section h3 { font-size: 1.12rem; line-height: 1.35; font-weight: 520; }
-.container, .heroInner, .factStrip { width: min(100% - 5.5rem, 1240px); margin-inline: auto; }
+.container, .heroInner { width: min(100% - 5.5rem, 1240px); margin-inline: auto; }
 
 .hero {
   position: relative;
@@ -43,7 +43,7 @@
 .eyebrow { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.35rem; font-size: .69rem; line-height: 1.5; font-weight: 600; letter-spacing: .125em; text-transform: uppercase; color: var(--home-accent); }
 .brandMark { font-size: 1.35rem; line-height: 1; }
 .home .heroTitle { font-size: clamp(3rem, 4.4vw, 4.4rem); line-height: 1.07; letter-spacing: -.05em; font-weight: 500; margin: 0 0 1.5rem; }
-.heroTitle span { color: var(--home-accent); }
+.heroTitle span { color: var(--home-accent); font-family: Georgia, serif; font-style: italic; font-size: 1.09em; }
 .heroIntro { font-size: clamp(1.04rem, 1.25vw, 1.2rem); line-height: 1.56; max-width: 34rem; margin: 0 0 1.1rem; }
 .heroDescription { color: var(--home-muted); font-size: .92rem; margin: 0 0 1.9rem; max-width: 33rem; line-height: 1.72; }
 .heroActions { display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; }
@@ -59,11 +59,6 @@
 .instrumentHeading span:last-child { font-family: 'Times New Roman', serif; font-size: .95rem; white-space: nowrap; }
 .instrumentHint { text-align: center; color: var(--home-muted); font-size: .72rem; margin: .65rem 0 0; }
 
-.factStrip { display: grid; grid-template-columns: .95fr repeat(4, minmax(0, 1fr)); align-items: center; gap: 1.5rem; border-top: 1px solid var(--home-line); padding-block: 1.55rem; }
-.factStrip > p { font-size: .71rem; line-height: 1.5; color: var(--home-muted); max-width: 11rem; margin: 0; text-transform: uppercase; letter-spacing: .08em; }
-.fact { display: flex; flex-direction: column; gap: .3rem; min-width: 0; padding-left: 1rem; border-left: 1px solid var(--home-line); }
-.fact strong { font-size: 1.38rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--home-ink); }
-.fact span { font-size: .72rem; color: var(--home-muted); line-height: 1.42; }
 
 .section { padding-block: 5.25rem; scroll-margin-top: 5rem; border-bottom: 1px solid var(--home-line); }
 .sectionIntro { max-width: 47rem; margin-bottom: 2.5rem; }
@@ -80,17 +75,16 @@
 .frameworkCard h3 { display: flex; justify-content: space-between; align-items: center; gap: .4rem; margin: 0 0 .7rem; }
 .frameworkCard h3 .arrow { color: var(--home-muted); width: 15px; height: 15px; }
 .frameworkCard:hover h3 { color: var(--home-accent); }
-.frameworkCard p { color: var(--home-muted); font-size: .84rem; line-height: 1.68; margin: 0; }
+.frameworkCard p { color: var(--home-muted); font-size: .92rem; line-height: 1.68; margin: 0; }
 
 .matrixSection { background: var(--home-panel); }
-.matrixLayout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4.5rem; }
-.matrixLayout .sectionIntro { margin-bottom: 1.1rem; }
-.matrixHelp { font-size: .87rem; color: var(--home-accent); }
+.matrixLayout { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 4.5rem; }
+.matrixHelp { margin: 0 0 .65rem; font-size: .82rem; color: var(--home-accent); }
 .roleKey { display: flex; gap: .45rem .9rem; flex-wrap: wrap; margin: 1.25rem 0; }
 .roleKey span { display: inline-flex; align-items: center; gap: .4rem; font-size: .74rem; color: var(--home-muted); }
 .roleKey strong { font-weight: 600; color: var(--home-accent); }
 .modelNote { font-size: .77rem; line-height: 1.6; color: var(--home-muted); max-width: 32rem; margin-bottom: 1.4rem; }
-.semanticInstrument { min-width: 0; max-width: 500px; width: 100%; justify-self: center; padding: 1.35rem; border: 1px solid var(--home-line); border-radius: 14px; background: var(--home-bg); box-shadow: 0 18px 46px -38px color-mix(in srgb, var(--home-accent) 38%, transparent); }
+.semanticInstrument { min-width: 0; max-width: 100%; width: 100%; padding: 1.35rem; border: 1px solid var(--home-line); border-radius: 14px; background: var(--home-bg); box-shadow: 0 18px 46px -38px color-mix(in srgb, var(--home-accent) 38%, transparent); }
 .matrixHeader { display: flex; justify-content: space-around; gap: .6rem; color: var(--home-muted); font-family: 'Times New Roman', serif; font-size: .98rem; margin-bottom: .65rem; }
 .semanticTable { display: table; table-layout: fixed; border-collapse: separate; border-spacing: 3px; width: 100%; margin: 0; overflow: visible; border: 0; border-radius: 0; }
 .semanticTable :is(th, td) { border: 0; padding: 0; text-align: center; vertical-align: middle; background: transparent !important; }
@@ -139,14 +133,10 @@
 .statusColumn li:last-child { border: 0; }
 .statusColumn li a:hover { color: var(--home-accent); text-decoration: underline; text-underline-offset: 3px; }
 
-.verificationBand { margin-top: 2.75rem; padding: 1.75rem 2rem; border: 1px solid var(--home-line); border-radius: 12px; background: var(--home-panel); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem; align-items: center; }
+.verificationBand { margin-top: 2.75rem; padding: 1.75rem 2rem; border: 1px solid var(--home-line); border-radius: 12px; background: var(--home-panel);  }
 .verificationInfo h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
 .verificationInfo p { margin: 0 0 1rem; color: var(--home-muted); font-size: .83rem; line-height: 1.62; }
 .statusLinks { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; }
-.verificationStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
-.metricTile { padding: .8rem .9rem; border-radius: 8px; border: 1px solid var(--home-line); background: var(--home-bg); }
-.metricTile strong { display: block; font-size: 1.18rem; font-weight: 550; font-family: var(--ifm-font-family-monospace, monospace); letter-spacing: -.03em; color: var(--home-ink); }
-.metricTile span { display: block; margin-top: .15rem; font-size: .68rem; color: var(--home-muted); line-height: 1.35; }
 
 .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1.75rem; }
 .filters button { border: 1px solid var(--home-line); border-radius: 20px; padding: .45rem .92rem; background: transparent; color: var(--home-muted); font: inherit; font-size: .78rem; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
@@ -168,21 +158,18 @@
 .readingPath .primaryButton { flex-shrink: 0; }
 
 @media (max-width: 1150px) {
-  .container, .heroInner, .factStrip { width: calc(100% - 3.5rem); }
+  .container, .heroInner { width: calc(100% - 3.5rem); }
   .heroInner { gap: 2.25rem; }
   .home .heroTitle { font-size: 3.2rem; }
   .matrixLayout { gap: 2.75rem; }
   .frameworkGrid { gap: 1.25rem; }
   .statusGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .verificationBand { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
   .heroInner { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2.75rem; }
   .heroText { max-width: 40rem; }
   .home .heroTitle { font-size: clamp(2.9rem, 7vw, 4.2rem); }
   .heroVisual { width: min(100%, 600px); justify-self: center; }
-  .factStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
-  .factStrip > p { grid-column: 1 / -1; max-width: none; }
   .frameworkGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; }
   .matrixLayout { grid-template-columns: 1fr; gap: 2rem; }
   .matrixLayout > div:first-child { max-width: 42rem; }
@@ -190,18 +177,21 @@
   .readingPath { flex-direction: column; align-items: start; gap: 1.5rem; }
 }
 @media (max-width: 600px) {
-  .container, .heroInner, .factStrip { width: calc(100% - 2.25rem); }
+  .container, .heroInner { width: calc(100% - 2.25rem); }
   .heroInner { padding-block: 2.25rem 1.75rem; }
   .home .heroTitle { font-size: clamp(2.45rem, 10vw, 3.4rem); }
   .heroText .eyebrow { font-size: .61rem; letter-spacing: .07em; }
   .heroIntro { font-size: 1.02rem; }
   .heroDescription { font-size: .86rem; }
-  .heroActions { align-items: start; flex-direction: column; gap: .95rem; }
+  .heroActions { gap: .65rem 1rem; }
+  .heroActions :is(.primaryButton,.textLink) { font-size: .8rem; gap: .45rem; min-height: 44px; }
+  .heroActions .primaryButton { padding: .72rem .85rem; }
+  .heroReferences { margin-top: 1rem; font-size: .73rem; gap: .45rem .95rem; }
+  .heroReferences span { display: none; }
+  .heroReferences a { text-decoration: underline; text-underline-offset: .27em; text-decoration-color: var(--home-line); }
+  .heroInner { gap: 1.7rem; }
+  .heroDescription { margin-bottom: 1.3rem; }
   .instrumentHeading { font-size: .65rem; }
-  .factStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding-block: 1.25rem; }
-  .fact { padding-left: .75rem; }
-  .fact strong { font-size: 1.15rem; }
-  .fact span { font-size: .67rem; }
   .section { padding-block: 3.35rem; }
   .sectionIntro { margin-bottom: 1.85rem; }
   .sectionLead { font-size: .88rem; }
@@ -214,7 +204,6 @@
   .bridgeCard { padding: 1.35rem; }
   .statusGrid, .corpusGrid { grid-template-columns: 1fr; }
   .verificationBand { padding: 1.3rem; gap: 1.35rem; }
-  .verificationStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statusLinks { flex-direction: column; gap: .75rem; }
   .filters { gap: .4rem; }
   .filters button { padding: .4rem .7rem; font-size: .73rem; }

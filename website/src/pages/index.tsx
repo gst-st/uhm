@@ -5,12 +5,13 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import {TraceExperiment, TransportExperiment} from '@site/src/components/ActionExperiments';
 import OntologyExplorer from '@site/src/components/OntologyExplorer';
 import {BASIS, FANO_LINES} from '@site/src/components/OntologyExplorer/model';
 import RichText from '@site/src/components/RichText';
 import StrataExplorer from '@site/src/components/StrataExplorer';
-import {DIMENSIONS, cellOf, tr} from '@site/src/data/coherences';
-import {homeCopy, framework, bridges, statusGroups, verificationMetrics, corpus} from '@site/src/data/homepage';
+import {cellOf, tr} from '@site/src/data/coherences';
+import {homeCopy, framework, bridges, statusGroups, corpus} from '@site/src/data/homepage';
 import type {HomeCopyKey, Subject} from '@site/src/data/homepage';
 import styles from './index.module.css';
 
@@ -24,19 +25,13 @@ function Arrow({diagonal = false}: {diagonal?: boolean}) {
 }
 
 /** Exact oriented Fano product e_row * e_col = sign * e_third from canonical FANO_LINES & BASIS. */
-function fanoProductOf(rowLetter: string, colLetter: string): {third: string; sign: '+' | '−'; triple: [string, string, string]} | null {
-  if (rowLetter === colLetter) return null;
-  const rIdx = BASIS.indexOf(rowLetter as (typeof BASIS)[number]) + 1;
-  const cIdx = BASIS.indexOf(colLetter as (typeof BASIS)[number]) + 1;
-  if (rIdx <= 0 || cIdx <= 0) return null;
-  for (const [a, b, c] of FANO_LINES) {
-    const letters: [string, string, string] = [BASIS[a - 1], BASIS[b - 1], BASIS[c - 1]];
-    if (a === rIdx && b === cIdx) return {third: BASIS[c - 1], sign: '+', triple: letters};
-    if (b === rIdx && c === cIdx) return {third: BASIS[a - 1], sign: '+', triple: letters};
-    if (c === rIdx && a === cIdx) return {third: BASIS[b - 1], sign: '+', triple: letters};
-    if (b === rIdx && a === cIdx) return {third: BASIS[c - 1], sign: '−', triple: letters};
-    if (c === rIdx && b === cIdx) return {third: BASIS[a - 1], sign: '−', triple: letters};
-    if (a === rIdx && c === cIdx) return {third: BASIS[b - 1], sign: '−', triple: letters};
+function fanoProductOf(row: number, column: number) {
+  for (const line of FANO_LINES) {
+    const from = line.indexOf(row + 1);
+    const to = line.indexOf(column + 1);
+    if (from < 0 || to < 0 || from === to) continue;
+    const index = line[3 - from - to] - 1;
+    return {index, third: BASIS[index], sign: (from + 1) % 3 === to ? '+' : '−'};
   }
   return null;
 }
@@ -49,7 +44,7 @@ function SectionIntro({number, title, lead, id}: {number: string; title: string;
   </div>;
 }
 
-function HomepageHeader({text}: Pick<LocalProps, 'text'>) {
+function HomepageHeader({text, locale}: LocalProps) {
   return <header className={styles.hero}>
     <div className={styles.heroInner}>
       <div className={styles.heroText}>
@@ -58,8 +53,8 @@ function HomepageHeader({text}: Pick<LocalProps, 'text'>) {
         <p className={styles.heroIntro}>{text('intro')}</p>
         <p className={styles.heroDescription}>{text('description')}</p>
         <div className={styles.heroActions}>
-          <Link className={styles.primaryButton} to="#framework">{text('explore')}<Arrow /></Link>
-          <Link className={styles.textLink} to="/docs/reference/frontier-ledger">{text('frontierLedger')}<Arrow diagonal /></Link>
+          <Link className={styles.primaryButton} to="/docs/core/foundations/retention">{text('explore')}<Arrow /></Link>
+          <Link className={styles.textLink} to="#experiment">{text('experiment')}<Arrow /></Link>
         </div>
         <nav className={styles.heroReferences} aria-label={text('premises')}>
           <Link to="/docs/reference/mathematical-kernel">{text('kernel')}</Link>
@@ -69,21 +64,7 @@ function HomepageHeader({text}: Pick<LocalProps, 'text'>) {
           <Link to="/docs/reference/status-registry">{text('registry')}</Link>
         </nav>
       </div>
-      <div className={styles.heroVisual}>
-        <div className={styles.instrumentHeading}><span>{text('interactive')}</span><span aria-hidden="true">Γ ∈ 𝒟₇</span></div>
-        <OntologyExplorer />
-        <p className={styles.instrumentHint}>{text('interactiveHint')}</p>
-      </div>
-    </div>
-    <div className={styles.factStrip}>
-      <p>{text('factNote')}</p>
-      {([
-        ['7 · 21 · 48', 'factStateLabel'],
-        ['A · B · C', 'factStrataLabel'],
-        ['107 / 0', 'factLeanLabel'],
-        ['V1–V13', 'factSuitesLabel'],
-      ] as const).map(([value, key]) =>
-        <div className={styles.fact} key={key}><strong>{value}</strong><span>{text(key)}</span></div>)}
+      <div className={styles.heroVisual}><TraceExperiment locale={locale} /></div>
     </div>
   </header>;
 }
@@ -99,13 +80,15 @@ function FrameworkSection({locale, text}: LocalProps) {
           <p>{tr(item.text, locale)}</p>
         </Link>)}
       </div>
-      <StrataExplorer locale={locale} />
+      <TransportExperiment locale={locale} />
     </div>
   </section>;
 }
 
-function SemanticMatrix({locale, text}: LocalProps) {
-  const [selected, setSelected] = useState<[number, number]>([0, 1]);
+function SemanticMatrix({locale, text, selected, setSelected}: LocalProps & {
+  selected: [number, number];
+  setSelected: (entry: [number, number]) => void;
+}) {
   const table = useRef<HTMLTableElement>(null);
   const moveFocus = (event: KeyboardEvent<HTMLButtonElement>, i: number, j: number) => {
     let next: [number, number];
@@ -123,23 +106,22 @@ function SemanticMatrix({locale, text}: LocalProps) {
     table.current?.querySelector<HTMLButtonElement>(`[data-semantic-cell="${next[0]}-${next[1]}"]`)?.focus();
   };
   const [a, b] = selected;
-  const row = DIMENSIONS[a];
-  const column = DIMENSIONS[b];
+  const row = BASIS[a];
+  const column = BASIS[b];
   const cell = cellOf(row, column);
-  const fanoProd = fanoProductOf(row, column);
-  const thirdIdx = fanoProd ? DIMENSIONS.indexOf(fanoProd.third as (typeof DIMENSIONS)[number]) : -1;
+  const fanoProd = fanoProductOf(a, b);
 
   return <div className={styles.semanticInstrument} data-testid="semantic-matrix">
     <div className={styles.matrixHeader}><span>Γ = Γ†</span><span>Γ ⪰ 0</span><span>Tr Γ = 1</span></div>
     <table ref={table} className={styles.semanticTable} aria-label={text('matrixTable')}>
-      <thead><tr><th scope="col"><span aria-hidden="true">Γ</span></th>{DIMENSIONS.map(d => <th scope="col" key={d}>{d}</th>)}</tr></thead>
-      <tbody>{DIMENSIONS.map((r, i) => <tr key={r}>
+      <thead><tr><th scope="col"><span aria-hidden="true">Γ</span></th>{BASIS.map(d => <th scope="col" key={d}>{d}</th>)}</tr></thead>
+      <tbody>{BASIS.map((r, i) => <tr key={r}>
         <th scope="row">{r}</th>
-        {DIMENSIONS.map((c, j) => <td key={c}><button type="button"
+        {BASIS.map((c, j) => <td key={c}><button type="button"
           className={clsx(
             styles.semanticCell,
             i === j && styles.diagonal,
-            i === j && i === thirdIdx && styles.cellFanoPartner,
+            i === j && i === fanoProd?.index && styles.cellFanoPartner,
             a === i && b === j && styles.cellSelected,
             a !== b && a === j && b === i && styles.cellConjugate,
           )}
@@ -172,16 +154,25 @@ function SemanticMatrix({locale, text}: LocalProps) {
 
 function MatrixSection(props: LocalProps) {
   const {text} = props;
+  const [selected, setSelected] = useState<[number, number]>([0, 1]);
   return <section className={clsx(styles.section, styles.matrixSection)} id="relations">
-    <div className={clsx(styles.container, styles.matrixLayout)}>
-      <div>
-        <SectionIntro number={text('matrixLabel')} title={text('matrixTitle')} lead={text('matrixText')} />
-        <p className={styles.matrixHelp}>{text('matrixHelp')}</p>
-        <div className={styles.roleKey}>{DIMENSIONS.map(d => <span key={d}><strong>{d}</strong>{tr(cellOf(d, d).name, props.locale)}</span>)}</div>
-        <p className={styles.modelNote}>{text('matrixNote')}</p>
-        <Link className={styles.textLink} to="/docs/core/dynamics/coherence-matrix">{text('matrixLink')}<Arrow /></Link>
+    <div className={styles.container}>
+      <SectionIntro number={text('matrixLabel')} title={text('matrixTitle')} lead={text('matrixText')} />
+      <div className={styles.matrixLayout}>
+        <div className={styles.heroVisual}>
+          <div className={styles.instrumentHeading}><span>{text('interactive')}</span><span aria-hidden="true">Γ ∈ 𝒟₇</span></div>
+          <OntologyExplorer matrixCell={selected} setMatrixCell={setSelected} />
+          <p className={styles.instrumentHint}>{text('interactiveHint')}</p>
+        </div>
+        <div className={styles.heroVisual}>
+          <p className={styles.matrixHelp}>{text('matrixHelp')}</p>
+          <SemanticMatrix {...props} selected={selected} setSelected={setSelected} />
+          <div className={styles.roleKey}>{BASIS.map(d => <span key={d}><strong>{d}</strong>{tr(cellOf(d, d).name, props.locale)}</span>)}</div>
+          <p className={styles.modelNote}>{text('matrixNote')}</p>
+          <Link className={styles.textLink} to="/docs/core/dynamics/coherence-matrix">{text('matrixLink')}<Arrow /></Link>
+        </div>
       </div>
-      <SemanticMatrix {...props} />
+      <StrataExplorer locale={props.locale} />
     </div>
   </section>;
 }
@@ -222,14 +213,6 @@ function StatusSection({locale, text}: LocalProps) {
             <Link className={styles.textLink} to="/docs/reference/falsifiability">{text('falsifiability')}<Arrow /></Link>
           </div>
         </div>
-        <div className={styles.verificationStats} aria-label={text('verificationTitle')}>
-          {verificationMetrics.map((m) => (
-            <div key={m.label.en} className={styles.metricTile}>
-              <strong>{tr(m.value, locale)}</strong>
-              <span>{tr(m.label, locale)}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   </section>;
@@ -267,7 +250,7 @@ export default function Home(): ReactNode {
   const local = {locale, text};
   return <Layout title={text('metadataTitle')} description={text('metadataDescription')}>
     <main className={styles.home}>
-      <HomepageHeader text={text} />
+      <HomepageHeader {...local} />
       <FrameworkSection {...local} />
       <MatrixSection {...local} />
       <BridgesSection {...local} />

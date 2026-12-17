@@ -130,7 +130,10 @@ function chevronPath(x: number, y: number, dx: number, dy: number, size = 4.6) {
   return `M${(x - size * dx + size * 0.72 * dy).toFixed(2)} ${(y - size * dy - size * 0.72 * dx).toFixed(2)} L${(x + size * dx).toFixed(2)} ${(y + size * dy).toFixed(2)} L${(x - size * dx - size * 0.72 * dy).toFixed(2)} ${(y - size * dy + size * 0.72 * dx).toFixed(2)}`;
 }
 
-export default function OntologyExplorer() {
+export default function OntologyExplorer({matrixCell, setMatrixCell}: {
+  matrixCell: [number, number];
+  setMatrixCell: (entry: [number, number]) => void;
+}) {
   const {i18n} = useDocusaurusContext();
   const locale = i18n.currentLocale === 'ru' ? 'ru' : 'en';
   const copy = COPY[locale];
@@ -140,7 +143,6 @@ export default function OntologyExplorer() {
   const [view, setView] = useState<View>('relations');
   const [strength, setStrength] = useState(0.5);
   const [selected, setSelected] = useState(0);
-  const [matrixCell, setMatrixCell] = useState<[number, number]>([0, 1]);
   const [line, setLine] = useState(0);
   const [readoutSetting, setReadoutSetting] = useState<ReadoutSetting>('real');
   const [time, setTime] = useState(0);

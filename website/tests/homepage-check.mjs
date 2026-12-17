@@ -7,7 +7,7 @@ import {resolve, dirname, extname, sep, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../build');
+const root = resolve(process.env.UHM_BUILD_DIR || join(dirname(fileURLToPath(import.meta.url)), '../build'));
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.ico': 'image/x-icon'};
 const screenshots = process.env.HOMEPAGE_SCREENSHOTS;
 if (screenshots) await mkdir(screenshots, {recursive: true});
@@ -61,6 +61,37 @@ try {
         await page.screenshot({path: join(screenshots, `${locale}-${scenario.name}-viewport.png`)});
         await hero.screenshot({style: ".navbar { visibility: hidden !important; }", path: join(screenshots, `${locale}-${scenario.name}-instrument.png`)});
       }
+      // A later reader sees the same light after two flips. The latch
+      // distinguishes "some flip" from "none", without counting flips.
+      const late = page.getByTestId('trace-result');
+      const inspect = async (on, mark) => {
+        assert.equal(await late.getAttribute('data-on'), String(on));
+        assert.equal(await late.getAttribute('data-mark'), String(mark));
+      };
+      await inspect(false, false);
+      await page.getByTestId('with-mark').press('Enter');
+      await inspect(false, true);
+      const phases = page.getByTestId('trace').getByRole('group').last().getByRole('button');
+      await phases.nth(0).click();
+      await inspect(false, false);
+      await phases.nth(1).press('Space');
+      await inspect(true, true);
+      await phases.nth(2).click();
+      await inspect(false, true);
+      await page.getByTestId('without-mark').click();
+      await inspect(false, false);
+      // Compare both orders against the integer countermodels.
+      const answer = page.getByTestId('transport-result');
+      for (const [rule, self, other] of [
+        ['shift', [2, 2], [3, 3]], ['bend', [1, 2], [3, 4]], ['hidden', [2, 2], [3, 4]],
+      ]) {
+        await page.getByTestId('rule-' + rule).click();
+        for (const [probe, expected] of [['self', self], ['other', other]]) {
+          await page.getByTestId(probe).press('Enter');
+          assert.deepEqual(await answer.evaluate(el => [+el.dataset.first, +el.dataset.second]), expected);
+          assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= scenario.width + 1);
+        }
+      }
       // Exact endpoint states via native keyboard interaction with the slider.
       const slider = page.getByTestId('ontology-slider');
       await slider.focus(); await slider.press('End');
@@ -87,6 +118,46 @@ try {
       assert(cellBounds.width >= 24 && cellBounds.height >= 24, 'Matrix cells must stay usable on narrow screens');
       await matrixFocus.focus(); await matrixFocus.press('ArrowDown');
       assert.equal(await hero.locator('[data-cell="1-1"]').getAttribute('aria-pressed'), 'true');
+      const dictionary = page.getByTestId('semantic-matrix');
+      assert.equal(await dictionary.locator('[data-semantic-cell="1-1"]').getAttribute('aria-pressed'), 'true');
+      if (scenario.name === 'desktop-light') {
+        // Every matrix cell must refer to the same ordered pair in
+        // both views, including U and O. Check the displayed Fano
+        // reversal law independently of the product calculation.
+        const basis = 'ASDLEUO';
+        const products = new Map();
+        for (let i = 0; i < basis.length; ++i) {
+          for (let j = 0; j < basis.length; ++j) {
+            const key = i + '-' + j;
+            const cell = dictionary.locator('[data-semantic-cell="' + key + '"]');
+            const numeric = hero.locator('[data-cell="' + key + '"]');
+            assert((await cell.getAttribute('aria-label')).startsWith('γ' + basis[i] + basis[j] + ':'));
+            assert((await numeric.getAttribute('aria-label')).includes(basis[i] + ' ' + basis[j] + ':'));
+            await cell.focus();
+            await page.waitForFunction(k => document.querySelector('[data-cell="' + k + '"]').getAttribute('aria-pressed') === 'true', key);
+            const formula = dictionary.locator('code');
+            if (i === j) {
+              assert.equal(await formula.count(), 0);
+              continue;
+            }
+            const product = (await formula.textContent()).split(' = ')[1];
+            assert.match(product, /^−?e[ASDLEUO]$/);
+            assert(![basis[i], basis[j]].includes(product.at(-1)));
+            if (i > j) {
+              const reverse = products.get(j + '-' + i);
+              assert.equal(product, reverse.startsWith('−') ? reverse.slice(1) : '−' + reverse);
+            }
+            products.set(key, product);
+          }
+        }
+        assert.equal(products.size, 42);
+      }
+      const last = dictionary.locator('[data-semantic-cell="5-6"]');
+      await last.click();
+      assert.match(await last.getAttribute('aria-label'), /γUO/);
+      assert.equal(await hero.locator('[data-cell="5-6"]').getAttribute('aria-pressed'), 'true');
+      await matrixFocus.click();
+      assert.equal(await dictionary.locator('[data-semantic-cell="0-1"]').getAttribute('aria-pressed'), 'true');
       await page.getByTestId('ontology-view-fano').click();
       assert.equal(await page.getByTestId('ontology-stage').getAttribute('data-view'), 'fano');
       await page.getByTestId('ontology-fano-node-O').waitFor();
@@ -120,7 +191,7 @@ try {
       assert.equal(await page.getByTestId('ontology-stage').getAttribute('data-animating'), 'false');
       await page.emulateMedia({reducedMotion: 'reduce'});
       assert.deepEqual(errors, [], `${locale}/${scenario.name}: browser errors`);
-      console.log(`PASS ${locale}/${scenario.name}: layout, locale, invariants, views, keyboard, filters, reduced motion`);
+      console.log(`PASS ${locale}/${scenario.name}: layout, locale, trace, transport, invariants, linked views, keyboard, filters, reduced motion`);
       await page.close();
     }
   }
