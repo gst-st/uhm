@@ -1,0 +1,184 @@
+// A hit is the fold of a finite run ending at a live state. A trap
+// need only be forward closed. It can include a transient prefix.
+public theorem activation_trap(
+    X:Type,tick:fn(X)->X,live:fn(X)->Type,
+    trap:fn(X)->Type,closed:fn<i:meta X>(trap(i))->trap(tick(i)),
+    silent:fn<i:meta X,F:meta Type>(trap(i),live(i))->F,
+    x:X,start:trap(x),
+    hit:fn<m:meta fn(X)->Type>(fn<i:meta X>(live(i))->m(i),
+        fn<i:meta X>(m(tick(i)))->m(i))->m(x),R:Type):R
+proof = hit(|i:X| forall h:trap(i). R,
+    |i:X| |l:live(i)| |h:trap(i)| silent(i,R,h,l),
+    |i:X| |ih:fn(trap(tick(i)))->R| |h:trap(i)| ih(closed(i,h)),start);
+
+// The converse constructs the predicate of states from which a hit
+// implies R. For R empty this is the largest silent trap. Quantifying
+// over the hit fold requires a larger universe for this predicate.
+public theorem activation_miss(
+    X:Type,tick:fn(X)->X,live:fn(X)->Type,x:X,R:Type,
+    miss:fn(fn<m:meta fn(X)->Type>(fn<i:meta X>(live(i))->m(i),
+        fn<i:meta X>(m(tick(i)))->m(i))->m(x))->R,
+    use:fn<trap:meta fn(X)->Type(1)>(trap(x),fn<i:meta X>(trap(i))->trap(tick(i)),
+        fn<i:meta X>(trap(i),live(i))->R)->R):R
+proof = use(
+    |u:X| forall hit:fn<m:meta fn(X)->Type>(fn<i:meta X>(live(i))->m(i),
+        fn<i:meta X>(m(tick(i)))->m(i))->m(u). R,
+    miss,
+    |u:X| |h:fn(fn<m:meta fn(X)->Type>(fn<i:meta X>(live(i))->m(i),
+        fn<i:meta X>(m(tick(i)))->m(i))->m(u))->R|
+    |later:fn<m:meta fn(X)->Type>(fn<i:meta X>(live(i))->m(i),
+        fn<i:meta X>(m(tick(i)))->m(i))->m(tick(u))|
+        h(|m:fn(X)->Type| |now:fn<i:meta X>(live(i))->m(i)|
+            |back:fn<i:meta X>(m(tick(i)))->m(i)| back(u,later(m,now,back))),
+    |u:X| |h:fn(fn<m:meta fn(X)->Type>(fn<i:meta X>(live(i))->m(i),
+        fn<i:meta X>(m(tick(i)))->m(i))->m(u))->R| |l:live(u)|
+        h(|m:fn(X)->Type| |now:fn<i:meta X>(live(i))->m(i)|
+            |back:fn<i:meta X>(m(tick(i)))->m(i)| now(u,l)));
+
+// Induct on the available budget. Either a state is live already or
+// its rank drops strictly. At budget zero a drop is impossible. The
+// second index of m counts an upper bound on the number of ticks.
+// The only arithmetic inputs are induction and three order laws.
+public theorem activation_rank(
+    X:Type,tick:fn(X)->X,live:fn(X)->Type,
+    inv:fn(X)->Type,keep:fn<i:meta X>(inv(i))->inv(tick(i)),
+    N:Type,z:N,s:fn(N)->N,
+    ind:fn<p:meta fn(N)->Type,n:meta N>(p(z),fn<t:meta N>(p(t))->p(s(t)))->p(n),
+    le:fn(N,N)->Type,lt:fn(N,N)->Type,
+    strict:fn<a:meta N,b:meta N,c:meta N>(lt(a,b),le(b,c))->lt(a,c),
+    floor:fn<a:meta N,F:meta Type>(lt(a,z))->F,
+    peel:fn<a:meta N,b:meta N>(lt(a,s(b)))->le(a,b),
+    rank:fn(X)->N,
+    progress:fn<i:meta X,F:meta Type>(inv(i),fn(live(i))->F,
+        fn(lt(rank(tick(i)),rank(i)))->F)->F,
+    x:X,start:inv(x),n:N,bound:le(rank(x),n),
+    m:fn(X,N)->Type,now:fn<i:meta X,t:meta N>(live(i))->m(i,t),
+    back:fn<i:meta X,t:meta N>(m(tick(i),t))->m(i,s(t))):m(x,n)
+proof = ind(|t:N| forall i:X. forall h:inv(i). forall b:le(rank(i),t). m(i,t),n,
+    |i:X| |h:inv(i)| |b:le(rank(i),z)|
+        progress(i,m(i,z),h,now(i,z),|d:lt(rank(tick(i)),rank(i))|
+            floor(rank(tick(i)),m(i,z),strict(rank(tick(i)),rank(i),z,d,b))),
+    |t:N| |ih:fn<i:meta X>(inv(i),le(rank(i),t))->m(i,t)|
+    |i:X| |h:inv(i)| |b:le(rank(i),s(t))|
+        progress(i,m(i,s(t)),h,now(i,s(t)),|d:lt(rank(tick(i)),rank(i))|
+            back(i,t,ih(tick(i),keep(i,h),peel(rank(tick(i)),t,
+                strict(rank(tick(i)),rank(i),s(t),d,b))))),
+    x,start,bound);
+
+// A hit from every invariant start gives arbitrarily many visits on
+// the same run. Both skip and count advance exactly one tick. In
+// particular a single visit cannot be counted twice.
+public theorem activation_recur(
+    X:Type,tick:fn(X)->X,live:fn(X)->Type,
+    inv:fn(X)->Type,keep:fn<i:meta X>(inv(i))->inv(tick(i)),
+    hit:fn<u:meta X,m:meta fn(X)->Type>(inv(u),fn<i:meta X>(live(i))->m(i),
+        fn<i:meta X>(m(tick(i)))->m(i))->m(u),
+    N:Type,z:N,s:fn(N)->N,
+    ind:fn<p:meta fn(N)->Type,n:meta N>(p(z),fn<t:meta N>(p(t))->p(s(t)))->p(n),
+    x:X,start:inv(x),n:N,m:fn(X,N)->Type,
+    stop:fn<i:meta X>(inv(i))->m(i,z),
+    skip:fn<i:meta X,t:meta N>(m(tick(i),t))->m(i,t),
+    count:fn<i:meta X,t:meta N>(live(i),m(tick(i),t))->m(i,s(t))):m(x,n)
+proof = ind(|t:N| forall i:X. forall h:inv(i). m(i,t),n,stop,
+    |t:N| |ih:fn<i:meta X>(inv(i))->m(i,t)| |u:X| |startU:inv(u)|
+    hit(u,|i:X| forall h:inv(i). m(i,s(t)),startU,
+        |i:X| |l:live(i)| |h:inv(i)| count(i,t,l,ih(tick(i),keep(i,h))),
+        |i:X| |later:fn(inv(tick(i)))->m(tick(i),s(t))| |h:inv(i)|
+            skip(i,s(t),later(keep(i,h))),startU),
+    x,start);
+
+// Lift a word letter by letter to another system. If the lifted run
+// returns, so does the decoded run. For the five-site obstruction Y
+// is the six-bit cover, inv is weight three and the lifted letters are
+// permutations. No global section or injectivity of decode is needed.
+public theorem activation_word(
+    X:Type,Y:Type,A:Type,decode:fn(Y)->X,act:fn(A,X)->X,route:fn(A,Y)->Y,
+    inv:fn(Y)->Type,keep:fn<a:meta A,j:meta Y>(inv(j))->inv(route(a,j)),
+    letter:fn<a:meta A,j:meta Y,p:meta fn(X)->Type>(
+        inv(j),p(act(a,decode(j))))->p(decode(route(a,j))),
+    seed:Y,start:inv(seed),x:X,
+    run:fn<m:meta fn(X,Y)->Type(1)>(m(decode(seed),seed),
+        fn<a:meta A,i:meta X,j:meta Y>(m(i,j))->m(act(a,i),route(a,j)))->m(x,seed)):
+    x==decode(seed)
+proof = run(
+    |i:X| |j:Y| forall k:fn(inv(j),fn<p:meta fn(X)->Type>(p(i))->p(decode(j)))->Path<X>(x,decode(seed)).
+        x==decode(seed),
+    |k:fn(inv(seed),fn<p:meta fn(X)->Type>(p(decode(seed)))->p(decode(seed)))->Path<X>(x,decode(seed))|
+        k(start,|p:fn(X)->Type| |h:p(decode(seed))| h),
+    |a:A| |i:X| |j:Y|
+    |ih:fn(fn(inv(j),fn<p:meta fn(X)->Type>(p(i))->p(decode(j)))->Path<X>(x,decode(seed)))->Path<X>(x,decode(seed))|
+    |k:fn(inv(route(a,j)),fn<p:meta fn(X)->Type>(p(act(a,i)))->p(decode(route(a,j))))->Path<X>(x,decode(seed))|
+        ih(|h:inv(j)| |eq:fn<p:meta fn(X)->Type>(p(i))->p(decode(j))|
+            k(keep(a,j,h),|p:fn(X)->Type| |v:p(act(a,i))|
+                letter(a,j,p,h,eq(|u:X| p(act(a,u)),v)))),
+    |h:inv(seed)| |eq:fn<p:meta fn(X)->Type>(p(x))->p(decode(seed))|
+        eq(|u:X| x==u,@builtin_refl(x)));
+
+// d(i) exchanges p(i) and f(p(i)) at the current input i. The two
+// laws of swap say what happens at the first endpoint and give the
+// three possible cases on an arbitrary input. Derive d(x)=f(x) at a
+// fixed point of p. For y=f(x) the outside case would give d(y)=d(x).
+// At the second endpoint d(y)=p(y) and f(p(y))=y=f(x), forcing
+// p(y)=x=p(x). Thus only the first endpoint remains possible.
+public theorem activation_propagate(
+    X:Type,p:fn(X)->X,f:fn(X)->X,d:fn(X)->X,
+    swap:fn(X,X,X)->X,
+    first:fn<a:meta X,b:meta X,q:meta fn(X)->Type>(q(b))->q(swap(a,b,a)),
+    cases:fn<a:meta X,b:meta X,i:meta X,R:meta Type>(
+        fn(Path<X>(a,i))->R,
+        fn(Path<X>(i,b),Path<X>(swap(a,b,i),a))->R,
+        fn(Path<X>(swap(a,b,i),i))->R)->R,
+    rule:fn<i:meta X,q:meta fn(X)->Type>(q(swap(p(i),f(p(i)),i)))->q(d(i)),
+    injP:fn<i:meta X,j:meta X>(Path<X>(p(i),p(j)))->Path<X>(i,j),
+    injF:fn<i:meta X,j:meta X>(Path<X>(f(i),f(j)))->Path<X>(i,j),
+    injD:fn<i:meta X,j:meta X>(Path<X>(d(i),d(j)))->Path<X>(i,j),
+    subst:fn<i:meta X,j:meta X,q:meta fn(X)->Type>(Path<X>(i,j),q(i))->q(j),
+    x:X,fixed:Path<X>(p(x),x),apart:fn<R:meta Type>(Path<X>(x,f(x)))->R):
+    p(f(x))==f(x)
+proof = (|dx:Path<X>(d(x),f(x))|
+    cases(p(f(x)),f(p(f(x))),f(x),p(f(x))==f(x),
+        |hit:Path<X>(p(f(x)),f(x))| hit,
+        |other:Path<X>(f(x),f(p(f(x))))|
+        |moved:Path<X>(swap(p(f(x)),f(p(f(x))),f(x)),p(f(x)))|
+            apart(p(f(x))==f(x),injP(x,f(x),
+                subst(p(x),x,|u:X| forall h:Path<X>(u,p(f(x))). p(x)==p(f(x)),
+                    fixed,|h:Path<X>(p(x),p(f(x)))| h,injF(x,p(f(x)),other)))),
+        |still:Path<X>(swap(p(f(x)),f(p(f(x))),f(x)),f(x))|
+            apart(p(f(x))==f(x),injD(x,f(x),
+                subst(d(x),f(x),|u:X| forall h:Path<X>(d(f(x)),u). d(x)==d(f(x)),
+                    dx,|h:Path<X>(d(f(x)),d(x))|
+                        subst(d(f(x)),d(x),|v:X| v==d(f(x)),h,@builtin_refl(d(f(x)))),
+                    rule(f(x),|v:X| v==f(x),still))))))(
+    rule(x,|v:X| v==f(x),subst(p(x),x,
+        |u:X| forall h:Path<X>(swap(u,f(u),x),f(x)). swap(p(x),f(p(x)),x)==f(x),
+        fixed,|h:Path<X>(swap(p(x),f(p(x)),x),f(x))| h,
+        first(x,f(x),|v:X| v==f(x),@builtin_refl(f(x))))));
+
+// The diagonal is m(i,i). With decidable equality the moving support
+// condition has four cases: the address is idle, the input is quiet,
+// or the input is one of the two endpoints. At a fixed input i, the
+// last case gives m(i,i)=i=m(a,a), so injectivity reduces it to i=a.
+// Fold this argument over an arbitrary addressed word. No finiteness
+// or inverse law for an address is needed for this implication.
+public theorem activation_stillness(
+    X:Type,m:fn(X,X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    support:fn<a:meta X,i:meta X,R:meta Type>(
+        fn(Path<X>(m(a,a),a))->R,fn(Path<X>(i,m(a,i)))->R,
+        fn(Path<X>(i,a))->R,fn(Path<X>(i,m(a,a)))->R)->R,
+    lossless:fn<i:meta X,j:meta X>(Path<X>(m(i,i),m(j,j)))->Path<X>(i,j),
+    stable:fn<a:meta X,i:meta X>(Path<X>(m(a,a),a),Path<X>(m(i,i),i))->
+        Path<X>(m(m(a,i),m(a,i)),m(a,i)),
+    z:X,rest:Path<X>(m(z,z),z),y:X,
+    path:fn<p:meta fn(X)->Type>(p(z),fn<a:meta X,i:meta X>(p(i))->p(m(a,i)))->p(y)):
+    m(y,y)==y
+proof = path(|i:X| m(i,i)==i,rest,
+    |a:X| |i:X| |fixed:Path<X>(m(i,i),i)|
+    (|atAddress:fn(Path<X>(i,a))->Path<X>(m(m(a,i),m(a,i)),m(a,i))|
+        support(a,i,m(m(a,i),m(a,i))==m(a,i),
+            |idle:Path<X>(m(a,a),a)| stable(a,i,idle,fixed),
+            |quiet:Path<X>(i,m(a,i))| subst(i,m(a,i),|u:X| m(u,u)==u,quiet,fixed),
+            atAddress,
+            |second:Path<X>(i,m(a,a))|
+                atAddress(lossless(i,a,subst(i,m(a,a),|u:X| m(i,i)==u,second,fixed)))))(
+        |first:Path<X>(i,a)| stable(a,i,subst(i,a,|u:X| m(u,u)==u,first,fixed),fixed)));

@@ -19,6 +19,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Does the source start itself? {#activation}
+
+[P] Freeze the states, their correspondence to addresses, the contact rule and the readout resolution before the experiment. Evaluate the [start criterion](../core/foundations/autonomous-interaction#cycle) independently of the trajectories.
+
+1. Enumerate all distinct-edge address tables on 3, 4 and 5 states. Direct execution must give a single complete circuit in 2 of 6, 6 of 360 and 24 of 30,240 tables respectively. Any disagreement with the four tests challenges the implementation or the argument.
+2. Fix the contacts and permutation of the [seven positions](../core/foundations/autonomous-interaction#machine). Test all 128 inputs. Within each layer of weight 3 or 4 every delay from 0 to 34 to the corresponding entry occurs once. Require first return at step 35 and check all four logical inputs at both polarities. Other layers must miss the entry.
+3. Shift just the addresses of exchanges by one place around the orbit. All 70 configurations now stand still under self-application. Independently check that the external commands remain available. At resolution modulo 5 compare phases 0 and 5 before and after the exchange of 0 and 1.
+
+These are exhaustive finite model checks. A physical experiment separately tests whether the preparations and interventions realize the specified table.
+
 ## Where do connections and free carriers come from? {#medium}
 
 [P] For the [medium experiment](../core/foundations/origin-of-the-medium#source), freeze the table, state discrimination, probe convention and origin in advance. Retain stuttering outcomes. Score entry before removing any carrier.

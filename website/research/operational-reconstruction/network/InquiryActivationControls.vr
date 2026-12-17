@@ -1,0 +1,90 @@
+// Normalize the sixth bit to one. Check agreement under global
+// complementation for an arbitrary wire and the reference itself.
+fn read(bit:Bool,last:Bool)->Bool { bit!=!last }
+fn activation_decode(a:Bool,f:Bool)->Bool
+    ensures result
+{
+    (read(a,true)==a) && read(f,f) && (read(a,f)==read(!a,!f))
+}
+
+// Name the omitted wire a and the others b,c,d,e in arbitrary order.
+// Compare H on these four with exchange of a and the sixth wire of
+// (a,b,c,d,e,1). The test for weight two is at least two ones, at
+// least two zeros, even parity. All four output wires are checked.
+fn half(b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    ((b!=c) && (d!=e)) || ((b==c) && (d==e) && (b!=d))
+}
+fn twice(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    (a && b) || (c && d) || ((a || b) && (c || d)) || (e && (a || b || c || d))
+}
+fn activation_lift(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    let two = twice(a,b,c,d,e) && twice(!a,!b,!c,!d,!e) && !(((a!=b)!=(c!=d))!=e);
+    let g = half(b,c,d,e);
+    !two || ((a==read(true,a)) && ((b!=g)==read(b,a)) && ((c!=g)==read(c,a)) &&
+        ((d!=g)==read(d,a)) && ((e!=g)==read(e,a)))
+}
+
+// The phase selecting rotation occurs exactly once per four steps
+// from every start of the autonomous map (u,v) -> (v,!u).
+fn rotate(u:Bool,v:Bool)->Bool { !u && !v }
+fn activation_phase(u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let w = !u;
+    let x = !v;
+    let y = !w;
+    let z = !x;
+    let a = rotate(u,v);
+    let b = rotate(v,w);
+    let c = rotate(w,x);
+    let d = rotate(x,y);
+    (y==u) && (z==v) && (a || b || c || d) && !twice(a,b,c,d,false)
+}
+
+// Four fixed H contacts and one fixed permutation. The final two
+// wires are initially (r,!r) or (!r,r). For the first orientation all
+// rail inputs advance by (x,y) -> (x XOR y,x). In the other orientation
+// this law with exchanged final wires holds exactly for a twin.
+fn activation_contact(r:Bool,x:Bool,y:Bool,reverse:Bool)->Bool
+    ensures result
+{
+    let a = x!=r;
+    let b = !a;
+    let c = y!=r;
+    let d = !c;
+    let e = r;
+    let f = r!=reverse;
+    let g = !f;
+    let p = x;
+    let q = y;
+    let s = reverse && !(x && y);
+    let t = y==s;
+    let pulses = (p==half(a,c,d,e)) && (q==half(b,d!=p,f,g)) &&
+        (s==half(a!=p,c!=p,(d!=p)!=q,f!=q)) && (t==half(b!=q,e!=p,(f!=q)!=s,g!=q));
+    let u = (x!=y)!=r;
+    let v = x!=r;
+    let good = (((c!=p)!=s)==u) && (((e!=p)!=t)==!u) && (((b!=q)!=t)==v) &&
+        ((((d!=p)!=q)!=s)==!v) && (((a!=p)!=s)==r) &&
+        ((((f!=q)!=s)!=t)==g) && (((g!=q)!=t)==f);
+    pulses && (good==(!reverse || (x && y)))
+}
+
+// Place the six sites in cycle order. A true bit ends a cycle at
+// the corresponding gap. The sixth site always ends the last cycle.
+// For all 32 compositions check that some k in {4,5,6} is divisible
+// by every cycle length. Singleton cycles divide all three choices.
+fn activation_order(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    let two = (!a && b) || (a && !b && c) || (b && !c && d) ||
+        (c && !d && e) || (d && !e);
+    let three = (!a && !b && c) || (a && !b && !c && d) ||
+        (b && !c && !d && e) || (c && !d && !e);
+    let four = (!a && !b && !c && d) || (a && !b && !c && !d && e) ||
+        (b && !c && !d && !e);
+    let five = (!a && !b && !c && !d && e) || (a && !b && !c && !d && !e);
+    let six = !a && !b && !c && !d && !e;
+    (!three && !five && !six) || (!two && !three && !four && !six) || (!four && !five)
+}

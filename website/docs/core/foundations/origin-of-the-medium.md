@@ -163,4 +163,6 @@ The [Actica realization](https://github.com/gst-st/uhm/blob/main/website/researc
 
 The dynamics can determine an operational medium once a sector, a probe convention and a reference are specified. It can make a blank available again without an incoming stream of blank boards. These facts do not force the existence of a nontrivial sector, the choice of this local law or a clock that executes the word. The five-site cycle frees capacity by retaining one copy. It does not increase the number of physical carriers.
 
+[When does the source run a program on its own?](./autonomous-interaction#cycle) The decisive link is between a prepared state and the address it supplies for the next action.
+
 [Experiments and rejection criteria](../../reference/falsifiability#medium) · [Proofs and independent checks](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#origin-of-the-medium)

@@ -220,6 +220,15 @@ import InquiryDiscovery
 import InquiryBus
 import InquiryTurnover
 import InquiryScarcity
+import InquiryOrderTest
+import InquiryResolution
+import InquirySelfMotion
+import InquiryOrientation
+import InquiryLift
+import InquiryPhaseSpace
+import InquiryWheel
+import InquirySix
+import InquiryInteraction
 import InquirySeed
 import InquiryCircuit
 import InquiryNucleation
