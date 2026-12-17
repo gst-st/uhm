@@ -199,6 +199,82 @@
     "rank": 14,
     "source_sha256": "210ac4e32524c09f43d10f6021c0078be19978c23bd0cdb825da8a7d705380ea"
   },
+  "external_python_lift": {
+    "local": [
+      {
+        "rows": 2312,
+        "positive": 2312,
+        "digit_steps": 89409,
+        "row_sha256": "41e517a9fb740dbb22f39b1c91e642ad772776ddebb773287e2f7f101d2b77be"
+      },
+      {
+        "rows": 2319,
+        "positive": 2251,
+        "digit_steps": 99105,
+        "row_sha256": "f8f38baf164a54989ea8ccbc58f7743bbe1a12a85cf4af108219ac4094730a83"
+      },
+      {
+        "rows": 2290,
+        "positive": 2283,
+        "digit_steps": 96839,
+        "row_sha256": "604924ef73fc4b7bc7a3e67ac66843f1e3ee71eaad75993b4a7f3acabfe6c960"
+      }
+    ],
+    "cubic": {
+      "rows": 84,
+      "positive": 78,
+      "digit_steps": 2364,
+      "row_sha256": "a59d44064091a51bb5788fed2390d1abe327352203433cf7012e73b1520348d6"
+    },
+    "rejected_exponents": [
+      [
+        0,
+        0,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      [
+        0,
+        6,
+        6
+      ]
+    ],
+    "source_sha256": "379bf0c8f7deda120d87b140e98f11d4c122d19947b24996126fe5f25602a811",
+    "polynomial_source_sha256": "e8d0f227cd75841bf67e85ea60e6f867fb42941992afa42cf718b51aeb6cd10d"
+  },
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "declarations": [
     {
@@ -4844,6 +4920,24 @@
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "851d74325864ac2e649f0759f8957e606e1f1fa16615842296ed5b26663b46a5",
       "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "lift_coefficients",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c3f6ff8c41a164e77f6ca727b520bd7350bd9d81920e7aa32142a3c07ee921a9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "7f9e26fab22fd172010786f9de36928ca4676b5c9c76f4ae17759c96e1732fd9",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "lift_spread",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c3f6ff8c41a164e77f6ca727b520bd7350bd9d81920e7aa32142a3c07ee921a9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "bd39c1428898f686f24765207d4e62c6a4832826a7b7d455a1a944648b9b90d7",
+      "mutation_rejected": "ill_typed_source"
     }
   ]
 }

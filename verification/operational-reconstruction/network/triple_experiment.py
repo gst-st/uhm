@@ -148,7 +148,7 @@ def write_plan(stream, settings):
 if __name__ == '__main__':
     from argparse import ArgumentParser
     from pathlib import Path
-    from triple_pair_design import PROPOSAL
+    from triple_free_pair import RECIPE
 
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--export', type=Path, help='new directory for equal-exposure CSV plans')
@@ -168,7 +168,7 @@ if __name__ == '__main__':
         args.export.mkdir()
         recipe = balanced_recipe(Q(1, 1000))
         plans = {'balanced': orbit(recipe),
-                 'percent': orbit(winners[0]), 'two': PROPOSAL}
+                 'percent': orbit(winners[0]), 'two': RECIPE}
         for name, rows in plans.items():
             with (args.export / f'{name}.csv').open('x', newline='') as out:
                 write_plan(out, rows)

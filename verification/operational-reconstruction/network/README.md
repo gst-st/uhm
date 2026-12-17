@@ -696,30 +696,47 @@ or a fixed cost per switch changes the design problem.
   matching sums force equal exposures. The continuity and relabelling
   arguments and the resulting 21-setting minimum in the closure are
   given in the derivation.
-* [The polynomial checker](triple_ceiling.py) expands the cleared local
-  polynomials and the cubic in sorted gaps over the integers. The
-  [Lean certificate](TripleLocalCertificate.lean) checks their signs
-  independently by Kronecker substitution, including the positive-floor
-  correction. At all ones, the sum of the two nonnegative sides bounds
-  every coefficient by less than half the digit base. An offset of half
-  the base in each digit therefore prevents borrowing or overflow. For
-  local degree 11 the four nonredundant powers use radix 12 plus a binary
-  digit for the linear outside mass. For the global cubic use six radix-4
-  powers. Homogeneity fixes the remaining power. The argument relating
-  these finite checks to real inputs is in the derivation. In Lean
-  `certified_ceiling` takes the per-input inequality as an explicit premise.
+* [The digit proof](TripleRadix.lean), [positive expansions](TriplePositive.lean)
+  and [decoder](TripleSound.lean) transport the packed integer comparison to
+  every nonnegative ordered-field evaluation. The checker bounds both masses
+  by half the base, checks high digits, and proves injectivity using degree
+  and radix 12, 4 or 2. [Three local tests](TripleLocalCertificate.lean)
+  and [the global cubic](TripleGlobal.lean) act on the actual expressions.
+  [Regrouping](TripleRegroup.lean), [sorting](TripleSorted.lean) and
+  [clearing](TripleClear.lean) connect all 210 terms to the raw instrument.
+  [The final proof](TripleBound.lean) derives the single-input bound and
+  `strict_gain_ceiling` from preparation and gain alone.
+  [Direct polynomial expansion](triple_ceiling.py) is an independent check.
 * [Verum](TripleNoise.vr) checks logical implications. The native finite
   proofs check [overlaps](TripleOverlap.vr), [signed directions](TripleOctad.vr),
   [two-level counts](TripleOrbit.vr) and [signed sums for 84 cubic
   coefficients](TripleCubic.vr). [Input generation and independent
   counts](triple_noise_contracts.py) remain outside the native kernel.
+  [Verum transfer](TripleLift.vr) checks the coefficient folds and the
+  assembly of the field inequality with explicit expansion identities.
+  [The integer generator](triple_lift_contracts.py) checks the 7005 coefficient
+  pairs, compares signed residuals and rejects false strengthenings.
 * [Experimental design](triple_experiment.py) bounds every positive
   percentage spectrum using integer intervals and compares the finalists
   as fractions. [Pair comparisons](triple_pair_design.py) certify the two
   settings with a fixed spectrum by exhausting all relative permutations.
-  For the free pair the guarantee covers the reported gain interval and
-  the specified one-transfer neighbourhood only. No observed cover or
-  outcome is an input to either search.
+* [Two free preparations](triple_free_pair.py) use integer-bordered
+  elimination on the full node kernel. The [strict local optimum](triple_pair_local.py)
+  uses a dyadic contraction, two active modes and a negative Hessian
+  certificate. The exported rational recipe also beats direct rounding.
+  Neither search uses an observed cover or outcome. The local proof and
+  the improved uniform cap 353/900000 on squared gain are separate from
+  Lean and Verum. The latter combines an analytic rank argument with
+  exact polynomial comparisons. [Lean](TripleContinuity.lean) checks the
+  perturbation bound used for subdivision. The remaining gap is global.
+  `refine(steps)` returns a feasible design and rigorous bounds after a
+  finite budget. `refine(None, tolerance=...)` stops at a positive absolute
+  gain tolerance and can require an exponential number of cells.
+  `audit_optimum(steps)` also excludes the certified local region and its
+  image under exchange of the shots. All vertices must lie inside the
+  same relabelled region. A lower endpoint above the local upper endpoint
+  refutes optimality. Only a covering proof for the entire remainder
+  below the local lower endpoint can certify it. The present result is open.
 
 [The numerical solver](triple_recovery.py) accepts an n-by-7 matrix of
 normalized preparations and an n-by-21 matrix of raw block covariance
@@ -760,7 +777,9 @@ python3 -B triple_inverse.py
 python3 -B check_observed_noise.py
 python3 -B triple_experiment.py
 python3 -B triple_pair_design.py --search
-python3 -B -m unittest test_triple_experiment test_triple_pair_design test_triple_recovery
+python3 -B triple_free_pair.py --search --audit --steps 4096
+python3 -B triple_pair_local.py
+python3 -B -m unittest test_triple_experiment test_triple_pair_design test_triple_free_pair test_triple_pair_local test_triple_recovery
 python3 -B -m unittest test_reference_trial
 python3 -B experiment.py
 python3 -B network_scale_experiment.py

@@ -142,12 +142,82 @@ $$
 1000q=(107,83,63,312,201,92,142).
 $$
 
-The [pair certificate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_design.py) uses integer elimination for the lower bound and an explicit weak direction for the upper bound. It covers all 5040 relative permutations for the fixed spectrum and 1848 neighbouring reallocations for the free pair, moving one unit between labels in either or both preparations. Global optimality of the free pair remains open.
+The [pair certificate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_design.py) uses integer elimination for the lower bound and an explicit weak direction for the upper bound. It covers all 5040 relative permutations for the fixed spectrum and 1848 neighbouring reallocations for the free pair, moving one unit between labels in either or both preparations.
+
+## Two freely chosen preparations {#free-pair}
+
+**A reproducible design.** Each row below lists seven integer counts in site order. Divide both rows by $10^{11}$. The high resolution specifies a rational point for checking the mathematics. An instrument with coarser control needs its own check after rounding.
+
+$$
+\begin{aligned}
+10^{11}p={}&(1026555974,2479789906,6038791951,10822018513,\\
+&11364992598,14556049689,53711801369),\\
+10^{11}q={}&(10736302646,8314154594,6355127996,31336563909,\\
+&20090024835,9138977751,14028848269).
+\end{aligned}
+$$
+
+[Integer elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) and an independent direction in $\ker N$ give $499436892314<10^{15}\gamma<499436892315$. At unit rate the worst-case error multiplier is below $2002.255$. In particular the restriction to two preparations is expensive. The 21-setting protocol above has a multiplier below $46.27$.
+
+### A strict local maximum {#doublet}
+
+The two weakest modes meet. Differentiating just one of them loses the correct stationarity condition. In a fixed basis $W$ of $\ker N$ form
+
+$$
+G=W^\top\big(500000(A(p)^\top A(p)+A(q)^\top A(q))-\ell I\big)W,\qquad \ell=10^6\gamma^2.
+$$
+
+Use the twelve free probabilities $x$ and the Schur complement $D$ of a positive definite block of size 26. The [interval certificate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_local.py) encloses a unique zero of the following fifteen equations in a cube of radius $2^{-108}$. The last two variables specify $Y$, a symmetric $2\times2$ matrix with trace one.
+
+$$
+D=0,\qquad \operatorname{tr}(Y\,\partial_i D)=0\quad(1\le i\le12).
+$$
+
+For the residual $F$, centre $c$, cube $B$ of radius $r$ and approximate inverse $J$, the checker verifies $\|JF(c)\|_\infty+r\sup_B\|I-JF'\|_\infty<r$. This gives a contraction into the cube and forces $J$ invertible. At the zero there are exactly two active modes. With its level and multiplier held fixed, put
+
+$$
+\Phi(x)=\operatorname{tr}(YD)-2\operatorname{tr}(D^2).
+$$
+
+Throughout $\|x-x_*\|_\infty\le 2^{-33}$ the checks give $Y-4D\succ0$ and $\nabla^2\Phi\prec0$. At the root $\Phi=0$ and $\nabla\Phi=0$. Everywhere else in this cube $\Phi<0$, whereas attaining the same or a higher gain would require $D\succeq0$ and hence $\Phi\ge0$. Thus the maximum is strict in the continuum. Its gain satisfies
+
+$$
+499436892314931930841971805\le 10^{30}\gamma_{\rm loc}\le499436892314931930841971806 .
+$$
+
+Rounding the first six coordinates of each row to the nearest multiple of $10^{-11}$ and balancing the last gives a gain below $499436892307\cdot10^{-15}$. The integer design above is strictly better on that very grid. This is a control against identifying a stationary point, its rounded recipe and a grid optimum.
+
+### What can be excluded globally {#pair-cap}
+
+Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
+
+$$
+\gamma_{\rm loc}\le\Gamma_2\le\sqrt{353/900000}<0.019805.
+$$
+
+**Two nearly dark sites.** Let $x\ge y$ be the two smallest populations of either preparation $p$. Then $\gamma^2\le(569/1280)(x+y)^2$, regardless of the other preparation $q$. To see why, take the kernel of the pair-versus-triple incidence matrix and multiply each component by its triple mass at $q$. These at least fourteen independent directions annihilate $A(q)$ and belong to $\ker N$ by the vanishing pair sums. Setting the ten bright rows of $A(p)$ to zero leaves a subspace of dimension at least four.
+
+Write $R_{ij}=(A(p)z)_{ij}/(p_i p_j)$. Each incident triple contributes its weight once to $\sum_{j\ne i}(p_j+p_i/2)R_{ij}=0$. At a bright site of mass $h$ the remaining two outputs are multiples of $h(R_{ix}-R_{iy})$ with absolute multipliers summing to at most $(x+y)/2$. The [projection and coefficient calculations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) bound the sum of squared norms of these five difference rows on $\ker N$ by 14 and the squared norm of the last row by $81(x+y)^2/1440$. Average over four orthonormal directions and both settings to get the bound.
+
+**Away from this face.** If $x+y\ge1/34$ for both settings, isolate both gaps $u=p_5-p_6$ and $v=p_6-p_7$ in the sorted spectrum of each. Group quartets by the numbers of their entries in the top five and top six. The four types have separate integer forms $H_Q$ and share a nonnegative quadratic multiplier $M$ in the seven gaps. The same clearing and coefficient test gives
+
+$$
+360000t S_Q\le H_Q,\qquad
+\sum_Q H_Q+(34(x+y)-t)M\le19768t^3.
+$$
+
+At $t=1$ apply the 105-direction inequality. The alternative $x+y<1/34$ gives an even smaller bound by the preceding rank argument.
+
+**Certified refinement.** A preparation error at most $h$ per coordinate changes the operator norm by at most $\sqrt{15}h$. For a single entry, after multiplying the difference by both triple masses, the three signed increments have nonnegative weights whose sum is at most the product of those masses. Each row has five possible entries and each column three. [Lean checks this estimate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleContinuity.lean) for the original response. Hence the centre of a cell with radii $r_p,r_q$ gives a gain error at most $\sqrt{15(r_p^2+r_q^2)/2}$.
+
+Sort only the first setting by simultaneous relabelling. Its simplex has uniform prefixes as vertices. Bisect a longest Euclidean edge of the product factors in a cell of highest upper bound. Each new edge has length at most $\sqrt3/2$ times the old maximum by the median identity. After 42 splits along a branch the maximum has shrunk by at least this factor. Using positive barycentres and enclosing each centre gain to within the cell diameter gives converging bounds. Any finite search retains an explicit gap unless its bounds coincide.
 
 **Independent check.** Fix the design, the error budget and a separate validation input in advance. Fit only on the design. For the validation input propagate the weight error through its measured operator and add the validation noise bound. A discrepancy above this sum rejects the joint assumptions about the instrument, the fixed cover and the error bounds. These results concern a specified covariance model. Its physical realization requires independent measurements.
 
 ## Verification boundary {#verification}
 
-Lean proves the [least-squares inequality](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLeastSquares.lean) given a minimizer, [necessity for any estimator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSharpness.lean), the [105-direction bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCeiling.lean) and the [exact 21-setting guarantee](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleOptimal.lean). The formal energy is a sum, so its constant is $n\gamma^2$. The global ceiling in Lean takes the per-input bound as a premise. The integer polynomial expansion and exhaustive grid comparison are separate checks. Verum checks [finite identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_noise_contracts.py) and [signed sums for the 84 cubic coefficients](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCubic.vr).
+Lean proves the [least-squares inequality](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLeastSquares.lean) given a minimizer, [necessity for any estimator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSharpness.lean), the [105-direction bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCeiling.lean) and the [exact 21-setting guarantee](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleOptimal.lean). The formal energy is a sum, so its constant is $n\gamma^2$. Verum checks [finite identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_noise_contracts.py) and [signed sums for the 84 cubic coefficients](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCubic.vr).
 
-A [separate Lean certificate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLocalCertificate.lean) checks integer comparisons for the three local expansions and the cubic correction. Monomials occupy separate base-$2^{64}$ digits. Homogeneity eliminates the first variable. Remaining powers use radix 12 locally and radix 4 for the cubic. The last local variable enters linearly. The sum of both nonnegative sides at all ones is below $2^{63}$. Thus after adding $2^{63}$ per digit and subtracting the right side, each high bit survives precisely for a nonnegative difference. The reduction from these comparisons to the real inequality is proved in the text. The grid enumeration and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) are checked outside the kernels.
+The [Lean digit proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleRadix.lean) handles all carries, borrows and high digits. The [monomial decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSound.lean) uses homogeneity to recover the missing exponent. [Local comparisons](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLocalCertificate.lean) and the [35 substitutions and cubic](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleGlobal.lean) use the same expressions as the ordered-field proof. The [final theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleBound.lean) derives $716\min_i p_i+2520 S(p)\le168$ and $2100n\gamma^2<n$ for positive preparations, with no per-input bound as a premise.
+
+[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLift.vr) checks transport by nonnegative monomials and the assembly of the inequalities under explicit expansion identities and positive denominators. The [integer generator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_lift_contracts.py) checks 7005 coefficient pairs outside its kernel. The stronger two-setting ceiling uses a separate polynomial certificate and an analytic subspace argument. The interval proof, grid enumeration and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) run outside both proof kernels.

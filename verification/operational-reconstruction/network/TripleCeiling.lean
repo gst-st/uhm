@@ -90,9 +90,9 @@ theorem orbit_spread {g h : F} {d : Fin n → Fin 7 → F} (cert : OrbitGram d g
   apply cancel (a := (6 : F)) (by rw [← natCast_eq_ofNat 6]; exact char_nz 6 (by decide))
   rw [← eq, ← mul_assoc 6, ← ar, mul_assoc, mul_comm (8 : F)]
 
-private def diff (x y : F) : F := (x-y)*(x-y)
+def diff (x y : F) : F := (x-y)*(x-y)
 
-private theorem five (a b c d e : F) :
+theorem five (a b c d e : F) :
     5 * (a*a + b*b + c*c + d*d + e*e) - (a+b+c+d+e)*(a+b+c+d+e) =
     diff a b + diff a c + diff a d + diff a e + diff b c + diff b d +
     diff b e + diff c d + diff c e + diff d e := by
@@ -138,7 +138,7 @@ variable [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing 
 
 variable [DecidableEq F]
 
-private theorem cancel_order {a x y : F} (ha : 0 < a) (h : a*x ≤ a*y) : x ≤ y := by
+theorem cancel_order {a x y : F} (ha : 0 < a) (h : a*x ≤ a*y) : x ≤ y := by
   rcases Std.IsLinearPreorder.le_total x y with hxy | hyx
   · exact hxy
   · by_cases he : y = x
@@ -161,18 +161,5 @@ theorem gain_ceiling {d : Fin n → Fin 7 → F} {g : F} (h : Gain d g) :
     rw [← natCast_eq_ofNat 6]; exact OrderedRing.pos_natCast_of_pos _ (by decide))
   rw [← mul_assoc, ← ar, mul_assoc, mul_comm (8 : F)]
   exact le
-
-
-/-- Bridge to the integer polynomial certificate in triple_ceiling.py.
-The per-input estimate is a separate premise, visible in the statement. -/
-theorem certified_ceiling {d : Fin n → Fin 7 → F} {g : F} (h : Gain d g)
-    (certificate : ∀ i, 15 * spread (d i) ≤ 1) : 2100 * g ≤ (n : F) := by
-  have le := sum_mono certificate
-  rw [sum_mul, sum_const, mul_one] at le
-  have scaled := scale_ineq (a := (15 : F)) (by
-    rw [← natCast_eq_ofNat 15]; exact OrderedRing.pos_natCast_of_pos _ (by decide)) (gain_ceiling h)
-  have ar : (2100 : F) = 15 * 140 := ofNat_mul 15 140
-  rw [ar, mul_assoc]
-  exact Std.IsPreorder.le_trans _ _ _ scaled le
 
 end UHM.Triples

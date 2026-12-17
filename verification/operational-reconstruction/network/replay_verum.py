@@ -16,6 +16,7 @@ from inquiry_selection_law_contracts import (install as selection_law_contracts,
                                               check_controls as check_selection_law_controls)
 from triple_noise_contracts import (logical as noise_types, specs as noise_specs,
                                      check_counts as check_noise_counts)
+from triple_lift_contracts import install as lift_contracts, check_controls as check_lift
 from triple_contracts import install as triple_contracts, check_minor, check_moments, orientation_source
 import hashlib
 import json
@@ -2619,9 +2620,11 @@ RETENTION_TYPES, RETENTION_SPECS = retention_contracts(app,arity,pi,arrow,quanti
 SELECTION_LAW_TYPES, SELECTION_LAW_SPECS = selection_law_contracts(
     app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
 TRIPLE_TYPES, TRIPLE_SPECS = triple_contracts(app,arity,pi,arrow,telescope,UNIVERSE)
+LIFT_TYPES, LIFT_SPECS = lift_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 
 LOGICAL_TYPES = {
     **TRIPLE_TYPES,
+    **LIFT_TYPES,
     **noise_types(app,arity,pi,arrow,quantify,telescope,UNIVERSE),
     **SELECTION_LAW_TYPES,
     **RETENTION_TYPES,
@@ -3286,6 +3289,7 @@ SPECS = [
     *SELECTION_LAW_SPECS,
     *TRIPLE_SPECS,
     *noise_specs(),
+    *LIFT_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3322,6 +3326,9 @@ def main():
     selection['source_sha256'] = digest((ROOT/'inquiry_selection_law_contracts.py').read_bytes())
     noise = check_noise_counts(ROOT, expect)
     noise['source_sha256'] = digest((ROOT/'triple_noise_contracts.py').read_bytes())
+    lift = check_lift(expect)
+    lift['source_sha256'] = digest((ROOT/'triple_lift_contracts.py').read_bytes())
+    lift['polynomial_source_sha256'] = digest((ROOT/'triple_ceiling.py').read_bytes())
     check_minor((ROOT/'TripleMinor.vr').read_text(), expect)
     check_moments((ROOT/'TripleMoments.vr').read_text(), expect)
     expect((ROOT/'TripleOrientation.vr').read_text() == orientation_source(), 'wrong cofactor signs')
@@ -3336,6 +3343,7 @@ def main():
              'external_python_retention':retention,
              'external_python_selection_law':selection,
              'external_python_noise':noise,
+             'external_python_lift':lift,
              'triple_contracts_sha256':digest((ROOT/'triple_contracts.py').read_bytes()),
              'declarations':[]}
     for filename,profile,name,cases,old,new in SPECS:

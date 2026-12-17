@@ -1,0 +1,115 @@
+// Integer comparison, common monomial action and finite summation have
+// separate induction data. None mentions le. At a coefficient, start at
+// (0,0), double both counts, add one to both, or add one only on the right.
+// Reading the paired bits of (lower, upper-lower) generates every valid
+// coefficient pair. Repeated scaling builds the common monomial.
+// The witness for the row sum can use any finite order.
+public theorem lift_coefficients(
+    C:Type,R:Type,X:Type,I:Type,
+    cz:C,dbl:fn(C)->C,succ:fn(C)->C,emb:fn(C)->R,
+    one:R,add:fn(R,R)->R,mul:fn(R,R)->R,le:fn(R,R)->Type,
+    gap:fn(X)->R,
+    ordered:fn<a:meta R,b:meta R>(Path<R>(a,b))->le(a,b),
+    plus:fn<a:meta R,b:meta R,c:meta R,d:meta R>(le(a,b),le(c,d))->le(add(a,c),add(b,d)),
+    rise:fn<a:meta R,b:meta R>(le(a,b))->le(a,add(b,one)),
+    scale:fn<a:meta R,b:meta R,c:meta R>(le(emb(cz),c),le(a,b))->le(mul(a,c),mul(b,c)),
+    gaps:fn<x:meta X,a:meta R>(Path<R>(gap(x),a))->le(emb(cz),a),
+    double_emb:fn<n:meta C,a:meta R>(Path<R>(emb(n),a))->Path<R>(add(a,a),emb(dbl(n))),
+    succ_emb:fn<n:meta C,a:meta R>(Path<R>(emb(n),a))->Path<R>(add(a,one),emb(succ(n))),
+    transport:fn<a:meta R,b:meta R,c:meta R,d:meta R>(Path<R>(a,c),Path<R>(b,d),le(a,b))->le(c,d),
+    lo:fn(I)->C,hi:fn(I)->C,
+    digits:fn<i:meta I,P:meta fn(C,C)->Type>(
+        P(cz,cz),
+        fn<n:meta C,m:meta C>(P(n,m))->P(dbl(n),dbl(m)),
+        fn<n:meta C,m:meta C>(P(n,m))->P(succ(n),succ(m)),
+        fn<n:meta C,m:meta C>(P(n,m))->P(n,succ(m)))->P(lo(i),hi(i)),
+    lhs:fn(I)->R,rhs:fn(I)->R,
+    factors:fn<i:meta I,P:meta fn(R,R)->Type>(
+        P(emb(lo(i)),emb(hi(i))),
+        fn<x:meta X,a:meta R,b:meta R>(P(a,b))->P(mul(a,gap(x)),mul(b,gap(x))))->P(lhs(i),rhs(i)),
+    l:R,r:R,
+    rows:fn<P:meta fn(R,R)->Type>(
+        P(emb(cz),emb(cz)),
+        fn<i:meta I,a:meta R,b:meta R>(P(a,b))->P(add(a,lhs(i)),add(b,rhs(i))))->P(l,r)):
+    le(l,r)
+proof = rows(le,ordered(emb(cz),emb(cz),@builtin_refl(emb(cz))),
+    |i:I| |p:R| |q:R| |acc:le(p,q)| plus(p,q,lhs(i),rhs(i),acc,factors(i,le,
+        digits(i,|n:C| |m:C| le(emb(n),emb(m)),ordered(emb(cz),emb(cz),@builtin_refl(emb(cz))),
+            |n:C| |m:C| |h:le(emb(n),emb(m))|
+                transport(add(emb(n),emb(n)),add(emb(m),emb(m)),emb(dbl(n)),emb(dbl(m)),
+                    double_emb(n,emb(n),@builtin_refl(emb(n))),double_emb(m,emb(m),@builtin_refl(emb(m))),plus(emb(n),emb(m),emb(n),emb(m),h,h)),
+            |n:C| |m:C| |h:le(emb(n),emb(m))|
+                transport(add(emb(n),one),add(emb(m),one),emb(succ(n)),emb(succ(m)),
+                    succ_emb(n,emb(n),@builtin_refl(emb(n))),succ_emb(m,emb(m),@builtin_refl(emb(m))),plus(emb(n),emb(m),one,one,h,ordered(one,one,@builtin_refl(one)))),
+            |n:C| |m:C| |h:le(emb(n),emb(m))|
+                transport(emb(n),add(emb(m),one),emb(n),emb(succ(m)),@builtin_refl(emb(n)),succ_emb(m,emb(m),@builtin_refl(emb(m))),
+                    rise(emb(n),emb(m),h))),
+        |x:X| |a:R| |b:R| |h:le(a,b)| scale(a,b,gap(x),gaps(x,gap(x),@builtin_refl(gap(x))),h))));
+
+// Q indexes the 35 quartets. spread is the sum of their six-term spreads.
+// bound is the sum of the cubic majorants. Instantiate c=360t, k=7,
+// floor=716 t² p_min, cap=168 t³, and D with the product of the four
+// masses. The offsets are the matching negative terms moved to the
+// other side of each polynomial identity. The constructors in cleared
+// and cubic build ordered numerals, append common gap factors and sum
+// rows. Equalities let them reindex the expanded polynomials. Neither
+// induction datum mentions the order relation or the desired inequality.
+public theorem lift_spread(
+    R:Type,Q:Type,X:Type,gap:fn(X)->R,le:fn(R,R)->Type,pos:fn(R)->Type,
+    add:fn(R,R)->R,mul:fn(R,R)->R,
+    z:R,one:R,c:R,k:R,floor:R,cap:R,spread:R,bound:R,
+    delta:fn(Q)->R,u:fn(Q)->R,D:fn(Q)->R,off:fn(Q)->R,bias:R,
+    ordered:fn<a:meta R,b:meta R>(Path<R>(a,b))->le(a,b),
+    plus:fn<a:meta R,b:meta R,d:meta R,e:meta R>(le(a,b),le(d,e))->le(add(a,d),add(b,e)),
+    rise:fn<a:meta R,b:meta R>(le(a,b))->le(a,add(b,one)),
+    times:fn<a:meta R,b:meta R,d:meta R>(le(z,d),le(a,b))->le(mul(a,d),mul(b,d)),
+    gaps:fn<x:meta X,a:meta R>(Path<R>(gap(x),a))->le(z,a),
+    transport:fn<a:meta R,b:meta R,d:meta R,e:meta R>(Path<R>(a,d),Path<R>(b,e),le(a,b))->le(d,e),
+    transit:fn<a:meta R,b:meta R,d:meta R>(le(a,b),le(b,d))->le(a,d),
+    scale:fn<a:meta R,b:meta R,d:meta R>(pos(d),le(a,b))->le(mul(d,a),mul(d,b)),
+    cancel:fn<a:meta R,b:meta R,d:meta R>(pos(d),le(mul(a,d),mul(b,d)))->le(a,b),
+    remove:fn<a:meta R,b:meta R,d:meta R>(le(add(a,d),add(b,d)))->le(a,b),
+    prod:fn<a:meta R,b:meta R>(pos(a),pos(b))->pos(mul(a,b)),
+    dist:fn<a:meta R,b:meta R,d:meta R,e:meta R>(le(add(mul(d,a),mul(d,b)),e))->le(mul(d,add(a,b)),e),
+    annihilate:Path<R>(mul(c,z),z),weight:pos(k),
+    denominator:fn<q:meta Q,a:meta R>(Path<R>(D(q),a))->pos(a),
+    cleared:fn<q:meta Q,P:meta fn(R,R)->Type>(
+        P(z,z),P(one,one),
+        fn<a:meta R,b:meta R>(P(a,b))->P(a,add(b,one)),
+        fn<a:meta R,b:meta R,d:meta R,e:meta R>(P(a,b),P(d,e))->P(add(a,d),add(b,e)),
+        fn<x:meta X,a:meta R,b:meta R>(P(a,b))->P(mul(a,gap(x)),mul(b,gap(x))),
+        fn<a:meta R,b:meta R,d:meta R,e:meta R>(Path<R>(a,d),Path<R>(b,e),P(a,b))->P(d,e))->
+        P(add(mul(mul(c,delta(q)),mul(D(q),D(q))),off(q)),add(mul(u(q),mul(D(q),D(q))),off(q))),
+    rows:fn<P:meta fn(R,R)->Type>(
+        P(z,z),fn<q:meta Q,a:meta R,b:meta R>(P(a,b))->P(add(a,delta(q)),add(b,u(q))))->P(spread,bound),
+    cubic:fn<P:meta fn(R,R)->Type>(
+        P(z,z),P(one,one),
+        fn<a:meta R,b:meta R>(P(a,b))->P(a,add(b,one)),
+        fn<a:meta R,b:meta R,d:meta R,e:meta R>(P(a,b),P(d,e))->P(add(a,d),add(b,e)),
+        fn<x:meta X,a:meta R,b:meta R>(P(a,b))->P(mul(a,gap(x)),mul(b,gap(x))),
+        fn<a:meta R,b:meta R,d:meta R,e:meta R>(Path<R>(a,d),Path<R>(b,e),P(a,b))->P(d,e))->
+        P(add(add(mul(k,bound),floor),bias),add(cap,bias))):
+    le(add(mul(k,mul(c,spread)),floor),cap)
+proof = transit(add(mul(k,mul(c,spread)),floor),add(mul(k,bound),floor),cap,
+    plus(mul(k,mul(c,spread)),mul(k,bound),floor,floor,
+        scale(mul(c,spread),bound,k,weight,
+            rows(|a:R| |b:R| le(mul(c,a),b),ordered(mul(c,z),z,annihilate),
+                |q:Q| |a:R| |b:R| |h:le(mul(c,a),b)|
+                    dist(a,delta(q),c,add(b,u(q)),
+                        plus(mul(c,a),b,mul(c,delta(q)),u(q),h,
+                            cancel(mul(c,delta(q)),u(q),mul(D(q),D(q)),
+                                prod(D(q),D(q),
+                                    denominator(q,D(q),@builtin_refl(D(q))),
+                                    denominator(q,D(q),@builtin_refl(D(q)))),
+                                remove(mul(mul(c,delta(q)),mul(D(q),D(q))),mul(u(q),mul(D(q),D(q))),off(q),
+                                    cleared(q,le,ordered(z,z,@builtin_refl(z)),ordered(one,one,@builtin_refl(one)),
+                                        rise,plus,
+                                        |x:X| |f:R| |g:R| |t:le(f,g)|
+                                            times(f,g,gap(x),gaps(x,gap(x),@builtin_refl(gap(x))),t),
+                                        transport))))))),
+        ordered(floor,floor,@builtin_refl(floor))),
+    remove(add(mul(k,bound),floor),cap,bias,
+        cubic(le,ordered(z,z,@builtin_refl(z)),ordered(one,one,@builtin_refl(one)),
+            rise,plus,|x:X| |f:R| |g:R| |t:le(f,g)|
+                times(f,g,gap(x),gaps(x,gap(x),@builtin_refl(gap(x))),t),
+            transport)));
