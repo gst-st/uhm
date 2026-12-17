@@ -1,0 +1,100 @@
+// A,B form the edge. C,D are the two alternative third sites.
+// For each m the constructors designate all high sets of size m.
+// A contrast is zero unless exactly one of C and D is high. The three
+// remaining coefficients have h=0,1,2 high endpoints on the edge.
+
+type High1 is A | B | C | D | E | F | G;
+
+fn cells_1(s:High1)->Bool
+    ensures result
+{
+    let a = match s { High1.A=>true,_=>false };
+    let b = match s { High1.B=>true,_=>false };
+    let c = match s { High1.C=>true,_=>false };
+    let d = match s { High1.D=>true,_=>false };
+    let h0 = match s { High1.C=>true,High1.D=>true,_=>false };
+    let h1 = false;
+    let h2 = false;
+    if c==d { !h0 && !h1 && !h2 }
+    else { (h0==(!a && !b)) && (h1==(a!=b)) && (h2==(a && b)) }
+}
+
+type High2 is AB | AC | AD | AE | AF | AG | BC | BD | BE | BF | BG | CD | CE | CF | CG | DE | DF | DG | EF | EG | FG;
+
+fn cells_2(s:High2)->Bool
+    ensures result
+{
+    let a = match s { High2.AB=>true,High2.AC=>true,High2.AD=>true,High2.AE=>true,High2.AF=>true,High2.AG=>true,_=>false };
+    let b = match s { High2.AB=>true,High2.BC=>true,High2.BD=>true,High2.BE=>true,High2.BF=>true,High2.BG=>true,_=>false };
+    let c = match s { High2.AC=>true,High2.BC=>true,High2.CD=>true,High2.CE=>true,High2.CF=>true,High2.CG=>true,_=>false };
+    let d = match s { High2.AD=>true,High2.BD=>true,High2.CD=>true,High2.DE=>true,High2.DF=>true,High2.DG=>true,_=>false };
+    let h0 = match s { High2.CE=>true,High2.CF=>true,High2.CG=>true,High2.DE=>true,High2.DF=>true,High2.DG=>true,_=>false };
+    let h1 = match s { High2.AC=>true,High2.AD=>true,High2.BC=>true,High2.BD=>true,_=>false };
+    let h2 = false;
+    if c==d { !h0 && !h1 && !h2 }
+    else { (h0==(!a && !b)) && (h1==(a!=b)) && (h2==(a && b)) }
+}
+
+type High3 is ABC | ABD | ABE | ABF | ABG | ACD | ACE | ACF | ACG | ADE | ADF | ADG | AEF | AEG | AFG | BCD | BCE | BCF | BCG | BDE | BDF | BDG | BEF | BEG | BFG | CDE | CDF | CDG | CEF | CEG | CFG | DEF | DEG | DFG | EFG;
+
+fn cells_3(s:High3)->Bool
+    ensures result
+{
+    let a = match s { High3.ABC=>true,High3.ABD=>true,High3.ABE=>true,High3.ABF=>true,High3.ABG=>true,High3.ACD=>true,High3.ACE=>true,High3.ACF=>true,High3.ACG=>true,High3.ADE=>true,High3.ADF=>true,High3.ADG=>true,High3.AEF=>true,High3.AEG=>true,High3.AFG=>true,_=>false };
+    let b = match s { High3.ABC=>true,High3.ABD=>true,High3.ABE=>true,High3.ABF=>true,High3.ABG=>true,High3.BCD=>true,High3.BCE=>true,High3.BCF=>true,High3.BCG=>true,High3.BDE=>true,High3.BDF=>true,High3.BDG=>true,High3.BEF=>true,High3.BEG=>true,High3.BFG=>true,_=>false };
+    let c = match s { High3.ABC=>true,High3.ACD=>true,High3.ACE=>true,High3.ACF=>true,High3.ACG=>true,High3.BCD=>true,High3.BCE=>true,High3.BCF=>true,High3.BCG=>true,High3.CDE=>true,High3.CDF=>true,High3.CDG=>true,High3.CEF=>true,High3.CEG=>true,High3.CFG=>true,_=>false };
+    let d = match s { High3.ABD=>true,High3.ACD=>true,High3.ADE=>true,High3.ADF=>true,High3.ADG=>true,High3.BCD=>true,High3.BDE=>true,High3.BDF=>true,High3.BDG=>true,High3.CDE=>true,High3.CDF=>true,High3.CDG=>true,High3.DEF=>true,High3.DEG=>true,High3.DFG=>true,_=>false };
+    let h0 = match s { High3.CEF=>true,High3.CEG=>true,High3.CFG=>true,High3.DEF=>true,High3.DEG=>true,High3.DFG=>true,_=>false };
+    let h1 = match s { High3.ACE=>true,High3.ACF=>true,High3.ACG=>true,High3.ADE=>true,High3.ADF=>true,High3.ADG=>true,High3.BCE=>true,High3.BCF=>true,High3.BCG=>true,High3.BDE=>true,High3.BDF=>true,High3.BDG=>true,_=>false };
+    let h2 = match s { High3.ABC=>true,High3.ABD=>true,_=>false };
+    if c==d { !h0 && !h1 && !h2 }
+    else { (h0==(!a && !b)) && (h1==(a!=b)) && (h2==(a && b)) }
+}
+
+type High4 is ABCD | ABCE | ABCF | ABCG | ABDE | ABDF | ABDG | ABEF | ABEG | ABFG | ACDE | ACDF | ACDG | ACEF | ACEG | ACFG | ADEF | ADEG | ADFG | AEFG | BCDE | BCDF | BCDG | BCEF | BCEG | BCFG | BDEF | BDEG | BDFG | BEFG | CDEF | CDEG | CDFG | CEFG | DEFG;
+
+fn cells_4(s:High4)->Bool
+    ensures result
+{
+    let a = match s { High4.ABCD=>true,High4.ABCE=>true,High4.ABCF=>true,High4.ABCG=>true,High4.ABDE=>true,High4.ABDF=>true,High4.ABDG=>true,High4.ABEF=>true,High4.ABEG=>true,High4.ABFG=>true,High4.ACDE=>true,High4.ACDF=>true,High4.ACDG=>true,High4.ACEF=>true,High4.ACEG=>true,High4.ACFG=>true,High4.ADEF=>true,High4.ADEG=>true,High4.ADFG=>true,High4.AEFG=>true,_=>false };
+    let b = match s { High4.ABCD=>true,High4.ABCE=>true,High4.ABCF=>true,High4.ABCG=>true,High4.ABDE=>true,High4.ABDF=>true,High4.ABDG=>true,High4.ABEF=>true,High4.ABEG=>true,High4.ABFG=>true,High4.BCDE=>true,High4.BCDF=>true,High4.BCDG=>true,High4.BCEF=>true,High4.BCEG=>true,High4.BCFG=>true,High4.BDEF=>true,High4.BDEG=>true,High4.BDFG=>true,High4.BEFG=>true,_=>false };
+    let c = match s { High4.ABCD=>true,High4.ABCE=>true,High4.ABCF=>true,High4.ABCG=>true,High4.ACDE=>true,High4.ACDF=>true,High4.ACDG=>true,High4.ACEF=>true,High4.ACEG=>true,High4.ACFG=>true,High4.BCDE=>true,High4.BCDF=>true,High4.BCDG=>true,High4.BCEF=>true,High4.BCEG=>true,High4.BCFG=>true,High4.CDEF=>true,High4.CDEG=>true,High4.CDFG=>true,High4.CEFG=>true,_=>false };
+    let d = match s { High4.ABCD=>true,High4.ABDE=>true,High4.ABDF=>true,High4.ABDG=>true,High4.ACDE=>true,High4.ACDF=>true,High4.ACDG=>true,High4.ADEF=>true,High4.ADEG=>true,High4.ADFG=>true,High4.BCDE=>true,High4.BCDF=>true,High4.BCDG=>true,High4.BDEF=>true,High4.BDEG=>true,High4.BDFG=>true,High4.CDEF=>true,High4.CDEG=>true,High4.CDFG=>true,High4.DEFG=>true,_=>false };
+    let h0 = match s { High4.CEFG=>true,High4.DEFG=>true,_=>false };
+    let h1 = match s { High4.ACEF=>true,High4.ACEG=>true,High4.ACFG=>true,High4.ADEF=>true,High4.ADEG=>true,High4.ADFG=>true,High4.BCEF=>true,High4.BCEG=>true,High4.BCFG=>true,High4.BDEF=>true,High4.BDEG=>true,High4.BDFG=>true,_=>false };
+    let h2 = match s { High4.ABCE=>true,High4.ABCF=>true,High4.ABCG=>true,High4.ABDE=>true,High4.ABDF=>true,High4.ABDG=>true,_=>false };
+    if c==d { !h0 && !h1 && !h2 }
+    else { (h0==(!a && !b)) && (h1==(a!=b)) && (h2==(a && b)) }
+}
+
+type High5 is ABCDE | ABCDF | ABCDG | ABCEF | ABCEG | ABCFG | ABDEF | ABDEG | ABDFG | ABEFG | ACDEF | ACDEG | ACDFG | ACEFG | ADEFG | BCDEF | BCDEG | BCDFG | BCEFG | BDEFG | CDEFG;
+
+fn cells_5(s:High5)->Bool
+    ensures result
+{
+    let a = match s { High5.ABCDE=>true,High5.ABCDF=>true,High5.ABCDG=>true,High5.ABCEF=>true,High5.ABCEG=>true,High5.ABCFG=>true,High5.ABDEF=>true,High5.ABDEG=>true,High5.ABDFG=>true,High5.ABEFG=>true,High5.ACDEF=>true,High5.ACDEG=>true,High5.ACDFG=>true,High5.ACEFG=>true,High5.ADEFG=>true,_=>false };
+    let b = match s { High5.ABCDE=>true,High5.ABCDF=>true,High5.ABCDG=>true,High5.ABCEF=>true,High5.ABCEG=>true,High5.ABCFG=>true,High5.ABDEF=>true,High5.ABDEG=>true,High5.ABDFG=>true,High5.ABEFG=>true,High5.BCDEF=>true,High5.BCDEG=>true,High5.BCDFG=>true,High5.BCEFG=>true,High5.BDEFG=>true,_=>false };
+    let c = match s { High5.ABCDE=>true,High5.ABCDF=>true,High5.ABCDG=>true,High5.ABCEF=>true,High5.ABCEG=>true,High5.ABCFG=>true,High5.ACDEF=>true,High5.ACDEG=>true,High5.ACDFG=>true,High5.ACEFG=>true,High5.BCDEF=>true,High5.BCDEG=>true,High5.BCDFG=>true,High5.BCEFG=>true,High5.CDEFG=>true,_=>false };
+    let d = match s { High5.ABCDE=>true,High5.ABCDF=>true,High5.ABCDG=>true,High5.ABDEF=>true,High5.ABDEG=>true,High5.ABDFG=>true,High5.ACDEF=>true,High5.ACDEG=>true,High5.ACDFG=>true,High5.ADEFG=>true,High5.BCDEF=>true,High5.BCDEG=>true,High5.BCDFG=>true,High5.BDEFG=>true,High5.CDEFG=>true,_=>false };
+    let h0 = false;
+    let h1 = match s { High5.ACEFG=>true,High5.ADEFG=>true,High5.BCEFG=>true,High5.BDEFG=>true,_=>false };
+    let h2 = match s { High5.ABCEF=>true,High5.ABCEG=>true,High5.ABCFG=>true,High5.ABDEF=>true,High5.ABDEG=>true,High5.ABDFG=>true,_=>false };
+    if c==d { !h0 && !h1 && !h2 }
+    else { (h0==(!a && !b)) && (h1==(a!=b)) && (h2==(a && b)) }
+}
+
+type High6 is ABCDEF | ABCDEG | ABCDFG | ABCEFG | ABDEFG | ACDEFG | BCDEFG;
+
+fn cells_6(s:High6)->Bool
+    ensures result
+{
+    let a = match s { High6.ABCDEF=>true,High6.ABCDEG=>true,High6.ABCDFG=>true,High6.ABCEFG=>true,High6.ABDEFG=>true,High6.ACDEFG=>true,_=>false };
+    let b = match s { High6.ABCDEF=>true,High6.ABCDEG=>true,High6.ABCDFG=>true,High6.ABCEFG=>true,High6.ABDEFG=>true,High6.BCDEFG=>true,_=>false };
+    let c = match s { High6.ABCDEF=>true,High6.ABCDEG=>true,High6.ABCDFG=>true,High6.ABCEFG=>true,High6.ACDEFG=>true,High6.BCDEFG=>true,_=>false };
+    let d = match s { High6.ABCDEF=>true,High6.ABCDEG=>true,High6.ABCDFG=>true,High6.ABDEFG=>true,High6.ACDEFG=>true,High6.BCDEFG=>true,_=>false };
+    let h0 = false;
+    let h1 = false;
+    let h2 = match s { High6.ABCEFG=>true,High6.ABDEFG=>true,_=>false };
+    if c==d { !h0 && !h1 && !h2 }
+    else { (h0==(!a && !b)) && (h1==(a!=b)) && (h2==(a && b)) }
+}

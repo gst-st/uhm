@@ -265,6 +265,7 @@ const sidebars: SidebarsConfig = {
       label: 'Gap',
       items: [
         'proofs/gap/fano-channel',
+        'proofs/gap/triple-stability',
         'proofs/gap/lambda-budget',
       ],
     },

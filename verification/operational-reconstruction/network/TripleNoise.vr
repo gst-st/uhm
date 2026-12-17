@@ -1,0 +1,36 @@
+// E is squared response, N squared parameter norm, P squared pair-sum norm.
+// Over a permutation-balanced orbit E(x) = g N(x) + c P(x).
+// A direction in the pair kernel realizes exactly the claimed floor.
+public theorem orbit_witness(
+    X:Type,R:Type,A:fn(X)->Type,E:fn(X)->R,N:fn(X)->R,P:fn(X)->R,
+    add:fn(R,R)->R,mul:fn(R,R)->R,g:R,c:R,zero:R,
+    gram:fn<x:meta X>(A(x))->Path<R>(E(x),add(mul(g,N(x)),mul(c,P(x)))),
+    z:X,hz:A(z),kernel:Path<R>(P(z),zero),
+    erase:Path<R>(mul(c,zero),zero),
+    unit:Path<R>(add(mul(g,N(z)),zero),mul(g,N(z)))):
+    E(z)==mul(g,N(z))
+proof by rewrite(gram(z,hz)); rewrite(kernel); rewrite(erase);
+    rewrite(unit); reflexivity;
+
+// Every guaranteed squared gain h lies below the attained quotient g.
+// The order-reflection hypothesis requires a nonzero witness.
+public theorem orbit_optimal(
+    X:Type,R:Type,A:fn(X)->Type,E:fn(X)->R,N:fn(X)->R,
+    mul:fn(R,R)->R,le:fn(R,R)->Type,g:R,h:R,z:X,hz:A(z),
+    bound:fn<x:meta X>(A(x))->le(mul(h,N(x)),E(x)),
+    attained:Path<R>(E(z),mul(g,N(z))),
+    reflect:fn<a:meta R,b:meta R>(le(mul(a,N(z)),mul(b,N(z))))->le(a,b),
+    subst:fn<i:meta R,j:meta R,p:meta fn(R)->Type>(Path<R>(i,j),p(i))->p(j)):
+    le(h,g)
+proof = reflect(h,g,subst(E(z),mul(g,N(z)),|r:R| le(mul(h,N(z)),r),attained,bound(z,hz)));
+
+// For a variational fit the squared signal discrepancy E plus the
+// squared residual S is bounded by actual squared error Q.  Compose
+// this with the measured gain bound.  No assumption of exact fit.
+public theorem variational_stability(
+    R:Type,le:fn(R,R)->Type,add:fn(R,R)->R,mul:fn(R,R)->R,
+    trans:fn<a:meta R,b:meta R,c:meta R>(le(a,b),le(b,c))->le(a,c),
+    g:R,n:R,e:R,s:R,q:R,
+    gain:le(mul(g,n),e),positive:le(e,add(e,s)),fit:le(add(e,s),q)):
+    le(mul(g,n),q)
+proof = trans(mul(g,n),e,q,gain,trans(e,add(e,s),q,positive,fit));

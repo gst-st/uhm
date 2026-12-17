@@ -669,7 +669,82 @@ integer matrix, the [105 orientations](TripleOrientation.vr) and the
 are reduced. The field-level construction and the specialization to
 coincident inputs are proved in Lean. [Rational checks](check_observed_noise.py)
 also exercise 1,386 controlled recoveries. The proofs concern exact
-observations in the stated model. They give no noise tolerance guarantee.
+observations in the stated model.
+
+## Stability and experimental design for 35 triple weights
+
+[The derivation](../../../website/docs/proofs/gap/triple-stability.md) fixes
+an absolute noise budget on the 21 raw off-diagonal entries, averaged in
+squared norm across settings. Exposures are equal and the rate is known.
+Use the same cover throughout. A population-dependent sampling covariance
+or a fixed cost per switch changes the design problem.
+
+* [Response](TripleStability.lean), [least squares](TripleLeastSquares.lean)
+  and [sharpness](TripleSharpness.lean) use the same raw covariance as
+  the exact theorem. The gain parameter in Lean is the **sum** of squared
+  responses per unit squared change in weights. Divide by the number of
+  settings before taking a square root. The minimizer is a premise in the
+  ordered-field proof. Existence over the reals follows by compactness.
+* [The 105 signed directions](TripleOctads.lean) and [the ceiling](TripleCeiling.lean)
+  bound every plan by the average within-pair spread divided by 140.
+  [The Gram identity](TripleGram.lean), [counts](TripleBalanced.lean) and
+  [matching lower and upper bounds](TripleOptimal.lean) prove the exact
+  constant for all 21 choices of the two low labels. Reducing the low
+  population approaches the optimal squared gain 1/2100. The
+  [limiting exposure proof](TripleExposure.lean) checks every choice of
+  the dark pair against a representative matching and proves that equal
+  matching sums force equal exposures. The continuity and relabelling
+  arguments and the resulting 21-setting minimum in the closure are
+  given in the derivation.
+* [The polynomial checker](triple_ceiling.py) expands the cleared local
+  polynomials and the cubic in sorted gaps over the integers. The
+  [Lean certificate](TripleLocalCertificate.lean) checks their signs
+  independently by Kronecker substitution, including the positive-floor
+  correction. At all ones, the sum of the two nonnegative sides bounds
+  every coefficient by less than half the digit base. An offset of half
+  the base in each digit therefore prevents borrowing or overflow. For
+  local degree 11 the four nonredundant powers use radix 12 plus a binary
+  digit for the linear outside mass. For the global cubic use six radix-4
+  powers. Homogeneity fixes the remaining power. The argument relating
+  these finite checks to real inputs is in the derivation. In Lean
+  `certified_ceiling` takes the per-input inequality as an explicit premise.
+* [Verum](TripleNoise.vr) checks logical implications. The native finite
+  proofs check [overlaps](TripleOverlap.vr), [signed directions](TripleOctad.vr),
+  [two-level counts](TripleOrbit.vr) and [signed sums for 84 cubic
+  coefficients](TripleCubic.vr). [Input generation and independent
+  counts](triple_noise_contracts.py) remain outside the native kernel.
+* [Experimental design](triple_experiment.py) bounds every positive
+  percentage spectrum using integer intervals and compares the finalists
+  as fractions. [Pair comparisons](triple_pair_design.py) certify the two
+  settings with a fixed spectrum by exhausting all relative permutations.
+  For the free pair the guarantee covers the reported gain interval and
+  the specified one-transfer neighbourhood only. No observed cover or
+  outcome is an input to either search.
+
+[The numerical solver](triple_recovery.py) accepts an n-by-7 matrix of
+normalized preparations and an n-by-21 matrix of raw block covariance
+entries in lexicographic pair order. It rejects rank loss, inconsistent
+budgets and failed optimality checks. Its diagnostics are floating-point
+estimates. The triangle bound returned for a feasible fit includes its
+residual. The sharper theorem applies to an exact minimizer.
+
+~~~python
+import numpy as np
+from triple_recovery import recover
+
+def reconstruct(plan, measured, rate, noise_bound):
+    rows = np.loadtxt(plan, delimiter=',', skiprows=1, ndmin=2)
+    p = rows[:, 2:] / rows[:, 1:2]
+    return recover(p, measured, rate=rate, epsilon=noise_bound)
+~~~
+
+Generate the plans with `python3 -B triple_experiment.py --export plans`
+in a fresh directory. The three files contain, respectively, the 21-setting
+near-limit design (`balanced.csv`), the exact integer-percent optimum
+(`percent.csv`) and the freely chosen two-setting candidate (`two.csv`).
+Use equal exposure per row within a file. Reserve a separate input for
+validation. The scripts require NumPy, with SciPy only for the optional
+`--search` step.
 
 ## Replay
 
@@ -683,6 +758,9 @@ python3 -B intervention_experiment.py
 python3 -B seven_partition_audit.py
 python3 -B triple_inverse.py
 python3 -B check_observed_noise.py
+python3 -B triple_experiment.py
+python3 -B triple_pair_design.py --search
+python3 -B -m unittest test_triple_experiment test_triple_pair_design test_triple_recovery
 python3 -B -m unittest test_reference_trial
 python3 -B experiment.py
 python3 -B network_scale_experiment.py
@@ -696,6 +774,8 @@ The Lean audit inventories theorem declarations in the compiled environment of e
 Native Verum verifies source contracts for the declared logical and finite profiles. The Church-fold path constructors and dependent port lifting, transfer of attained minima, and compositional calibration checks are parametric. Finite controls include the six-edge ring, incompatible loop gauges, signal loss with four paths and hidden boundary memory. The replay checks independently specified logical types, native verdicts, source digests, finite coverage and a rejected mutation per declaration. The [receipt](verum-receipt.json) gives the exact coverage and binary digest. General graph induction, the quantitative sharp bound, cyclic coherent response and calibrated asymptotics are proved in Lean.
 
 ## Canon pages
+
+- [Optimal preparations under noise](../../../website/docs/proofs/gap/triple-stability.md)
 
 - [Generation of the first seven](../../../website/docs/core/foundations/generation-of-seven.md)
 - [Independent distinctions](../../../website/docs/core/foundations/independent-distinctions.md)

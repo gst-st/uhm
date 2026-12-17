@@ -1,0 +1,319 @@
+// Exact signed arithmetic on the three contributions of each cubic.
+// Bit-sliced inputs below come from quartets and gap multiplicities.
+// Each step adds three input bits and the carry. All sixteen result
+// bits are computed here. No result bit or carry is supplied as data.
+type Ones is N0 | N1 | N2 | N3;
+type Check is Positive | Zero;
+
+// Zk: all result bits so far zero and carry k. Pk: some nonzero bit.
+type State is Z0 | Z1 | Z2 | P0 | P1 | P2;
+
+fn ones(a:Bool,b:Bool,c:Bool)->Ones {
+    if a {
+        if b { if c { Ones.N3 } else { Ones.N2 } }
+        else { if c { Ones.N2 } else { Ones.N1 } }
+    } else {
+        if b { if c { Ones.N2 } else { Ones.N1 } }
+        else { if c { Ones.N1 } else { Ones.N0 } }
+    }
+}
+
+// incoming carry + n = 2 * outgoing carry + result bit
+fn bit_step(s:State,n:Ones)->State {
+    match s {
+        State.Z0=>match n { Ones.N0=>State.Z0,Ones.N1=>State.P0,Ones.N2=>State.Z1,Ones.N3=>State.P1 },
+        State.Z1=>match n { Ones.N0=>State.P0,Ones.N1=>State.Z1,Ones.N2=>State.P1,Ones.N3=>State.Z2 },
+        State.Z2=>match n { Ones.N0=>State.Z1,Ones.N1=>State.P1,Ones.N2=>State.Z2,Ones.N3=>State.P2 },
+        State.P0=>match n { Ones.N0=>State.P0,Ones.N1=>State.P0,Ones.N2=>State.P1,Ones.N3=>State.P1 },
+        State.P1=>match n { Ones.N0=>State.P0,Ones.N1=>State.P1,Ones.N2=>State.P1,Ones.N3=>State.P2 },
+        State.P2=>match n { Ones.N0=>State.P1,Ones.N1=>State.P1,Ones.N2=>State.P2,Ones.N3=>State.P2 }
+    }
+}
+
+// The exact sum is low + 65536*(carry - number_of_negative_inputs).
+fn accept(s:State,n:Ones,mode:Check)->Bool {
+    let negative = match n {
+        Ones.N0=>false,
+        Ones.N1=>match s { State.Z0=>true,State.P0=>true,_=>false },
+        Ones.N2=>match s { State.Z2=>false,State.P2=>false,_=>true },
+        Ones.N3=>true
+    };
+    let zero = match n {
+        Ones.N0=>match s { State.Z0=>true,_=>false },
+        Ones.N1=>match s { State.Z1=>true,_=>false },
+        Ones.N2=>match s { State.Z2=>true,_=>false },
+        Ones.N3=>false
+    };
+    match mode { Check.Positive=>!negative && !zero,Check.Zero=>zero }
+}
+
+// Cross-check each state transition with independent bit formulas.
+fn pos(s:State)->Bool { match s { State.P0=>true,State.P1=>true,State.P2=>true,_=>false } }
+fn lsb(s:State)->Bool { match s { State.Z1=>true,State.P1=>true,_=>false } }
+fn msb(s:State)->Bool { match s { State.Z2=>true,State.P2=>true,_=>false } }
+fn majority(a:Bool,b:Bool,c:Bool)->Bool { (a && b) || (a && c) || (b && c) }
+
+fn step_correct(s:State,a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let next = bit_step(s,ones(a,b,c));
+    let odd = (a!=b)!=c;
+    let keep = pos(s) || (odd!=lsb(s));
+    let t = majority(a,b,c);
+    let u = odd && lsb(s);
+    let v = msb(s);
+    (pos(next)==keep) && (lsb(next)==((t!=u)!=v)) && (msb(next)==majority(t,u,v))
+}
+
+fn sign_correct(s:State,n:Ones)->Bool
+    ensures result
+{
+    let a = match n { Ones.N1=>true,Ones.N3=>true,_=>false };
+    let b = match n { Ones.N2=>true,Ones.N3=>true,_=>false };
+    let same = (a==lsb(s)) && (b==msb(s));
+    let larger = (msb(s) && !b) || ((msb(s)==b) && lsb(s) && !a);
+    let exact = same && !pos(s);
+    (accept(s,n,Check.Zero)==exact) && (accept(s,n,Check.Positive)==(larger || (same && pos(s))))
+}
+
+// Canonical signed summands, indexed by multisets of gaps A through G.
+
+type GAAA is AAA | AAB | AAC | AAD | AAE | AAF | AAG | ABB | ABC | ABD | ABE | ABF | ABG | ACC;
+
+// AAA: 24, 0, 0
+// AAB: 86, 48, 0
+// AAC: 72, 72, 0
+// AAD: 21, 96, 0
+// AAE: -52, 140, 0
+// AAF: -2, 144, 0
+// AAG: 88, 168, 0
+// ABB: 78, 172, 0
+// ABC: 120, 144, 258
+// ABD: 34, 42, 344
+// ABE: -72, -104, 445
+// ABF: 14, -4, 516
+// ABG: 189, 176, 602
+// ACC: 68, 216, 0
+fn cubic_AAA(m:GAAA)->Bool
+    ensures result
+{
+    let x0 = State.Z0;
+    let x1 = bit_step(x0,ones(match m { GAAA.AAD=>true,GAAA.ABG=>true,_=>false },false,match m { GAAA.ABE=>true,_=>false }));
+    let x2 = bit_step(x1,ones(match m { GAAA.AAB=>true,GAAA.AAF=>true,GAAA.ABB=>true,GAAA.ABD=>true,GAAA.ABF=>true,_=>false },match m { GAAA.ABD=>true,_=>false },match m { GAAA.ABC=>true,GAAA.ABG=>true,_=>false }));
+    let x3 = bit_step(x2,ones(match m { GAAA.AAB=>true,GAAA.AAD=>true,GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABB=>true,GAAA.ABF=>true,GAAA.ABG=>true,GAAA.ACC=>true,_=>false },match m { GAAA.AAE=>true,GAAA.ABB=>true,GAAA.ABF=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false }));
+    let x4 = bit_step(x3,ones(match m { GAAA.AAA=>true,GAAA.AAC=>true,GAAA.AAE=>true,GAAA.AAF=>true,GAAA.AAG=>true,GAAA.ABB=>true,GAAA.ABC=>true,GAAA.ABE=>true,GAAA.ABF=>true,GAAA.ABG=>true,_=>false },match m { GAAA.AAC=>true,GAAA.AAE=>true,GAAA.AAG=>true,GAAA.ABB=>true,GAAA.ABD=>true,GAAA.ABE=>true,GAAA.ABF=>true,GAAA.ACC=>true,_=>false },match m { GAAA.ABD=>true,GAAA.ABE=>true,GAAA.ABG=>true,_=>false }));
+    let x5 = bit_step(x4,ones(match m { GAAA.AAA=>true,GAAA.AAB=>true,GAAA.AAD=>true,GAAA.AAF=>true,GAAA.AAG=>true,GAAA.ABC=>true,GAAA.ABE=>true,GAAA.ABG=>true,_=>false },match m { GAAA.AAB=>true,GAAA.AAF=>true,GAAA.ABC=>true,GAAA.ABE=>true,GAAA.ABF=>true,GAAA.ABG=>true,GAAA.ACC=>true,_=>false },match m { GAAA.ABD=>true,GAAA.ABE=>true,GAAA.ABG=>true,_=>false }));
+    let x6 = bit_step(x5,ones(match m { GAAA.AAF=>true,GAAA.ABC=>true,GAAA.ABD=>true,GAAA.ABE=>true,GAAA.ABG=>true,_=>false },match m { GAAA.AAB=>true,GAAA.AAD=>true,GAAA.AAG=>true,GAAA.ABB=>true,GAAA.ABD=>true,GAAA.ABF=>true,GAAA.ABG=>true,_=>false },match m { GAAA.ABE=>true,_=>false }));
+    let x7 = bit_step(x6,ones(match m { GAAA.AAB=>true,GAAA.AAC=>true,GAAA.AAE=>true,GAAA.AAF=>true,GAAA.AAG=>true,GAAA.ABB=>true,GAAA.ABC=>true,GAAA.ACC=>true,_=>false },match m { GAAA.AAC=>true,GAAA.AAD=>true,GAAA.ABF=>true,GAAA.ACC=>true,_=>false },match m { GAAA.ABD=>true,GAAA.ABG=>true,_=>false }));
+    let x8 = bit_step(x7,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,GAAA.ABG=>true,_=>false },match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.AAG=>true,GAAA.ABB=>true,GAAA.ABC=>true,GAAA.ABE=>true,GAAA.ABF=>true,GAAA.ABG=>true,GAAA.ACC=>true,_=>false },match m { GAAA.ABE=>true,_=>false }));
+    let x9 = bit_step(x8,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },match m { GAAA.ABC=>true,GAAA.ABD=>true,GAAA.ABE=>true,_=>false }));
+    let x10 = bit_step(x9,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },match m { GAAA.ABF=>true,GAAA.ABG=>true,_=>false }));
+    let x11 = bit_step(x10,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },false));
+    let x12 = bit_step(x11,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },false));
+    let x13 = bit_step(x12,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },false));
+    let x14 = bit_step(x13,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },false));
+    let x15 = bit_step(x14,ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },false));
+    let top_AAA = ones(match m { GAAA.AAE=>true,GAAA.AAF=>true,GAAA.ABE=>true,_=>false },match m { GAAA.ABE=>true,GAAA.ABF=>true,_=>false },false);
+    let x16 = bit_step(x15,top_AAA);
+    accept(x16,top_AAA,Check.Positive)
+}
+
+type GACD is ACD | ACE | ACF | ACG | ADD | ADE | ADF | ADG | AEE | AEF | AEG | AFF | AFG | AGG;
+
+// ACD: 41, 63, 288
+// ACE: -48, -156, 490
+// ACF: 124, -6, 432
+// ACG: 443, 264, 504
+// ADD: 4, 84, 0
+// ADE: -4, -208, 360
+// ADF: 368, -8, 126
+// ADG: 954, 352, 147
+// AEE: 0, 0, 0
+// AEF: 750, 640, -312
+// AEG: 1790, 1400, -364
+// AFF: 14, -12, 0
+// AFG: 2296, 528, -14
+// AGG: 816, 616, 0
+fn cubic_ACD(m:GACD)->Bool
+    ensures result
+{
+    let x0 = State.Z0;
+    let x1 = bit_step(x0,ones(match m { GACD.ACD=>true,GACD.ACG=>true,_=>false },match m { GACD.ACD=>true,_=>false },match m { GACD.ADG=>true,_=>false }));
+    let x2 = bit_step(x1,ones(match m { GACD.ACG=>true,GACD.ADG=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AFF=>true,_=>false },match m { GACD.ACD=>true,GACD.ACF=>true,_=>false },match m { GACD.ACE=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AFG=>true,_=>false }));
+    let x3 = bit_step(x2,ones(match m { GACD.ACF=>true,GACD.ADD=>true,GACD.ADE=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AFF=>true,_=>false },match m { GACD.ACD=>true,GACD.ACE=>true,GACD.ADD=>true,GACD.AFF=>true,_=>false },match m { GACD.ADF=>true,GACD.AEG=>true,_=>false }));
+    let x4 = bit_step(x3,ones(match m { GACD.ACD=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADG=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AFF=>true,GACD.AFG=>true,_=>false },match m { GACD.ACD=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADF=>true,GACD.AEG=>true,GACD.AGG=>true,_=>false },match m { GACD.ACE=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AEF=>true,_=>false }));
+    let x5 = bit_step(x4,ones(match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AEG=>true,GACD.AFG=>true,GACD.AGG=>true,_=>false },match m { GACD.ACD=>true,GACD.ACF=>true,GACD.ADD=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AEG=>true,GACD.AFF=>true,GACD.AFG=>true,_=>false },match m { GACD.ACF=>true,GACD.ACG=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let x6 = bit_step(x5,ones(match m { GACD.ACD=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,GACD.AGG=>true,_=>false },match m { GACD.ACD=>true,GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AEG=>true,GACD.AFF=>true,GACD.AGG=>true,_=>false },match m { GACD.ACD=>true,GACD.ACE=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AFG=>true,_=>false }));
+    let x7 = bit_step(x6,ones(match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADD=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AEG=>true,GACD.AFF=>true,GACD.AGG=>true,_=>false },match m { GACD.ACE=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AEF=>true,GACD.AFG=>true,_=>false }));
+    let x8 = bit_step(x7,ones(match m { GACD.ACE=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADG=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false },match m { GACD.ACF=>true,GACD.ADF=>true,GACD.AEF=>true,GACD.AFF=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADG=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let x9 = bit_step(x8,ones(match m { GACD.ACE=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AGG=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.ADG=>true,GACD.AEG=>true,GACD.AFF=>true,_=>false },match m { GACD.ACD=>true,GACD.ACE=>true,GACD.ACF=>true,GACD.ACG=>true,GACD.ADE=>true,GACD.AFG=>true,_=>false }));
+    let x10 = bit_step(x9,ones(match m { GACD.ACE=>true,GACD.ADE=>true,GACD.ADG=>true,GACD.AEF=>true,GACD.AEG=>true,GACD.AGG=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AEF=>true,GACD.AFF=>true,GACD.AFG=>true,GACD.AGG=>true,_=>false },match m { GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let x11 = bit_step(x10,ones(match m { GACD.ACE=>true,GACD.ADE=>true,GACD.AEG=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AEG=>true,GACD.AFF=>true,_=>false },match m { GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let x12 = bit_step(x11,ones(match m { GACD.ACE=>true,GACD.ADE=>true,GACD.AFG=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AFF=>true,_=>false },match m { GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let x13 = bit_step(x12,ones(match m { GACD.ACE=>true,GACD.ADE=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AFF=>true,_=>false },match m { GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let x14 = bit_step(x13,ones(match m { GACD.ACE=>true,GACD.ADE=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AFF=>true,_=>false },match m { GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let x15 = bit_step(x14,ones(match m { GACD.ACE=>true,GACD.ADE=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AFF=>true,_=>false },match m { GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false }));
+    let top_ACD = ones(match m { GACD.ACE=>true,GACD.ADE=>true,_=>false },match m { GACD.ACE=>true,GACD.ACF=>true,GACD.ADE=>true,GACD.ADF=>true,GACD.AFF=>true,_=>false },match m { GACD.AEF=>true,GACD.AEG=>true,GACD.AFG=>true,_=>false });
+    let x16 = bit_step(x15,top_ACD);
+    accept(x16,top_ACD,if match m { GACD.AEE=>true,_=>false } { Check.Zero } else { Check.Positive })
+}
+
+type GBBB is BBB | BBC | BBD | BBE | BBF | BBG | BCC | BCD | BCE | BCF | BCG | BDD | BDE | BDF;
+
+// BBB: 156, 0, 0
+// BBC: 240, 234, 0
+// BBD: 68, 312, 0
+// BBE: -144, 370, 0
+// BBF: 28, 468, 0
+// BBG: 378, 546, 0
+// BCC: 136, 360, 0
+// BCD: 82, 102, 480
+// BCE: -96, -216, 830
+// BCF: 248, 42, 720
+// BCG: 886, 567, 840
+// BDD: 8, 136, 0
+// BDE: -8, -288, 620
+// BDF: 736, 56, 204
+fn cubic_BBB(m:GBBB)->Bool
+    ensures result
+{
+    let x0 = State.Z0;
+    let x1 = bit_step(x0,ones(false,match m { GBBB.BCG=>true,_=>false },false));
+    let x2 = bit_step(x1,ones(match m { GBBB.BBG=>true,GBBB.BCD=>true,GBBB.BCG=>true,_=>false },match m { GBBB.BBC=>true,GBBB.BBE=>true,GBBB.BBG=>true,GBBB.BCD=>true,GBBB.BCF=>true,GBBB.BCG=>true,_=>false },match m { GBBB.BCE=>true,_=>false }));
+    let x3 = bit_step(x2,ones(match m { GBBB.BBB=>true,GBBB.BBD=>true,GBBB.BBF=>true,GBBB.BCG=>true,_=>false },match m { GBBB.BBF=>true,GBBB.BCD=>true,GBBB.BCG=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false }));
+    let x4 = bit_step(x3,ones(match m { GBBB.BBB=>true,GBBB.BBF=>true,GBBB.BBG=>true,GBBB.BCC=>true,GBBB.BCF=>true,GBBB.BDD=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BBC=>true,GBBB.BBD=>true,GBBB.BCC=>true,GBBB.BCE=>true,GBBB.BCF=>true,GBBB.BDD=>true,GBBB.BDF=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BCG=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false }));
+    let x5 = bit_step(x4,ones(match m { GBBB.BBB=>true,GBBB.BBC=>true,GBBB.BBE=>true,GBBB.BBF=>true,GBBB.BBG=>true,GBBB.BCD=>true,GBBB.BCF=>true,GBBB.BCG=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BBD=>true,GBBB.BBE=>true,GBBB.BBF=>true,GBBB.BCG=>true,GBBB.BDF=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BCF=>true,_=>false }));
+    let x6 = bit_step(x5,ones(match m { GBBB.BBC=>true,GBBB.BBE=>true,GBBB.BBG=>true,GBBB.BCE=>true,GBBB.BCF=>true,GBBB.BCG=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false },match m { GBBB.BBC=>true,GBBB.BBD=>true,GBBB.BBE=>true,GBBB.BBG=>true,GBBB.BCC=>true,GBBB.BCD=>true,GBBB.BCE=>true,GBBB.BCF=>true,GBBB.BCG=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false },match m { GBBB.BCD=>true,GBBB.BCE=>true,GBBB.BDE=>true,_=>false }));
+    let x7 = bit_step(x6,ones(match m { GBBB.BBC=>true,GBBB.BBD=>true,GBBB.BBE=>true,GBBB.BBG=>true,GBBB.BCD=>true,GBBB.BCF=>true,GBBB.BCG=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false },match m { GBBB.BBC=>true,GBBB.BBE=>true,GBBB.BBF=>true,GBBB.BCC=>true,GBBB.BCD=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCD=>true,GBBB.BCF=>true,GBBB.BCG=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false }));
+    let x8 = bit_step(x7,ones(match m { GBBB.BBB=>true,GBBB.BBC=>true,GBBB.BCC=>true,GBBB.BCE=>true,GBBB.BCF=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false },match m { GBBB.BBC=>true,GBBB.BBF=>true,GBBB.BDD=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCD=>true,GBBB.BCF=>true,GBBB.BDF=>true,_=>false }));
+    let x9 = bit_step(x8,ones(match m { GBBB.BBE=>true,GBBB.BBG=>true,GBBB.BCE=>true,GBBB.BCG=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BBD=>true,GBBB.BBE=>true,GBBB.BBF=>true,GBBB.BCC=>true,GBBB.BCE=>true,_=>false },match m { GBBB.BCD=>true,GBBB.BCE=>true,GBBB.BCG=>true,_=>false }));
+    let x10 = bit_step(x9,ones(match m { GBBB.BBE=>true,GBBB.BCE=>true,GBBB.BCG=>true,GBBB.BDE=>true,GBBB.BDF=>true,_=>false },match m { GBBB.BBG=>true,GBBB.BCE=>true,GBBB.BCG=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BCF=>true,GBBB.BCG=>true,GBBB.BDE=>true,_=>false }));
+    let x11 = bit_step(x10,ones(match m { GBBB.BBE=>true,GBBB.BCE=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BDE=>true,_=>false },false));
+    let x12 = bit_step(x11,ones(match m { GBBB.BBE=>true,GBBB.BCE=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BDE=>true,_=>false },false));
+    let x13 = bit_step(x12,ones(match m { GBBB.BBE=>true,GBBB.BCE=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BDE=>true,_=>false },false));
+    let x14 = bit_step(x13,ones(match m { GBBB.BBE=>true,GBBB.BCE=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BDE=>true,_=>false },false));
+    let x15 = bit_step(x14,ones(match m { GBBB.BBE=>true,GBBB.BCE=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BDE=>true,_=>false },false));
+    let top_BBB = ones(match m { GBBB.BBE=>true,GBBB.BCE=>true,GBBB.BDE=>true,_=>false },match m { GBBB.BCE=>true,GBBB.BDE=>true,_=>false },false);
+    let x16 = bit_step(x15,top_BBB);
+    accept(x16,top_BBB,Check.Positive)
+}
+
+type GBDG is BDG | BEE | BEF | BEG | BFF | BFG | BGG | CCC | CCD | CCE | CCF | CCG | CDD | CDE;
+
+// BDG: 1908, 756, 238
+// BEE: 0, 0, 0
+// BEF: 1500, 1585, -432
+// BEG: 3580, 3465, -504
+// BFF: 28, 84, 0
+// BFG: 4592, 1134, 98
+// BGG: 1632, 1323, 0
+// CCC: 204, 0, 0
+// CCD: 123, 272, 0
+// CCE: -144, 490, 0
+// CCF: 372, 408, 0
+// CCG: 1329, 476, 0
+// CDD: 12, 164, 0
+// CDE: -12, -192, 760
+fn cubic_BDG(m:GBDG)->Bool
+    ensures result
+{
+    let x0 = State.Z0;
+    let x1 = bit_step(x0,ones(match m { GBDG.CCD=>true,GBDG.CCG=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BGG=>true,_=>false },false));
+    let x2 = bit_step(x1,ones(match m { GBDG.CCD=>true,_=>false },match m { GBDG.BFG=>true,GBDG.BGG=>true,GBDG.CCE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BFG=>true,_=>false }));
+    let x3 = bit_step(x2,ones(match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BFF=>true,GBDG.CCC=>true,GBDG.CCF=>true,GBDG.CDD=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BFF=>true,GBDG.BFG=>true,GBDG.CCG=>true,GBDG.CDD=>true,_=>false },match m { GBDG.BDG=>true,_=>false }));
+    let x4 = bit_step(x3,ones(match m { GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BFF=>true,GBDG.CCC=>true,GBDG.CCD=>true,GBDG.CDD=>true,_=>false },match m { GBDG.BEG=>true,GBDG.BFG=>true,GBDG.BGG=>true,GBDG.CCE=>true,GBDG.CCF=>true,GBDG.CCG=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BEG=>true,GBDG.CDE=>true,_=>false }));
+    let x5 = bit_step(x4,ones(match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BFF=>true,GBDG.BFG=>true,GBDG.CCD=>true,GBDG.CCE=>true,GBDG.CCF=>true,GBDG.CCG=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BFF=>true,GBDG.CCD=>true,GBDG.CCF=>true,GBDG.CCG=>true,_=>false },match m { GBDG.BEF=>true,GBDG.CDE=>true,_=>false }));
+    let x6 = bit_step(x5,ones(match m { GBDG.BDG=>true,GBDG.BEG=>true,GBDG.BFG=>true,GBDG.BGG=>true,GBDG.CCD=>true,GBDG.CCE=>true,GBDG.CCF=>true,GBDG.CCG=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BFG=>true,GBDG.BGG=>true,GBDG.CCE=>true,GBDG.CDD=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BFG=>true,GBDG.CDE=>true,_=>false }));
+    let x7 = bit_step(x6,ones(match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BFG=>true,GBDG.BGG=>true,GBDG.CCC=>true,GBDG.CCD=>true,GBDG.CCE=>true,GBDG.CCF=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BFF=>true,GBDG.BFG=>true,GBDG.CCE=>true,GBDG.CCG=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BFG=>true,GBDG.CDE=>true,_=>false }));
+    let x8 = bit_step(x7,ones(match m { GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BFG=>true,GBDG.CCC=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BEG=>true,GBDG.CCE=>true,GBDG.CCF=>true,GBDG.CCG=>true,GBDG.CDD=>true,_=>false },match m { GBDG.BDG=>true,GBDG.CDE=>true,_=>false }));
+    let x9 = bit_step(x8,ones(match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BFG=>true,GBDG.CCE=>true,GBDG.CCF=>true,GBDG.CCG=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BEG=>true,GBDG.BGG=>true,GBDG.CCD=>true,GBDG.CCE=>true,GBDG.CCF=>true,GBDG.CCG=>true,GBDG.CDE=>true,_=>false },false));
+    let x10 = bit_step(x9,ones(match m { GBDG.BDG=>true,GBDG.BGG=>true,GBDG.CCE=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,GBDG.CDE=>true,_=>false }));
+    let x11 = bit_step(x10,ones(match m { GBDG.BDG=>true,GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BGG=>true,GBDG.CCE=>true,GBDG.CCG=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,GBDG.BFG=>true,GBDG.BGG=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,_=>false }));
+    let x12 = bit_step(x11,ones(match m { GBDG.BEG=>true,GBDG.CCE=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BEG=>true,GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,_=>false }));
+    let x13 = bit_step(x12,ones(match m { GBDG.BFG=>true,GBDG.CCE=>true,GBDG.CDE=>true,_=>false },match m { GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,_=>false }));
+    let x14 = bit_step(x13,ones(match m { GBDG.CCE=>true,GBDG.CDE=>true,_=>false },match m { GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,_=>false }));
+    let x15 = bit_step(x14,ones(match m { GBDG.CCE=>true,GBDG.CDE=>true,_=>false },match m { GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,_=>false }));
+    let top_BDG = ones(match m { GBDG.CCE=>true,GBDG.CDE=>true,_=>false },match m { GBDG.CDE=>true,_=>false },match m { GBDG.BEF=>true,GBDG.BEG=>true,_=>false });
+    let x16 = bit_step(x15,top_BDG);
+    accept(x16,top_BDG,if match m { GBDG.BEE=>true,_=>false } { Check.Zero } else { Check.Positive })
+}
+
+type GCDF is CDF | CDG | CEE | CEF | CEG | CFF | CFG | CGG | DDD | DDE | DDF | DDG | DEE | DEF;
+
+// CDF: 1104, 496, 246
+// CDG: 2862, 1772, 287
+// CEE: 0, 0, 0
+// CEF: 2250, 2615, -288
+// CEG: 5370, 5755, -336
+// CFF: 42, 744, 0
+// CFG: 6888, 2658, 868
+// CGG: 2448, 3101, 0
+// DDD: 16, 0, 0
+// DDE: -16, 380, 0
+// DDF: 1472, 24, 0
+// DDG: 3816, 28, 0
+// DEE: 0, 0, 0
+// DEF: 3000, 3510, -24
+fn cubic_CDF(m:GCDF)->Bool
+    ensures result
+{
+    let x0 = State.Z0;
+    let x1 = bit_step(x0,ones(false,match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CGG=>true,_=>false },match m { GCDF.CDG=>true,_=>false }));
+    let x2 = bit_step(x1,ones(match m { GCDF.CDG=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFF=>true,_=>false },match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CDG=>true,_=>false }));
+    let x3 = bit_step(x2,ones(match m { GCDF.CDG=>true,_=>false },match m { GCDF.CDG=>true,GCDF.CEF=>true,GCDF.CGG=>true,GCDF.DDE=>true,GCDF.DDG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CDG=>true,GCDF.CFG=>true,_=>false }));
+    let x4 = bit_step(x3,ones(match m { GCDF.CDG=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFF=>true,GCDF.CFG=>true,GCDF.DDG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDG=>true,GCDF.CEG=>true,GCDF.CFF=>true,GCDF.CGG=>true,GCDF.DDE=>true,GCDF.DDF=>true,GCDF.DDG=>true,_=>false },match m { GCDF.CDG=>true,GCDF.DEF=>true,_=>false }));
+    let x5 = bit_step(x4,ones(match m { GCDF.CDF=>true,GCDF.CEG=>true,GCDF.CGG=>true,GCDF.DDD=>true,GCDF.DDE=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CGG=>true,GCDF.DDE=>true,GCDF.DDF=>true,GCDF.DDG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CDG=>true,GCDF.CEG=>true,_=>false }));
+    let x6 = bit_step(x5,ones(match m { GCDF.CDG=>true,GCDF.CEG=>true,GCDF.CFF=>true,GCDF.CFG=>true,GCDF.DDE=>true,GCDF.DDG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CDG=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFF=>true,GCDF.CFG=>true,GCDF.DDE=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFG=>true,GCDF.DEF=>true,_=>false }));
+    let x7 = bit_step(x6,ones(match m { GCDF.CDF=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFG=>true,GCDF.DDE=>true,GCDF.DDF=>true,GCDF.DDG=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CDG=>true,GCDF.CEG=>true,GCDF.CFF=>true,GCDF.CFG=>true,GCDF.DDE=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CEF=>true,GCDF.CFG=>true,GCDF.DEF=>true,_=>false }));
+    let x8 = bit_step(x7,ones(match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFG=>true,GCDF.CGG=>true,GCDF.DDE=>true,GCDF.DDF=>true,GCDF.DDG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CDG=>true,GCDF.CFF=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.DEF=>true,_=>false }));
+    let x9 = bit_step(x8,ones(match m { GCDF.CDG=>true,GCDF.CGG=>true,GCDF.DDE=>true,GCDF.DDF=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDF=>true,GCDF.DDE=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDG=>true,GCDF.CFG=>true,GCDF.DEF=>true,_=>false }));
+    let x10 = bit_step(x9,ones(match m { GCDF.CDG=>true,GCDF.CFG=>true,GCDF.DDE=>true,GCDF.DDG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CDG=>true,GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFF=>true,GCDF.CFG=>true,_=>false },match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.CFG=>true,GCDF.DEF=>true,_=>false }));
+    let x11 = bit_step(x10,ones(match m { GCDF.CDF=>true,GCDF.CEG=>true,GCDF.DDE=>true,GCDF.DDF=>true,GCDF.DDG=>true,_=>false },match m { GCDF.CDG=>true,GCDF.CEG=>true,GCDF.CGG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.DEF=>true,_=>false }));
+    let x12 = bit_step(x11,ones(match m { GCDF.CDG=>true,GCDF.CEF=>true,GCDF.CFG=>true,GCDF.CGG=>true,GCDF.DDE=>true,GCDF.DDG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CEF=>true,GCDF.CFG=>true,GCDF.CGG=>true,GCDF.DEF=>true,_=>false },match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.DEF=>true,_=>false }));
+    let x13 = bit_step(x12,ones(match m { GCDF.CEG=>true,GCDF.CFG=>true,GCDF.DDE=>true,_=>false },match m { GCDF.CEG=>true,_=>false },match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.DEF=>true,_=>false }));
+    let x14 = bit_step(x13,ones(match m { GCDF.DDE=>true,_=>false },false,match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.DEF=>true,_=>false }));
+    let x15 = bit_step(x14,ones(match m { GCDF.DDE=>true,_=>false },false,match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.DEF=>true,_=>false }));
+    let top_CDF = ones(match m { GCDF.DDE=>true,_=>false },false,match m { GCDF.CEF=>true,GCDF.CEG=>true,GCDF.DEF=>true,_=>false });
+    let x16 = bit_step(x15,top_CDF);
+    accept(x16,top_CDF,if match m { GCDF.CEE=>true,GCDF.DEE=>true,_=>false } { Check.Zero } else { Check.Positive })
+}
+
+type GDEG is DEG | DFF | DFG | DGG | EEE | EEF | EEG | EFF | EFG | EGG | FFF | FFG | FGG | GGG;
+
+// DEG: 7160, 7830, -28
+// DFF: 56, 2208, 0
+// DFG: 9184, 5724, 2576
+// DGG: 3264, 6678, 0
+// EEE: 0, 0, 0
+// EEF: 4050, 0, 0
+// EEG: 9250, 0, 0
+// EFF: -380, 4500, 0
+// EFG: 11480, 10740, 5250
+// EGG: 4680, 12530, 0
+// FFF: 84, 0, 0
+// FFG: 13776, 98, 0
+// FGG: 4896, 16072, 0
+// GGG: 5712, 0, 0
+fn cubic_DEG(m:GDEG)->Bool
+    ensures result
+{
+    let x0 = State.Z0;
+    let x1 = bit_step(x0,ones(false,false,false));
+    let x2 = bit_step(x1,ones(match m { GDEG.EEF=>true,GDEG.EEG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DGG=>true,GDEG.EGG=>true,GDEG.FFG=>true,_=>false },match m { GDEG.EFG=>true,_=>false }));
+    let x3 = bit_step(x2,ones(match m { GDEG.EFF=>true,GDEG.FFF=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.DGG=>true,GDEG.EFF=>true,GDEG.EFG=>true,_=>false },match m { GDEG.DEG=>true,_=>false }));
+    let x4 = bit_step(x3,ones(match m { GDEG.DEG=>true,GDEG.DFF=>true,GDEG.EFG=>true,GDEG.EGG=>true,_=>false },match m { GDEG.DFG=>true,GDEG.FGG=>true,_=>false },false));
+    let x5 = bit_step(x4,ones(match m { GDEG.DEG=>true,GDEG.DFF=>true,GDEG.EEF=>true,GDEG.EFG=>true,GDEG.FFF=>true,GDEG.FFG=>true,GDEG.GGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.DGG=>true,GDEG.EFF=>true,GDEG.EFG=>true,GDEG.EGG=>true,_=>false },match m { GDEG.DFG=>true,_=>false }));
+    let x6 = bit_step(x5,ones(match m { GDEG.DEG=>true,GDEG.DFF=>true,GDEG.DFG=>true,GDEG.EEG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DFF=>true,GDEG.EFG=>true,GDEG.EGG=>true,GDEG.FFG=>true,_=>false },match m { GDEG.DEG=>true,_=>false }));
+    let x7 = bit_step(x6,ones(match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.DGG=>true,GDEG.EEF=>true,GDEG.EFG=>true,GDEG.EGG=>true,GDEG.FFF=>true,GDEG.FFG=>true,GDEG.GGG=>true,_=>false },match m { GDEG.DFG=>true,GDEG.EFG=>true,GDEG.EGG=>true,GDEG.FFG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DEG=>true,_=>false }));
+    let x8 = bit_step(x7,ones(match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.DGG=>true,GDEG.EEF=>true,GDEG.EFF=>true,GDEG.EFG=>true,GDEG.FFG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFF=>true,GDEG.EFF=>true,GDEG.EFG=>true,GDEG.EGG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.EFG=>true,_=>false }));
+    let x9 = bit_step(x8,ones(match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.EEF=>true,GDEG.FFG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.EFF=>true,GDEG.EFG=>true,_=>false },match m { GDEG.DEG=>true,_=>false }));
+    let x10 = bit_step(x9,ones(match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.EEF=>true,GDEG.EFF=>true,GDEG.EGG=>true,GDEG.FGG=>true,GDEG.GGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.DGG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFG=>true,_=>false }));
+    let x11 = bit_step(x10,ones(match m { GDEG.DGG=>true,GDEG.EEF=>true,GDEG.EEG=>true,GDEG.EFF=>true,GDEG.EFG=>true,GDEG.FFG=>true,GDEG.GGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.EFG=>true,_=>false }));
+    let x12 = bit_step(x11,ones(match m { GDEG.DEG=>true,GDEG.DGG=>true,GDEG.EEF=>true,GDEG.EFF=>true,GDEG.EFG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFF=>true,GDEG.DGG=>true,GDEG.EFG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFG=>true,_=>false }));
+    let x13 = bit_step(x12,ones(match m { GDEG.DEG=>true,GDEG.EFF=>true,GDEG.EGG=>true,GDEG.FFG=>true,GDEG.FGG=>true,GDEG.GGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.DFG=>true,GDEG.DGG=>true,GDEG.EFF=>true,GDEG.EGG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DEG=>true,GDEG.EFG=>true,_=>false }));
+    let x14 = bit_step(x13,ones(match m { GDEG.DFG=>true,GDEG.EEG=>true,GDEG.EFF=>true,GDEG.EFG=>true,GDEG.FFG=>true,_=>false },match m { GDEG.EFG=>true,GDEG.EGG=>true,GDEG.FGG=>true,_=>false },match m { GDEG.DEG=>true,_=>false }));
+    let x15 = bit_step(x14,ones(match m { GDEG.EFF=>true,_=>false },false,match m { GDEG.DEG=>true,_=>false }));
+    let top_DEG = ones(match m { GDEG.EFF=>true,_=>false },false,match m { GDEG.DEG=>true,_=>false });
+    let x16 = bit_step(x15,top_DEG);
+    accept(x16,top_DEG,if match m { GDEG.EEE=>true,_=>false } { Check.Zero } else { Check.Positive })
+}

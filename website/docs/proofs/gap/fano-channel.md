@@ -502,6 +502,8 @@ Repeat on a different axis. Subtract the identified terms from the original tabl
 
 [Lean theorem and exact minima](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIdentification.lean) · [Covariance decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDecoder.lean) · [Coincident inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleBlindPolynomial.lean) · [Two controlled changes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleTilts.lean). [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIdentifiability.vr) checks the logical implications and [finite certificates](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_contracts.py) for the inverse modulo seven, orientations and alternating moments. The [exact arithmetic checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_observed_noise.py) also cover all 30 labelled Fano planes. For an instrument measuring dephasing rates see [Fano tomography](/docs/applied/coherence-cybernetics/fano-fingerprint).
 
+[Stable recovery under noise and preparation design](/docs/proofs/gap/triple-stability).
+
 ## 11. $S_7$-Equivariance and Uniform Contraction [T] {#s7-эквивариантность}
 
 :::tip Theorem 11.1 ($S_7$-equivariance, T5) [T]

@@ -1,0 +1,62 @@
+// Choose one site from each of AB, CD, EF. Its sign is the parity
+// of the upper choices. No repeated edge within either colour class
+// is allowed. The same incidence occurs in both classes.
+
+type Edge is AB | AC | AD | AE | AF | AG | BC | BD | BE | BF | BG | CD | CE | CF | CG | DE | DF | DG | EF | EG | FG;
+
+fn once(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    if a { !b && !c && !d } else if b { !c && !d } else { c!=d }
+}
+
+fn octad_kernel(e:Edge)->Bool
+    ensures result
+{
+    let vACE = match e { Edge.AC=>true,Edge.AE=>true,Edge.CE=>true,_=>false };
+    let vACF = match e { Edge.AC=>true,Edge.AF=>true,Edge.CF=>true,_=>false };
+    let vADE = match e { Edge.AD=>true,Edge.AE=>true,Edge.DE=>true,_=>false };
+    let vADF = match e { Edge.AD=>true,Edge.AF=>true,Edge.DF=>true,_=>false };
+    let vBCE = match e { Edge.BC=>true,Edge.BE=>true,Edge.CE=>true,_=>false };
+    let vBCF = match e { Edge.BC=>true,Edge.BF=>true,Edge.CF=>true,_=>false };
+    let vBDE = match e { Edge.BD=>true,Edge.BE=>true,Edge.DE=>true,_=>false };
+    let vBDF = match e { Edge.BD=>true,Edge.BF=>true,Edge.DF=>true,_=>false };
+    let cross = match e { Edge.AC=>true,Edge.AD=>true,Edge.AE=>true,Edge.AF=>true,Edge.BC=>true,Edge.BD=>true,Edge.BE=>true,Edge.BF=>true,Edge.CE=>true,Edge.CF=>true,Edge.DE=>true,Edge.DF=>true,_=>false };
+    if cross { once(vACE,vADF,vBCF,vBDE) && once(vACF,vADE,vBCE,vBDF) }
+    else { !(vACE || vACF || vADE || vADF || vBCE || vBCF || vBDE || vBDF) }
+}
+
+// Remove one of seven sites. A matching uses the six survivor
+// positions, in increasing order. For a specified triple, a
+// nonzero entry requires exactly one endpoint in every pair.
+// With ABC and ABD both present, the signs must be opposite.
+
+type Omit is A | B | C | D | E | F | G;
+
+type Matching is AB_CD_EF | AB_CE_DF | AB_CF_DE | AC_BD_EF | AC_BE_DF | AC_BF_DE | AD_BC_EF | AD_BE_CF | AD_BF_CE | AE_BC_DF | AE_BD_CF | AE_BF_CD | AF_BC_DE | AF_BD_CE | AF_BE_CD;
+
+fn octad_signs(o:Omit,t:Matching)->Bool
+    ensures result
+{
+    let first = match o { Omit.D=>true,Omit.E=>true,Omit.F=>true,Omit.G=>true,_=>false };
+    let both = match o { Omit.E=>true,Omit.F=>true,Omit.G=>true,_=>false };
+    let u00 = true;
+    let u01 = match t { Matching.AB_CD_EF=>true,Matching.AB_CE_DF=>true,Matching.AB_CF_DE=>true,Matching.AC_BD_EF=>true,Matching.AC_BE_DF=>true,Matching.AC_BF_DE=>true,_=>false };
+    let u10 = true;
+    let u11 = match t { Matching.AD_BC_EF=>true,Matching.AE_BC_DF=>true,Matching.AF_BC_DE=>true,_=>false };
+    let u20 = match t { Matching.AD_BE_CF=>true,Matching.AD_BF_CE=>true,Matching.AE_BD_CF=>true,Matching.AE_BF_CD=>true,Matching.AF_BD_CE=>true,Matching.AF_BE_CD=>true,_=>false };
+    let u21 = false;
+    let u = (u00!=u01) && (u10!=u11) && (u20!=u21);
+    let usign = (u01!=u11)!=u21;
+    let v00 = true;
+    let v01 = match t { Matching.AB_CD_EF=>true,Matching.AB_CE_DF=>true,Matching.AB_CF_DE=>true,Matching.AD_BC_EF=>true,Matching.AD_BE_CF=>true,Matching.AD_BF_CE=>true,_=>false };
+    let v10 = match t { Matching.AC_BD_EF=>true,Matching.AC_BE_DF=>true,Matching.AC_BF_DE=>true,Matching.AD_BC_EF=>true,Matching.AD_BE_CF=>true,Matching.AD_BF_CE=>true,Matching.AE_BC_DF=>true,Matching.AE_BD_CF=>true,Matching.AE_BF_CD=>true,Matching.AF_BC_DE=>true,Matching.AF_BD_CE=>true,Matching.AF_BE_CD=>true,_=>false };
+    let v11 = match t { Matching.AB_CD_EF=>true,Matching.AC_BD_EF=>true,Matching.AE_BD_CF=>true,Matching.AF_BD_CE=>true,_=>false };
+    let v20 = match t { Matching.AB_CE_DF=>true,Matching.AB_CF_DE=>true,Matching.AC_BE_DF=>true,Matching.AC_BF_DE=>true,Matching.AE_BC_DF=>true,Matching.AF_BC_DE=>true,_=>false };
+    let v21 = match t { Matching.AE_BF_CD=>true,Matching.AF_BE_CD=>true,_=>false };
+    let v = (v00!=v01) && (v10!=v11) && (v20!=v21);
+    let vsign = (v01!=v11)!=v21;
+    let perm = match t { Matching.AD_BE_CF=>true,Matching.AD_BF_CE=>true,Matching.AE_BD_CF=>true,Matching.AE_BF_CD=>true,Matching.AF_BD_CE=>true,Matching.AF_BE_CD=>true,_=>false };
+    let flip = match t { Matching.AE_BF_CD=>true,Matching.AF_BE_CD=>true,_=>false };
+    ((first && u)==(first && perm)) &&
+    ((both && u && v)==(both && flip)) &&
+    (!(both && u && v) || usign!=vsign)
+}

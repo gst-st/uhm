@@ -1,0 +1,333 @@
+// A triple has three incident pairs. Distinct triples sharing one of
+// those pairs must differ in exactly one site. The diagonal has three
+// overlaps. Every other off-diagonal entry in the Gram matrix is zero.
+
+type Block is ABC | ABD | ABE | ABF | ABG | ACD | ACE | ACF | ACG | ADE | ADF | ADG | AEF | AEG | AFG | BCD | BCE | BCF | BCG | BDE | BDF | BDG | BEF | BEG | BFG | CDE | CDF | CDG | CEF | CEG | CFG | DEF | DEG | DFG | EFG;
+
+fn common(same:Bool,neighbor:Bool,a:Bool,b:Bool,c:Bool)->Bool {
+    if same { !neighbor && a && b && c }
+    else if neighbor { if a { !b && !c } else { b!=c } }
+    else { !a && !b && !c }
+}
+
+fn has_AB(y:Block)->Bool { match y { Block.ABC=>true,Block.ABD=>true,Block.ABE=>true,Block.ABF=>true,Block.ABG=>true,_=>false } }
+
+fn has_AC(y:Block)->Bool { match y { Block.ABC=>true,Block.ACD=>true,Block.ACE=>true,Block.ACF=>true,Block.ACG=>true,_=>false } }
+
+fn has_AD(y:Block)->Bool { match y { Block.ABD=>true,Block.ACD=>true,Block.ADE=>true,Block.ADF=>true,Block.ADG=>true,_=>false } }
+
+fn has_AE(y:Block)->Bool { match y { Block.ABE=>true,Block.ACE=>true,Block.ADE=>true,Block.AEF=>true,Block.AEG=>true,_=>false } }
+
+fn has_AF(y:Block)->Bool { match y { Block.ABF=>true,Block.ACF=>true,Block.ADF=>true,Block.AEF=>true,Block.AFG=>true,_=>false } }
+
+fn has_AG(y:Block)->Bool { match y { Block.ABG=>true,Block.ACG=>true,Block.ADG=>true,Block.AEG=>true,Block.AFG=>true,_=>false } }
+
+fn has_BC(y:Block)->Bool { match y { Block.ABC=>true,Block.BCD=>true,Block.BCE=>true,Block.BCF=>true,Block.BCG=>true,_=>false } }
+
+fn has_BD(y:Block)->Bool { match y { Block.ABD=>true,Block.BCD=>true,Block.BDE=>true,Block.BDF=>true,Block.BDG=>true,_=>false } }
+
+fn has_BE(y:Block)->Bool { match y { Block.ABE=>true,Block.BCE=>true,Block.BDE=>true,Block.BEF=>true,Block.BEG=>true,_=>false } }
+
+fn has_BF(y:Block)->Bool { match y { Block.ABF=>true,Block.BCF=>true,Block.BDF=>true,Block.BEF=>true,Block.BFG=>true,_=>false } }
+
+fn has_BG(y:Block)->Bool { match y { Block.ABG=>true,Block.BCG=>true,Block.BDG=>true,Block.BEG=>true,Block.BFG=>true,_=>false } }
+
+fn has_CD(y:Block)->Bool { match y { Block.ACD=>true,Block.BCD=>true,Block.CDE=>true,Block.CDF=>true,Block.CDG=>true,_=>false } }
+
+fn has_CE(y:Block)->Bool { match y { Block.ACE=>true,Block.BCE=>true,Block.CDE=>true,Block.CEF=>true,Block.CEG=>true,_=>false } }
+
+fn has_CF(y:Block)->Bool { match y { Block.ACF=>true,Block.BCF=>true,Block.CDF=>true,Block.CEF=>true,Block.CFG=>true,_=>false } }
+
+fn has_CG(y:Block)->Bool { match y { Block.ACG=>true,Block.BCG=>true,Block.CDG=>true,Block.CEG=>true,Block.CFG=>true,_=>false } }
+
+fn has_DE(y:Block)->Bool { match y { Block.ADE=>true,Block.BDE=>true,Block.CDE=>true,Block.DEF=>true,Block.DEG=>true,_=>false } }
+
+fn has_DF(y:Block)->Bool { match y { Block.ADF=>true,Block.BDF=>true,Block.CDF=>true,Block.DEF=>true,Block.DFG=>true,_=>false } }
+
+fn has_DG(y:Block)->Bool { match y { Block.ADG=>true,Block.BDG=>true,Block.CDG=>true,Block.DEG=>true,Block.DFG=>true,_=>false } }
+
+fn has_EF(y:Block)->Bool { match y { Block.AEF=>true,Block.BEF=>true,Block.CEF=>true,Block.DEF=>true,Block.EFG=>true,_=>false } }
+
+fn has_EG(y:Block)->Bool { match y { Block.AEG=>true,Block.BEG=>true,Block.CEG=>true,Block.DEG=>true,Block.EFG=>true,_=>false } }
+
+fn has_FG(y:Block)->Bool { match y { Block.AFG=>true,Block.BFG=>true,Block.CFG=>true,Block.DFG=>true,Block.EFG=>true,_=>false } }
+
+fn overlap_ABC(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ABC=>true,_=>false };
+    let neighbor = match y { Block.ABD=>true,Block.ABE=>true,Block.ABF=>true,Block.ABG=>true,Block.ACD=>true,Block.ACE=>true,Block.ACF=>true,Block.ACG=>true,Block.BCD=>true,Block.BCE=>true,Block.BCF=>true,Block.BCG=>true,_=>false };
+    common(same,neighbor,has_AB(y),has_AC(y),has_BC(y))
+}
+
+fn overlap_ABD(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ABD=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABE=>true,Block.ABF=>true,Block.ABG=>true,Block.ACD=>true,Block.ADE=>true,Block.ADF=>true,Block.ADG=>true,Block.BCD=>true,Block.BDE=>true,Block.BDF=>true,Block.BDG=>true,_=>false };
+    common(same,neighbor,has_AB(y),has_AD(y),has_BD(y))
+}
+
+fn overlap_ABE(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ABE=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABD=>true,Block.ABF=>true,Block.ABG=>true,Block.ACE=>true,Block.ADE=>true,Block.AEF=>true,Block.AEG=>true,Block.BCE=>true,Block.BDE=>true,Block.BEF=>true,Block.BEG=>true,_=>false };
+    common(same,neighbor,has_AB(y),has_AE(y),has_BE(y))
+}
+
+fn overlap_ABF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ABF=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABD=>true,Block.ABE=>true,Block.ABG=>true,Block.ACF=>true,Block.ADF=>true,Block.AEF=>true,Block.AFG=>true,Block.BCF=>true,Block.BDF=>true,Block.BEF=>true,Block.BFG=>true,_=>false };
+    common(same,neighbor,has_AB(y),has_AF(y),has_BF(y))
+}
+
+fn overlap_ABG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ABG=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABD=>true,Block.ABE=>true,Block.ABF=>true,Block.ACG=>true,Block.ADG=>true,Block.AEG=>true,Block.AFG=>true,Block.BCG=>true,Block.BDG=>true,Block.BEG=>true,Block.BFG=>true,_=>false };
+    common(same,neighbor,has_AB(y),has_AG(y),has_BG(y))
+}
+
+fn overlap_ACD(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ACD=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABD=>true,Block.ACE=>true,Block.ACF=>true,Block.ACG=>true,Block.ADE=>true,Block.ADF=>true,Block.ADG=>true,Block.BCD=>true,Block.CDE=>true,Block.CDF=>true,Block.CDG=>true,_=>false };
+    common(same,neighbor,has_AC(y),has_AD(y),has_CD(y))
+}
+
+fn overlap_ACE(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ACE=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABE=>true,Block.ACD=>true,Block.ACF=>true,Block.ACG=>true,Block.ADE=>true,Block.AEF=>true,Block.AEG=>true,Block.BCE=>true,Block.CDE=>true,Block.CEF=>true,Block.CEG=>true,_=>false };
+    common(same,neighbor,has_AC(y),has_AE(y),has_CE(y))
+}
+
+fn overlap_ACF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ACF=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABF=>true,Block.ACD=>true,Block.ACE=>true,Block.ACG=>true,Block.ADF=>true,Block.AEF=>true,Block.AFG=>true,Block.BCF=>true,Block.CDF=>true,Block.CEF=>true,Block.CFG=>true,_=>false };
+    common(same,neighbor,has_AC(y),has_AF(y),has_CF(y))
+}
+
+fn overlap_ACG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ACG=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABG=>true,Block.ACD=>true,Block.ACE=>true,Block.ACF=>true,Block.ADG=>true,Block.AEG=>true,Block.AFG=>true,Block.BCG=>true,Block.CDG=>true,Block.CEG=>true,Block.CFG=>true,_=>false };
+    common(same,neighbor,has_AC(y),has_AG(y),has_CG(y))
+}
+
+fn overlap_ADE(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ADE=>true,_=>false };
+    let neighbor = match y { Block.ABD=>true,Block.ABE=>true,Block.ACD=>true,Block.ACE=>true,Block.ADF=>true,Block.ADG=>true,Block.AEF=>true,Block.AEG=>true,Block.BDE=>true,Block.CDE=>true,Block.DEF=>true,Block.DEG=>true,_=>false };
+    common(same,neighbor,has_AD(y),has_AE(y),has_DE(y))
+}
+
+fn overlap_ADF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ADF=>true,_=>false };
+    let neighbor = match y { Block.ABD=>true,Block.ABF=>true,Block.ACD=>true,Block.ACF=>true,Block.ADE=>true,Block.ADG=>true,Block.AEF=>true,Block.AFG=>true,Block.BDF=>true,Block.CDF=>true,Block.DEF=>true,Block.DFG=>true,_=>false };
+    common(same,neighbor,has_AD(y),has_AF(y),has_DF(y))
+}
+
+fn overlap_ADG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.ADG=>true,_=>false };
+    let neighbor = match y { Block.ABD=>true,Block.ABG=>true,Block.ACD=>true,Block.ACG=>true,Block.ADE=>true,Block.ADF=>true,Block.AEG=>true,Block.AFG=>true,Block.BDG=>true,Block.CDG=>true,Block.DEG=>true,Block.DFG=>true,_=>false };
+    common(same,neighbor,has_AD(y),has_AG(y),has_DG(y))
+}
+
+fn overlap_AEF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.AEF=>true,_=>false };
+    let neighbor = match y { Block.ABE=>true,Block.ABF=>true,Block.ACE=>true,Block.ACF=>true,Block.ADE=>true,Block.ADF=>true,Block.AEG=>true,Block.AFG=>true,Block.BEF=>true,Block.CEF=>true,Block.DEF=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_AE(y),has_AF(y),has_EF(y))
+}
+
+fn overlap_AEG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.AEG=>true,_=>false };
+    let neighbor = match y { Block.ABE=>true,Block.ABG=>true,Block.ACE=>true,Block.ACG=>true,Block.ADE=>true,Block.ADG=>true,Block.AEF=>true,Block.AFG=>true,Block.BEG=>true,Block.CEG=>true,Block.DEG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_AE(y),has_AG(y),has_EG(y))
+}
+
+fn overlap_AFG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.AFG=>true,_=>false };
+    let neighbor = match y { Block.ABF=>true,Block.ABG=>true,Block.ACF=>true,Block.ACG=>true,Block.ADF=>true,Block.ADG=>true,Block.AEF=>true,Block.AEG=>true,Block.BFG=>true,Block.CFG=>true,Block.DFG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_AF(y),has_AG(y),has_FG(y))
+}
+
+fn overlap_BCD(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BCD=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABD=>true,Block.ACD=>true,Block.BCE=>true,Block.BCF=>true,Block.BCG=>true,Block.BDE=>true,Block.BDF=>true,Block.BDG=>true,Block.CDE=>true,Block.CDF=>true,Block.CDG=>true,_=>false };
+    common(same,neighbor,has_BC(y),has_BD(y),has_CD(y))
+}
+
+fn overlap_BCE(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BCE=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABE=>true,Block.ACE=>true,Block.BCD=>true,Block.BCF=>true,Block.BCG=>true,Block.BDE=>true,Block.BEF=>true,Block.BEG=>true,Block.CDE=>true,Block.CEF=>true,Block.CEG=>true,_=>false };
+    common(same,neighbor,has_BC(y),has_BE(y),has_CE(y))
+}
+
+fn overlap_BCF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BCF=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABF=>true,Block.ACF=>true,Block.BCD=>true,Block.BCE=>true,Block.BCG=>true,Block.BDF=>true,Block.BEF=>true,Block.BFG=>true,Block.CDF=>true,Block.CEF=>true,Block.CFG=>true,_=>false };
+    common(same,neighbor,has_BC(y),has_BF(y),has_CF(y))
+}
+
+fn overlap_BCG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BCG=>true,_=>false };
+    let neighbor = match y { Block.ABC=>true,Block.ABG=>true,Block.ACG=>true,Block.BCD=>true,Block.BCE=>true,Block.BCF=>true,Block.BDG=>true,Block.BEG=>true,Block.BFG=>true,Block.CDG=>true,Block.CEG=>true,Block.CFG=>true,_=>false };
+    common(same,neighbor,has_BC(y),has_BG(y),has_CG(y))
+}
+
+fn overlap_BDE(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BDE=>true,_=>false };
+    let neighbor = match y { Block.ABD=>true,Block.ABE=>true,Block.ADE=>true,Block.BCD=>true,Block.BCE=>true,Block.BDF=>true,Block.BDG=>true,Block.BEF=>true,Block.BEG=>true,Block.CDE=>true,Block.DEF=>true,Block.DEG=>true,_=>false };
+    common(same,neighbor,has_BD(y),has_BE(y),has_DE(y))
+}
+
+fn overlap_BDF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BDF=>true,_=>false };
+    let neighbor = match y { Block.ABD=>true,Block.ABF=>true,Block.ADF=>true,Block.BCD=>true,Block.BCF=>true,Block.BDE=>true,Block.BDG=>true,Block.BEF=>true,Block.BFG=>true,Block.CDF=>true,Block.DEF=>true,Block.DFG=>true,_=>false };
+    common(same,neighbor,has_BD(y),has_BF(y),has_DF(y))
+}
+
+fn overlap_BDG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BDG=>true,_=>false };
+    let neighbor = match y { Block.ABD=>true,Block.ABG=>true,Block.ADG=>true,Block.BCD=>true,Block.BCG=>true,Block.BDE=>true,Block.BDF=>true,Block.BEG=>true,Block.BFG=>true,Block.CDG=>true,Block.DEG=>true,Block.DFG=>true,_=>false };
+    common(same,neighbor,has_BD(y),has_BG(y),has_DG(y))
+}
+
+fn overlap_BEF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BEF=>true,_=>false };
+    let neighbor = match y { Block.ABE=>true,Block.ABF=>true,Block.AEF=>true,Block.BCE=>true,Block.BCF=>true,Block.BDE=>true,Block.BDF=>true,Block.BEG=>true,Block.BFG=>true,Block.CEF=>true,Block.DEF=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_BE(y),has_BF(y),has_EF(y))
+}
+
+fn overlap_BEG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BEG=>true,_=>false };
+    let neighbor = match y { Block.ABE=>true,Block.ABG=>true,Block.AEG=>true,Block.BCE=>true,Block.BCG=>true,Block.BDE=>true,Block.BDG=>true,Block.BEF=>true,Block.BFG=>true,Block.CEG=>true,Block.DEG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_BE(y),has_BG(y),has_EG(y))
+}
+
+fn overlap_BFG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.BFG=>true,_=>false };
+    let neighbor = match y { Block.ABF=>true,Block.ABG=>true,Block.AFG=>true,Block.BCF=>true,Block.BCG=>true,Block.BDF=>true,Block.BDG=>true,Block.BEF=>true,Block.BEG=>true,Block.CFG=>true,Block.DFG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_BF(y),has_BG(y),has_FG(y))
+}
+
+fn overlap_CDE(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.CDE=>true,_=>false };
+    let neighbor = match y { Block.ACD=>true,Block.ACE=>true,Block.ADE=>true,Block.BCD=>true,Block.BCE=>true,Block.BDE=>true,Block.CDF=>true,Block.CDG=>true,Block.CEF=>true,Block.CEG=>true,Block.DEF=>true,Block.DEG=>true,_=>false };
+    common(same,neighbor,has_CD(y),has_CE(y),has_DE(y))
+}
+
+fn overlap_CDF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.CDF=>true,_=>false };
+    let neighbor = match y { Block.ACD=>true,Block.ACF=>true,Block.ADF=>true,Block.BCD=>true,Block.BCF=>true,Block.BDF=>true,Block.CDE=>true,Block.CDG=>true,Block.CEF=>true,Block.CFG=>true,Block.DEF=>true,Block.DFG=>true,_=>false };
+    common(same,neighbor,has_CD(y),has_CF(y),has_DF(y))
+}
+
+fn overlap_CDG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.CDG=>true,_=>false };
+    let neighbor = match y { Block.ACD=>true,Block.ACG=>true,Block.ADG=>true,Block.BCD=>true,Block.BCG=>true,Block.BDG=>true,Block.CDE=>true,Block.CDF=>true,Block.CEG=>true,Block.CFG=>true,Block.DEG=>true,Block.DFG=>true,_=>false };
+    common(same,neighbor,has_CD(y),has_CG(y),has_DG(y))
+}
+
+fn overlap_CEF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.CEF=>true,_=>false };
+    let neighbor = match y { Block.ACE=>true,Block.ACF=>true,Block.AEF=>true,Block.BCE=>true,Block.BCF=>true,Block.BEF=>true,Block.CDE=>true,Block.CDF=>true,Block.CEG=>true,Block.CFG=>true,Block.DEF=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_CE(y),has_CF(y),has_EF(y))
+}
+
+fn overlap_CEG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.CEG=>true,_=>false };
+    let neighbor = match y { Block.ACE=>true,Block.ACG=>true,Block.AEG=>true,Block.BCE=>true,Block.BCG=>true,Block.BEG=>true,Block.CDE=>true,Block.CDG=>true,Block.CEF=>true,Block.CFG=>true,Block.DEG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_CE(y),has_CG(y),has_EG(y))
+}
+
+fn overlap_CFG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.CFG=>true,_=>false };
+    let neighbor = match y { Block.ACF=>true,Block.ACG=>true,Block.AFG=>true,Block.BCF=>true,Block.BCG=>true,Block.BFG=>true,Block.CDF=>true,Block.CDG=>true,Block.CEF=>true,Block.CEG=>true,Block.DFG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_CF(y),has_CG(y),has_FG(y))
+}
+
+fn overlap_DEF(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.DEF=>true,_=>false };
+    let neighbor = match y { Block.ADE=>true,Block.ADF=>true,Block.AEF=>true,Block.BDE=>true,Block.BDF=>true,Block.BEF=>true,Block.CDE=>true,Block.CDF=>true,Block.CEF=>true,Block.DEG=>true,Block.DFG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_DE(y),has_DF(y),has_EF(y))
+}
+
+fn overlap_DEG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.DEG=>true,_=>false };
+    let neighbor = match y { Block.ADE=>true,Block.ADG=>true,Block.AEG=>true,Block.BDE=>true,Block.BDG=>true,Block.BEG=>true,Block.CDE=>true,Block.CDG=>true,Block.CEG=>true,Block.DEF=>true,Block.DFG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_DE(y),has_DG(y),has_EG(y))
+}
+
+fn overlap_DFG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.DFG=>true,_=>false };
+    let neighbor = match y { Block.ADF=>true,Block.ADG=>true,Block.AFG=>true,Block.BDF=>true,Block.BDG=>true,Block.BFG=>true,Block.CDF=>true,Block.CDG=>true,Block.CFG=>true,Block.DEF=>true,Block.DEG=>true,Block.EFG=>true,_=>false };
+    common(same,neighbor,has_DF(y),has_DG(y),has_FG(y))
+}
+
+fn overlap_EFG(y:Block)->Bool
+    ensures result
+{
+    let same = match y { Block.EFG=>true,_=>false };
+    let neighbor = match y { Block.AEF=>true,Block.AEG=>true,Block.AFG=>true,Block.BEF=>true,Block.BEG=>true,Block.BFG=>true,Block.CEF=>true,Block.CEG=>true,Block.CFG=>true,Block.DEF=>true,Block.DEG=>true,Block.DFG=>true,_=>false };
+    common(same,neighbor,has_EF(y),has_EG(y),has_FG(y))
+}

@@ -502,6 +502,8 @@ $$
 
 [Теорема и точные минимумы в Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIdentification.lean) · [Восстановление из ковариаций](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDecoder.lean) · [Совпадающие координаты](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleBlindPolynomial.lean) · [Два управляемых изменения](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleTilts.lean). [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIdentifiability.vr) проверяет логические следствия и [конечные сертификаты](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_contracts.py) обращения по модулю семь, ориентации и знакопеременных моментов. [Точные арифметические проверки](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_observed_noise.py) охватывают также все 30 размеченных плоскостей Фано. Для прибора, измеряющего скорости дефазировки, см. [томографию Фано](/docs/applied/coherence-cybernetics/fano-fingerprint).
 
+[Устойчивое восстановление при шуме и выбор приготовлений](/docs/proofs/gap/triple-stability).
+
 ## 11. $S_7$-эквивариантность и равномерная контракция [Т] {#s7-эквивариантность}
 
 :::tip Теорема 11.1 ($S_7$-эквивариантность, T5) [Т]

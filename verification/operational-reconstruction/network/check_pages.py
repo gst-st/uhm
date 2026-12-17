@@ -5,7 +5,7 @@ import os
 import re
 
 SITE=Path(__file__).resolve().parents[3]/'website'
-PAGES=('proofs/gap/fano-channel', 'core/foundations/selective-symmetry', 'consciousness/overview',
+PAGES=('proofs/gap/fano-channel', 'proofs/gap/triple-stability', 'core/foundations/selective-symmetry', 'consciousness/overview',
        'applied/coherence-cybernetics/axiomatics', 'applied/coherence-cybernetics/introduction', 'applied/coherence-cybernetics/sensorimotor',
        'applied/coherence-cybernetics/model-theory', 'consciousness/foundations/phenomenal-distinction','networks/reference-comparison','proofs/physics/physics-correspondence','core/foundations/operational-processes','physics/overview','networks/three-node-transport','geometry/response-metric','reference/network-results',
        'consciousness/empirical/practice-and-report','networks/cycle-observations','geometry/network-scales','geometry/common-limit',
