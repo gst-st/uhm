@@ -239,3 +239,156 @@ public theorem interval_unique(
 proof = separate(a,b,k,shrink,
     transport(sub(a,pre(f(a))),sub(b,pre(f(b))),a,b,mul(k,d(a,b)),
         erase(a,pre(f(a)),zero(f(a),fa)),erase(b,pre(f(b)),zero(f(b),fb)),lip(a,b,ha,hb)));
+
+// On the segment from the expansion point to a rival, h_i is the
+// penalized Schur trace for tilt i, v_i and w_i its first two derivatives.
+// J indexes the four dual displacements. The two signed responses x and y
+// are the affine tangents of (a-c)/8 and 2b/8. The four splitting identities
+// use only linear dependence on the dual. No stationarity at the centre
+// is assumed. Curvature <= 0 also includes a segment of length zero.
+public theorem interval_strips(
+    K:Type,M:Type,J:Type,add:fn(K,K)->K,mul:fn(K,K)->K,sub:fn(K,K)->K,
+    neg:fn(K)->K,n:fn(K)->K,le:fn(K,K)->Type,z:K,one:K,
+    segment:fn(K)->Type,deriv:fn(fn(K)->K,fn(K)->K)->Type,
+    psd:fn(M)->Type,pair:fn(M,M)->K,
+    mean:fn<f:meta fn(K)->K,g:meta fn(K)->K,t:meta K,A:meta Type>(
+        deriv(f,g),segment(t),fn<u:meta K>(segment(u),Path<K>(f(t),add(f(z),mul(t,g(u)))))->A)->A,
+    trans:fn<a:meta K,b:meta K,c:meta K>(le(a,b),le(b,c))->le(a,c),
+    scale:fn<a:meta K,b:meta K>(segment(a),le(b,z))->le(mul(a,b),z),
+    drop:fn<a:meta K,b:meta K,c:meta K>(Path<K>(c,add(a,b)),le(b,z))->le(c,a),
+    start:fn<a:meta K,b:meta K,c:meta K,d:meta K>(
+        Path<K>(c,add(a,mul(one,b))),le(b,d))->le(c,add(a,d)),
+    pairing:fn<m:meta M,s:meta M>(psd(m),psd(s))->le(z,pair(m,s)),
+    sum:fn<a:meta K,b:meta K,c:meta K>(Path<K>(c,add(a,b)),le(z,a),le(z,b))->le(z,c),
+    times:fn<a:meta K,b:meta K>(le(z,a),le(z,b))->le(z,mul(a,b)),
+    isolate:fn<a:meta K,b:meta K,t:meta K>(Path<K>(t,sub(a,b)),le(z,t))->le(b,a),
+    absolute:fn<a:meta K,b:meta K>(le(a,b),le(neg(a),b))->le(n(a),b),
+    h:fn(J,K)->K,v:fn(J,K)->K,w:fn(J,K)->K,e:fn(J)->M,s:M,q:K,
+    last:segment(one),weight:le(z,q),target:psd(s),
+    speed:fn<i:meta J>(segment(one))->deriv(h(i),v(i)),
+    accel:fn<i:meta J>(segment(one))->deriv(v(i),w(i)),
+    curve:fn<i:meta J,t:meta K>(segment(t))->le(w(i,t),z),
+    effective:fn<i:meta J>(segment(one))->psd(e(i)),
+    endpoint:fn<i:meta J>(segment(one))->Path<K>(h(i,one),add(pair(e(i),s),mul(q,pair(s,s)))),
+    xp:J,xm:J,yp:J,ym:J,c:K,x:K,y:K,bound:K,cap:le(c,bound),
+    xplus:Path<K>(add(h(xp,z),v(xp,z)),sub(c,neg(x))),
+    xminus:Path<K>(add(h(xm,z),v(xm,z)),sub(c,x)),
+    yplus:Path<K>(add(h(yp,z),v(yp,z)),sub(c,neg(y))),
+    yminus:Path<K>(add(h(ym,z),v(ym,z)),sub(c,y)),
+    A:Type,take:fn(le(n(x),bound),le(n(y),bound))->A):A
+proof = (|tangent:fn<i:meta J>(segment(one))->le(z,add(h(i,z),v(i,z)))|
+    take(trans(n(x),c,bound,absolute(x,c,
+        isolate(c,x,add(h(xm,z),v(xm,z)),xminus,tangent(xm,last)),
+        isolate(c,neg(x),add(h(xp,z),v(xp,z)),xplus,tangent(xp,last))),cap),
+         trans(n(y),c,bound,absolute(y,c,
+        isolate(c,y,add(h(ym,z),v(ym,z)),yminus,tangent(ym,last)),
+        isolate(c,neg(y),add(h(yp,z),v(yp,z)),yplus,tangent(yp,last))),cap)))(
+    |i:J| |endpt:segment(one)|
+    trans(z,h(i,one),add(h(i,z),v(i,z)),
+        sum(pair(e(i),s),mul(q,pair(s,s)),h(i,one),endpoint(i,endpt),
+            pairing(e(i),s,effective(i,endpt),target),
+            times(q,pair(s,s),weight,pairing(s,s,target,target))),
+        mean(h(i),v(i),one,le(h(i,one),add(h(i,z),v(i,z))),speed(i,endpt),endpt,
+            |t:K| |inner:segment(t)| |first:Path<K>(h(i,one),add(h(i,z),mul(one,v(i,t))))|
+            start(h(i,z),v(i,t),h(i,one),v(i,z),first,
+                mean(v(i),w(i),t,le(v(i,t),v(i,z)),accel(i,endpt),inner,
+                    |u:K| |smaller:segment(u)| |second:Path<K>(v(i,t),add(v(i,z),mul(t,w(i,u))))|
+                    drop(v(i,z),mul(t,w(i,u)),v(i,t),second,
+                        scale(t,w(i,u),inner,curve(i,u,smaller))))))));
+
+// Affine evaluation with uncertain coefficients on any finite box. Apply
+// once with interval radii and shifted displacements for the tangent,
+// then with unit coefficient errors on the count cube after flooring.
+// The fold does not assume any estimate on its outputs.
+public theorem interval_affine(
+    K:Type,I:Type,add:fn(K,K)->K,mul:fn(K,K)->K,d:fn(K,K)->K,n:fn(K)->K,le:fn(K,K)->Type,
+    plus:fn<a:meta K,b:meta K,c:meta K,f:meta K,u:meta K,v:meta K>(
+        le(d(a,b),u),le(d(c,f),v))->le(d(add(a,c),add(b,f)),add(u,v)),
+    product:fn<a:meta K,b:meta K,t:meta K,u:meta K,v:meta K>(
+        le(d(a,b),u),le(n(t),v))->le(d(mul(a,t),mul(b,t)),mul(u,v)),
+    tri:fn<a:meta K,b:meta K,u:meta K,v:meta K>(le(n(a),u),le(d(a,b),v))->le(n(b),add(u,v)),
+    p:fn(I)->K,r:fn(I)->K,x:fn(I)->K,err:fn(I)->K,size:fn(I)->K,
+    source:K,rounded:K,budget:K,a:K,b:K,delta:K,cap:K,
+    initial:le(d(a,b),delta),value:le(n(source),cap),
+    coefficient:fn<i:meta I,t:meta K>(Path<K>(p(i),t))->le(d(t,r(i)),err(i)),
+    box:fn<i:meta I,t:meta K>(Path<K>(x(i),t))->le(n(t),size(i)),
+    rows:fn<P:meta fn(K,K,K)->Type>(P(a,b,delta),
+        fn<i:meta I,u:meta K,v:meta K,s:meta K>(P(u,v,s))->
+            P(add(u,mul(p(i),x(i))),add(v,mul(r(i),x(i))),add(s,mul(err(i),size(i))))) ->
+        P(source,rounded,budget)):
+    le(n(rounded),add(cap,budget))
+proof = tri(source,rounded,cap,budget,value,
+    rows(|u:K| |v:K| |s:K| le(d(u,v),s),initial,
+        |i:I| |u:K| |v:K| |s:K| |ih:le(d(u,v),s)|
+        plus(u,v,mul(p(i),x(i)),mul(r(i),x(i)),s,mul(err(i),size(i)),ih,
+            product(p(i),r(i),x(i),err(i),size(i),
+                coefficient(i,p(i),@builtin_refl(p(i))),box(i,x(i),@builtin_refl(x(i)))))));
+
+// Floor signed coefficients after scaling by p. Treat the intercept as
+// one additional coordinate with x=1 and bound 1. Thus budget is the sum
+// of twelve count radii and one, not a per-point estimate. Only the upper
+// end of the ceiling for the nonnegative width is needed.
+public theorem interval_rounding(
+    K:Type,I:Type,add:fn(K,K)->K,mul:fn(K,K)->K,d:fn(K,K)->K,n:fn(K)->K,le:fn(K,K)->Type,
+    z:K,one:K,p:K,
+    trans:fn<a:meta K,b:meta K,c:meta K>(le(a,b),le(b,c))->le(a,c),
+    between:fn<a:meta K,b:meta K>(le(b,a),le(a,add(b,one)))->le(d(a,b),one),
+    times:fn<a:meta K,b:meta K,t:meta K,v:meta K>(
+        le(d(a,b),one),le(n(t),v))->le(d(mul(a,t),mul(b,t)),v),
+    plus:fn<a:meta K,b:meta K,c:meta K,f:meta K,u:meta K,v:meta K>(
+        le(d(a,b),u),le(d(c,f),v))->le(d(add(a,c),add(b,f)),add(u,v)),
+    dist:fn<a:meta K,b:meta K,c:meta K>(Path<K>(c,c))->
+        Path<K>(mul(p,add(a,mul(b,c))),add(mul(p,a),mul(mul(p,b),c))),
+    subst:fn<a:meta K,b:meta K,c:meta K,t:meta K>(Path<K>(a,b),le(d(b,c),t))->le(d(a,c),t),
+    tri:fn<a:meta K,b:meta K,u:meta K,v:meta K>(le(n(a),u),le(d(a,b),v))->le(n(b),add(u,v)),
+    scale:fn<a:meta K,b:meta K>(le(z,p),le(n(a),b))->le(n(mul(p,a)),mul(p,b)),
+    q:fn(I)->K,r:fn(I)->K,x:fn(I)->K,size:fn(I)->K,
+    a:K,b:K,budget:K,w:K,ceiling:K,positive:le(z,p),base:le(d(mul(p,z),z),z),
+    precise:le(n(a),w),width:le(mul(p,w),ceiling),
+    lower:fn<i:meta I,t:meta K>(Path<K>(q(i),t))->le(r(i),mul(p,t)),
+    upper:fn<i:meta I,t:meta K>(Path<K>(q(i),t))->le(mul(p,t),add(r(i),one)),
+    box:fn<i:meta I,t:meta K>(Path<K>(x(i),t))->le(n(t),size(i)),
+    rows:fn<P:meta fn(K,K,K)->Type>(P(z,z,z),
+        fn<i:meta I,u:meta K,v:meta K,s:meta K>(P(u,v,s))->
+            P(add(u,mul(q(i),x(i))),add(v,mul(r(i),x(i))),add(s,size(i))))->
+        P(a,b,budget)):le(n(b),add(ceiling,budget))
+proof = tri(mul(p,a),b,ceiling,budget,
+    trans(n(mul(p,a)),mul(p,w),ceiling,scale(a,w,positive,precise),width),
+    rows(|u:K| |v:K| |s:K| le(d(mul(p,u),v),s),base,
+        |i:I| |u:K| |v:K| |s:K| |ih:le(d(mul(p,u),v),s)|
+        subst(mul(p,add(u,mul(q(i),x(i)))),add(mul(p,u),mul(mul(p,q(i)),x(i))),
+            add(v,mul(r(i),x(i))),add(s,size(i)),dist(u,q(i),x(i),@builtin_refl(x(i))),
+            plus(mul(p,u),v,mul(mul(p,q(i)),x(i)),mul(r(i),x(i)),s,size(i),ih,
+                times(mul(p,q(i)),r(i),x(i),size(i),
+                    between(mul(p,q(i)),r(i),lower(i,q(i),@builtin_refl(q(i))),upper(i,q(i),@builtin_refl(q(i)))),
+                    box(i,x(i),@builtin_refl(x(i))))))));
+
+// Common affine tilt law for the value and the directional derivative.
+// p and r are the penalty terms independent of the multiplier. Use a
+// signed displacement d so that tilt(y,d)=y-d. In the two coordinates
+// d pairs with an increment as ±(a-c)/8 or ±2b/8, respectively.
+public theorem interval_tilt(
+    K:Type,M:Type,add:fn(K,K)->K,sub:fn(K,K)->K,tilt:fn(M,M)->M,pair:fn(M,M)->K,
+    chain:fn<a:meta K,b:meta K,c:meta K>(Path<K>(a,b),Path<K>(b,c))->Path<K>(a,c),
+    plus:fn<a:meta K,b:meta K,c:meta K,d:meta K>(Path<K>(a,b),Path<K>(c,d))->Path<K>(add(a,c),add(b,d)),
+    carry:fn<a:meta K,b:meta K,c:meta K>(Path<K>(c,c))->Path<K>(add(sub(a,b),c),sub(add(a,c),b)),
+    collect:fn<a:meta K,b:meta K,c:meta K,d:meta K>(Path<K>(d,d))->
+        Path<K>(add(sub(a,b),sub(c,d)),sub(add(a,c),add(b,d))),
+    bilinear:fn<a:meta M,b:meta M,c:meta M>(Path<M>(c,c))->Path<K>(pair(tilt(a,b),c),sub(pair(a,c),pair(b,c))),
+    y:M,d:M,s:M,u:M,p:K,r:K):
+    Path<K>(add(add(pair(tilt(y,d),s),p),add(pair(tilt(y,d),u),r)),
+        sub(add(add(pair(y,s),p),add(pair(y,u),r)),add(pair(d,s),pair(d,u))))
+proof = (|change:fn<v:meta M,t:meta K>(Path<K>(t,t))->
+    Path<K>(add(pair(tilt(y,d),v),t),sub(add(pair(y,v),t),pair(d,v)))|
+    chain(add(add(pair(tilt(y,d),s),p),add(pair(tilt(y,d),u),r)),
+        add(sub(add(pair(y,s),p),pair(d,s)),sub(add(pair(y,u),r),pair(d,u))),
+        sub(add(add(pair(y,s),p),add(pair(y,u),r)),add(pair(d,s),pair(d,u))),
+        plus(add(pair(tilt(y,d),s),p),sub(add(pair(y,s),p),pair(d,s)),
+            add(pair(tilt(y,d),u),r),sub(add(pair(y,u),r),pair(d,u)),
+            change(s,p,@builtin_refl(p)),change(u,r,@builtin_refl(r))),
+        collect(add(pair(y,s),p),pair(d,s),add(pair(y,u),r),pair(d,u),@builtin_refl(pair(d,u)))))(
+    |v:M| |t:K| |fixed:Path<K>(t,t)|
+    chain(add(pair(tilt(y,d),v),t),add(sub(pair(y,v),pair(d,v)),t),
+        sub(add(pair(y,v),t),pair(d,v)),
+        plus(pair(tilt(y,d),v),sub(pair(y,v),pair(d,v)),t,t,bilinear(y,d,v,@builtin_refl(v)),fixed),
+        carry(pair(y,v),pair(d,v),t,fixed)));

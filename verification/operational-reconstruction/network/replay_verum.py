@@ -17,7 +17,8 @@ from inquiry_selection_law_contracts import (install as selection_law_contracts,
 from triple_noise_contracts import (logical as noise_types, specs as noise_specs,
                                      check_counts as check_noise_counts)
 from triple_lift_contracts import install as lift_contracts, check_controls as check_lift
-from triple_interval_contracts import install as interval_contracts, check_controls as check_interval
+from triple_interval_contracts import (install as interval_contracts, check_controls as check_interval,
+                                       grid_rounding, rounding_instances)
 from triple_contracts import install as triple_contracts, check_minor, check_moments, orientation_source
 import hashlib
 import json
@@ -3305,6 +3306,33 @@ def replay(checker, profile, source, theorem):
     expect(report['source']['declaration']==theorem,'wrong declaration')
     return report
 
+
+def verify(checker, profile, source, name, cases, mutant):
+    """One acceptance and mutation gate for static and generated source."""
+    actual=replay(checker,profile,source,name)
+    expect(actual['status']=='verified' and actual['native']['accepted'],str(actual.get('diagnostic')))
+    j=actual['judgment']
+    expect(j['statement']==j['certificate']['claimed_type'],'certificate binds another type')
+    if cases is None:
+        expect(j['statement']==LOGICAL_TYPES[name](),'unexpected named logical theorem: '+name)
+    else:
+        imp=actual['implementation']
+        expect(imp['input_cases']==cases and imp['requires_count']==0 and imp['ensures_count']==1,
+               'incomplete finite contract')
+    expect(source!=mutant,'unchanged mutation')
+    bad=replay(checker,profile,mutant,name)
+    reason=bad['diagnostic']['code']
+    expect(bad['status']=='rejected' and not bad.get('judgment') and
+           reason==('type_mismatch' if cases else 'ill_typed_source'),'negative control accepted or skipped')
+    if cases:
+        expect(bad.get('native') and not bad['native']['accepted'],'negative bypassed native adjudication')
+    print(name,'verified;',cases or 'parametric','; altered obligation rejected')
+    return dict(name=name,profile=profile,cases=cases,
+                source_sha256=actual['source']['sha256'],checker=actual['native']['checker'],
+                statement_sha256=digest(json.dumps(j['statement'],sort_keys=True,separators=(',',':')).encode()),
+                mutation_rejected=reason)
+
+
 def main():
     from seven_partition_audit import check_seven_partitions
     p = argparse.ArgumentParser(description=__doc__)
@@ -3334,9 +3362,11 @@ def main():
     lift['source_sha256'] = digest((ROOT/'triple_lift_contracts.py').read_bytes())
     lift['polynomial_source_sha256'] = digest((ROOT/'triple_ceiling.py').read_bytes())
     interval = check_interval(expect)
+    grid, numerators, outputs = grid_rounding(ROOT, expect)
+    interval['grid'] = grid
     interval['sources'] = {name:digest((ROOT/name).read_bytes()) for name in (
         'triple_interval_contracts.py', 'triple_pair_local.py', 'triple_free_pair.py',
-        'triple_pair_design.py', 'check_observed_noise.py')}
+        'triple_pair_design.py', 'check_observed_noise.py', 'triple_pair_grid.py', 'TripleWitness.lean')}
     check_minor((ROOT/'TripleMinor.vr').read_text(), expect)
     check_moments((ROOT/'TripleMoments.vr').read_text(), expect)
     expect((ROOT/'TripleOrientation.vr').read_text() == orientation_source(), 'wrong cofactor signs')
@@ -3353,32 +3383,17 @@ def main():
              'external_python_noise':noise,
              'external_python_lift':lift,
              'external_python_interval':interval,
+             'native_grid_rounding':[],
              'triple_contracts_sha256':digest((ROOT/'triple_contracts.py').read_bytes()),
              'declarations':[]}
+    for name,source,mutant,kind in rounding_instances(numerators,outputs,grid['denominator_bits']):
+        result = verify(checker,'finite',source,name,4*54,mutant)
+        receipt['native_grid_rounding'].append(dict(result,mutation=kind))
+    expect(len(receipt['native_grid_rounding'])==7,'incomplete signed strip coverage')
     for filename,profile,name,cases,old,new in SPECS:
         source=(ROOT/filename).read_text()
-        actual=replay(checker,profile,source,name)
-        expect(actual['status']=='verified' and actual['native']['accepted'],str(actual.get('diagnostic')))
-        j=actual['judgment']
-        expect(j['statement']==j['certificate']['claimed_type'],'certificate binds another type')
-        if cases is None:
-            expect(j['statement']==LOGICAL_TYPES[name](),'unexpected named logical theorem: '+name)
-        else:
-            imp=actual['implementation']
-            expect(imp['input_cases']==cases and imp['requires_count']==0 and imp['ensures_count']==1,
-                   'incomplete finite contract')
         expect(source.count(old)==1,'ambiguous mutation')
-        bad=replay(checker,profile,source.replace(old,new),name)
-        reason=bad['diagnostic']['code']
-        expect(bad['status']=='rejected' and not bad.get('judgment') and
-               reason==('type_mismatch' if cases else 'ill_typed_source'),'negative control accepted or skipped')
-        if cases:
-            expect(bad.get('native') and not bad['native']['accepted'],'negative bypassed native adjudication')
-        receipt['declarations'].append(dict(name=name,profile=profile,cases=cases,
-              source_sha256=actual['source']['sha256'],checker=actual['native']['checker'],
-              statement_sha256=digest(json.dumps(j['statement'],sort_keys=True,separators=(',',':')).encode()),
-              mutation_rejected=reason))
-        print(name,'verified;',cases or 'parametric','; altered obligation rejected')
+        receipt['declarations'].append(verify(checker,profile,source,name,cases,source.replace(old,new)))
     if args.report:
         args.report.write_text(json.dumps(receipt,indent=2)+'\n')
 

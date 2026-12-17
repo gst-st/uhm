@@ -14,6 +14,7 @@ from operator import index
 import numpy as np
 
 import triple_ceiling as ceiling
+import triple_pair_ceiling as refined
 import triple_pair_design as design
 from check_observed_noise import AXES, TRIPLES, require
 
@@ -169,7 +170,7 @@ def _majorant(forms, f, r, u, v):
     return r*_quadratic(a, f) + 5*u*_quadratic(b, f) + 6*v*_quadratic(c, f)
 
 
-def _local_residual(signature, forms):
+def _local_residual(signature, forms, spread_den=SPREAD_DEN):
     # The signature counts members of the top five and top six. Removing u
     # from the top five and v from the top six preserves nonnegative order.
     # x are the four remaining quartet gaps, extra the remaining mass outside.
@@ -187,16 +188,16 @@ def _local_residual(signature, forms):
         k, l = sorted(set(range(4)) - {i, j})
         term = p[i]*p[j]*(p[k]-p[l])*masses[i]*masses[j]
         num += term*term
-    return _majorant(forms, f, r, u, v)*(den*den) - SPREAD_DEN*(r+5*u+6*v)*num
+    return _majorant(forms, f, r, u, v)*(den*den) - spread_den*(r+5*u+6*v)*num
 
 
-def _global_residual(witness, multiplier):
+def _global_residual(witness, multiplier, floor=FLOOR_DEN, numerator=SPREAD_NUM):
     gaps = ceiling.variables(7)
     p = [sum(gaps[i:]) for i in AXES]
     t, u, v = sum(p), gaps[4], gaps[5]
     r = t - 5*u - 6*v
     m = _quadratic(multiplier, gaps)
-    residual = SPREAD_NUM*t*t*t - (FLOOR_DEN*(p[5]+p[6])-t)*m
+    residual = numerator*t*t*t - (floor*(p[5]+p[6])-t)*m
     for q in combinations(AXES, 4):
         signature = (sum(i < 5 for i in q), sum(i < 6 for i in q))
         a, b, c, d = (p[i] for i in q)
@@ -282,19 +283,33 @@ def global_ceiling(forms=FORMS, multiplier=MULTIPLIER):
     exactly here. The subspace and convexity arguments above are analytic.
     """
     _check_projection(design._N, design._C)
+    return max(RANK_SQ/FLOOR_DEN**2,
+               _spread(forms, multiplier, FLOOR_DEN, SPREAD_NUM, SPREAD_DEN))
+
+
+def _spread(forms, multiplier, floor, numerator, denominator):
     signatures = ((2, 3), (3, 4), (3, 3), (4, 4))
     witness = dict(zip(signatures, forms, strict=True))
     require(all(type(c) is int for block in witness.values() for row in block for c in row)
             and all(type(c) is int for c in multiplier), 'non-integer certificate')
     require(min(multiplier) >= 0, 'negative multiplier')
     for signature, block in witness.items():
-        local = _local_residual(signature, block)
+        local = _local_residual(signature, block, denominator)
         require(local and all(len(k) == 11 and v >= 0 for k, v in local.items()),
                 'negative local coefficient')
-    residual = _global_residual(witness, multiplier)
+    residual = _global_residual(witness, multiplier, floor, numerator)
     require(all(len(k) == 3 and v >= 0 for k, v in residual.items()),
             'negative global coefficient')
-    return max(RANK_SQ/FLOOR_DEN**2, Q(SPREAD_NUM, SPREAD_DEN*140))
+    return Q(numerator, denominator*140)
+
+
+def refined_ceiling(forms=refined.FORMS, multiplier=refined.MULTIPLIER):
+    """Check the three closed regimes on the full product of simplices."""
+    _check_projection(design._N, design._C)
+    spread = _spread(forms, multiplier, refined.FLOOR, refined.NUMERATOR, refined.DENOMINATOR)
+    rank, leaves = refined.rank_cover()
+    require(0 < refined.FLOOR < refined.CUT and leaves > 0, 'incomplete cover')
+    return max(RANK_SQ/refined.CUT**2, rank, spread)
 
 
 def pair_interval(pair=CANDIDATE, denominator=10**12):
@@ -396,7 +411,7 @@ def _covered(cell, regions):
 def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
     """Keep an upper bound on every cell not discharged by a local proof."""
     unit = 10**15
-    upper = _sqrt_up(global_ceiling(), unit)
+    upper = _sqrt_up(refined_ceiling(), unit)
     todo = [(-upper, 0, (_simplex(True), _simplex(False)))]
     for iteration in iterations:
         if not todo or -todo[0][0] <= lower + tolerance:
@@ -497,7 +512,7 @@ if __name__ == '__main__':
     print('rounded gain interval', pair_interval(CANDIDATE, 10**15))
     print('integer recipe', RECIPE)
     print('recipe gain interval', pair_interval(RECIPE, 10**15))
-    print('global squared gain ceiling', global_ceiling())
+    print('global squared gain ceiling', refined_ceiling())
     if args.audit:
         print('global audit', audit_optimum(args.steps))
     else:

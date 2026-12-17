@@ -724,8 +724,18 @@ or a fixed cost per switch changes the design problem.
   elimination on the full node kernel. The [strict local optimum](triple_pair_local.py)
   uses a dyadic contraction, two active modes and a negative Hessian
   certificate. No observed cover or outcome enters the design.
-  The uniform cap 353/900000 on squared gain uses a separate analytic
-  rank argument with exact polynomial comparisons outside both kernels.
+  The [uniform cap](triple_pair_ceiling.py) on squared gain is
+  64543/175000000. Sort either preparation and let s be its smallest
+  two masses combined. Use the unrestricted rank bound below 1/35,
+  the trace on k−1 surviving directions for 1/35 ≤ s ≤ 1/20, and a
+  polynomial majorant if both sums reach 1/20. The intermediate cover
+  checks 4115 nonempty upper estimates. For the polynomial witness
+  use the four quartet types in `_spread`. The unknowns are three
+  ten-term quadratic forms per type, a nonnegative 28-term multiplier
+  and an upper bound. Minimize the bound subject to every coefficient of
+  both residuals being nonnegative, then clear denominators and recheck
+  exactly. No optimizer is trusted at replay. The subspace and convexity
+  arguments are analytic and the integer checks run outside both kernels.
   [Lean](TripleContinuity.lean) checks the
   perturbation bound used for subdivision. The remaining gap is global.
   `refine(steps)` returns a feasible design and rigorous bounds after a
@@ -753,6 +763,10 @@ or a fixed cost per switch changes the design problem.
   [Geometric obstructions and rank searches](triple_pair_explore.py)
   cover collinearity, rays and exchange involutions. The 2636 rank regions
   each have an interior. Sampling them cannot prove a universal bound.
+  [Orders of contact](triple_pair_challenge.py) supplies exact interpolation
+  and the kernel argument for perturbations of the uniform input. The
+  determinant of the transverse quadratic form factors through the
+  variance and third central moment of the other preparation.
 * [Interval replay](checks/TripleReplay.lean) recomputes the full
   [integer calculation](TripleEnclosure.lean) from [dyadic input](TripleWitness.lean)
   and checks every output against the [record](TripleRecord.lean).
@@ -764,13 +778,22 @@ or a fixed cost per switch changes the design problem.
   [matrix row estimates](TripleRows.lean), [positivity](TripleDominance.lean),
   [contraction](TripleContraction.lean), [uniqueness](TripleKrawczyk.lean),
   [Schur exclusion](TripleLocalMaximum.lean) and the [strip bound](TripleStrip.lean).
+  [Raw entries](TripleResponseBox.lean), [second-order jets](TripleJetBox.lean)
+  with an exact finite remainder, and the [sparse fold](TripleSparseBox.lean)
+  connect the evaluator to the original response. The [inverse](TripleInverseBox.lean)
+  and [Schur](TripleSchurBox.lean) certificates justify the inactive solve.
+  [Variations](TripleVariationBox.lean) and [assembly](TripleSystemBox.lean)
+  cover the three output matrices. [Symmetry](TripleHessianBox.lean) and
+  [sign transport](TripleCurvatureBox.lean) remove any need to assume
+  the congruence matrices invertible.
   [The combined theorem](TripleStationary.lean) exposes the replay equality,
   compactness and the analytic realization of the measured Schur chart,
   secants and curvature congruence as hypotheses. The finite lattice
   enumeration remains external. [Native Verum](TripleInterval.vr) checks
-  ten parametric implications for interval arithmetic and the local proof.
-  [Numerical premises](triple_interval_contracts.py) are audited externally
-  and recorded separately in the receipt.
+  fourteen parametric implications and seven generated checks for signed
+  rounding of all 28 strip integers. [Numerical premises](triple_interval_contracts.py)
+  including numerators, bit tables and discarded-bit flags are generated
+  externally and recorded separately in the receipt.
 
 [The numerical solver](triple_recovery.py) accepts an n-by-7 matrix of
 normalized preparations and an n-by-21 matrix of raw block covariance
@@ -818,6 +841,7 @@ python3 -B triple_pair_local.py
 python3 -B triple_pair_rounding.py
 python3 -B triple_pair_explore.py --limit 2636
 python3 -B triple_pair_explore.py --limit 2636 --pressure
+python3 -B triple_pair_challenge.py
 python3 -B -m unittest discover -p 'test_triple*.py'
 python3 -B -m unittest test_reference_trial
 python3 -B experiment.py

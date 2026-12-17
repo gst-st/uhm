@@ -12,4 +12,6 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "TripleSorted", "TripleGlobal", "TripleBound", "TripleContinuity",
   "TripleWitness", "TripleEnclosure", "TripleRecord", "TripleIntervalArithmetic",
   "TripleContraction", "TripleKrawczyk", "TripleLocalMaximum", "TripleRows", "TripleDominance",
-  "TripleStationary", "TripleStrip", "TripleGrid"]
+  "TripleStationary", "TripleStrip", "TripleGrid",
+  "TripleInverseBox", "TripleSchurBox", "TripleResponseBox", "TripleVariationBox",
+  "TripleJetBox", "TripleSparseBox", "TripleSystemBox", "TripleHessianBox", "TripleCurvatureBox"]

@@ -222,7 +222,7 @@ The right side is bounded upwards over the count box. The [exact lattice enumera
 Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
 
 $$
-\gamma_{\rm loc}\le\Gamma_2\le\sqrt{353/900000}<0.019805.
+\gamma_{\rm loc}\le\Gamma_2\le\sqrt{64543/175000000}<0.019205.
 $$
 
 **Geometric obstructions.** Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).
@@ -231,18 +231,55 @@ For the line obstruction let $V$ be the kernel of pair incidence and $D_p$ the d
 
 Exchanging the two rows identifies each relative rank permutation with its inverse. Two numerical searches over the $2636$ resulting order regions found no better point. Each search samples a region and cannot exclude the rest of it.
 
+**How quickly does information return?** Hold a positive $q$ with distinct entries fixed. Normalize $p_i\propto1+\varepsilon q_i^d$ to unit mass. The same departure from a uniform input has very different effects depending on its direction.
+
+$$
+\gamma=\Theta_q(|\varepsilon|^{k_d}),\qquad
+(d,k_d)=(2,4),(3,3),(4,2),(5,2),(6,2).
+$$
+
+In the alternating determinant, the coefficient of order $j$ has degree $14+dj$ in $q$. Division by the Vandermonde factor costs degree $21$. At $j=\lceil7/d\rceil$ the remaining symmetric polynomial has all nonzero coefficients of one sign in the monomial symmetric basis. [Exact interpolation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_challenge.py) checks this on a full basis. The common kernel at zero has dimension one, so the order of the determinant is the order of the least gain. The constants need not be uniform as two entries of $q$ approach equality.
+
+A diagnostic for arbitrary perturbations is the third central moment. Modulo the two affine directions, expand a perturbation in $q^2,\dots,q^6$. Divide the quadratic term of the determinant by the Vandermonde factor and normalize the resulting matrix $H$ by $H_{44}=6\sum_i q_i$, indexing by powers. Then
+
+$$
+\det H=-\frac{9261}{256}
+\left(\sum_i(q_i-\bar q)^2\right)\left(\sum_i(q_i-\bar q)^3\right).
+$$
+
+The first four powers in this basis give signature $(2,2)$. When the third moment vanishes the fifth direction is in the radical after a change of basis. For an arithmetic progression the certificate exhibits a perturbation with cubic gain. This concerns conditioning near a singular pair. It does not establish where the maximum lies.
+
 **Two nearly dark sites.** Let $x\ge y$ be the two smallest populations of either preparation $p$. Then $\gamma^2\le(569/1280)(x+y)^2$, regardless of the other preparation $q$. To see why, take the kernel of the pair-versus-triple incidence matrix and multiply each component by its triple mass at $q$. These at least fourteen independent directions annihilate $A(q)$ and belong to $\ker N$ by the vanishing pair sums. Setting the ten bright rows of $A(p)$ to zero leaves a subspace of dimension at least four.
 
 Write $R_{ij}=(A(p)z)_{ij}/(p_i p_j)$. Each incident triple contributes its weight once to $\sum_{j\ne i}(p_j+p_i/2)R_{ij}=0$. At a bright site of mass $h$ the remaining two outputs are multiples of $h(R_{ix}-R_{iy})$ with absolute multipliers summing to at most $(x+y)/2$. The [projection and coefficient calculations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) bound the sum of squared norms of these five difference rows on $\ker N$ by 14 and the squared norm of the last row by $81(x+y)^2/1440$. Average over four orthonormal directions and both settings to get the bound.
 
-**Away from this face.** If $x+y\ge1/34$ for both settings, isolate both gaps $u=p_5-p_6$ and $v=p_6-p_7$ in the sorted spectrum of each. Group quartets by the numbers of their entries in the top five and top six. The four types have separate integer forms $H_Q$ and share a nonnegative quadratic multiplier $M$ in the seven gaps. The same clearing and coefficient test gives
+**Intermediate populations.** For $1/35\le s=x+y\le1/20$ set $\alpha=x/s$ and $w_i=p_i/s$ at each of the five bright sites. Retain a set $I$ of $k\ge2$ such sites and set the other $5-k$ difference rows to zero. At least $k-1$ independent directions survive. For the four other bright sites $j$ define
 
 $$
-360000t S_Q\le H_Q,\qquad
-\sum_Q H_Q+(34(x+y)-t)M\le19768t^3.
+a_{ij}(d)=\frac{w_i}{w_i+w_j+d},\quad F_i(d)=\sum_j a_{ij}(d)^2-\frac{(\sum_j a_{ij}(d))^2}{10},
 $$
 
-At $t=1$ apply the 105-direction inequality. The alternative $x+y<1/34$ gives an even smaller bound by the preceding rank argument.
+$$
+K_i=\frac{\alpha^2(w_i+2-2\alpha)^2+(1-\alpha)^2(w_i+2\alpha)^2}{(1+w_i)^2}.
+$$
+
+The projected difference row has squared norm at most $F_i(\alpha)+F_i(1-\alpha)$. Its two output multipliers have squared sum $s^2K_i/4$. Taking the trace on the remaining directions gives
+
+$$
+\gamma^2\le\frac{s^2}{2(k-1)}
+\left[\frac{81}{1440}+\frac14\sum_{i\in I}K_i\big(F_i(\alpha)+F_i(1-\alpha)\big)\right].
+$$
+
+[The interval cover](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_ceiling.py) sorts the five $w_i$ and splits closed intervals, preserving ties. It uses $s=1/(1+\sum_i w_i)$ and chooses the cheapest rows separately on each box. Each $K_i$ is separately convex in $\alpha(1-\alpha)$ and $w_i/(1+w_i)$. Each $F_i$ decreases in $d$ since $4\sum a^3\ge\sum a\sum a^2$. For the negative square use $-z^2\le c^2-2cz$ with any fixed $c$. Exact outward rounding gives $4115$ leaves with positive bounds, all below $64543/175000000$ for squared gain.
+
+**Away from this face.** If $x+y\ge1/20$ for both settings, isolate both gaps $u=p_5-p_6$ and $v=p_6-p_7$ in the sorted spectrum of each. Group quartets by the numbers of their entries in the top five and top six. The four types have separate integer forms $H_Q$ and share a nonnegative quadratic multiplier $M$ in the seven gaps. The same clearing and coefficient test gives
+
+$$
+10^7t S_Q\le H_Q,\qquad
+\sum_Q H_Q+(20(x+y)-t)M\le516344t^3.
+$$
+
+At $t=1$ the 105-direction bound gives $516344/(140\cdot10^7)$. If $x+y<1/35$ use the four-direction rank estimate. The intermediate cover closes the gap between the two regimes.
 
 **Certified refinement.** A preparation error at most $h$ per coordinate changes the operator norm by at most $\sqrt{15}h$. For a single entry, after multiplying the difference by both triple masses, the three signed increments have nonnegative weights whose sum is at most the product of those masses. Each row has five possible entries and each column three. [Lean checks this estimate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleContinuity.lean) for the original response. Hence the centre of a cell with radii $r_p,r_q$ gives a gain error at most $\sqrt{15(r_p^2+r_q^2)/2}$.
 
@@ -260,4 +297,13 @@ The [Lean digit proof](https://github.com/gst-st/uhm/blob/main/verification/oper
 
 The [Lean evaluator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleEnclosure.lean) recomputes the dyadic matrix products and derivatives from the frame, centre and three proposed matrices. [Executable replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleReplay.lean) compares every entry of the [summary](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleRecord.lean) and tests corrupt inputs. The kernel checks its signs and level bracket. [Interval arithmetic](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIntervalArithmetic.lean), [row sums](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleRows.lean) and [diagonal dominance](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDominance.lean) supply the bounds for [the root and the strict maximum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleStationary.lean). [The strip theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleStrip.lean) proves the necessary tangent inequalities. [An independent Lean computation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleGrid.lean) reproduces all four curvature checks. Before enumeration the joint replay compares all $28$ integers defining the two outward-rounded strips against the Python calculation.
 
-[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleInterval.vr) checks the error propagation, inverse tail, contraction, uniqueness and Schur exclusion under explicit hypotheses. The [arithmetic replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_interval_contracts.py) is external. The link between the evaluated matrices and the recorded integers is tested by execution. The analytic realization of the Schur derivatives, compactness and scalar calculus are explicit inputs to the Lean argument. The exact lattice search and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) run outside the kernels. No proof of global optimality on the two simplices follows.
+Lean connects the [sparse incidence fold](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSparseBox.lean) to the [original coefficients](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleResponseBox.lean). The [rational jet](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleJetBox.lean) is unique. For an increment $u$, coefficient $f$ and triple mass $m$ it satisfies the exact identity below.
+
+$$
+2\big(f(p+u)-f(p)-Df_p[u]\big)-D^2f_p[u,u]
+=-\frac{m(p+u)-m(p)}{m(p+u)}D^2f_p[u,u].
+$$
+
+[Finite elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleInverseBox.lean) constructs the inverse and bounds its error. [Block elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSchurBox.lean) and [variation formulas](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleVariationBox.lean) give the [interval system theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSystemBox.lean) on the original fifteen coordinates. With enclosed inputs and a successful flag it gives enclosures of all assembled expressions for the residual, Jacobian and curvature. [Symmetry](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleHessianBox.lean) and [pullback of the sign](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCurvatureBox.lean) justify the two successive changes of basis in the tilt test. A singular matrix could not pass that test.
+
+[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleInterval.vr) checks fourteen parametric implications, including the tilted bounds, affine errors and rounding allowance. Seven generated checks replay the signed rounding of the $28$ strip integers. The [generator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_interval_contracts.py) supplies the numerators, bit tables and discarded-bit flags. The equality of the full computed summary to the record is checked by execution. The analytic identification of the assembled expressions with the Schur derivatives along whole segments, the secant conditions and compactness remain explicit proof obligations. The continuous upper bound, exact lattice enumeration and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) are outside the kernels. Global optimality remains open.
