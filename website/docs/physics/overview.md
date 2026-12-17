@@ -46,6 +46,8 @@ The [local clock](../core/foundations/common-start#epoch) reconstructs a common 
 
 [T] [Autonomous motion](../core/foundations/autonomous-interaction#cycle) depends on how states address operations. The same exchanges permit both rest and a complete traversal. Phases that can be merged for prediction during free evolution may need to be distinguished under intervention.
 
+[T] [First change](../core/foundations/first-event#height) depends on which stages the action name can reach. A chain of strict distinctions escapes any interval of finite height. At its supremum, if also the greatest element, the name must stay fixed. A [first reading](../core/foundations/first-event#time) can arise from motion without a first moment.
+
 [Two return tests](../core/foundations/context-and-order) can locate an interaction inside a large source. With an extra independent switch, two extensions of a calibration can agree on every single measurement. A joint trial distinguishes them even when all commands of the original subsystem still act identically.
 
 [The origin of sign](../core/foundations/sign-and-reciprocity) can be investigated before measuring amplitudes. When states come in pairs, exchanging the order and performing a return can prepare the opposite state. The command table separately predicts whether forward and reverse signals will cancel at a different output.

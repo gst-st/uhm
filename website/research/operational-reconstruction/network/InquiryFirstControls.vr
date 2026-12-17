@@ -1,0 +1,65 @@
+// The fixed update (a,b) -> (b,!a) and the sensor a && b.
+// Compare consecutive readings, and classify when the first
+// disagreement occurs from each of the four initial states.
+fn first_delay(a:Bool,b:Bool)->Bool
+    ensures result
+{
+    let c = !a;
+    let d = !b;
+    let e = !c;
+    let one = (a && b)!=(b && c);
+    let two = (b && c)!=(c && d);
+    let three = (c && d)!=(d && e);
+    ((a!=b) || (b!=c)) && (one==b) &&
+        ((!one && two)==(!a && !b)) && ((!one && !two && three)==(a && !b))
+}
+
+// m((a,b),(x,y)) = (b XOR x, !y). Read the first bit.
+// At (s,false) the first diagonal step changes only the hidden bit.
+// Those two commands already give different readings on the same
+// target. The second diagonal step also changes the reading.
+fn front(b:Bool,x:Bool)->Bool { b!=x }
+fn rear(y:Bool)->Bool { !y }
+fn first_unstable(s:Bool)->Bool
+    ensures result
+{
+    let u = front(false,s);
+    let v = rear(false);
+    let w = front(v,u);
+    (u==s) && v && (front(v,s)!=front(false,s)) && (w!=u)
+}
+
+// XOR generates only false from the seed false. Acting by true
+// changes the target. Exactly one endpoint belongs to the fragment.
+// Both omissions occur, one at each possible target.
+fn act(a:Bool,x:Bool)->Bool { a!=x }
+fn first_outside(x:Bool)->Bool
+    ensures result
+{
+    let z = act(false,false);
+    let y = act(true,x);
+    !z && (x!=y) && ((x==z)!=(y==z))
+}
+
+// a = 2p+q and x = 2u+v. The two tests are x<a and x<a+1,
+// implemented by opposite strict comparisons. Keep the carry into
+// a third output bit so that even 3+1 is an ordinary successor.
+fn less(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    (!a && c) || ((a==c) && !b && d)
+}
+fn first_threshold(p:Bool,q:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let left = less(u,v,p,q);
+    let right = !less(p,q,u,v);
+    let lo = v!=left;
+    let mid = u!=(v && left);
+    let hi = u && v && left;
+    let low = v!=right;
+    let middle = u!=(v && right);
+    let high = u && v && right;
+    let diagonal = (p==u) && (q==v);
+    let different = (lo!=low) || (mid!=middle) || (hi!=high);
+    (different==diagonal) && (!diagonal ||
+        ((lo==v) && (mid==u) && !hi && (low==!v) && (middle==(u!=v)) && (high==(u && v))))
+}

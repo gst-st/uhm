@@ -27,6 +27,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryDiscovery', '+InquiryInteraction', '+InquiryLift', '+InquiryResolution', '+InquiryOrderTest', '+InquiryPhaseSpace',
                 '+InquiryTurnover', '+InquirySurvey', '+InquiryBus', '+InquiryAlphabet',
                 '+InquiryPort', '+InquiryNucleation', '+InquiryRack', '+InquiryCircuit', '+InquiryMixing',
+                '+InquiryCofinal', '+InquiryEventBoundary', '+InquiryThreshold', '+InquiryCompression',
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -54,7 +55,8 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaContinuation', 'ActicaBoard', 'ActicaRoutes', 'ActicaAssembly', 'ActicaInitiation',
            'ActicaBell', 'ActicaBellControl', 'ActicaReadback', 'ActicaRoutesBell', 'ActicaRouteControls',
            'ActicaRouteMemory', 'ActicaFlow', 'ActicaBias',
-           'ActicaRegistration', 'ActicaEcho', 'ActicaBirth', 'ActicaInquirySelection', 'ActicaOffspring', 'ActicaRenewal', 'ActicaLoom', 'ActicaMedium', 'ActicaStart', 'ActicaWheel')
+           'ActicaRegistration', 'ActicaEcho', 'ActicaBirth', 'ActicaInquirySelection', 'ActicaOffspring', 'ActicaRenewal', 'ActicaLoom', 'ActicaMedium', 'ActicaStart', 'ActicaWheel',
+           'ActicaThreshold', 'ActicaSupport', 'ActicaIteration', 'ActicaProduction', 'ActicaHeight')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -69,7 +71,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                       'EchoSweep.lean', 'ActicaSweep.lean', 'ContextSweep.lean', 'ResolutionSweep.lean',
                       'InquirySweep.lean', 'AutonomySweep.lean', 'AssemblySweep.lean', 'InitiationSweep.lean',
                       'BellSweep.lean', 'EpochSweep.lean', 'RouteSweep.lean', 'FlowSweep.lean',
-                      'RegistrationSweep.lean', 'InquiryLawSweep.lean', 'OffspringSweep.lean', 'RenewalSweep.lean', 'LoomSweep.lean', 'MediumSweep.lean', 'StartSweep.lean'):
+                      'RegistrationSweep.lean', 'InquiryLawSweep.lean', 'OffspringSweep.lean', 'RenewalSweep.lean', 'LoomSweep.lean', 'MediumSweep.lean', 'StartSweep.lean',
+                      'FirstSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
                            cwd=args.kernel.resolve(), check=True,
                            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})

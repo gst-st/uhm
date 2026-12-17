@@ -9,6 +9,7 @@ from inquiry_exchange_contracts import install as exchange_contracts, check_cont
 from inquiry_assembly_gate_contracts import install as gate_contracts, check_controls as check_gate_controls
 from inquiry_substrate_contracts import install as substrate_contracts, check_controls as check_substrate_controls
 from inquiry_activation_contracts import install as activation_contracts, check_controls as check_activation_controls
+from inquiry_first_contracts import install as first_contracts, check_controls as check_first_controls
 import hashlib
 import json
 from pathlib import Path
@@ -2602,7 +2603,10 @@ SUBSTRATE_TYPES, SUBSTRATE_SPECS = substrate_contracts(app,arity,pi,arrow,quanti
 
 ACTIVATION_TYPES, ACTIVATION_SPECS = activation_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
 
+FIRST_TYPES, FIRST_SPECS = first_contracts(app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
+
 LOGICAL_TYPES = {
+    **FIRST_TYPES,
     **ACTIVATION_TYPES,
     **SUBSTRATE_TYPES,
     **GATE_TYPES,
@@ -3236,6 +3240,7 @@ SPECS = [
     *GATE_SPECS,
     *SUBSTRATE_SPECS,
     *ACTIVATION_SPECS,
+    *FIRST_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3264,6 +3269,7 @@ def main():
     check_gate_controls((ROOT/'InquiryAssemblyGateControls.vr').read_text(), compact, expect)
     check_substrate_controls((ROOT/'InquirySubstrateControls.vr').read_text(), compact, expect)
     check_activation_controls((ROOT/'InquiryActivationControls.vr').read_text(), compact, expect)
+    check_first_controls((ROOT/'InquiryFirstControls.vr').read_text(), compact, expect)
     check_context_lines((ROOT/'ContextChecks.vr').read_text())
     check_pairing_tables((ROOT/'VisibleControls.vr').read_text())
     check_cube_tables((ROOT/'CubeControls.vr').read_text())

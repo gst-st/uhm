@@ -130,4 +130,6 @@ Try a five-phase clock. Positions 0 and 5 agree. Waiting one step keeps them in 
 
 [P] All statements above concern repeated evaluation in a chosen sector. No observation here establishes a physical first event, a duration in seconds, a distribution over starting states or a unique microscopic law. The paired sources settle the logical question of whether the stated Actica conditions alone force motion.
 
+[Can the source stay still?](./first-event) An operation can reach ever new states on repeated trials while preserving its own name under self-application.
+
 [Independent tests](../../reference/falsifiability#activation) · [Proofs and verification scope](https://github.com/gst-st/uhm/tree/main/website/research/operational-reconstruction/network#autonomous-motion)

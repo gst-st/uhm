@@ -1,0 +1,159 @@
+// A run is the fold of zero or more applications of the same d.
+// Its endpoint y need not come with a time coordinate. Substitution
+// below is ordinary elimination of equality on the state type.
+public theorem first_fixed(
+    X:Type,d:fn(X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    x:X,y:X,run:fn<m:meta fn(X)->Type>(m(x),fn<i:meta X>(m(i))->m(d(i)))->m(y),
+    fixed:Path<X>(d(x),x)):y==x
+proof = run(|i:X| i==x,@builtin_refl(x),
+    |i:X| |ih:Path<X>(i,x)|
+    subst(d(x),x,|u:X| d(i)==u,fixed,
+        subst(i,x,|u:X| d(i)==d(u),ih,@builtin_refl(d(i)))));
+
+// The reading is a fixed function of the entire state. A later
+// departure excludes equality of the raw states at the first step.
+// No injectivity or decidable equality of the readings is required.
+public theorem first_departure(
+    X:Type,d:fn(X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    Y:Type,read:fn(X)->Y,
+    x:X,y:X,run:fn<m:meta fn(X)->Type>(m(x),fn<i:meta X>(m(i))->m(d(i)))->m(y),
+    apart:fn<F:meta Type>(Path<Y>(read(y),read(x)))->F,
+    R:Type,still:Path<X>(d(x),x)):R
+proof = apart(R,subst(y,x,|u:X| read(y)==read(u),
+    run(|i:X| i==x,@builtin_refl(x),
+        |i:X| |ih:Path<X>(i,x)|
+        subst(d(x),x,|u:X| d(i)==u,still,
+            subst(i,x,|u:X| d(i)==d(u),ih,@builtin_refl(d(i))))),
+    @builtin_refl(read(y))));
+
+// The history h supplies a predecessor at every time. The law
+// transports along d(h(prev i)) = h(i). A changed edge out of h(t)
+// forces a changed edge out of every finite predecessor h(y).
+// For integer times with prev i = i - 1 this excludes a first change.
+public theorem first_predecessor(
+    X:Type,d:fn(X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    T:Type,prev:fn(T)->T,h:fn(T)->X,
+    law:fn<i:meta T,p:meta fn(X)->Type>(p(d(h(prev(i)))))->p(h(i)),
+    t:T,y:T,past:fn<m:meta fn(T)->Type>(m(t),fn<i:meta T>(m(i))->m(prev(i)))->m(y),
+    changed:fn<F:meta Type>(Path<X>(d(h(t)),h(t)))->F,
+    R:Type,quiet:Path<X>(d(h(y)),h(y))):R
+proof = past(|i:T| forall eq:Path<X>(d(h(i)),h(i)). R,changed(R),
+    |i:T| |ih:fn(Path<X>(d(h(i)),h(i)))->R|
+    |eq:Path<X>(d(h(prev(i))),h(prev(i)))|
+        ih(law(i,|u:X| d(u)==u,
+            subst(d(h(prev(i))),h(prev(i)),|u:X| d(d(h(prev(i))))==d(u),
+                eq,@builtin_refl(d(d(h(prev(i)))))))),
+    quiet);
+
+// A distinguishing continuation advances two states in lockstep
+// until the readings differ. For (x,d(x)) the second state stays
+// exactly one step ahead. At each earlier edge test for an immediate
+// difference. Only a silent edge may extend the first-change proof.
+public theorem first_detect(
+    X:Type,d:fn(X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    Y:Type,read:fn(X)->Y,
+    decide:fn<a:meta Y,b:meta Y,R:meta Type>(
+        fn(Path<Y>(a,b))->R,fn(fn<F:meta Type>(Path<Y>(a,b))->F)->R)->R,
+    x:X,different:fn<p:meta fn(X,X)->Type>(
+        fn<i:meta X,j:meta X>(fn<F:meta Type>(Path<Y>(read(i),read(j)))->F)->p(i,j),
+        fn<i:meta X,j:meta X>(p(d(i),d(j)))->p(i,j))->p(x,d(x)),
+    m:fn(X)->Type,
+    now:fn<i:meta X>(fn<F:meta Type>(Path<Y>(read(i),read(d(i))))->F)->m(i),
+    delay:fn<i:meta X>(Path<Y>(read(i),read(d(i))),m(d(i)))->m(i)):m(x)
+proof = different(|i:X| |j:X| forall eq:Path<X>(d(i),j). m(i),
+    |i:X| |j:X| |apart:fn<F:meta Type>(Path<Y>(read(i),read(j)))->F|
+    |eq:Path<X>(d(i),j)|
+        now(i,|out:Type| |same:Path<Y>(read(i),read(d(i)))|
+            apart(out,subst(d(i),j,|u:X| read(i)==read(u),eq,same))),
+    |i:X| |j:X| |ih:fn(Path<X>(d(d(i)),d(j)))->m(d(i))|
+    |eq:Path<X>(d(i),j)|
+        decide(read(i),read(d(i)),m(i),
+            |silent:Path<Y>(read(i),read(d(i)))|
+                delay(i,silent,ih(subst(d(i),j,|u:X| d(d(i))==d(u),eq,@builtin_refl(d(d(i)))))),
+            now(i)),
+    @builtin_refl(d(x)));
+
+// Conversely follow precisely the silent prefix. Its length is a
+// witnessing continuation for the pair (x,d(x)). This implication
+// needs neither a decision procedure nor transport on X.
+public theorem first_reveal(
+    X:Type,d:fn(X)->X,Y:Type,read:fn(X)->Y,
+    x:X,first:fn<m:meta fn(X)->Type>(
+        fn<i:meta X>(fn<F:meta Type>(Path<Y>(read(i),read(d(i))))->F)->m(i),
+        fn<i:meta X>(Path<Y>(read(i),read(d(i))),m(d(i)))->m(i))->m(x),
+    p:fn(X,X)->Type,
+    hit:fn<i:meta X,j:meta X>(fn<F:meta Type>(Path<Y>(read(i),read(j)))->F)->p(i,j),
+    back:fn<i:meta X,j:meta X>(p(d(i),d(j)))->p(i,j)):p(x,d(x))
+proof = first(|i:X| p(i,d(i)),|i:X| hit(i,d(i)),
+    |i:X| |silent:Path<Y>(read(i),read(d(i)))| |later:p(d(i),d(d(i)))|
+        back(i,d(i),later));
+
+// A term may combine any two earlier terms, including repeated
+// occurrences. The only leaf is s. Congruence in both arguments
+// reduces each node to m(s,s), then idempotence reduces that to s.
+// Reflexivity at s suffices. Symmetry is unnecessary here.
+public theorem first_generated(
+    X:Type,m:fn(X,X)->X,rel:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(rel(i,j),rel(j,k))->rel(i,k),
+    congr:fn<i:meta X,j:meta X,u:meta X,v:meta X>(
+        rel(i,u),rel(j,v))->rel(m(i,j),m(u,v)),
+    s:X,base:rel(s,s),idle:rel(m(s,s),s),
+    y:X,term:fn<p:meta fn(X)->Type>(
+        p(s),fn<i:meta X,j:meta X>(p(i),p(j))->p(m(i,j)))->p(y)):rel(y,s)
+proof = term(|i:X| rel(i,s),base,
+    |i:X| |j:X| |left:rel(i,s)| |right:rel(j,s)|
+        trans(m(i,j),m(s,s),s,congr(i,j,s,s,left,right),idle));
+
+// For an A-6 witness take a to be the action of the designated
+// operator and same to be equivalence of realized commands. The
+// two endpoints x and a(x) must both be generated. No assumption
+// says that rho sees the diagonal step, or that a is the diagonal.
+public theorem first_activation(
+    X:Type,m:fn(X,X)->X,rel:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(rel(i,j),rel(j,k))->rel(i,k),
+    congr:fn<i:meta X,j:meta X,u:meta X,v:meta X>(
+        rel(i,u),rel(j,v))->rel(m(i,j),m(u,v)),
+    sym:fn<i:meta X,j:meta X>(rel(i,j))->rel(j,i),
+    s:X,base:rel(s,s),a:fn(X)->X,x:X,
+    before:fn<p:meta fn(X)->Type>(
+        p(s),fn<i:meta X,j:meta X>(p(i),p(j))->p(m(i,j)))->p(x),
+    after:fn<p:meta fn(X)->Type>(
+        p(s),fn<i:meta X,j:meta X>(p(i),p(j))->p(m(i,j)))->p(a(x)),
+    Y:Type,rho:fn(X)->Y,same:fn(Y,Y)->Type,
+    respect:fn<i:meta X,j:meta X>(rel(i,j))->same(rho(i),rho(j)),
+    changed:fn<F:meta Type>(same(rho(a(x)),rho(x)))->F,
+    R:Type,fixed:rel(m(s,s),s)):R
+proof = (|combine:fn<i:meta X,j:meta X>(rel(i,s),rel(j,s))->rel(m(i,j),s)|
+    changed(R,respect(a(x),x,
+        trans(a(x),s,x,after(|i:X| rel(i,s),base,combine),
+            sym(x,s,before(|i:X| rel(i,s),base,combine))))))(
+    |i:X| |j:X| |left:rel(i,s)| |right:rel(j,s)|
+        trans(m(i,j),m(s,s),s,congr(i,j,s,s,left,right),fixed));
+
+// One test suffices if evaluating the self-product there agrees with
+// two executions, and the first and second replies are distinguishable.
+public theorem first_square(
+    X:Type,m:fn(X,X)->X,
+    subst:fn<i:meta X,j:meta X,p:meta fn(X)->Type>(Path<X>(i,j),p(i))->p(j),
+    a:X,x:X,
+    square:Path<X>(m(m(a,a),x),m(a,m(a,x))),
+    apart:fn<F:meta Type>(Path<X>(m(a,x),m(a,m(a,x))))->F,
+    R:Type,fixed:Path<X>(m(a,a),a)):R
+proof = apart(R,subst(m(a,a),a,|u:X| m(u,x)==m(a,m(a,x)),fixed,square));
+
+// A reachable stage outside the order interval refutes even a
+// downward step. Reachability uses the same action at every step.
+public theorem first_escape(
+    X:Type,d:fn(X)->X,rel:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(rel(i,j),rel(j,k))->rel(i,k),
+    mono:fn<i:meta X,j:meta X>(rel(i,j))->rel(d(i),d(j)),
+    a:X,x:X,y:X,base:rel(a,x),
+    run:fn<m:meta fn(X)->Type>(m(x),fn<i:meta X>(m(i))->m(d(i)))->m(y),
+    outside:fn<F:meta Type>(rel(a,y))->F,
+    R:Type,back:rel(a,d(a))):R
+proof = outside(R,run(|i:X| rel(a,i),base,
+    |i:X| |ih:rel(a,i)| trans(a,d(a),d(i),back,mono(a,i,ih))));

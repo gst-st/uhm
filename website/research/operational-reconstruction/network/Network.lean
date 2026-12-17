@@ -220,6 +220,11 @@ import InquiryDiscovery
 import InquiryBus
 import InquiryTurnover
 import InquiryScarcity
+import InquiryOccurrence
+import InquiryCompression
+import InquiryEventBoundary
+import InquiryCofinal
+import InquiryThreshold
 import InquiryOrderTest
 import InquiryResolution
 import InquirySelfMotion

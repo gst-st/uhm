@@ -51,6 +51,19 @@ example : trace [0,1,2,3,1,6,7] =
 * [ActicaSign.vr](ActicaSign.vr) independently proves the local unfolding, folding, prefix and single-branch recovery arguments in native Verum. [Logical contracts](actica_sign_contracts.py) pin all premises and require rejection of a change to each of these four obligations. The full tree and graph arguments are checked in Lean.
 * [ResolutionSweep](../ResolutionSweep.lean), run by `--origins-sweep`, compares the graph and cycle decisions to independent enumeration of stable partitions on seven tables. It checks all 32,768 combinations of a binary sensor and an ordered pair across two eight-state tables against unrestricted two-sided contexts. Each has 240 order-sensitive sensors. Left commands alone recover the full profile for 192 of these on the square and all 240 on the quaternion table.
 
+## First event
+
+[Can the source stay still?](../../../docs/core/foundations/first-event.md) distinguishes the activation, a closed transition from a prepared name, and the first change of a specified readout.
+
+* [Threshold](InquiryThreshold.lean) and [ActicaThreshold](../ActicaThreshold.lean) realize two full Actica models with the same responses at all unequal inputs. [Production](../ActicaProduction.lean) links both to the actual Autogeny production and observation signatures. A self-reproduction certificate has no fresh-carrier clause. The strict birth certificate already requires a change.
+* [Cofinal](InquiryCofinal.lean) proves the consequences of reachability in one or both directions between two histories. [Support](../ActicaSupport.lean) reduces A-8 to nonprincipal support for the specified preorder models, including the comparison on 2-cells. In a general category only the implication from a representing object to principal support is used.
+* [Height](../ActicaHeight.lean) gives a finite escape witness, the no-return theorem and the opposite stationary case at the greatest element. [Iteration](../ActicaIteration.lean) and [Compression](InquiryCompression.lean) cover contact with the activation name and iterated doubling. One labeled model moves without doubling. The two outcomes of a separating probe can have exactly the same final state.
+* [Occurrence](InquiryOccurrence.lean) gives a necessary and sufficient condition for every complete history to change, with nonemptiness checked separately. It constructs arbitrary finite delays and permanent rest under the same waiting rule.
+* [EventBoundary](InquiryEventBoundary.lean) distinguishes proper from arbitrarily fine subdivision, without a continuity hypothesis. The positive rational-time example uses a quotient of fractions by cross multiplication, with zero included.
+* [FirstSweep](../FirstSweep.lean) checks 3,249 address pairs and 2,907 production steps plus 18 endpoint checks. For each of 19,683 ternary-carrier binary tables it tests nine address/input pairs. The local square with distinct replies holds in 23,328 trials. There are 6,561 ordered escape trials and 6,561 counterexamples on dropping order preservation. These are counts of preparations, not of distinct tables.
+* Native Verum [proofs](InquiryFirst.vr) check fixed runs, delayed detection, predecessor propagation, generated terms, activation, the single composition test and escape. [Finite controls](InquiryFirstControls.vr) have 24 inputs across four declarations. [Contracts](inquiry_first_contracts.py) reconstruct all nine proof types, compare the finite code and exercise negative mutations through the common [runner](replay_verum.py). The 2-categorical realization, full rank and iteration arguments and rational flow are Lean results.
+
+
 ## Autonomous motion
 
 [What starts an acting system?](../../../docs/core/foundations/autonomous-interaction.md) distinguishes an externally specified word, a state addressing its own action, and a particular realization of the resulting closed step on binary positions.

@@ -19,6 +19,14 @@ On a network with two coherent arrival paths, two contributions at the same time
 2. Collect the [two short trial families](../core/foundations/feedback-and-identification#bound) first. Before revealing direct substitution results, predict for every pair whether the readings agree on all tests $f(b(xz))$. A disagreement between these two decisions with verified premises rejects this device model. Mark incomplete command coverage or unreliable re-preparation as inconclusive.
 3. For a [single trajectory](../core/foundations/feedback-and-identification#single), find a whole class separated by self-application. Freeze the command chosen for each initial reading. Test on hidden starting states with the ground truth held separately by the experimenter. Do not restore the initial copy. All permutations of four points and the symmetries of a square provide two controls with the same readout of the image of zero.
 
+## Can the available command move the source? {#first-event}
+
+[P] For the [paired sources](../core/foundations/first-event#pair), calibrate the physical threshold on independent preparations. Separate instrument addresses from the names used by the source. Fix the finite level $i$, threshold $i+1$, two hypotheses $k=0,1$ and a record of execution in advance. Without evidence that a step occurred, silence cannot distinguish rest from a missed trigger.
+
+1. Test distinct arguments on fresh inputs. A discrepancy rejects the proposed pairing.
+2. Supply $i$ to both slots. Apply the physical threshold $i+1$ once to the reply. The probe changes its input for $k=0$ and leaves it in place for $k=1$. Record the change relative to the probe input. The final level after probing is the same in both cases.
+3. Test the [composition law](../core/foundations/first-event#double) separately. Compare two executions of $a$ on $c_0$ with a single execution of $D(a)$ on a fresh copy of that input. A discrepancy refutes the law at the first step. Agreement cannot establish it at every stage.
+
 ## Does the source start itself? {#activation}
 
 [P] Freeze the states, their correspondence to addresses, the contact rule and the readout resolution before the experiment. Evaluate the [start criterion](../core/foundations/autonomous-interaction#cycle) independently of the trajectories.
