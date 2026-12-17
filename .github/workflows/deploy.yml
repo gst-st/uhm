@@ -48,8 +48,22 @@ jobs:
           echo "Disk:"
           df -h /
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install public website dependencies
+        run: |
+          # Pages has no private registry credentials. npm rewrites locked
+          # tarball URLs independently of scope, so check aliases and paths too.
+          node <<'NODE'
+          const {readFileSync} = require('node:fs');
+          const config = readFileSync('.npmrc', 'utf8');
+          const packages = JSON.stringify([require('./package.json'), require('./package-lock.json')])
+            .toLowerCase().replaceAll('%40', '@').replaceAll('%2f', '/');
+          for (const [, scope] of config.matchAll(/^\s*(@[^:\s]+):registry\s*=/gim)) {
+            if (packages.includes(scope.toLowerCase() + '/')) {
+              throw new Error('Pages requires public dependencies. Found a private registry scope.');
+            }
+          }
+          NODE
+          npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=registry.omnitron.dev
 
       - name: Build website
         run: npm run build
