@@ -72,6 +72,12 @@ $$
 
 has $P=(1+6t^2)/7$ and crosses the majority boundary at $t=1/\sqrt6$. In particular $t=0.3$ gives $P=0.22$, not a viable state under the structural-majority definition.
 
+## Does the purity cut mark a change of topology? {#rank}
+
+**[T]** Complex density matrices of rank $r$ form a smooth stratum of real dimension $2r(N-r)+r^2-1$. A local chart for the support is the graph of a complex map from an $r$-plane into its orthogonal complement. In a local orthonormal frame on that support the positive definite trace-one matrices form an open set of dimension $r^2-1$. The codimension in the full state space is $(N-r)^2$. At $N=7$ the rank-six stratum has dimension 47.
+
+Cauchy–Schwarz gives $P\ge 1/r$, with equality only for the normalized support projector. This restricts possible ranks. It does not identify one. The two spectra $(3,5,6,0,0,0,0)/14$ and $(1,1,1,1,1,1,8)/14$ both have $P=5/14$ and ranks three and seven. Conversely the entire interior of the uniform ray above stays full rank while crossing $2/7$. More strongly, for every $c\ge1/N$ the sublevel set $P\le c$ is convex and contracts to $I/N$ along straight segments, since the squared distance to $I/N$ scales quadratically. A change of homotopy type of these sublevels at $2/N$ is therefore excluded. Any claim about a singularity of a dynamical flow requires a separate evolution law.
+
 ## Entropy and symmetry {#путь-6-октонионная-норма}
 
 $$
@@ -110,4 +116,4 @@ The counterexamples and identities are checked by `website/scripts/check_mathema
 
 - John Watrous, [The Theory of Quantum Information, chapter 3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.3.pdf): optimal discrimination.
 - Petz and Sudár, [Geometries of Quantum States](https://www.esi.ac.at/preprints/esi204.pdf): monotone quantum geometry, distinct from a biological majority bridge.
-- [Measurement protocol](/docs/applied/research/measurement-protocol): frozen reconstruction and empirical test conditions.
+- [Measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol): frozen reconstruction and empirical test conditions.

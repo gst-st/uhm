@@ -52,7 +52,7 @@ $$
 
 for unit representatives. The [enriched Yoneda theorem](/docs/proofs/categorical/categorical-formalism#enriched-yoneda) proves precise relational and finite-probe statements inside that quality model. It does not prove that those rays are conscious experiences or that $F$ exists on every quantum process.
 
-A continuous readout between specified spaces induces a geometric morphism between their open-cover sheaf topoi. This sheaf-level construction is different from the process functor and has no automatic physical/phenomenal interpretation. AI encodings and fitted CPTP process approximations require the [measurement protocol](/docs/applied/research/measurement-protocol); ordinary Jacobian linearization does not imply complete positivity or trace preservation.
+A continuous readout between specified spaces induces a geometric morphism between their open-cover sheaf topoi. This sheaf-level construction is different from the process functor and has no automatic physical/phenomenal interpretation. AI encodings and fitted CPTP process approximations require the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol); ordinary Jacobian linearization does not imply complete positivity or trace preservation.
 
 ## Current status
 

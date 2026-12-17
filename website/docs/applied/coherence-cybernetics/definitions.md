@@ -74,7 +74,7 @@ $$
 
 $\mathrm{Cap}_2$ holds exactly when $m_1>0$ and $m_2,m_3,m_4\ge0$ [T at the definitions]. Robust verdicts require margins larger than reconstruction error bounds. This panel tests a declared mathematical predicate; clinical, organizational and phenomenal readings remain calibration hypotheses.
 
-Use [identifiability](/docs/applied/research/reconstruction-identifiability) before assigning a verdict from data. Empirical demand/capacity panels and these state margins answer different questions and require a measured observation bridge.
+Use [identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) before assigning a verdict from data. Empirical demand/capacity panels and these state margins answer different questions and require a measured observation bridge.
 
 <a id="панель-нагрузки"></a>
 
@@ -84,7 +84,7 @@ A target $B(\rho)$, a self-model fixed point, and a stationary point of the full
 
 ## Observation and interfaces {#функтор-enc}
 
-Physical reconstruction specifies $p_\rho(y\mid u)$ and proves identifiability. A neural feature, subjective report, and matrix entry are not identified without calibration. A simulated matrix does not establish a patient's clinical state or a language model's consciousness. [The reconstruction protocol](/docs/applied/research/reconstruction-identifiability) supplies uncertainty sets and an unresolved verdict.
+Physical reconstruction specifies $p_\rho(y\mid u)$ and proves identifiability. A neural feature, subjective report, and matrix entry are not identified without calibration. A simulated matrix does not establish a patient's clinical state or a language model's consciousness. [The reconstruction protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability) supplies uncertainty sets and an unresolved verdict.
 
 ### Control {#функтор-dec}
 

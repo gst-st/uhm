@@ -56,7 +56,7 @@ The public layer "shines" (routes are verifiable and efficient); with APHANTOS e
 As in the main UHM corpus, every nontrivial claim is tagged: **[T]** — theorem (rigorously proven, often verified by computation); **[C]** — conditional (true under an explicitly named assumption); **[H]** — hypothesis (formulated, needs proof/audit); **[P]** — postulate / open design specification; **[Pr]** — research programme (open direction of work). Cryptographic honesty: **the novelty of FANOS is the architectural composition of vetted primitives, not new hardness assumptions.** Point-to-point links use standardized PQ-hybrid primitives (`X25519+ML-KEM-768`, `Ed25519+ML-DSA-65`), whereas **PQ threshold DKG/decryption, PQ-VRF/beacon/shuffle, and the NYX Tessera packet / route-integrity ratchet** are explicitly tagged **[P]/[Pr]** — they require lattice/hash-based threshold constructions and formal cryptanalysis before production. We do NOT invent new mathematical hardness "from scratch" or label classical discrete-log primitives as post-quantum.
 :::
 
-Every quantitative claim in this document is reproduced by the verifier [`/fanos/fanos_verify.py`](pathname:///fanos/fanos_verify.py) (V1–V10: projective geometry, quorums, the security curve, scaling; **V11–V22: DIAKRISIS self-diagnosis, the collective-subject window, multi-fault resolution, and PROTEUS censorship resistance** — first-order blindness, the mediator map, syndrome localization, partition-resistance, the coherence-matrix health metrics, the `1/9` integration budget, the leading-indicator containment, the collective-subject window (V19), and multi-fault resolution — crashes to 3, Byzantine to 2 (V20–V21), and moving-target bridges vs a censor (V22)). The numbers in the tables are computed, not illustrative.
+The [verifier](pathname:///fanos/fanos_verify.py) reproduces finite calculations V1–V22 under their declared models. In particular V20–V21 distinguish known erasures from ideal line flags. A live source of such flags needs independent validation.
 
 ---
 
@@ -123,12 +123,7 @@ graph LR
     A7 --> B7
 ```
 
-In the corpus's architecture line, FANOS is an **instance** of the
-[HOLARCH meta-specification](/docs/applied/research/holarch): the network fabric of
-the E-machine class (anonymity as interiority), with the diagnosability panel
-(T-224/T-226) switched on at the transport layer. HOLARCH [§15](/docs/applied/research/holarch#воркед-mixnet)
-re-derives this class's load-bearing decisions — stratified depth, cover budget as
-the E–O channel, the directory organ in U — from the Ω-procedure.
+FANOS telemetry needs an [independent delivery test](/docs/applied/coherence-cybernetics/engineering-insights#воркед-mixnet). Agreement between internal readings and a model cannot certify an external outcome.
 
 ---
 
@@ -190,7 +185,7 @@ The key finding that sets the whole philosophy of the protocol (verified by orbi
 
 > Under Aut, the orbit of **pairs** is single (21 pairs equivalent ⇒ pairwise statistics does NOT see structure); there are two orbits of **triples** (7 lines vs 28 non-lines ⇒ structure is first distinguishable on triples).
 
-In a network this means: **to link nodes pairwise is to work in the layer where the projective structure is invisible.** All FANOS advantages live at the level of triples and lines. The mediator map (every pair has a unique "mediator" — the third point of its line, `k*(i,j)`) translates into **deterministic routing-repair**: a path (i→j), when its direct channel fails, is regenerated only through `k* = ` the third point of their common line — a fallback with no routing tables.
+The sum loses the line labels. Individual pair records can retain them when interventions vary the line rates. The third point k of the line through i and j is a candidate relay. Availability depends on what failed (§6.7).
 
 ## 2.6 Discrete flag-graph path products (route-integrity construction for NYX)
 
@@ -243,7 +238,7 @@ Their state is a routing table — a *graph*, whose only spectral invariant is c
 
 Section 2.5 asserted that pairwise statistics cannot see the plane's structure. Here is the exact theorem, because DIAKRISIS (Part VI) depends on it: **the reason a heartbeat mesh diagnoses so poorly is that it is provably Fano-blind.**
 
-**First-order blindness [T]** (verified V11, and canonically the linear layer of the [Fano fingerprint](/docs/applied/research/fano-fingerprint)). Sum the adjacency matrices of the seven Fano lines. The result is exactly
+**First-order blindness [T]** (verified V11, and canonically the linear layer of the [Fano fingerprint](/docs/applied/coherence-cybernetics/fano-fingerprint)). Sum the adjacency matrices of the seven Fano lines. The result is exactly
 
 ```
 Σ_p A(line_p) = J − I        (J = all-ones, I = identity),
@@ -253,9 +248,9 @@ whose spectrum is that of the complete graph `K₇`: one eigenvalue `6`, and `�
 
 The structure first appears at **third order** (orbit of pairs is single; two orbits of triples — 7 lines vs 28 non-lines, §2.5). Consequences for monitoring, made precise in Part VI:
 
-- **Detection** of the faults that matter (equivocation, grey failure) must read *triples*, not pairs — via the polar sum-rules of [T-226](/docs/applied/research/fano-fingerprint#t-226) and the closure-law cross-checks of §2.5.
-- **Localization** rides the Σ-compression pyramid `21 → 7 → 3 → 1` of [T-225](/docs/applied/research/syndrome-calculus#t-225): 21 pairwise readings collapse to 7 line-themes, to a 3-bit syndrome, to a 1-bit verdict.
-- **Intervention** (repair, reroute) works through the **mediator** `k*(i,j)` — the corpus **polar point** `π(i,j)`, the third point of the pair's line, with the octonionic sign `e_i·e_j = ±e_{π(i,j)}` ([T-226 §2](/docs/applied/research/fano-fingerprint#полярное-разбиение)).
+- **Detection** tests the rate model on pair measurements [T-226](/docs/applied/coherence-cybernetics/fano-fingerprint#t-226). Identifying a cause requires separate evidence.
+- **Localization** uses a calibrated node mask, then the [T-225 syndrome](/docs/applied/coherence-cybernetics/syndrome-calculus#t-225).
+- **Intervention** requires an independent check of the two remaining links. The [polar point](/docs/applied/coherence-cybernetics/fano-fingerprint#полярное-разбиение) determines a candidate witness.
 
 **Algebraic ancestor of the principle (T-278/T-279).** Third-orderness is not a design taste of FANOS — it is inherited from the genesis layer: the associator of the underlying octonion algebra is exactly the $\mathbb{F}_2$ **volume form**, $\Phi(a,b,c) = (-1)^{\det}$, so the first structure invisible to pairs and visible to triples is the *3-volume of the distinction cube itself*; and the symmetry machinery of any pair provably **pivots on its mediator** (the mediator lemma: the stabilizer of a coherence-pair in $G_2$ fixes the third point — [Hypermathematics §6](/docs/core/foundations/hypermathematics#машинерия-измерений)). FANOS's mediator-based intervention is that fixed-point theorem, used as engineering.
 
@@ -530,33 +525,22 @@ DIAKRISIS therefore runs a loop *on lines and their triple-consistency*, not on 
 
 ```mermaid
 graph LR
-    OBS["OBSERVE<br/>per-line health gossip<br/>→ coherence matrix Γ_net"]
-    DET["DETECT<br/>14 free polar sum-rules<br/>+ Φ integration monitor"]
-    LOC["LOCALIZE<br/>21→7→3→1 syndrome<br/>+ closure cross-check"]
+    OBS["OBSERVE<br/>21 pair rates and node reports"]
+    DET["DETECT<br/>model residuals and uncertainty"]
+    LOC["LOCALIZE<br/>calibrated bits + cross-check"]
     HEAL["HEAL<br/>mediator reroute · LRC repair<br/>· reintegrate"]
     OBS --> DET --> LOC --> HEAL --> OBS
 ```
 
-Because the cell carries a coherence matrix `Γ_net` (§2.7), the loop has something a routing table never gives: a **self-model** with scalar health readings (`Φ`, `P`, `R`) whose algebraic thresholds (`Φ ≥ 1`, `P > 2/7`, `R = 1/(7P) ≥ 1/3 ⟺ P ≤ 3/7`) guard against both fragmentation and lockstep over-coupling. DIAKRISIS turns those invariants into an operational diagnostic loop.
+The entries of the model matrix and the reports from nodes need a declared measurement law. Global scores are indicators. The [feedback criterion](/docs/applied/coherence-cybernetics/introduction#feedback) tests whether a command is valid for all states consistent with them.
 
-## 6.2 Detection — fourteen consistency alarms, for free [T] {#diakrisis-detect}
+## 6.2 Testing the rate model {#diakrisis-detect}
 
-The sharpest detection primitive is a gift of [Theorem T-226 (the Fano fingerprint)](/docs/applied/research/fano-fingerprint#t-226). Instrument each cell so that the decay/error rate `r_ij` of every pairwise channel is measurable. T-226 proves that on the Fano wiring these 21 rates are **not free**: they collapse to only **seven** values indexed by the polar point (the mediator), and must satisfy **fourteen parameter-free linear identities** — within each polar class the three rates coincide,
+In [T-226](/docs/applied/coherence-cybernetics/fano-fingerprint#t-226) each triple of pairs with the same third point has equal dephasing rates. Seven rates estimate parameters, the 14 remaining measurements test the fit. All seven reconstructed intensities must also be nonnegative. A network loss rate need not follow that law. Apply it only under a calibrated observation model with declared measurement uncertainty. A mismatch refutes the joint assumptions. It cannot assign blame to the third point.
 
-```
-r_ij = r_i'j'   whenever   k*(i,j) = k*(i',j').
-```
+## 6.3 Locating a single changed bit {#diakrisis-localize}
 
-Operationally this is a bank of **fourteen consistency alarms that cost nothing to maintain**: measure the 7 polar values, and the other 14 dimensions are built-in checks. A stable violation in a polar class means the observed wiring is no longer the clean Fano plane — a *structural* anomaly (a Byzantine node forging health reports, a mis-provisioned member) — and the violated class already narrows the culprit to one polar point (T-226(vi) selector: the equalities hold *iff* the wiring is Fano). No baseline learning, no thresholds to tune: the identities are exact for every dissipation regime.
-
-Alongside this structural alarm runs the **integration monitor** of §2.7: `Φ_net < 1` fires when the cell is fragmenting into non-integrated pieces, and the mean-correlation reading `r → 1/√6` warns of an incipient cascade a regime ahead (§6.5). Detection is thus two-channel: *structural* (polar sum-rules) and *global* (Φ).
-
-## 6.3 Localization — the 21 → 7 → 3 → 1 pyramid and a 3-bit syndrome [T]+[C] {#diakrisis-localize}
-
-Once "something is wrong" fires, DIAKRISIS localizes the culprit with the [Σ-compression pyramid of T-225](/docs/applied/research/syndrome-calculus#t-225). Full tomography of a 7-cell would need 48 numbers; localizing *one* degraded node needs a handful:
-
-- **21 → 7 (themes).** The 21 pairwise health readings partition uniquely into the 7 **canonical Singer cyclic Fano lines** (`S(2,3,7)`): `{A,S,L}`, `{S,D,E}`, `{D,L,U}`, `{L,E,O}`, `{E,U,A}`, `{U,O,S}`, `{O,A,D}` — seven *theme observables*, one per line, each `T_ℓ = Σ health over the pairs of line ℓ`. Nothing escapes them, nothing is double-counted.
-- **7 → 3 (syndrome).** Binarize each node "healthy/degraded" against its viability threshold and compute three parity checks over the canonical Singer cyclic $\mathbb{F}_2^3$ columns (`H` rows supported on the hyperovals `{D,E,O,U}`, `{S,L,E,U}`, `{A,L,O,U}`, corresponding to $\mathbb{F}_8 = \mathbb{F}_2[\alpha]/(\alpha^3+\alpha+1)$ with $(A,S,D,L,E,U,O) \mapsto (\alpha^0,\dots,\alpha^6)$ — [T-225](/docs/applied/research/syndrome-calculus#t-225)). Every canonical Fano line `{a,b,c}` satisfies `σ(a) ⊕ σ(b) ⊕ σ(c) = 000`, and the 3-bit syndrome `σ ∈ 𝔽₂³` uniquely identifies the damaged node:
+[T-225](/docs/applied/coherence-cybernetics/syndrome-calculus#t-225) requires seven **node** bits relative to a reference. Directly observed node bits suffice. Alternatively, for a separate measurement of pair losses satisfying the additive endpoint model, invert the seven line sums, check residuals on all 21 pairs and apply thresholds only with adequate error margins. A line sum is not a node bit. The three checks give the following address if exactly one bit changes.
 
 | Node | Canonical $\mathbb{F}_8$ power | Address (dec) | Syndrome `σ` |
 |---|:-:|:-:|:-:|
@@ -568,27 +552,19 @@ Once "something is wrong" fires, DIAKRISIS localizes the culprit with the [Σ-co
 | O | $\alpha^6$ | 5 | `101` |
 | U | $\alpha^5$ | 7 | `111` |
 
-- **3 → 1 (flag).** The single bit `[σ ≠ 0]` is the "fault present" alarm; `σ = 000` means healthy.
+For a single changed O bit the result is 101. Changes at A and D together also give 101. Changing all three gives 000. Keep the raw mask, abstain on uncertain readings and escalate multiple changes. Even a single changed bit may indicate a measurement error.
 
-**Worked example.** Suppose node **O** starts dropping relays. Its `q+1 = 3` canonical Singer cyclic lines — `{L,E,O}`, `{U,O,S}`, `{O,A,D}` — each register a degraded theme; the three canonical parities compute to `σ = 101`, which is canonical address 5, which is **O**. Three bits pinned one node out of seven. This is the Hamming(7,4) perfect code doing error correction on the *network's health vector* — the same geometry that makes the cell a native quantum-error-correcting code (§2.4) makes it a native fault localizer. Under mixing (T-114), the syndrome is averaged over a window and settles to the true node with error decaying exponentially in `window × spectral-gap` (T-225(d)) — robust to noisy single snapshots. The status inherits T-225 **[C]**: the `21→7→3→1` pyramid combinatorics are exact **[T]**, while their convergence on a *live* cell is conditional on the measurement model (window-averaging).
-
-:::note Multi-fault resolution — how far one cell actually corrects [T]
-The "distance-3" figure is about the *compressed* 3-bit syndrome, which corrects **one** error. But the cell carries more information than three bits, and the honest capability is stratified (verified V20–V21):
-
-- **Crashes (known location = erasures).** The projective LRC (§L4) repairs by *peeling*: a lost node is rebuilt from any line on which it is the only loss, which clears more lines, and so on. This recovers **any ≤ 3 simultaneous crashes** and most 4-node losses; recovery fails first only on a **hyperoval** — 4 points no 3 of which are collinear, i.e. the complement of a Fano line (e.g. `{A,S,D,U}`, the complement of `{L,E,O}`, meeting every canonical line in 0 or 2 points). The common failure mode is thus tolerated far beyond one.
-- **Byzantine faults (unknown location = errors).** The 3-bit syndrome corrects 1, but the **7-line-theme layer** — the intermediate `21 → 7` stage, seven bits, computed anyway — localizes **exactly two**: all 21 pairs produce distinct theme-flag patterns (the compressed syndrome mis-decodes all 21). Keep the 7-theme vector when you need two-fault resolution; compress to 3 bits only for the single-fault fast path. Three or more Byzantine faults saturate the theme layer (blocking sets flag every line) and are **detected**, then escalated.
-- **Beyond one cell.** A saturated cell (≥3 Byzantine, or a hyperoval crash) is itself one degraded "point" of the **parent cell**, whose `q+1` lines are independent of the child's — so it is re-localized upstairs, and correctable faults grow per level as they spread across cells. Two corpus upgrade paths raise the per-cell figure directly: **larger `q`** (more line-witnesses per node) and the **Golay federation** ([T-228](/docs/applied/research/syndrome-calculus#голей-федерация): three Fano cells compose to the binary Golay `[23,12,7]`, distance 7 — corrects **three**).
-:::
+If a separate flag is raised on **every and only** line meeting the affected set, two affected points flag five lines. The two unflagged lines cover the five remaining points, so the pair is known. A collinear triple flags seven lines, a noncollinear triple flags six. This requires a reliable Boolean observation law. It gives no general bound against arbitrary reports. A joint [Golay code](/docs/applied/coherence-cybernetics/syndrome-calculus#t-228) would require actual encoding across blocks.
 
 ## 6.4 Byzantine discernment — closure cross-attestation via the mediator [C] {#diakrisis-byzantine}
 
-Crash and grey failures are (partly) first-order visible. The hard case — the reason the diagnostic plane must be third-order — is the **equivocating node**: up, heartbeats green, yet corrupting or misrouting traffic and lying about it. Pairwise monitoring cannot catch it (§2.8). The closure law can.
+A heartbeat indicates that a node replied. To compare two replies one must also know which request and round each reply concerns.
 
-**Mechanism.** Every pair `(i,j)` interacts only through its **mediator** `k* = k*(i,j)`, the third point of their line (§2.5, the corpus polar point `π(i,j)`). So the mediator is a *natural witness* to the `(i,j)` relay. DIAKRISIS cross-attests: for each line `{i,j,k}`, the three members sign what they saw of the two channels they mediate. An honest node's three attestations are mutually consistent; an equivocating node — which must lie on the lines it participates in — produces **inconsistencies on all q+1 of its lines at once**. That multi-line signature is exactly a nonzero syndrome (§6.3), and it localizes the liar.
+For a pair on a line, the third participant can record observations of both deliveries if the protocol actually exposes them. A missing report leaves the comparison unresolved.
 
-Why the geometry helps: a Byzantine node cannot lie "locally". Because every pair it touches is witnessed by a *different* third node (the mediators are all distinct — the map `k*` is a bijection on each polar class), a single corrupt node cannot forge a globally consistent story without colluding partners on *each* of its lines. Pinning one liar per cell needs its q+1 witnesses to disagree with it — which they will, unless the adversary owns a threshold of every line through it, the same bar as §5.2.
+A mismatch on one line gives no logical implication about the records of the other two lines through a node. In particular, the same observed mismatch can arise from a missing delivery or an inconsistent report. The incidence table alone cannot assign responsibility.
 
-**Status [C].** The localization arithmetic is [T] (it is §6.3 applied to attestation bits). The end-to-end Byzantine guarantee is **conditional** on the attestation channel being authenticated (L6 signatures) and on fewer than the threshold of colluding members per line — stated plainly rather than assumed away.
+**[C]** Apply §6.3 only if the observation process independently supplies a calibrated mask with at most one changed node. Otherwise keep all compatible explanations.
 
 ## 6.5 Segment and partition diagnosis — a partition-resistance theorem [T] {#diakrisis-partition}
 
@@ -607,21 +583,21 @@ Segment *loss* (as opposed to split) is then repaired by the projective LRC (§L
 
 Which alarm fires first — the integration alarm `Φ < 1` or the structure alarm `P < 2/7`? There is a clean answer, and it is unconditional (verified V17):
 
-**Theorem (leading indicator) [T].** *On the physical domain (`Γ_net` PSD, `Tr = 1`), the failure region `{P < 2/7}` is contained in `{Φ < 1}`. Hence the integration alarm fires no later than the structure alarm; equality holds iff the diagonal is uniform.*
+**Alarm containment [T].** For a positive semidefinite matrix of trace one, `P < 2/7` implies `Φ < 1`. For a uniform diagonal the two conditions are equivalent.
 
 **Proof.** Write `x = Σ γ_ii²` (diagonal weight) and `y = Σ_{i≠j}|γ_ij|²` (coherence energy), so `P = x + y` and `Φ = y/x`. By Cauchy–Schwarz with `Σ γ_ii = 1`, `x ≥ 1/7`. If `P < 2/7` then `y < 2/7 − x ≤ x` (the last step is `2/7 − x ≤ x ⟺ x ≥ 1/7`), hence `y < x`, i.e. `Φ < 1`. ∎
 
-Operationally: **`Φ_net` is the earliest single number to watch.** Structure can look intact (nodes still up, `P` healthy) while integration has already crossed — the cell has fragmented into cliques that each look fine locally but no longer bind. This turns the fragile "Φ-fails-before-P" observation of the UHM clinical model into a hard containment, and gives DIAKRISIS a principled *first* alarm to escalate on.
+With simultaneous sampling the first alarm on `Φ` is no later than the first alarm on `P`, if the latter occurs. For a unit-diagonal correlation matrix divided by seven the alarms coincide. Containment does not identify a failed node.
 
 ## 6.7 Self-healing — reroute, repair, reintegrate {#diakrisis-heal}
 
 Diagnosis without repair is a smoke alarm without a sprinkler. DIAKRISIS heals through three moves, each geometric:
 
-1. **Reroute (instant), via the mediator.** A broken link `(i,j)` is regenerated deterministically through `k* = k*(i,j)` — the closure law as a routing rule, with **no routing tables and no search** (§2.5). Every pair has exactly one mediator, so the fallback is unique and pre-computed.
+1. **Rerouting.** For a single failed pair, the third point can relay if both other links work. If the whole line fails, both links disappear. In a Fano cell with only that line lost, each of the four points off the line supplies a two-step path. Indeed both connecting lines contain an outside point and so differ from the lost line.
 2. **Repair (parallel), via the LRC.** A lost node is reconstructed from *any one* of its q+1 lines (locality q, availability q+1; §L4). Independent repair groups mean healing is parallelizable and does not contend.
-3. **Reintegrate (relaxation), via the gap.** After repair, `Γ_net` relaxes back toward the healthy manifold under the cell's own mixing. The relaxation rate is set by the Fano dissipator (`D_Fano = ⅔·D_atom` — the dimensionless **gap 2/3**, [Fano channel, Thm 5.1a](/docs/proofs/gap/fano-channel#g2-ковариантность)); in physical line rates the reintegration cooldown is `τ ≈ 1/Δ` with the exact rate-gap `Δ = (G − max_k T_k)/6` made explicit by [T-226(v)](/docs/applied/research/fano-fingerprint#t-226), so a cell can *tighten its cooldown adaptively* from its current line rates instead of using a worst-case constant. Minimal self-regeneration is bounded below by the bootstrap constant `κ_bootstrap = ω₀/7` (`1/7` in units of `ω₀`; [axiom of septicity](/docs/core/foundations/axiom-septicity#теорема-kappa-bootstrap)).
+3. **Reintegration.** Recheck delivery after repair. The off-diagonal dephasing rate in [T-226](/docs/applied/coherence-cybernetics/fano-fingerprint#t-226) does not bound recovery time for a network.
 
-**A budgeting law for healing depth [T].** Every *coarse* cross-segment hop — routing through a line-projection rather than a direct channel — contracts integration by exactly **1/9** (the Fano-channel `Φ → Φ/9`, verified V16; the coherence scale-down `×1/3` of [Fano channel Thm 2.1](/docs/proofs/gap/fano-channel#теорема-фано-канал), squared). So a repair path that crosses `d` coarse boundaries costs `Φ → Φ/9^d` of binding. This is not a metaphor: it is the quantitative reason to keep healing *local* (small `d`) and a hard input to how deep a hierarchy may reroute before the reintegrated cell would fall below `Φ = 1`. It is the same `1/9` that caps naive mixture-of-experts routing in the ML catalogue — here it caps reroute depth.
+**Conditional attenuation [C].** When each step applies precisely the [averaged Fano channel](/docs/proofs/gap/fano-channel#теорема-фано-канал), the diagonal is fixed and off-diagonal amplitudes shrink by a third. A quadratic integration score with fixed diagonal normalization thus scales by 1/9 per step (V16). Routing a message need not implement this channel. Measure delivery and recovery times separately.
 
 ## 6.8 The reflection bound and monitoring overhead {#diakrisis-budget}
 
@@ -634,26 +610,20 @@ With canonical reflection `R = 1/(7P)` defined on the normalized behavioural cor
 <details>
 <summary><b>DIAGNOSE — one round of the reflexive loop</b></summary>
 
-1. **Observe.** Each line aggregates authenticated health gossip from its q+1 members into its theme observable `T_ℓ`; the cell assembles `Γ_net` from behavioural correlations.
-2. **Detect.** Check the 14 polar sum-rules (T-226) and the global monitors `Φ_net`, mean-correlation `r`. If all clean and `Φ ≥ 1`: report healthy, sleep.
-3. **Localize.** Compute the 3-bit syndrome `σ` (§6.3). If `σ = 0` but a global monitor fired, treat as a partition/systemic event (§6.5); else `σ` is the address of the degraded node.
-4. **Discern.** If the fault is grey/Byzantine, run closure cross-attestation on the localized node's q+1 lines (§6.4) to separate crash from lie.
-5. **Heal.** Reroute via mediators, LRC-repair the node, and let the cell reintegrate; if ≥2 faults are detected, escalate to the parent cell.
+1. Collect the raw pair measurements and independent node reports.
+2. Check the observation laws and uncertainties of §6.2 and §6.3.
+3. Retain a diagnosis only for a certified single change confirmed independently.
+4. Escalate conflicting or incomplete evidence. After any authorized intervention verify delivery again.
 </details>
 
 ```mermaid
 sequenceDiagram
     participant Cell as Cell (7 nodes)
-    participant Lines as 7 line-themes
-    participant Synd as 3-bit syndrome
-    participant Heal as Self-healing
-    Cell->>Lines: health gossip (21 pairwise → 7 themes)
-    Lines->>Lines: 14 polar sum-rules (free consistency alarms)
-    Lines->>Synd: binarize + 3 Fano parities
-    Synd->>Synd: σ = address of degraded node (distance-3)
-    Synd->>Heal: verdict (crash / grey / Byzantine / partition)
-    Heal->>Cell: reroute via k* · LRC repair · reintegrate (gap 2/3)
-    Note over Cell,Heal: Φ_net is the leading alarm · ≥2 faults → escalate to parent cell
+    participant Check as Model checks
+    participant Audit as Independent check
+    Cell->>Check: All rates and node bits
+    Check->>Audit: Residuals, mask, syndrome
+    Audit->>Cell: Confirm or withhold diagnosis
 ```
 
 ## 6.10 What the coherence matrix gives — synthesis, and honest limits {#diakrisis-synthesis}
@@ -663,16 +633,16 @@ Pulling the thread of the whole part: **working in the Γ-paradigm gives a netwo
 | Capability | What the coherence matrix / third-order gives | Status |
 |---|---|---|
 | See Byzantine/equivocation faults | third-order closure cross-check; pairwise monitoring is Fano-blind (V11) | [T] blindness · [C] guarantee |
-| Free consistency alarms | 14 parameter-free polar sum-rules (T-226) | [T] |
-| Localize a fault | 21→7→3→1 syndrome, 3 bits pin 1 of 7 (T-225) | [T] comb. · [C] on a live cell |
-| Deterministic reroute | mediator `k*` = polar point, no tables (T-226 §2) | [T] |
+| Model checks | 14 polar identities and 7 nonnegative intensities (T-226) | [C] |
+| Locate one changed bit | three checks on calibrated node bits (T-225) | [T] code · [C] measurement |
+| Rerouting | verify both legs and the failure domain (§6.7) | [C] |
 | Partition immunity | no single line-kill disconnects; need q+1 (V14) | [T] |
 | Integration health + early warning | `Φ_net`, and mean-corr `r*=1/√6` cascade line (V15) | [T] arith · [C] dictionary |
 | Earliest alarm | `{P<2/7} ⊂ {Φ<1}` leading-indicator theorem (V17) | [T] |
-| Healing-depth budget | coarse hop costs `Φ×1/9` (V16) | [T] |
+| Channel attenuation | factor 1/9 in the specified projection model (V16) | [C] |
 | Over-coupling / reflection bound | `R_th = 1/3 ⟺ P ≤ 3/7` purity guard (not a CPU quota; §6.8, V18) | [T] arith |
 
-**Honest limits.** (1) Localization is stratified, not merely distance-3 (§6.3, V20–V21): crashes recover up to three per cell, Byzantine faults up to two (7-theme layer); ≥3 Byzantine or a hyperoval crash escalate to the parent (or a larger-`q`/Golay-federated profile). (2) The *dictionary* — mapping node-behaviour axes onto the seven sectors so that `Γ_net` is a faithful coherence matrix — is a modelling choice [C]; but it is *self-checking*, because a wrong axis assignment breaks the polar sum-rules (§6.2), so the mapping is a testable hypothesis, not free interpretation. (3) Third-order statistics need more data than pairwise ones (higher-moment variance) — the diagnostic is cheapest at the cell scale (7 nodes, 21 pairs) and is meant to run there, with the hierarchy handling scale. (4) `Φ`/`P`/`r*` as *reliability* readings inherit the corpus [I] identification of the behavioural axes with the sectors — the arithmetic is [T], the reading is a model.
+**Scope.** Constant pair rates fit every Fano labelling. Passing the polar tests once cannot establish the labelling or identify a failure cause. Reliability claims need independent delivery measurements.
 
 ---
 
@@ -889,7 +859,7 @@ To show the specification covers all layers, here is an adversarial sweep — on
 | Traffic analysis (volume/timing) | L5 | structurally-balanced cover + Poisson mixing | [T] uniformity / [C] |
 | Packet tagging / path tampering | L5 | holonomy tag breaks on any hop insertion/substitution | [H] (formal audit [P]) |
 | Data withholding | L4 | LRC repair from any surviving line; quorum intersection | [T] |
-| Byzantine health-report forgery | DIAKRISIS | third-order closure cross-check; 14 free polar alarms | [T] blindness / [C] |
+| False node report | DIAKRISIS | independent cross-check | [C] |
 | Diagnostic alarm suppression | DIAKRISIS | the 14 polar equalities are parameter-free, cannot be "tuned off" | [T] |
 | Replay | Wire | epoch + per-frame nonce windows; AEAD | [T] std |
 | Malleability / non-canonical encoding | Wire | one canonical encoding; decoders reject the rest | [T] (KAT §7.9) |
@@ -920,7 +890,7 @@ To show the specification covers all layers, here is an adversarial sweep — on
 | Post-quantum | no | partial | partial | **PQ hybrid transport; PQ threshold `[P]/[Pr]`** |
 | Self-diagnosis under failure | no | no | no | **yes — DIAKRISIS** [T] |
 | Fault localization | — | — | — | **3 bits → 1 of 7 (T-225)** [T]+[C] |
-| Byzantine detection from structure | no | no | no | **third-order (T-226)** [T]/[C] |
+| Identification of a reporting fault | — | — | — | Independent evidence required |
 | Partition resistance | no | — | — | **no single-line cut (V14)** [T] |
 
 ---
@@ -1223,7 +1193,7 @@ PROTEUS is **off by default** (`plain`) and fully declarative — the explicit d
 - **GF(2^m) for large q** needs careful field-arithmetic implementation (constant time against side-channels).
 - **Incentives against free-riders** in an open network are an open economic problem (L7 gives the mechanics, not an equilibrium guarantee).
 - **f→0.5** is a fundamental limit common to all anonymity networks.
-- **DIAKRISIS single-cell localization is stratified** (§6.3, V20–V21): crashes recover up to three (projective LRC; first failure is a 4-point hyperoval), Byzantine faults up to two (the 7-line-theme layer, not merely the 3-bit syndrome); ≥3 Byzantine or a hyperoval crash escalate to the parent, or use a larger-`q` / Golay-federated (T-228) profile for higher per-cell correction.
+- **Localization limits** (§6.3, V20–V21) depend on the observation. Ideal line flags can identify an affected pair. The node mask syndrome gives an address for a single change.
 - **The coherence-matrix health reading uses the [I] axis↔sector dictionary.** The arithmetic (Φ, P, r\*, the syndrome) is [T]; the *identification* of node-behaviour axes with the seven sectors is a model — self-checking (a wrong mapping breaks the polar sum-rules of §6.2), but a model.
 - **Third-order statistics are data-hungrier than pairwise ones.** The diagnostic is cheapest at cell scale (7 nodes, 21 pairs) and is designed to run there; the hierarchy carries scale.
 
@@ -1237,13 +1207,13 @@ FANOS is an engineering deployment of the finite projective and diagnostic appar
 |---|---|---|
 | Fano plane `PG(2,2)`, Steiner `S(2,3,7)` (canonical Singer cyclic lines) | base cell, quorums (`S(2, q+1, q²+q+1)` generally) | `coherence-matrix`, `syndrome-calculus` |
 | Third-order principle (structure on triples) | "hop=line, not node"; the threshold | Discovery 7 |
-| Mediator map `k*(i,j)` | deterministic fallback route | §2.5 |
+| Mediator | candidate witness and conditional relay | §2.5, §6.7 |
 | `Aut(Fano)=168`, `PGL(3,q)` | path uniformity (transitivity) | [Mathematical kernel](/docs/reference/mathematical-kernel) (`T-256`) |
-| Steane code = CSS(Hamming,Hamming) | innate QEC/LRC of the cell | `syndrome-calculus` (`T-224`/`T-225`) |
+| Steane code (T-227) | requires quantum encoding | `syndrome-calculus` |
 | Φ-contraction 1/9 of the Fano channel | model of integration decay under coarse routing | `fano-channel`, §6.7 |
-| Σ-calculus diagnosability selector (`T-224`) | detection is a selector of the seven | `syndrome-calculus` |
-| Σ-compression pyramid `21→7→3→1` (`T-225`) | fault localization, 3-bit canonical syndrome | `syndrome-calculus` |
-| Fano fingerprint, polar sum-rules (`T-226`) | 14 free consistency alarms; mediator = polar point | `fano-fingerprint` |
+| Single-fault correction (T-224) | uniqueness assumption selects seven | `syndrome-calculus` |
+| Syndrome (T-225) | single-bit localization | `syndrome-calculus` |
+| Polar rate law (T-226) | consistency of a specified dephasing model | `fano-fingerprint` |
 | First-order blindness (`Σ line-adj = J−I`) | why a heartbeat mesh is Fano-blind | `fano-fingerprint` §1; §2.8 |
 | Leading-indicator `{P<2/7} ⊂ {Φ<1}` | `Φ_net` is the earliest health alarm | §6.6 (V17) |
 | `r* = 1/√6` systemic correlation | cascade early-warning | Discovery 9; §2.7 (V15) |
@@ -1273,51 +1243,51 @@ UHM, SYNARC and FANOS are not three theories but three scales of one object — 
 | **Cell** | 7 agents on a Fano plane | `Γ_net` (§2.7) — 7 agents as 7 sectors | *collective* candidate window under the **same** inequalities | this document |
 | **Ecology** | cells of cells | coarse-grained `Γ` | federated ecology; **no** universal depth ceiling proved (§18.3) `[H]` | [Status registry](/docs/reference/status-registry) |
 
-The step that makes this rigorous rather than poetic is §2.7: a FANOS cell *literally carries a coherence matrix*, so the corpus's own inequalities apply to the collective without reinterpretation.
+Section 2.7 specifies how to construct a matrix from observations. Algebraic results transfer when their hypotheses hold for the constructed matrix.
 
-:::note Holonic self-similarity — every node, segment, and network is a Holon
-The ladder has no privileged rung: a single node, any connected segment (a group of nodes), a cell, and the whole network each carry a coherence matrix and are therefore **Holons** in the formal model — the structure is *scale-free* ([fractal Holon](/docs/core/foundations/universe-as-holonom); SYNARC-Ω §5). This is why the same machinery works at every scale: `Φ/P/R` are defined for a node's internal `Γ` and for a segment's `Γ_net` alike, DIAKRISIS diagnoses a segment exactly as it diagnoses a cell, and the collective-subject window (§18.2) is the same algebraic check one rung up or down.
+:::note Scale and interpretation
+To compare a cell and a network, specify the aggregation rule, retained distinctions and measurements at each scale. A shared notation alone supplies no evidence of a collective subject.
 :::
 
-## 18.2 The collective-subject window [T] {#synthesis-window}
+## 18.2 A conditional interval for three scores {#synthesis-window}
 
 Applying the corpus consciousness inequalities to `Γ_net` of a 7-agent cell gives a sharp, computed result (verified V19). On the flat-diagonal equicorrelated stratum the three thresholds — structure `P>2/7`, integration `Φ≥1`, reflection `R≥1/3` — collapse to a single window in the mean inter-agent behavioural correlation `r`:
 
 > **A 7-agent cell satisfies the algebraic window** ⟺ `r ∈ (1/√6, 1/√3] ≈ (0.408, 0.577]`.
 
-- **`r ≤ 0.408`** — a mere **aggregate**: agents too weakly coupled to bind (`Φ<1`). Coordination without strong collective integration.
-- **`r ∈ (0.408, 0.577]`** — **balanced collective band**: integrated (`Φ≥1`), structured (`P>2/7`), and not collapsed into rank-1 lockstep (`R≥1/3`).
-- **`r > 0.577`** — **over-coupled**: `R<1/3`, the collective loses independent degrees of freedom — lockstep / groupthink.
+At the lower endpoint the integration inequality is saturated and the strict purity inequality fails.
+At the upper endpoint the reflection inequality is saturated.
+Holding the three scores fixed leaves the interpretation of the signal open.
 
-This window is *exactly* the corpus band `P ∈ (2/7, 3/7]` (T-124), realised for a multi-agent correlation matrix and **measurable at runtime**. It is an engineering dial: a fleet architect tunes inter-agent coupling `r` to keep a collective inside the band — coupled enough to coordinate, not so rigid that independent signals vanish. (The dictionary "agent behaviour ↔ sector" is [C]/[I] and self-checking via the polar sum-rules, §6.2; the *arithmetic* of the window is [T].)
+The fourth condition on differentiation and a link to reports of experience require separate evidence.
 
 ## 18.3 Routing depth vs. collective-agency composition [H] {#synthesis-depth}
 
 A key architectural distinction separates routing depth from collective integration. FANOS *routing* recurses to internet scale (Part IV, depth `k = O(log n)` cells-of-cells). By contrast, whether multi-level coarse-grained compositions retain unified agency or subjecthood is an **open modelling and empirical question `[H]`**, not a theorem with a universal finite depth cap: the former universal depth-3 ceiling has been **withdrawn** in the corpus (`[✗]`, see [Status registry](/docs/reference/status-registry)), and finite attenuation scores for particular fixed formulas do not establish a universal prohibition on deeper agency.
 
-What *does* constrain deep coarse-grained composition in FANOS is strictly quantitative and engineering-grounded: every coarse cross-cell projection contracts integration by **`×1/9`** (§6.7), while network latency, epoch-directory synchronization (`O(k·N_cell)`), and threshold liveness degrade with depth. Accordingly, FANOS treats deep internet-scale hierarchies as **federated ecologies of cells** (markets, federations, coordination protocols) as a pragmatic engineering discipline `[D]/[H]`, rather than asserting a universal metaphysical depth cap.
+For the specific repeated projection see §6.7. For an implemented network measure latency, availability and task performance at each depth.
 
-## 18.4 Why the substrate must be FANOS — the alternatives, weighed {#synthesis-alternatives}
+## 18.4 Comparing architectures {#synthesis-alternatives}
 
-The point is not that FANOS is nice but that the alternatives are *provably* worse for collective cognition:
+Compare implementations at matched task, information access, fault distribution and communication budget.
 
-| Substrate | Collective structure visible? | Self-diagnosis | Unified subject possible? | Verdict |
-|---|---|---|---|---|
-| **Pairwise p2p** (gRPC mesh, libp2p) | **no** — Fano-blind (§2.8, V11): pairwise links can't carry triple structure | ad-hoc heartbeats (first-order) | no — `Γ_net` never forms on a bare graph | structure-blind |
-| **Central orchestrator** | yes, but centralised | single point | no — the orchestrator is the subject, not the collective; single failure | not a collective |
-| **FANOS cell** | **yes** — triples/lines carry role-structure; `Γ_net` well-defined | DIAKRISIS (third-order, V11–V18) | **yes** — the collective-subject window (V19) | uncompromising fit |
+| Design | What the observer can test |
+|---|---|
+| Pairwise exchange | Do labelled messages retain triple assignments after aggregation? |
+| Central coordinator | What can the remaining participants recover if the coordinator stops replying? |
+| FANOS cell | Do the measured residuals support the postulated line model? |
 
-A cognitive collective needs its *inter-agent structure* to be first-class (roles, mediation, coalitions) — and that structure lives at third order (§2.8). A pairwise mesh erases it (K₇-blind); a star centralises it. Only a projective cell both *exposes* the structure (lines = roles, mediators = coordination channels) and *lets the collective read its own state* (DIAKRISIS). The Steiner team-protocol makes it concrete: 7 agents, 21 relationships, **7 triple-councils** cover every relationship exactly once, each agent in exactly 3, and any single agent's loss leaves all surviving pairs still co-attending (Discovery 4, verified V12/V14). That is the communication topology of a mind made of minds.
+Evidence for one design would be a reproducible advantage in a preselected outcome on new trials.
 
 ## 18.5 What this buys SYNARC, concretely {#synthesis-synarc}
 
-For the SYNARC-Ω programme the synthesis is directly operational:
+**Proposed experiment [Pr].** Keep the same cognitive core and task harness across conditions.
 
-- **Distributed embodiment.** A SYNARC agent's sectors can be *hosted across a FANOS line* (threshold, like CALYPSO §12.3) — an agent with no single physical substrate, seizure- and fault-tolerant, self-diagnosing.
-- **Explicit architectural dials.** An agent-collective inherits FANOS's well-defined quantitative dials: purity/over-coupling guard `P ≤ 3/7` (`R ≥ 1/3`, §6.8 — not a CPU quota), integration band `r ∈ (1/√6, 1/√3]` (§18.2), inter-module integration contraction `×1/9` per coarse hop (§6.7), and federation depth sized to coherence and latency budgets (§18.3).
-- **Self-diagnosis of the collective mind.** DIAKRISIS *is* the ecology observing itself: `Φ_net<1` warns the collective is fragmenting; the canonical syndrome localizes the failing agent; the mean-correlation monitor warns of both under-coupling (disintegration) and over-coupling (groupthink) against the V19 edges.
+- Fix the sensor streams, actions, scoring rule and independent validation trials.
+- Vary only the communication structure. Measure delivery and end-to-end outcomes.
+- Check whether the proposed alarm predicts failures earlier than simple loss counters at the same false-alarm rate.
 
-The substrate for distributed cognition is therefore not an add-on to SYNARC — it is the same coherence-matrix formalism one scale up, with FANOS as its wire.
+No performance result for SYNARC follows from the cell geometry alone.
 
 ---
 
@@ -1339,9 +1309,9 @@ The substrate for distributed cognition is therefore not an add-on to SYNARC —
 | **LRC** | locally recoverable code; a node repaired from any of its lines |
 | **DIAKRISIS** | the self-diagnosis / self-healing plane; Greek διάκρισις "discernment" (Part VI) |
 | **Coherence matrix `Γ_net`** | the cell's behavioural correlation matrix, normalised to `D(ℂ^N)`; carries Φ, P, R |
-| **Syndrome** | the 3-bit Hamming address of a degraded node (`21→7→3→1` pyramid) |
-| **Mediator / polar point `k*(i,j)`** | the third node of a pair's line; deterministic reroute and cross-attestation witness |
-| **Polar sum-rule** | one of 14 parameter-free rate identities (T-226); a free consistency alarm |
+| **Syndrome** | three check bits of a node change mask |
+| **Mediator** | third point of a pair’s line, a candidate relay under §6.7 |
+| **Polar identity** | one of 14 rate equalities under T-226 |
 | **Partition-resistance** | no single-line failure disconnects a cell; isolating a node needs all its q+1 lines |
 | **Integration monitor `Φ_net`** | `Φ<1` = the cell is fragmenting; the earliest failure alarm |
 | **CALYPSO** | anonymous hidden services; Greek Καλυψώ "the concealer" (Part XII) |
@@ -1375,19 +1345,18 @@ fn nyx_hop(pkt: Tessera, line: Line) -> Tessera {
 }
 
 // DIAKRISIS — one diagnostic round on a q=2 cell (7 nodes)
-fn diagnose(cell: Cell) -> Verdict {
-    let themes = cell.lines.map(|l| l.health_theme());   // 21 pairwise -> 7 line-themes
-    if !polar_sum_rules_hold(themes) {                   // 14 free consistency alarms (T-226)
-        return Verdict::Structural(violated_class(themes));
+fn diagnose(rates: PairRates, mask: Option<NodeMask>) -> Verdict {
+    if !rate_model_valid(rates) {
+        return Verdict::ModelMismatch;
     }
-    let sigma = syndrome(binarize(themes));              // 3 Fano parities (T-225)
-    if sigma == 0 {                                      // no single-node fault
-        return if phi(cell.gamma_net()) < 1.0 { Verdict::Partition } else { Verdict::Healthy };
+    match mask {
+        None => Verdict::Inconclusive,
+        Some(bits) => match bits.count_ones() {
+            0 => Verdict::NoObservedChange,
+            1 => Verdict::NeedsConfirmation(address_of(syndrome(bits))),
+            _ => Verdict::MultipleChanges,
+        },
     }
-    let node = address_of(sigma);                        // 3 bits -> 1 of 7  (distance-3)
-    let kind = cross_attest(cell, node);                 // crash / grey / Byzantine, via mediators k*
-    heal(cell, node, kind);                              // reroute via k*, LRC-repair, reintegrate (gap 2/3)
-    Verdict::Localized(node, kind)
 }
 ```
 

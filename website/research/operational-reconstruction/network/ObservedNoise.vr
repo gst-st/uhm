@@ -1,0 +1,92 @@
+// Edges index triples by the two omitted points of a five-point set.
+// Each row tests all ten columns of A² + A = 2I + J. Only the
+// three disjoint edges can be intermediate vertices in a walk.
+type Pair is AB | AC | AD | AE | BC | BD | BE | CD | CE | DE;
+
+fn check(same:Bool,adjacent:Bool,a:Bool,b:Bool,c:Bool)->Bool {
+    if same { !adjacent && a && b && c }
+    else if adjacent { !a && !b && !c }
+    else if a { !b && !c }
+    else { b!=c }
+}
+
+fn adj_AB(y:Pair)->Bool { match y { Pair.CD=>true,Pair.CE=>true,Pair.DE=>true,_=>false } }
+fn adj_AC(y:Pair)->Bool { match y { Pair.BD=>true,Pair.BE=>true,Pair.DE=>true,_=>false } }
+fn adj_AD(y:Pair)->Bool { match y { Pair.BC=>true,Pair.BE=>true,Pair.CE=>true,_=>false } }
+fn adj_AE(y:Pair)->Bool { match y { Pair.BC=>true,Pair.BD=>true,Pair.CD=>true,_=>false } }
+fn adj_BC(y:Pair)->Bool { match y { Pair.AD=>true,Pair.AE=>true,Pair.DE=>true,_=>false } }
+fn adj_BD(y:Pair)->Bool { match y { Pair.AC=>true,Pair.AE=>true,Pair.CE=>true,_=>false } }
+fn adj_BE(y:Pair)->Bool { match y { Pair.AC=>true,Pair.AD=>true,Pair.CD=>true,_=>false } }
+fn adj_CD(y:Pair)->Bool { match y { Pair.AB=>true,Pair.AE=>true,Pair.BE=>true,_=>false } }
+fn adj_CE(y:Pair)->Bool { match y { Pair.AB=>true,Pair.AD=>true,Pair.BD=>true,_=>false } }
+fn adj_DE(y:Pair)->Bool { match y { Pair.AB=>true,Pair.AC=>true,Pair.BC=>true,_=>false } }
+
+fn square_AB(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.AB=>true,_=>false };
+    check(same,adj_AB(y),adj_CD(y),adj_CE(y),adj_DE(y))
+}
+
+fn square_AC(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.AC=>true,_=>false };
+    check(same,adj_AC(y),adj_BD(y),adj_BE(y),adj_DE(y))
+}
+
+fn square_AD(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.AD=>true,_=>false };
+    check(same,adj_AD(y),adj_BC(y),adj_BE(y),adj_CE(y))
+}
+
+fn square_AE(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.AE=>true,_=>false };
+    check(same,adj_AE(y),adj_BC(y),adj_BD(y),adj_CD(y))
+}
+
+fn square_BC(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.BC=>true,_=>false };
+    check(same,adj_BC(y),adj_AD(y),adj_AE(y),adj_DE(y))
+}
+
+fn square_BD(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.BD=>true,_=>false };
+    check(same,adj_BD(y),adj_AC(y),adj_AE(y),adj_CE(y))
+}
+
+fn square_BE(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.BE=>true,_=>false };
+    check(same,adj_BE(y),adj_AC(y),adj_AD(y),adj_CD(y))
+}
+
+fn square_CD(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.CD=>true,_=>false };
+    check(same,adj_CD(y),adj_AB(y),adj_AE(y),adj_BE(y))
+}
+
+fn square_CE(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.CE=>true,_=>false };
+    check(same,adj_CE(y),adj_AB(y),adj_AD(y),adj_BD(y))
+}
+
+fn square_DE(y:Pair)->Bool
+    ensures result
+{
+    let same = match y { Pair.DE=>true,_=>false };
+    check(same,adj_DE(y),adj_AB(y),adj_AC(y),adj_BC(y))
+}

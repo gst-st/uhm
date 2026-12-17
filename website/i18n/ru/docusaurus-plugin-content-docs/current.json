@@ -131,6 +131,10 @@
     "message": "Сенсомоторная теория и стабильность",
     "description": "The label for category 'Sensorimotor Theory & Stability' in sidebar 'cybernetics'"
   },
+  "sidebar.cybernetics.category.Measurement and inference": {
+    "message": "Измерения и выводы",
+    "description": "The label for category 'Measurement and inference' in sidebar 'cybernetics'"
+  },
   "sidebar.cybernetics.category.Predictions & Programs": {
     "message": "Предсказания и программы",
     "description": "The label for category 'Predictions & Programs' in sidebar 'cybernetics'"

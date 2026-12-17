@@ -234,7 +234,7 @@ Selecting nonzero entries or Fano lines defines a finite incidence algorithm. It
 
 ## Dependencies
 
-This reference listing uses Python and NumPy. Verum implementation claims remain limited to the [documented implementation status](/docs/applied/coherence-cybernetics/implementation#быстрый-старт); the former listings were not a compiled proof artifact. Biological use additionally needs the [observation model and reconstruction protocol](/docs/applied/research/reconstruction-identifiability), frozen calibration and all relevant modalities.
+This reference listing uses Python and NumPy. Verum implementation claims remain limited to the [documented implementation status](/docs/applied/coherence-cybernetics/implementation#быстрый-старт); the former listings were not a compiled proof artifact. Biological use additionally needs the [observation model and reconstruction protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability), frozen calibration and all relevant modalities.
 
 ## Computational Bound: $\mathcal{R}$ and BQP {#вычислительное-ограничение}
 

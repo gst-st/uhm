@@ -42,7 +42,7 @@ export const homeCopy = {
     ru: 'Названия ролей задают интерпретацию. Плоскость Фано даёт правило для пар. Из них не следует, сколько ролей обязано быть у физической системы.',
   },
   matrixLink: {en: 'Read the matrix definition', ru: 'Как устроена матрица'},
-  bridgesLabel: {en: '03 / Research', ru: '03 / Исследования'},
+  bridgesLabel: {en: '03 / Self-observation', ru: '03 / Самонаблюдение'},
   bridgesTitle: {en: 'What can a system learn about itself?', ru: 'Что система может узнать о себе?'},
   bridgesLead: {en: 'A record has several uses. It can guide an action, support a report, or let two observers compare their measurements.', ru: 'Одну и ту же запись можно использовать для выбора действия, рассказа о пережитом или сверки показаний разных наблюдателей.'},
   statusLabel: {en: '04 / Evidence', ru: '04 / Обоснование'},
@@ -64,7 +64,7 @@ export const homeCopy = {
   dynamics: {en: 'Dynamics', ru: 'Динамика'},
   mind: {en: 'Consciousness', ru: 'Сознание'},
   physics: {en: 'Physics', ru: 'Физика'},
-  research: {en: 'Research', ru: 'Исследования'},
+  methods: {en: 'Methods', ru: 'Методы'},
   readingStart: {en: 'Introduction', ru: 'Введение'},
   readingTitle: {en: 'What makes a whole?', ru: 'Что делает целое целым?'},
   readingText: {en: 'Meet the holon, a system that is itself part of a larger system.', ru: 'Познакомьтесь с холоном — системой, которая сама входит в состав другой системы.'},
@@ -77,7 +77,7 @@ export const homeCopy = {
 } satisfies Record<string, Bilingual>;
 
 export type HomeCopyKey = keyof typeof homeCopy;
-export type Subject = 'foundations' | 'dynamics' | 'mind' | 'physics' | 'research';
+export type Subject = 'foundations' | 'dynamics' | 'mind' | 'physics' | 'methods';
 type Entry = {id: string; symbol: string; title: Bilingual; text: Bilingual; link: string};
 type FrontierEntry = Entry & {stratum: Bilingual; highlight: Bilingual};
 
@@ -185,10 +185,10 @@ export const corpus: (Entry & {subject: Subject})[] = [
     text: {en: 'From measured responses to testable limits.', ru: 'От измеренных откликов к проверяемым границам.'}, link: '/docs/physics/overview'},
   {id: 'frontier', symbol: '∿', subject: 'physics', title: {en: 'Open problems', ru: 'Открытые проблемы'},
     text: {en: 'Where physical hypotheses need further tests.', ru: 'Где физическим гипотезам нужны новые проверки.'}, link: '/docs/reference/frontier-ledger'},
-  {id: 'measurement', symbol: 'y', subject: 'research', title: {en: 'Reconstruction', ru: 'Реконструкция'},
-    text: {en: 'What can be recovered from measurements?', ru: 'Что можно восстановить по измерениям?'}, link: '/docs/applied/research/reconstruction-identifiability'},
-  {id: 'control', symbol: '↺', subject: 'research', title: {en: 'Coherence cybernetics', ru: 'Когерентная кибернетика'},
+  {id: 'measurement', symbol: 'y', subject: 'methods', title: {en: 'Reconstruction', ru: 'Реконструкция'},
+    text: {en: 'What can be recovered from measurements?', ru: 'Что можно восстановить по измерениям?'}, link: '/docs/applied/coherence-cybernetics/reconstruction-identifiability'},
+  {id: 'control', symbol: '↺', subject: 'methods', title: {en: 'Coherence cybernetics', ru: 'Когерентная кибернетика'},
     text: {en: 'Safe decisions from incomplete observations.', ru: 'Безопасный выбор при неполных наблюдениях.'}, link: '/docs/applied/coherence-cybernetics/introduction'},
-  {id: 'verification', symbol: '⊢', subject: 'research', title: {en: 'Proofs and tests', ru: 'Доказательства и проверки'},
+  {id: 'verification', symbol: '⊢', subject: 'methods', title: {en: 'Proofs and tests', ru: 'Доказательства и проверки'},
     text: {en: 'Results and the precise scope of each proof.', ru: 'Результаты и область действия каждого доказательства.'}, link: '/docs/reference/network-results'},
 ];

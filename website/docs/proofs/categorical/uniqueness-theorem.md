@@ -170,7 +170,7 @@ The operational question of $G$ remains open [Pr]: specify the physical state/fe
 - Row 42e: stabilizer of a specified octonionic three-form retained [T]; no deduction of arbitrary encoder equivalence.
 - Object-faithfulness and maximal predictivity corollaries withdrawn [✗].
 
-[Mathematical kernel](/docs/reference/mathematical-kernel) · [Measurement protocol](/docs/applied/research/measurement-protocol) · [Typed self-model formalization](/docs/proofs/categorical/formalization-phi)
+[Mathematical kernel](/docs/reference/mathematical-kernel) · [Measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol) · [Typed self-model formalization](/docs/proofs/categorical/formalization-phi)
 
 <a id="p1-примитивность"></a>
 

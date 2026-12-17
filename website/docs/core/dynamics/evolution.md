@@ -83,7 +83,7 @@ A CP-divisible linear dynamics admits CPTP intermediate propagators; in the diff
 
 A Born–Markov approximation requires a justified weak coupling and separation of correlation times; a secular or another positivity-preserving limit is also needed before asserting GKSL form. Millisecond neural dynamics, classical macroscopic limits and a chosen quantum device do not establish these assumptions by their time scales alone. The present chapter specifies a finite-dimensional model; applicability must be checked for each experiment. Memory may instead be represented by an enlarged state or a separate non-Markovian model.
 
-A state-preserving ODE, a physical quantum channel and an empirical reconstruction are distinct objects. The latter requires an observation model and informational sufficiency, as set out in [reconstruction and identifiability](/docs/applied/research/reconstruction-identifiability); an ODE's unique solution does not make its hidden state observable.
+A state-preserving ODE, a physical quantum channel and an empirical reconstruction are distinct objects. The latter requires an observation model and informational sufficiency, as set out in [reconstruction and identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability); an ODE's unique solution does not make its hidden state observable.
 
 :::note On notation
 $\mathcal D$ is the dissipative term, $\mathcal R$ the regenerative term, and $R$ the reflection measure. The complete vector field $\mathcal L_\Omega$ is called a logical Liouvillian by convention; when it is nonlinear, $e^{t\mathcal L_\Omega}$ denotes a flow only, not a matrix exponential or a linear channel.
@@ -1017,7 +1017,7 @@ The diagonal is stationary only when the **sum** vanishes. Pure Fano dephasing h
 The previous proof incorrectly set the diagonal of $-i[H,\Gamma]$ to zero: a purely imaginary commutator becomes real after multiplication by $-i$. With $H=\sigma_x$ and $\Gamma=|(1,i)/\sqrt2\rangle\langle(1,i)/\sqrt2|$ on a two-dimensional subspace, its first diagonal derivative is $1$. Consequently $W=\sum_k|\gamma_{kk}-1/N|$ is not a general dynamical invariant. A gate that vanishes at $I/7$ and a unital $\mathcal L_0$ also exclude spontaneous departure from $I/7$; diagonal genesis requires an additional input.
 
 :::info Hybrid backbone update [D]
-The update $\Gamma'=\alpha\mathcal E_h(\Gamma)+(1-\alpha)\pi(\mathcal B(x))$, for $\alpha\in[0,1]$, a CPTP $\mathcal E_h$ and a state-valued encoder, is valid by convexity. With fixed external $x$, fixed target and state-independent $\alpha$, it has a CPTP operator-linear extension. This proves neither a unique hybrid law nor uniqueness of $\pi$ up to $G_2$; the encoder requires an [identifiability test](/docs/applied/research/reconstruction-identifiability).
+The update $\Gamma'=\alpha\mathcal E_h(\Gamma)+(1-\alpha)\pi(\mathcal B(x))$, for $\alpha\in[0,1]$, a CPTP $\mathcal E_h$ and a state-valued encoder, is valid by convexity. With fixed external $x$, fixed target and state-independent $\alpha$, it has a CPTP operator-linear extension. This proves neither a unique hybrid law nor uniqueness of $\pi$ up to $G_2$; the encoder requires an [identifiability test](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 :::
 
 ### Bures gradient and replacement direction
@@ -1134,4 +1134,4 @@ Application-specific memory-trace, internal-environment, and reconsolidation law
 - [Self-observation](/docs/consciousness/foundations/self-observation) — operator φ and measure R
 - [Formalization of φ](../../proofs/categorical/formalization-phi) — convergence of φ-iteration (T-191)
 - [Interiority hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) — levels L0→L4
-- [Γ measurement protocol](/docs/applied/research/measurement-protocol) — empirical identifiability and measurement programme
+- [Γ measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol) — empirical identifiability and measurement programme

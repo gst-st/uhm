@@ -90,7 +90,7 @@ $$
 
 where $L: \mathcal{S} \to \mathbb{C}^{7 \times 7}_{\mathrm{lower\text{-}triangular}}$ is a chosen parameterization.
 
-The universal encoder-uniqueness claim **`T-123 [✗]`** is retracted. Normalizing $L(s)L(s)^\dagger$ ensures positive semidefiniteness and unit trace, not that distinct physical states are distinguishable in the observations or that two learned encoders differ by a $G_2$ symmetry. Complete positivity (CPTP) applies to linear maps of operator algebras, not to arbitrary nonlinear feature estimators. Empirical identifiability requires specifying the observation law and checking its fibres via [Reconstruction Identifiability](/docs/applied/research/reconstruction-identifiability).
+The universal encoder-uniqueness claim **`T-123 [✗]`** is retracted. Normalizing $L(s)L(s)^\dagger$ ensures positive semidefiniteness and unit trace, not that distinct physical states are distinguishable in the observations or that two learned encoders differ by a $G_2$ symmetry. Complete positivity (CPTP) applies to linear maps of operator algebras, not to arbitrary nonlinear feature estimators. Empirical identifiability requires specifying the observation law and checking its fibres via [Reconstruction Identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 | System | Parameterization of $G$ | Status |
 |---|---|---|
@@ -136,6 +136,6 @@ This is a conditional signal-to-threshold bound for the stated contraction and d
 - [Standard Model](/docs/physics/gauge-symmetry/standard-model) — colour stabilizer and spinor constructions (`T-326`, `T-327`, `T-329`)
 - [Spacetime](/docs/core/foundations/spacetime#алгебра-морита) — odd-dimension KO-6 obstruction and `T-175a`
 - [Einstein Equations](/docs/physics/gravity/einstein-equations#непертурбативная-извлекаемость) — scope of `T-184`
-- [Reconstruction Identifiability](/docs/applied/research/reconstruction-identifiability) — observation fibres replacing `T-123`
+- [Reconstruction Identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) — observation fibres replacing `T-123`
 - [Axiom of Septicity](/docs/core/foundations/axiom-septicity) — explicit specification of `AP`, `PH`, `QG`, `V`
 - [Depth Tower](/docs/consciousness/hierarchy/depth-tower) — conditional detector bounds

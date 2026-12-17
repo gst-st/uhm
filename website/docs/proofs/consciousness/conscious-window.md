@@ -18,7 +18,7 @@ Explicit conditions for reconstruction, nonempty window witnesses, local stabili
 A seven-dimensional state space and its symmetry group do not prove a unique neural or digital encoder, canonical empirical axis meanings or equivalence of all representations. The former proof invoked the withdrawn universal readings of T-42a and T-40f. A comparison $\pi_2\circ\pi_1^{-1}$ also requires an inverse of $\pi_1$, which continuity does not provide.
 :::
 
-The valid replacement is the [observation-fiber theorem](/docs/applied/research/reconstruction-identifiability#fiber-theorem): with a calibrated observation-law map $\mathcal O$, exact data determine the fiber $\mathcal O^{-1}(\mathcal O(\Gamma))$. The state is unique if this fiber is a singleton; a particular functional is identifiable if it is constant on the fiber. For linear Hermitian means, a complete traceless frame of rank $48$ is sufficient for unique reconstruction of a general state in $\mathcal D(\mathbb C^7)$; conditioning and finite noise determine uncertainty. Covariance is a codomain property, not an injectivity theorem for the encoder.
+The valid replacement is the [observation-fiber theorem](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem): with a calibrated observation-law map $\mathcal O$, exact data determine the fiber $\mathcal O^{-1}(\mathcal O(\Gamma))$. The state is unique if this fiber is a singleton; a particular functional is identifiable if it is constant on the fiber. For linear Hermitian means, a complete traceless frame of rank $48$ is sufficient for unique reconstruction of a general state in $\mathcal D(\mathbb C^7)$; conditioning and finite noise determine uncertainty. Covariance is a codomain property, not an injectivity theorem for the encoder.
 
 A residual group is allowed only when its orbits coincide with the observation fibers for the stated target and calibration. Labels or phase-sensitive observations can reduce that group to the identity. An empirical encoder is therefore a declared model whose identifiability and held-out performance must be demonstrated. Ontological interpretation remains a separate bridge; numerical state validity does not establish it.
 
@@ -203,7 +203,7 @@ Defining $k=1-R$ gives the identity $R=1-k$. Note that $R$ and $k = 1 - R$ enter
 
 ### Independent observability {#независимая-наблюдаемость-r}
 
-This $R$ contains exactly the information in $P$ and no additional self-model measurement. Iterated fidelities $R^{(n)}=F(\varphi^{n-1}(\Gamma),\varphi^n(\Gamma))$ depend on the specified $\varphi$ and must be calibrated separately. An implementation score transfers to canonical $R$ only under a proved error bound for a correctly typed observation/encoding model; calling a feature map CPTP does not supply one. See [reconstruction](/docs/applied/research/reconstruction-identifiability).
+This $R$ contains exactly the information in $P$ and no additional self-model measurement. Iterated fidelities $R^{(n)}=F(\varphi^{n-1}(\Gamma),\varphi^n(\Gamma))$ depend on the specified $\varphi$ and must be calibrated separately. An implementation score transfers to canonical $R$ only under a proved error bound for a correctly typed observation/encoding model; calling a feature map CPTP does not supply one. See [reconstruction](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 ### Meaning and range {#физическая-интерпретация-r}
 

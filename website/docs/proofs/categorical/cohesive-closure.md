@@ -64,7 +64,7 @@ Suppose distinguishability is defined as a supremum over all POVMs of a classica
 
 This proves monotonicity of the **specified** operational distinguishability. It reconstructs neither site, dimension, clocks, dynamics, modalities nor experience from four semantic principles. Universal T-190 is withdrawn [✗].
 
-See [categorical formalization](./categorical-formalism), [mathematical kernel](/docs/reference/mathematical-kernel) and [reconstruction](/docs/applied/research/reconstruction-identifiability).
+See [categorical formalization](./categorical-formalism), [mathematical kernel](/docs/reference/mathematical-kernel) and [reconstruction](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 <a id="t-185-ii-prime"></a>
 <a id="числовой-пример-цепочка"></a>

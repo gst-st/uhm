@@ -108,7 +108,7 @@ A channel is CPTP iff $J\succeq0$ and $\operatorname{Tr}_{\mathrm{out}}J=I_d$. C
 
 Fix a physical state domain, readout/encoder $G_\theta$, its calibration, functional frame, experiential realization and observation model **before** evaluating the system. Define $\mathrm{Cap}_{2,S}(s):=\mathrm{Cap}_2(G_\theta(s))$, with a separate stress condition if required. This is a model predicate [D]; identifying it with experience is an empirical/ontological bridge [H/I]. Its numerical cuts can be used across substrates within that declared model.
 
-A freely chosen existential encoder is not a diagnostic: a constant replacement channel can send every input to a selected window state. Faithfulness must state the actual domain, and existence of a state-valid map does not establish a biologically correct or identifiable encoder. Symmetry of $\mathcal D_7$, seven functional names and a section–retraction do not prove universal completeness of $\Gamma$, the absence of hidden variables or a phenomenal equivalence. Reconstructions use [observation fibers](/docs/applied/research/reconstruction-identifiability#fiber-theorem).
+A freely chosen existential encoder is not a diagnostic: a constant replacement channel can send every input to a selected window state. Faithfulness must state the actual domain, and existence of a state-valid map does not establish a biologically correct or identifiable encoder. Symmetry of $\mathcal D_7$, seven functional names and a section–retraction do not prove universal completeness of $\Gamma$, the absence of hidden variables or a phenomenal equivalence. Reconstructions use [observation fibers](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem).
 
 ### T-153a: constructive scope and dynamics {#t-153a}
 

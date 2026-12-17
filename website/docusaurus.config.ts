@@ -132,6 +132,7 @@ const config: Config = {
   ],
 
   plugins: [
+    require.resolve('./plugins/document-moves'),
     [
       '@easyops-cn/docusaurus-search-local',
       {
@@ -254,12 +255,6 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
-          sidebarId: 'research',
-          position: 'left',
-          label: 'Research',
-        },
-        {
-          type: 'docSidebar',
           sidebarId: 'reference',
           position: 'left',
           label: 'Reference',
@@ -322,7 +317,7 @@ const config: Config = {
           title: 'Cybernetics',
           items: [
             { label: 'Coherence Cybernetics', to: '/docs/applied/coherence-cybernetics/introduction' },
-            { label: 'Measurement Protocol', to: '/docs/applied/research/measurement-protocol' },
+            { label: 'Measurement Protocol', to: '/docs/applied/coherence-cybernetics/measurement-protocol' },
           ],
         },
         {

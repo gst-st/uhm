@@ -128,6 +128,6 @@ Classical tricritical exponents are exact for the declared tuned sextic mean-fie
 | [Swallowtail Transitions](./hierarchy/swallowtail-transitions) | Conditional normal forms and corrected dynamical laws |
 | [Unconscious](./states/unconscious) | Explicit detector proposals and the limits of Hamming/phase arguments |
 | [Empirical Programme](./empirical/overview) | Calibration, structural tests, implementation and interpretation |
-| [Reconstruction Identifiability](/docs/applied/research/reconstruction-identifiability) | Observation equations and latent-state counterexamples |
+| [Reconstruction Identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) | Observation equations and latent-state counterexamples |
 
 Phenomenology, comparative theories, clinical states, animal/AI/collective subjects and ethics are applications of these proposals with their own **[I/H/Pr]** bridges. They are not all consequences of five axioms. Research can strengthen them through independently labelled predictions, competing models, valid interventions and held-out validation; simulation of the same defining formulas checks the implementation at its stated scope.

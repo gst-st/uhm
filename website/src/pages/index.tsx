@@ -218,7 +218,7 @@ function StatusSection({locale, text}: LocalProps) {
   </section>;
 }
 
-const subjects: ('all' | Subject)[] = ['all', 'foundations', 'dynamics', 'mind', 'physics', 'research'];
+const subjects: ('all' | Subject)[] = ['all', 'foundations', 'dynamics', 'mind', 'physics', 'methods'];
 function CorpusSection({locale, text}: LocalProps) {
   const [filter, setFilter] = useState<'all' | Subject>('all');
   const entries = corpus.filter(item => filter === 'all' || item.subject === filter);

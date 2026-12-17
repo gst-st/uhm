@@ -2814,6 +2814,25 @@ def check_context_lines(source):
         expect(source.count(body) == 1, 'incomplete context mask cover')
 
 
+def observed_noise_checks():
+    """Bind every row to geometric disjointness before the native finite check."""
+    from itertools import combinations
+    pairs = [''.join(p) for p in combinations('ABCDE', 2)]
+    code = compact((ROOT/'ObservedNoise.vr').read_text())
+    expect('typePairis'+'|'.join(pairs)+';' in code, 'unexpected omitted pairs')
+    for pair in pairs:
+        neighbours = [p for p in pairs if set(pair).isdisjoint(p)]
+        choices = ','.join('Pair.'+p+'=>true' for p in neighbours)
+        adjacency = 'fnadj_'+pair+'(y:Pair)->Bool{matchy{'+choices+',_=>false}}'
+        expect(adjacency in code, 'wrong disjointness row '+pair)
+        name = 'square_'+pair
+        row = 'fn'+name+'(y:Pair)->Boolensuresresult{letsame=matchy{Pair.'+pair+'=>true,_=>false};'
+        calls = ['adj_'+p+'(y)' for p in [pair, *neighbours]]
+        test = 'check(same,'+','.join(calls)+')'
+        expect(row+test+'}' in code, 'wrong intermediate pairs '+pair)
+        duplicate = 'check(same,'+','.join(calls[:-1]+[calls[-2]])+')'
+        yield ('ObservedNoise.vr','finite',name,len(pairs),test,duplicate)
+
 SPECS = [
     *BELL_SPECS,
     *SIGN_SPECS,
@@ -3152,6 +3171,7 @@ SPECS = [
     ('ProbeTransport.vr','pi-id','unique_completion',None,'left(i,prop,input)','right(i,prop,input)'),
     ('ProbeControls.vr','finite','telescope_cut',8,'before!=after','before==after'),
     ('ProbeControls.vr','finite','path_substitution',64,'!(first && second)','!(first || second)'),
+    *observed_noise_checks(),
     *(('CubeControls.vr','finite','cube_'+choice,27,
        'let q7 = p7 || p6 || p5 || p3', 'let q7 = p7 || p6 || p5 || p7')
       for choice in ('Empty','Low')),

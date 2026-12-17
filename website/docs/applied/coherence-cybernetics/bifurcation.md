@@ -645,7 +645,7 @@ graph TD
 - [Gap Thermodynamics](/docs/core/dynamics/gap-thermodynamics) — $T_{\text{eff}}$, free energy, FDT
 - [Interiority Hierarchy](/docs/proofs/consciousness/interiority-hierarchy) — levels L0–L4
 - [Viability](/docs/core/dynamics/viability) — $P_{\text{crit}} = 2/7$
-- [Gap Diagnostics](/docs/applied/research/gap-diagnostics) — applied methodology
+- [Gap Diagnostics](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности) — applied methodology
 - [Applications](./applications) — clinical and organizational applications
 
 ---

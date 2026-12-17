@@ -197,4 +197,4 @@ The old statement that Gap is a finer invariant than the L-level is **retracted 
 - [Formal proofs and counterexamples](/docs/proofs/consciousness/interiority-hierarchy)
 - [Gap operator](/docs/core/dynamics/gap-operator)
 - [Native-frame phase and triangle holonomy](/docs/consciousness/phenomenology/qualia-structure#язык-качества)
-- [Measurement protocol](/docs/applied/research/measurement-protocol)
+- [Measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol)

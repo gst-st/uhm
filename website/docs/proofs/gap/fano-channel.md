@@ -419,6 +419,65 @@ Proof: [Lindblad operators](/docs/core/operators/lindblad-operators#теорем
 
 ---
 
+### What does a recorded jump identify? {#observed-noise}
+
+For a diagonal preparation $p_i>0$, let a detector report a block $B$ of $k$ coordinates. Assign weights $w_B\ge0$ with $\sum_{B\ni i}w_B=1$ for every $i$. Write $s_B=\sum_{i\in B}p_i$. The probability of $B$ is $w_Bs_B$ and its conditional population vector is $u_{B,i}=p_i\,1_{i\in B}/s_B$. This describes an instrument with retained outcomes. Averaging away the outcomes loses information.
+
+**Mean and fluctuations [T, T-293–295].** The mean of $u_B$ is $p$. At rate $b$ the local covariance per unit time is $K=b\sum_B w_Bs_B(u_B-p)(u_B-p)^\top$. For $g=c\,\mathrm{diag}(1/p_i)$ on zero-sum vectors,
+
+$$
+\|u_B-p\|_g^2=c(1/s_B-1),\qquad
+\operatorname{tr}(gK)=bc(n/k-1).
+$$
+
+Indeed, $\sum_B w_B=n/k$ by counting incidences and $\sum_B w_Bs_B=1$. For singleton outcomes at rate $a$ the covariance is $K_a=a(\mathrm{diag}(p)-pp^\top)$. Its product with $g$ acts by $ac$ on tangent vectors. This inverse-metric identity leaves the mean drift zero. A learning update needs a separate objective and drift law. Direct expansion with $P=\sum p_i^2$ gives
+
+$$
+\operatorname{tr} K_a=a(1-P),\qquad
+\operatorname{tr} K_a^2=a^2(P+P^2-2\sum_i p_i^3).
+$$
+
+The ratio $(\operatorname{tr}K_a)^2/\operatorname{tr}K_a^2$ defines the effective rank for nonzero covariance. The covariance is local in time. For singleton jumps alone with a constant Poisson rate, the first jump selects an absorbing vertex, so the covariance at time $t$ is $(1-e^{-at})(\mathrm{diag}(p)-pp^\top)$.
+
+At $n=7$, $k=3$, $a=b>0$, adding the triple channel multiplies the metric trace by $1+(7/3-1)/6=11/9$. **Every normalized triple cover has this ratio.** Seven consecutive triples on a ring, each weighted $1/3$, give it too. Some pairs never occur there. The full covariance retains the missing information.
+
+### How many preparations determine the triples? {#two-inputs}
+
+**Theorem [T].** For arbitrary normalized nonnegative weights on the 35 labelled triples, two freely chosen preparations suffice and one cannot suffice. Requiring one of the two to be uniform makes recovery impossible in general. From any given positive preparation, two further single-coordinate perturbations suffice.
+
+Assume exact population covariances, known $b>0$, fixed weights, and the block component isolated (subtract any known atomic contribution). Covariance rows sum to zero. Expanding the off-diagonal entries gives the linear measurements
+
+$$
+M_{ij}(p)=1+\frac{K_{ij}}{bp_i p_j}
+=\sum_{B\supseteq\{i,j\}}\frac{w_B}{s_B(p)}.
+$$
+
+**What a prior assumption buys.** If the detector is known to use a labelled Fano plane with weight $1/3$ on each line, every pair belongs to just one triple. Then $p_l=1/(3M_{ij})-p_i-p_j$ determines its third label from a single preparation with distinct populations. This conclusion relies on the restriction to that model class.
+
+**Free choice.** One input gives 21 equations. Even with seven normalization equations there is a nonzero kernel direction, and a small perturbation of $w_B=1/15$ in either direction remains admissible. For two inputs take $28p=(1,2,3,4,5,6,7)$ and $28q=(1,3,2,6,4,7,5)$. Stack all rows for $p$ and the pairs among the first six labels except $(5,6)$ for $q$. Multiply column $B$ by $28s_B(p)s_B(q)$. In lexicographic order the resulting integer determinant is $-280882082409623964352512000$. Thus the weights are unique. The same minor is nonzero on an open dense set, since clearing denominators gives a nonzero polynomial.
+
+**A blind preparation.** Let $u$ be uniform and first suppose the components of $p$ are distinct. Set
+
+$$
+\lambda_i=\frac1{\prod_{j\ne i}(p_i-p_j)},\qquad
+z_B=\prod_{i\in B}\lambda_i\prod_{i<j,\ i,j\in B}(p_i-p_j)^2,\qquad
+\delta w_B=s_B(p)z_B .
+$$
+
+For any pair $i,j$, both $\sum_{k\ne i,j}z_{ijk}$ and $\sum_{k\ne i,j}p_kz_{ijk}$ vanish. Indeed the leading coefficient in Lagrange interpolation gives $\sum_k\lambda_k f(p_k)=0$ for degree at most five. Use $(x-p_i)^2(x-p_j)^2$ and its product with $x$. Hence $\delta w$ is invisible at $p$ and at $u$, where the denominators are constant. Its pair sums vanish, so summing over partners and dividing by two also preserves each normalization. When coordinates coincide, all maximal minors of the stacked system including normalization still vanish by continuity. A small two-sided perturbation about the positive cover again yields distinct admissible models.
+
+**Controlled recovery.** Probe $p'=(1-t)p+t e_l$, $0<t<1$. For $l\notin\{i,j\}$ the blocks missing $l$ cancel. For $B=\{i,j,l\}$ this leaves
+
+$$
+z_B^*=\frac{w_B}{s_B(p)}
+=\frac{(1-t)s_B(p)+t}{t}
+\big[M_{ij}(p)-(1-t)M_{ij}(p')\big].
+$$
+
+Use two distinct axes. Subtract all recovered terms from the base table. Among the five remaining labels index a triple by its omitted pair. The residual table is $h=Az^*$ where $A$ is disjointness of pairs. A pair has three disjoint neighbours. Two distinct pairs have one common neighbour if they meet and none otherwise. Thus $A^2+A=2I+J$ for the all-ones matrix $J$ and $JA=3J$. Consequently $6z^*=3(Ah+h)-Jh$. Multiplication by the known masses recovers all weights. This proves identifiability with exact data. With noise, small $t$ magnifies errors. Report the smallest singular value on the normalization kernel and test an unused preparation.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/ObservedNoise.lean) verifies the five-label inverse after clearing denominators. [Exact arithmetic](https://github.com/gst-st/uhm/blob/main/website/research/operational-reconstruction/network/check_observed_noise.py) checks the determinant, indistinguishable positive covers and all 30 labelled Fano planes. For a different instrument measuring dephasing rates, see [Fano tomography](/docs/applied/coherence-cybernetics/fano-fingerprint).
+
 ## 11. $S_7$-Equivariance and Uniform Contraction [T] {#s7-эквивариантность}
 
 :::tip Theorem 11.1 ($S_7$-equivariance, T5) [T]

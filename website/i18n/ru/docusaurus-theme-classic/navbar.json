@@ -23,10 +23,6 @@
     "message": "Кибернетика",
     "description": "Navbar item with label Cybernetics"
   },
-  "item.label.Research": {
-    "message": "Исследования",
-    "description": "Navbar item with label Research"
-  },
   "item.label.Reference": {
     "message": "Справочник",
     "description": "Navbar item with label Reference"

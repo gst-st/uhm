@@ -135,6 +135,6 @@ A specified network and transfer protocol can yield a common distance for calibr
 | [Coherence matrix](/docs/core/dynamics/coherence-matrix) | State coordinates and quantities |
 | [Self-model φ](/docs/core/operators/phi-operator) | Numerical models, bounds and fixed points |
 | [Representation theorem](/docs/proofs/categorical/uniqueness-theorem) | Conditional rigidity and informational completeness |
-| [Measurement protocol](/docs/applied/research/measurement-protocol) | Calibration, interventions and observation limits |
+| [Measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol) | Calibration, interventions and observation limits |
 | [Interiority hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) | Functional criteria and interpretations |
 | [Status registry](/docs/reference/status-registry) | Theorem and hypothesis audit |

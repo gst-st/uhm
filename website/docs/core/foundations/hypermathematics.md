@@ -73,7 +73,7 @@ This single statement dissolves the mystique of the octonions' lawlessness: $\ma
 
 ## §4. Viability and the terminal mirror: where the 7 is born {#терминальное-зеркало}
 
-Here a viable stage means one whose chosen positive norm satisfies $N(xy)=N(x)N(y)$. This excludes zero divisors. Positivity of a norm alone says nothing about the product, as the direct-product counterexample in [T-244](/docs/applied/research/syndrome-calculus#отбор-знака) shows. The Cayley–Dickson construction continues beyond the last stage satisfying norm composition.
+Here a viable stage means one whose chosen positive norm satisfies $N(xy)=N(x)N(y)$. This excludes zero divisors. Positivity of a norm alone says nothing about the product, as the direct-product counterexample in [T-244](/docs/applied/coherence-cybernetics/syndrome-calculus#отбор-знака) shows. The Cayley–Dickson construction continues beyond the last stage satisfying norm composition.
 
 **Theorem (viability boundary; Hurwitz 1898) [T].** Composition holds at stages $k = 0,1,2,3$ ($\mathbb{R}, \mathbb{C}, \mathbb{H}, \mathbb{O}$) and at no further stage. The sedenions $\mathrm{CD}^4(\mathbb{R})$ contain zero divisors — machine witness: $(e_1 + e_{10})(e_4 - e_{15}) = 0$.
 
@@ -124,7 +124,7 @@ Programmer's gloss: the octonions are unmaintainable code in the default calling
 
 The dichotomy above says the volume twist is *sufficient* for division. The stronger question — is it *necessary*? does viability **force** the volume law? — turns out to have an exhaustive answer, and the proof method is itself a find: **on the terminal cube, viability is a linear condition.**
 
-**T-281 (a fixed monomial class).** Consider the unital real algebras $\mathbb R_F[(\mathbb Z/2)^3]$ with $e_a e_b=F(a,b)e_{a\oplus b}$ and sign-valued $F$. Impose $e_a^2=-1$ for each nonzero grade. This is a hypothesis on the diagonal signs. A classical syndrome readout does not imply it. [T-244](/docs/applied/research/syndrome-calculus#отбор-знака)
+**T-281 (a fixed monomial class).** Consider the unital real algebras $\mathbb R_F[(\mathbb Z/2)^3]$ with $e_a e_b=F(a,b)e_{a\oplus b}$ and sign-valued $F$. Impose $e_a^2=-1$ for each nonzero grade. This is a hypothesis on the diagonal signs. A classical syndrome readout does not imply it. [T-244](/docs/applied/coherence-cybernetics/syndrome-calculus#отбор-знака)
 
 1. **Anticommutation is forced by a 3-line lemma.** If an independent pair commutes, $e_a e_b = e_b e_a$, then $(e_a + e_b)(e_a - e_b) = e_a^2 - e_b^2 + e_b e_a - e_a e_b = 0$ — an explicit annihilating pair. No zero divisors ⟹ all independent pairs anticommute.
 2. **Simple zero divisors classify completely, and the condition is linear.** A 2-support product $(e_p + s\,e_q)(e_r + t\,e_s)$ can only vanish when $p \oplus q = r \oplus s$ (otherwise its four monomial indices are pairwise distinct), and within one XOR-class it vanishes for some signs $s,t$ **iff** the *rectangle rule* fails: $F(p,r)F(q,s)F(p,s)F(q,r) = +1$. So "no simple zero divisors" is a system of **84 linear equations over $\mathbb{F}_2$** in the bits of $F$.

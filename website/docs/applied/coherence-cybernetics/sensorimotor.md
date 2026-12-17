@@ -6,7 +6,7 @@ description: Typed observation, admissible control, and conditional information 
 
 # Sensorimotor Theory
 
-The controller receives readings and issues commands. State reconstruction is optional. The choice of observations, controls, loss and safety constraints is part of the model [D]. Their physical calibration requires independent checks. See [the mathematical kernel](/docs/reference/mathematical-kernel) and [identifiability protocol](/docs/applied/research/reconstruction-identifiability).
+The controller receives readings and issues commands. State reconstruction is optional. The choice of observations, controls, loss and safety constraints is part of the model [D]. Their physical calibration requires independent checks. See [the mathematical kernel](/docs/reference/mathematical-kernel) and [identifiability protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 ## Admissible environmental influence {#теорема-полнота-трёх-членов}
 
@@ -76,6 +76,18 @@ $$
 For nonempty finite $\mathcal U$, an optimum exists by enumeration. For nonempty compact $\mathcal U$ and continuous objective, it exists by the extreme-value theorem. Neither hypothesis establishes uniqueness, convexity, global polynomial-time optimisation, or viability of the selected action. A safety guarantee requires a feasible safe action and a verified invariant condition on the full trajectory under the specified disturbances.
 
 For the four-condition gate use $P>2/7$, $R\ge1/3$, $\Phi\ge1$, and the declared $D_{\rm diff}\ge2$. The selected seven-component stress panel is not equivalent to this gate. A minimax stress objective is a design loss [D].
+
+## Can a safe action sequence reach the target? {#reachability}
+
+**[T]** Fix a deterministic transition $F$, a safe set $S$ and a goal $G\subseteq S$. Put $W_0=G$ and
+
+$$
+W_{h+1}=W_h\cup\{x\in S:\exists a\in A(x),\ F(x,a)\in W_h\}.
+$$
+
+Induction on the horizon shows that $W_h$ consists exactly of states reaching $G$ safely in at most $h$ actions. A witness action reduces the least such horizon by one. For uncertain transitions with full state feedback, require a nonempty successor set contained in $W_h$ for the chosen action to guarantee success. With partial observation the choice must work across a whole information set. Minimizing the next stress score alone can fail even with perfect observations. A first action can lower stress and enter an absorbing state outside the goal, while another raises stress and reaches the goal on the following step.
+
+**[Pr]** The [trajectory simulator](https://github.com/gst-st/uhm/blob/main/architecture/prime_radiant.py) samples policies under selected dynamics. Fix the initial distribution, policy, safety constraint and horizon before independent validation runs. If none of $M$ independent identically distributed trials succeeds, the exact one-sided 95% upper confidence bound on that policy's success probability is $1-0.05^{1/M}$, about 2.47% for $M=120$, since the probability of zero successes is $(1-p)^M$. A successful path may have zero probability under the sampled policy. To certify impossibility on a finite model, test the recursion above.
 
 ## Motor scores with a fixed target {#теорема-моторный-стресс}
 

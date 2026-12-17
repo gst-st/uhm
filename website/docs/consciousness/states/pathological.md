@@ -56,7 +56,7 @@ The following are proposed feature associations **[H]**, not definitions of the 
 
 ### 2.1 Alexithymia {#алекситимия}
 
-**Candidate [H].** Test whether independently assessed difficulty identifying or verbalising emotions covaries with selected features such as $G_{AE}$ or $G_{LE}$. High phase Gap does not mathematically imply inability to notice, name or experience an emotion, and does not establish a two-channel clinical definition. Include amplitudes, task responses and uncertainty rather than assigning an illustrative patient a fabricated full profile. See [Gap-diagnostics](/docs/applied/research/gap-diagnostics).
+**Candidate [H].** Test whether independently assessed difficulty identifying or verbalising emotions covaries with selected features such as $G_{AE}$ or $G_{LE}$. High phase Gap does not mathematically imply inability to notice, name or experience an emotion, and does not establish a two-channel clinical definition. Include amplitudes, task responses and uncertainty rather than assigning an illustrative patient a fabricated full profile. See [Gap-diagnostics](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности).
 
 ### 2.2 Split neurosis (dissociation) {#невроз}
 
@@ -99,7 +99,7 @@ Clinical categories must be assigned independently of the candidate Gap features
 
 ## 5. Diagnostic protocol {#протокол}
 
-This is a research protocol **[Pr]**, not a diagnostic procedure validated for patients. The linked [measurement programme](/docs/applied/research/measurement-protocol) must supply an identifiable observation model.
+This is a research protocol **[Pr]**, not a diagnostic procedure validated for patients. The linked [measurement programme](/docs/applied/coherence-cybernetics/measurement-protocol) must supply an identifiable observation model.
 
 ### 5.1 Steps of pathological diagnosis
 
@@ -115,7 +115,7 @@ This is a research protocol **[Pr]**, not a diagnostic procedure validated for p
 
 The former criterion “diagnoses differ iff some Gap differs by $\delta$” assumed this identifiability without proving it. **Counterexample.** The family $\Gamma(t)=(1-t)I_7/7+tuu^\dagger$, $u=(1,\ldots,1)/\sqrt7$, has all 21 phase Gaps zero for every $t>0$, while $P=(1+6t^2)/7$ and $\Phi=6t^2$ vary. A target depending on these features is not identifiable from Gap alone. This is a statement about statistics, not a clinical classification of these matrices.
 
-With noisy observations, distinguishability concerns distributions $\mathbb P_A$ and $\mathbb P_B$, not a coordinate cutoff. For equal prior probabilities, the optimal single-observation binary error is $(1-\mathrm{TV}(\mathbb P_A,\mathbb P_B))/2$ **[T]**, where total variation uses the actual observation laws. Identical laws yield error $1/2$ regardless of assumed latent Gap differences. No universal $\delta=0.3$ ensures reliable differential diagnosis. See [Watrous, *The Theory of Quantum Information*, state discrimination](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf) and [reconstruction identifiability](/docs/applied/research/reconstruction-identifiability).
+With noisy observations, distinguishability concerns distributions $\mathbb P_A$ and $\mathbb P_B$, not a coordinate cutoff. For equal prior probabilities, the optimal single-observation binary error is $(1-\mathrm{TV}(\mathbb P_A,\mathbb P_B))/2$ **[T]**, where total variation uses the actual observation laws. Identical laws yield error $1/2$ regardless of assumed latent Gap differences. No universal $\delta=0.3$ ensures reliable differential diagnosis. See [Watrous, *The Theory of Quantum Information*, state discrimination](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf) and [reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 ## 6. Comorbidity as superposition of Gap-patterns {#коморбидность}
 
@@ -214,11 +214,11 @@ The [Gap phase diagram](/docs/core/dynamics/gap-phase-diagram) is a conditional 
 
 ## Connections
 
-- **Gap-diagnostics:** [Applied Gap-diagnostics](/docs/applied/research/gap-diagnostics) — protocol and candidate diagnostic feature patterns
+- **Gap-diagnostics:** [Applied Gap-diagnostics](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности) — protocol and candidate diagnostic feature patterns
 - **Gap-dynamics:** [Bifurcations of the Gap-landscape](/docs/core/dynamics/gap-dynamics#бифуркации) — conditional transition models
 - **Unconscious:** [Gap-structure of the unconscious](/docs/consciousness/states/unconscious) — phase-opacity profiles and access models
 - **Gap-characterisation of levels:** [Gap-signatures](/docs/consciousness/hierarchy/gap-characterization) — scoped Gap features and fibre non-identifiability
 - **Altered states:** [ASC](/docs/consciousness/states/altered-states) — typed matrix statistics and independent outcome protocols for ASC
 - **Viability:** [Viability measure](/docs/core/dynamics/viability) — purity cut $P_{\text{crit}} = 2/7$
-- **Measurement protocol:** [Measurement of Γ](/docs/applied/research/measurement-protocol) — prospective measurement programme
+- **Measurement protocol:** [Measurement of Γ](/docs/applied/coherence-cybernetics/measurement-protocol) — prospective measurement programme
 - **CC Theorems:** [Coherence Cybernetics](/docs/applied/coherence-cybernetics/theorems) — withdrawn T-90 [✗] clinical bridge; conditional coding and research designs

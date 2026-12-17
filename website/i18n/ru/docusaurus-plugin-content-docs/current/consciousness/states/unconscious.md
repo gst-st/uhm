@@ -119,4 +119,4 @@ L0 универсален внутри модели состояния и не �
 - [Типизированное ядро](/docs/reference/mathematical-kernel)
 - [Идентифицируемость Gap](/docs/consciousness/hierarchy/gap-characterization)
 - [Каноническая иерархия](/docs/consciousness/hierarchy/interiority-hierarchy)
-- [Модель реконструкции и тесты](/docs/applied/research/reconstruction-identifiability)
+- [Модель реконструкции и тесты](/docs/applied/coherence-cybernetics/reconstruction-identifiability)

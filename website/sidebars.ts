@@ -406,6 +406,17 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Measurement and inference',
+      items: [
+        'applied/coherence-cybernetics/measurement',
+        'applied/coherence-cybernetics/reconstruction-identifiability',
+        'applied/coherence-cybernetics/measurement-protocol',
+        'applied/coherence-cybernetics/fano-fingerprint',
+        'applied/coherence-cybernetics/syndrome-calculus',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Predictions & Programs',
       items: [
         'applied/coherence-cybernetics/predictions',
@@ -425,25 +436,11 @@ const sidebars: SidebarsConfig = {
       items: [
         'applied/coherence-cybernetics/applications',
         'applied/coherence-cybernetics/interdisciplinary',
-        'applied/coherence-cybernetics/measurement',
+        'applied/coherence-cybernetics/engineering-insights',
         'applied/coherence-cybernetics/exercises',
         'applied/coherence-cybernetics/implementation',
       ],
     },
-  ],
-
-  research: [
-    'applied/research/measurement-protocol',
-    'applied/research/engineering-insights',
-    'applied/research/poincare-perelman',
-    'applied/research/vanchurin-bridge',
-    'applied/research/gap-diagnostics',
-    'applied/research/syndrome-calculus',
-    'applied/research/fano-fingerprint',
-    'applied/research/experimental-protocol',
-    'applied/research/prime-radiant',
-    'applied/research/holarch',
-    'applied/research/domain-transfer',
   ],
 
   reference: [

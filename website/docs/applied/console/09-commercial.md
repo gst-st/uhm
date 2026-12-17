@@ -49,7 +49,7 @@ The motion is built on the honest onboarding funnel ([04 §9.1](/docs/applied/co
 
 Four layers, hardest to easiest to copy:
 
-1. **The foundation.** The derived, unique frame ([T-224](/docs/applied/research/syndrome-calculus#теорема-сигма)) — uncopyable without adopting UHM, which brings the whole corpus's constraints with it.
+1. **The foundation.** The derived, unique frame ([T-224](/docs/applied/coherence-cybernetics/syndrome-calculus#теорема-сигма)) — uncopyable without adopting UHM, which brings the whole corpus's constraints with it.
 2. **The validation flywheel.** Each user session is a data point ([07 §7](/docs/applied/console/roadmap-validation#данные)); confirmed predictions become marketing no competitor can match ("the only self-reading system with published validation").
 3. **Honesty-in-types.** Dishonesty is unrepresentable in the architecture ([06 §4](/docs/applied/console/architecture#честность)); a competitor bolting on disclaimers can regress, the Console structurally cannot.
 4. **The platform.** One kernel across consumer, org, AI, clinical — cross-subsidy and shared correctness that a single-market competitor cannot amortise.

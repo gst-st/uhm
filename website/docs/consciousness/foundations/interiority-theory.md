@@ -51,7 +51,7 @@ The product construction $\Gamma\mapsto\Gamma\otimes\sigma$ has the native margi
 :::
 
 :::warning Information completeness
-A partial trace generally loses correlations. Adding the native E-star context $\{\gamma_{Ej}:j\ne E\}$ and a history is a declared descriptor; it is not a proof of full reconstruction of the joint state or of phenomenal content. Any sufficiency claim needs the [observation-fibre criterion](/docs/applied/research/reconstruction-identifiability#fiber-theorem), a specified readout and its empirical interpretation.
+A partial trace generally loses correlations. Adding the native E-star context $\{\gamma_{Ej}:j\ne E\}$ and a history is a declared descriptor; it is not a proof of full reconstruction of the joint state or of phenomenal content. Any sufficiency claim needs the [observation-fibre criterion](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem), a specified readout and its empirical interpretation.
 :::
 
 ## Basic Equation

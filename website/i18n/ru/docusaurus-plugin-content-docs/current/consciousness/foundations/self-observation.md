@@ -243,4 +243,4 @@ $$
 
 Корректную математическую основу составляют HS-тождество, теорема канала с фиксированными параметрами, условное сжатие и оценки верности для одной и той же пары. Иерархия способности добавляет независимо проверяемые операциональные сертификаты; её феноменальная интерпретация остаётся отдельным мостиком.
 
-Связанные страницы: [типизированное ядро](/docs/reference/mathematical-kernel), [численная формализация φ](/docs/proofs/categorical/formalization-phi), [каноническая иерархия](/docs/consciousness/hierarchy/interiority-hierarchy), [башня глубины](/docs/consciousness/hierarchy/depth-tower), [идентифицируемость измерений](/docs/applied/research/reconstruction-identifiability).
+Связанные страницы: [типизированное ядро](/docs/reference/mathematical-kernel), [численная формализация φ](/docs/proofs/categorical/formalization-phi), [каноническая иерархия](/docs/consciousness/hierarchy/interiority-hierarchy), [башня глубины](/docs/consciousness/hierarchy/depth-tower), [идентифицируемость измерений](/docs/applied/coherence-cybernetics/reconstruction-identifiability).

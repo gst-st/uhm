@@ -441,7 +441,7 @@ export default function OntologyExplorer({matrixCell, setMatrixCell}: {
         {view === 'relations' && <><span className={styles.selectionMark}>{BASIS[selected]}</span><div><strong>{tr(role.name, locale)}</strong><p>{tr(role.meaning, locale)}. <span>{copy.semanticNote}</span></p></div></>}
         {view === 'matrix' && <><span className={styles.selectionMark}>{BASIS[row]}{BASIS[column]}</span><div><strong>{tr(cell.name, locale)}</strong><p>{tr(cell.meaning, locale)}.</p><code data-testid="ontology-entry">Γ{subscript(BASIS[row] + BASIS[column])} = {number(entry.re)} {entry.im < 0 ? '−' : '+'} {number(Math.abs(entry.im))}i</code>{strength === 0 && row !== column && <p>{copy.phaseZero}</p>}</div></>}
         {view === 'fano' && <div className={styles.fanoDescription}><div className={styles.lineSelector} role="group" aria-label={copy.line}>{FANO_LINES.map((triple, index) => <button type="button" key={index} aria-label={`${copy.line} ${triple.map((n) => BASIS[n - 1]).join(', ')}`} aria-pressed={line === index} onClick={() => setLine(index)} className={line === index ? styles.activeLine : undefined}>{index + 1}</button>)}</div><strong className={styles.product}>e<sub>{BASIS[a]}</sub> e<sub>{BASIS[b]}</sub> = e<sub>{BASIS[c]}</sub></strong><p><RichText text={copy.fanoNote} /></p></div>}
-        {view === 'readout' && <div><strong>{copy.readoutTitle}</strong><p>{copy.readoutNote} <Link to="/docs/applied/research/reconstruction-identifiability">{copy.readoutLink} →</Link></p></div>}
+        {view === 'readout' && <div><strong>{copy.readoutTitle}</strong><p>{copy.readoutNote} <Link to="/docs/applied/coherence-cybernetics/reconstruction-identifiability">{copy.readoutLink} →</Link></p></div>}
       </div>
 
       <div className={styles.controls}>

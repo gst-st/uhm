@@ -955,7 +955,7 @@ for step in range(5001):
 
 **Assignment:** Find published PCI data (e.g., Casali et al., 2013, or Casarotto et al., 2016).
 
-**(a)** Do not convert PCI into $P$ without an independent observation law (Problem 7.1). Take a dataset with raw TMS-EEG (e.g. R1.b of the [replication-ready specification](/docs/applied/research/measurement-protocol#replication-ready-tms-eeg)) and reconstruct $\widehat\Gamma$ with $\pi_{\mathrm{bio}}$ frozen on wakefulness sessions and no viability penalty ([SUB-1, SUB-2](/docs/applied/research/measurement-protocol#substitution-position)).
+**(a)** Do not convert PCI into $P$ without an independent observation law (Problem 7.1). Take a dataset with raw TMS-EEG (e.g. R1.b of the [replication-ready specification](/docs/applied/coherence-cybernetics/measurement-protocol#replication-ready-tms-eeg)) and reconstruct $\widehat\Gamma$ with $\pi_{\mathrm{bio}}$ frozen on wakefulness sessions and no viability penalty ([SUB-1, SUB-2](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)).
 
 **(b)** For each state (wakefulness, REM, deep sleep, anesthesia, vegetative state) compute the verdict $\mathrm{Cons}(\widehat\Gamma)$ and, independently, the PCI verdict $\mathrm{PCI}_{\max} > 0.31$.
 

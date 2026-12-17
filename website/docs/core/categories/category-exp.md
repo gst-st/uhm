@@ -42,7 +42,7 @@ A continuous $q:X_N\to Y$ induces a geometric morphism of open-cover sheaf topoi
 
 ## Status
 
-Ray geometry, sheaf construction and valid path categories are [T at supplied data]. The quality space, encoder, context and interpretation are [D/I/H]. Universal canonicity, a unique factor metric, automatic phenotype from $E$ occupancy, and unrestricted process functoriality are withdrawn [✗]. See [categorical formalism](/docs/proofs/categorical/categorical-formalism) and [measurement protocol](/docs/applied/research/measurement-protocol).
+Ray geometry, sheaf construction and valid path categories are [T at supplied data]. The quality space, encoder, context and interpretation are [D/I/H]. Universal canonicity, a unique factor metric, automatic phenotype from $E$ occupancy, and unrestricted process functoriality are withdrawn [✗]. See [categorical formalism](/docs/proofs/categorical/categorical-formalism) and [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol).
 
 ## Historical section addresses
 

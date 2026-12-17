@@ -645,7 +645,7 @@ graph TD
 - [Термодинамика Gap](/docs/core/dynamics/gap-thermodynamics) — $T_{\text{eff}}$, свободная энергия, ФДТ
 - [Иерархия интериорности](/docs/proofs/consciousness/interiority-hierarchy) — уровни L0–L4
 - [Жизнеспособность](/docs/core/dynamics/viability) — $P_{\text{crit}} = 2/7$
-- [Gap-диагностика](/docs/applied/research/gap-diagnostics) — прикладная методология
+- [Gap-диагностика](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности) — прикладная методология
 - [Приложения](./applications) — клинические и организационные приложения
 
 ---

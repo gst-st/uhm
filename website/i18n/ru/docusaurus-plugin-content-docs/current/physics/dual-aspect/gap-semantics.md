@@ -54,7 +54,7 @@ $$
 | Вещественная квадратура | $(\lvert i\rangle\pm\lvert j\rangle)/\sqrt2$ | $p_+-p_-=2\operatorname{Re}\gamma_{ij}$ |
 | Мнимая квадратура | $(\lvert i\rangle\mp i\lvert j\rangle)/\sqrt2$ | $p_+-p_-=2\operatorname{Im}\gamma_{ij}$ |
 
-Шесть независимых населённостей и 42 квадратуры определяют $\Gamma$ в выбранном представлении. Для каждого столбца данных нужно указать реальное приготовление, настройку прибора и числа наблюдавшихся исходов. Реконструкцию можно проверить предсказанием на новой настройке. Если у участника собирают отчёт, это дополнительная запись со своим протоколом опроса. Её связь с координатой матрицы требует отдельного проверяемого предсказания. [Модели наблюдения и идентифицируемость](/docs/applied/research/reconstruction-identifiability) · [Практика и отчёт](/docs/consciousness/empirical/practice-and-report)
+Шесть независимых населённостей и 42 квадратуры определяют $\Gamma$ в выбранном представлении. Для каждого столбца данных нужно указать реальное приготовление, настройку прибора и числа наблюдавшихся исходов. Реконструкцию можно проверить предсказанием на новой настройке. Если у участника собирают отчёт, это дополнительная запись со своим протоколом опроса. Её связь с координатой матрицы требует отдельного проверяемого предсказания. [Модели наблюдения и идентифицируемость](/docs/applied/coherence-cybernetics/reconstruction-identifiability) · [Практика и отчёт](/docs/consciousness/empirical/practice-and-report)
 
 ## Перекрёстные ссылки
 
@@ -64,4 +64,4 @@ $$
 - [G₂-структура](/docs/physics/gauge-symmetry/g2-structure)
 - [Правила отбора Фано](/docs/physics/gauge-symmetry/fano-selection-rules)
 - [Дзета-регуляризация](/docs/physics/dual-aspect/zeta-regularization)
-- [Gap-диагностика](/docs/applied/research/gap-diagnostics)
+- [Gap-диагностика](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности)

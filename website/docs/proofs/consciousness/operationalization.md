@@ -93,7 +93,7 @@ $$
 
 Thus a matrix real in the declared frame has zero entrywise phase Gap. This is the valid conditional theorem [T]; the quantity at a zero entry needs an explicit convention. A diagonal phase change alters these entry phases, so the statement is frame-dependent. Complex data are required for reconstructing signed phases in this representation, not a theorem of irreducible complex ontology.
 
-For real $H,\Gamma$, the Hamiltonian derivative is imaginary only when their commutator is nonzero. If $[H,\Gamma]=0$, it remains zero. Primitivity and $H\ne0$ do not force nontrivial stationary phases: a primitive unital generator has stationary $I/7$, a real diagonal state. The former stronger dynamical claim is withdrawn. Magnitudes or Gap alone do not determine signed phases; [explicit positive-state counterexamples](/docs/applied/research/reconstruction-identifiability#phase-counterexamples) remain indistinguishable by those observations.
+For real $H,\Gamma$, the Hamiltonian derivative is imaginary only when their commutator is nonzero. If $[H,\Gamma]=0$, it remains zero. Primitivity and $H\ne0$ do not force nontrivial stationary phases: a primitive unital generator has stationary $I/7$, a real diagonal state. The former stronger dynamical claim is withdrawn. Magnitudes or Gap alone do not determine signed phases; [explicit positive-state counterexamples](/docs/applied/coherence-cybernetics/reconstruction-identifiability#phase-counterexamples) remain indistinguishable by those observations.
 
 ## §6. T-133: conditional threshold transfer {#t-133}
 
@@ -159,7 +159,7 @@ Fix the frame, proxy variant, rate parameters and boundary conventions first. Th
 | $\sigma_O$ | $1-\kappa_0/\kappa_{\mathrm{bootstrap}}$ | Declared rate model/parameters, positive denominator and singular-boundary treatment |
 | $\sigma_U$ | $2/(1+\Phi)$ | State in fixed frame; range $[2/7,2]$ |
 
-From a fully known state and those extra declared inputs, these expressions can be evaluated; clamping a raw score defines a different function. This conditional evaluation statement [T] does not select the scores, prove continuity of rank or their empirical/clinical meaning. In particular, T-137's full-state formulas do not supply seven observed neural targets. A function is identified from data iff it is constant on the [observation fiber](/docs/applied/research/reconstruction-identifiability#fiber-theorem), with noise requiring a confidence range. $\kappa_0$ is not fixed by state data without the kinetic calibration. A real matrix may have nonzero E population or coherence magnitude, so complex arithmetic is not required for every one of these scalar evaluations.
+From a fully known state and those extra declared inputs, these expressions can be evaluated; clamping a raw score defines a different function. This conditional evaluation statement [T] does not select the scores, prove continuity of rank or their empirical/clinical meaning. In particular, T-137's full-state formulas do not supply seven observed neural targets. A function is identified from data iff it is constant on the [observation fiber](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem), with noise requiring a confidence range. $\kappa_0$ is not fixed by state data without the kinetic calibration. A real matrix may have nonzero E population or coherence magnitude, so complex arithmetic is not required for every one of these scalar evaluations.
 
 ## §11. T-138: product representation and correlation error {#t-138}
 
@@ -209,4 +209,4 @@ T-130/T-133 give conditional error transfer after a correctly typed state/channe
 | T-137 | Selected scores [D]; evaluation [T with full state and extra model inputs], observation identification separate |
 | T-138 | Product validity, purity and factorized storage [T]; coherence-only correlation bound withdrawn |
 
-Related: [operational closure](/docs/proofs/consciousness/operational-closure), [conscious window](/docs/proofs/consciousness/conscious-window), [reconstruction and identifiability](/docs/applied/research/reconstruction-identifiability).
+Related: [operational closure](/docs/proofs/consciousness/operational-closure), [conscious window](/docs/proofs/consciousness/conscious-window), [reconstruction and identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).

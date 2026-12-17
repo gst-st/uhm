@@ -62,7 +62,7 @@ $$
 
 This depends on more than $P$. The seven-component spectra $(1/2,1/2,0,\ldots,0)$ and $(2/3,1/6,1/6,0,\ldots,0)$ have the same $P=1/2$ but different Bures distances to $I/7$. Consequently a universal equivalence $P>2/7\iff d_B>d_B^{\mathrm{noise}}$ is not proved by the purity identity. A Bures noise threshold requires its own noise law and calibration, or a restriction to a specified spectral family. On the actual surface $P=2/7$, spectra $(a_\pm,b_\pm,b_\pm,b_\pm,0,0,0)$ with $a_\pm=(1\pm\sqrt{3/7})/4$, $b_\pm=(1-a_\pm)/3$ also give different Bures distances. Thus one constant Bures radial boundary cannot be identified with the entire critical purity surface.
 
-Bures is a particular monotone quantum metric; monotonicity does not uniquely select it. [Petz and Sudár, *Extending the Fisher metric to density matrices*](https://arxiv.org/abs/quant-ph/0102132) describe the operator-monotone family. This geometric choice does not identify a neural encoder; that requires the [observation-model analysis](/docs/applied/research/reconstruction-identifiability).
+Bures is a particular monotone quantum metric; monotonicity does not uniquely select it. [Petz and Sudár, *Extending the Fisher metric to density matrices*](https://arxiv.org/abs/quant-ph/0102132) describe the operator-monotone family. This geometric choice does not identify a neural encoder; that requires the [observation-model analysis](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 ### Temporal interpretation
 
@@ -194,10 +194,10 @@ Thresholds are model criteria [D]; their algebraic consequences are [T]; their i
 
 The exact implication $\Phi\geq1\Rightarrow P\geq2/7$ follows from $P=(1+\Phi)\sum_i\gamma_{ii}^2$ and $\sum_i\gamma_{ii}^2\geq1/7$. It is **one-way** and weak at the boundary. A diagonal state can have $P>2/7$ and $\Phi=0$. A product summary $C=\Phi R$ cannot replace the conjunction: the uniform state with $\Phi=3$ has $P=4/7$, $R=1/4$, $C=3/4$, but fails reflection. Large $C$ therefore does not certify $\mathrm{Cons}$.
 
-When reconstructing from data, use the [confidence-set and identification rules](/docs/applied/research/reconstruction-identifiability#uncertainty). A verdict is determined only if the predicate is constant over the compatible states and all declared extensions. A missing phase or differentiation observation must not be replaced by a preferred value to make the verdict pass.
+When reconstructing from data, use the [confidence-set and identification rules](/docs/applied/coherence-cybernetics/reconstruction-identifiability#uncertainty). A verdict is determined only if the predicate is constant over the compatible states and all declared extensions. A missing phase or differentiation observation must not be replaced by a preferred value to make the verdict pass.
 
 ## Octonionic norm {#октонионная-норма}
 
 The multiplicative norm of $\mathbb O$ is a statement about octonion vectors/products. Purity is the Hilbert–Schmidt norm squared of a matrix. Relating them requires an explicit representation map and proof of which norms/observables it preserves. An octonionic interpretation does not independently derive the structural-majority threshold or its biological meaning.
 
-**Related documents:** [mathematical kernel](/docs/reference/mathematical-kernel#thresholds), [purity theorem](/docs/proofs/dynamics/theorem-purity-critical), [coherence matrix](/docs/core/dynamics/coherence-matrix), [evolution](/docs/core/dynamics/evolution), [operator φ](/docs/core/operators/phi-operator), [reconstruction and identifiability](/docs/applied/research/reconstruction-identifiability).
+**Related documents:** [mathematical kernel](/docs/reference/mathematical-kernel#thresholds), [purity theorem](/docs/proofs/dynamics/theorem-purity-critical), [coherence matrix](/docs/core/dynamics/coherence-matrix), [evolution](/docs/core/dynamics/evolution), [operator φ](/docs/core/operators/phi-operator), [reconstruction and identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).

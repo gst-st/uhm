@@ -7,7 +7,7 @@ slug: /consciousness/empirical/overview
 
 # Эмпирическая программа: четыре задачи
 
-Программа разделяет доказательства внутри заданной матричной/категорной модели и наблюдения, связывающие модель с субстратом и сообщаемым опытом. Модель может быть математически точной и эмпирически неверно отождествлённой. [Типизированное ядро](/docs/reference/mathematical-kernel) и [условия идентифицируемости реконструкции](/docs/applied/research/reconstruction-identifiability) задают соответствующие границы.
+Программа разделяет доказательства внутри заданной матричной/категорной модели и наблюдения, связывающие модель с субстратом и сообщаемым опытом. Модель может быть математически точной и эмпирически неверно отождествлённой. [Типизированное ядро](/docs/reference/mathematical-kernel) и [условия идентифицируемости реконструкции](/docs/applied/coherence-cybernetics/reconstruction-identifiability) задают соответствующие границы.
 
 ## Исходная позиция {#starting-point}
 
@@ -59,8 +59,8 @@ slug: /consciousness/empirical/overview
 | [Двухаспектный монизм](/docs/consciousness/foundations/two-aspect-monism) | Интерпретативная позиция и границы категорных утверждений |
 | [Типизированное ядро](/docs/reference/mathematical-kernel) | Различение состояния/канала/сайта/рефлектора |
 | [Категорная формализация](/docs/proofs/categorical/categorical-formalism) | Условные математические конструкции |
-| [Идентифицируемость реконструкции](/docs/applied/research/reconstruction-identifiability) | Слои наблюдения и фазовые контрпримеры |
-| [Протокол измерения](/docs/applied/research/measurement-protocol) | Независимо калиброванная эмпирическая реконструкция |
+| [Идентифицируемость реконструкции](/docs/applied/coherence-cybernetics/reconstruction-identifiability) | Слои наблюдения и фазовые контрпримеры |
+| [Протокол измерения](/docs/applied/coherence-cybernetics/measurement-protocol) | Независимо калиброванная эмпирическая реконструкция |
 | [Каноническая иерархия](/docs/consciousness/hierarchy/interiority-hierarchy) | Определение четырёх ворот способности и сертификаты высших порядков |
 | [Предсказания КК](/docs/applied/coherence-cybernetics/predictions) | Исправленные статусы глубины и динамических предсказаний |
 

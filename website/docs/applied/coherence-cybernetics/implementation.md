@@ -6,7 +6,7 @@ description: State-preserving discretisation, reconstruction uncertainty, and ex
 
 # Computational Implementation
 
-A simulator implements a **specified dynamical model [D]**. It does not infer that model, reconstruct a physical state, or establish consciousness merely by producing a positive matrix. The [mathematical kernel](/docs/reference/mathematical-kernel), [evolution](/docs/core/dynamics/evolution), and [identifiability protocol](/docs/applied/research/reconstruction-identifiability) specify these separate obligations.
+A simulator implements a **specified dynamical model [D]**. It does not infer that model, reconstruct a physical state, or establish consciousness merely by producing a positive matrix. The [mathematical kernel](/docs/reference/mathematical-kernel), [evolution](/docs/core/dynamics/evolution), and [identifiability protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability) specify these separate obligations.
 
 ## State and configuration {#быстрый-старт}
 

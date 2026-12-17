@@ -135,6 +135,6 @@ AP, PH, QG и жизнеспособность — [заданные требо�
 | [Матрица когерентности](/docs/core/dynamics/coherence-matrix) | Координаты состояния и величины |
 | [Самомодель φ](/docs/core/operators/phi-operator) | Численные модели, оценки и неподвижные точки |
 | [Теорема представления](/docs/proofs/categorical/uniqueness-theorem) | Условная жёсткость и информационная полнота |
-| [Протокол измерения](/docs/applied/research/measurement-protocol) | Калибровка, вмешательства и пределы наблюдений |
+| [Протокол измерения](/docs/applied/coherence-cybernetics/measurement-protocol) | Калибровка, вмешательства и пределы наблюдений |
 | [Иерархия интериорности](/docs/consciousness/hierarchy/interiority-hierarchy) | Функциональные критерии и интерпретации |
 | [Реестр статусов](/docs/reference/status-registry) | Аудит теорем и гипотез |

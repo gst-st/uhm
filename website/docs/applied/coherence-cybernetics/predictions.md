@@ -197,7 +197,7 @@ For a declared 7-dimensional state space $\mathcal{D}(\mathbb{C}^7)$:
 **Uniqueness of the prediction.** IIT and GWT specify qualitative thresholds ($\Phi > 0$, ignition) without fixed dimensionless numerical bounds. CC fixes explicit numerical cuts on $\mathcal{D}(\mathbb{C}^7)$ so that an independently reconstructed state $\widehat{\Gamma}$ produces a sharp, testable binary verdict.
 
 **Experimental verification:**
-1. In subjects crossing consciousness transitions (anaesthesia, sleep), record EEG/HRV and TMS-EEG; reconstruct $\widehat\Gamma$ via a pre-registered $\pi_{\mathrm{bio}}$ frozen on independent calibration data with no viability penalty ([SUB-1, SUB-2](/docs/applied/research/measurement-protocol#substitution-position)).
+1. In subjects crossing consciousness transitions (anaesthesia, sleep), record EEG/HRV and TMS-EEG; reconstruct $\widehat\Gamma$ via a pre-registered $\pi_{\mathrm{bio}}$ frozen on independent calibration data with no viability penalty ([SUB-1, SUB-2](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)).
 2. Compute $\widehat P$ and the full four-gate verdict $\mathrm{Cons}(\widehat\Gamma)$ with uncertainty intervals; compute PCI (Perturbational Complexity Index) independently.
 3. **Hypothesis `[H]`:** The consciousness/unconsciousness transition aligns with $\widehat P$ crossing $2/7$, and $\mathrm{Cons}(\widehat\Gamma)$ agrees with $\mathrm{PCI}_{\max} > 0.31$ at Cohen's $\kappa \geq 0.8$ (P8.4).
 
@@ -531,7 +531,7 @@ $$
 
 **Falsification criteria:** Systematic non-PSD outputs, failure of test–retest reproducibility beyond tomography CI, or held-out clinical concordance $\kappa < 0.4$ falsifies the specific $\pi_{\mathrm{bio}}$ hypothesis (P8.4).
 
-**Source:** [$\pi_{\mathrm{bio}}$ protocol](/docs/applied/research/measurement-protocol#протокол-pi-bio) `[H]`
+**Source:** [$\pi_{\mathrm{bio}}$ protocol](/docs/applied/coherence-cybernetics/measurement-protocol#протокол-pi-bio) `[H]`
 
 **Interdisciplinary consequences `[H]`:**
 - *Clinical neuroscience:* provides a falsifiable, state-space test bed alongside PCI and behavioral coma scales.
@@ -585,7 +585,7 @@ A prediction earns scientific weight only with an explicit **decision rule**: wh
 
 | Pred | Protocol (observable → decision) | PASS | FAIL | Current status (2026) |
 |---|---|---|---|---|
-| **5–7** (thresholds) | Anaesthesia induction/emergence; estimate $\widehat P(t)$ via $\pi_{\mathrm{bio}}$ frozen on wakefulness, with no viability penalty ([SUB-1, SUB-2](/docs/applied/research/measurement-protocol#substitution-position)) — not via a PCI calibration; locate loss/recovery of consciousness (LOC/ROC) | LOC/ROC coincides with $\widehat P$ crossing $2/7$ within one anaesthetic time-constant, and $\mathrm{Cons}(\widehat\Gamma)$ agrees with $\mathrm{PCI}_{\max} > 0.31$ at $\kappa \geq 0.8$ | $\widehat P$ crosses $2/7$ with no behavioural transition, LOC/ROC occurs at $\widehat P$ far from $2/7$, or $\kappa < 0.4$ | UNTESTED — no $\pi_{\mathrm{bio}}$ session exists. The earlier "PARTIAL — clinical PCI threshold $0.31$ maps to $P_{\text{crit}}$" rested on a two-point line that put $2/7$ at $0.31$ by construction |
+| **5–7** (thresholds) | Anaesthesia induction/emergence; estimate $\widehat P(t)$ via $\pi_{\mathrm{bio}}$ frozen on wakefulness, with no viability penalty ([SUB-1, SUB-2](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)) — not via a PCI calibration; locate loss/recovery of consciousness (LOC/ROC) | LOC/ROC coincides with $\widehat P$ crossing $2/7$ within one anaesthetic time-constant, and $\mathrm{Cons}(\widehat\Gamma)$ agrees with $\mathrm{PCI}_{\max} > 0.31$ at $\kappa \geq 0.8$ | $\widehat P$ crosses $2/7$ with no behavioural transition, LOC/ROC occurs at $\widehat P$ far from $2/7$, or $\kappa < 0.4$ | UNTESTED — no $\pi_{\mathrm{bio}}$ session exists. The earlier "PARTIAL — clinical PCI threshold $0.31$ maps to $P_{\text{crit}}$" rested on a two-point line that put $2/7$ at $0.31$ by construction |
 | **1** (Conditional E-balance) | Within a declared restricted model class (fixed admissible inputs, gate, target, and dissipation), test whether stationary $P > 2/7$ satisfies the restricted purity-flux balance (`T-38a [✗]` withdrawn universally) | Measured flux satisfies the restricted balance inequality within CI | Violation of the restricted balance under verified model premises (externally supported low-$\mathrm{Coh}_E$ counterexamples are allowed) | UNTESTED (needs $\pi_{\mathrm{bio}}$ and controlled inputs) |
 | **2** ($\kappa \propto \mathrm{Coh}_E$) | Perturb interoceptive integration; measure recovery rate $\widehat\kappa$ against $\widehat{\mathrm{Coh}}_E$ across conditions | $\widehat\kappa$ monotone increasing in $\widehat{\mathrm{Coh}}_E$, slope $> 0$ at $p < 0.01$ | no dependence, or negative slope | UNTESTED |
 | **12** (depth diagnostics) | Freeze Fano channel and detector; measure held-out amplitude ratios, then independently test metamodel tasks | Ratios agree with $3^{-n}$ within declared uncertainty; task bridge passes independently | Channel-law discrepancy or failed held-out task association | Arithmetic ceiling is defined; cognitive bridge UNTESTED |

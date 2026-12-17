@@ -77,7 +77,7 @@ Full analysis of 42 theories of consciousness (including the 8 below) with histo
 
 ### 2.1 IIT (Tononi) {#iit}
 
-**Bridge `[I]`:** $\Phi_{\text{CC}} = P/d - 1$ (`[D]`) is a basis-dependent spectral ratio that plays an integration role qualitatively analogous to $\Phi_{\text{IIT}}$ in high-coherence regimes, though the two quantities are mathematically distinct (not an identity). PCI in the laboratory is not a proxy for $P$: $P$ is read from the reconstruction $\widehat\Gamma$ ([Measurement Methodology](./measurement#измерение-чистоты)), and PCI supplies an independent verdict compared with $\mathrm{Cons}(\widehat\Gamma)$ by Cohen's $\kappa$ ([P8.4](/docs/applied/research/measurement-protocol#substitution-position)).
+**Bridge `[I]`:** $\Phi_{\text{CC}} = P/d - 1$ (`[D]`) is a basis-dependent spectral ratio that plays an integration role qualitatively analogous to $\Phi_{\text{IIT}}$ in high-coherence regimes, though the two quantities are mathematically distinct (not an identity). PCI in the laboratory is not a proxy for $P$: $P$ is read from the reconstruction $\widehat\Gamma$ ([Measurement Methodology](./measurement#измерение-чистоты)), and PCI supplies an independent verdict compared with $\mathrm{Cons}(\widehat\Gamma)$ by Cohen's $\kappa$ ([P8.4](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)).
 
 | Aspect | IIT | CC |
 |---|---|---|

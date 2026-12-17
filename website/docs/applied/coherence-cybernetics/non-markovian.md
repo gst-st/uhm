@@ -513,7 +513,7 @@ Patients with "deep memory" (large $\tau_{\text{mem}}$) show **slow** Gap oscill
 
 ### 5.3 Connection to the Gap Transparency Map
 
-Non-Markovian dynamics modifies the [transparency map](/docs/applied/research/gap-diagnostics#карта-прозрачности): stationary Gap values depend on the memory kernel parameters.
+Non-Markovian dynamics modifies the [transparency map](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности): stationary Gap values depend on the memory kernel parameters.
 
 | Kernel parameter | Influence on Gap map | Diagnostic value |
 |-----------------|---------------------|-----------------|
@@ -524,7 +524,7 @@ Non-Markovian dynamics modifies the [transparency map](/docs/applied/research/ga
 
 ### 5.4 Non-Markovian Correction of Diagnostic Patterns
 
-Standard [diagnostic patterns](/docs/applied/research/gap-diagnostics#паттерны) (alexithymia, split neurosis, etc.) acquire temporal structure under non-Markovian treatment:
+Standard [diagnostic patterns](/docs/applied/coherence-cybernetics/engineering-insights#паттерны) (alexithymia, split neurosis, etc.) acquire temporal structure under non-Markovian treatment:
 
 | Pattern | Markovian dynamics | Non-Markovian dynamics |
 |---------|--------------------|------------------------|
@@ -711,7 +711,7 @@ We have studied Gap dynamics — bifurcations and memory. But how do we check al
 **Related Documents:**
 - [Gap Dynamics](/docs/core/dynamics/gap-dynamics) — non-Markovian effects, bifurcations, unified theorem
 - [Gap Phase Diagram](/docs/core/dynamics/gap-phase-diagram) — non-Markovian oscillations, FDT
-- [Gap Diagnostics](/docs/applied/research/gap-diagnostics) — transparency map, diagnostic patterns
+- [Gap Diagnostics](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности) — transparency map, diagnostic patterns
 - [Gap Landscape Bifurcations](./bifurcation) — pitchfork, saddle-node, Hopf, Whitney catastrophes
 - [Definitions](./definitions) — measures $P$, $\Phi$, $R$, $\mathrm{Coh}_E$
 - [Applications](./applications) — clinical and organisational applications

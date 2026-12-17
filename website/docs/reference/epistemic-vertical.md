@@ -54,7 +54,7 @@ The assertion that exactly two inputs remain and everything else is a theorem is
 
 Each result has one current status and an explicit source. A historical closure verdict is not a proof premise. Changed assumptions propagate to dependent pages in both locales. Status checks, site builds, and numerical witnesses verify their stated properties; they are not formal verification of the whole corpus.
 
-General audit promises are replaced by checkable obligations. The [status registry](/docs/reference/status-registry) records current results, and the [identifiability protocol](/docs/applied/research/reconstruction-identifiability) states when measurements can test them independently.
+General audit promises are replaced by checkable obligations. The [status registry](/docs/reference/status-registry) records current results, and the [identifiability protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability) states when measurements can test them independently.
 
 <a id="аудит-этаж-1"></a>
 <a id="аудит-этаж-2"></a>

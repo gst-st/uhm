@@ -37,7 +37,7 @@ For a supplied tensor product $\mathcal H_A\otimes\mathcal H_B$, $\rho_A=\operat
 
 $A,S,D,L,E,O,U$ name articulation, structure, dynamics, logic, interiority, ground and unity. In the cyclic octonion table used on the physics pages the numbering is $(A,S,D,L,E,U,O)=(1,2,3,4,5,6,7)$. A matrix displayed in another order requires the same permutation on rows, columns and observables.
 
-Write $d=\sum_i\gamma_{ii}^2$ and $q=\sum_{i\ne j}|\gamma_{ij}|^2$. Then $P=d+q$, $\Phi=q/d$ and $R=1/(7P)$ for the specified readouts. $D_{\rm diff}=\exp S(\rho_E)$ needs its own defined state $\rho_E$. $I_A,\ldots,I_U$ denote candidate experimental indices, such as mutual information or a thresholded Jacobian rank. Their correspondence with populations or coherences requires calibration. [Measurement protocol](../applied/research/measurement-protocol).
+Write $d=\sum_i\gamma_{ii}^2$ and $q=\sum_{i\ne j}|\gamma_{ij}|^2$. Then $P=d+q$, $\Phi=q/d$ and $R=1/(7P)$ for the specified readouts. $D_{\rm diff}=\exp S(\rho_E)$ needs its own defined state $\rho_E$. $I_A,\ldots,I_U$ denote candidate experimental indices, such as mutual information or a thresholded Jacobian rank. Their correspondence with populations or coherences requires calibration. [Measurement protocol](../applied/coherence-cybernetics/measurement-protocol).
 
 ## Geometry, incidence and fields {#топология-гротендика}
 

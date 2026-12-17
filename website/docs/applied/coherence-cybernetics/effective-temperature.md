@@ -102,7 +102,7 @@ A bifurcation or statistical transition needs a potential, dynamics, noise model
 
 A projection from internal states to observable behavior defines observational fibers. A Serre fibration additionally needs the homotopy-lifting property; a general observation map does not possess it automatically. A smooth connection and its curvature require specified smooth bundle data and a chosen horizontal distribution. Serre fibrations alone have no canonical differential curvature.
 
-No universal identity $\|R_H\|_{ij}\propto|\gamma_{ij}|\mathrm{Gap}(i,j)$ follows from these definitions. Phase-triangle holonomy, connection holonomy and Berry holonomy are different constructions and need a demonstrated bridge. Neither a temperature nor a nontrivial fiber proves phenomenal content. See [reconstruction fibers and phase information](/docs/applied/research/reconstruction-identifiability).
+No universal identity $\|R_H\|_{ij}\propto|\gamma_{ij}|\mathrm{Gap}(i,j)$ follows from these definitions. Phase-triangle holonomy, connection holonomy and Berry holonomy are different constructions and need a demonstrated bridge. Neither a temperature nor a nontrivial fiber proves phenomenal content. See [reconstruction fibers and phase information](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 ## 5. Fisher geometry requires an observation model {#метрика-фишера}
 
@@ -135,7 +135,7 @@ For scalar mobility $m$ and curvature $c$, $\chi(\omega)=m/(mc-i\omega)$ and $S_
 
 Preregister the observable, energy calibration, weak perturbation, time window, stationarity checks, detector noise, covariance estimation and uncertainty. Verify response linearity and test whether a common temperature fits the selected modes/frequencies. A frequency-dependent FDT ratio may be reported as an operational effective temperature [D/C], but thermodynamic meaning requires further equilibration conditions. See [Kubo](https://doi.org/10.1143/JPSJ.12.570) and the explicit nonequilibrium constructions of [Cugliandolo, Kurchan & Peliti](https://arxiv.org/abs/cond-mat/9611044).
 
-No EEG power, HRV, reported recovery time or learning rate alone measures this conjugate response/noise ratio. Unknown calibration and incomplete complex phases remain [identification problems](/docs/applied/research/reconstruction-identifiability#observation-model).
+No EEG power, HRV, reported recovery time or learning rate alone measures this conjugate response/noise ratio. Unknown calibration and incomplete complex phases remain [identification problems](/docs/applied/coherence-cybernetics/reconstruction-identifiability#observation-model).
 
 ## 7. Other uses of “temperature” {#связь-с-другими-температурами}
 
@@ -187,6 +187,6 @@ Publish the stochastic model, measured fluctuation and conjugate response, units
 ## Related documents
 
 - [State dynamics and rate models](/docs/core/dynamics/evolution)
-- [Observation and reconstruction](/docs/applied/research/reconstruction-identifiability)
+- [Observation and reconstruction](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 - [Gap thermodynamics](/docs/core/dynamics/gap-thermodynamics)
 - [Defined capability thresholds](/docs/reference/mathematical-kernel#thresholds)

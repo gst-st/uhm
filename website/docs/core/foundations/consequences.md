@@ -190,7 +190,7 @@ $$
 
 For an orthonormal basis this is the state’s Hilbert–Schmidt error. Population scores are affine in $x$; clamping and the full stress panel are generally nonlinear. A full-dimensional local smooth chart needs at least 48 output coordinates, but dimension alone guarantees neither injectivity, learnability nor $R^2>0.9$. Cholesky reconstruction is nonlinear and does not prove linear-probe accuracy. The former universal $O(D^2)$ sample guarantee is withdrawn [✗].
 
-Check the observation law, smallest singular value and error on independent data; the [identifiability protocol](/docs/applied/research/reconstruction-identifiability) specifies that test.
+Check the observation law, smallest singular value and error on independent data; the [identifiability protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability) specifies that test.
 
 ---
 

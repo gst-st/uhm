@@ -1,0 +1,15 @@
+{
+  "domain-transfer": "applied/coherence-cybernetics/applications#transfer",
+  "engineering-insights": "applied/coherence-cybernetics/engineering-insights",
+  "experimental-protocol": "applied/coherence-cybernetics/measurement-protocol#confirmatory",
+  "fano-fingerprint": "applied/coherence-cybernetics/fano-fingerprint",
+  "gap-diagnostics": "applied/coherence-cybernetics/engineering-insights#карта-прозрачности",
+  "holarch": "applied/coherence-cybernetics/engineering-insights#глубина",
+  "measurement-protocol": "applied/coherence-cybernetics/measurement-protocol",
+  "phenomenology-map": "consciousness/empirical/calibration#карта",
+  "poincare-perelman": "proofs/dynamics/theorem-purity-critical#rank",
+  "prime-radiant": "applied/coherence-cybernetics/sensorimotor#reachability",
+  "reconstruction-identifiability": "applied/coherence-cybernetics/reconstruction-identifiability",
+  "syndrome-calculus": "applied/coherence-cybernetics/syndrome-calculus",
+  "vanchurin-bridge": "proofs/gap/fano-channel#observed-noise"
+}

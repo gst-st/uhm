@@ -7,7 +7,7 @@ slug: /consciousness/empirical/overview
 
 # The Empirical Programme: Four Tasks
 
-The programme separates proofs within the declared matrix/category model from observations linking that model to a substrate and to reported experience. A model can be mathematically exact and empirically misidentified. The [typed kernel](/docs/reference/mathematical-kernel) and [reconstruction-identifiability conditions](/docs/applied/research/reconstruction-identifiability) define the relevant boundaries.
+The programme separates proofs within the declared matrix/category model from observations linking that model to a substrate and to reported experience. A model can be mathematically exact and empirically misidentified. The [typed kernel](/docs/reference/mathematical-kernel) and [reconstruction-identifiability conditions](/docs/applied/coherence-cybernetics/reconstruction-identifiability) define the relevant boundaries.
 
 ## Starting point {#starting-point}
 
@@ -59,8 +59,8 @@ Protocols proposed here have status **[Pr/H]** unless an explicit mathematical t
 | [Two-aspect monism](/docs/consciousness/foundations/two-aspect-monism) | Interpretive stance and limits of categorical claims |
 | [Typed kernel](/docs/reference/mathematical-kernel) | State/channel/site/reflector distinctions |
 | [Categorical formalism](/docs/proofs/categorical/categorical-formalism) | Conditional mathematical constructions |
-| [Reconstruction identifiability](/docs/applied/research/reconstruction-identifiability) | Observation fibres and phase counterexamples |
-| [Measurement protocol](/docs/applied/research/measurement-protocol) | Independently calibrated empirical reconstruction |
+| [Reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) | Observation fibres and phase counterexamples |
+| [Measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol) | Independently calibrated empirical reconstruction |
 | [Canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) | Four-gate capability definition and higher-order certificates |
 | [CC predictions](/docs/applied/coherence-cybernetics/predictions) | Corrected status of depth and dynamical predictions |
 

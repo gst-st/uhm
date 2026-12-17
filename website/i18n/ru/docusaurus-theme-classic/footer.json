@@ -109,7 +109,7 @@
   },
   "link.item.label.Measurement Protocol": {
     "message": "Протокол измерения Γ",
-    "description": "The label of footer link with label=Measurement Protocol linking to /docs/applied/research/measurement-protocol"
+    "description": "The label of footer link with label=Measurement Protocol linking to /docs/applied/coherence-cybernetics/measurement-protocol"
   },
   "link.item.label.Falsifiability": {
     "message": "Фальсифицируемость",

@@ -387,7 +387,7 @@ To prevent circularity, any valid test MUST enforce:
 ### Stage 1: Pre-Registered Data Acquisition and Frozen Mapping
 
 1. Record multi-channel neural data (e.g., high-density EEG/MEG, $\ge 64$ channels, with preregistered artifact rejection, filter bands, and window lengths).
-2. Apply the **pre-registered, frozen** channel-to-axis readout mapping to obtain 7 complex analytic signals (or state estimates under a declared [reconstruction protocol](/docs/applied/research/reconstruction-identifiability)).
+2. Apply the **pre-registered, frozen** channel-to-axis readout mapping to obtain 7 complex analytic signals (or state estimates under a declared [reconstruction protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability)).
 3. Estimate the 21 pairwise complex coherences $\gamma_{ij}(t)$, verify density-matrix positivity ($\Gamma \succeq 0$, $\mathrm{Tr}\,\Gamma = 1$), and report estimation uncertainty.
 
 ### Stage 2: Empirical Covariance and Decay-Rate Estimation

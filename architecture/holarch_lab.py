@@ -9,8 +9,9 @@ Panel HL01–HL24. Honesty classes (as in HomoHoloGraph):
   CONS     — numerical consonance with an external published number ([И] reading:
              structural rhyme, stated precisely, never an identity claim).
 
-Everything the spec doc (website/docs/applied/research/holarch.md) quotes as a number
-is computed here. Run:  python3 architecture/holarch_lab.py
+The assumptions behind feedback and independent checks are discussed in
+website/docs/applied/coherence-cybernetics/engineering-insights.md.
+Run: python3 architecture/holarch_lab.py
 """
 
 from __future__ import annotations

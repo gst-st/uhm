@@ -101,7 +101,7 @@ The former universal FV uniqueness theorem is **withdrawn [✗]**. Identity and 
 
 A trace-one Hermitian $7\times7$ matrix has 48 real affine parameters: six independent populations and 21 complex off-diagonal entries. A list of seven populations and 21 magnitudes has 27 independent real entries and is not the full state. Oriented triangle holonomies can retain some phase information; they and absolute pairwise phase gaps are different statistics. Their invariance depends on the declared gauge/frame.
 
-T-213 does not prove that a channel output is a representable sheaf, nor that every state has a 138-bit description. Minimal Kraus number is the Choi rank of a specified linear channel **[T]**, not the algorithmic description length of its continuous coefficients. See [corrected T-213](/docs/proofs/categorical/fundamental-closures#t-213) and [reconstruction counterexamples](/docs/applied/research/reconstruction-identifiability#phase-counterexamples).
+T-213 does not prove that a channel output is a representable sheaf, nor that every state has a 138-bit description. Minimal Kraus number is the Choi rank of a specified linear channel **[T]**, not the algorithmic description length of its continuous coefficients. See [corrected T-213](/docs/proofs/categorical/fundamental-closures#t-213) and [reconstruction counterexamples](/docs/applied/coherence-cybernetics/reconstruction-identifiability#phase-counterexamples).
 
 ## Relational representation {#реляционная-идентичность}
 
@@ -160,4 +160,4 @@ A process may preserve a selected invariant or operational identity while its mi
 
 The proposal gives a mathematical vocabulary and a research programme, with exact identities at declared hypotheses. Clinical, taxonomic, meditative and moral assignments need independent empirical/ethical premises. A static scalar is not a diagnosis; iteration fidelity is not reflective depth; the phase profile is not a full state. The two-aspect identity remains **[I]**, and the empirical bridges are testable **[Pr/H]** where observations and independent targets are supplied.
 
-Related: [typed kernel](/docs/reference/mathematical-kernel), [self-observation](./self-observation), [interiority theory](./interiority-theory), [canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy), [empirical programme](/docs/consciousness/empirical/overview), [reconstruction identifiability](/docs/applied/research/reconstruction-identifiability).
+Related: [typed kernel](/docs/reference/mathematical-kernel), [self-observation](./self-observation), [interiority theory](./interiority-theory), [canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy), [empirical programme](/docs/consciousness/empirical/overview), [reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).

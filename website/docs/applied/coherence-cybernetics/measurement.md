@@ -164,7 +164,7 @@ Whether longitudinal changes in reconstructed $\widehat{P}(t)$ and the four-gate
 
 T-92 `[D]` specifies a diagnostic panel, not a unique tensor derived from the axioms. The population score $s_k = 1 - 7\gamma_{kk}$ lies in $[-6, 1]$; its clamped version $\sigma_k = \max(0, s_k)$ lies in $[0, 1]$. The **unclamped** scores always sum to zero ($\sum_{k=1}^7 s_k = 7 - 7\sum_{k=1}^7 \gamma_{kk} = 0$). A full panel may contain selected functions of $R$, $\Phi$, the regeneration rate, and an independently specified extended readout $D_{\mathrm{diff}}$.
 
-Populations and their deficits do not reconstruct complex coherences: diagonal measurement supplies at most six independent parameters out of 48. Equivalence of the panel to the full window is unproved (`CC-8 [D]`). Test the four separate margins over a reconstruction uncertainty set; see [identifiability](/docs/applied/research/reconstruction-identifiability).
+Populations and their deficits do not reconstruct complex coherences: diagonal measurement supplies at most six independent parameters out of 48. Equivalence of the panel to the full window is unproved (`CC-8 [D]`). Test the four separate margins over a reconstruction uncertainty set; see [identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 ### 3.2 Seven-Dimensional Audit Protocol `[I/H]`
 
@@ -358,7 +358,7 @@ A line through $(0,1/7)$ and $(c,2/7)$ returns $P=2/7$ at $\mathrm{PCI}=c$ for a
 
 The nearness of $\mathrm{PCI}^* = 0.31$ to $2/7 \approx 0.286$ is a coincidence of two unrelated scales: PCI is a normalised Lempel–Ziv complexity of a binarised response to TMS, $P$ is a function of $\Gamma$.
 
-**What replaces it — a concordance of verdicts** (P8.4 and pre-registration SUB-1 … SUB-6 of the [measurement protocol](/docs/applied/research/measurement-protocol#substitution-position)):
+**What replaces it — a concordance of verdicts** (P8.4 and pre-registration SUB-1 … SUB-6 of the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)):
 1. Freeze the reconstruction $\pi_\theta$ on wakefulness sessions only; no viability penalty in the estimator ($\lambda_2 = 0$).
 2. On held-out sessions compute the UHM verdict $\mathrm{Cons}(\widehat\Gamma)$ and the PCI verdict $\mathrm{PCI}_{\max} > 0.31$ independently.
 3. Report Cohen's $\kappa = (p_o - p_e)/(1 - p_e)$, where $p_o$ is the observed agreement and $p_e$ the agreement expected from the two marginal rates. $\kappa \geq 0.8$ corroborates, $\kappa < 0.4$ falsifies.
@@ -523,7 +523,7 @@ In the next chapter we will show how the language of CC unites *different discip
 ---
 
 **Related Documents:**
-- [Measurement Protocol](/docs/applied/research/measurement-protocol)
+- [Measurement Protocol](/docs/applied/coherence-cybernetics/measurement-protocol)
 - [Unique CC Predictions](/docs/applied/coherence-cybernetics/predictions)
 - [Comparison with Alternative Theories](/docs/applied/coherence-cybernetics/comparison)
 - [Interdisciplinary Bridge](/docs/applied/coherence-cybernetics/interdisciplinary)

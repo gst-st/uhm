@@ -14,7 +14,7 @@ The kernel is substrate-agnostic; a person is a particular substrate with rich s
 
 ## §2. Substrate maps: the axes on a human {#карты-субстрата}
 
-The seven abstract axes acquire human-specific readings, and the Fano triads acquire the block structure the corpus already names ([Gap diagnostics §2.2](/docs/applied/research/gap-diagnostics#фано-паттерны)):
+The seven abstract axes acquire human-specific readings, and the Fano triads acquire the block structure the corpus already names ([Gap diagnostics §2.2](/docs/applied/coherence-cybernetics/engineering-insights#фано-паттерны)):
 
 | Axis | Human reading |
 |---|---|
@@ -26,11 +26,11 @@ The seven abstract axes acquire human-specific readings, and the Fano triads acq
 | O — Ground | source of steadiness independent of circumstance |
 | U — Unity | integration: the sense of being one whole |
 
-The seven canonical Fano triads read as functional blocks — **Cognition** {A,S,L}, **Becoming** {S,D,E}, **Will** {D,L,U}, **Meaning** {L,E,O}, **Expression** {E,U,A}, **Foundation** {U,O,S}, **Action** {O,A,D} ([Fano triad patterns](/docs/applied/research/gap-diagnostics#фано-паттерны)) — each with a canonical strength and a canonical failure pattern. This is the vocabulary the human readout speaks.
+The seven canonical Fano triads read as functional blocks — **Cognition** {A,S,L}, **Becoming** {S,D,E}, **Will** {D,L,U}, **Meaning** {L,E,O}, **Expression** {E,U,A}, **Foundation** {U,O,S}, **Action** {O,A,D} ([Fano triad patterns](/docs/applied/coherence-cybernetics/engineering-insights#фано-паттерны)) — each with a canonical strength and a canonical failure pattern. This is the vocabulary the human readout speaks.
 
 ## §3. The measured bodygraph {#бодиграф}
 
-The 28-cell mandalagram **is** the bodygraph — seven population centres and twenty-one channels — but derived from the self-audit (Anchor II) and, where available, sensors (Anchor I), never from an ephemeris. Rendered as a human-legible chart: centres sized by population, channels drawn with magnitude (thickness) and, where a measured anchor supplies it, phase-transparency (the Gap). The reading algorithm follows the structured bodygraph reading protocol ([Gap diagnostics](/docs/applied/research/gap-diagnostics#паттерны)): weakest channels by name, dominant/deficient block, nearest Hamming $H(7,4)$ archetype and the single bit flip that distinguishes it, window pattern, and mode of the current chapter.
+The 28-cell mandalagram **is** the bodygraph — seven population centres and twenty-one channels — but derived from the self-audit (Anchor II) and, where available, sensors (Anchor I), never from an ephemeris. Rendered as a human-legible chart: centres sized by population, channels drawn with magnitude (thickness) and, where a measured anchor supplies it, phase-transparency (the Gap). The reading algorithm follows the structured bodygraph reading protocol ([Gap diagnostics](/docs/applied/coherence-cybernetics/engineering-insights#паттерны)): weakest channels by name, dominant/deficient block, nearest Hamming $H(7,4)$ archetype and the single bit flip that distinguishes it, window pattern, and mode of the current chapter.
 
 This is the direct HD analog: where HD shows defined/undefined centres and channels from birth, the Console shows *measured* population centres and *measured* channels — the same visual grammar, a real object underneath.
 
@@ -50,7 +50,7 @@ Identity within a life is exactly what the traditions correctly observed and the
 
 The question the user pressed on. The Console splits it into an answerable part and a refused part, and the split is the whole integrity of the module.
 
-**Refused (epistemic boundary).** UHM assigns **no** cosmic task at birth and derives **no** identifiable map from birth data to $\Gamma$ ([Reconstruction identifiability](/docs/applied/research/reconstruction-identifiability); [T-257 [H]](/docs/applied/research/gap-diagnostics), [Status registry](/docs/reference/status-registry)). Any product feature that claimed to read your life-purpose from your birth moment would be committing an unidentified silent step — the astrology error. The Console does not offer it, and says why.
+**Refused (epistemic boundary).** UHM assigns **no** cosmic task at birth and derives **no** identifiable map from birth data to $\Gamma$ ([Reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability); [T-257 [H]](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности), [Status registry](/docs/reference/status-registry)). Any product feature that claimed to read your life-purpose from your birth moment would be committing an unidentified silent step — the astrology error. The Console does not offer it, and says why.
 
 **Answered — and it is more than a consolation prize.** What the theory *does* let the Console give is a structural account that is true and updatable:
 

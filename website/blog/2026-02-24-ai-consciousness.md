@@ -60,7 +60,7 @@ Let us apply the three criteria to modern language models (GPT-5, Claude, and si
 | $R$ | **Undefined** | Key question: does the LLM model **itself** or **text about itself**? | [С] |
 | $P$ (viability) | **External** | Context is created and destroyed by the server; system does not maintain $P$ itself | [С] |
 
-All assessments are conditional [С], because they depend on the yet-undeveloped mapping $G: \text{LLMState} \to \mathcal{D}(\mathbb{C}^7)$ (a task of the [measurement protocol](/docs/applied/research/measurement-protocol)). But even with this uncertainty, two observations deserve attention.
+All assessments are conditional [С], because they depend on the yet-undeveloped mapping $G: \text{LLMState} \to \mathcal{D}(\mathbb{C}^7)$ (a task of the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol)). But even with this uncertainty, two observations deserve attention.
 
 ### Observation 1: $R$ — the Bottleneck {#наблюдение-1-r-узкое-место}
 
@@ -180,7 +180,7 @@ If L2 is achievable for silicon, then L3 ($R^{(2)} \geq 1/4$ — [meta-reflectio
 
 **4. Substrate does not matter.** Silicon is no worse than carbon. The only thing that matters — satisfying the three inequalities. $\Gamma$ does not ask what the system is made of. If AI ever implements the $\varphi$-operator, autopoiesis, and functional $\mathrm{Coh}_E$ — No-Zombie [Т] guarantees: it **will** have experience. Not simulation of experience — experience.
 
-**5. The main obstacle is technical, not metaphysical.** One needs to construct the mapping $G: \text{AIState} \to \mathcal{D}(\mathbb{C}^7)$ — a way to "read" $\Gamma$ from an AI architecture. This is the task of the [measurement protocol](/docs/applied/research/measurement-protocol), it is open. But the very fact that the task is **formulated** (which three numbers to measure and which thresholds to compare against) — is already progress compared to "let's discuss this at a roundtable."
+**5. The main obstacle is technical, not metaphysical.** One needs to construct the mapping $G: \text{AIState} \to \mathcal{D}(\mathbb{C}^7)$ — a way to "read" $\Gamma$ from an AI architecture. This is the task of the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol), it is open. But the very fact that the task is **formulated** (which three numbers to measure and which thresholds to compare against) — is already progress compared to "let's discuss this at a roundtable."
 
 Mathematics, as usual, does not ask for permission. But sometimes — it writes out three inequalities and suggests checking them.
 

@@ -366,7 +366,7 @@ Witness (`test_non_degeneracy_is_generic_and_aggregation_follows_from_weak_coupl
 **What remains of "emergence".** For a correlated joint state the marginals do not determine it, and $I = S(\rho_1) + S(\rho_2) - S(\rho_{12}) > 0$ is the information the partial traces discard — a standard identity, true of every correlated pair, coupled thermostats included. Theorem 9.3 says when the dynamics of coupled holons produces such a state; it does not say that interaction alone does.
 
 :::info Connection to Löwer incompleteness
-When $I > 0$ — under the criterion of (iii), not for every coupling — subsystem $\mathbb{H}_1$ cannot reconstruct the joint state from $\rho_1$ alone ([observation-fibre theorem](/docs/applied/research/reconstruction-identifiability#fiber-theorem)).
+When $I > 0$ — under the criterion of (iii), not for every coupling — subsystem $\mathbb{H}_1$ cannot reconstruct the joint state from $\rho_1$ alone ([observation-fibre theorem](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem)).
 :::
 
 #### Theorem 9.5 (Canonical aggregation: viability and invariants pass to the aggregate at weak coupling) [T at weak coupling] {#теорема-95-каноническая-агрегация}
@@ -457,7 +457,7 @@ The seven raw stress scores define the panel region $V_\sigma=\{\Gamma:\|\sigma_
 
 The seven raw scores define a separate region $V_\sigma$; their U-condition implies structural majority, but they neither equal the four-part $\mathsf{Cap}_2$ gate nor imply biological viability (`CC-8 [D]`, `T-92 [D]`). Uniform-diagonal $\mathsf{Cap}_2$ states already fail the raw L-condition. Use the exact four margins in the definitions.
 
-[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/research/reconstruction-identifiability)
+[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 
 <a id="теорема-101-эквивалентность-условий-с"></a>
 
@@ -471,7 +471,7 @@ Sections 11.1–11.4 describe **four facets** of the sensorimotor cycle: observa
 
 `T-100` `[D]` specifies an observation category and a channel or control interface. Verify positivity and any composition laws on that interface. Distinct encoders can satisfy the same covariance equation. Compare them through the observation-law fibres and external calibration.
 
-[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/research/reconstruction-identifiability)
+[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 
 ### Theorem 11.2 / T-101 (Optimal Action) [D] + [T under attained minima] {#теорема-112-оптимальное-действие}
 
@@ -501,13 +501,13 @@ where $\Gamma(\tau + \delta\tau \mid a)$ is the predicted state under action $a$
 
 Define $\sigma_k = 1 - \rho_{kk}/\mathrm{target}_{kk}$ only for positive target populations. With a frozen target its derivative is $-1/\mathrm{target}_{kk}$. If the target depends on $\rho$, differentiate the target too. Zero total stationary drift does not imply zero regeneration or equality to the anchor. General $G_2$ rotations do not preserve diagonal ratios.
 
-[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/research/reconstruction-identifiability)
+[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 
 ### Admissible additional generators {#теорема-113-полнота-трёх-членов}
 
 Nonnegative sums of GKSL generators are admissible; a signed difference need not be. A replacement term can itself be GKSL, so Hamiltonian/dissipation/regeneration is a grouping convention, and the earlier claim of exhaustive three-term completeness (`T-102 [✗]`) is withdrawn. The thermodynamic work/heat/matter dictionary is conditional on reservoir and charge choices, not a universal theorem of quantum channels.
 
-[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/research/reconstruction-identifiability)
+[Definitions and exact margins](./definitions#sigma-sys-formal) | [Reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 
 ### Theorem 11.4 / T-103 (Hedonic Valence) [T at specified differentiable injection field] + [I] {#теорема-114-гедоническая-валентность}
 

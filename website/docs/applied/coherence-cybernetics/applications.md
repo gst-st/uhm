@@ -249,6 +249,12 @@ Two more measured chapters close the hygiene of a mind:
 
 ---
 
+## When does a pattern transfer to another domain? {#transfer}
+
+**[T]** Label seven measured variables by the nonzero vectors in $\mathbb F_2^3$. Each unordered pair $i,j$ has the unique third label $i+j$. The 35 triples split into seven lines and 28 bases. These are the two orbits under invertible linear changes of labels, since a basis determines such a change and a pair extends to a basis. Summing all equally weighted line adjacencies gives $J-I$ because every pair occurs once. This particular statistic cannot tell which labelling was used. In a model where a line represents one shared resource, rerouting through its third point still uses the failed resource.
+
+**[Pr]** Fix the dictionary on a training set. On independent units measure the change in response of $i,j$ when perturbing a third variable. Compare the designated third point with the other four candidates under matched perturbations and compare with alternative labellings. Predefine the statistic and the exchangeability assumptions for the null model. If multiple dictionaries were searched, repeat that search inside each null replicate. A reproducible excess over the controls supports the proposed correspondence for that intervention. Predictive value in another domain requires fresh calibration. See [identification from recorded outcomes](/docs/proofs/gap/fano-channel#two-inputs).
+
 ## For Cognitive Scientists {#для-когнитивистов}
 
 ### Comparative Theory Mapping [I]/[H]
@@ -264,7 +270,7 @@ CC proposes a comparative mapping (`[I]`/`[H]`) relating constructs from existin
 
 ### Experimental Protocols [Pr]
 
-**Reference:** [Protocol for measuring Γ](/docs/applied/research/measurement-protocol)
+**Reference:** [Protocol for measuring Γ](/docs/applied/coherence-cybernetics/measurement-protocol)
 
 **Candidate paradigms (`[Pr]`):**
 

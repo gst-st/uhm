@@ -110,7 +110,7 @@ $\pi_2(G_2/T^2)=\mathbb Z^2$ относится к картам простран
 
 Компактность допустимого множества и непрерывность потерь гарантируют существование минимума; единственность и глобальная безопасность требуют дополнительных условий. Прикладные рекомендации остаются программой проверки [Г/Пр].
 
-См. [жизнеспособность](/docs/core/dynamics/viability), [эволюцию](/docs/core/dynamics/evolution), [идентифицируемость](/docs/applied/research/reconstruction-identifiability) и [сохраняющую плотность реализацию](./implementation).
+См. [жизнеспособность](/docs/core/dynamics/viability), [эволюцию](/docs/core/dynamics/evolution), [идентифицируемость](/docs/applied/coherence-cybernetics/reconstruction-identifiability) и [сохраняющую плотность реализацию](./implementation).
 
 <a id="гомеостаз-как-системы-сохраняют-себя"></a>
 <a id="гомеостатический-режим"></a>

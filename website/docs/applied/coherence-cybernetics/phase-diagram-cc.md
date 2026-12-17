@@ -293,7 +293,7 @@ Assigning descriptive matrix regimes to neurological or psychiatric states is an
 
 Within Regime I, states may differ in the rank of the antisymmetric imaginary part $\mathrm{Im}\,\Gamma \in \mathfrak{so}(7)$ (which has even rank $0, 2, 4,$ or $6$ — see [Gap Regimes §8](/docs/core/dynamics/gap-phase-diagram#голдстоуновские-моды)), as well as in the exact four margins $(P - 2/7,\, 3/7 - P,\, \Phi - 1,\, D_{\mathrm{diff}} - 2)$. However:
 - Matrix rank alone does **not** determine psychological states ("flow", "meditation") or Glasgow Coma Scale scores.
-- Any clinical staging requires independent gold-standard clinical labels, longitudinal measurements, identifiable state reconstruction ([Reconstruction & Identifiability](/docs/applied/research/reconstruction-identifiability)), and held-out validation.
+- Any clinical staging requires independent gold-standard clinical labels, longitudinal measurements, identifiable state reconstruction ([Reconstruction & Identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability)), and held-out validation.
 
 ### 4.3 Conceptual State-Transition Diagram `[I]`
 
@@ -448,4 +448,4 @@ Having established the exact isotropic feeding window and separated descriptive 
 - [CC Theorems](./theorems) — exact scope of `CC-8` and capability gates
 - [CC Predictions](./predictions) — falsifiable empirical hypotheses
 - [Measurement of Consciousness](./measurement) — state reconstruction and uncertainty
-- [Reconstruction and Identifiability](/docs/applied/research/reconstruction-identifiability) — observation models
+- [Reconstruction and Identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) — observation models

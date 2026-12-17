@@ -10,7 +10,7 @@ description: "Exact discrimination, selected signal dynamics, safety certificate
 Bounds require a specified observation experiment, task, learner and admissible dynamics. A seven-role implementation can be tested against smaller implementations under matched observations and budgets.
 :::
 
-Specify what is being learned, what one observation contains and what success means. A software coherence matrix does not by itself turn classical examples into independent quantum copies. The [reconstruction protocol](/docs/applied/research/reconstruction-identifiability) distinguishes identifiable data targets from arbitrary encoders; T-42a supplies no universal canonical encoder.
+Specify what is being learned, what one observation contains and what success means. A software coherence matrix does not by itself turn classical examples into independent quantum copies. The [reconstruction protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability) distinguishes identifiable data targets from arbitrary encoders; T-42a supplies no universal canonical encoder.
 
 ## 1. Formal definition of the learning task {#определение-задачи}
 
@@ -301,4 +301,4 @@ The established results require explicit experiments and model assumptions. Seve
 
 ### What was established {#что-мы-узнали-обучение}
 
-Independent data, an identifiable readout and verified model premises connect these mathematical results to an empirical learning claim. See [measurement protocol](/docs/applied/research/measurement-protocol), [viability](/docs/core/dynamics/viability) and [evolution](/docs/core/dynamics/evolution).
+Independent data, an identifiable readout and verified model premises connect these mathematical results to an empirical learning claim. See [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol), [viability](/docs/core/dynamics/viability) and [evolution](/docs/core/dynamics/evolution).

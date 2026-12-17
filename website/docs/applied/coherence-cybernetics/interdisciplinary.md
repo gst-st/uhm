@@ -299,7 +299,7 @@ You can design a pilot calibration study `[Pr]`: collect 7 psychometric scales (
 | 4 | [Diagnostics](./diagnostics) | Four gate margins and 7-sector diagnostic panel: monitoring under uncertainty | 45 min |
 | 5 | [Implementation](./implementation) | Architecture of a software agent: 7 modules, state evolution, self-monitoring | 60 min |
 | 6 | [Learning Bounds](./learning-bounds) | `T-109` (`[T]` binary testing bounds) and `T-113` (`[H]` $N=7$ learning optimality hypothesis) | 60 min |
-| 7 | [Engineering Insights](/docs/applied/research/engineering-insights) | Practical recommendations: translating CC models into architectural decisions | 45 min |
+| 7 | [Engineering Insights](/docs/applied/coherence-cybernetics/engineering-insights) | Practical recommendations: translating CC models into architectural decisions | 45 min |
 | 8 | [Sensorimotor Theory](./sensorimotor) | `T-100` `[D]`, `T-101` (`[D]`/`[T]`), `T-103` (`[T]`/`[I]`): sensorimotor interface and control (`T-102` `[✗]` withdrawn) | 45 min |
 | 9 | [Stability](./stability) | Geometric margins, controlled dynamics, attractors, and instability modes | 45 min |
 | 10 | [Phase Diagram](./phase-diagram-cc) **(opt.)** | Goldilocks window $P \in (2/7, 3/7]$ (`T-124` `[T]` non-emptiness): operating corridor for an agent | 30 min |

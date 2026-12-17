@@ -7,7 +7,7 @@ title: "Falsifiability and predictions"
 
 ## What an observation can reject {#refutation-criterion}
 
-An experimental claim needs a preparation, allowed interventions, recorded outcomes and a predicted distribution or interval. For a latent state $x$ and calibrated observation law $O$, let $C(y)$ contain every state compatible with the record $y$ and the calibration uncertainty. A predicted quantity $F$ is identified at $y$ exactly when $F$ is constant on $C(y)$. If a measured contrast lies outside the entire compatible prediction range after allowing for noise, it challenges the joint model. An interval overlapping competing predictions leaves the comparison unresolved. [Identifiability](../applied/research/reconstruction-identifiability#fiber-theorem).
+An experimental claim needs a preparation, allowed interventions, recorded outcomes and a predicted distribution or interval. For a latent state $x$ and calibrated observation law $O$, let $C(y)$ contain every state compatible with the record $y$ and the calibration uncertainty. A predicted quantity $F$ is identified at $y$ exactly when $F$ is constant on $C(y)$. If a measured contrast lies outside the entire compatible prediction range after allowing for noise, it challenges the joint model. An interval overlapping competing predictions leaves the comparison unresolved. [Identifiability](../applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem).
 
 ## An intervention with competing outcomes {#summary-table-of-predictions}
 
@@ -371,7 +371,7 @@ For a density matrix write $d=\sum_i\rho_{ii}^2$ and $q=\sum_{i\ne j}|\rho_{ij}|
 | Adaptation | Baseline window, response equation, coefficients, competing predictors | Time-resolved report error on new subjects or sessions. |
 | Perceived distance | State-to-ray map and calibration of a proposed distance | Similarity judgements for new pairs or triples, with uncertainty on the triangle inequality. |
 
-A behavioural report and the physical state reconstructed from instruments have different observation laws. Freeze both calibrations, comparison models, effect size, stopping rule and uncertainty analysis before the independent test. [Measurement protocol](../applied/research/measurement-protocol#substitution-position).
+A behavioural report and the physical state reconstructed from instruments have different observation laws. Freeze both calibrations, comparison models, effect size, stopping rule and uncertainty analysis before the independent test. [Measurement protocol](../applied/coherence-cybernetics/measurement-protocol#substitution-position).
 
 ## Particle and cosmological models {#границы-теории}
 

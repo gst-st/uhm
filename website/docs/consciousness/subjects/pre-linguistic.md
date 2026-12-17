@@ -19,7 +19,7 @@ Goupil and colleagues asked infants to indicate the location of a hidden toy. In
 
 ## Available response channels
 
-Signed languages are languages. Absence of speech is compatible with fluent communication and cannot be used as a measure of language ability. Match a response to the participant’s sensory and motor access and validate it independently. A missing response can reflect an inaccessible cue, an unavailable action or a failure of the proposed capacity. Clinical assessment of a patient and experimental performance by an infant or animal require different protocols. [Nonverbal animal tests](./animal-consciousness) · [Measurement and identifiability](/docs/applied/research/reconstruction-identifiability)
+Signed languages are languages. Absence of speech is compatible with fluent communication and cannot be used as a measure of language ability. Match a response to the participant’s sensory and motor access and validate it independently. A missing response can reflect an inaccessible cue, an unavailable action or a failure of the proposed capacity. Clinical assessment of a patient and experimental performance by an infant or animal require different protocols. [Nonverbal animal tests](./animal-consciousness) · [Measurement and identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 
 <a id="философские-следствия"></a><a id="что-мы-узнали"></a>
 

@@ -955,7 +955,7 @@ for step in range(5001):
 
 **Задание:** Найдите опубликованные данные PCI (например, Casali et al., 2013, или Casarotto et al., 2016).
 
-**(а)** Не переводите PCI в $P$ — этот перевод снят (задача 7.1). Возьмите набор данных с сырой ТМС-ЭЭГ (например, R1.b из [спецификации для репликации](/docs/applied/research/measurement-protocol#replication-ready-tms-eeg)) и реконструируйте $\widehat\Gamma$ протоколом $\pi_{\mathrm{bio}}$, замороженным на сессиях бодрствования, без штрафа жизнеспособности ([SUB-1, SUB-2](/docs/applied/research/measurement-protocol#substitution-position)).
+**(а)** Не переводите PCI в $P$ — этот перевод снят (задача 7.1). Возьмите набор данных с сырой ТМС-ЭЭГ (например, R1.b из [спецификации для репликации](/docs/applied/coherence-cybernetics/measurement-protocol#replication-ready-tms-eeg)) и реконструируйте $\widehat\Gamma$ протоколом $\pi_{\mathrm{bio}}$, замороженным на сессиях бодрствования, без штрафа жизнеспособности ([SUB-1, SUB-2](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)).
 
 **(б)** Для каждого состояния (бодрствование, REM, глубокий сон, анестезия, вегетативное) вычислите вердикт $\mathrm{Cons}(\widehat\Gamma)$ и, независимо, вердикт PCI $\mathrm{PCI}_{\max} > 0.31$.
 

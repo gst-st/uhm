@@ -7,6 +7,8 @@ import {resolve, dirname, extname, sep, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 
+const moves = JSON.parse(await readFile(new URL('../plugins/document-moves.json', import.meta.url), 'utf8'));
+
 const root = resolve(process.env.UHM_BUILD_DIR || join(dirname(fileURLToPath(import.meta.url)), '../build'));
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.ico': 'image/x-icon'};
 const screenshots = process.env.HOMEPAGE_SCREENSHOTS;
@@ -18,7 +20,8 @@ const server = createServer(async (req, res) => {
     if (file !== root && !file.startsWith(root + sep)) {res.writeHead(403).end(); return;}
     if ((await stat(file).catch(() => null))?.isDirectory()) file = join(file, 'index.html');
     else if (!extname(file)) file += '.html';
-    res.writeHead(200, {'content-type': types[extname(file)] || 'application/octet-stream'}).end(await readFile(file));
+    const body = await readFile(file);
+    res.writeHead(200, {'content-type': types[extname(file)] || 'application/octet-stream'}).end(body);
   } catch {res.writeHead(404).end();}
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -29,6 +32,30 @@ try {
     : await chromium.launch({channel: 'chrome'}).catch(() => chromium.launch());
   const base = `http://127.0.0.1:${server.address().port}`;
   for (const locale of ['en', 'ru']) {
+    const docs = base + (locale === 'ru' ? '/ru/docs/' : '/docs/');
+    const tab = await browser.newPage();
+    const paths = {
+      ...moves,
+      '': moves['measurement-protocol'],
+      'experimental-protocol#эксп-4-1': 'applied/coherence-cybernetics/measurement-protocol#stress-test',
+      'gap-diagnostics#коррекция': 'applied/coherence-cybernetics/engineering-insights#коррекция',
+      'reconstruction-identifiability#fiber-theorem': 'applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem',
+    };
+    for (const [slug, target] of Object.entries(paths)) {
+      const from = new URL(docs + 'applied/research/' + slug);
+      const to = new URL(docs + target);
+      from.search = to.search = '?source=bookmark';
+      const redirect = await tab.goto(from.href, {waitUntil: 'commit'});
+      assert.equal(redirect.status(), 200, from.href);
+      await tab.waitForURL(to.href, {waitUntil: 'domcontentloaded', timeout: 10000});
+      await tab.locator('article h1').first().waitFor();
+      if (to.hash) {
+        const id = decodeURIComponent(to.hash.slice(1));
+        assert(await tab.evaluate(key => !!document.getElementById(key), id), target);
+      }
+    }
+    await tab.close();
+    console.log(locale, Object.keys(paths).length, 'bookmark routes checked');
     for (const scenario of [
       {name: 'desktop-light', width: 1440, height: 1050, theme: 'light'},
       {name: 'desktop-dark', width: 1440, height: 1050, theme: 'dark'},
@@ -44,6 +71,7 @@ try {
       await hero.waitFor();
       assert.match(await page.locator('main h1').innerText(), locale === 'ru' ? /От отношений/ : /From relations/);
       assert.equal(await page.locator('main h1').count(), 1);
+      assert.equal(await page.locator('a[href*="/docs/applied/research/"]').count(), 0);
       const headlineSize = await page.locator('main h1').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
       assert(headlineSize >= (scenario.width >= 1000 ? 48 : 32), `Global CSS collapsed the hero typography: ${headlineSize}px`);
       assert.equal(await page.locator('html').getAttribute('data-theme'), scenario.theme);
@@ -180,6 +208,8 @@ try {
       assert.equal(await semantics.evaluate(el => el.contains(document.activeElement)), false);
       await page.getByTestId('filter-physics').click();
       assert.equal(await page.getByTestId('corpus-card').count(), 2);
+      await page.getByTestId('filter-methods').click();
+      assert.equal(await page.getByTestId('corpus-card').count(), 3);
       await page.getByTestId('filter-all').click();
       assert.equal(await page.getByTestId('corpus-card').count(), 12);
       // A changed OS preference starts/stops motion; explicit pause survives it.

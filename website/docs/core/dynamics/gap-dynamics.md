@@ -126,7 +126,7 @@ Thus a nontrivial dynamical attractor $\Gamma^*$ is **not** a fixed point of $\v
 The 7 points and 7 lines of the Fano plane $\mathrm{PG}(2,2)$ correspond canonically to the binary Hamming code $H(7,4) = [7,4,3]_2$ **[T]**: the 7 nonzero vectors of $\mathbb{F}_2^3$ form the columns of the $3 \times 7$ parity-check matrix $H$ (whose 3 rows have weight 4 and generate the 7 weight-4 codewords of the dual simplex code), while the complements of the 7 hyperplanes in $\mathbb{F}_2^3 \setminus \{0\}$ are the 7 lines of $\mathrm{PG}(2,2)$ (forming a $7 \times 7$ incidence matrix of row weight 3 and column weight 3).
 :::
 
-**Converse direction (selector).** Theorem Σ (T-224) shows how perfect single-fault binary syndrome diagnosis together with non-trivial state grammar and interference bounds selects $n = 7$ — see [operational processes](/docs/core/foundations/operational-processes#address) and [Σ-calculus](/docs/applied/research/syndrome-calculus#t-224).
+**Two selection criteria.** Perfect single-bit correction with more than two codewords gives $n\ge7$. [T-224](/docs/applied/coherence-cybernetics/syndrome-calculus#t-224) selects seven by additionally requiring code uniqueness up to coordinate permutation and translation. A different [operational proof](/docs/core/foundations/operational-processes#address) requires an interference test and a shared decoder.
 
 ### 2.1 Structure of the code H(7,4)
 

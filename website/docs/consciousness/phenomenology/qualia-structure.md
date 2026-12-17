@@ -81,7 +81,7 @@ An estimate outside this bound indicates inconsistency of the estimate, uncertai
 
 #### Three parameters: analogy
 
-An amplitude/phase analogy with sound can help visualize coordinates, but it is not a sensory identification. In the valid two-axis carrier above, $a=0.05$ and $\theta=0.3$ give Gap $\approx0.296$. That value is **not** “30% of an experience hidden”. Replacing $\theta$ by $-\theta$ keeps the magnitude and Gap, while reversing oriented phase. The [identifiability counterexamples](/docs/applied/research/reconstruction-identifiability#phase-counterexamples) extend this ambiguity to triangle holonomy and spectrum.
+An amplitude/phase analogy with sound can help visualize coordinates, but it is not a sensory identification. In the valid two-axis carrier above, $a=0.05$ and $\theta=0.3$ give Gap $\approx0.296$. That value is **not** “30% of an experience hidden”. Replacing $\theta$ by $-\theta$ keeps the magnitude and Gap, while reversing oriented phase. The [identifiability counterexamples](/docs/applied/coherence-cybernetics/reconstruction-identifiability#phase-counterexamples) extend this ambiguity to triangle holonomy and spectrum.
 
 ## Closure Theorem for the Taxonomy (T.1) {#замкнутость}
 
@@ -212,7 +212,7 @@ Store support, cycle vertex identities, wrapped phases and amplitude/log-amplitu
 
 A covariance calculation requires a specified stochastic model and readout. Zero covariance can occur between dependent variables. For example, choose X uniformly from −1, 0 and 1 and set Y=X². Their covariance is zero, yet observing X determines Y.
 
-A precise replacement is observational nonidentifiability: if two allowed augmented states induce the same laws for every permitted intervention but have different target readouts, that target cannot be identified by this design. This is the [observation-fibre criterion](/docs/applied/research/reconstruction-identifiability#fiber-theorem), not a theorem that experience is unobservable from outside. Phase-sensitive instruments may distinguish what a diagonal-only instrument cannot.
+A precise replacement is observational nonidentifiability: if two allowed augmented states induce the same laws for every permitted intervention but have different target readouts, that target cannot be identified by this design. This is the [observation-fibre criterion](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem), not a theorem that experience is unobservable from outside. Phase-sensitive instruments may distinguish what a diagonal-only instrument cannot.
 
 ### The direction of explanation {#направление}
 
@@ -305,7 +305,7 @@ For different morphologies there may be no bijection. Supply a simulation/refine
 
 1. Validate states, support and normalization; distinguish absent data, observed zero, invalid input, refusal and exhausted resources. A single normalized E-axis must never pass as a multidimensional experiential register.
 2. Retain the product-extension counterexample above, and the family $\Gamma(t)=(1-t)I/7+tuu^\dagger$: all pairwise Gaps vanish, but $t=.45$ passes the scalar purity/reflection/integration cuts and $t=.65$ fails reflection. Neither case is an empirical consciousness assignment.
-3. Test equal diagonals/magnitudes/Gaps with different oriented holonomy and spectrum, as in [phase nonidentifiability](/docs/applied/research/reconstruction-identifiability#phase-counterexamples). Test non-Fano and non-triangular cycles, missing edges, product underflow, relabelling and rephasing with transported reference data.
+3. Test equal diagonals/magnitudes/Gaps with different oriented holonomy and spectrum, as in [phase nonidentifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability#phase-counterexamples). Test non-Fano and non-triangular cycles, missing edges, product underflow, relabelling and rephasing with transported reference data.
 4. Verify source/action/readout transport on actual methods and negative controls: swapped sensor names with unchanged semantics must compare correctly; changed units, stale calibration or missing source coverage must refuse or retain uncertainty. New morphology is not a fresh certificate by fiat.
 5. Freeze calibration, probe family and thresholds before confirmation. Include nontrivial held-out response and constant-model controls; no test-directed target selection. Retain failed and unavailable probes, paid work and complete input provenance.
 6. For continuous sensors record capture/arrival clocks and uncertainty, sequence, loss, reorder and overload. Freeze the decision's causal observation boundary before action; late data cannot become prior evidence. Qualia diagnostics cannot block actuator deadlines or substitute for independent plant-safety enforcement.
@@ -408,7 +408,7 @@ UHM's two-aspect thesis supplies an interpretation, while the operational progra
 
 - [Canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) — augmented record, proxy/extension modes and predictive certificates.
 - [Native E-axis and experiential realization](/docs/core/structure/dimension-e#rho-e-7d-42d) — compression, lift, readout and counterexamples.
-- [Reconstruction and identifiability](/docs/applied/research/reconstruction-identifiability) — observation fibres, uncertainty and phase ambiguities.
+- [Reconstruction and identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) — observation fibres, uncertainty and phase ambiguities.
 - [Sensorimotor theory](/docs/applied/coherence-cybernetics/sensorimotor) — observation/control contracts and physical interpretation.
 - [Mathematical kernel](/docs/reference/mathematical-kernel) — status and scope of the formal constructions.
 - [Empirical programme](/docs/consciousness/empirical/structure) — proposed tests and falsifiers; empirical status must be checked in its own receipts.

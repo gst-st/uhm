@@ -197,4 +197,4 @@ $$
 - [Формальные доказательства и контрпримеры](/docs/proofs/consciousness/interiority-hierarchy)
 - [Gap-оператор](/docs/core/dynamics/gap-operator)
 - [Фазы собственного базиса и треугольная голономия](/docs/consciousness/phenomenology/qualia-structure#язык-качества)
-- [Измерительный протокол](/docs/applied/research/measurement-protocol)
+- [Измерительный протокол](/docs/applied/coherence-cybernetics/measurement-protocol)

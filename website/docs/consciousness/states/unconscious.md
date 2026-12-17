@@ -119,4 +119,4 @@ Phase, model error and access are independently typed quantities. Coding redunda
 - [Typed kernel](/docs/reference/mathematical-kernel)
 - [Gap identifiability](/docs/consciousness/hierarchy/gap-characterization)
 - [Canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy)
-- [Reconstruction model and tests](/docs/applied/research/reconstruction-identifiability)
+- [Reconstruction model and tests](/docs/applied/coherence-cybernetics/reconstruction-identifiability)

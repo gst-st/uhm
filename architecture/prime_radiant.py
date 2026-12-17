@@ -2,7 +2,8 @@
 """
 PRIME RADIANT v0 -- the golden-path navigator over Gamma (reference implementation).
 
-The executable companion of applied/research/prime-radiant.md. One machine, five organs:
+Trajectory experiments for applied/coherence-cybernetics/sensorimotor.md#reachability.
+The implementation has five parts:
 
   [A] the arithmetic floor of residues: the Fano wiring as translates of QR(7)={1,2,4},
       the multiplier 2*QR=QR (the Z3 Frobenius), the Hamming H(7,4) syndrome decoder,

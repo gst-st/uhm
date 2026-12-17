@@ -110,7 +110,7 @@ $\pi_2(G_2/T^2)=\mathbb Z^2$ concerns maps from a space with two-dimensional top
 
 Compact feasible sets and continuous losses guarantee existence of a minimizer; uniqueness and global safety require additional hypotheses. Applications remain a test programme [H/Pr].
 
-See [viability](/docs/core/dynamics/viability), [evolution](/docs/core/dynamics/evolution), [identifiability](/docs/applied/research/reconstruction-identifiability) and the [density-preserving implementation](./implementation).
+See [viability](/docs/core/dynamics/viability), [evolution](/docs/core/dynamics/evolution), [identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) and the [density-preserving implementation](./implementation).
 
 <a id="гомеостаз-как-системы-сохраняют-себя"></a>
 <a id="гомеостатический-режим"></a>

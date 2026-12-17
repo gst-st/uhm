@@ -29,7 +29,7 @@ $$
 $$
 Two independent pure states $(|0\rangle+|1\rangle)/\sqrt2$ each have $\Phi=1$, and their product has $\Phi=3$. The score grows although the mutual information remains zero.
 
-An unconstrained aggregation channel can also manufacture a group score. A reset $X\mapsto\operatorname{Tr}(X)\sigma$ gives the same chosen score for every group. A mean of the marginals is reproducible but assigns the same state to the equal-bit and opposite-bit protocols above. Preserve the joint record and test in advance which held-out intervention the aggregated statistic predicts. [Measurement and aggregation](/docs/applied/research/reconstruction-identifiability)
+An unconstrained aggregation channel can also manufacture a group score. A reset $X\mapsto\operatorname{Tr}(X)\sigma$ gives the same chosen score for every group. A mean of the marginals is reproducible but assigns the same state to the equal-bit and opposite-bit protocols above. Preserve the joint record and test in advance which held-out intervention the aggregated statistic predicts. [Measurement and aggregation](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 
 <a id="эмпатия"></a><a id="мера-эмпатии"></a><a id="минимальный-уровень-эмпатии"></a><a id="кейс-эмпатия-человек-ии"></a>
 

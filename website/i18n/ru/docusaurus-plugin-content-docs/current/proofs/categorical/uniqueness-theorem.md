@@ -170,7 +170,7 @@ $P$, $R=1/(7P)$ и спектр унитарно инвариантны. $\Phi$ 
 - Строка 42e: стабилизатор заданной октонионной трёхформы сохранён [Т]; эквивалентность произвольных кодировщиков не выводится.
 - Следствия о верности на объектах и максимальной предсказательности отозваны [✗].
 
-[Математическое ядро](/docs/reference/mathematical-kernel) · [Измерительный протокол](/docs/applied/research/measurement-protocol) · [Типизированная формализация самомодели](/docs/proofs/categorical/formalization-phi)
+[Математическое ядро](/docs/reference/mathematical-kernel) · [Измерительный протокол](/docs/applied/coherence-cybernetics/measurement-protocol) · [Типизированная формализация самомодели](/docs/proofs/categorical/formalization-phi)
 
 <a id="p1-примитивность"></a>
 

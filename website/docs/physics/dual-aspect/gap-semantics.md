@@ -54,7 +54,7 @@ First measure in the coordinate basis to obtain $p_i=\Gamma_{ii}$. For each pair
 | Real quadrature | $(\lvert i\rangle\pm\lvert j\rangle)/\sqrt2$ | $p_+-p_-=2\operatorname{Re}\gamma_{ij}$ |
 | Imaginary quadrature | $(\lvert i\rangle\mp i\lvert j\rangle)/\sqrt2$ | $p_+-p_-=2\operatorname{Im}\gamma_{ij}$ |
 
-Together the six independent populations and 42 quadratures specify $\Gamma$ within the chosen representation. Each column of a data table needs its actual preparation, instrument setting and outcome counts. Predicting responses to a new setting tests the reconstruction. A subject's report, when available, is a further record with its own elicitation procedure. Its relation to any matrix coordinate requires a separately testable prediction. [Observation models and identifiability](/docs/applied/research/reconstruction-identifiability) · [Practice and report](/docs/consciousness/empirical/practice-and-report)
+Together the six independent populations and 42 quadratures specify $\Gamma$ within the chosen representation. Each column of a data table needs its actual preparation, instrument setting and outcome counts. Predicting responses to a new setting tests the reconstruction. A subject's report, when available, is a further record with its own elicitation procedure. Its relation to any matrix coordinate requires a separately testable prediction. [Observation models and identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability) · [Practice and report](/docs/consciousness/empirical/practice-and-report)
 
 ## Cross-References
 
@@ -64,4 +64,4 @@ Together the six independent populations and 42 quadratures specify $\Gamma$ wit
 - [G₂-structure](/docs/physics/gauge-symmetry/g2-structure)
 - [Fano selection rules](/docs/physics/gauge-symmetry/fano-selection-rules)
 - [Zeta regularisation](/docs/physics/dual-aspect/zeta-regularization)
-- [Gap diagnostics](/docs/applied/research/gap-diagnostics)
+- [Gap diagnostics](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности)

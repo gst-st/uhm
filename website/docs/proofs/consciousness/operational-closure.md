@@ -18,7 +18,7 @@ $$
 
 The result is positive with trace one by convexity. For fixed external $x$, target and state-independent $\alpha$, its operator-linear extension is a convex combination of $\mathcal E_h$ and a replacement channel, hence CPTP. With coefficients or input records selected from $\Gamma$, the update is generally nonlinear and only state preservation follows.
 
-The update is a choice [D]; neither it nor the encoder is unique up to $G_2$. The withdrawn T-123 [✗] argument is replaced by [observation-fiber identifiability](/docs/applied/research/reconstruction-identifiability). A nonlinear map $\mathbb R^D\to\mathcal D_7$ is not a CPTP channel without a separate operator-algebra encoding. Equal backbone snapshots need not give equal $\Gamma$ when histories or initial states differ. Identification of $\Gamma$ with experience remains the stated ontological bridge.
+The update is a choice [D]; neither it nor the encoder is unique up to $G_2$. The withdrawn T-123 [✗] argument is replaced by [observation-fiber identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability). A nonlinear map $\mathbb R^D\to\mathcal D_7$ is not a CPTP channel without a separate operator-algebra encoding. Equal backbone snapshots need not give equal $\Gamma$ when histories or initial states differ. Identification of $\Gamma$ with experience remains the stated ontological bridge.
 
 ## §2. T-140: full capability gate and summary score {#t-140}
 

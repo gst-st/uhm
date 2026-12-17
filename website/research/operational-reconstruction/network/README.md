@@ -620,6 +620,24 @@ The [prospective comparison and public-data audit](../practice-comparison/README
 
 [PhenomenalAccess](PhenomenalAccess.lean) gives an exact descent criterion, a unique dictionary under exhaustive pairwise agreement with supplied exemplars, and a finite error bound for direct versus composed translations without independence assumptions. [ActionAccess](../ActionAccess.lean) applies it to the actual Autogeny transition system, including arbitrary finite probes and an inaccessible-variable countermodel. Run `python3 -B ../check_action_access.py /path/to/math-foundations/lean4-mf-kernel` with that kernel built. [AccessControls](AccessControls.vr) independently exercises the readout intervention and error witness in binary alphabets; the full results on general alphabets are Lean theorems. These results concern access, not an ontological identification of access with feeling.
 
+## Identifying a triple cover from recorded jumps
+
+For seven labelled populations with fixed triple weights, a known rate and
+full population covariances, the metric trace ratio 11/9 cannot identify
+the incidence structure. [The proof](../../../docs/proofs/gap/fano-channel.md#two-inputs)
+gives the minimum of two freely chosen preparations for the general weight
+model, the obstruction at the uniform preparation and the constructive
+alternative using perturbations along two coordinates.
+
+[ObservedNoise](ObservedNoise.lean) proves the residual pair inverse and
+uniqueness on the five remaining labels after clearing denominators.
+[Verum](ObservedNoise.vr) counts two-step paths for all 100 ordered pairs
+of edges. Its negative control replaces one intermediate edge with a duplicate.
+[Exact rational checks](check_observed_noise.py) evaluate a full minor,
+two indistinguishable positive covers and 1,386 reconstructions directly
+from simulated observation laws. The general interpolation argument is in
+the text. None of these checks establishes the instrument as a physical law.
+
 ## Replay
 
 From this directory use Lean 4.35.0 (Std only), a Python 3 interpreter and the native `verum-source-replay` checker from the `verum_source_proof` crate.
@@ -630,6 +648,7 @@ python3 -B audit_lean.py --replay-kernels
 python3 -B ../check_action_access.py /path/to/math-foundations/lean4-mf-kernel --replay-kernels --origins-sweep
 python3 -B intervention_experiment.py
 python3 -B seven_partition_audit.py
+python3 -B check_observed_noise.py
 python3 -B -m unittest test_reference_trial
 python3 -B experiment.py
 python3 -B network_scale_experiment.py

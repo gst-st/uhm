@@ -15,7 +15,7 @@ A candidate encoder maps recorded signals to an estimated state. A separate obse
 
 ## Two calibrations, not one {#two-calibrations}
 
-**1. Measurement calibration.** Fix the sensor configuration, encoding $\pi$ and noise model. Different encoders can agree on all calibration observations. For example, a diagonal measurement leaves every off-diagonal phase unconstrained. A separately calibrated interference probe can test a phase assignment. [Identifiability of the observation model](/docs/applied/research/reconstruction-identifiability)
+**1. Measurement calibration.** Fix the sensor configuration, encoding $\pi$ and noise model. Different encoders can agree on all calibration observations. For example, a diagonal measurement leaves every off-diagonal phase unconstrained. A separately calibrated interference probe can test a phase assignment. [Identifiability of the observation model](/docs/applied/coherence-cybernetics/reconstruction-identifiability)
 
 **2. The phenomenal calibration** takes $\hat\Gamma$ to named qualities. It has two parts:
 
@@ -28,23 +28,35 @@ Neither part can be settled by proof. Both are settled by fitting on data where 
 
 | Observable | Typical measure | Component of $\Gamma$ it bears on | Source | Status of the mapping |
 |---|---|---|---|---|
-| Presence / absence report | immediate or delayed report | ground truth for the verdict $\mathrm{Cons}(\hat\Gamma)$ — inference data only | [substitution theorem](/docs/applied/research/measurement-protocol#substitution-position) | [T] as a statement about test design |
+| Presence / absence report | immediate or delayed report | ground truth for the verdict $\mathrm{Cons}(\hat\Gamma)$ — inference data only | [substitution theorem](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position) | [T] as a statement about test design |
 | Intensity rating | magnitude estimation | spectrum $\lambda_i$ | [falsifiability, predictions 1, 3](/docs/reference/falsifiability#isospectral-discrimination) | open prediction [H] |
 | Discrimination | $d'$, just-noticeable difference | $d_{\mathrm{FS}}$ between rays at fixed spectrum | [isospectral discrimination](/docs/reference/falsifiability#isospectral-discrimination) | open prediction [H] |
 | Similarity judgement | pairwise dissimilarity matrix | $d_{\mathrm{FS}}$ through $f$ | [metric relations](/docs/reference/falsifiability#metric-relations); [enriched Yoneda](/docs/proofs/categorical/categorical-formalism#enriched-yoneda) | geometry [T]; identification of experiences with rays [I] |
-| Metacognition | meta-$d'$, confidence calibration | reflection $R$, self-model quality $R_\varphi$ | [phenomenology map](/docs/applied/research/phenomenology-map#карта); [gate theorem T-252 [T]](/docs/proofs/categorical/formalization-phi#гейт-теорема) | bound [T]; correspondence [H] |
+| Metacognition | meta-$d'$, confidence calibration | reflection $R$, self-model quality $R_\varphi$ | [phenomenology map](/docs/consciousness/empirical/calibration#карта); [gate theorem T-252 [T]](/docs/proofs/categorical/formalization-phi#гейт-теорема) | bound [T]; correspondence [H] |
 | Valence, arousal | rating scales, circumplex | hypothesized correspondence to $\mathrm{sign}(dP/d\tau)$, $\lvert dP/d\tau\rvert$; for a differentiable declared 30-feature readout, two trace identities bound the Jacobian rank by $\le 28$ (T-147 [T]) | [affective reports and purity change](/docs/consciousness/phenomenology/emotional-taxonomy#базовые-координаты); [T-147](/docs/proofs/consciousness/operational-closure#t-147) | rank bound [T]; affect bridge [H]/[I] |
-| EEG spectral power | band power | populations $\gamma_{kk}$ | [Step 1](/docs/applied/research/measurement-protocol#шаг-1-диагональ) | [H] (C31) |
-| Cross-frequency coupling | phase–amplitude coupling | moduli $\lvert\gamma_{ij}\rvert$ | [Step 2](/docs/applied/research/measurement-protocol#шаг-2-когерентности) | [H] (C31) |
-| Phase locking | complex phase-locking values | phases, hence Fano holonomies $H_p$ | [Step 3](/docs/applied/research/measurement-protocol#шаг-3-фазы); SUB-3 | [H] |
-| TMS-evoked complexity | $\mathrm{PCI}_{\max}$ | an **independent verdict** ($\mathrm{PCI}_{\max} > 0.31$), not a number to match | [Step 5](/docs/applied/research/measurement-protocol#pci-связь) | concordance test [Pr] |
+| EEG spectral power | band power | populations $\gamma_{kk}$ | [Step 1](/docs/applied/coherence-cybernetics/measurement-protocol#шаг-1-диагональ) | [H] (C31) |
+| Cross-frequency coupling | phase–amplitude coupling | moduli $\lvert\gamma_{ij}\rvert$ | [Step 2](/docs/applied/coherence-cybernetics/measurement-protocol#шаг-2-когерентности) | [H] (C31) |
+| Phase locking | complex phase-locking values | phases, hence Fano holonomies $H_p$ | [Step 3](/docs/applied/coherence-cybernetics/measurement-protocol#шаг-3-фазы); SUB-3 | [H] |
+| TMS-evoked complexity | $\mathrm{PCI}_{\max}$ | an **independent verdict** ($\mathrm{PCI}_{\max} > 0.31$), not a number to match | [Step 5](/docs/applied/coherence-cybernetics/measurement-protocol#pci-связь) | concordance test [Pr] |
 | fMRI slow components | number of independent slow features | opacity rank of the Gap operator | [F-ISF](/docs/reference/falsifiability#f-isf-isf-компоненты-в-фмрт) | [H] |
 
-Two cautions carry over from the sources. Observables are defined in incommensurable units, so each enters as a percentile against a **declared reference ensemble** that is published with the result ([Lesson 1](/docs/applied/research/measurement-protocol#граница-валидации)). And $\Gamma$ is built from functional indices, never from raw signal statistics, because signals with an atypical carrier (the hypersynchronous delta EEG of awake children with Angelman syndrome) mislead any carrier-level measure (Lesson 3).
+Two cautions carry over from the sources. Observables are defined in incommensurable units, so each enters as a percentile against a **declared reference ensemble** that is published with the result ([Lesson 1](/docs/applied/coherence-cybernetics/measurement-protocol#граница-валидации)). And $\Gamma$ is built from functional indices, never from raw signal statistics, because signals with an atypical carrier (the hypersynchronous delta EEG of awake children with Angelman syndrome) mislead any carrier-level measure (Lesson 3).
+
+## From a report to a discriminating test {#карта}
+
+A participant reports a richer field of experience. Before measuring anything, distinguish the variety of the report, the diversity of a sensor signal and the spectrum of a fitted state. For each preparation collect a first-person rating, a forced choice between alternatives and a separate sensor record. Keep the rating out of the state estimator. Randomize question order and repeat with a matched delay. If the effect follows the question or the delay, the [report and memory model](./practice-and-report) is a competing explanation. To test an external cause of an unusual experience, independently conceal and randomize the putative stimulus. A report alone cannot identify its cause.
+
+**[T] A counterexample to reading purity from entropy.** For spectra $x=(1,1,1,1,0,0,0)/4$ and $y=(6,1,1,1,1,1,1)/12$,
+
+$$
+S(x)=\log4<\tfrac12\log24=S(y),\qquad P(x)=1/4<2/7<7/24=P(y).
+$$
+
+Both quantities increase. For a doubly stochastic mixing of a spectrum, Jensen's inequality applied row by row to $-x\log x$ and $x^2$, followed by the column sums, guarantees nondecreasing entropy and nonincreasing purity. This hypothesis must itself be tested. No such inequality supplies a calibration between signal complexity and a reported experience.
 
 ## The design rule: prediction data and inference data {#design-rule}
 
-Kleiner and Hoel separate the data a theory predicts from (*prediction data*: here, the signals that enter $\hat\Gamma$) from the data an experimenter infers experience from (*inference data*: reports and behaviour). The corpus has a theorem on where UHM stands between their two horns ([position against the substitution argument](/docs/applied/research/measurement-protocol#substitution-position), [T] with part (v) [H]):
+Kleiner and Hoel separate the data a theory predicts from (*prediction data*: here, the signals that enter $\hat\Gamma$) from the data an experimenter infers experience from (*inference data*: reports and behaviour). The corpus has a theorem on where UHM stands between their two horns ([position against the substitution argument](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position), [T] with part (v) [H]):
 
 - a reconstruction whose $\theta$ is fitted on report-labelled sessions tests nothing on those sessions — its agreement with the labels holds by construction;
 - after $\theta$ is frozen, the verdict depends on prediction data alone, and reports count as evidence only inside a declared domain $D_{\mathrm{nat}}$ (intact adult brains, natural sleep–wake states, standard anaesthetics).
@@ -55,7 +67,7 @@ Every protocol below therefore follows the pre-registration SUB-1…SUB-6 of tha
 
 ### K1. Threshold concordance — existing protocol {#k1-threshold}
 
-**Claim.** In $D_{\mathrm{nat}}$, $P(\hat\Gamma_{\mathrm{wake}}) > 2/7$ (P8.1) and $P(\hat\Gamma_{\mathrm{NREM3}}) < 2/7$ (P8.2), and the verdict $\mathrm{Cons}(\hat\Gamma)$ agrees with $\mathrm{PCI}_{\max} > 0.31$ on the same sessions (P8.4 in concordance form, SUB-5) — [table of P8 predictions](/docs/applied/research/measurement-protocol#тестируемые-предсказания-p8).
+**Claim.** In $D_{\mathrm{nat}}$, $P(\hat\Gamma_{\mathrm{wake}}) > 2/7$ (P8.1) and $P(\hat\Gamma_{\mathrm{NREM3}}) < 2/7$ (P8.2), and the verdict $\mathrm{Cons}(\hat\Gamma)$ agrees with $\mathrm{PCI}_{\max} > 0.31$ on the same sessions (P8.4 in concordance form, SUB-5) — [table of P8 predictions](/docs/applied/coherence-cybernetics/measurement-protocol#тестируемые-предсказания-p8).
 
 **Data.** The sessions of Casarotto et al. (2016): 150 subjects, 540 TMS-evoked potential sets. The decisive rows are REM sleep (8 subjects) and ketamine anaesthesia (6 subjects) — consciousness without behaviour at the time, out of sample once $\theta$ is frozen on wakefulness.
 
@@ -108,7 +120,7 @@ Treat a correlation between an estimated $E$-coherence and a recovery rate as an
 | $\theta$ frozen on wakefulness; no NREM, anaesthesia, REM or ketamine label in the fit | a verdict that reproduces its own training labels | SUB-1 |
 | $\lambda_2 = 0$ in confirmatory runs | an estimator that contains the predicate | SUB-2 |
 | Phases from EEG, not reaction times | inference data leaking into prediction data | SUB-3 |
-| Basis and encoder sensitivity: repeat the analysis under admissible axis permutations and alternative phase/encoder conventions | a result that is an artefact of an unidentifiable basis or encoder choice (universal finite-group faithfulness is withdrawn, T-42a [✗]) | [identifiability](/docs/applied/research/reconstruction-identifiability); [uniqueness scope](/docs/proofs/categorical/uniqueness-theorem) |
+| Basis and encoder sensitivity: repeat the analysis under admissible axis permutations and alternative phase/encoder conventions | a result that is an artefact of an unidentifiable basis or encoder choice (universal finite-group faithfulness is withdrawn, T-42a [✗]) | [identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability); [uniqueness scope](/docs/proofs/categorical/uniqueness-theorem) |
 | Label-shuffle and circular-shift nulls | alignment produced by autocorrelation | standard |
 | Test–retest of every behavioural matrix | an unstable ground truth | [Console V0-VAL](/docs/applied/console/roadmap-validation#v0) |
 | Cross-anchor agreement (self-report against wearable on shared sectors) | two instruments estimating different objects | [Console V1-VAL](/docs/applied/console/roadmap-validation#v1) |
@@ -126,7 +138,7 @@ Treat a correlation between an estimated $E$-coherence and a recovery rate as an
 
 ## Falsification criteria {#falsification}
 
-| Result | What it refutes | Level ([three-level system](/docs/applied/research/experimental-protocol#falsification)) |
+| Result | What it refutes | Level ([three-level system](/docs/applied/coherence-cybernetics/measurement-protocol#граница-валидации)) |
 |---|---|---|
 | $\hat P < 2/7$ in healthy waking subjects, or $\hat P > 2/7$ in N3, with $\theta$ frozen (P8.1, P8.2) | the window as the criterion of consciousness in $D_{\mathrm{nat}}$ | structural |
 | $\kappa < 0.4$ between $\mathrm{Cons}(\hat\Gamma)$ and $\mathrm{PCI}_{\max} > 0.31$ (SUB-5) | the concordance claim | structural |

@@ -243,4 +243,4 @@ The engineering cycle is `estimate state → select instruction → compile acti
 
 The valid mathematical backbone is the HS identity, fixed-parameter channel theorem, conditional contraction and same-pair fidelity estimates. The capability hierarchy adds independently testable operational certificates; its phenomenal reading remains a separate bridge.
 
-Related: [typed kernel](/docs/reference/mathematical-kernel), [numerical φ formalisation](/docs/proofs/categorical/formalization-phi), [canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy), [depth tower](/docs/consciousness/hierarchy/depth-tower), [measurement identifiability](/docs/applied/research/reconstruction-identifiability).
+Related: [typed kernel](/docs/reference/mathematical-kernel), [numerical φ formalisation](/docs/proofs/categorical/formalization-phi), [canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy), [depth tower](/docs/consciousness/hierarchy/depth-tower), [measurement identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).

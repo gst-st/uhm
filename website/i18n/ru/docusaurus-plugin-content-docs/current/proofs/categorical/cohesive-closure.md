@@ -62,7 +62,7 @@ $$
 
 Это доказывает монотонность **заданной** операциональной различимости. Оно не восстанавливает открытый сайт, размерность, часы, динамику, модальности и опыт из четырёх семантических принципов. Универсальная T-190 снята [✗].
 
-См. [категориальную формализацию](./categorical-formalism), [математическое ядро](/docs/reference/mathematical-kernel), [реконструкцию](/docs/applied/research/reconstruction-identifiability).
+См. [категориальную формализацию](./categorical-formalism), [математическое ядро](/docs/reference/mathematical-kernel), [реконструкцию](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
 <a id="t-185-ii-prime"></a>
 <a id="числовой-пример-цепочка"></a>
