@@ -9,4 +9,7 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "TripleBalanced", "TripleCeiling", "TripleExposure", "TripleGram", "TripleLeastSquares", "TripleLocalCertificate",
   "TripleOctads", "TripleOptimal", "TripleSharpness", "TripleStability",
   "TripleRadix", "TriplePositive", "TripleSound", "TripleRegroup", "TripleClear",
-  "TripleSorted", "TripleGlobal", "TripleBound", "TripleContinuity"]
+  "TripleSorted", "TripleGlobal", "TripleBound", "TripleContinuity",
+  "TripleWitness", "TripleEnclosure", "TripleRecord", "TripleIntervalArithmetic",
+  "TripleContraction", "TripleKrawczyk", "TripleLocalMaximum", "TripleRows", "TripleDominance",
+  "TripleStationary", "TripleStrip", "TripleGrid"]

@@ -723,11 +723,10 @@ or a fixed cost per switch changes the design problem.
 * [Two free preparations](triple_free_pair.py) use integer-bordered
   elimination on the full node kernel. The [strict local optimum](triple_pair_local.py)
   uses a dyadic contraction, two active modes and a negative Hessian
-  certificate. The exported rational recipe also beats direct rounding.
-  Neither search uses an observed cover or outcome. The local proof and
-  the improved uniform cap 353/900000 on squared gain are separate from
-  Lean and Verum. The latter combines an analytic rank argument with
-  exact polynomial comparisons. [Lean](TripleContinuity.lean) checks the
+  certificate. No observed cover or outcome enters the design.
+  The uniform cap 353/900000 on squared gain uses a separate analytic
+  rank argument with exact polynomial comparisons outside both kernels.
+  [Lean](TripleContinuity.lean) checks the
   perturbation bound used for subdivision. The remaining gap is global.
   `refine(steps)` returns a feasible design and rigorous bounds after a
   finite budget. `refine(None, tolerance=...)` stops at a positive absolute
@@ -737,6 +736,41 @@ or a fixed cost per switch changes the design problem.
   same relabelled region. A lower endpoint above the local upper endpoint
   refutes optimality. Only a covering proof for the entire remainder
   below the local lower endpoint can certify it. The present result is open.
+* [Lattice search](triple_pair_rounding.py) proposes a count pair by
+  reducing the graph of two traceless derivatives. [Finite certification](triple_pair_grid.py)
+  starts from the rounded centre, with no input from this search other than
+  a rational trial level. It tests four tilted potentials over the full
+  count box. Their affine tangents bound two strips. The exact enumeration
+  verifies the integral change of basis, uses outward rounding of the
+  ellipsoid and checks both original strip inequalities. Of 25^12 choices
+  with each of twelve counts within 12 of the centre, 56 survive. A rational
+  plane excludes 55. The exhaustive inertia test repeats all 56 comparisons
+  independently. The unique winner satisfies
+  4994368923149319209764539 < 10^28 γ ≤ 4994368923149319209764540.
+  [Lean](TripleGrid.lean) independently recomputes all four tilted
+  Hessians and both strips. The replay pipeline below compares the
+  28 integer coefficients, intercepts and widths before enumeration.
+  [Geometric obstructions and rank searches](triple_pair_explore.py)
+  cover collinearity, rays and exchange involutions. The 2636 rank regions
+  each have an interior. Sampling them cannot prove a universal bound.
+* [Interval replay](checks/TripleReplay.lean) recomputes the full
+  [integer calculation](TripleEnclosure.lean) from [dyadic input](TripleWitness.lean)
+  and checks every output against the [record](TripleRecord.lean).
+  [Witness generation](triple_pair_witness.py) is optional. Regenerating
+  the input under another BLAS can change enclosures and requires a fresh
+  independent check. The equality of the calculated and recorded data is
+  checked by execution. Only the recorded signs and gain bracket are reduced
+  in the kernel. The kernel proves [outward rounding](TripleIntervalArithmetic.lean),
+  [matrix row estimates](TripleRows.lean), [positivity](TripleDominance.lean),
+  [contraction](TripleContraction.lean), [uniqueness](TripleKrawczyk.lean),
+  [Schur exclusion](TripleLocalMaximum.lean) and the [strip bound](TripleStrip.lean).
+  [The combined theorem](TripleStationary.lean) exposes the replay equality,
+  compactness and the analytic realization of the measured Schur chart,
+  secants and curvature congruence as hypotheses. The finite lattice
+  enumeration remains external. [Native Verum](TripleInterval.vr) checks
+  ten parametric implications for interval arithmetic and the local proof.
+  [Numerical premises](triple_interval_contracts.py) are audited externally
+  and recorded separately in the receipt.
 
 [The numerical solver](triple_recovery.py) accepts an n-by-7 matrix of
 normalized preparations and an n-by-21 matrix of raw block covariance
@@ -760,8 +794,8 @@ in a fresh directory. The three files contain, respectively, the 21-setting
 near-limit design (`balanced.csv`), the exact integer-percent optimum
 (`percent.csv`) and the freely chosen two-setting candidate (`two.csv`).
 Use equal exposure per row within a file. Reserve a separate input for
-validation. The scripts require NumPy, with SciPy only for the optional
-`--search` step.
+validation. NumPy is required for interval checks and Verum replay.
+The optional numerical searches also use SciPy.
 
 ## Replay
 
@@ -769,6 +803,8 @@ From this directory use Lean 4.35.0 (Std only), a Python 3 interpreter and the n
 
 ~~~sh
 lake build
+set -o pipefail
+lake env lean -DwarningAsError=true --run checks/TripleReplay.lean | python3 -B triple_pair_grid.py --compare-lean
 python3 -B audit_lean.py --replay-kernels
 python3 -B ../check_action_access.py /path/to/math-foundations/lean4-mf-kernel --replay-kernels --origins-sweep
 python3 -B intervention_experiment.py
@@ -779,7 +815,10 @@ python3 -B triple_experiment.py
 python3 -B triple_pair_design.py --search
 python3 -B triple_free_pair.py --search --audit --steps 4096
 python3 -B triple_pair_local.py
-python3 -B -m unittest test_triple_experiment test_triple_pair_design test_triple_free_pair test_triple_pair_local test_triple_recovery
+python3 -B triple_pair_rounding.py
+python3 -B triple_pair_explore.py --limit 2636
+python3 -B triple_pair_explore.py --limit 2636 --pressure
+python3 -B -m unittest discover -p 'test_triple*.py'
 python3 -B -m unittest test_reference_trial
 python3 -B experiment.py
 python3 -B network_scale_experiment.py

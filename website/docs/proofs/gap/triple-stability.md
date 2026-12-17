@@ -150,14 +150,14 @@ The [pair certificate](https://github.com/gst-st/uhm/blob/main/verification/oper
 
 $$
 \begin{aligned}
-10^{11}p={}&(1026555974,2479789906,6038791951,10822018513,\\
-&11364992598,14556049689,53711801369),\\
-10^{11}q={}&(10736302646,8314154594,6355127996,31336563909,\\
-&20090024835,9138977751,14028848269).
+10^{11}p={}&(1026555962,2479789912,6038791956,10822018525,\\
+&11364992588,14556049695,53711801362),\\
+10^{11}q={}&(10736302638,8314154596,6355127997,31336563909,\\
+&20090024825,9138977755,14028848280).
 \end{aligned}
 $$
 
-[Integer elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) and an independent direction in $\ker N$ give $499436892314<10^{15}\gamma<499436892315$. At unit rate the worst-case error multiplier is below $2002.255$. In particular the restriction to two preparations is expensive. The 21-setting protocol above has a multiplier below $46.27$.
+[Integer elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) on $\ker N$ gives $4994368923149319209764539<10^{28}\gamma\le4994368923149319209764540$. At unit rate the worst-case error multiplier is below $2002.255$. In particular the restriction to two preparations is expensive. The 21-setting protocol above has a multiplier below $46.27$.
 
 ### A strict local maximum {#doublet}
 
@@ -185,7 +185,37 @@ $$
 499436892314931930841971805\le 10^{30}\gamma_{\rm loc}\le499436892314931930841971806 .
 $$
 
-Rounding the first six coordinates of each row to the nearest multiple of $10^{-11}$ and balancing the last gives a gain below $499436892307\cdot10^{-15}$. The integer design above is strictly better on that very grid. This is a control against identifying a stationary point, its rounded recipe and a grid optimum.
+### Which rounding is best? {#grid}
+
+The first six entries of each row are free. The last restores the unit sum. Rounding the local maximum coordinate by coordinate on the grid with denominator $10^{11}$ gives the following centre in counts.
+
+$$
+\begin{aligned}
+c_p={}&(1026555973,2479789907,6038791952,\\
+&10822018514,11364992597,14556049688),\\
+c_q={}&(10736302645,8314154594,6355127996,\\
+&31336563911,20090024835,9138977750).
+\end{aligned}
+$$
+
+**Finite optimum.** Allow each of the twelve counts to move independently by at most $12$ units from this centre. The design in [the two rows above](#free-pair) is the unique maximizer among all $25^{12}=59\,604\,644\,775\,390\,625$ such choices. This covers every grid point in the continuous local cube since $10^{11}2^{-33}+1/2<13$. The resulting gap satisfies $9.8655<10^{21}(\gamma_{\rm loc}-\gamma)<9.8656$. The experimental significance of this difference depends on preparation accuracy.
+
+**Why twelve coordinates reduce to two strips.** Set $\tau=4994368923149319209/10^{22}$ and round $10^6\tau^2$ down to a multiple of $2^{-208}$. At this fixed level any design with $\gamma>\tau$ must have $D\succeq0$. In turn use each of four multipliers
+
+$$
+Y_\pm=Y\pm T/8,\qquad
+T\in\left\{
+\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\begin{pmatrix}0&1\\1&0\end{pmatrix}\right\}.
+$$
+
+Here $Y$ is the dyadic centre of the multiplier box. On the hull of the count box and the expansion point the [checker](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_grid.py) establishes $Y_\pm\succ0$, $Y_\pm-4D\succ0$ and negative definite Hessians for all four potentials. Each potential at a competing design must therefore be nonnegative and bounded above by its affine tangent. Write $L$ for linearization at the dyadic centre. Combining opposite signs gives
+
+$$
+\left|L\,\operatorname{tr}(TD)\right|\le 8L\Phi .
+$$
+
+The right side is bounded upwards over the count box. The [exact lattice enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_rounding.py) encloses the two strips in an ellipsoid with outward rounding, verifies the integer basis change and completes squares with integer arithmetic. Only $56$ shifts satisfy both strip bounds. For $55$ of them a rational plane in the node kernel exhibits a direction below the trial level. An independent full inertia test on every finalist confirms exactly one pair above $\tau$.
 
 ### What can be excluded globally {#pair-cap}
 
@@ -194,6 +224,12 @@ Let $\Gamma_2$ be the supremum for two equally exposed preparations. The followi
 $$
 \gamma_{\rm loc}\le\Gamma_2\le\sqrt{353/900000}<0.019805.
 $$
+
+**Geometric obstructions.** Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).
+
+For the line obstruction let $V$ be the kernel of pair incidence and $D_p$ the diagonal of triple masses. With positive populations, $\ker A(p)=D_pV\subset\ker N$. The determinant of $[D_pV,D_qV]$ in fixed bases has degree $14$ in each row and changes sign under a site transposition. Indeed, this permutation swaps ten pairs of triples and one pair of sites, and the two basis changes on $V$ cancel. An invertible mixing of the two preparations multiplies the determinant by the fourteenth power of the mixing determinant. Choose the first mixed row constant on the six sites. Alternation then requires a Vandermonde factor of degree $15$ in the second row. This forces zero. Continuity covers vanishing populations.
+
+Exchanging the two rows identifies each relative rank permutation with its inverse. Two numerical searches over the $2636$ resulting order regions found no better point. Each search samples a region and cannot exclude the rest of it.
 
 **Two nearly dark sites.** Let $x\ge y$ be the two smallest populations of either preparation $p$. Then $\gamma^2\le(569/1280)(x+y)^2$, regardless of the other preparation $q$. To see why, take the kernel of the pair-versus-triple incidence matrix and multiply each component by its triple mass at $q$. These at least fourteen independent directions annihilate $A(q)$ and belong to $\ker N$ by the vanishing pair sums. Setting the ten bright rows of $A(p)$ to zero leaves a subspace of dimension at least four.
 
@@ -220,4 +256,8 @@ Lean proves the [least-squares inequality](https://github.com/gst-st/uhm/blob/ma
 
 The [Lean digit proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleRadix.lean) handles all carries, borrows and high digits. The [monomial decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSound.lean) uses homogeneity to recover the missing exponent. [Local comparisons](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLocalCertificate.lean) and the [35 substitutions and cubic](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleGlobal.lean) use the same expressions as the ordered-field proof. The [final theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleBound.lean) derives $716\min_i p_i+2520 S(p)\le168$ and $2100n\gamma^2<n$ for positive preparations, with no per-input bound as a premise.
 
-[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLift.vr) checks transport by nonnegative monomials and the assembly of the inequalities under explicit expansion identities and positive denominators. The [integer generator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_lift_contracts.py) checks 7005 coefficient pairs outside its kernel. The stronger two-setting ceiling uses a separate polynomial certificate and an analytic subspace argument. The interval proof, grid enumeration and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) run outside both proof kernels.
+[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleLift.vr) checks transport by nonnegative monomials and the assembly of the inequalities under explicit expansion identities and positive denominators. The [integer generator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_lift_contracts.py) checks 7005 coefficient pairs outside its kernel. The stronger two-setting ceiling uses a separate polynomial certificate and an analytic subspace argument.
+
+The [Lean evaluator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleEnclosure.lean) recomputes the dyadic matrix products and derivatives from the frame, centre and three proposed matrices. [Executable replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleReplay.lean) compares every entry of the [summary](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleRecord.lean) and tests corrupt inputs. The kernel checks its signs and level bracket. [Interval arithmetic](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleIntervalArithmetic.lean), [row sums](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleRows.lean) and [diagonal dominance](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDominance.lean) supply the bounds for [the root and the strict maximum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleStationary.lean). [The strip theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleStrip.lean) proves the necessary tangent inequalities. [An independent Lean computation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleGrid.lean) reproduces all four curvature checks. Before enumeration the joint replay compares all $28$ integers defining the two outward-rounded strips against the Python calculation.
+
+[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleInterval.vr) checks the error propagation, inverse tail, contraction, uniqueness and Schur exclusion under explicit hypotheses. The [arithmetic replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_interval_contracts.py) is external. The link between the evaluated matrices and the recorded integers is tested by execution. The analytic realization of the Schur derivatives, compactness and scalar calculus are explicit inputs to the Lean argument. The exact lattice search and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) run outside the kernels. No proof of global optimality on the two simplices follows.

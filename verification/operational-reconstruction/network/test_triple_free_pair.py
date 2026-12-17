@@ -1,5 +1,7 @@
 """Independent controls for the two-preparation certificates."""
 from fractions import Fraction as Q
+from itertools import product
+from random import Random
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -7,9 +9,72 @@ import numpy as np
 
 import triple_free_pair as free
 import triple_pair_design as design
+import triple_pair_rounding as rounding
 
 
 class FreePairTests(TestCase):
+    def test_exact_strip_enumeration_against_cartesian_product(self):
+        rng = Random(42)
+        for d in range(1, 5):
+            for _ in range(12):
+                normals = [[Q(rng.randint(-18, 18), rng.randint(1, 7))
+                            for _ in range(d)] for _ in range(2)]
+                offsets = [rng.randint(-7, 7) for _ in range(2)]
+                widths = [Q(rng.randint(0, 9), 3) for _ in range(2)]
+                limit = rng.randint(0, 2)
+                got = rounding.strip_shifts(normals, offsets, widths, limit)
+                expected = [x for x in product(range(-limit, limit+1), repeat=d)
+                            if all(abs(sum(a*b for a, b in zip(row, x))+c) <= width
+                                   for row, c, width in zip(normals, offsets, widths))]
+                self.assertEqual(sorted(got), expected)
+        # Dependent strips, nonzero offset, both closed endpoints included.
+        normals = [[1, 1, 1], [-2, -2, -2]]
+        got = rounding.strip_shifts(normals, [-2, 4], [1, 2], 1)
+        self.assertEqual(sorted(got), [x for x in product(range(-1, 2), repeat=3)
+                                       if 1 <= sum(x) <= 3])
+
+    def test_exact_strips_12_dimensions_large_coefficients(self):
+        # Six balanced base-25 digits identify each half of the point.
+        digits = (-12, 12, 0, -1, 7, -9, 12, 9, -11, 4, -6, -12)
+        big = 2**420+1
+        normals = [[big*25**i for i in range(6)] + [0]*6]
+        normals.append(normals[0][::-1])
+        offsets = [-sum(a*b for a, b in zip(row, digits)) for row in normals]
+        self.assertEqual(list(rounding.strip_shifts(normals, offsets, [0, 0], 12)), [digits])
+        offsets[0] += 1
+        self.assertEqual(list(rounding.strip_shifts(normals, offsets, [0, 0], 12)), [])
+        self.assertEqual(list(rounding.strip_shifts(normals, offsets, [1, 0], 12)), [digits])
+
+    def test_strip_rejects_invalid_constraints_and_bad_reduction(self):
+        for normal, offsets, widths, limit in (
+                ([[1.], [1]], [1, 0], [1, 1], 1),
+                ([[1], [1, 1]], [1, 0], [1, 1], 1),
+                ([[1], [1]], [1, 0], [-1, 1], 1),
+                ([[1], [1]], [1, 0], [1, 1], -1)):
+            with self.assertRaises(ValueError):
+                list(rounding.strip_shifts(normal, offsets, widths, limit))
+        with patch.object(rounding, '_reduce', return_value=[[512, 0, 0]]):
+            with self.assertRaisesRegex(ValueError, 'non-unimodular'):
+                list(rounding.strip_shifts([[0], [0]], [0, 0], [0, 0], 1))
+        with patch.object(rounding, '_reduce', return_value=[[256, 0, 1]]):
+            with self.assertRaisesRegex(ValueError, 'graph mismatch'):
+                list(rounding.strip_shifts([[0], [0]], [0, 0], [0, 0], 1))
+
+    def test_lattice_proposal_and_integer_improvement(self):
+        self.assertEqual(rounding.propose(), free.RECIPE)
+        for old, new in zip(free.CANDIDATE, free.RECIPE, strict=True):
+            self.assertEqual(sum(new), 10**11)
+            self.assertLessEqual(max(abs(x-y) for x, y in zip(old[:6], new[:6])), 11)
+        previous = (
+            (1026555974, 2479789906, 6038791951, 10822018513, 11364992598, 14556049689, 53711801369),
+            (10736302646, 8314154594, 6355127996, 31336563909, 20090024835, 9138977751, 14028848269),
+        )
+        for pair, lower in ((previous, 4994368923149031734),
+                            (free.RECIPE, 4994368923149319209)):
+            system = free._scaled_system(pair)
+            self.assertTrue(free._above(system, Q(lower, 10**22)))
+            self.assertFalse(free._above(system, Q(lower+1, 10**22)))
+
     def test_rounding_is_not_a_grid_optimum(self):
         p, q = free.RECIPE
         self.assertEqual((sum(p), sum(q)), (10**11, 10**11))

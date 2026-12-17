@@ -17,6 +17,7 @@ from inquiry_selection_law_contracts import (install as selection_law_contracts,
 from triple_noise_contracts import (logical as noise_types, specs as noise_specs,
                                      check_counts as check_noise_counts)
 from triple_lift_contracts import install as lift_contracts, check_controls as check_lift
+from triple_interval_contracts import install as interval_contracts, check_controls as check_interval
 from triple_contracts import install as triple_contracts, check_minor, check_moments, orientation_source
 import hashlib
 import json
@@ -2621,10 +2622,12 @@ SELECTION_LAW_TYPES, SELECTION_LAW_SPECS = selection_law_contracts(
     app,arity,pi,arrow,quantify,telescope,substitution,UNIVERSE)
 TRIPLE_TYPES, TRIPLE_SPECS = triple_contracts(app,arity,pi,arrow,telescope,UNIVERSE)
 LIFT_TYPES, LIFT_SPECS = lift_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
+INTERVAL_TYPES, INTERVAL_SPECS = interval_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 
 LOGICAL_TYPES = {
     **TRIPLE_TYPES,
     **LIFT_TYPES,
+    **INTERVAL_TYPES,
     **noise_types(app,arity,pi,arrow,quantify,telescope,UNIVERSE),
     **SELECTION_LAW_TYPES,
     **RETENTION_TYPES,
@@ -3290,6 +3293,7 @@ SPECS = [
     *TRIPLE_SPECS,
     *noise_specs(),
     *LIFT_SPECS,
+    *INTERVAL_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3329,6 +3333,10 @@ def main():
     lift = check_lift(expect)
     lift['source_sha256'] = digest((ROOT/'triple_lift_contracts.py').read_bytes())
     lift['polynomial_source_sha256'] = digest((ROOT/'triple_ceiling.py').read_bytes())
+    interval = check_interval(expect)
+    interval['sources'] = {name:digest((ROOT/name).read_bytes()) for name in (
+        'triple_interval_contracts.py', 'triple_pair_local.py', 'triple_free_pair.py',
+        'triple_pair_design.py', 'check_observed_noise.py')}
     check_minor((ROOT/'TripleMinor.vr').read_text(), expect)
     check_moments((ROOT/'TripleMoments.vr').read_text(), expect)
     expect((ROOT/'TripleOrientation.vr').read_text() == orientation_source(), 'wrong cofactor signs')
@@ -3344,6 +3352,7 @@ def main():
              'external_python_selection_law':selection,
              'external_python_noise':noise,
              'external_python_lift':lift,
+             'external_python_interval':interval,
              'triple_contracts_sha256':digest((ROOT/'triple_contracts.py').read_bytes()),
              'declarations':[]}
     for filename,profile,name,cases,old,new in SPECS:

@@ -1,0 +1,241 @@
+// Interval arithmetic for the two-preparation certificate. K denotes
+// nonnegative magnitudes, V normed values. No assumption of exact centres:
+// eps accounts for rounding the proposed centre, cap for outward rounding.
+// Use scalar multiplication here and the sum fold for matrix products.
+public theorem interval_product(
+    V:Type,K:Type,p:fn(V,V)->V,d:fn(V,V)->K,n:fn(V)->K,
+    add:fn(K,K)->K,mul:fn(K,K)->K,le:fn(K,K)->Type,
+    trans:fn<i:meta K,j:meta K,k:meta K>(le(i,j),le(j,k))->le(i,k),
+    times:fn<i:meta K,j:meta K,k:meta K,l:meta K>(le(i,j),le(k,l))->le(mul(i,k),mul(j,l)),
+    tri:fn<u:meta V,v:meta V,w:meta V,r:meta K,s:meta K>(le(d(u,v),r),le(d(v,w),s))->le(d(u,w),add(r,s)),
+    fixleft:fn<u:meta V,v:meta V,w:meta V,r:meta K>(le(d(v,w),r))->le(d(p(u,v),p(u,w)),mul(n(u),r)),
+    fixright:fn<u:meta V,v:meta V,w:meta V>(Path<V>(w,w))->le(d(p(u,w),p(v,w)),mul(d(u,v),n(w))),
+    size:fn<u:meta V,v:meta V,r:meta K>(le(d(u,v),r))->le(n(v),add(n(u),r)),
+    a:V,b:V,x:V,y:V,m:V,ra:K,rb:K,eps:K,cap:K,
+    ex:le(d(a,x),ra),ey:le(d(b,y),rb),rounding:le(d(m,p(a,b)),eps),
+    outward:le(add(eps,add(mul(n(a),rb),mul(ra,add(n(b),rb)))),cap)):
+    le(d(m,p(x,y)),cap)
+proof = trans(d(m,p(x,y)),add(eps,add(mul(n(a),rb),mul(ra,add(n(b),rb)))),cap,
+    tri(m,p(a,b),p(x,y),eps,add(mul(n(a),rb),mul(ra,add(n(b),rb))),rounding,
+        tri(p(a,b),p(a,y),p(x,y),mul(n(a),rb),mul(ra,add(n(b),rb)),
+            fixleft(a,b,y,rb,ey),
+            trans(d(p(a,y),p(x,y)),mul(d(a,x),n(y)),mul(ra,add(n(b),rb)),
+                fixright(a,x,y,@builtin_refl(y)),
+                times(d(a,x),ra,n(y),add(n(b),rb),ex,size(b,y,rb,ey))))),outward);
+
+// One arbitrary finite list, no hypothesis on the accumulated error.
+// Instantiate over unrounded products for each matrix entry, round once.
+public theorem interval_sum(
+    V:Type,K:Type,I:Type,z:V,o:K,sum:fn(V,V)->V,d:fn(V,V)->K,add:fn(K,K)->K,le:fn(K,K)->Type,
+    m:fn(I)->V,x:fn(I)->V,r:fn(I)->K,l:V,h:V,b:K,
+    base:le(d(z,z),o),
+    combine:fn<u:meta V,v:meta V,w:meta V,t:meta V,a:meta K,c:meta K>(
+        le(d(u,v),a),le(d(w,t),c))->le(d(sum(u,w),sum(v,t)),add(a,c)),
+    term:fn<i:meta I,a:meta K>(Path<K>(r(i),a))->le(d(m(i),x(i)),a),
+    rows:fn<P:meta fn(V,V,K)->Type>(P(z,z,o),
+        fn<i:meta I,u:meta V,v:meta V,a:meta K>(P(u,v,a))->P(sum(u,m(i)),sum(v,x(i)),add(a,r(i))))->P(l,h,b)):
+    le(d(l,h),b)
+proof = rows(|u:V| |v:V| |a:K| le(d(u,v),a),base,
+    |i:I| |u:V| |v:V| |a:K| |acc:le(d(u,v),a)|
+        combine(u,v,m(i),x(i),a,r(i),acc,term(i,r(i),@builtin_refl(r(i)))));
+
+// All variables are strictly positive. lo,hi bracket x and the two
+// integer divisions witness a*hi <= 1 <= b*lo. Both comparisons follow.
+public theorem interval_reciprocal(
+    K:Type,le:fn(K,K)->Type,mul:fn(K,K)->K,
+    trans:fn<i:meta K,j:meta K,k:meta K>(le(i,j),le(j,k))->le(i,k),
+    mono:fn<i:meta K,j:meta K,k:meta K>(le(i,j))->le(mul(k,i),mul(k,j)),
+    cancel:fn<i:meta K,j:meta K,k:meta K>(le(mul(i,k),mul(j,k)))->le(i,j),
+    lo:K,x:K,hi:K,a:K,y:K,b:K,one:K,
+    lower:le(lo,x),upper:le(x,hi),down:le(mul(a,hi),one),up:le(one,mul(b,lo)),
+    inv:Path<K>(mul(y,x),one),
+    subst:fn<i:meta K,j:meta K,P:meta fn(K)->Type>(Path<K>(i,j),P(j))->P(i),
+    F:Type,take:fn(le(a,y),le(y,b))->F):F
+proof = take(
+    cancel(a,y,x,trans(mul(a,x),mul(a,hi),mul(y,x),mono(x,hi,a,upper),
+        subst(mul(y,x),one,|s:K| le(mul(a,hi),s),inv,down))),
+    cancel(y,b,x,trans(mul(y,x),mul(b,lo),mul(b,x),
+        subst(mul(y,x),one,|s:K| le(s,mul(b,lo)),inv,up),mono(lo,x,b,lower))));
+
+// Inverse tail: E=I-RA, T=A^-1-R-ER, hence T=E(ER)+ET. The certificate
+// only tests e^2 ||R|| <= (1-e) cap, where e bounds ||E||. The proof
+// uses the recurrence, not a bound on T. K denotes nonnegative magnitudes.
+public theorem inverse_tail(
+    M:Type,K:Type,plus:fn(M,M)->M,prod:fn(M,M)->M,n:fn(M)->K,
+    add:fn(K,K)->K,mul:fn(K,K)->K,le:fn(K,K)->Type,below:fn(K)->Type,gap:fn(K)->K,
+    trans:fn<i:meta K,j:meta K,k:meta K>(le(i,j),le(j,k))->le(i,k),
+    bound:fn<u:meta M,v:meta M,t:meta M,a:meta K,b:meta K>(
+        Path<M>(t,plus(u,v)),le(n(u),a),le(n(v),b))->le(n(t),add(a,b)),
+    times:fn<u:meta M,v:meta M,a:meta K,b:meta K>(
+        le(n(u),a),le(n(v),b))->le(n(prod(u,v)),mul(a,b)),
+    rearrange:fn<i:meta K,j:meta K,k:meta K>(below(k),le(i,add(j,mul(k,i))))->le(mul(gap(k),i),j),
+    cancel:fn<i:meta K,j:meta K,k:meta K>(below(k),le(mul(gap(k),i),mul(gap(k),j)))->le(i,j),
+    E:M,R:M,T:M,e:K,r:K,cap:K,err:le(n(E),e),norm:le(n(R),r),
+    unit:below(e),recur:Path<M>(T,plus(prod(E,prod(E,R)),prod(E,T))),
+    reflexive:fn<a:meta K,b:meta K>(Path<K>(a,b))->le(a,b),
+    slack:le(mul(e,mul(e,r)),mul(gap(e),cap))):le(n(T),cap)
+proof = cancel(n(T),cap,e,unit,
+    trans(mul(gap(e),n(T)),mul(e,mul(e,r)),mul(gap(e),cap),
+        rearrange(n(T),mul(e,mul(e,r)),e,unit,
+            bound(prod(E,prod(E,R)),prod(E,T),T,mul(e,mul(e,r)),mul(e,n(T)),recur,
+                times(E,prod(E,R),e,mul(e,r),err,times(E,R,e,r,err,norm)),
+                times(E,T,e,n(T),err,reflexive(n(T),n(T),@builtin_refl(n(T)))))),slack));
+
+// Realization on a closed finite-dimensional cube. Compactness is used
+// just for the minimum of x -> d(x,g(x)) for ANY Lipschitz g. No fixed
+// point principle or root of F is assumed. The Lipschitz input is for
+// the whole cube; d(c,T(c)) alone would be insufficient.
+public theorem interval_root(
+    X:Type,K:Type,sub:fn(X,X)->X,d:fn(X,X)->K,add:fn(K,K)->K,mul:fn(K,K)->K,
+    le:fn(K,K)->Type,lt:fn(K,K)->Type,c:X,z:X,r:K,one:K,
+    trans:fn<i:meta K,j:meta K,k:meta K>(le(i,j),le(j,k))->le(i,k),
+    mono:fn<i:meta K,j:meta K,k:meta K>(le(i,j))->le(mul(k,i),mul(k,j)),
+    tri:fn<u:meta X,v:meta X,w:meta X,a:meta K,b:meta K>(le(d(u,v),a),le(d(v,w),b))->le(d(u,w),add(a,b)),
+    centre:le(d(c,c),r),
+    compact:fn<g:meta fn(X)->X,k:meta K,A:meta Type>(
+        fn<u:meta X,v:meta X>(le(d(c,u),r),le(d(c,v),r))->le(d(g(u),g(v)),mul(k,d(u,v))),
+        fn<x:meta X>(le(d(c,x),r),fn<y:meta X>(le(d(c,y),r))->le(d(x,g(x)),d(y,g(y))))->A)->A,
+    separate:fn<u:meta X,v:meta X,k:meta K>(lt(k,one),le(d(u,v),mul(k,d(u,v))))->Path<X>(u,v),
+    remove:fn<u:meta X,v:meta X>(Path<X>(u,sub(u,v)))->Path<X>(v,z),
+    R:fn(X)->X,F:fn(X)->X,k:K,delta:K,
+    reflect_zero:fn<u:meta X>(Path<X>(R(u),z))->Path<X>(u,z),
+    lip:fn<u:meta X,v:meta X>(le(d(c,u),r),le(d(c,v),r))->
+        le(d(sub(u,R(F(u))),sub(v,R(F(v)))),mul(k,d(u,v))),
+    err:le(d(c,sub(c,R(F(c)))),delta),budget:le(add(delta,mul(k,r)),r),shrink:lt(k,one),
+    A:Type,take:fn<x:meta X>(le(d(c,x),r),Path<X>(F(x),z))->A):A
+proof = compact(|u:X| sub(u,R(F(u))),k,A,lip,
+    |x:X| |inside:le(d(c,x),r)|
+    |least:fn<y:meta X>(le(d(c,y),r))->le(d(x,sub(x,R(F(x)))),d(y,sub(y,R(F(y)))))|
+    (|stays:le(d(c,sub(x,R(F(x)))),r)|
+        take(x,inside,reflect_zero(F(x),remove(x,R(F(x)),
+            separate(x,sub(x,R(F(x))),k,shrink,
+                trans(d(x,sub(x,R(F(x)))),d(sub(x,R(F(x))),sub(sub(x,R(F(x))),R(F(sub(x,R(F(x))))))),mul(k,d(x,sub(x,R(F(x))))),
+                    least(sub(x,R(F(x))),stays),lip(x,sub(x,R(F(x))),inside,stays)))))))(
+        trans(d(c,sub(x,R(F(x)))),add(delta,mul(k,r)),r,
+            tri(c,sub(c,R(F(c))),sub(x,R(F(x))),delta,mul(k,r),err,
+                trans(d(sub(c,R(F(c))),sub(x,R(F(x)))),mul(k,d(c,x)),mul(k,r),
+                    lip(c,x,centre,inside),mono(d(c,x),r,k,inside))),budget)));
+
+// Along a nonzero segment x(t) from the root take h(t)=tr(Y s0(t))
+// -rho/2 tr(s0(t)^2). The endpoint splits as tr(u0 s0) + (rho/2) tr(s0 s0)
+// where u0=Y-rho s0. The mean value theorem is used twice, first on h,
+// then on its derivative. A rival at least as good makes the shifted
+// Gram matrix nonnegative, hence also its compression to the Schur graph.
+// No assumption that h(1)<0 or that s0 is indefinite.
+public theorem interval_exclusion(
+    K:Type,M:Type,add:fn(K,K)->K,mul:fn(K,K)->K,le:fn(K,K)->Type,lt:fn(K,K)->Type,
+    z:K,one:K,segment:fn(K)->Type,deriv:fn(fn(K)->K,fn(K)->K)->Type,
+    psd:fn(M)->Type,pair:fn(M,M)->K,
+    mean:fn<f:meta fn(K)->K,g:meta fn(K)->K,t:meta K,A:meta Type>(
+        deriv(f,g),segment(t),fn<u:meta K>(segment(u),Path<K>(f(t),add(f(z),mul(t,g(u)))))->A)->A,
+    positive:fn<t:meta K>(segment(t))->lt(z,t),
+    scale:fn<a:meta K,b:meta K>(lt(z,a),lt(b,z))->lt(mul(a,b),z),
+    shift:fn<a:meta K,b:meta K,c:meta K>(Path<K>(a,z),lt(b,z),Path<K>(c,add(a,b)))->lt(c,z),
+    pairing:fn<m:meta M,n:meta M>(psd(m),psd(n))->le(z,pair(m,n)),
+    sum:fn<a:meta K,b:meta K>(le(z,a),le(z,b))->le(z,add(a,b)),
+    times:fn<a:meta K,b:meta K>(le(z,a),le(z,b))->le(z,mul(a,b)),
+    conflict:fn<a:meta K,b:meta K,A:meta Type>(Path<K>(a,b),lt(a,z),le(z,b))->A,
+    h:fn(K)->K,v:fn(K)->K,w:fn(K)->K,u0:M,s0:M,q:K,
+    last:segment(one),speed:deriv(h,v),acc:deriv(v,w),base:Path<K>(h(z),z),stationary:Path<K>(v(z),z),
+    curve:fn<t:meta K>(segment(t))->lt(w(t),z),
+    weight:le(z,q),effective:psd(u0),endpoint:Path<K>(h(one),add(pair(u0,s0),mul(q,pair(s0,s0)))),
+    N:Type,L:Type,nonneg:fn(N)->Type,compress:fn(N,L)->M,
+    preserve:fn<m:meta N,t:meta L>(nonneg(m))->psd(compress(m,t)),
+    subst:fn<p:meta M,q:meta M>(Path<M>(p,q),psd(p))->psd(q),
+    matrix:N,graph:L,schur:Path<M>(compress(matrix,graph),s0),
+    A:Type,rival:nonneg(matrix)):A
+proof = (|trial:psd(s0)| mean(h,v,one,A,speed,last,
+    |t:K| |inside:segment(t)| |first:Path<K>(h(one),add(h(z),mul(one,v(t))))|
+    mean(v,w,t,A,acc,inside,
+        |u:K| |earlier:segment(u)| |second:Path<K>(v(t),add(v(z),mul(t,w(u))))|
+        conflict(h(one),add(pair(u0,s0),mul(q,pair(s0,s0))),A,endpoint,
+            shift(h(z),mul(one,v(t)),h(one),base,
+                scale(one,v(t),positive(one,last),
+                    shift(v(z),mul(t,w(u)),v(t),stationary,
+                        scale(t,w(u),positive(t,inside),curve(u,earlier)),second)),first),
+            sum(pair(u0,s0),mul(q,pair(s0,s0)),pairing(u0,s0,effective,trial),
+                times(q,pair(s0,s0),weight,pairing(s0,s0,trial,trial)))))))(
+    subst(compress(matrix,graph),s0,schur,preserve(matrix,graph,rival)));
+
+// Each output coordinate may use a DIFFERENT point from the segment in
+// the scalar MVT. A common point for the full vector is never assumed.
+// row(i,t) bounds the absolute row sum of the derivative at that point.
+public theorem interval_lipschitz(
+    X:Type,I:Type,K:Type,d:fn(X,X)->K,part:fn(I,X,X)->K,le:fn(K,K)->Type,
+    mul:fn(K,K)->K,c:X,r:K,k:K,g:fn(X)->X,slope:fn(I,X,X,X)->K,row:fn(I,X)->K,
+    trans:fn<i:meta K,j:meta K,l:meta K>(le(i,j),le(j,l))->le(i,l),
+    mono:fn<i:meta K,j:meta K,l:meta K>(le(i,j))->le(mul(i,l),mul(j,l)),
+    peak:fn<u:meta X,v:meta X,A:meta Type>(
+        fn<i:meta I>(Path<K>(d(u,v),part(i,u,v)))->A)->A,
+    secant:fn<i:meta I,u:meta X,v:meta X,A:meta Type>(le(d(c,u),r),le(d(c,v),r),
+        fn<t:meta X>(le(d(c,t),r),Path<K>(part(i,g(u),g(v)),slope(i,t,u,v)))->A)->A,
+    estimate:fn<i:meta I,t:meta X,u:meta X,v:meta X>(
+        le(d(c,t),r))->le(slope(i,t,u,v),mul(row(i,t),d(u,v))),
+    envelope:fn<i:meta I,t:meta X>(le(d(c,t),r))->le(row(i,t),k),
+    subst:fn<i:meta K,j:meta K,l:meta K>(Path<K>(i,j),le(j,l))->le(i,l),
+    x:X,y:X,left:le(d(c,x),r),right:le(d(c,y),r)):le(d(g(x),g(y)),mul(k,d(x,y)))
+proof = peak(g(x),g(y),le(d(g(x),g(y)),mul(k,d(x,y))),
+    |i:I| |maximal:Path<K>(d(g(x),g(y)),part(i,g(x),g(y)))|
+    subst(d(g(x),g(y)),part(i,g(x),g(y)),mul(k,d(x,y)),maximal,
+        secant(i,x,y,le(part(i,g(x),g(y)),mul(k,d(x,y))),left,right,
+            |t:X| |inside:le(d(c,t),r)| |equal:Path<K>(part(i,g(x),g(y)),slope(i,t,x,y))|
+            subst(part(i,g(x),g(y)),slope(i,t,x,y),mul(k,d(x,y)),equal,
+                trans(slope(i,t,x,y),mul(row(i,t),d(x,y)),mul(k,d(x,y)),
+                    estimate(i,t,x,y,inside),mono(row(i,t),k,d(x,y),envelope(i,t,inside)))))));
+
+// For a real eigenvalue take a coordinate where the absolute eigenvector
+// entry w is largest. The row equation and triangle inequality give
+// diag(i)*w <= lambda*w + radius(i)*w. Strict row dominance forces a
+// positive eigenvalue. No definiteness or invertibility premise.
+public theorem interval_eigen(
+    I:Type,K:Type,z:K,add:fn(K,K)->K,mul:fn(K,K)->K,le:fn(K,K)->Type,lt:fn(K,K)->Type,
+    diag:fn(I)->K,rad:fn(I)->K,value:K,
+    stretch:fn<a:meta K,b:meta K,w:meta K>(lt(a,b),lt(z,w))->lt(mul(a,w),mul(b,w)),
+    step:fn<a:meta K,b:meta K,t:meta K>(lt(a,b),le(b,add(t,a)))->lt(z,t),
+    cancel:fn<a:meta K,w:meta K>(lt(z,w),lt(z,mul(a,w)))->lt(z,a),
+    strict:fn<i:meta I,t:meta K>(Path<K>(diag(i),t))->lt(rad(i),t),
+    coordinate:fn<A:meta Type>(fn<i:meta I,w:meta K>(
+        lt(z,w),le(mul(diag(i),w),add(mul(value,w),mul(rad(i),w))))->A)->A):
+    lt(z,value)
+proof = coordinate(lt(z,value),|i:I| |w:K| |largest:lt(z,w)|
+    |equation:le(mul(diag(i),w),add(mul(value,w),mul(rad(i),w)))|
+    cancel(value,w,largest,
+        step(mul(rad(i),w),mul(diag(i),w),mul(value,w),
+            stretch(rad(i),diag(i),w,strict(i,diag(i),@builtin_refl(diag(i))),largest),equation)));
+
+// If AB has trivial kernel then A has trivial kernel for finite-dimensional
+// square linear maps (rank-nullity). Here A=pre and B is the Jacobian at
+// the centre. A strict bound on I-AB supplies the missing premise.
+public theorem interval_preconditioner(
+    X:Type,K:Type,z:X,one:K,n:fn(X)->K,mul:fn(K,K)->K,le:fn(K,K)->Type,lt:fn(K,K)->Type,
+    sub:fn(X,X)->X,is_linear:fn(fn(X)->X)->Type,
+    rank:fn<a:meta fn(X)->X,b:meta fn(X)->X>(
+        is_linear(a),is_linear(b),fn<x:meta X>(Path<X>(a(b(x)),z))->Path<X>(x,z))->
+        fn<u:meta X>(Path<X>(a(u),z))->Path<X>(u,z),
+    same:fn<x:meta X,y:meta X,k:meta K>(Path<X>(y,z),le(n(sub(x,y)),mul(k,n(x))))->le(n(x),mul(k,n(x))),
+    separate:fn<x:meta X,k:meta K>(lt(k,one),le(n(x),mul(k,n(x))))->Path<X>(x,z),
+    pre:fn(X)->X,jac:fn(X)->X,k:K,a:is_linear(pre),b:is_linear(jac),shrink:lt(k,one),
+    residual:fn<x:meta X,t:meta K>(Path<K>(n(x),t))->le(n(sub(x,pre(jac(x)))),mul(k,t)),
+    u:X,h:Path<X>(pre(u),z)):Path<X>(u,z)
+proof = rank(pre,jac,a,b,
+    |x:X| |zero:Path<X>(pre(jac(x)),z)|
+    separate(x,k,shrink,same(x,pre(jac(x)),k,zero,residual(x,n(x),@builtin_refl(n(x))))),u,h);
+
+// Two roots in the cube are fixed by x -> x-RF(x). The Lipschitz
+// bound forces their distance to vanish. The linear map R need not be
+// injective for this direction of the implication.
+public theorem interval_unique(
+    X:Type,K:Type,z:X,c:X,r:K,k:K,one:K,sub:fn(X,X)->X,d:fn(X,X)->K,
+    mul:fn(K,K)->K,le:fn(K,K)->Type,lt:fn(K,K)->Type,
+    erase:fn<x:meta X,y:meta X>(Path<X>(y,z))->Path<X>(sub(x,y),x),
+    transport:fn<u:meta X,v:meta X,x:meta X,y:meta X,a:meta K>(
+        Path<X>(u,x),Path<X>(v,y),le(d(u,v),a))->le(d(x,y),a),
+    separate:fn<x:meta X,y:meta X,b:meta K>(lt(b,one),le(d(x,y),mul(b,d(x,y))))->Path<X>(x,y),
+    pre:fn(X)->X,f:fn(X)->X,zero:fn<x:meta X>(Path<X>(x,z))->Path<X>(pre(x),z),
+    lip:fn<u:meta X,v:meta X>(le(d(c,u),r),le(d(c,v),r))->
+        le(d(sub(u,pre(f(u))),sub(v,pre(f(v)))),mul(k,d(u,v))),
+    shrink:lt(k,one),a:X,b:X,ha:le(d(c,a),r),hb:le(d(c,b),r),fa:Path<X>(f(a),z),fb:Path<X>(f(b),z)):
+    Path<X>(a,b)
+proof = separate(a,b,k,shrink,
+    transport(sub(a,pre(f(a))),sub(b,pre(f(b))),a,b,mul(k,d(a,b)),
+        erase(a,pre(f(a)),zero(f(a),fa)),erase(b,pre(f(b)),zero(f(b),fb)),lip(a,b,ha,hb)));

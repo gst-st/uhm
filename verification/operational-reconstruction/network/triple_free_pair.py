@@ -25,12 +25,11 @@ CANDIDATE = (
     (10736302645, 8314154594, 6355127996, 31336563911, 20090024835, 9138977750, 14028848269),
 )
 
-# A *different* rational preparation on the same grid. Paired transfers
-# were proposed by matching opposite traceless perturbations of the active
-# two-dimensional Gram block. Only the exact test decides improvement.
+# Lattice proposal on the same grid, reproduced by triple_pair_rounding.
+# Only the integer gain comparison decides improvement.
 RECIPE = (
-    (1026555974, 2479789906, 6038791951, 10822018513, 11364992598, 14556049689, 53711801369),
-    (10736302646, 8314154594, 6355127996, 31336563909, 20090024835, 9138977751, 14028848269),
+    (1026555962, 2479789912, 6038791956, 10822018525, 11364992588, 14556049695, 53711801362),
+    (10736302638, 8314154596, 6355127997, 31336563909, 20090024825, 9138977755, 14028848280),
 )
 
 
