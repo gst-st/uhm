@@ -15,11 +15,13 @@ open FirstSource ActicaProduction SelfTrace
 
 variable (b : Int → Int → Bool)
 
-def table : Point → Point → Point
+def extend (f : Int → Int → Int) : Point → Point → Point
   | low, x => x
   | high, x => shift 1 x
-  | cell i, cell j => cell (if b i j then j+1 else j)
+  | cell i, cell j => cell (f i j)
   | cell _, x => x
+
+abbrev table := extend (fun i j => if b i j then j+1 else j)
 
 theorem two (a x : Point) : table b a x = x ∨ table b a x = shift 1 x := by
   cases a with
@@ -29,7 +31,7 @@ theorem two (a x : Point) : table b a x = x ∨ table b a x = shift 1 x := by
     cases x with
     | low => exact .inl rfl
     | high => exact .inl rfl
-    | cell j => cases h : b i j <;> simp [table,shift,h]
+    | cell j => cases h : b i j <;> simp [table,extend,shift,h]
 
 theorem signal_order (a : Point) {x y : Point} (h : arrow x y) :
     arrow (table b a x) (table b a y) := by
@@ -37,29 +39,32 @@ theorem signal_order (a : Point) {x y : Point} (h : arrow x y) :
   | low => exact h
   | high => exact (shift_arrow 1 _ _).mpr h
   | cell i =>
-    cases x <;> cases y <;> simp_all [arrow,table]
+    cases x <;> cases y <;> simp_all [arrow,table,extend]
     rename_i j k
     by_cases eq : j = k
     · subst j
       exact Int.le_refl _
     split <;> split <;> omega
 
-abbrev system : Actica13Sig :=
+abbrev interior (f : Int → Int → Int)
+    (ok : ∀ a, ∀ {x y}, arrow x y → arrow (extend f a x) (extend f a y)) : Actica13Sig :=
   { model 0 with
     ρ := id
-    eval := fun a => lift (table b a) (signal_order b a)
-    act := table b }
+    eval := fun a => lift (extend f a) (ok a)
+    act := extend f }
 
-theorem signature : SatAll13Act (system b) ∧ SatA5_inj (system b) := by
+theorem interior_signature (f : Int → Int → Int)
+    (ok : ∀ a, ∀ {x y}, arrow x y → arrow (extend f a x) (extend f a y)) :
+    SatAll13Act (interior f ok) ∧ SatA5_inj (interior f ok) := by
   obtain ⟨⟨h0,h1,h2,h3,_,h5,_,_,_,h9,v,s,t⟩,inj⟩ := Selective.signature id
-  have active : (system b).IsA high := fun h => nomatch h
+  have active : (interior f ok).IsA high := fun h => nomatch h
   have ne : ¬ ObjEquiv space (cell 1) anchor :=
     fun e => (by decide : (1 : Int) ≠ 0) (Point.cell.inj ((equivalent _ _).mp e))
   refine ⟨⟨h0,h1,h2,h3,fun _ _ => rfl,h5,⟨high,active,anchor,ne⟩,
     ⟨idStrict2Functor _,rfl,high,active,fun _ => objEquiv_refl _ _⟩,
     ⟨high,active,anchor,rfl,⟨show (0:Int) ≤ 1 by decide⟩,?_⟩,h9,v,s,t⟩,inj⟩
   intro u rep
-  have orbit (n : Nat) : iterA (system b) high n anchor = stages n := by
+  have orbit (n : Nat) : iterA (interior f ok) high n anchor = stages n := by
     induction n with
     | zero => rfl
     | succ n ih => exact congrArg (shift 1) ih
@@ -70,6 +75,11 @@ theorem signature : SatAll13Act (system b) ∧ SatA5_inj (system b) := by
   intro e
   let g := rep.fromRep x ⟨e⟩
   exact ⟨g.stage,by rw [← orbit]; exact g.hom.down⟩
+
+abbrev system := interior (fun i j => if b i j then j+1 else j) (signal_order b)
+
+theorem signature : SatAll13Act (system b) ∧ SatA5_inj (system b) :=
+  interior_signature _ _
 
 abbrev machine : AutRealObj :=
   { plant 0 with
@@ -84,7 +94,7 @@ theorem threshold (p : Int → Int) :
   intro q
   have eq : table q = Selective.table p := by
     funext a x
-    cases a <;> cases x <;> simp [table,q,Selective.table,Selective.code,applyAt]
+    cases a <;> cases x <;> simp [table,extend,q,Selective.table,Selective.code,applyAt]
   refine ⟨eq,?_⟩
   unfold machine system
   simp only [eq]
@@ -100,7 +110,7 @@ def certificate : SelfReproCert (machine b) where
 theorem diagonal (live : ∀ i, b i i = true) (x : Point) :
     (system b).act x x = shift 1 x := by
   change table b x x = _
-  cases x <;> simp [table,shift,live]
+  cases x <;> simp [table,extend,shift,live]
 
 def powered (i : Int) := Carry.orbit (update (certificate b)) ⟨cell i,trivial⟩
 
@@ -149,10 +159,10 @@ theorem collision (stay : b 0 1 = false) (go : b 0 2 = true) (live : b 1 1 = tru
     f (cell 3) = f (cell 2) := by
   have h : Selective.table p (f anchor) (f (cell 1)) = f (cell 1) := by
     rw [← map]
-    simp [table,stay]
+    simp [table,extend,stay]
   have eq := persistent p _ _ h
   rw [← map,← map] at eq
-  simpa [anchor,table,live,go] using eq
+  simpa [anchor,table,extend,live,go] using eq
 
 theorem faithful (apart : ∀ i k : Int, i < k → ∃ j, b i j = false ∧ b k j = true) :
     Function.Injective (system b).act := by
@@ -160,19 +170,19 @@ theorem faithful (apart : ∀ i k : Int, i < k → ∃ j, b i j = false ∧ b k 
     obtain ⟨j,h,g⟩ := apart i k lt
     intro eq
     have bad := congrFun eq (cell j)
-    simp [table,h,g] at bad
+    simp [table,extend,h,g] at bad
     omega
   have lo (i : Int) : table b low ≠ table b (cell i) := by
     obtain ⟨j,_,g⟩ := apart (i-1) i (by omega)
     intro eq
     have bad := congrFun eq (cell j)
-    simp [table,g] at bad
+    simp [table,extend,g] at bad
     omega
   have hi (i : Int) : table b high ≠ table b (cell i) := by
     obtain ⟨j,h,_⟩ := apart i (i+1) (by omega)
     intro eq
     have bad := congrFun eq (cell j)
-    simp [table,shift,h] at bad
+    simp [table,extend,shift,h] at bad
     omega
   have ends : table b low ≠ table b high :=
     fun eq => (by decide : cell 0 ≠ cell 1) (congrFun eq anchor)
@@ -214,7 +224,7 @@ private theorem witness (live : ∀ i, b i i = true)
     (stay : b 0 1 = false) (go : b 0 2 = true) : Counterexample b := by
   refine ⟨(signature b).1,(signature b).2,⟨certificate b⟩,faithful b apart,
     diagonal b live,executed b live,?_,?_⟩
-  · simp [refusal,executed b live,machine,system,table,anchor,stay,go]
+  · simp [refusal,executed b live,machine,system,interior,extend,anchor,stay,go]
   intro p f inj map
   exact (by decide : cell 3 ≠ cell 2) (inj (collision b stay go (live 1) p f map))
 
@@ -234,7 +244,7 @@ theorem covariant_example : Counterexample gap ∧
   change shift k (table gap a x) = table gap (shift k a) (shift k x)
   have stable (i j : Int) : gap (i+k) (j+k) = gap i j := by
     simp [gap,show i+k+2 = i+2+k by omega]
-  cases a <;> cases x <;> simp [table,shift,stable] <;> first | split <;> omega | omega
+  cases a <;> cases x <;> simp [table,extend,shift,stable] <;> first | split <;> omega | omega
 
 /-- An advance at signal j is first available at name slot j.
 Every name still occurs. Signals 0 and 2 share the first slot. -/
@@ -281,7 +291,7 @@ theorem name_order (mono : ∀ i j u : Int, j ≤ i → b j u = true → b i u =
       | low => rfl
       | high => trivial
       | cell u =>
-        simp only [table,arrow]
+        simp only [table,extend,arrow]
         split <;> split <;> try omega
         rename_i h g
         exact False.elim (g (mono i j u ac h))

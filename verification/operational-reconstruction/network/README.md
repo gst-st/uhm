@@ -116,6 +116,34 @@ here. The finite checks cover 376 periodic profiles, 930 transient and
 periodic binary schedules and 1,176 calibration and contact comparisons.
 These counts describe finite controls, not the domain of the proofs.
 
+## Closed routing and reciprocal production
+
+[ActicaClosedRoute](../ActicaClosedRoute.lean) derives the command return
+from two conserved products, fixed targets, autonomy of one output and a
+measurable interaction. It tests retention by comparing the products at a
+fixed state and its successor. [ActicaContactWindow](../ActicaContactWindow.lean)
+gives the unordered interaction test and the finite prediction from two
+neighbor trials. [ActicaJointContact](../ActicaJointContact.lean) proves
+when the same production run in both directions generates incompatible
+requirements, how much one report must communicate, and how a conservative
+binary interaction can supply the two environments. The growth theorem
+uses the existing inheritance and resource assumptions.
+
+[ActicaRouteModels](../ActicaRouteModels.lean) realizes every synchronous
+signal-monotone table under the thirteen conditions with injective naming,
+a production certificate and sound cross trials. Its counterexamples include
+a retained early partner and complete erasure of raw conflict in three steps.
+The action audit checks these modules and the shared construction in
+[ActicaSourceFreedom](../ActicaSourceFreedom.lean).
+
+[JointContact.vr](JointContact.vr) checks the two-product cancellation,
+discrete retention induction and transport of overshoot with [independent
+types and mutations](joint_contact_contracts.py). Run
+`python3 -B -m unittest test_joint_contact` here for all four fixed
+target choices on each of 4,096 synchronous three-input-stage tables with
+outputs 0 through 3, monotone rows through length seven, 1,764 binary
+delay and overshoot schedules, and controls for stale stock and erasure.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

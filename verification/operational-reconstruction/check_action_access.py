@@ -30,6 +30,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryCofinal', '+InquiryEventBoundary', '+InquiryThreshold', '+InquiryCompression',
                 '+InquiryOccurrence', '+InquiryWaiting', '+InquiryWaitingTime', '+InquiryCarry', '+InquiryProvision', '+InquirySymmetry',
                 '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance',
+                '+InquiryBranching',
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -66,7 +67,8 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaLawPhase', 'ActicaSourceFreedom', 'ActicaSourceInstrument', 'ActicaSourceBridge',
            'ActicaSourceResponse', 'ActicaSourceCases', 'ActicaSourceExperiment', 'ActicaSourceSelection',
            'ActicaRenewalFeedback', 'ActicaLastLoss', 'ActicaRenewalModes', 'ActicaRenewalLineage',
-           'ActicaRenewalAccess', 'ActicaRenewalExamples')
+           'ActicaRenewalAccess', 'ActicaRenewalExamples', 'ActicaClosedRoute',
+           'ActicaJointContact', 'ActicaRouteModels', 'ActicaContactWindow')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -149,5 +151,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.SourceCases.certificate', 'UHM.Source.report', 'UHM.Source.floorAt',
                        'UHM.Source.Feedback.effective', 'UHM.Source.Feedback.result',
                        'UHM.Source.Feedback.population', 'UHM.Source.Feedback.countOnBench',
-                       'UHM.Source.Feedback.onceModes'))
+                       'UHM.Source.Feedback.onceModes', 'UHM.Source.Feedback.runRoute',
+                       'UHM.Source.Feedback.callAt', 'UHM.Source.Feedback.meet',
+                       'UHM.Source.Feedback.descendants', 'UHM.Source.Feedback.Realization.engine',
+                       'UHM.Source.Feedback.Realization.cert', 'UHM.Source.Feedback.Realization.reserve',
+                       'UHM.Source.Feedback.Realization.alternating'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

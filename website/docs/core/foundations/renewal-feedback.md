@@ -75,6 +75,8 @@ $$
 n\ge 2\quad\land\quad \forall i\ge n,\quad a_i=a_n .
 $$
 
+[Two observed products](./reciprocal-contact#route) can determine the feedback wiring. [Reciprocal production](./reciprocal-contact#contact) explains when the opposed demands in this experiment arise.
+
 ## A discriminating experiment {#experiment}
 
 [P] Fix the mode bound independently, hold back starting ages and widths, and record both input roles separately. Compare a recurring loss with one isolated loss. For the same renewal supply cross two controls, opposite versus parallel ports and raw versus clock-matched readings. Count every founder and every failure. Test the predicted loss of contrast at the deadline. A disagreement challenges the whole protocol. A finite trace by itself cannot certify that a future last loss is impossible.

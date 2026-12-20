@@ -1,0 +1,33 @@
+// Eliminate either orientation of the two surviving products.
+// E represents equality, transitivity is the only law used here.
+public theorem joint_routing(
+    X:Type,E:fn(X,X)->Type,
+    compose:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    u:X,v:X,r:X,s:X,clock:E(s,v),
+    route:fn<F:meta Type>(fn(E(u,r),E(v,s))->F,fn(E(u,s),E(v,r))->F)->F):E(u,r)
+proof = route(E(u,r),|p:E(u,r)| |q:E(v,s)| p,
+    |p:E(u,s)| |q:E(v,r)| compose(u,s,r,p,compose(s,v,r,clock,q)));
+
+// On a discrete chain, monotonicity and inability to undo one fresh
+// renewal force retention throughout an arbitrarily long orbit.
+public theorem joint_retention(
+    X:Type,d:fn(X)->X,f:fn(X)->X,L:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(L(i,j),L(j,k))->L(i,k),
+    mono:fn<i:meta X,j:meta X>(L(i,j))->L(f(i),f(j)),
+    discrete:fn<i:meta X,j:meta X>(L(i,j),fn<F:meta Type>(Path<X>(j,i))->F)->L(d(i),j),
+    fresh:fn<i:meta X,F:meta Type>(Path<X>(f(d(i)),i))->F,
+    x:X,z:X,base:L(x,f(x)),
+    orbit:fn<P:meta fn(X)->Type>(P(x),fn<i:meta X>(L(i,d(i)),P(i))->P(d(i)))->P(z)):L(z,f(z))
+proof = orbit(|i:X| L(i,f(i)),base,|i:X| |step:L(i,d(i))| |ih:L(i,f(i))|
+    discrete(i,f(d(i)),trans(i,f(i),f(d(i)),ih,mono(i,d(i),step)),fresh(i)));
+
+// A persistent lead forces overshoot even across larger gaps.
+// L is order, D is strict order. No relation to policy or fitness.
+public theorem joint_overshoot(
+    X:Type,d:fn(X)->X,m:fn(X,X)->X,L:fn(X,X)->Type,D:fn(X,X)->Type,
+    successor:fn<i:meta X,j:meta X>(D(i,j))->L(d(i),j),
+    mono:fn<i:meta X,j:meta X,k:meta X>(L(i,j))->L(m(i,k),m(j,k)),
+    chain:fn<i:meta X,j:meta X,k:meta X>(D(i,j),L(j,k))->D(i,k),
+    x:X,y:X,apart:D(x,y),ahead:D(d(x),m(d(x),x))):D(d(x),m(y,x))
+proof = chain(d(x),m(d(x),x),m(y,x),ahead,
+    mono(d(x),y,x,successor(x,y,apart)));
