@@ -724,7 +724,7 @@ or a fixed cost per switch changes the design problem.
   elimination on the full node kernel. The [strict local optimum](triple_pair_local.py)
   uses a dyadic contraction, two active modes and a negative Hessian
   certificate. No observed cover or outcome enters the design.
-  The [joint ceiling](triple_joint_ceiling.py) used by global subdivision is
+  The [six-cell ceiling](triple_joint_ceiling.py) is
   11177/32000000 on squared gain. Partition the seven bivariate site
   populations into six cells. The two midpoint systems on the five
   remaining sites have the same weighted row sum. A common nonzero vector
@@ -791,9 +791,24 @@ or a fixed cost per switch changes the design problem.
   stronger multiplier 17. The volume comparison uses analytic integration
   over two forest edges. The lower bounds exceed 0.40% on two endpoint
   facets or 0.57% on the product of input simplices, in flat coordinates.
-  Before each split, the global search takes the smaller of the
-  small-mass bound and the best two-label contrast bound. The same
-  two labels must work throughout the cell and in both measurements.
+  The global search now starts at squared gain 9/40000. The
+  [population-dependent centre](triple_warp.py) gives the transformed
+  contrast x(1−x). [Packing](triple_packing.py) uses both mass budgets
+  simultaneously, first alone and then with the two-smallest-masses
+  criterion. [Scalar replay](checks/TripleWarpReplay.lean) and
+  [packing replay](checks/TriplePackingReplay.lean) recompute the signs
+  and close every occupancy by outward rounding outside the theorem kernel.
+  The ordered-field implications in TripleCollision use the sparse
+  witness, edge inequality and geometric packing statements as premises.
+  Before subdivision, [cell tests](triple_transversal.py) use symmetric
+  Bernstein coefficients for transformed contrasts, including mixed terms.
+  A second test selects one matching for the entire cell. Its alternating
+  direction varies with both endpoints. [Lean](TripleTransversal.lean)
+  proves the two-shot and perturbation bounds given the incidence,
+  mass and pure-site decomposition identities. [Verum](TripleMixture.vr)
+  propagates the norm bound through positive mixtures. [Exact tests](test_triple_packing.py)
+  check all 105 supports, 5145 pure-site pairs and the three parabolic
+  families. The fourth parabolic chord is a negative control.
   The optional second-peak check reruns the local proof on a different
   doublet and uses a strict tube cover without local acceptance leaves.
   Its gain interval is disjoint from the leading peak's interval.
@@ -912,6 +927,10 @@ python3 -B triple_pair_design.py --search
 python3 -B triple_free_pair.py --search --audit --steps 4096
 python3 -B triple_pair_local.py
 python3 -B triple_joint_ceiling.py
+python3 -B triple_packing.py
+python3 -B triple_transversal.py
+lake env lean -DwarningAsError=true --run checks/TripleWarpReplay.lean
+lake env lean -DwarningAsError=true --run checks/TriplePackingReplay.lean
 python3 -B triple_chord.py --stream | lake env lean -DwarningAsError=true --run checks/TripleChordReplay.lean
 lake build triple_family_replay
 python3 -B triple_family.py --stream | .lake/build/bin/triple_family_replay

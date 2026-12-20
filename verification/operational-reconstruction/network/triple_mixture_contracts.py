@@ -169,7 +169,28 @@ def install(app, arity, arrow, quantify, telescope, universe):
                    ('lo',le(sq(a),h)), ('hi',le(sq(b),h))]
         return telescope(inputs,le(add(sq(mix(x,y,a,b)),sq(mix(r,s,a,b))),add(h,h)))
 
+    def minor_cone():
+        plus, t, norm, lt, pos = map(op, ('plus','t','norm','lt','pos'))
+        a,b,c,d,h,i,j,k,l,u,v = 'abcdhijkluv'
+        inputs = repeated('K V', universe) + repeated('add mul', scalar)
+        inputs += [('plus',arity('V','V','V')), ('t',arity('K','V','V')), ('norm',arrow('V','K'))]
+        inputs += repeated('le lt',order) + [
+            ('pos',arrow('K',universe)),
+            ('triangle',rule('uv','VV',eq('V',u,u),le(norm(plus(u,v)),add(norm(u),norm(v))))),
+            ('scale',rule('iub','KVK',pos(i),lt(norm(u),b),lt(norm(t(i,u)),mul(i,b)))),
+            ('combine',rule('abcd','KKKK',lt(a,c),lt(b,d),lt(add(a,b),add(c,d)))),
+            ('chain',rule('abc','KKK',le(a,b),lt(b,c),lt(a,c))),
+            ('dist',law('ijkhl','KKKKK',add(mul(i,mul(k,h)),mul(j,mul(k,l))),
+                        mul(k,add(mul(i,h),mul(j,l))))),
+            ('subst',rule('abc','KKK',eq('K',b,c),lt(a,b),lt(a,c)))]
+        inputs += repeated('x y g H J','K') + repeated('U Vv','V')
+        inputs += [('px',pos('x')), ('py',pos('y')),
+                   ('left',lt(norm('U'),mul('g','H'))), ('right',lt(norm('Vv'),mul('g','J')))]
+        return telescope(inputs,lt(norm(plus(t('x','U'),t('y','Vv'))),
+                                    mul('g',add(mul('x','H'),mul('y','J')))))
+
     controls = [
+        ('mixture_minor_cone', minor_cone, 'right:lt(norm(Vv),mul(g,J))', 'right:lt(norm(Vv),mul(g,H))'),
         ('mixture_contrast', contrast, 'hi:le(sq(b),h)', 'hi:le(sq(a),h)'),
         ('mixture_budget', budget, 'strictBound:lt(e,mul(g,m))', 'strictBound:le(e,mul(g,m))'),
         ('mixture_determinant', determinant, 't(diff(mul(a,d),mul(b,c)),sub(D(p,v),D(q,w)))',

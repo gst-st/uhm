@@ -321,7 +321,7 @@ There are $923$ primitive centres per facet, hence $7\cdot6\cdot923^2=35\,781\,0
 Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
 
 $$
-\gamma_{\rm loc}\le\Gamma_2\le\sqrt{11177/32000000}<0.018690.
+\gamma_{\rm loc}\le\Gamma_2\le 3/200=0.015.
 $$
 
 **A shared test direction on every pair of simplices.** Split the first coordinate into bins at $0.093,0.220$ and the second at $0.143$. Two of the seven labelled points must occupy the same one of the six cells. Call their sites $u,v$. For each shot use $a,b$ for their masses, $t=(a+b)/2$, $S=1-a-b$. On the ten edges of the five remaining sites solve the following equations simultaneously for both shots, with $x_{ij}=x_{ji}$.
@@ -365,6 +365,69 @@ $$
 $$
 
 In one simplex the complement of the strip for a fixed pair has volume $(1-d)^n$. Subtract $d$ from the larger coordinate in the two tails, which then partition the smaller simplex up to ties. With a fixed zero there is only one tail. Two different pair constraints form a forest on at most four sites. Root each component at the fixed zero if present, or at any vertex otherwise. Eliminate a free coordinate outside the forest using normalization. Integrate over the two children starting at the leaves, each over length at most $2d$. The remaining coordinates have volume at most $1/(n-2)!$ before normalization by $1/n!$. Squaring the resulting one-factor bounds and subtracting the $210$ pairwise overlap bounds gives the stated estimate. The volume argument is analytic. The rational comparisons are replayed independently.
+
+### Geometry of all seven labels {#joint-packing}
+
+The seven points must fit together. Raising a population also changes the mass available to all the other sites. To retain that dependence in the bound, keep the midpoint equations but centre each row at
+
+$$
+R_*(c,k)=\frac{2c+\max(S,2k)}{2(c+S)(c+k)},\qquad \phi(x)=x(1-x).
+$$
+
+The centre does not depend on the other neighbour. In the bracket $C$ this gives $16C_*\le S^2$ at unit total mass. Since $\phi(b)-\phi(a)=(b-a)S$, every pair of distinct sites satisfies
+
+$$
+64\gamma^2\le [\phi(p_u)-\phi(p_v)]^2+[\phi(q_u)-\phi(q_v)]^2.
+$$
+
+**Scalar certificate.** For $a\le b$ and $i\le j$ put $d=j-i$, $r=S-i-j$, $m=\min(d,r)$. Split by the signs of $d-r$ and $a-m$. Only $j$ can exceed half of $S$. In the nonnegative variables $|a-m|, b-a, i, |d-r|, \min(a,m)$ clear the squared denominators of $S^2-16(a+b+S)^2 C_*$. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_warp.py) and a [separate Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleWarpReplay.lean) obtain $9776,9198,7426,7172$ positive degree-20 coefficients on the four cones and no negative ones. The cones include their shared faces.
+
+**Packing with two mass budgets.** Set $N=1200$ and $X_i=4N(\phi(p_i),\phi(q_i))$. All points lie in $[0,N]^2$. Some two are within $N/2$, giving $\gamma\le1/64$. The stronger conclusion $\gamma\le3/200$ uses the two-smallest-populations bound below. Indeed, if $\gamma>3/200$, then the mass $s$ of any two sites exceeds $11/500$ in each shot, since $(569/1280)(11/500)^2<(3/200)^2$. A disjoint pair gives the same lower bound on $1-s$. Hence
+
+$$
+4(\phi(a)+\phi(b))=4s(1-s)+8ab\ge4(11/500)(489/500)>1/12.
+$$
+
+With this coordinate-sum floor, two points must be within $12N/25$. This contradicts the required separation $32N\gamma>12N/25$.
+
+For both radii split the square into nine equal squares. Two points in one square already suffice. Otherwise there are $\binom97=36$ choices of occupied squares. Use closed coordinate intervals. A lower endpoint $L$ charges at least $\lfloor2N-\sqrt{4N(N-L)}\rfloor$ units of the budget $4N$ on that axis. This uses the smaller inverse, even when a population exceeds one half. If the six other sites leave at most $M<2N$, cap the upper endpoint by $\lceil M(4N-M)/(4N)\rceil$.
+
+If the orthogonal separation cannot exceed $Y\le D$, a distance above $D$ requires a gap above $\lfloor\sqrt{D^2-Y^2}\rfloor$ on this axis. When one ordering cannot achieve it, enforce the other. Split any unresolved box, keeping both halves. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_packing.py) visits $492$ and $4180$ boxes. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TriplePackingReplay.lean) changes the order of the tests and visits $494$ and $4234$. Both exhaust the continuous boxes with outward rounding. [The field proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) takes the sparse witness, scalar certificate and packing implications as premises. The finite replays run outside the proof kernel. The rank argument is analytic.
+
+### A six-site perturbation that follows the chord {#six-site}
+
+Omit site $o$ and divide the other six into three pairs. Choosing one member from each gives eight triples, the vertices of a cube. Give adjacent vertices opposite signs $v_B=\pm1$ and put zero elsewhere. For endpoints $p,q$ write $P_B=m_B(p)$ and $Q_B=m_B(q)$. The trial is
+
+$$
+z_B=(P_B+Q_B)v_B,\qquad h=2-p_o-q_o,\qquad
+\Delta_{BC}=P_BQ_C-P_CQ_B .
+$$
+
+Pair sums of $v$ vanish, so $Nz=0$. Each retained site occurs four times. Thus $\langle z,v\rangle=4h$ and $\|z\|^2\ge2h^2$. Each of the twelve active measurement rows corresponds to a cube edge $BC$. At $r=xp+yq$, $x+y=1$, $x,y\ge0$, its value up to sign is
+
+$$
+\frac{r_i r_j}{m_B(r)m_C(r)}(y-x)\Delta_{BC},
+\qquad \{i,j\}=B\cap C .
+$$
+
+Both masses are at least $r_i+r_j$. The fraction is at most $1/4$. For **every pair of settings on the segment**, including repeats, we obtain
+
+$$
+32h^2\gamma^2\le \sum_{BC\text{ edge}}\Delta_{BC}^2 .
+$$
+
+At $h=0$ this gives no certificate. Otherwise the norm of the minor vector is convex in either endpoint separately, while $h$ is affine. The same matching must pass at every pair of vertices. The direction $z$ itself changes with the endpoints. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleTransversal.lean) derives the estimate from the incidence and mass identities. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) checks preservation of the strict norm bound under positive mixing. [Exact checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_triple_packing.py) compare all $105$ supports against the original rows.
+
+**A uniform neighbourhood.** Suppose all twelve minors vanish. Independently replace the endpoints by $(1-e)p+eu$ and $(1-e)q+ev$, with arbitrary distributions $u,v$ and $0\le e\le1$. Put $s=1-p_o$, $t=1-q_o$, $a=1-u_o$, $b=1-v_o$. At two distinct pure sites in the support, exactly four minors have magnitude one. The rest vanish. Identical sites or an omitted site yield zero. By bilinearity and the triangle inequality,
+
+$$
+\|\Delta'\|\le 2e[(1-e)(sb+at)+eab]\le2e h',
+\qquad h'=(1-e)(s+t)+e(a+b).
+$$
+
+Thus $\gamma^2\le e^2/8$. For $h'=0$ both shots concentrate at the omitted site and the entire operator is zero. The [pure-site check](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_transversal.py) covers $105\cdot49$ cases. Lean checks the expansion, weighted inequality and final implication given the pure-site decomposition. This excludes $e\le141/100000$ around every chord with a persistent loss described below. The radius denotes a fraction of arbitrary admixture. It is not a coordinate distance.
+
+For the parabolic examples below with $a=28,34,52$, extend the line to both boundary facets. Independently mix $1/400$ of any distribution on the respective support into each endpoint. The exact vertex tests give $\gamma<0.000484$ throughout all three families. At $a=322$ no matching passes even at the central chord. This last failure distinguishes an inconclusive test from a proof of a better design.
 
 **Geometric obstructions.** Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).
 

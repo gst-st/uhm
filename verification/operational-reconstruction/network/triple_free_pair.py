@@ -15,7 +15,8 @@ import numpy as np
 
 import triple_ceiling as ceiling
 import triple_pair_ceiling as refined
-import triple_joint_ceiling as joint
+import triple_packing as packing
+import triple_transversal as transversal
 import triple_pair_design as design
 from check_observed_noise import AXES, TRIPLES, require
 
@@ -438,8 +439,8 @@ def _cell_ceiling(cell):
 def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
     """Keep an upper bound on every cell not discharged by a local proof."""
     unit = 10**15
-    upper = _sqrt_up(joint.verify(), unit)
-    require(min(joint.contrast().values()) >= 0, 'invalid contrast certificate')
+    _check_projection(design._N, design._C)
+    upper = _sqrt_up(packing.verify(RANK_SQ), unit)
     todo = [(-upper, 0, (_simplex(True), _simplex(False)))]
     for iteration in iterations:
         if not todo or -todo[0][0] <= lower + tolerance:
@@ -447,8 +448,12 @@ def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
         cap, _, cell = heappop(todo)
         if _covered(cell, regions):
             continue
-        cap = max(cap, -_sqrt_up(_cell_ceiling(cell), unit))
+        cap = max(cap, -_sqrt_up(min(_cell_ceiling(cell), transversal.warped_cap(cell)), unit))
         if -cap <= lower:
+            continue
+        # One fixed matching must work for all corners before any cell
+        # can be dropped. The direction changes with its two endpoints.
+        if lower > 0 and transversal.certify(cell, lower) is not None:
             continue
         diameter, left, right = _split(cell)
         scale = 1 + int(1/diameter)
@@ -536,7 +541,7 @@ if __name__ == '__main__':
     print('rounded gain interval', pair_interval(CANDIDATE, 10**15))
     print('integer recipe', RECIPE)
     print('recipe gain interval', pair_interval(RECIPE, 10**15))
-    print('joint squared gain ceiling', joint.verify())
+    print('joint squared gain ceiling', packing.verify(RANK_SQ))
     if args.audit:
         print('global audit', audit_optimum(args.steps))
     else:

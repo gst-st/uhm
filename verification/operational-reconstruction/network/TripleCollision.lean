@@ -57,13 +57,13 @@ theorem numerator (c S k h : F) :
 
 def within (a b i j : F) : F := (b-a)*(i*j/((a+(i+j))*(b+(i+j))))
 
-def cross (t S c k s : F) : F :=
-  (t-c)*(c*k*((1/(c+s)-center c S k)/(t+s)))
+def cross (base : F → F → F → F) (t S c k s : F) : F :=
+  (t-c)*(c*k*((1/(c+s)-base c S k)/(t+s)))
 
-def charges (a b t S i j : F) : F :=
+def charges (base : F → F → F → F) (a b t S i j : F) : F :=
   square (within a b i j) +
-    (4*(square (cross t S a i (i+j)) + square (cross t S a j (i+j))) +
-     4*(square (cross t S b i (i+j)) + square (cross t S b j (i+j))))
+    (4*(square (cross base t S a i (i+j)) + square (cross base t S a j (i+j))) +
+     4*(square (cross base t S b i (i+j)) + square (cross base t S b j (i+j))))
 
 /-- Ten spectator edges. Each oriented incidence has one endpoint in
 a row of four. Reindexing is only a sum identity, with no norm bound. -/
@@ -97,14 +97,14 @@ theorem internal {a b i j : F} (ha : a+(i+j) ≠ 0) (hb : b+(i+j) ≠ 0) (x : F)
   simp only [within, Field.div_eq_mul_inv]
   ac_rfl
 
-theorem centered (L : Layout F) (t S c : F) (x : Fin 10 → F) (hz : L.zeroAt t x)
+theorem centered (base : F → F → F → F) (L : Layout F) (t S c : F) (x : Fin 10 → F) (hz : L.zeroAt t x)
     (hc : ∀ e, c+L.s e ≠ 0) (ht : ∀ e, t+L.s e ≠ 0) (r : Fin 5) :
     L.row c x r = total (fun n =>
-      x (L.edge r n)*cross t S c (L.mass r) (L.s (L.edge r n))) := by
+      x (L.edge r n)*cross base t S c (L.mass r) (L.s (L.edge r n))) := by
   let k := L.mass r
-  let K := c*k + (t-c)*(c*k)*center c S k
+  let K := c*k + (t-c)*(c*k)*base c S k
   have eq (e : Fin 10) :
-      x e * cross t S c k (L.s e) =
+      x e * cross base t S c k (L.s e) =
       c*k*(x e/(c+L.s e))-K*(x e/(t+L.s e)) := by
     have h := difference (hc e) (ht e) (x e)
     rw [show t+L.s e-(c+L.s e) = t-c by blind_ring] at h
@@ -119,21 +119,21 @@ theorem centered (L : Layout F) (t S c : F) (x : Fin 10 → F) (hz : L.zeroAt t 
     rw [h]
     simp only [Field.div_eq_mul_inv]
     blind_ring
-  change _ = total (fun n => x (L.edge r n)*cross t S c k (L.s (L.edge r n)))
+  change _ = total (fun n => x (L.edge r n)*cross base t S c k (L.s (L.edge r n)))
   simp only [eq, sum_sub, sum_mul, hz r, mul_zero]
   rw [Eq.comm, sub_eq_iff, add_zero]
   rfl
 
-def entry (t S c k s : F) : F := c*k*((1/(c+s)-center c S k)/(t+s))
+def entry (base : F → F → F → F) (t S c k s : F) : F := c*k*((1/(c+s)-base c S k)/(t+s))
 
 /-- Exactly the scalar B cleared in the integer certificate. -/
-def B (a b t S i j : F) : F :=
+def B (a b t S i j : F) (base : F → F → F → F := center) : F :=
   square (b-a) * (square (i*j/((a+(i+j))*(b+(i+j)))) +
-    ((square (entry t S a i (i+j)) + square (entry t S a j (i+j))) +
-     (square (entry t S b i (i+j)) + square (entry t S b j (i+j)))))
+    ((square (entry base t S a i (i+j)) + square (entry base t S a j (i+j))) +
+     (square (entry base t S b i (i+j)) + square (entry base t S b j (i+j)))))
 
-theorem charges_eq {a b t : F} (mid : t+t = a+b) (S i j : F) :
-    charges a b t S i j = B a b t S i j := by
+theorem charges_eq (base : F → F → F → F) {a b t : F} (mid : t+t = a+b) (S i j : F) :
+    charges base a b t S i j = B a b t S i j base := by
   have aux (c : F) (y : F) :
       4*square ((t-c)*y) = square ((a+b)-(c+c))*square y := by
     rw [← mid, show (4 : F) = 2*2 from ofNat_mul 2 2,
@@ -179,17 +179,17 @@ omit [Std.LawfulOrderLT F] [DecidableEq F] [Field F] [LT F] [OrderedRing F] in
 private theorem byeq {a b : F} (e : a = b) : a ≤ b := by
   rw [e]; exact Std.IsPreorder.le_refl _
 
-private theorem cross_charge (L : Layout F) (t S c : F) (x : Fin 10 → F)
+private theorem cross_charge (base : F → F → F → F) (L : Layout F) (t S c : F) (x : Fin 10 → F)
     (hz : L.zeroAt t x) (hc : ∀ e, c+L.s e ≠ 0) (ht : ∀ e, t+L.s e ≠ 0) :
     sqNorm (L.row c x) ≤ total fun e =>
-      square (x e)*(4*(square (cross t S c (L.i e) (L.s e)) +
-        square (cross t S c (L.j e) (L.s e)))) := by
-  let f (e : Fin 10) (k : F) := square (x e*cross t S c k (L.s e))
+      square (x e)*(4*(square (cross base t S c (L.i e) (L.s e)) +
+        square (cross base t S c (L.j e) (L.s e)))) := by
+  let f (e : Fin 10) (k : F) := square (x e*cross base t S c k (L.s e))
   have h := sum_mono fun r => four fun n =>
-    x (L.edge r n)*cross t S c (L.mass r) (L.s (L.edge r n))
+    x (L.edge r n)*cross base t S c (L.mass r) (L.s (L.edge r n))
   rw [sum_mul, L.regroup f, ← sum_mul] at h
   unfold sqNorm
-  simp only [centered L t S c x hz hc ht]
+  simp only [centered base L t S c x hz hc ht]
   refine Std.IsPreorder.le_trans _ _ _ h ?_
   apply sum_mono
   intro e
@@ -207,14 +207,14 @@ def Rows (p : Fin 7 → F) (z : Fin 35 → F) (L : Layout F) (x : Fin 10 → F)
       (x e/(a+L.s e)-x e/(b+L.s e)))) +
     (sqNorm (L.row a x) + sqNorm (L.row b x))
 
-theorem shot {p : Fin 7 → F} {z : Fin 35 → F} {L : Layout F} {x : Fin 10 → F}
+theorem shot (base : F → F → F → F) {p : Fin 7 → F} {z : Fin 35 → F} {L : Layout F} {x : Fin 10 → F}
     {a b t : F} (mid : t+t = a+b) (S : F) (hz : L.zeroAt t x)
     (ha : ∀ e, a+L.s e ≠ 0) (hb : ∀ e, b+L.s e ≠ 0) (ht : ∀ e, t+L.s e ≠ 0)
     (rows : Rows p z L x a b) :
-    sqNorm (response p z) ≤ total fun e => square (x e)*B a b t S (L.i e) (L.j e) := by
+    sqNorm (response p z) ≤ total fun e => square (x e)*B a b t S (L.i e) (L.j e) base := by
   rw [rows]
   have ab := OrderedAdd.add_le_add
-    (cross_charge L t S a x hz ha ht) (cross_charge L t S b x hz hb ht)
+    (cross_charge base L t S a x hz ha ht) (cross_charge base L t S b x hz hb ht)
   refine Std.IsPreorder.le_trans _ _ _ (OrderedAdd.add_le_add
     (Std.IsPreorder.le_refl _) ab) ?_
   rw [← sum_add, ← sum_add]
@@ -222,7 +222,7 @@ theorem shot {p : Fin 7 → F} {z : Fin 35 → F} {L : Layout F} {x : Fin 10 →
   intro e
   apply byeq
   unfold Layout.s
-  rw [internal (ha e) (hb e), ← charges_eq mid]
+  rw [internal (ha e) (hb e), ← charges_eq base mid]
   unfold charges square
   rw [left_distrib (x e * x e), left_distrib (x e * x e)]
   ac_rfl
@@ -242,16 +242,16 @@ def Frame (p : Fin 7 → F) (u v : Fin 7) (x : Fin 10 → F) (z : Fin 35 → F) 
     (∀ e, 0 < L.i e ∧ 0 < L.j e ∧ L.s e ≤ 1-p u-p v) ∧
     L.zeroAt t x ∧ Rows p z L x (p u) (p v)
 
-private theorem frame_scaled {scale limit : F}
+private theorem frame_scaled (base : F → F → F → F) {scale limit : F}
     {p : Fin 7 → F} {u v : Fin 7} {x : Fin 10 → F} {z : Fin 35 → F}
     (m : 0 < scale) (ok : Prepared p)
     (check : ∀ t i j, t+t = p u+p v → 0 < i → 0 < j → i+j ≤ 1-p u-p v →
-      scale * B (p u) (p v) t (1-p u-p v) i j ≤ limit)
+      scale * B (p u) (p v) t (1-p u-p v) i j base ≤ limit)
     (w : Frame p u v x z) :
     scale * sqNorm (response p z) ≤ limit*sqNorm x := by
   obtain ⟨t,L,ht,mid,valid,hz,rows⟩ := w
   have pos (e) : 0 < L.s e := pos_sum (valid e).1 (valid e).2.1
-  have upper := shot mid (1-p u-p v) hz (fun e => nz (pos_sum (ok.1 u) (pos e)))
+  have upper := shot base mid (1-p u-p v) hz (fun e => nz (pos_sum (ok.1 u) (pos e)))
     (fun e => nz (pos_sum (ok.1 v) (pos e))) (fun e => nz (pos_sum ht (pos e))) rows
   refine Std.IsPreorder.le_trans _ _ _ (scale_ineq m upper) ?_
   unfold sqNorm
@@ -274,7 +274,7 @@ private theorem frame_bound {n : Nat} {bin : F → Fin n} {limit : F}
     16000000 * sqNorm (response p z) ≤ (limit*limit)*sqNorm x := by
   have m : (0 : F) < 16000000 := by
     rw [← natCast_eq_ofNat 16000000]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
-  exact frame_scaled m ok (fun t i j => check _ _ _ _ _ same (ok.1 u) (ok.1 v)) w
+  exact frame_scaled center m ok (fun t i j => check _ _ _ _ _ same (ok.1 u) (ok.1 v)) w
 
 /-- Common solution of the homogeneous linear system. All inequalities
 in the result are derived independently of the witness selection. -/
@@ -334,8 +334,8 @@ def Interval (lo hi limit : F) : Prop :=
 
 omit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
     [OrderedRing F] [DecidableEq F] in
-theorem site_swap (a b t i j : F) :
-    B a b t (1-a-b) i j = B b a t (1-b-a) i j := by
+theorem site_swap (a b t i j : F) (base : F → F → F → F := center) :
+    B a b t (1-a-b) i j base = B b a t (1-b-a) i j base := by
   have h : square (b-a) = square (a-b) := by unfold square; blind_ring
   unfold B
   rw [show 1-a-b = 1-b-a by blind_ring, h, mul_comm (a+(i+j))]
@@ -343,7 +343,7 @@ theorem site_swap (a b t i j : F) :
 
 omit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
     [OrderedRing F] [DecidableEq F] in
-theorem spectator_swap (a b t S i j : F) : B a b t S i j = B a b t S j i := by
+theorem spectator_swap (a b t S i j : F) (base : F → F → F → F := center) : B a b t S i j base = B a b t S j i base := by
   unfold B
   rw [add_comm i j, mul_comm i j]
   ac_rfl
@@ -423,29 +423,31 @@ theorem checked_intervals {d : Fin 2 → Fin 7 → F} {g : F}
       exact ⟨143,1000,(Std.IsLinearPreorder.le_total _ _).resolve_left na,hb,q1⟩
 
 
-/-- One scale-free degree-18 coefficient test, valid also for equal
-populations. Ordering the sites and the two spectators is sufficient. -/
-def Contrast (F : Type) [Field F] [LE F] [LT F] : Prop :=
+/-- The centre must be the same for an entire row. The scalar certificate
+can use any map of the population, including equal populations. -/
+def EdgeBound (base : F → F → F → F) (φ : F → F) : Prop :=
   ∀ a b t i j : F, a ≤ b → i ≤ j → 0 < a → 0 < b → t+t = a+b →
     0 < i → 0 < j → i+j ≤ 1-a-b →
-    16 * B a b t (1-a-b) i j ≤ square (b-a)
+    16 * B a b t (1-a-b) i j base ≤ square (φ b-φ a)
+
+abbrev Contrast (F : Type) [Field F] [LE F] [LT F] := EdgeBound (F := F) center id
 
 omit [Std.LawfulOrderLT F] [OrderedRing F] [DecidableEq F] [DecidableLE F] in
-private theorem contrast_any (check : Contrast F)
+private theorem contrast_any (base : F → F → F → F) (φ : F → F) (check : EdgeBound base φ)
     (a b t i j : F) (ha : 0 < a) (hb : 0 < b) (ht : t+t = a+b)
     (hi : 0 < i) (hj : 0 < j) (sz : i+j ≤ 1-a-b) :
-    16 * B a b t (1-a-b) i j ≤ square (b-a) := by
+    16 * B a b t (1-a-b) i j base ≤ square (φ b-φ a) := by
   have ordered (a b : F) (ab : a ≤ b) (pa : 0 < a) (pb : 0 < b)
       (mid : t+t = a+b) (size : i+j ≤ 1-a-b) :
-      16 * B a b t (1-a-b) i j ≤ square (b-a) := by
+      16 * B a b t (1-a-b) i j base ≤ square (φ b-φ a) := by
     rcases Std.IsLinearPreorder.le_total i j with ij | ji
     · exact check a b t i j ab ij pa pb mid hi hj size
-    · rw [spectator_swap]
+    · rw [spectator_swap _ _ _ _ _ _ base]
       rw [add_comm i j] at size
       exact check a b t j i ab ji pa pb mid hj hi size
   rcases Std.IsLinearPreorder.le_total a b with ab | ba
   · exact ordered a b ab ha hb ht sz
-  · rw [site_swap, show square (b-a) = square (a-b) by unfold square; blind_ring]
+  · rw [site_swap _ _ _ _ _ base, show square (φ b-φ a) = square (φ a-φ b) by unfold square; blind_ring]
     rw [show 1-a-b = 1-b-a by blind_ring] at sz
     rw [add_comm a b] at ht
     exact ordered b a ba hb ha ht sz
@@ -453,17 +455,17 @@ private theorem contrast_any (check : Contrast F)
 omit [DecidableLE F] in
 /-- Any pair of site labels yields an upper bound on the RMS gain.
 There is no finite grid and no sorting of the seven sites. -/
-theorem contrast_bound {d : Fin 2 → Fin 7 → F} {g : F}
-    (u v : Fin 7) (ne : u ≠ v) (check : Contrast F)
+theorem mapped_bound (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F} {g : F}
+    (u v : Fin 7) (ne : u ≠ v) (check : EdgeBound base φ)
     (ok : ∀ k, Prepared (d k)) (w : Witnesses d) (gain : Gain d (2*g)) :
-    64*g ≤ square (d 0 v-d 0 u) + square (d 1 v-d 1 u) := by
+    64*g ≤ square (φ (d 0 v)-φ (d 0 u)) + square (φ (d 1 v)-φ (d 1 u)) := by
   obtain ⟨x,z,⟨e,hx⟩,node,norm,frames⟩ := w u v ne
   have pos : 0 < sqNorm x := Std.lt_iff_le_and_not_ge.mpr
     ⟨sqNorm_nonneg x, fun h => hx (sqNorm_nonpos h e)⟩
   have m : (0 : F) < 16 := by
     rw [← natCast_eq_ofNat 16]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
-  have bound (k : Fin 2) : 16*sqNorm (response (d k) z) ≤ square (d k v-d k u)*sqNorm x :=
-    frame_scaled m (ok k) (fun t i j => contrast_any check _ _ _
+  have bound (k : Fin 2) : 16*sqNorm (response (d k) z) ≤ square (φ (d k v)-φ (d k u))*sqNorm x :=
+    frame_scaled base m (ok k) (fun t i j => contrast_any base φ check _ _ _
       i j ((ok k).1 u) ((ok k).1 v)) (frames k)
   have upper := OrderedAdd.add_le_add (bound 0) (bound 1)
   have two : energy d z = sqNorm (response (d 0) z) + sqNorm (response (d 1) z) := by
@@ -478,6 +480,65 @@ theorem contrast_bound {d : Fin 2 → Fin 7 → F} {g : F}
         show (4 : F) = 2 * 2 from ofNat_mul 2 2]
     ac_rfl, mul_comm (_ + _) (sqNorm x)] at raw
   exact cancel_pos pos raw
+
+omit [DecidableLE F] in
+theorem contrast_bound {d : Fin 2 → Fin 7 → F} {g : F}
+    (u v : Fin 7) (ne : u ≠ v) (check : Contrast F)
+    (ok : ∀ k, Prepared (d k)) (w : Witnesses d) (gain : Gain d (2*g)) :
+    64*g ≤ square (d 0 v-d 0 u) + square (d 1 v-d 1 u) :=
+  mapped_bound center id u v ne check ok w gain
+
+def warp (x : F) := x*(1-x)
+def shifted (c S k : F) := (2*c + (if S ≤ k+k then k+k else S))/(2*(c+S)*(c+k))
+
+omit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
+    [OrderedRing F] [DecidableEq F] [DecidableLE F] in
+theorem difference_warp (a b : F) :
+    warp b - warp a = (b-a)*(1-a-b) := by unfold warp; blind_ring
+
+/-- The upper bound on squared distance is expressed in the warped
+coordinates, with no extra factor of four on either axis. -/
+theorem warp_ceiling {d : Fin 2 → Fin 7 → F} {g : F}
+    (check : EdgeBound (shifted (F := F)) warp)
+    (ok : ∀ k, Prepared (d k)) (w : Witnesses d) (gain : Gain d (2*g))
+    (pack : ∃ u v, u ≠ v ∧
+      64*(square (warp (d 0 v)-warp (d 0 u)) + square (warp (d 1 v)-warp (d 1 u))) ≤ 1) :
+    4096*g ≤ 1 := by
+  obtain ⟨u,v,ne,gap⟩ := pack
+  have pos : (0 : F) < 64 := by
+    rw [← natCast_eq_ofNat 64]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  have h := scale_ineq pos (mapped_bound shifted warp u v ne check ok w gain)
+  rw [← mul_assoc, ← ofNat_mul 64 64] at h
+  exact Std.IsPreorder.le_trans _ _ _ h gap
+
+/-- To use the second cover it suffices that a gain above the target
+would force every pair of sites to carry the stated minimum budget. -/
+theorem ranked_ceiling {d : Fin 2 → Fin 7 → F} {g : F}
+    (check : EdgeBound (shifted (F := F)) warp)
+    (ok : ∀ k, Prepared (d k)) (w : Witnesses d) (gain : Gain d (2*g))
+    (floor : 9 < 40000*g → ∀ k u v, u ≠ v →
+      1 ≤ 48*(warp (d k u)+warp (d k v)))
+    (pack : (∀ k u v, u ≠ v → 1 ≤ 48*(warp (d k u)+warp (d k v))) →
+      ∃ u v, u ≠ v ∧
+      625*(square (warp (d 0 v)-warp (d 0 u)) + square (warp (d 1 v)-warp (d 1 u))) ≤ 9) :
+    40000*g ≤ 9 := by
+  rcases Std.IsLinearPreorder.le_total (40000*g) 9 with lo | hi
+  · exact lo
+  by_cases same : 40000*g ≤ 9
+  · exact same
+  obtain ⟨u,v,ne,h⟩ := pack (floor (Std.lt_iff_le_and_not_ge.mpr ⟨hi,same⟩))
+  have pos : (0 : F) < 625 := by
+    rw [← natCast_eq_ofNat 625]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  have via := scale_ineq pos (mapped_bound shifted warp u v ne check ok w gain)
+  rw [← mul_assoc, ← ofNat_mul 625 64] at via
+  exact Std.IsPreorder.le_trans _ _ _ via h
+
+omit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
+    [OrderedRing F] [DecidableEq F] [DecidableLE F] in
+theorem floor_identity (a b c : F) :
+    warp a+warp b-warp c = (a+b-c)*(1-c-(a+b)) + (a*b+a*b) := by
+  unfold warp
+  blind_ring
 
 omit [DecidableLE F] in
 /-- The endpoint tests exclude every placement of the two probes.

@@ -211,3 +211,28 @@ proof = (|edge:fn<i:meta K,j:meta K>(le(z,i),le(z,j),Path<K>(add(i,j),one))->le(
               add(mul(i,h),mul(j,h)),variance(i,j,a,b,d,sum,diff),unit(i,j,h,sum),
               plus(mul(i,sq(a)),mul(j,sq(b)),mul(i,h),mul(j,h),
                    scale(i,sq(a),h,pi,lo),scale(j,sq(b),h,pj,hi)))));
+
+// Fix one endpoint. U and V are the vectors of twelve minors at two
+// choices of the other endpoint. Their supported masses H and J mix
+// with the same coefficients. Iterate on the second endpoint as well.
+// Interior combinations are strict. At zero weight use the other vertex.
+public theorem mixture_minor_cone(
+    K:Type,V:Type,add:fn(K,K)->K,mul:fn(K,K)->K,plus:fn(V,V)->V,t:fn(K,V)->V,
+    norm:fn(V)->K,le:fn(K,K)->Type,lt:fn(K,K)->Type,pos:fn(K)->Type,
+    triangle:fn<u:meta V,v:meta V>(Path<V>(u,u))->le(norm(plus(u,v)),add(norm(u),norm(v))),
+    scale:fn<i:meta K,u:meta V,b:meta K>(pos(i),lt(norm(u),b))->lt(norm(t(i,u)),mul(i,b)),
+    combine:fn<a:meta K,b:meta K,c:meta K,d:meta K>(lt(a,c),lt(b,d))->lt(add(a,b),add(c,d)),
+    chain:fn<a:meta K,b:meta K,c:meta K>(le(a,b),lt(b,c))->lt(a,c),
+    dist:fn<i:meta K,j:meta K,k:meta K,h:meta K,l:meta K>(Path<K>(i,i))->
+      Path<K>(add(mul(i,mul(k,h)),mul(j,mul(k,l))),mul(k,add(mul(i,h),mul(j,l)))),
+    subst:fn<a:meta K,b:meta K,c:meta K>(Path<K>(b,c),lt(a,b))->lt(a,c),
+    x:K,y:K,g:K,H:K,J:K,U:V,Vv:V,
+    px:pos(x),py:pos(y),left:lt(norm(U),mul(g,H)),right:lt(norm(Vv),mul(g,J))):
+    lt(norm(plus(t(x,U),t(y,Vv))),mul(g,add(mul(x,H),mul(y,J))))
+proof = subst(norm(plus(t(x,U),t(y,Vv))),add(mul(x,mul(g,H)),mul(y,mul(g,J))),
+    mul(g,add(mul(x,H),mul(y,J))),dist(x,y,g,H,J,@builtin_refl(x)),
+    chain(norm(plus(t(x,U),t(y,Vv))),add(norm(t(x,U)),norm(t(y,Vv))),
+        add(mul(x,mul(g,H)),mul(y,mul(g,J))),
+        triangle(t(x,U),t(y,Vv),@builtin_refl(t(x,U))),
+        combine(norm(t(x,U)),norm(t(y,Vv)),mul(x,mul(g,H)),mul(y,mul(g,J)),
+            scale(x,U,mul(g,H),px,left),scale(y,Vv,mul(g,J),py,right))));
