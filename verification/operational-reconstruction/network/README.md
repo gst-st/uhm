@@ -782,6 +782,18 @@ or a fixed cost per switch changes the design problem.
   All 8778 orbits (35781018 oriented labelled families) fail to reach
   4994368923149319267/10^22 at any positions along the chords.
   This is a small subset of the full ten-dimensional space of lines.
+  The grid-free [contrast certificate](triple_joint_ceiling.py) gives
+  64γ² ≤ (pᵤ−pᵥ)² + (qᵤ−qᵥ)² for every site pair. A discrepancy at most
+  141/50000 at both endpoints excludes every position on that chord.
+  The [field implication](TripleCollision.lean) uses the common sparse
+  witness and the scalar coefficient test as premises. [Lean replay](checks/TripleContrastReplay.lean)
+  checks the homogeneous degree-18 signs independently and rejects the
+  stronger multiplier 17. The volume comparison uses analytic integration
+  over two forest edges. The lower bounds exceed 0.40% on two endpoint
+  facets or 0.57% on the product of input simplices, in flat coordinates.
+  Before each split, the global search takes the smaller of the
+  small-mass bound and the best two-label contrast bound. The same
+  two labels must work throughout the cell and in both measurements.
   The optional second-peak check reruns the local proof on a different
   doublet and uses a strict tube cover without local acceptance leaves.
   Its gain interval is disjoint from the leading peak's interval.
@@ -904,6 +916,7 @@ python3 -B triple_chord.py --stream | lake env lean -DwarningAsError=true --run 
 lake build triple_family_replay
 python3 -B triple_family.py --stream | .lake/build/bin/triple_family_replay
 python3 -B triple_family.py --secondary
+lake env lean -DwarningAsError=true --run checks/TripleContrastReplay.lean
 python3 -B triple_persistent.py
 python3 -B triple_pair_rounding.py
 python3 -B triple_pair_explore.py --limit 2636

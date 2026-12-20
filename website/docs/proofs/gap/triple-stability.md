@@ -348,6 +348,24 @@ Both sums count positions even when masses tie. For $L=85$ in the first shot and
 
 Dividing by the two exposures and the doubled norm gives $(85^2+123^2)/(64\cdot10^6)$. Continuity covers zero populations. [Lean checks the reduction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) from the five scalar inequalities and the common witness to the bound. The linear dependence argument, identification of the sparse rows, triangulation and coefficient evaluation remain outside that proof.
 
+**A family test with no grid.** For any two labels $u\ne v$ the same construction gives
+
+$$
+64\gamma(p,q)^2 \le (p_u-p_v)^2+(q_u-q_v)^2 .
+$$
+
+Indeed, write $B=(b-a)^2 C$ with $C$ the bracket in the edge bound above. By symmetry take $a\le b$ and $i\le j$. In the five nonnegative variables $a,b-a,i,j-i,S-i-j$ clear the square of the common denominator of the entries in $C$. For $1-16C$ the homogeneous polynomial of degree $18$ has $4347$ positive coefficients and no negative ones. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_joint_ceiling.py) expands the factored numerator and [an independent Lean program](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleContrastReplay.lean) uses the original difference of fractions. There is no division by $b-a$. The factor $16$ is sharp for this scalar inequality, since $i=j>0$ and $a,b\to0$ already give $1/16$ in the first term of $C$. The [Lean implication](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) assumes this scalar inequality and the common sparse witness described above. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) checks propagation to two independent convex combinations.
+
+Take $d=141/50000$. If the same two labels differ by at most $d$ at both ends of the chord, every point on it satisfies that inequality. Thus every pair has $\gamma^2\le d^2/32<\tau^2$, including boundary positions by continuity. For two individual shots the test applies directly, even when extrapolating to the chord endpoints would violate it.
+
+**How much does this exclude?** Use normalized flat volume on two fixed distinct endpoint facets ($n=5$) or on the full product of input simplices ($n=6$). The respective fractions excluded are above $0.40\%$ and $0.57\%$. These measures have different domains. In either case a lower bound is
+
+$$
+21\big[1-(1-d)^n\big]^2-210\big[4n(n-1)d^2\big]^2 .
+$$
+
+In one simplex the complement of the strip for a fixed pair has volume $(1-d)^n$. Subtract $d$ from the larger coordinate in the two tails, which then partition the smaller simplex up to ties. With a fixed zero there is only one tail. Two different pair constraints form a forest on at most four sites. Root each component at the fixed zero if present, or at any vertex otherwise. Eliminate a free coordinate outside the forest using normalization. Integrate over the two children starting at the leaves, each over length at most $2d$. The remaining coordinates have volume at most $1/(n-2)!$ before normalization by $1/n!$. Squaring the resulting one-factor bounds and subtracting the $210$ pairwise overlap bounds gives the stated estimate. The volume argument is analytic. The rational comparisons are replayed independently.
+
 **Geometric obstructions.** Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).
 
 For the line obstruction let $V$ be the kernel of pair incidence and $D_p$ the diagonal of triple masses. With positive populations, $\ker A(p)=D_pV\subset\ker N$. The determinant of $[D_pV,D_qV]$ in fixed bases has degree $14$ in each row and changes sign under a site transposition. Indeed, this permutation swaps ten pairs of triples and one pair of sites, and the two basis changes on $V$ cancel. An invertible mixing of the two preparations multiplies the determinant by the fourteenth power of the mixing determinant. Choose the first mixed row constant on the six sites. Alternation then requires a Vandermonde factor of degree $15$ in the second row. This forces zero. Continuity covers vanishing populations.

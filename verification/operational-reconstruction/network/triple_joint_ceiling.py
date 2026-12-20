@@ -108,20 +108,35 @@ def prod(*factors):
 def residual(cell, limit):
     """Homogenize (limit/SCALE)^2 - 16B, clearing squared denominators."""
     a, b, i, j = zip(*cell, strict=True)
-    s = add(i, j)
     one = (2*SCALE,)*5
     S = add(one, neg(a), neg(b))
+    return _clear(a, b, i, j, S, (one, one), (add(b, neg(a)),), limit, SCALE)
+
+
+def contrast(multiplier=16):
+    """Clear 1 - multiplier * B/(b-a)^2 as a homogeneous form of degree 18.
+
+    The five variables are a, b-a, i, j-i and S-i-j. The polynomial
+    coefficient test bounds the bracket in B even at a=b. No division
+    by a possibly vanishing contrast is needed in the implication.
+    """
+    a, gap, i, step, rest = (tuple(int(x == y) for x in range(5)) for y in range(5))
+    b, j = add(a, gap), add(i, step)
+    return _clear(a, b, i, j, add(i, j, rest), (), (), 1, 1, multiplier)
+
+
+def _clear(a, b, i, j, S, homogenize, delta, limit, scale, multiplier=16):
+    s = add(i, j)
     T = add(a, b, s, s)
-    d = add(b, neg(a))
     den = (add(a, s), add(b, s), T, add(a, S), add(b, S),
            add(a, i), add(a, j), add(b, i), add(b, j))
-    out = {e: limit**2*n for e, n in prod(*(den*2), one, one).items()}
+    out = {e: limit**2*n for e, n in prod(*(den*2+homogenize)).items()}
 
     def take(factors, weight):
         for e, n in prod(*factors).items():
-            out[e] = out.get(e, 0) - 16*SCALE**2*weight*n
+            out[e] = out.get(e, 0) - multiplier*scale**2*weight*n
 
-    take((den[2:] + (d, i, j))*2, 1)
+    take((den[2:] + delta + (i, j))*2, 1)
     # 2(c+S)(c+k) - (2c+S)(c+s) = c(S-2h) + S(k-h), where h is
     # the other spectator. The 2 from t+s=T/2 cancels. Expand (x+y)^2.
     for m, c in enumerate((a, b)):
@@ -130,11 +145,39 @@ def residual(cell, limit):
                           if idx not in (m, 2, 3+m, 5+2*m+l))
             x = (c, add(S, neg(h), neg(h)))
             y = (S, add(k, neg(h)))
-            common = (other + (d, c, k))*2
+            common = (other + delta + (c, k))*2
             take(common+x+x, 1)
             take(common+x+y, 2)
             take(common+y+y, 1)
     return out
+
+
+def covered_fraction(gap=Q(141, 50000), *, dimension=5):
+    """Lower bound for two endpoint facets (5) or the full input product (6).
+
+    For one specified site pair, the probability of a contrast <= gap on
+    a uniform n-simplex is 1-(1-gap)^n. If both coordinates are bright,
+    subtract gap from the larger one in either of the two disjoint tails.
+    If one is fixed dark only one tail remains, with the same total volume.
+
+    Two different tested pairs form a forest with two edges. Root at the
+    dark coordinate if present. The two children are free coordinates.
+    Omit a bright coordinate outside the forest and integrate first over
+    the two children, leaves first. Each interval has length <= 2*gap.
+    The other n-2 free coordinates have joint volume <= 1/(n-2)!, while
+    the full simplex has volume 1/n!. Hence an overlap <= 4*n*(n-1)*gap².
+    The two factors are independent. Apply two-term inclusion-exclusion
+    over the 21 choices of the common site pair.
+    """
+    if type(gap) is not Q or not 0 < gap < 1:
+        raise ValueError('expected a positive rational gap below one')
+    if type(dimension) is not int or dimension not in (5, 6):
+        raise ValueError('expected a facet or the full simplex')
+    polynomial = contrast()
+    if not polynomial or min(polynomial.values()) < 0:
+        raise ArithmeticError('unverified contrast')
+    n = dimension
+    return gap**2/32, 21*(1-(1-gap)**n)**2 - 210*(4*n*(n-1)*gap**2)**2
 
 
 def verify():
@@ -155,3 +198,5 @@ def verify():
 
 if __name__ == '__main__':
     print('Squared gain bound:', verify())
+    for n in (5, 6):
+        print(n, 'Contrast squared cap and covered fraction lower bound:', covered_fraction(dimension=n))

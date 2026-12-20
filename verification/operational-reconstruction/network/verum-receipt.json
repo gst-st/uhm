@@ -452,7 +452,7 @@
     }
   ],
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
-  "triple_mixture_contracts_sha256": "af8b21991bbc23316ad2afe0405dd82fa7741c241c59629c336afa1cfbcd4972",
+  "triple_mixture_contracts_sha256": "7e6f97cbe4ba021bb2bf01ee0d5a8bbecd315bd20b97cab563d000fcfd8bb53c",
   "declarations": [
     {
       "name": "bell_quadratic",
@@ -5243,10 +5243,19 @@
       "mutation_rejected": "ill_typed_source"
     },
     {
+      "name": "mixture_contrast",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "938af34bfe258f9e0883aabaf101ebac49361d85fc957e486531105541d7d79a",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "6ae17a1af798c490a89920eba08d503bab8cc3f50157907856a8bbaea9acb77a",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
       "name": "mixture_budget",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "ace994a507d52dcb70eed8dfb009669809eb4116868620d3d4a3364032d3552a",
+      "source_sha256": "938af34bfe258f9e0883aabaf101ebac49361d85fc957e486531105541d7d79a",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "a448e84856ff73f9ca76314b5efd44976f1bb31b64ef4bd523c04343e4078d84",
       "mutation_rejected": "ill_typed_source"
@@ -5255,7 +5264,7 @@
       "name": "mixture_determinant",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "ace994a507d52dcb70eed8dfb009669809eb4116868620d3d4a3364032d3552a",
+      "source_sha256": "938af34bfe258f9e0883aabaf101ebac49361d85fc957e486531105541d7d79a",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "1899159b5d1eba784003a667061fb6f48804e6af1a1d948cb4d163bd582fb135",
       "mutation_rejected": "ill_typed_source"
@@ -5264,7 +5273,7 @@
       "name": "mixture_quarter",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "ace994a507d52dcb70eed8dfb009669809eb4116868620d3d4a3364032d3552a",
+      "source_sha256": "938af34bfe258f9e0883aabaf101ebac49361d85fc957e486531105541d7d79a",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "512ba76c36c9bdbb6a9541aef2acde2568bd90b969b45aca365e954a2c46df9a",
       "mutation_rejected": "ill_typed_source"
@@ -5273,7 +5282,7 @@
       "name": "mixture_interval",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "ace994a507d52dcb70eed8dfb009669809eb4116868620d3d4a3364032d3552a",
+      "source_sha256": "938af34bfe258f9e0883aabaf101ebac49361d85fc957e486531105541d7d79a",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "04a9505567670a3b9041d805ec2e961da044c5207ae727044a7d7b02a49006cd",
       "mutation_rejected": "ill_typed_source"
@@ -5282,7 +5291,7 @@
       "name": "mixture_rectangle",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "ace994a507d52dcb70eed8dfb009669809eb4116868620d3d4a3364032d3552a",
+      "source_sha256": "938af34bfe258f9e0883aabaf101ebac49361d85fc957e486531105541d7d79a",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "5830a0d5b6b77a57087fbd60dd35b00256b5b918033a37f55b71e1549c1afa32",
       "mutation_rejected": "ill_typed_source"

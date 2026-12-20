@@ -1,4 +1,5 @@
 import TripleLeastSquares
+import TripleChord
 
 /-! Collision certificate for two equal exposures on seven sites.
 
@@ -241,30 +242,39 @@ def Frame (p : Fin 7 → F) (u v : Fin 7) (x : Fin 10 → F) (z : Fin 35 → F) 
     (∀ e, 0 < L.i e ∧ 0 < L.j e ∧ L.s e ≤ 1-p u-p v) ∧
     L.zeroAt t x ∧ Rows p z L x (p u) (p v)
 
-private theorem frame_bound {n : Nat} {bin : F → Fin n} {limit : F}
+private theorem frame_scaled {scale limit : F}
     {p : Fin 7 → F} {u v : Fin 7} {x : Fin 10 → F} {z : Fin 35 → F}
-    (check : Scalar bin limit) (ok : Prepared p) (same : bin (p u) = bin (p v))
+    (m : 0 < scale) (ok : Prepared p)
+    (check : ∀ t i j, t+t = p u+p v → 0 < i → 0 < j → i+j ≤ 1-p u-p v →
+      scale * B (p u) (p v) t (1-p u-p v) i j ≤ limit)
     (w : Frame p u v x z) :
-    16000000 * sqNorm (response p z) ≤ (limit*limit)*sqNorm x := by
+    scale * sqNorm (response p z) ≤ limit*sqNorm x := by
   obtain ⟨t,L,ht,mid,valid,hz,rows⟩ := w
   have pos (e) : 0 < L.s e := pos_sum (valid e).1 (valid e).2.1
   have upper := shot mid (1-p u-p v) hz (fun e => nz (pos_sum (ok.1 u) (pos e)))
     (fun e => nz (pos_sum (ok.1 v) (pos e))) (fun e => nz (pos_sum ht (pos e))) rows
-  have m : (0 : F) < 16000000 := by
-    rw [← natCast_eq_ofNat 16000000]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
   refine Std.IsPreorder.le_trans _ _ _ (scale_ineq m upper) ?_
   unfold sqNorm
   rw [← sum_mul, ← sum_mul]
   apply sum_mono
   intro e
-  have edge := check _ _ _ _ _ same (ok.1 u) (ok.1 v) mid (valid e).1
+  have edge := check _ _ _ mid (valid e).1
     (valid e).2.1 (valid e).2.2
   unfold square
-  rw [← mul_assoc, mul_comm (16000000 : F), mul_assoc, mul_comm (limit*limit)]
+  rw [← mul_assoc, mul_comm (scale : F), mul_assoc, mul_comm limit]
   by_cases h : x e = 0
   · rw [h, zero_mul, zero_mul, zero_mul]
     exact Std.IsPreorder.le_refl _
   · exact scale_ineq (positive_square h) edge
+
+private theorem frame_bound {n : Nat} {bin : F → Fin n} {limit : F}
+    {p : Fin 7 → F} {u v : Fin 7} {x : Fin 10 → F} {z : Fin 35 → F}
+    (check : Scalar bin limit) (ok : Prepared p) (same : bin (p u) = bin (p v))
+    (w : Frame p u v x z) :
+    16000000 * sqNorm (response p z) ≤ (limit*limit)*sqNorm x := by
+  have m : (0 : F) < 16000000 := by
+    rw [← natCast_eq_ofNat 16000000]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  exact frame_scaled m ok (fun t i j => check _ _ _ _ _ same (ok.1 u) (ok.1 v)) w
 
 /-- Common solution of the homogeneous linear system. All inequalities
 in the result are derived independently of the witness selection. -/
@@ -411,5 +421,86 @@ theorem checked_intervals {d : Fin 2 → Fin 7 → F} {g : F}
       · contradiction
     · rename_i na
       exact ⟨143,1000,(Std.IsLinearPreorder.le_total _ _).resolve_left na,hb,q1⟩
+
+
+/-- One scale-free degree-18 coefficient test, valid also for equal
+populations. Ordering the sites and the two spectators is sufficient. -/
+def Contrast (F : Type) [Field F] [LE F] [LT F] : Prop :=
+  ∀ a b t i j : F, a ≤ b → i ≤ j → 0 < a → 0 < b → t+t = a+b →
+    0 < i → 0 < j → i+j ≤ 1-a-b →
+    16 * B a b t (1-a-b) i j ≤ square (b-a)
+
+omit [Std.LawfulOrderLT F] [OrderedRing F] [DecidableEq F] [DecidableLE F] in
+private theorem contrast_any (check : Contrast F)
+    (a b t i j : F) (ha : 0 < a) (hb : 0 < b) (ht : t+t = a+b)
+    (hi : 0 < i) (hj : 0 < j) (sz : i+j ≤ 1-a-b) :
+    16 * B a b t (1-a-b) i j ≤ square (b-a) := by
+  have ordered (a b : F) (ab : a ≤ b) (pa : 0 < a) (pb : 0 < b)
+      (mid : t+t = a+b) (size : i+j ≤ 1-a-b) :
+      16 * B a b t (1-a-b) i j ≤ square (b-a) := by
+    rcases Std.IsLinearPreorder.le_total i j with ij | ji
+    · exact check a b t i j ab ij pa pb mid hi hj size
+    · rw [spectator_swap]
+      rw [add_comm i j] at size
+      exact check a b t j i ab ji pa pb mid hj hi size
+  rcases Std.IsLinearPreorder.le_total a b with ab | ba
+  · exact ordered a b ab ha hb ht sz
+  · rw [site_swap, show square (b-a) = square (a-b) by unfold square; blind_ring]
+    rw [show 1-a-b = 1-b-a by blind_ring] at sz
+    rw [add_comm a b] at ht
+    exact ordered b a ba hb ha ht sz
+
+omit [DecidableLE F] in
+/-- Any pair of site labels yields an upper bound on the RMS gain.
+There is no finite grid and no sorting of the seven sites. -/
+theorem contrast_bound {d : Fin 2 → Fin 7 → F} {g : F}
+    (u v : Fin 7) (ne : u ≠ v) (check : Contrast F)
+    (ok : ∀ k, Prepared (d k)) (w : Witnesses d) (gain : Gain d (2*g)) :
+    64*g ≤ square (d 0 v-d 0 u) + square (d 1 v-d 1 u) := by
+  obtain ⟨x,z,⟨e,hx⟩,node,norm,frames⟩ := w u v ne
+  have pos : 0 < sqNorm x := Std.lt_iff_le_and_not_ge.mpr
+    ⟨sqNorm_nonneg x, fun h => hx (sqNorm_nonpos h e)⟩
+  have m : (0 : F) < 16 := by
+    rw [← natCast_eq_ofNat 16]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  have bound (k : Fin 2) : 16*sqNorm (response (d k) z) ≤ square (d k v-d k u)*sqNorm x :=
+    frame_scaled m (ok k) (fun t i j => contrast_any check _ _ _
+      i j ((ok k).1 u) ((ok k).1 v)) (frames k)
+  have upper := OrderedAdd.add_le_add (bound 0) (bound 1)
+  have two : energy d z = sqNorm (response (d 0) z) + sqNorm (response (d 1) z) := by
+    have emp (f : Fin 0 → F) : total f = 0 := rfl
+    unfold energy
+    simp only [step, emp, add_zero]
+    rfl
+  rw [← left_distrib, ← two, ← right_distrib] at upper
+  have raw := Std.IsPreorder.le_trans _ _ _ (scale_ineq m (gain z node)) upper
+  rw [norm, show (16 : F)*(2*g*(2*sqNorm x)) = sqNorm x*(64*g) by
+    rw [show (64 : F) = 16 * 4 from ofNat_mul 16 4,
+        show (4 : F) = 2 * 2 from ofNat_mul 2 2]
+    ac_rfl, mul_comm (_ + _) (sqNorm x)] at raw
+  exact cancel_pos pos raw
+
+omit [DecidableLE F] in
+/-- The endpoint tests exclude every placement of the two probes.
+Only the measured rows must be positive, not the original endpoints. -/
+theorem contrast_segment (p q : Fin 7 → F) (r : Fin 2 → Chord.Weights F)
+    {g h : F} (u v : Fin 7) (ne : u ≠ v) (check : Contrast F)
+    (a : square (p v-p u) ≤ h) (b : square (q v-q u) ≤ h)
+    (ok : ∀ k, Prepared (Chord.line (r k) p q))
+    (w : Witnesses (fun k => Chord.line (r k) p q))
+    (gain : Gain (fun k => Chord.line (r k) p q) (2*g)) :
+    64*g ≤ h+h := by
+  have bound (t : Chord.Weights F) :
+      square (Chord.line t p q v - Chord.line t p q u) ≤ h := by
+    rw [show Chord.line t p q v - Chord.line t p q u =
+        Chord.blend t.x t.y (p v-p u) (q v-q u) by
+          unfold Chord.line Chord.blend mix
+          blind_ring]
+    have le := Chord.blend_le t.hx t.hy a b
+    rw [show Chord.blend t.x t.y h h = h by
+          unfold Chord.blend
+          rw [← right_distrib, t.sum, one_mul]] at le
+    exact Std.IsPreorder.le_trans _ _ _ (Chord.jensen t.hx t.hy t.sum _ _) le
+  exact Std.IsPreorder.le_trans _ _ _ (contrast_bound u v ne check ok w gain)
+    (OrderedAdd.add_le_add (bound (r 0)) (bound (r 1)))
 
 end UHM.Triples.Collision

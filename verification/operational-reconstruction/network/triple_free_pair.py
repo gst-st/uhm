@@ -416,10 +416,30 @@ def _covered(cell, regions):
                for region in regions)
 
 
+def _cell_ceiling(cell):
+    """Bound squared gain before any spectral evaluation or subdivision.
+
+    For each fixed label pair the mass and the absolute contrast are
+    convex, so their maxima are attained at vertices. The small-mass
+    argument needs one shot only. Contrast needs the SAME labels in
+    both shots, with independent maximizing vertices. Use one integer
+    scale so these cheap tests do not consume the subdivision budget.
+    """
+    scale = lcm(*(x.denominator for vertices in cell for v in vertices for x in v))
+    a, b = (tuple(tuple(x.numerator*(scale//x.denominator) for x in v) for v in vertices)
+            for vertices in cell)
+    mass = min(max(v[i]+v[j] for v in vertices)
+               for vertices in (a, b) for i, j in combinations(AXES, 2))
+    contrast = min(max(abs(v[i]-v[j]) for v in a)**2 + max(abs(v[i]-v[j]) for v in b)**2
+                   for i, j in combinations(AXES, 2))
+    return min(RANK_SQ*mass**2, Q(contrast, 64))/scale**2
+
+
 def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
     """Keep an upper bound on every cell not discharged by a local proof."""
     unit = 10**15
     upper = _sqrt_up(joint.verify(), unit)
+    require(min(joint.contrast().values()) >= 0, 'invalid contrast certificate')
     todo = [(-upper, 0, (_simplex(True), _simplex(False)))]
     for iteration in iterations:
         if not todo or -todo[0][0] <= lower + tolerance:
@@ -427,11 +447,7 @@ def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
         cap, _, cell = heappop(todo)
         if _covered(cell, regions):
             continue
-        # The sum of the smallest two coordinates is bounded above by the
-        # sum on any fixed pair. Its maximum on that pair is at a vertex.
-        mass = min(max(v[i]+v[j] for v in vertices)
-                   for vertices in cell for i, j in combinations(AXES, 2))
-        cap = max(cap, -_sqrt_up(RANK_SQ*mass*mass, unit))
+        cap = max(cap, -_sqrt_up(_cell_ceiling(cell), unit))
         if -cap <= lower:
             continue
         diameter, left, right = _split(cell)

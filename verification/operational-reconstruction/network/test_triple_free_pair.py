@@ -189,6 +189,34 @@ class FreePairTests(TestCase):
             cell = left if k % 2 else right
         self.assertLess(diameter, 1)
 
+    def test_cell_ceiling_uses_the_same_two_labels(self):
+        def point(row):
+            return tuple(Q(x, sum(row)) for x in row)
+
+        p = point((3, 3, 5, 7, 11, 13, 17))
+        q = point((1, 1, 4, 6, 8, 15, 20))
+        self.assertEqual(free._cell_ceiling(((p,), (q,))), 0)
+        r = point((1, 4, 1, 6, 8, 15, 20))
+        # Different colliding pairs in the two shots cannot force zero.
+        self.assertEqual(free._cell_ceiling(((p,), (r,))), Q(2, 59)**2/64)
+        # Adding q removes the equality in r at labels 1 and 3. The
+        # tighter common constraint now comes from labels 1 and 2.
+        self.assertEqual(free._cell_ceiling(((p,), (q, r))), Q(3, 55)**2/64)
+        a, b = map(point, free.RECIPE)
+        lo = Q(4994368923149319267, 10**22)
+        self.assertGreater(free._cell_ceiling(((a, p), (b, q))), lo**2)
+        # Independent enumeration of the Cartesian product of vertices.
+        # Maximize each *fixed* two-site test before taking their minimum.
+        for left, right in [((p, a), (q, r, b)), ((p,), (q, r)), ((a,), (b,))]:
+            caps = []
+            for i in range(7):
+                for j in range(i):
+                    caps.append(max(((x[i]-x[j])**2 + (y[i]-y[j])**2)/64
+                                    for x, y in product(left, right)))
+                    caps.extend(free.RANK_SQ*max((x[i]+x[j])**2 for x in group)
+                                for group in (left, right))
+            self.assertEqual(free._cell_ceiling((left, right)), min(caps))
+
     def test_anytime_bracket(self):
         seed = (design.SPECTRUM, design.PUBLISHED)
         best, low, high = free.refine(3, seed)

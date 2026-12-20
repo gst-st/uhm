@@ -182,3 +182,32 @@ proof = chain(mul(sq(u,v),e),mul(mul(add(u,v),add(u,v)),e),
     shift(mul(mul(add(u,v),add(u,v)),mul(g,m)),mul(g,mul(mul(add(u,v),add(u,v)),m)),mul(g,n),
         commute(mul(add(u,v),add(u,v)),g,m,@builtin_refl(mul(add(u,v),add(u,v)))),
         left(mul(mul(add(u,v),add(u,v)),m),n,g,support)));
+
+// K ranges over ordered scalars. The square of the difference of
+// populations along a chord is bounded using the variance identity.
+// The two exposures choose their coefficients independently.
+public theorem mixture_contrast(
+    K:Type,add:fn(K,K)->K,mul:fn(K,K)->K,sq:fn(K)->K,mix:fn(K,K,K,K)->K,
+    le:fn(K,K)->Type,z:K,one:K,
+    grow:fn<i:meta K,j:meta K>(le(z,j))->le(i,add(i,j)),
+    trans:fn<i:meta K,j:meta K,k:meta K>(le(i,j),le(j,k))->le(i,k),
+    carry:fn<i:meta K,j:meta K,u:meta K,v:meta K>(Path<K>(i,u),Path<K>(j,v),le(u,v))->le(i,j),
+    plus:fn<i:meta K,j:meta K,u:meta K,v:meta K>(le(i,u),le(j,v))->le(add(i,j),add(u,v)),
+    scale:fn<x:meta K,i:meta K,j:meta K>(le(z,x),le(i,j))->le(mul(x,i),mul(x,j)),
+    prod:fn<x:meta K,y:meta K>(le(z,x),le(z,y))->le(z,mul(x,y)),
+    variance:fn<x:meta K,y:meta K,a:meta K,b:meta K,d:meta K>(Path<K>(add(x,y),one),Path<K>(a,add(b,d)))->
+        Path<K>(add(sq(mix(x,y,a,b)),mul(mul(x,y),sq(d))),add(mul(x,sq(a)),mul(y,sq(b)))),
+    unit:fn<x:meta K,y:meta K,i:meta K>(Path<K>(add(x,y),one))->Path<K>(i,add(mul(x,i),mul(y,i))),
+    x:K,y:K,r:K,s:K,a:K,b:K,d:K,h:K,
+    hx:le(z,x),hy:le(z,y),hr:le(z,r),hs:le(z,s),xy:Path<K>(add(x,y),one),rs:Path<K>(add(r,s),one),
+    diff:Path<K>(a,add(b,d)),nn:le(z,sq(d)),lo:le(sq(a),h),hi:le(sq(b),h)):
+    le(add(sq(mix(x,y,a,b)),sq(mix(r,s,a,b))),add(h,h))
+proof = (|edge:fn<i:meta K,j:meta K>(le(z,i),le(z,j),Path<K>(add(i,j),one))->le(sq(mix(i,j,a,b)),h)|
+    plus(sq(mix(x,y,a,b)),sq(mix(r,s,a,b)),h,h,edge(x,y,hx,hy,xy),edge(r,s,hr,hs,rs)))(
+    |i:K| |j:K| |pi:le(z,i)| |pj:le(z,j)| |sum:Path<K>(add(i,j),one)|
+    trans(sq(mix(i,j,a,b)),add(sq(mix(i,j,a,b)),mul(mul(i,j),sq(d))),h,
+        grow(sq(mix(i,j,a,b)),mul(mul(i,j),sq(d)),prod(mul(i,j),sq(d),prod(i,j,pi,pj),nn)),
+        carry(add(sq(mix(i,j,a,b)),mul(mul(i,j),sq(d))),h,add(mul(i,sq(a)),mul(j,sq(b))),
+              add(mul(i,h),mul(j,h)),variance(i,j,a,b,d,sum,diff),unit(i,j,h,sum),
+              plus(mul(i,sq(a)),mul(j,sq(b)),mul(i,h),mul(j,h),
+                   scale(i,sq(a),h,pi,lo),scale(j,sq(b),h,pj,hi)))));

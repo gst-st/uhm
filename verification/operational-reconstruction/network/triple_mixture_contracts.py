@@ -147,7 +147,30 @@ def install(app, arity, arrow, quantify, telescope, universe):
                    ('support',le(mul(mul(r,r),'m'),'n'))]
         return telescope(inputs,lt(mul(sq('u','v'),'e'),mul('g','n')))
 
+    def contrast():
+        sq, mix = map(op, ('sq','mix'))
+        i,j,k,u,v,x,y,r,s,a,b,d,h,z = 'ijkuvxyrsabdhz'
+        unit = lambda i,j: eq('K',add(i,j),'one')
+        diff = eq('K',a,add(b,d))
+        inputs = [('K',universe)] + repeated('add mul',scalar)
+        inputs += [('sq',arrow('K','K')), ('mix',arity(*'KKKKK')), ('le',order)]
+        inputs += repeated('z one','K') + [
+            ('grow',rule('ij','KK',le(z,j),le(i,add(i,j)))),
+            ('trans',rule('ijk','KKK',le(i,j),le(j,k),le(i,k))),
+            ('carry',rule('ijuv','KKKK',eq('K',i,u),eq('K',j,v),le(u,v),le(i,j))),
+            ('plus',rule('ijuv','KKKK',le(i,u),le(j,v),le(add(i,j),add(u,v)))),
+            ('scale',rule('xij','KKK',le(z,x),le(i,j),le(mul(x,i),mul(x,j)))),
+            ('prod',rule('xy','KK',le(z,x),le(z,y),le(z,mul(x,y)))),
+            ('variance',rule('xyabd','KKKKK',unit(x,y),diff,
+                eq('K',add(sq(mix(x,y,a,b)),mul(mul(x,y),sq(d))),add(mul(x,sq(a)),mul(y,sq(b)))))),
+            ('unit',rule('xyi','KKK',unit(x,y),eq('K',i,add(mul(x,i),mul(y,i)))))]
+        inputs += repeated('x y r s a b d h','K') + [('h'+c,le(z,c)) for c in 'xyrs']
+        inputs += [('xy',unit(x,y)), ('rs',unit(r,s)), ('diff',diff), ('nn',le(z,sq(d))),
+                   ('lo',le(sq(a),h)), ('hi',le(sq(b),h))]
+        return telescope(inputs,le(add(sq(mix(x,y,a,b)),sq(mix(r,s,a,b))),add(h,h)))
+
     controls = [
+        ('mixture_contrast', contrast, 'hi:le(sq(b),h)', 'hi:le(sq(a),h)'),
         ('mixture_budget', budget, 'strictBound:lt(e,mul(g,m))', 'strictBound:le(e,mul(g,m))'),
         ('mixture_determinant', determinant, 't(diff(mul(a,d),mul(b,c)),sub(D(p,v),D(q,w)))',
          't(diff(mul(b,c),mul(a,d)),sub(D(p,v),D(q,w)))'),

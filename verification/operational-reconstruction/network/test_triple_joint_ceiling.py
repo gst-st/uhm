@@ -10,6 +10,41 @@ class JointCeilingTest(unittest.TestCase):
         self.assertEqual(joint.verify(), Q(11177, 32000000))
         self.assertLess(joint.BOUND, Q(1869, 100000)**2)
 
+    def test_contrast_certificate(self):
+        from triple_family import TARGET
+        coeff = joint.contrast()
+        self.assertTrue(all(x >= 0 for x in coeff.values()))
+        self.assertEqual(sum(x > 0 for x in coeff.values()), 4347)
+        self.assertLess(min(joint.contrast(17).values()), 0)
+        for dimension, threshold in ((5, Q(4, 1000)), (6, Q(57, 10000))):
+            cap, fraction = joint.covered_fraction(dimension=dimension)
+            self.assertLess(cap, TARGET**2)
+            self.assertGreater(fraction, threshold)
+        with self.assertRaisesRegex(ValueError, 'expected a facet'):
+            joint.covered_fraction(dimension=4)
+
+    def test_contrast_clearing(self):
+        # Independent rational evaluation, including the wall a=b where
+        # division of B by the squared contrast would be undefined.
+        poly = joint.contrast()
+        for weights in ((2, 7, 3, 5, 9), (5, 0, 3, 0, 0), (1, 20, 2, 8, 0)):
+            a, d, i, delta, slack = map(Q, weights)
+            b, j = a+d, i+delta
+            s, t = i+j, (a+b)/2
+            S = slack+s
+            bracket = (i*j/(a+s)/(b+s))**2
+            den = (a+s)*(b+s)*(2*t+2*s)
+            for c in (a, b):
+                den *= c+S
+                for k in (i, j):
+                    den *= c+k
+                    center = (2*c+S)/(2*(c+S)*(c+k))
+                    bracket += (c*k*(1/(c+s)-center)/(t+s))**2
+            expected = den**2*(1-16*bracket)
+            actual = sum(n*prod(w**((e >> (5*k)) % 32) for k, w in enumerate(weights))
+                         for e, n in poly.items())
+            self.assertEqual(actual, expected)
+
     def test_detect_too_small_limit(self):
         # Balanced spectators, one endpoint zero, at the first bin edge.
         vertex = (0, 186, 907, 907)
