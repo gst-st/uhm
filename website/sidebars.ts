@@ -52,6 +52,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/past-and-work',
         'core/foundations/actuality-and-charge',
         'core/foundations/inevitable-contact',
+        'core/foundations/pending-and-arrow',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

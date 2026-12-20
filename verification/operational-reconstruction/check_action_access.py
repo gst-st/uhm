@@ -83,7 +83,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaPairWord', 'ActicaNeutral', 'ActicaContactOrigin',
            'ActicaRendezvous', 'ActicaContactTest', 'ActicaCrossing',
            'ActicaIssuedContact', 'ActicaMovingSilence', 'ActicaFairContact',
-           'ActicaReadiness')
+           'ActicaReadiness',
+           'ActicaPending', 'ActicaRequestCost', 'ActicaArrowCut',
+           'ActicaStored', 'ActicaFibreCost', 'ActicaPendingSource',
+           'ActicaRepeatCost')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -232,4 +235,25 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Readiness.Covers', 'UHM.Readiness.Ready', 'UHM.Readiness.Gate.memory',
                        'UHM.Readiness.Gate.out', 'UHM.Readiness.Gate.Sound',
                        'UHM.Readiness.Gate.Reliable', 'UHM.Readiness.Gate.hold'))
+        public.update(('UHM.Pending.Asked', 'UHM.Pending.Reached', 'UHM.Pending.quiet',
+                       'UHM.Pending.Due', 'UHM.Pending.stop', 'UHM.Pending.scan', 'UHM.Pending.Available',
+                       'UHM.RequestCost.writes', 'UHM.RequestCost.pulses', 'UHM.RequestCost.tally',
+                       'UHM.RequestCost.undo', 'UHM.RequestCost.advance', 'UHM.RequestCost.rewind',
+                       'UHM.RequestCost.ring', 'UHM.ArrowCut.Image', 'UHM.ArrowCut.Persistent',
+                       'UHM.ArrowCut.Signal', 'UHM.ArrowCut.ladder', 'UHM.ArrowCut.chain',
+                       'UHM.ArrowCut.lamp', 'UHM.ArrowCut.via', 'UHM.ArrowCut.Exact',
+                       'UHM.ArrowCut.closure', 'UHM.ArrowCut.returns', 'UHM.ArrowCut.Cover',
+                       'UHM.ArrowCut.rank', 'UHM.ArrowCut.rises', 'UHM.ArrowCut.climb',
+                       'UHM.Stored.Past', 'UHM.Stored.Access', 'UHM.Stored.Stored',
+                       'UHM.Stored.Apart', 'UHM.Stored.input', 'UHM.Stored.record',
+                       'UHM.FibreCost.Shuffle', 'UHM.FibreCost.exchange', 'UHM.FibreCost.insert',
+                       'UHM.FibreCost.complete', 'UHM.FibreCost.fibre', 'UHM.FibreCost.code',
+                       'UHM.FibreCost.realize', 'UHM.FibreCost.grid', 'UHM.FibreCost.width',
+                       'UHM.FibreCost.feed', 'UHM.FibreCost.Supports', 'UHM.PendingSource.Keeps',
+                       'UHM.PendingSource.Once', 'UHM.PendingSource.drive', 'UHM.PendingSource.pulsesFrom',
+                       'UHM.PendingSource.base', 'UHM.PendingSource.FirstPulse', 'UHM.PendingSource.tag',
+                       'UHM.PendingSource.Driver', 'UHM.PendingSource.flip', 'UHM.PendingSource.start',
+                       'UHM.PendingSource.silent', 'UHM.PendingSource.undoDrive'))
+        public.update(('UHM.RepeatCost.Cell', 'UHM.RepeatCost.Index', 'UHM.RepeatCost.Writes',
+                       'UHM.RepeatCost.wave', 'UHM.RepeatCost.source', 'UHM.RepeatCost.target'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

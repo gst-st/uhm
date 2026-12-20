@@ -1,0 +1,19 @@
+// A collision at a later iterate propagates backwards if each
+// predecessor can be recovered. A protected distinction forbids it.
+public theorem rewind_pair(
+    X:Type,E:fn(X,X)->Type,Void:Type,f:fn(X)->X,
+    rewind:fn<i:meta X,j:meta X>(E(f(i),f(j)))->E(i,j),
+    x:X,y:X,separate:fn(E(x,y))->Void,merge:E(f(f(x)),f(f(y)))):
+    Void
+proof = separate(rewind(x,y,rewind(f(x),f(y),merge)));
+
+// An invariant label cannot decode a pending distinction acquired
+// within its own fibre, even if the state has a perfectly good decoder.
+public theorem label_fibre(
+    X:Type,Y:Type,E:fn(Y,Y)->Type,P:fn(X)->Type,Void:Type,
+    label:fn(X)->Y,viewed:fn(Y)->Type,
+    transported:fn<i:meta Y,j:meta Y>(E(i,j),viewed(i))->viewed(j),
+    x:X,y:X,invariant:E(label(y),label(x)),blank:fn(P(x))->Void,
+    hit:P(y),encode:fn(P(y))->viewed(label(y)),decode:fn(viewed(label(x)))->P(x)):
+    Void
+proof = blank(decode(transported(label(y),label(x),invariant,encode(hit))));

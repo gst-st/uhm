@@ -341,6 +341,45 @@ Run the action audit with `--replay-kernels` and
 [window controls](ReadinessControls.vr) with
 [independent signatures and negative tests](work_contracts.py).
 
+## Retaining a pending action and the direction of time
+
+[Pending](../ActicaPending.lean) reconstructs the pending class by a
+silent-input experiment. For sound and reliable gates, previous demand,
+a future silent offer and the ability to meet every recurrent partner
+on silent input are equivalent on reachable states. The Boolean law is
+unique there. [Stored](../ActicaStored.lean) tests which observations
+can carry this distinction even on restricted, correlated inputs. The
+path annotation belongs to the specification. A two-way projection
+argument checks the refinement by a bit.
+
+[PendingSource](../ActicaPendingSource.lean) connects completed calls
+in both foundational interfaces to the autonomous driver. In full
+state a first request on leaving x is permanently distinguishable iff
+x never recurs. [ArrowCut](../ActicaArrowCut.lean) handles arbitrary
+observations and allowed operations. An observable persistent mark
+exists on a segment iff its readings admit no return in the projected
+graph. Counting predecessor components gives a sharp finite bound.
+
+Keep three different resource questions separate.
+
+* [RequestCost](../ActicaRequestCost.lean) proves a reachable merger
+  for a finite repeated-write orbit, gives a reversible integer counter
+  with the same offers as the latch, and proves the sharp bounded
+  counter capacity from a blank.
+* [FibreCost](../ActicaFibreCost.lean) minimizes the environment size
+  for one use of any finite deterministic map. With r common initial
+  labels and maximum fibre M the bound is max(r, rM).
+* [RepeatCost](../ActicaRepeatCost.lean) proves the exact (n+1)r
+  environment size for forcing a bit to one through n iterations
+  of the same permutation from both initial bits, without renewal.
+  These are alphabet sizes. No energetic or thermodynamic law enters.
+
+Run the action audit with `--replay-kernels` and
+`python3 -B -m unittest test_arrow test_contact`. Verum checks
+[cancellation and invariant readout](Pending.vr) and
+[overflow, inverse and two-write controls](PendingControls.vr)
+with [independent signatures and mutations](work_contracts.py).
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

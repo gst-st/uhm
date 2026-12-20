@@ -1,0 +1,47 @@
+// A reversible counter distinguishes the empty prefix from every
+// nonempty request set through three writes. Four exhaust the cycle.
+fn counter_boundary(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let low2 = a!=b;
+    let high2 = a && b;
+    let low3 = low2!=c;
+    let high3 = high2!=(low2 && c);
+    let low4 = low3!=d;
+    let high4 = high3!=(low3 && d);
+    let any3 = a || b || c;
+    let any4 = any3 || d;
+    ((low3 || high3)==any3) && ((any4!=(low4 || high4))==(a && b && c && d))
+}
+
+// Invert the autonomous phase and the controlled two-bit update
+// on every state, including states outside a blank preparation.
+fn phase_reversal(p:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let phase = !p;
+    let low = x!=p;
+    let high = y!=(p && x);
+    let old = !phase;
+    let prev = low!=old;
+    let top = high!=(old && prev);
+    (old==p) && (prev==x) && (top==y)
+}
+
+// Two environment symbols. Rows are indexed by 00, 01, 10, 11.
+// Preparations are 00 and 10. Check all 4^4 maps, so injectivity
+// is tested rather than assumed by the enumeration.
+fn distinct_row(x:Bool,y:Bool,u:Bool,v:Bool)->Bool {
+    (x!=u) || (y!=v)
+}
+fn two_writes(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool,g:Bool,h:Bool)->Bool
+    ensures result
+{
+    let injective = distinct_row(a,b,c,d) && distinct_row(a,b,e,f) &&
+        distinct_row(a,b,g,h) && distinct_row(c,d,e,f) &&
+        distinct_row(c,d,g,h) && distinct_row(e,f,g,h);
+    let first = a && e;
+    let from_blank = (b && g) || (!b && e);
+    let from_full = (f && g) || (!f && e);
+    !(injective && first && from_blank && from_full)
+}

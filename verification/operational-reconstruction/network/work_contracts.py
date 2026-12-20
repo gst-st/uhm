@@ -113,11 +113,37 @@ def install(app, arity, quantify, telescope, universe):
             ('merge', eq('on', 'off')),
             ('distinguish', arity(hrel(offer(step('on')), offer(step('off'))), 'Void'))], 'Void')
 
+    def rewind():
+        eq, f = op('E'), op('f')
+        back = quantify(xs('ij'), arity(eq(f(i), f(j)), eq(i, j)))
+        return telescope([
+            ('X', universe), ('E', rel), ('Void', universe), ('f', arity('X', 'X')),
+            ('rewind', back), *xs('xy'), ('separate', arity(eq('x', 'y'), 'Void')),
+            ('merge', eq(f(f('x')), f(f('y'))))], 'Void')
+
+    def label_fibre():
+        eq, pred, label, read = map(op, ('E', 'P', 'label', 'viewed'))
+        lift = quantify([('i', 'Y'), ('j', 'Y')], arity(eq(i, j), read(i), read(j)))
+        return telescope([
+            ('X', universe), ('Y', universe), ('E', arity('Y', 'Y', universe)),
+            ('P', arity('X', universe)), ('Void', universe), ('label', arity('X', 'Y')),
+            ('viewed', arity('Y', universe)), ('transported', lift), *xs('xy'),
+            ('invariant', eq(label('y'), label('x'))), ('blank', arity(pred('x'), 'Void')),
+            ('hit', pred('y')), ('encode', arity(pred('y'), read(label('y')))),
+            ('decode', arity(read(label('x')), pred('x')))], 'Void')
+
     return {'work_chain': chain, 'work_depart': depart,
             'origin_factor': factor, 'origin_cancel': cancel,
             'polarity_three': polarity, 'wire_lock': wire,
             'separating_row': separating, 'crossed_step': crossed,
-            'delayed_offer': delayed}, [
+            'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre}, [
+        ('Pending.vr', 'pi-id', 'rewind_pair', None, 'merge:E(f(f(x)),f(f(y)))', 'merge:E(f(f(x)),f(f(x)))'),
+        ('Pending.vr', 'pi-id', 'label_fibre', None, 'invariant:E(label(y),label(x))',
+         'invariant:E(label(x),label(y))'),
+        ('PendingControls.vr', 'finite', 'counter_boundary', 16, 'high3!=(low3 && d)', 'high3'),
+        ('PendingControls.vr', 'finite', 'phase_reversal', 8, 'old && prev', 'old && low'),
+        ('PendingControls.vr', 'finite', 'two_writes', 256, 'first && from_blank && from_full',
+         'first && from_blank'),
         ('Readiness.vr', 'pi-id', 'delayed_offer', None, 'merge:E(on,off)', 'merge:E(off,on)'),
         ('ReadinessControls.vr', 'finite', 'readiness_windows', 256,
          '|| (d && a);', '|| (c && a);'),
