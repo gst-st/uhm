@@ -372,7 +372,7 @@
     "sources": {
       "triple_interval_contracts.py": "99fbbe2914f01075cc4ce3a7eb4ed98fb57b59f9888d89f6b6f8562892d88139",
       "triple_pair_local.py": "19be8740712b2ff83f6319b924b5c8118f1ca099897541048b2d49640a50053f",
-      "triple_free_pair.py": "e8b9b1274db6ea0941f16cb70edd5ffbdd24f54152495dc6d6204d39e56007b6",
+      "triple_free_pair.py": "32e6827bd2133917584c120ad5f326f65528d88ca461ea072249d762e8553d78",
       "triple_pair_design.py": "e982a34c1bb23a58b7bb6b2e85692091062011aac3218ff7dec8e91ff8a553f9",
       "check_observed_noise.py": "c4b9d21ee73a2e72c9420063953310cc6b0805d1f2264009ddf0d7d08093abb2",
       "triple_pair_grid.py": "c021521a8e4de6e33b578144696a4eccc9cc6526513b913e3898ca915f30f4d0",
@@ -452,7 +452,7 @@
     }
   ],
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
-  "triple_mixture_contracts_sha256": "e4979ca84ece7eabea55e1890645177b93fba7ec98af0910fc192e01ff209698",
+  "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
     {
       "name": "bell_quadratic",
@@ -5243,10 +5243,19 @@
       "mutation_rejected": "ill_typed_source"
     },
     {
+      "name": "mixture_frame",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "6a6c09850acd29ef391401632fa8b8c7add443653941ee91fc3489a45a3dc565",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
       "name": "mixture_secant",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "945a6c4f22bd3dd69b756e7ff486ba2683dce0c691c6200e3f5b72ad533b37d9",
       "mutation_rejected": "ill_typed_source"
@@ -5255,7 +5264,7 @@
       "name": "mixture_separator",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "c9a32410d0db2b3665670ef51a76d0d42358c1161a3d0b0cf744721c4da0e81e",
       "mutation_rejected": "ill_typed_source"
@@ -5264,7 +5273,7 @@
       "name": "mixture_polar",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "d092ecbc0b12583089f8c892f10e79c62f652f7c27cc49bd9536e43eb7285222",
       "mutation_rejected": "ill_typed_source"
@@ -5273,7 +5282,7 @@
       "name": "mixture_minor_cone",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "eb2c6d23db89383a1d991e216c5fffbc802170d23c582e1c9cf1f69b73ce85c6",
       "mutation_rejected": "ill_typed_source"
@@ -5282,7 +5291,7 @@
       "name": "mixture_contrast",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "6ae17a1af798c490a89920eba08d503bab8cc3f50157907856a8bbaea9acb77a",
       "mutation_rejected": "ill_typed_source"
@@ -5291,7 +5300,7 @@
       "name": "mixture_budget",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "a448e84856ff73f9ca76314b5efd44976f1bb31b64ef4bd523c04343e4078d84",
       "mutation_rejected": "ill_typed_source"
@@ -5300,7 +5309,7 @@
       "name": "mixture_determinant",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "1899159b5d1eba784003a667061fb6f48804e6af1a1d948cb4d163bd582fb135",
       "mutation_rejected": "ill_typed_source"
@@ -5309,7 +5318,7 @@
       "name": "mixture_quarter",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "512ba76c36c9bdbb6a9541aef2acde2568bd90b969b45aca365e954a2c46df9a",
       "mutation_rejected": "ill_typed_source"
@@ -5318,7 +5327,7 @@
       "name": "mixture_interval",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "04a9505567670a3b9041d805ec2e961da044c5207ae727044a7d7b02a49006cd",
       "mutation_rejected": "ill_typed_source"
@@ -5327,7 +5336,7 @@
       "name": "mixture_rectangle",
       "profile": "pi-id",
       "cases": null,
-      "source_sha256": "0702d38826b9313c1fc26904a7b9df77900d6b2a57bf9f62f2d3c6c215ba0065",
+      "source_sha256": "b705a40c37ad5a3fc74d115151321abe567238fda84333fc9f9f28f6f937294d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "5830a0d5b6b77a57087fbd60dd35b00256b5b918033a37f55b71e1549c1afa32",
       "mutation_rejected": "ill_typed_source"

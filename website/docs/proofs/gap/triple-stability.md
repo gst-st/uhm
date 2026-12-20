@@ -340,7 +340,7 @@ There are $923$ primitive centres per facet, hence $7\cdot6\cdot923^2=35\,781\,0
 Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
 
 $$
-\gamma_{\rm loc}\le\Gamma_2\le 7/500=0.014.
+\gamma_{\rm loc}\le\Gamma_2\le 11/800=0.01375.
 $$
 
 **A shared test direction on every pair of simplices.** Split the first coordinate into bins at $0.093,0.220$ and the second at $0.143$. Two of the seven labelled points must occupy the same one of the six cells. Call their sites $u,v$. For each shot use $a,b$ for their masses, $t=(a+b)/2$, $S=1-a-b$. On the ten edges of the five remaining sites solve the following equations simultaneously for both shots, with $x_{ij}=x_{ji}$.
@@ -484,6 +484,51 @@ Indeed, on each axis rescaling by $C$ and then restoring the units gives $C|\phi
 Taking both smaller inverse branches preserves the original gap and can only increase this bound. Indeed $(1-s/C)/(1-s/K)$ decreases with $s=A+B$ when $C<K$, and for $C=K$ the gap is unchanged. If the smaller inverses lie in $[l,u]$ with $2l<C$, put $d=\min(u,C/2)$. The contrast is at most $d(1-d/C)-l(1-l/C)$ by the shape of the parabola. For $2l\ge C$ no positive spectator pair fits. Take limits from positive populations to include the boundary.
 
 [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_packing.py) closes $18439$ boxes in $21$ patterns up to exchange. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TriplePackingReplay.lean) visits $21536$ boxes for all $36$ patterns. Thus $\Gamma_2\le7/500$. The [scalar proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDark.lean) and [separate rescaling](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) use the trace, cut, witness and packing premises. The projection formula and the reduction to boxes are analytic. The two finite covers run outside the kernel.
+
+### A correction shared by the two shots {#shared-transfer}
+
+The pair test has an unused freedom. One can change the two entries on an edge by the **same** amount while retaining balance. In each shot set $d=a-b$, $D_e=(a+b)/2+i+j$ for spectator edge $e$, and take $S$ to be the largest spectator pair mass. Use subscripts $p,q$ to distinguish the shots. For the [common solution](#pair-cap) $x$ and any two real coefficients $c,f$ put
+
+$$
+w_e=\frac{x_e}{2}\left(\frac c{D_{p,e}}+\frac f{D_{q,e}}\right),\qquad
+z_{uij}=x_e+w_e,\quad z_{vij}=-x_e+w_e .
+$$
+
+All other entries vanish. The incident sums of $w$ vanish at each spectator, hence its total also vanishes. Thus $Nz=0$ and $\|z\|^2=2(\|x\|^2+\|w\|^2)$. In the first shot write $s=i+j$ and
+
+$$
+\Delta_e=d_p-c-fD_{p,e}/D_{q,e},\qquad
+h_e=w_e-\frac{d_px_e}{2D_{p,e}}=-\frac{\Delta_e x_e}{2D_{p,e}} .
+$$
+
+The two entries are $(a+s)x_e/D_{p,e}+h_e$ and $-(b+s)x_e/D_{p,e}+h_e$. The internal row gives $-ij\Delta_e x_e/((a+s)(b+s))$. On the row joining $u$ to the spectator of mass $i$, the terms in $x_e/D_{p,e}$ sum to zero. What remains is $ai\sum_j h_e(1/(a+s)-R_*(a,i))$ since the incident sums of $h$ also vanish. The same holds for $v$ with $b$. Cauchy over four neighbours cancels the squared factor $1/2$ in $h$. Thus [the scalar estimate](#joint-packing) applies separately to each edge with contrast $\Delta_e$. Exchange shots for the second contribution.
+
+Put $\alpha=S/(a+b+S)$ in each shot, $X=\alpha_p d_p$, $Y=\alpha_q d_q$, $C=\alpha_p c$, $F=\alpha_q f$, $R_e=\alpha_pD_{p,e}/(\alpha_qD_{q,e})$. Summing the two contributions **before** maximizing gives
+
+$$
+64\gamma^2\le\max_e\left[(X-C-FR_e)^2+(Y-F-C/R_e)^2\right].
+$$
+
+At each corner of a signed rectangle for $(X,Y)$ try either $C=0$ or $F=0$. In each case the squared error is convex in the single remaining ratio, so both ends suffice. For each fixed $R_e$ the expression is jointly convex in $(X,Y,C,F)$. Interpolate both coefficients with the same weights as the coordinates. This gives **one** correction for all edges, even if different corners used different axes.
+
+**Cover.** Above $11/800$ the weighted floor gives $a+2b>11/224$ for sorted pairs. Set $H=213/224$, $N=1200$ and multiply masses by $4N/H$. In these units the axis budget is $358400/71$, the weighted floor rounds down to $241$ and the required separation exceeds $39424/71$. For pair mass $t$ and lower bound $u_0$ on every spectator pair, write $B_0=5047$ and let $J$ bound $t+S$. Then
+
+$$
+\frac{(2u_0+t)(B_0-t)}{2B_0+3t}\le\alpha D_e
+\le (J-t)\left(1-\frac{t}{2J}\right).
+$$
+
+The largest spectator pair carries at least two fifths of the remaining mass. The lower bound is checked at both ends in $t$ by clearing the positive denominator and using concavity. The upper bound decreases with $t$. Signed contrasts inherit the sign of the warped difference and the [local bound](#local-packing). Splitting into $3\times4$ rectangles leaves $\binom{12}7=792$ occupancy patterns. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_packing.py) visits $34210$ boxes and uses a common correction to close $8113$ of them. [Lean replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TriplePackingReplay.lean) checks $34318$ boxes with the exact rational radius. Thus $\Gamma_2\le11/800$ by continuity from positive preparations.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleTransfer.lean) proves the row identities, interpolation, and the final implication given the trial balance, length and edge bounds. The incidence construction and geometric reduction are analytic. The finite checks execute outside the kernel.
+
+**A sharp scalar refinement.** Independently, for $m=\max(S,2k)$ and the opposite selected mass $d$ replace $R_*(c,k)$ by
+
+$$
+\frac{2c+m+(2S-m)d/(5(d+S))}{2(c+S)(c+k)} .
+$$
+
+With $T=a+b+S$ this gives $16(T^2+2ab)C_*\le S^2$ for the bracket with the modified centre. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_warp.py) and [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleWarpReplay.lean) find $9772,9198,7424,7172$ positive coefficients on the four cones and none negative. At $i=j=S/2$ the internal term alone forces any coefficient of $ab$ to be at most $2T/S+ab/S^2$, tending to $2$ as $a=b\to0$. This sharpness concerns the scalar family only. The global cover uses the unmodified centre.
 
 ### A six-site perturbation that follows the chord {#six-site}
 
@@ -647,6 +692,103 @@ The right side interpolates exactly and is bounded above by $2\tau^2\|z\|^2$ at 
 * Around $(0,0,0,1,2,3,4)/10$ and its reversal, $d=50$ gives $\gamma<0.000499$, including faces with zero triple mass.
 
 Only the last two bounds exclude an improvement on the leading pair. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_hull.py) proposes the fields numerically and accepts only by integer arithmetic and exact comparison. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleHull.lean) proves the identity, interval and averaging steps and joint implication. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) checks the aggregated identity. The mapping of the component intervals to the vector bounds is analytic. The [independent Lean program](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleHullReplay.lean) checks all $147$ corners outside the kernel.
+
+### Transporting a weak subspace {#moving-frame}
+
+A pair of nearly invisible directions may exchange their order. Following just the smallest singular vector can then reverse a sign or swap the two directions. Instead fix a common coefficient space at the centre and transport its whole image. The result is an explicit field of trial subspaces with a verified rank and motion bound. It need not coincide with the exact spectral subspace away from the centre.
+
+**Construction.** Let $M$ stack the two raw responses on the balanced space and put $G=M^\top M$. At the barycentre take orthonormal weak and complementary frames $U,V$, with diagonal blocks $\Lambda,\Sigma$ of $G$. The first variation of an invariant graph over $U$ is determined by
+
+$$
+\Sigma T-T\Lambda=-V^\top(\mathrm dG)U,\qquad
+T_{ab}=-\frac{(V^\top(\mathrm dG)U)_{ab}}{\Sigma_{aa}-\Lambda_{bb}}.
+$$
+
+Indeed, insert $U+VT$ into the invariance equation, project onto $V$ and keep first-order terms. Only the gap to the complement occurs. If the split is degenerate the proposal is unavailable. Internal multiplicities are allowed. For the response coefficient $ab/m$ use $(b\,\mathrm da+a\,\mathrm db-(ab/m)\,\mathrm dm)/m$. A zero barycentric mass vanishes on the entire hull.
+
+Use the affine frame $(U+VT)W$ as a proposal. Choose $WW^\top$ positive with trace one to reduce the first variation of the trace energy across population coordinates. The [implementation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_frame.py) solves the trace-constrained least squares problem. If the solution leaves the positive cone it stops halfway from the uniform metric to the boundary. Round the intercept and slopes once and project onto the node kernel. This gives a single affine map even for redundant vertices. All subsequent bounds use its actual integer columns. Neither a Taylor remainder assumption nor a uniform spectral gap on the cell is needed.
+
+**How far can the subspace turn?** For corner frames $Z_i$, barycentric weights $w$ and $H=\sum_i Z_i$, write $Z(w)=\sum_i w_iZ_i$. Suppose that for all coefficient vectors $a$ and all corners
+
+$$
+\langle Ha,Z_i a\rangle\ge c\|a\|^2,\qquad
+\|Ha\|^2\le L\|a\|^2,\qquad
+\|(Z_i-Z_j)a\|^2\le B\|a\|^2,\quad c>0.
+$$
+
+Diagonal dominance of the symmetric part and maximum absolute Gram row sums suffice. The first bound survives averaging. Cauchy gives $c^2\|a\|^2\le L\|Z(w)a\|^2$, proving constant rank. Remove the common weights $\min(w_i,v_i)$ from two mixtures. The remaining mass on each side is $\delta=\frac12\sum_i|w_i-v_i|$. The normalized difference is a convex combination of vertex differences if $\delta>0$, and the displacement vanishes otherwise. Thus
+
+$$
+\|(Z(w)-Z(v))a\|\le\frac{\sqrt{BL}}{c}\,\delta\,\|Z(w)a\|.
+$$
+
+Taking the nearest vector in the other image can only lower this distance. Exchanging the two mixtures gives the same bound in reverse. This controls the two directional gaps of the images. The [Lean proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleFrame.lean) includes arbitrary common subweights and the zero remainder case.
+
+**Testing the entire field.** Use the [same scalar quantities](#joint-secants) for each column, with the index now running over corners of the product. For each edge sum the following doubled coefficients over its five triples, keeping signs. Stack both shots into $2P_{ij}$.
+
+$$
+f_i u_j+f_j u_i+D_{ij}r+(m_i v_j+m_j v_i)t.
+$$
+
+The double mean of $P_{ij}$ is exactly $M(w)Z(w)$. Meanwhile $\|Z(w)\|_F^2=\sum_{ij}w_iw_j\langle Z_i,Z_j\rangle_F$. By convexity of squared norm the following bounds for every pair, including the diagonal, suffice for $\gamma<\tau$.
+
+$$
+\sup_{P\in[P_{ij}]}\|P\|_F^2<2\tau^2\langle Z_i,Z_j\rangle_F .
+$$
+
+Here the box uses the ratio intervals above. If every balanced column had at least the threshold gain, the sum of their energies would violate this inequality after averaging. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TriplePencil.lean) verifies the scalar identity, factorization, cross products and implication for the original gain given the row identities and bounds. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) separately checks the aggregated scalar reconstruction. The spectral construction, the assembly of the row intervals and the matrix bounds by row sums are analytic. The [Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleFrameReplay.lean) independently checks the integers outside the kernel.
+
+With the same independent admixtures as above, the leading seed at $d=1500$ has $\gamma<0.0005$ and motion factor $\sqrt{BL}/c<1/8$. The second seed at $d=800$ has $\gamma<0.000499$ and factor below $1$. Each chart has rank $2$ on its entire domain. Together these tests cover $2450$ unordered corner pairs. Only the second threshold excludes improvement on the leading peak. The motion bounds concern the constructed trial images.
+
+**Limit on large cells.** In a [diagnostic run](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_frame_scan.py) over the first $4096$ search cells, group all centre modes below the certified lower threshold. The ranks $1,2,3,4,5$ occurred $2224,1512,240,111,9$ times. Exact arithmetic confirmed the trace bound at every centre. In every cell at least one corner failed it for that initial chart. No cell was discarded by the frame test. These failures concern the chosen affine fields. They cannot certify a competing design.
+
+### Why one chart fails at a positive threshold {#affine-barrier}
+
+**Theorem.** Let $Z(p,q)$ be a nonzero matrix field on the product of simplices, affine in each argument separately, with any finite number of node-balanced columns. Let $S,T$ independently range over the five-site subsets and use $p=\mathbf1_S/5,\ q=\mathbf1_T/5$. At each of the $441$ pairs the two measurements have at most $20$ active rows together. Thus at least $8$ balanced directions are invisible at each pair. Yet at some pair
+
+$$
+\|A(p)Z\|_F^2+\|A(q)Z\|_F^2>2(1/100)^2\|Z\|_F^2 .
+$$
+
+The strict violation persists for nearby positive preparations. This rules out a global trace certificate of the preceding form even at more than twenty times the leading gain. It leaves open local charts, nonlinear fields and a point-dependent choice of coefficients within a frame. The number $1/100$ bounds the failure of a selection rule. It is **not** a lower bound on the optimum of the experiment.
+
+**Proof by a finite quadratic form.** For one column write $x_{ij}=z(e_i,e_j)$, $y_{ST}=\sum_{i\in S,j\in T}x_{ij}=25z(p,q)$ and $L_S=30 A(p)$. On active incidences of edge and triple $B$, the entries of $L_S$ are $6/|S\cap B|$, hence integers. Use the forms
+
+$$
+\begin{aligned}
+W&=\sum_{S,T}\big(\|L_S y_{ST}\|^2+\|L_T y_{ST}\|^2\big),\qquad
+Y=\sum_{S,T}\|y_{ST}\|^2,\\
+R&=\sum_{i,j}\|N x_{ij}\|^2,\qquad
+Q=10^6\big[100(W+10^6 R)-18Y\big].
+\end{aligned}
+$$
+
+The penalty is identically zero on admissible columns. If $Q$ is positive definite, summing it over the columns gives $100\sum W>18\sum Y$. Undoing both scales proves the claim by summing over the samples. A zero field at a sample contributes zero to both sides.
+
+**Why two smaller matrices suffice.** The symmetric matrix of $Q$ commutes with simultaneous site permutations on the $1715$ coordinates $(i,j,B)$. If an eigenvector with nonpositive eigenvalue exists, take a nonzero coordinate. Outside the two marked indices one can permute four sites of the same membership in $B$, or two inside one membership class and three in the other. Indeed there are at least five unmarked sites. Permute the labels to put these blocks first, then average the vector over the corresponding subgroup. The chosen coordinate survives and the eigenvalue is unchanged. The subspaces fixed by $S_2\times S_3$ and $S_4$ therefore suffice. Their orbit indicators give matrices of orders $299$ and $202$.
+
+At each positive pivot $a$ with cross column $v$ and trailing block $D$ of order $m$, continue with $D-\lfloor vv^\top/a\rfloor-mI$ using entrywise floor. This lies below the exact Schur complement in quadratic form order. Indeed the lost fraction matrix has entries in $[0,1)$ and its quadratic form is at most $(\sum|u_i|)^2\le m\|u\|^2$. Both runs give only positive pivots, with respective minima $370574301$ and $62032437$ in the displayed integer scale. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_face.py) sums both orbit indices using indicator arrays. The [Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleFaceReplay.lean) builds the orbits by transpositions, counts shared active edges and uses one representative per row orbit. [Kernel proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TriplePivot.lean) justify rounding, elimination and aggregation given the entry and form identities. Symmetry reduction and conversion of the original measurements to the matrix are analytic. The finite runs execute outside the kernel.
+
+### What continuity forces at pure corners {#face-obstruction}
+
+There is a separate obstruction even for nonlinear fields when exact invisibility is required on every face with one pure shot. At $q=e_j$ the second operator vanishes. For a triple $B=\{u,v,w\}$ missing $i$, set $r_i=0,\ r_w=c\in\{1,2\}$ and the remaining five entries to one. For $t>0$ put $L=1+(5+c)t,\ p=(e_i+tr)/L,\ Z(t)=Lz(p,e_j)$. In row $uv$ the unnormalized masses of the five triples are $1+2t,(2+c)t,3t,3t,3t$. Hence
+
+$$
+\begin{aligned}
+P_c(t)&=\frac{12(1+2t)L^2}{t}[A(p)z(p,e_j)]_{uv}\\
+&=12t Z_{uvi}(t)+(1+2t)\left(\frac{12}{2+c}Z_B(t)+4\!\sum_{\ell\notin B\cup\{i\}}Z_{uv\ell}(t)\right).
+\end{aligned}
+$$
+
+For continuous $z$ the right limits give $P_1(0)-P_2(0)=z_B(e_i,e_j)$. Let $E$ bound the absolute one-sided slopes of the measured rows with respect to $t$ on these rays, including the exchanged shots. Thus $|P_c(0)|\le12E$. Each coefficient outside either marked site is at most $24E$ in magnitude. If $i\ne j$, a triple through both marks is the only such triple incident at its third site. Node balance there bounds its magnitude by the sum over the other $14$ triples. Therefore
+
+$$
+\|z(e_i,e_j)\|_\infty\le336E\qquad(i\ne j).
+$$
+
+Exact invisibility forces zero at every such corner. A continuous frame of constant positive rank cannot meet this requirement there. For a separately affine field, $P_c$ is quadratic and $P_c(0)=3P_c(1)-3P_c(2)+P_c(3)$. Six finite measurements suffice for each missing coefficient. With off-diagonal corners zero, the value at the uniform first preparation with second shot $e_j$ is $z(e_j,e_j)/7$. Its pair sums must vanish. Only triples through $j$ survive, and each is isolated by its opposite edge. All diagonal corners vanish as well, so barycentric extension is zero everywhere. The last inference uses separate affinity.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleFace.lean) proves recovery, the corner bound and vanishing from the cleared equations and uniform pair sums. The limit is analytic. [Exact rational tests](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_triple_face.py) check the six-sample functional on every basis coefficient, and the quadratic form above against direct row measurements.
 
 ### Further geometric obstructions {#other-obstructions}
 

@@ -19,6 +19,7 @@ import triple_packing as packing
 import triple_transversal as transversal
 import triple_coupled as coupled
 import triple_hull as hull
+import triple_frame as frame
 import triple_pair_design as design
 from check_observed_noise import AXES, TRIPLES, require
 
@@ -438,7 +439,7 @@ def _cell_ceiling(cell, rank=RANK_SQ):
     return min(rank*mass**2, Q(contrast, 64))/scale**2
 
 
-def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
+def _scan(iterations, lower, best, tolerance, regions=(), refute=None, observe=None):
     """Keep an upper bound on every cell not discharged by a local proof."""
     unit = 10**15
     _check_projection(design._N, design._C)
@@ -459,10 +460,14 @@ def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
         # can be dropped. The direction changes with its two endpoints.
         if lower > 0 and transversal.certify(cell, lower) is not None:
             continue
-        # The signed secant test includes closed faces. It evaluates
-        # both shots with one balanced, separately affine trial field.
-        if lower > 0 and (hull.exclude(cell,lower) or coupled.exclude(cell,lower)):
-            continue
+        # Diagnostics have no vote on pruning. Only a strict exact
+        # certificate on the whole product permits an exclusion.
+        if lower > 0:
+            excluded = frame.exclude(cell, lower)
+            if observe is not None:
+                observe(cell, lower, excluded)
+            if excluded or hull.exclude(cell, lower) or coupled.exclude(cell, lower):
+                continue
         diameter, left, right = _split(cell)
         scale = 1 + int(1/diameter)
         # If the certified cell fits into the very first grid interval,
@@ -481,7 +486,7 @@ def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
     return best, lower, max(lower, -todo[0][0]) if todo else lower
 
 
-def audit_optimum(steps):
+def audit_optimum(steps, *, observe=None):
     """Look for a strictly superior design or prove globality by exhaustion.
 
     The lower endpoint of the root enclosure *alone* is used to prune.
@@ -494,7 +499,7 @@ def audit_optimum(steps):
     proof = certify()
     lo, hi = proof['gain']
     challenger, low, cap = _scan(range(index(steps)), lo, None, 0,
-                                 tuple(_regions(proof)), hi)
+                                 tuple(_regions(proof)), hi, observe)
     status = 'open'
     if low > hi:
         status = 'refuted'

@@ -298,3 +298,37 @@ proof by
     rewrite(boundary);
     rewrite(commute(v,g,@builtin_refl(v)));
     reflexivity;
+
+// Reconstruction after taking the mean of both indices of the polar
+// coefficient. m is the mean mass. g is the actual coefficient and f
+// the average corner coefficient. No cancellation by m is used.
+public theorem mixture_frame(
+    K:Type,add:fn(K,K)->K,sub:fn(K,K)->K,mul:fn(K,K)->K,
+    factor:fn<i:meta K,j:meta K,k:meta K>(Path<K>(i,i))->
+        Path<K>(sub(mul(i,j),mul(i,k)),mul(i,sub(j,k))),
+    swap:fn<i:meta K,j:meta K,k:meta K>(Path<K>(i,i))->
+        Path<K>(mul(mul(i,j),k),mul(j,mul(i,k))),
+    commute:fn<i:meta K,j:meta K>(Path<K>(i,i))->Path<K>(mul(i,j),mul(j,i)),
+    cancel:fn<i:meta K,j:meta K>(Path<K>(i,i))->Path<K>(add(i,sub(j,i)),j),
+    collect:fn<i:meta K,j:meta K,k:meta K>(Path<K>(i,i))->
+        Path<K>(add(mul(i,j),mul(i,k)),mul(i,add(j,k))),
+    a:K,b:K,m:K,f:K,g:K,r:K,t:K,u:K,v:K,
+    response:Path<K>(mul(a,b),mul(m,g)),active:Path<K>(mul(m,r),u),
+    carried:Path<K>(mul(m,t),g)):
+    add(add(mul(f,u),mul(sub(mul(a,b),mul(m,f)),r)),mul(mul(m,v),t))==
+    mul(g,add(u,v))
+proof by
+    rewrite(response);
+    rewrite(factor(m,g,f,@builtin_refl(m)));
+    rewrite(swap(m,sub(g,f),r,@builtin_refl(m)));
+    rewrite(swap(m,v,t,@builtin_refl(m)));
+    rewrite(active);
+    rewrite(carried);
+    rewrite(commute(v,g,@builtin_refl(v)));
+    rewrite(commute(f,u,@builtin_refl(f)));
+    rewrite(commute(sub(g,f),u,@builtin_refl(sub(g,f))));
+    rewrite(collect(u,f,sub(g,f),@builtin_refl(u)));
+    rewrite(cancel(f,g,@builtin_refl(f)));
+    rewrite(commute(u,g,@builtin_refl(u)));
+    rewrite(collect(g,u,v,@builtin_refl(g)));
+    reflexivity;

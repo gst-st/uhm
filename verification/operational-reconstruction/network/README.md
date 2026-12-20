@@ -791,7 +791,7 @@ or a fixed cost per switch changes the design problem.
   stronger multiplier 17. The volume comparison uses analytic integration
   over two forest edges. The lower bounds exceed 0.40% on two endpoint
   facets or 0.57% on the product of input simplices, in flat coordinates.
-  The global search starts at squared gain 49/250000. The
+  The global search starts at squared gain 121/640000. The
   [population-dependent centre](triple_warp.py) gives the transformed
   contrast x(1−x). [Packing](triple_packing.py) uses both mass budgets
   simultaneously, first alone and then with the two-smallest-masses
@@ -822,6 +822,15 @@ or a fixed cost per switch changes the design problem.
   for each pair on each axis. Python covers 21 patterns up to exchange,
   Lean all 36. The projection formula and inverse-branch reduction are
   analytic. TripleCollision transfers the two local scales independently.
+  [Shared correction](TripleTransfer.lean) moves the two trial entries
+  on each edge in the same direction. Two row-balanced arrays give the
+  freedom to compensate signed contrasts in both shots. The gain bound
+  11/800 uses the original scalar estimate and a 3 by 4 packing.
+  Python closes 34,210 boxes, Lean 34,318, over all 792 occupancies.
+  Lean proves the row identities, convex transfer and the final implication
+  given balance, norm and edge bounds. The geometric reduction and
+  incidence construction are analytic. The sharper independent scalar
+  inequality with factor T² + 2ab has its own [tests](test_triple_sharp_warp.py).
 * [Every interior design](TripleMidpoint.lean) is the midpoint of two
   strictly positive designs with different joint site collisions. The
   [disjointness lemma](TripleDisjoint.lean) uses six edges. Passing from
@@ -861,6 +870,33 @@ or a fixed cost per switch changes the design problem.
   [Tests](test_triple_hull.py) include a nonzero interior contribution
   with two zero endpoints. The search discards a cell only on strict
   exact comparison, never on a floating point screening decision.
+* [Moving frames](triple_frame.py) transport the centre cluster by a
+  single affine map using the spectral gap to its complement. [Lean](TripleFrame.lean)
+  proves injectivity and a variation estimate from a common support, a
+  diameter and the common part of the two weight vectors. [Polarization](TriplePencil.lean)
+  reconstructs the response and compares all columns and shots jointly.
+  [Verum](TripleMixture.vr) checks the scalar reconstruction. The spectral
+  proposal, row assembly and conversion of Gram row sums are outside
+  the theorem kernels. [Integer replay](checks/TripleFrameReplay.lean)
+  verifies the two rank-two controls with independent admixtures 1/1500
+  and 1/800. The bounds concern trial subspaces, without assuming that
+  a singular frame stays optimal. [Diagnostics](triple_frame_scan.py)
+  compare the original trace at centres and corners without changing
+  the search or using failed proposals as evidence of higher gain.
+* [Affine trace obstruction](triple_face.py). Every nonzero separately
+  affine balanced trial field exceeds RMS trace ratio 1/100 somewhere
+  on the 441 ordered pairs of uniform five-site preparations, even
+  though each pair separately has gain zero. The [Lean executable](checks/TripleFaceReplay.lean)
+  reconstructs both orbit matrices and verifies all 501 pivots.
+  [Kernel lemmas](TriplePivot.lean) justify conservative rounding,
+  the Schur step and column aggregation from the declared identities.
+  Assembly, symmetry reduction and finite execution are outside the kernel.
+  [Pure faces](TripleFace.lean) give a different obstruction. With the
+  cleared ray equations and uniform pair sums, a separately affine
+  balanced field vanishes. Two-sided errors in the constant terms imply
+  an explicit bound at distinct pure corners. [Rational tests](test_triple_face.py)
+  check the six-sample functional against the original row on every
+  coefficient. The ray reduction and continuous limit are analytic.
   The global question on the full product of simplices remains open.
   The optional inverse-moment search follows all 28 singular gains in
   each order chamber and only accepts improvements by integer comparison.
@@ -990,6 +1026,10 @@ python3 -B triple_pair_local.py
 python3 -B triple_joint_ceiling.py
 python3 -B triple_packing.py
 python3 -B triple_hull.py --stream | lake env lean -DwarningAsError=true --run checks/TripleHullReplay.lean
+python3 -B triple_frame.py --stream | lake env lean -DwarningAsError=true --run checks/TripleFrameReplay.lean
+python3 -B triple_frame_scan.py 4096
+python3 -B triple_face.py
+lake env lean -DwarningAsError=true --run checks/TripleFaceReplay.lean
 python3 -B triple_transversal.py
 python3 -B triple_coupled.py --stream | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean
 python3 -B triple_coupled.py --fan | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean --fan

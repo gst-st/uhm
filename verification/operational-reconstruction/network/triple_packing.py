@@ -17,6 +17,7 @@ PAIRS = tuple(combinations(range(7), 2))
 OTHERS = {(i, j): tuple(k for k in range(start, start+7) if k not in (i,j))
           for start in (0,7) for i,j in combinations(range(start,start+7),2)}
 TARGET = Q(7,500)
+TRANSFER = Q(11,800)
 
 
 def _mass(x, n):
@@ -281,6 +282,124 @@ def local_cover(rank):
                  cap=cap.numerator, local=True)
 
 
+def _axis(i,j,lo,hi,cost,n,cap):
+    """Enclose alpha D and signed X, in units of 4n p/H_global.
+
+    Write B for the exact total in these units, cap-1 <= B <= cap.
+    Pair mass t lies in [low,high]. If high<=2n both sites are on the
+    low inverse branch. Otherwise the upper branch for either site
+    needs at least 4n-(mass(max hi)+1). S is the largest spectator
+    pair mass. We have S >= 2(B-t)/5 and S+t <= H <= 4n, where H
+    deducts the three smallest spectator costs from cap. For any
+    edge mass s>=u,
+      alpha D >= (t/2+u)(cap-1-t)/(cap-1+3t/2).
+    A lower bound at both endpoints holds throughout, since the
+    numerator is concave, the denominator positive affine. Also
+      alpha D <= (S+t-t)(1-t/(2(S+t))) <= (H-low)(1-low/(2H)).
+    Signed X shares the sign of the original warped gap as t<=4n.
+    """
+    others=sorted(cost[k] for k in OTHERS[i,j])
+    low=cost[i]+cost[j]
+    high=cap-sum(others)
+    if high<=2*n or 4*n-_mass(max(hi[i],hi[j]),n)-1>high:
+        high=min(high,_mass(hi[i],n)+_mass(hi[j],n)+2)
+    u=others[0]+others[1]
+    def lower(t):
+        return (2*u+t)*(cap-1-t)//(2*(cap-1)+3*t)
+    m=min(lower(low),lower(high))
+    H=min(4*n,cap-sum(others[:3]))
+    if m<=0 or H<=low:
+        return None
+    M=H-low-(H-low)*low//(2*H)
+    x=max(0,hi[i]-lo[j])
+    y=max(0,hi[j]-lo[i])
+    g=_local_gap(i,j,cost,hi,n,cap,max(x,y))
+    return m,M,(-min(y,g),min(x,g))
+
+def _witness(x,y,a,A,b,B,d2):
+    """C>=0, F=0. L=a/B, M=b/A. Test both endpoints in 1/R.
+
+    For C>=0 and y>=0 the two quadratics meet at
+    C0=2 L y/(1+L M), apart from zero. Their unconstrained minima are
+    C1=(x+M y)/(1+M²), C2=(L x+y)L/(1+L²). Testing C0,C1,C2 is enough.
+    For y<0 the larger quadratic is always the one at 1/L. Only a
+    witness suffices, so no minimizer assumption is needed.
+    """
+    if x<=0:
+        return False
+    def passes(c,d):
+        if c<=0:
+            return False
+        left=d*d*d2-(x*d-c)**2
+        if left<0:
+            return False
+        return (y*d*a-c*B)**2<=left*a*a and (y*d*A-c*b)**2<=left*A*A
+    if passes(a*(a*x+B*y),a*a+B*B):
+        return True
+    return y>0 and (passes(2*a*A*y,B*A+a*b) or passes(A*(A*x+b*y),A*A+b*b))
+
+def _transfer_test(i,j,lo,hi,cost,n,cap,d2):
+    p=_axis(i,j,lo,hi,cost,n,cap)
+    q=_axis(i+7,j+7,lo,hi,cost,n,cap)
+    if p is None or q is None:
+        return False
+    a,A,xs=p
+    b,B,ys=q
+    if not (0<a<=A and 0<b<=B):
+        return False
+    for x in xs:
+        for y in ys:
+            if x*x+y*y<=d2:
+                continue
+            if _witness(abs(x),y if x>=0 else -y,a,A,b,B,d2):
+                continue
+            if _witness(abs(y),x if y>=0 else -x,b,B,a,A,d2):
+                continue
+            return False
+    return True
+
+@lru_cache(maxsize=1, typed=True)
+def transfer_cover(target=TRANSFER,n=1200):
+    """Occupancy in 3 by 4 rectangles. Both orientations are retained."""
+    if type(target) is not Q or not 0<target<Q(7,500) or type(n) is not int or n<=0 or n%12:
+        raise ValueError('bad parameters')
+    # weighted_mass is homogeneous in the gain. Reuse its exact check
+    # of the factor 25/7 for the new target.
+    m=weighted_mass(nested_rank())*target/TARGET
+    H=1-m
+    r=m/H
+    if not 0<r<Q(2,3) or 2*r*(1-r)<r*(1-r/2):
+        raise ArithmeticError('invalid floor')
+    cap=-((-4*n)//H)
+    floor=int(4*n*r*(1-r/2))
+    d2=int((32*n*target/H)**2)
+    if d2<(n//3)**2+(n//4)**2:
+        raise ArithmeticError('occupancy')
+    roots=nodes=hits=0
+    for cells in combinations(product(range(3),range(4)),7):
+        roots+=1
+        lo=[x*(n//cnt) for axis,cnt in zip(zip(*cells),(3,4)) for x in axis]
+        stack=[(lo,[x+n//(3 if k<7 else 4) for k,x in enumerate(lo)])]
+        while stack:
+            lo,hi=stack.pop()
+            nodes+=1
+            k=_tighten(lo,hi,n,d2,floor,cap,True)
+            if k is None:
+                continue
+            cost=[_mass(x,n) for x in lo]
+            if any(_transfer_test(i,j,lo,hi,cost,n,cap,d2) for i,j in PAIRS
+                   if max(hi[i]-lo[j],hi[j]-lo[i])**2+
+                      max(hi[i+7]-lo[j+7],hi[j+7]-lo[i+7])**2<2*d2):
+                hits+=1
+                continue
+            mid=(lo[k]+hi[k])//2
+            left,right=hi[:],lo[:]
+            left[k]=right[k]=mid
+            stack.extend(((lo,left),(right,hi)))
+    if roots!=792:
+        raise ArithmeticError('missing occupancy patterns')
+    return roots,nodes,hits
+
 def verify(rank=None):
     """Certified upper bound on squared RMS gain, including both factors."""
     triple_warp.verify()
@@ -288,7 +407,8 @@ def verify(rank=None):
     if rank is not None:
         with_floor(rank)
         local_cover(nested_rank())
-        return TARGET**2
+        transfer_cover()
+        return TRANSFER**2
     # 64 gamma² <= (distance/(4N))² <= 1/64.
     return Q(1, 4096)
 
@@ -299,3 +419,4 @@ if __name__ == '__main__':
     print('Nested rank coefficient:', nested_rank())
     print('Rescaled occupancies and boxes:', rescaled(nested_rank()))
     print('Local occupancies up to exchange and boxes:', local_cover(nested_rank()))
+    print('Transferred occupancies, boxes and exclusions:', transfer_cover())

@@ -218,21 +218,28 @@ def install(app, arity, arrow, quantify, telescope, universe):
                    ('left',lt('a','h')),('middle',lt('b','h')),('right',lt('c','h'))]
         return telescope(inputs,lt('n','n'))
 
-    def secant():
+    def secant(frame=False):
         sub = op('sub')
         i,j,k = 'ijk'
         inputs = [('K',universe)] + repeated('add sub mul',scalar)
         inputs += [('factor',law('ijk','KKK',sub(mul(i,j),mul(i,k)),mul(i,sub(j,k)))),
                    ('swap',law('ijk','KKK',mul(mul(i,j),k),mul(j,mul(i,k)))),
                    ('commute',law('ij','KK',mul(i,j),mul(j,i)))]
+        if frame:
+            inputs += [('cancel',law('ij','KK',add(i,sub(j,i)),j)),
+                       ('collect',law('ijk','KKK',add(mul(i,j),mul(i,k)),mul(i,add(j,k))))]
         inputs += repeated('a b m f g r t u v','K')
         a,b,m,f,g,r,t,u,v = 'abmfgrtuv'
         inputs += [('response',eq('K',mul(a,b),mul(m,g))),('active',eq('K',mul(m,r),u)),
                    ('boundary',eq('K',mul(m,t),g))]
+        if frame:
+            return telescope(inputs,eq('K',add(add(mul(f,u),mul(sub(mul(a,b),mul(m,f)),r)),
+                                              mul(mul(m,v),t)),mul(g,add(u,v))))
         return telescope(inputs,eq('K',add(mul(sub(mul(a,b),mul(m,f)),r),mul(mul(m,v),t)),
                                     add(mul(sub(g,f),u),mul(g,v))))
 
     controls = [
+        ('mixture_frame', lambda: secant(True), 'carried:Path<K>(mul(m,t),g)', 'carried:Path<K>(mul(m,t),f)'),
         ('mixture_secant', secant, 'boundary:Path<K>(mul(m,t),g)', 'boundary:Path<K>(mul(m,r),g)'),
         ('mixture_separator', separator, 'middle:lt(b,h)', 'middle:le(b,h)'),
         ('mixture_polar', polar, 'D(r,R(a,b,v,w))', 'D(r,R(a,b,w,v))'),

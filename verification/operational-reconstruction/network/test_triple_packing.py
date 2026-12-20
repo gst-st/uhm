@@ -24,7 +24,9 @@ class JointPackingTests(TestCase):
         self.assertEqual(pack.rescaled(pack.nested_rank()), (36,8934))
         self.assertEqual(pack.weighted_mass(pack.nested_rank()), Q(1,20))
         self.assertEqual(pack.local_cover(pack.nested_rank()), (21,18439))
-        self.assertEqual(pack.verify(free.RANK_SQ), Q(7,500)**2)
+        self.assertEqual(pack.transfer_cover(), (792,34210,8113))
+        self.assertEqual(pack.verify(free.RANK_SQ), Q(11,800)**2)
+        self.assertLess(Q(11,800)**2, Q(7,500)**2)
         self.assertLess(Q(7,500)**2, Q(9,625)**2)
         self.assertLess(Q(9,625)**2, Q(9,40000))
         # Coarse intervals cannot certify this radius. Unresolved ≠ excluded.
@@ -42,7 +44,7 @@ class JointPackingTests(TestCase):
             pack.local_cover(free.RANK_SQ)
         with self.assertRaisesRegex(ValueError,'budget'):
             pack.cover(local=True)
-        self.assertEqual(free.refine(0)[2], Q(7,500))
+        self.assertEqual(free.refine(0)[2], Q(11,800))
 
     def test_projected_dark_row_and_weighted_rank(self):
         for counts in ((1,1,1,1,1,1,1), (0,1,2,3,4,5,6), (1,2,3,4,5,6,80)):
@@ -196,3 +198,38 @@ class AdaptiveTests(TestCase):
             cube.certify(((),()),threshold)
         atom = (probability((1,0,0,0,0,0,0)),)
         self.assertIsNone(cube.bound((atom,atom),cube.CUBES[0][1]))
+
+
+class TransferTests(TestCase):
+    def test_axis_encloses_all_spectator_edges(self):
+        n = 1200
+        B = Q(358400,71)
+        cap = -(-B//1)
+        for row in [(1,1,1,1,1,1,1),(1,2,3,4,5,6,30),(0,1,1,1,2,3,28),
+                    (1,2,2,3,8,13,18)]:
+            p = probability(row)
+            self.assertGreater(p[0]+2*p[1],Q(11,224))
+            a = [v*B for v in p]
+            warp = [v*(1-v/(4*n)) for v in a]
+            lo,hi = [v//1 for v in warp],[-(-v//1) for v in warp]
+            cost = [pack._mass(v,n) for v in lo]
+            for i,j in PAIRS:
+                m,M,(x,y) = pack._axis(i,j,lo,hi,cost,n,cap)
+                spectators = [k for k in AXES if k not in (i,j)]
+                s = [a[k]+a[l] for k,l in combinations(spectators,2)]
+                t = a[i]+a[j]
+                alpha = max(s)/(t+max(s))
+                self.assertLessEqual(x,alpha*(a[i]-a[j]))
+                self.assertLessEqual(alpha*(a[i]-a[j]),y)
+                for v in s:
+                    self.assertLessEqual(m,alpha*(t/2+v))
+                    self.assertLessEqual(alpha*(t/2+v),M)
+
+    def test_signed_transfer(self):
+        # Same-sign contrasts can cancel. The reversed sign cannot
+        # cancel here, even though both unsigned distances are identical.
+        self.assertTrue(pack._witness(3,3,1,1,1,1,0))
+        self.assertFalse(pack._witness(3,-3,1,1,1,1,0))
+        self.assertFalse(pack._witness(3,3,1,2,1,2,0))
+        with self.assertRaises(ValueError):
+            pack.transfer_cover(n=10)
