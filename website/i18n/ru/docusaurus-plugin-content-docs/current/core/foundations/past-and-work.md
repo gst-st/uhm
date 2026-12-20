@@ -112,3 +112,5 @@ $$
 Постановка вопроса о нескольких копиях близка к различению пассивности и полной пассивности в работе [Pusz и Woronowicz](https://link.springer.com/article/10.1007/BF01614224). Здесь заданы конечные контакты и счёт меток. Выводов о квантовом равновесии из этой модели нет.
 
 Общие утверждения проверены в Lean. Verum проверяет [перенос предшественника и сокращение общего остатка](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/FirstSource.vr), [конечные модели возврата, вызова и контакта](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/FirstControls.vr) с [отдельной проверкой формулировок и искажений](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/work_contracts.py). [Независимый перебор](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_first.py) сравнивает орбиты с образами и восстанавливает максимум обратным поиском.
+
+[Когда возможность становится событием?](./actuality-and-charge) Как предсказать общий исход при несовместимых продолжениях и проверить происхождение локального заряда.

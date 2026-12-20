@@ -288,6 +288,32 @@ schedule. The action bridge audit includes all six modules. Verum replays
 with their [independent bindings](work_contracts.py). The arbitrary-size
 and infinite statements are proved in Lean.
 
+## When does a possibility become an event?
+
+[Occasion](../ActicaOccasion.lean) separates a consistent history from a
+maximal one. [Possibility](../ActicaPossibility.lean) recovers the common
+part of all maximal extensions in two passes. [Report](../ActicaReport.lean)
+executes this check by Actica self-application with a resource-conditional
+Autogeny certificate. A report need not itself be a history.
+
+[Multiplet](../ActicaMultiplet.lean) derives the multiplicities allowed
+by transitive relabelling at a blank input. [Neutral](../ActicaNeutral.lean)
+derives the signed readings, identifies the six-state table with three
+nonblank probes and gives a competing response for each omitted block.
+[PairWord](../ActicaPairWord.lean) classifies all finite words under
+exchange and pair replacement. [ContactOrigin](../ActicaContactOrigin.lean)
+proves the detector criterion, connects the calibrated table to those
+histories and checks the same contact in Actica and Autogeny. Completion,
+external supply and the two-slot capacity are distinct assumptions.
+
+Use the action audit with `--replay-kernels`. Run
+`python3 -B -m unittest test_actuality` here for an independent check of
+40,960 ordered conflict inventories, 720 candidate permutations and
+the connected components of chains of length zero through seven.
+Verum checks [two structural steps](Actuality.vr) and
+[two finite models](ActualityControls.vr) against
+[independent types and mutations](work_contracts.py).
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

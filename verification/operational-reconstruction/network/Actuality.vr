@@ -1,0 +1,23 @@
+// T reverses inclusion. Extensivity at X and TX suffices for the
+// triple law in a poset. Unlike idempotence this allows two-cycles.
+public theorem polarity_three(
+    X:Type,L:fn(X,X)->Type,E:fn(X,X)->Type,t:fn(X)->X,
+    anti:fn<i:meta X,j:meta X>(L(i,j),L(j,i))->E(i,j),
+    rev:fn<i:meta X,j:meta X>(L(i,j))->L(t(j),t(i)),
+    x:X,first:L(x,t(t(x))),second:L(t(x),t(t(t(x))))):
+    E(t(t(t(x))),t(x))
+proof = anti(t(t(t(x))),t(x),rev(x,t(t(x)),first),second);
+
+// A deterministic symmetric lift of an equal input has equal projections.
+public theorem wire_lock(
+    X:Type,E:fn(X,X)->Type,flip:fn(X)->X,g:fn(X)->X,
+    fst:fn(X)->X,snd:fn(X)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    apply:fn<i:meta X,j:meta X>(E(i,j))->E(g(i),g(j)),
+    read:fn<i:meta X,j:meta X>(E(i,j))->E(fst(i),fst(j)),
+    x:X,same:E(x,flip(x)),natural:E(g(flip(x)),flip(g(x))),
+    exchange:E(fst(flip(g(x))),snd(g(x)))):
+    E(fst(g(x)),snd(g(x)))
+proof = trans(fst(g(x)),fst(flip(g(x))),snd(g(x)),
+    read(g(x),flip(g(x)),trans(g(x),g(flip(x)),flip(g(x)),
+        apply(x,flip(x),same),natural)),exchange);

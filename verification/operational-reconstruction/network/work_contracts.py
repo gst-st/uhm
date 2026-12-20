@@ -57,8 +57,36 @@ def install(app, arity, quantify, telescope, universe):
             ('left', eq(add(u, z), a)), ('same', eq(a, b)), ('right', eq(b, add(v, z)))],
             eq(u, v))
 
+    def polarity():
+        le, eq, t = map(op, ('L', 'E', 't'))
+        anti = quantify(xs('ij'), arity(le(i, j), le(j, i), eq(i, j)))
+        rev = quantify(xs('ij'), arity(le(i, j), le(t(j), t(i))))
+        x = 'x'
+        return telescope([
+            ('X', universe), ('L', rel), ('E', rel), ('t', arity('X', 'X')),
+            ('anti', anti), ('rev', rev), *xs(x), ('first', le(x, t(t(x)))),
+            ('second', le(t(x), t(t(t(x)))))], eq(t(t(t(x))), t(x)))
+
+    def wire():
+        eq, flip, g, fst, snd = map(op, ('E', 'flip', 'g', 'fst', 'snd'))
+        trans = quantify(xs('ijk'), arity(eq(i, j), eq(j, k), eq(i, k)))
+        apply = quantify(xs('ij'), arity(eq(i, j), eq(g(i), g(j))))
+        read = quantify(xs('ij'), arity(eq(i, j), eq(fst(i), fst(j))))
+        x = 'x'
+        return telescope([
+            ('X', universe), ('E', rel),
+            *((s, arity('X', 'X')) for s in ('flip', 'g', 'fst', 'snd')),
+            ('trans', trans), ('apply', apply), ('read', read), *xs(x),
+            ('same', eq(x, flip(x))), ('natural', eq(g(flip(x)), flip(g(x)))),
+            ('exchange', eq(fst(flip(g(x))), snd(g(x))))], eq(fst(g(x)), snd(g(x))))
+
     return {'work_chain': chain, 'work_depart': depart,
-            'origin_factor': factor, 'origin_cancel': cancel}, [
+            'origin_factor': factor, 'origin_cancel': cancel,
+            'polarity_three': polarity, 'wire_lock': wire}, [
+        ('Actuality.vr', 'pi-id', 'polarity_three', None, 'first:L(x,t(t(x)))', 'first:L(x,t(x))'),
+        ('Actuality.vr', 'pi-id', 'wire_lock', None, 'same:E(x,flip(x))', 'same:E(x,x)'),
+        ('ActualityControls.vr', 'finite', 'polarity_three_sites', 64, 'fits(q,r,i,j)', 'fits(q,r,j,i)'),
+        ('ActualityControls.vr', 'finite', 'neutral_table', 16, 'hit && va && aa;', 'hit && va;'),
         ('FirstSource.vr', 'pi-id', 'origin_factor', None, 'back:H(g(a),b)', 'back:H(g(b),b)'),
         ('FirstSource.vr', 'pi-id', 'origin_cancel', None, 'right:E(b,add(v,z))', 'right:E(a,add(v,z))'),
         ('FirstControls.vr', 'finite', 'origin_history', 64, 'ab && c && ca', 'ab && c && ba'),

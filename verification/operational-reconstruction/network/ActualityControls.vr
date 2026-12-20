@@ -1,0 +1,36 @@
+// Three independent starts. All eight symmetric simple conflict graphs
+// and all eight initial reports. Each coordinate is rechecked.
+fn fits(p:Bool,q:Bool,b:Bool,c:Bool)->Bool {
+    !(p && b) && !(q && c)
+}
+fn polarity_three_sites(p:Bool,q:Bool,r:Bool,a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let u = fits(p,q,b,c);
+    let v = fits(p,r,a,c);
+    let w = fits(q,r,a,b);
+    let i = fits(p,q,v,w);
+    let j = fits(p,r,u,w);
+    let k = fits(q,r,u,v);
+    (u==fits(p,q,j,k)) && (v==fits(p,r,i,k)) && (w==fits(q,r,i,j))
+}
+
+// A permutation commuting with relabelling permutes the two fixed
+// points and the two free orbits, with an independent flip on each.
+// Magnitude: false=one, true=two. Sign: false=a, true=b.
+fn keeps_mark(two:Bool,sign:Bool,exchange:Bool,one:Bool,both:Bool)->Bool {
+    let out = two!=exchange;
+    let mark = if two { sign!=both } else { sign!=one };
+    (two==out) && (sign==mark)
+}
+fn neutral_table(hit:Bool,exchange:Bool,one:Bool,both:Bool)->Bool
+    ensures result
+{
+    let va = keeps_mark(false,false,exchange,one,both);
+    let vb = keeps_mark(false,true,exchange,one,both);
+    let aa = keeps_mark(true,false,exchange,one,both);
+    let bb = keeps_mark(true,true,exchange,one,both);
+    let calibration = hit && va && aa;
+    let all = hit && va && vb && aa && bb;
+    (calibration==all) && (all==(hit && !exchange && !one && !both))
+}

@@ -17,7 +17,7 @@ parser.add_argument('--origins-sweep', action='store_true',
 args = parser.parse_args()
 network = ROOT / 'network'
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
-                '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
+                '+ActionCharge', '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
                 '+ActicaOrigin', '+ActicaAlarm', '+ActicaWireExperiment', '+ActicaOrientation',
                 '+ActicaPhase', '+ActicaRepeat', '+ActicaEpochSensor', '+ActicaRetentionMemory', '+BellReadback',
@@ -78,7 +78,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaWork', 'ActicaWorkHorizon', 'ActicaWorkPort', 'ActicaWorkControl',
            'ActicaWorkMotion', 'ActicaWorkScale', 'ActicaWorkRecharge',
            'ActicaAnchorRest', 'ActicaFirstBoundary', 'ActicaFirstHistory',
-           'ActicaFirstSource', 'ActicaJointStock', 'ActicaFirstLoad')
+           'ActicaFirstSource', 'ActicaJointStock', 'ActicaFirstLoad',
+           'ActicaOccasion', 'ActicaPossibility', 'ActicaReport', 'ActicaMultiplet',
+           'ActicaPairWord', 'ActicaNeutral', 'ActicaContactOrigin')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -199,4 +201,14 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Work.JointStock.reserve', 'UHM.Work.JointStock.isolated',
                        'UHM.Work.exactReserve', 'UHM.Work.extendsMenu',
                        'UHM.Work.delayed'))
+        public.update(('UHM.Occasion.Included', 'UHM.Occasion.Maximal', 'UHM.Occasion.Initial',
+                       'UHM.Occasion.Conflict', 'UHM.Occasion.Possible', 'UHM.Occasion.Allowed',
+                       'UHM.Occasion.Enabled', 'UHM.Occasion.polar', 'UHM.Occasion.read',
+                       'UHM.Occasion.ban', 'UHM.Occasion.probe', 'UHM.Occasion.common',
+                       'UHM.Occasion.compareMasks', 'UHM.PairWord.unit', 'UHM.PairWord.bal',
+                       'UHM.Neutral.flip', 'UHM.Neutral.readout', 'UHM.Neutral.pair',
+                       'UHM.Neutral.meter', 'UHM.Neutral.Sym', 'UHM.Neutral.Keeps',
+                       'UHM.Neutral.Undo', 'UHM.Neutral.mate', 'UHM.Neutral.other',
+                       'UHM.Neutral.turn', 'UHM.Neutral.edges',
+                       'UHM.Multiplet.Anonymous', 'UHM.Multiplet.copies'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())
