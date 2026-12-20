@@ -7,12 +7,16 @@ is rounded onto a grid. Only consequences of strict separation are rounded
 outwards. An inconclusive terminal box invalidates the certificate.
 """
 from fractions import Fraction as Q
+from functools import lru_cache
 from itertools import combinations, product
 from math import isqrt
 
 import triple_warp
 
 PAIRS = tuple(combinations(range(7), 2))
+OTHERS = {(i, j): tuple(k for k in range(start, start+7) if k not in (i,j))
+          for start in (0,7) for i,j in combinations(range(start,start+7),2)}
+TARGET = Q(7,500)
 
 
 def _mass(x, n):
@@ -37,24 +41,57 @@ def _budget(lo, hi, n, row, cap=None):
     return True
 
 
-def _tighten(lo, hi, n, distance2, floor, cap):
+def _local_gap(i, j, cost, hi, n, cap, gap):
+    """Bound the contrast using only this pair and its two largest spectators.
+
+    In units 4N p/H the quartet mass is at most C, which is at most M=4N.
+    Relative to the original gap the local contrast has the extra factor
+    (1-s/C)/(1-s/M), decreasing in the sum s of the two masses. Replacing
+    both masses by the smaller inverse branches preserves the original gap
+    and decreases s. The case C=M needs no division by 1-s/M.
+    """
+    c = min(4*n, cap-sum(sorted(cost[k] for k in OTHERS[i,j])[:3]))
+    if c == 4*n:
+        return gap
+    l = min(cost[i], cost[j])
+    if 2*l >= c:
+        return 0  # Impossible with two positive spectators, zero gap at equality.
+    u = _mass(max(hi[i],hi[j]), n)+1
+    # The difference of t(1-t/C) between smaller inverses is bounded by
+    # its maximum on [l,u] minus its value at l. Round the result upward.
+    if 2*u >= c:
+        return min(gap, (c-2*l)**2//(4*c)+1)
+    return min(gap, (u-l)*(c-l-u)//c+1)
+
+
+def _tighten(lo, hi, n, distance2, floor, cap, local):
     """Return a coordinate to bisect, or None for a proved contradiction."""
     while True:
         old = lo[:], hi[:]
         if not all(_budget(lo, hi, n, row, cap) for row in (range(7), range(7, 14))):
             return None
+        if local:
+            cost = [_mass(x,n) for x in lo]
         width, pick = -1, None
         for i, j in PAIRS:
             u, v = i+7, j+7
             # Optional independent lower bound on the sum of any two
             # coordinates on one axis. Use both rows, without sorting.
             for a,b in ((i,j),(u,v)):
-                lo[a] = max(lo[a], floor-hi[b])
-                lo[b] = max(lo[b], floor-hi[a])
+                if local:
+                    # max(2X+Y,X+2Y) >= floor. Either ordering is allowed.
+                    lo[a] = max(lo[a], min(floor-2*hi[b], (floor-hi[b])//2))
+                    lo[b] = max(lo[b], min(floor-2*hi[a], (floor-hi[a])//2))
+                else:
+                    lo[a] = max(lo[a], floor-hi[b])
+                    lo[b] = max(lo[b], floor-hi[a])
                 if lo[a] > hi[a] or lo[b] > hi[b]:
                     return None
             x = max(hi[i]-lo[j], hi[j]-lo[i])
             y = max(hi[u]-lo[v], hi[v]-lo[u])
+            if local and x*x+y*y < 2*distance2:
+                x = _local_gap(i,j,cost,hi,n,cap,x)
+                y = _local_gap(u,v,cost,hi,n,cap,y)
             if x*x+y*y <= distance2:
                 return None
             if max(lo[i]-hi[j], lo[j]-hi[i], 0)**2 + max(lo[u]-hi[v], lo[v]-hi[u], 0)**2 > distance2:
@@ -82,7 +119,7 @@ def _tighten(lo, hi, n, distance2, floor, cap):
             return pick
 
 
-def cover(n=1200, distance2=None, *, floor=0, cap=None):
+def cover(n=1200, distance2=None, *, floor=0, cap=None, local=False):
     """Number of initial boxes and total visited nodes for a closed cover."""
     if type(n) is not int or n <= 0 or n % 6:
         raise ValueError('positive integer scale divisible by six required')
@@ -92,6 +129,8 @@ def cover(n=1200, distance2=None, *, floor=0, cap=None):
         raise ValueError('bad coordinate floor')
     if cap is not None and (type(cap) is not int or cap < 4*n):
         raise ValueError('invalid rescaled mass budget')
+    if local and cap is None:
+        raise ValueError('local packing requires a mass budget')
     step = n//3
     if type(distance2) is not int or distance2 < 2*step**2:
         raise ValueError('unverified single occupancy')
@@ -99,19 +138,22 @@ def cover(n=1200, distance2=None, *, floor=0, cap=None):
     # Remaining cases have seven occupied squares, up to a joint relabelling.
     roots = nodes = 0
     for cells in combinations(product(range(3), repeat=2), 7):
+        # For the local bound, exchange shots and relabel the sites.
+        if local and cells > tuple(sorted((y,x) for x,y in cells)):
+            continue
         roots += 1
         lower = [x*step for axis in zip(*cells) for x in axis]
         stack = [(lower, [x+step for x in lower])]
         while stack:
             lo, hi = stack.pop()
             nodes += 1
-            k = _tighten(lo, hi, n, distance2, floor, cap)
+            k = _tighten(lo, hi, n, distance2, floor, cap, local)
             if k is not None:
                 mid = (lo[k]+hi[k])//2
                 left, right = hi[:], lo[:]
                 left[k] = right[k] = mid
                 stack.extend(((lo, left), (right, hi)))
-    if roots != 36:
+    if roots != (21 if local else 36):
         raise ArithmeticError('missing occupancy pattern')
     return roots, nodes
 
@@ -195,14 +237,58 @@ def rescaled(rank):
                  cap=cap.numerator)
 
 
+def weighted_mass(rank):
+    """Prove the bound on x+2y for the two smallest masses x<=y.
+
+    For the last row f_k=xy/(x+y+h_k), projection to the node kernel
+    gives (9 sum f_k² - (sum f_k)²)/10. Its maximum over the box is
+    at a corner by separate convexity. Each h_k >= (x+y)/2.
+    """
+    if type(rank) is not Q or rank <= 0:
+        raise ArithmeticError('invalid nested rank')
+    corner = max(Q(9*k-k*k,10) for k in range(6))
+    # Dark row contribution before σ². Use σ² <= σ/4 to get
+    # gamma² <= rank (x²+y²) + mixed xy.
+    mixed = Q(7,20)*corner*Q(2,3)**2/4
+    # Compare with (7/25)² (x+2y)² after writing y=x+t.
+    lhs = (2*rank+mixed, 2*rank+mixed, rank)
+    rhs = (9,12,4)
+    if any(a > Q(7,25)**2*b for a,b in zip(lhs,rhs,strict=True)):
+        raise ArithmeticError('unverified weighted mass bound')
+    return TARGET*Q(25,7)
+
+
+@lru_cache(maxsize=1, typed=True)
+def local_cover(rank):
+    """Pack with a separate four-site allowance for each pair and axis.
+
+    Above TARGET every sorted pair a<=b has a+2b>m. Thus every triple
+    exceeds m, and H=1-m bounds every quartet. In units of H let r=m/H.
+    If b<r/2 both warp factors exceed 1-r/2. Otherwise b<=1-r by a
+    disjoint triple, so 2 phi(b) >= r(1-r/2) by concavity. These two
+    cases give the same floor for max(2X+Y,X+2Y).
+    """
+    m = weighted_mass(rank)
+    h = 1-m
+    n = 5700
+    r = m/h
+    cap, radius = 4*n/h, 32*n*TARGET/h
+    floor = 4*n*r*(1-r/2)
+    if (not 0 < r < Q(2,3) or 2*r*(1-r) < r*(1-r/2) or
+            cap.denominator != 1 or radius.denominator != 1):
+        raise ArithmeticError('invalid local packing parameters')
+    return cover(n, radius.numerator**2, floor=floor.numerator//floor.denominator,
+                 cap=cap.numerator, local=True)
+
+
 def verify(rank=None):
     """Certified upper bound on squared RMS gain, including both factors."""
     triple_warp.verify()
     cover()
     if rank is not None:
         with_floor(rank)
-        rescaled(nested_rank())
-        return Q(9,625)**2
+        local_cover(nested_rank())
+        return TARGET**2
     # 64 gamma² <= (distance/(4N))² <= 1/64.
     return Q(1, 4096)
 
@@ -212,3 +298,4 @@ if __name__ == '__main__':
     print('Basic upper bound on squared gain:', verify())
     print('Nested rank coefficient:', nested_rank())
     print('Rescaled occupancies and boxes:', rescaled(nested_rank()))
+    print('Local occupancies up to exchange and boxes:', local_cover(nested_rank()))

@@ -340,7 +340,7 @@ There are $923$ primitive centres per facet, hence $7\cdot6\cdot923^2=35\,781\,0
 Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
 
 $$
-\gamma_{\rm loc}\le\Gamma_2\le 9/625=0.0144.
+\gamma_{\rm loc}\le\Gamma_2\le 7/500=0.014.
 $$
 
 **A shared test direction on every pair of simplices.** Split the first coordinate into bins at $0.093,0.220$ and the second at $0.143$. Two of the seven labelled points must occupy the same one of the six cells. Call their sites $u,v$. For each shot use $a,b$ for their masses, $t=(a+b)/2$, $S=1-a-b$. On the ten edges of the five remaining sites solve the following equations simultaneously for both shots, with $x_{ij}=x_{ji}$.
@@ -451,6 +451,39 @@ Rescale both rows by setting $p'=p/H$ and $q'=q/H$. The response is homogeneous 
 For $N=1200$ the packing budget on each axis is now $4N/H=5000$. Any two coordinates on one axis sum to at least $4Nz(1-z)\ge129$. The required distances strictly exceed $32N(9/625)/H=576$. This is impossible in all $36$ occupancy patterns. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_packing.py) closes $8934$ boxes and [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TriplePackingReplay.lean) visits $8942$ in a different order. Both programs independently enumerate the binary arrays and check the rational constants. The dimension count, trace bounds and passage from binary arrays to arbitrary populations are analytic.
 
 [Lean derives the scalar bounds](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleNested.lean), including monotonicity, convexity, both row contributions and the floor on coordinate sums. [The connection to the original operator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) proves homogeneity and the final bound given the packing and sparse witness premises. Within a search cell, for each pair we can take $H$ to be the largest combined mass of those two sites and any two spectators over all vertices of both shots. Affinity extends this budget to the interior.
+
+### Pair-specific mass budgets {#local-packing}
+
+Take $x\le y$. The two smallest sites can carry little information even if their sum passes the preceding test. On the five triples through their common edge the coefficients are $f_i=xy/(s+h_i)\le M=2s\sigma/3$ since $h_i\ge y\ge s/2$. Extend the row by zeros. For the node incidence matrix $N$, we have $(NN^\top)^{-1}=I/10-J/90$ with $J$ all ones. The two distinguished node sums are both $\sum f_i$, the others are $f_i$. Hence
+
+$$
+\|\Pi_{\ker N}f\|^2=\frac{9\sum f_i^2-(\sum f_i)^2}{10}\le 2M^2.
+$$
+
+The slack in the numerator is $8\sum_i f_i(M-f_i)+2\sum_{i<j}(M-f_i)(M-f_j)$. We can use this projection since every trial is balanced. In the two trace bounds replace $5\sigma^2$ by $8\sigma^2/9$. Keep the same weights $2/5,3/5$ and use $\sigma^2\le\sigma/4$.
+
+$$
+\begin{aligned}
+\gamma^2&\le s^2\left[(1-2\sigma)\frac9{32}+\frac{14}{45}\sigma^2\right]\\
+&\le\frac9{32}(x^2+y^2)+\frac7{90}xy\le\left[\frac7{25}(x+2y)\right]^2 .
+\end{aligned}
+$$
+
+The last comparison follows by expanding in $x,y-x$. If $\gamma>7/500$, every sorted pair $a\le b$ has $a+2b>1/20$. Every triple then exceeds $1/20$, every quartet has mass at most $H=19/20$ and each site has mass below $9/10$ by taking two disjoint triples in its complement.
+
+Set $r=1/19$, $a'=a/H$, $b'=b/H$. Then $\phi(a')+2\phi(b')\ge r(1-r/2)$. For $b'\le r/2$ use the common factor $1-r/2$. For $r/2\le b'\le1-r$ use concavity of $2\phi$ at the endpoints. In the packing take $N=5700$, $K=4N$, $X=K\phi(a')$, $Y=K\phi(b')$. Thus $\max(2X+Y,X+2Y)\ge1168$ on each axis. The mass budget is $K/H=24000$ and the separation must exceed $D=32N(7/500)/H=2688$.
+
+**Local contrast.** For each pair on each axis subtract the three smallest lower mass bounds outside that pair from $24000$ and cap the result at $K$. Call this $C$. It bounds the sum of the two masses $A,B$ in units of $K/H$ and any two others. Rescale each shot separately to this allowance. The zero equations for the common trial only change by a row factor. Thus the two components of separation can each be reduced to
+
+$$
+|A-B|\left(1-\frac{A+B}{C}\right).
+$$
+
+Indeed, on each axis rescaling by $C$ and then restoring the units gives $C|\phi(A/C)-\phi(B/C)|$. The common trial is unchanged, so the same Euclidean threshold applies to the two reduced components.
+
+Taking both smaller inverse branches preserves the original gap and can only increase this bound. Indeed $(1-s/C)/(1-s/K)$ decreases with $s=A+B$ when $C<K$, and for $C=K$ the gap is unchanged. If the smaller inverses lie in $[l,u]$ with $2l<C$, put $d=\min(u,C/2)$. The contrast is at most $d(1-d/C)-l(1-l/C)$ by the shape of the parabola. For $2l\ge C$ no positive spectator pair fits. Take limits from positive populations to include the boundary.
+
+[Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_packing.py) closes $18439$ boxes in $21$ patterns up to exchange. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TriplePackingReplay.lean) visits $21536$ boxes for all $36$ patterns. Thus $\Gamma_2\le7/500$. The [scalar proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDark.lean) and [separate rescaling](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) use the trace, cut, witness and packing premises. The projection formula and the reduction to boxes are analytic. The two finite covers run outside the kernel.
 
 ### A six-site perturbation that follows the chord {#six-site}
 
@@ -567,6 +600,53 @@ $$
 [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCoupled.lean) transfers each cost separately. The mixed test then applies at the two endpoints. This covers the joint hull of shot pairs only. It makes no claim about all positions between the shots.
 
 In the [global search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_coupled.py) this test runs before the whole-chord test. Around the rational control pair, mix each row independently with any probability vector at fraction $1/2000000$. The result satisfies $\gamma<0.0005$. Around the [second peak's rational seed](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_family.py) the same construction with fraction $1/50000$ gives $\gamma<0.000499$. Each product has $49$ vertices and $1225$ mixed conditions. Only the latter bound excludes a competing maximum.
+
+### How the response changes across a whole product {#joint-secants}
+
+A weak direction can rotate as both preparations vary. Give each corner $(p_i,q_j)$ a balanced trial $z_{ij}$ and interpolate it with the product weights $\lambda_i\mu_j$. To control the first shot, fix $j$ and write $z_i=z_{ij}$. The second shot uses the same table with the roles exchanged.
+
+Fix an edge and one incident triple. At vertex $i$ let $a_i,b_i$ be the edge populations, $m_i$ the triple mass and $f_i=a_i b_i/m_i$ with value zero when the mass vanishes. Split the trial component into $u_i+v_i$, putting it entirely in $u_i$ at positive mass and in $v_i$ otherwise. A bar denotes the mean with weights $\lambda_i$. For $\bar m>0$ set
+
+$$
+F=\frac{\bar a\bar b}{\bar m},\qquad
+r=\frac{\bar u}{\bar m}\in\operatorname{conv}\{u_i/m_i:m_i>0\},\qquad
+t=\frac{F}{\bar m}\in[0,1/4].
+$$
+
+The ratio uses the weights $\lambda_i m_i/\bar m$. The last interval follows from $\bar a+\bar b\le\bar m$. At zero mean mass set all three quantities to zero. Only zero-mass vertices then have positive weight, so no interval for the active ratio is needed. Expanding the products of means gives an exact correction to linear interpolation.
+
+$$
+\begin{aligned}
+D_{kl}&=a_k b_l+a_l b_k-m_k f_l-m_l f_k,\\
+E_{kl}&=(f_k-f_l)(u_l-u_k)+D_{kl}r+(m_k v_l+m_l v_k)t,\\
+F(\bar u+\bar v)&=\overline{fu}+\sum_{k<l}\lambda_k\lambda_l E_{kl}.
+\end{aligned}
+$$
+
+When $m_k=0<m_l$ the correction is $m_l v_k t-f_l u_l$. Dropping $v_k$ would lose a contribution that can appear only in the interior. For example, let one vertex have all its mass outside the triple and the other split it equally between the two edge sites. A component equal to one at the first vertex and zero at the second contributes zero at both ends and $1/16$ at the midpoint.
+
+For each $k,l$ add the five signed intervals on each edge before squaring. Call the resulting box of vectors $\mathcal C_{kl}$. Keep the same vertex pair across all $21$ coordinates. For $n$ vertices put $Y_i=A(p_i)z_i$ and
+
+$$
+c=\frac{n-1}{2n},\qquad
+B_i=\sup_{C\in\{0\}\cup\bigcup_{k<l}\mathcal C_{kl}}\|Y_i+cC\|^2 .
+$$
+
+Since $\sum_{k<l}\lambda_k\lambda_l=(1-\sum_i\lambda_i^2)/2\le c$, the correction lies in the convex hull of these scaled boxes and zero. For one vertex it vanishes. Convexity of squared norm gives $\|A(\bar p)\bar z\|^2\le\sum_i\lambda_i B_i$. Averaging over the other shot is linear before squaring. Repeat in reverse order. It suffices to check at every corner, with a single $h$,
+
+$$
+B^{(1)}_{ij}+B^{(2)}_{ij}<2\tau^2 L_h(z_{ij}).
+$$
+
+The right side interpolates exactly and is bounded above by $2\tau^2\|z\|^2$ at the interpolated trial. Strictness rules out a zero trial and gives $\gamma<\tau$ throughout the product.
+
+**Three tests in twelve dimensions.** Independently replace each row $p$ by $(1-1/d)p+y/d$ for arbitrary probability vectors $y$.
+
+* Around the [rational control pair](#free-pair), $d=7500$ gives $\gamma<0.0005$.
+* Around the [second seed](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_family.py), $d=300$ gives $\gamma<0.000499$.
+* Around $(0,0,0,1,2,3,4)/10$ and its reversal, $d=50$ gives $\gamma<0.000499$, including faces with zero triple mass.
+
+Only the last two bounds exclude an improvement on the leading pair. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_hull.py) proposes the fields numerically and accepts only by integer arithmetic and exact comparison. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleHull.lean) proves the identity, interval and averaging steps and joint implication. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) checks the aggregated identity. The mapping of the component intervals to the vector bounds is analytic. The [independent Lean program](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleHullReplay.lean) checks all $147$ corners outside the kernel.
 
 ### Further geometric obstructions {#other-obstructions}
 

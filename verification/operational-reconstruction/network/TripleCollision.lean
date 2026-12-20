@@ -276,12 +276,16 @@ private theorem frame_bound {n : Nat} {bin : F → Fin n} {limit : F}
     rw [← natCast_eq_ofNat 16000000]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
   exact frame_scaled center m ok.1 (fun t i j => check _ _ _ _ _ same (ok.1 u) (ok.1 v)) w
 
-/-- Common solution of the homogeneous linear system. All inequalities
-in the result are derived independently of the witness selection. -/
-def Witnesses (d : Fin 2 → Fin 7 → F) : Prop :=
-  ∀ u v, u ≠ v → ∃ (x : Fin 10 → F) (z : Fin 35 → F),
+/-- A single pair can use its own quartet budgets in both preparations.
+Only its two frames must share x and the node-balanced vector z. -/
+def Witness (d : Fin 2 → Fin 7 → F) (u v : Fin 7) : Prop :=
+  ∃ (x : Fin 10 → F) (z : Fin 35 → F),
     (∃ e, x e ≠ 0) ∧ (∀ i, nodeSum z i = 0) ∧ sqNorm z = 2*sqNorm x ∧
     ∀ k, Frame (d k) u v x z
+
+/-- Common solutions at one fixed scale for every pair of labels. -/
+def Witnesses (d : Fin 2 → Fin 7 → F) : Prop :=
+  ∀ u v, u ≠ v → Witness d u v
 
 private theorem cancel_pos {x y a : F} (ha : 0 < a) (h : a*x ≤ a*y) : x ≤ y := by
   have mul := scale_ineq (pos_inv ha) h
@@ -452,21 +456,56 @@ private theorem contrast_any (base : F → F → F → F) (φ : F → F) (check 
     rw [add_comm a b] at ht
     exact ordered b a ba hb ha ht sz
 
+omit [DecidableLE F] [DecidableEq F] in
+/-- Scaling one shot scales its original response linearly. -/
+theorem response_scale {c : F} {p : Fin 7 → F} (hc : 0 < c)
+    (hp : ∀ i, 0 < p i) (z : Fin 35 → F) :
+    response (fun i => c*p i) z = fun e => c*response p z e := by
+  have div (b) : c*(z b / mass (fun i => c*p i) b) = z b / mass p b := by
+    have hm : 0 < mass p b := pos_sum (pos_sum (hp _) (hp _)) (hp _)
+    have eq : mass (fun i => c*p i) b = c * mass p b := by
+      unfold mass
+      rw [left_distrib,left_distrib]
+    apply cancel (nz hm)
+    rw [eq,← mul_assoc,mul_comm _ c,div_out _ (nz (OrderedRing.mul_pos hc hm)),div_out _ (nz hm)]
+  have tab (e) : c * table (fun i => c*p i) z e = table p z e := by
+    unfold table
+    rw [← pair_scale]
+    simp only [div]
+  funext e
+  unfold response
+  rw [← tab]
+  dsimp only
+  ac_rfl
+
 omit [DecidableLE F] in
-/-- Any pair of site labels yields an upper bound on the RMS gain.
-There is no finite grid and no sorting of the seven sites. -/
-theorem mapped_positive (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F} {g : F}
-    (u v : Fin 7) (ne : u ≠ v) (check : EdgeBound base φ)
-    (ok : ∀ k i, 0 < d k i) (w : Witnesses d) (gain : Gain d (2*g)) :
-    64*g ≤ square (φ (d 0 v)-φ (d 0 u)) + square (φ (d 1 v)-φ (d 1 u)) := by
-  obtain ⟨x,z,⟨e,hx⟩,node,norm,frames⟩ := w u v ne
+/-- Distinct positive scales in the two shots. Apply each frame bound
+at its own scale, then undo the scaling before adding the energies. -/
+theorem mapped_local (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F}
+    {g : F} {c : Fin 2 → F} (u v : Fin 7) (check : EdgeBound base φ)
+    (ok : ∀ k i, 0 < d k i) (hc : ∀ k, 0 < c k)
+    (w : Witness (fun k i => c k*d k i) u v) (gain : Gain d (2*g)) :
+    64*g ≤ square ((φ (c 0*d 0 v)-φ (c 0*d 0 u))/c 0) +
+           square ((φ (c 1*d 1 v)-φ (c 1*d 1 u))/c 1) := by
+  obtain ⟨x,z,⟨e,hx⟩,node,norm,frames⟩ := w
   have pos : 0 < sqNorm x := Std.lt_iff_le_and_not_ge.mpr
     ⟨sqNorm_nonneg x, fun h => hx (sqNorm_nonpos h e)⟩
   have m : (0 : F) < 16 := by
     rw [← natCast_eq_ofNat 16]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
-  have bound (k : Fin 2) : 16*sqNorm (response (d k) z) ≤ square (φ (d k v)-φ (d k u))*sqNorm x :=
-    frame_scaled base m (ok k) (fun t i j => contrast_any base φ check _ _ _
-      i j ((ok k) u) ((ok k) v)) (frames k)
+  have bound (k : Fin 2) : 16*sqNorm (response (d k) z) ≤
+      square ((φ (c k*d k v)-φ (c k*d k u))/c k)*sqNorm x := by
+    have posRow (i) := OrderedRing.mul_pos (hc k) (ok k i)
+    have h := frame_scaled base m posRow (fun t i j => contrast_any base φ check _ _ _
+      i j (posRow u) (posRow v)) (frames k)
+    rw [response_scale (hc k) (ok k), sqNorm_scale] at h
+    have unscale (t : F) : c k*c k*(square (t/c k)*sqNorm x) = square t*sqNorm x := by
+      unfold square
+      rw [show c k*c k*(t/c k*(t/c k)*sqNorm x) =
+        (c k*(t/c k))*(c k*(t/c k))*sqNorm x by ac_rfl, div_out _ (nz (hc k))]
+    apply cancel_pos (OrderedRing.mul_pos (hc k) (hc k))
+    rw [unscale, show c k*c k*(16*sqNorm (response (d k) z)) =
+      16*(c k*c k*sqNorm (response (d k) z)) by ac_rfl]
+    exact h
   have upper := OrderedAdd.add_le_add (bound 0) (bound 1)
   have two : energy d z = sqNorm (response (d 0) z) + sqNorm (response (d 1) z) := by
     have emp (f : Fin 0 → F) : total f = 0 := rfl
@@ -480,6 +519,21 @@ theorem mapped_positive (base : F → F → F → F) (φ : F → F) {d : Fin 2 �
         show (4 : F) = 2 * 2 from ofNat_mul 2 2]
     ac_rfl, mul_comm (_ + _) (sqNorm x)] at raw
   exact cancel_pos pos raw
+
+omit [DecidableLE F] in
+/-- Any pair of site labels yields an upper bound on the RMS gain.
+There is no finite grid and no sorting of the seven sites. -/
+theorem mapped_positive (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F} {g : F}
+    (u v : Fin 7) (ne : u ≠ v) (check : EdgeBound base φ)
+    (ok : ∀ k i, 0 < d k i) (w : Witnesses d) (gain : Gain d (2*g)) :
+    64*g ≤ square (φ (d 0 v)-φ (d 0 u)) + square (φ (d 1 v)-φ (d 1 u)) := by
+  have pos : (0 : F) < 1 := by
+    rw [← natCast_eq_ofNat 1]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  have unit (x : F) : x / 1 = x := by simpa only [one_mul] using div_out x (nz pos)
+  have frame : Witness (fun k i => 1*d k i) u v := by
+    simpa only [one_mul] using w u v ne
+  simpa only [one_mul, unit] using mapped_local base φ u v check ok
+    (c := fun _ => 1) (fun _ => pos) frame gain
 
 omit [DecidableLE F] in
 theorem mapped_bound (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F} {g : F}
@@ -502,6 +556,40 @@ omit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
     [OrderedRing F] [DecidableEq F] [DecidableLE F] in
 theorem difference_warp (a b : F) :
     warp b - warp a = (b-a)*(1-a-b) := by unfold warp; blind_ring
+
+omit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
+    [OrderedRing F] [DecidableEq F] [DecidableLE F] in
+theorem local_difference (a b : F) {c : F} (hc : c ≠ 0) :
+    (warp (c*b)-warp (c*a))/c = (b-a)*(1-c*(a+b)) := by
+  apply cancel hc
+  rw [div_out _ hc, difference_warp]
+  blind_ring
+
+/-- The local packing replay selects one pair and two inverse quartet
+budgets. Only that pair needs a sparse witness at the selected scales.
+The premise is required only above the target mean squared gain. -/
+theorem local_ceiling {d : Fin 2 → Fin 7 → F} {g : F}
+    (ok : ∀ k, Prepared (d k)) (gain : Gain d (2*g))
+    (check : EdgeBound (shifted (F := F)) warp)
+    (pack : 49 < 250000*g → ∃ (u v : Fin 7) (c : Fin 2 → F), u ≠ v ∧
+      (∀ k, 0 < c k) ∧ Witness (fun k i => c k*d k i) u v ∧
+      250000*(square ((d 0 v-d 0 u)*(1-c 0*(d 0 u+d 0 v))) +
+              square ((d 1 v-d 1 u)*(1-c 1*(d 1 u+d 1 v)))) ≤ 64*49) :
+    250000*g ≤ 49 := by
+  by_cases low : 250000*g ≤ 49
+  · exact low
+  have high := Std.lt_iff_le_and_not_ge.mpr
+    ⟨(Std.IsLinearPreorder.le_total _ _).resolve_left low,low⟩
+  obtain ⟨u,v,c,_,hc,w,dist⟩ := pack high
+  have via := mapped_local shifted warp u v check (fun k => (ok k).1) hc w gain
+  rw [local_difference _ _ (nz (hc 0)), local_difference _ _ (nz (hc 1))] at via
+  have pos : (0 : F) < 250000 := by
+    rw [← natCast_eq_ofNat 250000]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  have factor : (0 : F) < 64 := by
+    rw [← natCast_eq_ofNat 64]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  apply cancel_pos factor
+  rw [show 64*(250000*g) = 250000*(64*g) by ac_rfl]
+  exact Std.IsPreorder.le_trans _ _ _ (scale_ineq pos via) dist
 
 /-- The upper bound on squared distance is expressed in the warped
 coordinates, with no extra factor of four on either axis. -/
@@ -547,23 +635,7 @@ theorem dilate {d : Fin 2 → Fin 7 → F} {g c : F} (hc : 0 < c)
     (hd : ∀ k, Prepared (d k)) (gain : Gain d (2*g)) :
     Gain (fun k i => c*d k i) (2*(c*c*g)) := by
   intro z hz
-  have resp (k) : response (fun i => c*d k i) z = fun e => c*response (d k) z e := by
-    have div (b) : c*(z b / mass (fun i => c*d k i) b) = z b / mass (d k) b := by
-      have hm := mass_pos (hd k) b
-      have eq : mass (fun i => c*d k i) b = c * mass (d k) b := by
-        unfold mass
-        rw [left_distrib,left_distrib]
-      apply cancel (nz hm)
-      rw [eq,← mul_assoc,mul_comm _ c,div_out _ (nz (OrderedRing.mul_pos hc hm)),div_out _ (nz hm)]
-    have tab (e) : c * table (fun i => c*d k i) z e = table (d k) z e := by
-      unfold table
-      rw [← pair_scale]
-      simp only [div]
-    funext e
-    unfold response
-    rw [← tab]
-    dsimp only
-    ac_rfl
+  have resp (k) := response_scale hc (hd k).1 z
   have eq : energy (fun k i => c*d k i) z = (c*c)*energy d z := by
     unfold energy
     simp only [resp,sqNorm_scale,sum_mul]

@@ -18,6 +18,7 @@ import triple_pair_ceiling as refined
 import triple_packing as packing
 import triple_transversal as transversal
 import triple_coupled as coupled
+import triple_hull as hull
 import triple_pair_design as design
 from check_observed_noise import AXES, TRIPLES, require
 
@@ -458,7 +459,9 @@ def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
         # can be dropped. The direction changes with its two endpoints.
         if lower > 0 and transversal.certify(cell, lower) is not None:
             continue
-        if lower > 0 and coupled.exclude(cell, lower):
+        # The signed secant test includes closed faces. It evaluates
+        # both shots with one balanced, separately affine trial field.
+        if lower > 0 and (hull.exclude(cell,lower) or coupled.exclude(cell,lower)):
             continue
         diameter, left, right = _split(cell)
         scale = 1 + int(1/diameter)

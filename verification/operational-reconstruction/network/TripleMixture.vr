@@ -273,3 +273,28 @@ public theorem mixture_separator(
     lt(n,n)
 proof = relax(n,h,n,chain(n,avgB(avgA(a,b),c),h,low,
     second(avgA(a,b),c,h,first(a,b,h,left,middle),right)),tangent);
+
+// Secant reconstruction after averaging the mixed terms. The active
+// trial u and the trial v carried by zero masses have different factors.
+// No inverse or cancellation of a potentially zero mass is assumed.
+public theorem mixture_secant(
+    K:Type,add:fn(K,K)->K,sub:fn(K,K)->K,mul:fn(K,K)->K,
+    factor:fn<i:meta K,j:meta K,k:meta K>(Path<K>(i,i))->
+        Path<K>(sub(mul(i,j),mul(i,k)),mul(i,sub(j,k))),
+    swap:fn<i:meta K,j:meta K,k:meta K>(Path<K>(i,i))->
+        Path<K>(mul(mul(i,j),k),mul(j,mul(i,k))),
+    commute:fn<i:meta K,j:meta K>(Path<K>(i,i))->Path<K>(mul(i,j),mul(j,i)),
+    a:K,b:K,m:K,f:K,g:K,r:K,t:K,u:K,v:K,
+    response:Path<K>(mul(a,b),mul(m,g)),active:Path<K>(mul(m,r),u),
+    boundary:Path<K>(mul(m,t),g)):
+    add(mul(sub(mul(a,b),mul(m,f)),r),mul(mul(m,v),t))==
+    add(mul(sub(g,f),u),mul(g,v))
+proof by
+    rewrite(response);
+    rewrite(factor(m,g,f,@builtin_refl(m)));
+    rewrite(swap(m,sub(g,f),r,@builtin_refl(m)));
+    rewrite(swap(m,v,t,@builtin_refl(m)));
+    rewrite(active);
+    rewrite(boundary);
+    rewrite(commute(v,g,@builtin_refl(v)));
+    reflexivity;

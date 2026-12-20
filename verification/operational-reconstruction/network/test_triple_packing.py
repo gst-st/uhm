@@ -22,7 +22,10 @@ class JointPackingTests(TestCase):
         self.assertEqual(pack.with_floor(free.RANK_SQ), (36,4180))
         self.assertEqual(pack.nested_rank(), Q(9,32))
         self.assertEqual(pack.rescaled(pack.nested_rank()), (36,8934))
-        self.assertEqual(pack.verify(free.RANK_SQ), Q(9,625)**2)
+        self.assertEqual(pack.weighted_mass(pack.nested_rank()), Q(1,20))
+        self.assertEqual(pack.local_cover(pack.nested_rank()), (21,18439))
+        self.assertEqual(pack.verify(free.RANK_SQ), Q(7,500)**2)
+        self.assertLess(Q(7,500)**2, Q(9,625)**2)
         self.assertLess(Q(9,625)**2, Q(9,40000))
         # Coarse intervals cannot certify this radius. Unresolved ≠ excluded.
         with self.assertRaisesRegex(ArithmeticError, 'unresolved'):
@@ -35,7 +38,52 @@ class JointPackingTests(TestCase):
             pack.rescaled(free.RANK_SQ)
         with self.assertRaisesRegex(ValueError,'budget'):
             pack.cover(cap=4799)
-        self.assertEqual(free.refine(0)[2], Q(9,625))
+        with self.assertRaisesRegex(ArithmeticError, 'weighted'):
+            pack.local_cover(free.RANK_SQ)
+        with self.assertRaisesRegex(ValueError,'budget'):
+            pack.cover(local=True)
+        self.assertEqual(free.refine(0)[2], Q(7,500))
+
+    def test_projected_dark_row_and_weighted_rank(self):
+        for counts in ((1,1,1,1,1,1,1), (0,1,2,3,4,5,6), (1,2,3,4,5,6,80)):
+            x,y,*h = probability(counts)
+            s = x+y
+            f = [x*y/(s+r) for r in h]
+            row = [f[b[2]-2] if b[:2] == (0,1) else Q(0) for b in TRIPLES]
+            loads = [sum(v for b,v in zip(TRIPLES,row) if k in b) for k in AXES]
+            coeff = [v/10-sum(loads)/90 for v in loads]
+            residual = [v-sum(coeff[k] for k in b) for b,v in zip(TRIPLES,row)]
+            for k in AXES:
+                self.assertEqual(sum(v for b,v in zip(TRIPLES,residual) if k in b),0)
+            norm = sum(v*v for v in residual)
+            self.assertEqual(norm,(9*sum(v*v for v in f)-sum(f)**2)/10)
+            self.assertLessEqual(norm,2*(2*x*y/(3*s))**2)
+            trace = Q(9,32)*(x*x+y*y) + Q(7,20)*norm
+            self.assertLessEqual(trace,Q(7,25)**2*(x+2*y)**2)
+
+    def test_local_gap_both_inverse_branches(self):
+        n = 5700
+        strict = False
+        for counts in ((1,1,1,1,1,1,1), (0,2,3,4,5,6,7), (1,1,1,1,1,1,40),
+                       (1,2,3,4,5,6,19), (1,2,3,4,5,6,20), (1,2,3,4,5,6,21)):
+            p = probability(counts)
+            self.assertGreater(p[0]+2*p[1],Q(1,20))
+            masses = [24000*v for v in p]
+            coords = [a*(1-a/(4*n)) for a in masses]
+            hi = [-(-x//1) for x in coords]
+            cost = [pack._mass(int(x),n) for x in coords]
+            for i,j in PAIRS:
+                a,b = masses[i],masses[j]
+                others = sorted(masses[k] for k in AXES if k not in (i,j))
+                c = a+b+sum(others[-2:])
+                self.assertLess(c,4*n)
+                self.assertGreaterEqual(coords[i]+2*coords[j],1168)
+                gap = max(hi[i]-int(coords[j]),hi[j]-int(coords[i]))
+                bound = pack._local_gap(i,j,cost,hi,n,24000,gap)
+                self.assertLessEqual(abs(a-b)*(1-(a+b)/c),bound)
+                self.assertLessEqual(bound,gap)
+                strict |= bound < gap
+        self.assertTrue(strict)
 
     def test_nested_row_coefficients_and_four_site_budget(self):
         # Evaluate the uncollapsed two-row coefficients, including ties,

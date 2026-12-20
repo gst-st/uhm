@@ -791,7 +791,7 @@ or a fixed cost per switch changes the design problem.
   stronger multiplier 17. The volume comparison uses analytic integration
   over two forest edges. The lower bounds exceed 0.40% on two endpoint
   facets or 0.57% on the product of input simplices, in flat coordinates.
-  The global search starts at squared gain 81/390625. The
+  The global search starts at squared gain 49/250000. The
   [population-dependent centre](triple_warp.py) gives the transformed
   contrast x(1−x). [Packing](triple_packing.py) uses both mass budgets
   simultaneously, first alone and then with the two-smallest-masses
@@ -816,6 +816,12 @@ or a fixed cost per switch changes the design problem.
   sites above the target. Dilation in TripleCollision and the third
   continuous packing cover yield gain at most 9/625. Inside a cell
   the code recomputes the quartet budget separately for each site pair.
+  [Projection of the least populated edge](TripleDark.lean) strengthens
+  the necessary condition to x+2y > 1/20 for x ≤ y if gain exceeds 7/500.
+  The fourth packing cover uses this floor and a separate allowance
+  for each pair on each axis. Python covers 21 patterns up to exchange,
+  Lean all 36. The projection formula and inverse-branch reduction are
+  analytic. TripleCollision transfers the two local scales independently.
 * [Every interior design](TripleMidpoint.lean) is the midpoint of two
   strictly positive designs with different joint site collisions. The
   [disjointness lemma](TripleDisjoint.lean) uses six edges. Passing from
@@ -838,10 +844,23 @@ or a fixed cost per switch changes the design problem.
   [Lean integer elimination](checks/TripleCountReplay.lean) checks the
   lower obstruction and the coupled replay checks a feasible upper
   witness. Lean and Verum verify the averaging implication separately.
-  The product search first transfers the two endpoint costs separately
+  The paired residual test transfers the two endpoint costs separately
   and checks their sum. The paired replay covers two 12-dimensional
   neighbourhoods at thresholds 500/10^6 and 499/10^6, respectively.
   Only the second result excludes a competing maximum.
+* [Joint secants](triple_hull.py) interpolate a balanced direction at
+  each corner of a product, keeping signed interactions between vertices
+  until after the five contributions to each edge have been summed.
+  [Lean](TripleHull.lean) proves the defect identity including missing
+  masses, interval and convexity bounds, and the two-shot implication.
+  [Verum](TripleMixture.vr) checks the aggregated identity. Applying the
+  scalar enclosures to the vector rows is analytic. [Lean replay](checks/TripleHullReplay.lean)
+  recomputes all 147 corner tests using a factored mixed coefficient.
+  The admixtures are 1/7500 at the leading seed, 1/300 at the second
+  and 1/50 at a boundary pair, at thresholds 500, 499, 499 in millionths.
+  [Tests](test_triple_hull.py) include a nonzero interior contribution
+  with two zero endpoints. The search discards a cell only on strict
+  exact comparison, never on a floating point screening decision.
   The global question on the full product of simplices remains open.
   The optional inverse-moment search follows all 28 singular gains in
   each order chamber and only accepts improvements by integer comparison.
@@ -970,6 +989,7 @@ python3 -B triple_free_pair.py --search --audit --steps 4096
 python3 -B triple_pair_local.py
 python3 -B triple_joint_ceiling.py
 python3 -B triple_packing.py
+python3 -B triple_hull.py --stream | lake env lean -DwarningAsError=true --run checks/TripleHullReplay.lean
 python3 -B triple_transversal.py
 python3 -B triple_coupled.py --stream | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean
 python3 -B triple_coupled.py --fan | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean --fan
