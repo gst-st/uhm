@@ -1,0 +1,103 @@
+// H4 fires exactly on two marks. If one pair is split, both must be.
+fn middle(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    if a!=b { c!=d } else { (c==d) && (a!=c) }
+}
+
+fn dev_loan(a:Bool,c:Bool,e:Bool,q:Bool)->Bool
+    ensures result
+{
+    let t = middle(a,c,e,q);
+    let u = middle(a!=t,c!=t,e!=t,q!=t);
+    let x = a!=q;
+    let y = c!=q;
+    let z = e!=q;
+    let two = (x && y && !z) || (x && !y && z) || (!x && y && z);
+    (t==u) && (((q!=t)!=q)==two)
+}
+
+fn capable(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    let two = (a && b) || ((a || b) && (c || d || e)) ||
+              (c && d) || ((c || d) && e);
+    two && !(a && b && c && d && e)
+}
+
+// Conservation makes both contacts depend on just the layer and
+// the parity. On the middle layers their joint flip is b==odd.
+fn layer(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    capable(a,b,c,d,e) && capable(!a,!b,!c,!d,!e)
+}
+fn parity5(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool {
+    (((a!=b)!=(c!=d))!=e)
+}
+fn pick(h:Bool,x:Bool,y:Bool)->Bool { if h { x } else { y } }
+
+fn dev_dispatch(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    let u = middle(a,b,c,e);
+    let v = middle(a!=u,c!=u,d,e!=u);
+    let h = layer(a,b,c,d,e);
+    let r = parity5(a,b,c,d,e);
+    let w = h && (b==r);
+    ((u!=v)==w) && ((b!=u)==pick(h,d!=w,b)) && ((d!=v)==pick(h,b,d)) &&
+    (layer(a!=w,c!=w,e!=w,b!=u,d!=v)==h) &&
+    (parity5(a!=w,c!=w,e!=w,b!=u,d!=v)==r)
+}
+
+// The motion and pulse commute with complementing all six sites.
+fn dev_dual(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,q:Bool)->Bool
+    ensures result
+{
+    (middle(!a,!c,!e,!q)==middle(a,c,e,q)) &&
+    (middle(!a,!b,!c,!e)==middle(a,b,c,e)) &&
+    (middle(!a,!c,!d,!e)==middle(a,c,d,e))
+}
+
+// Four applications on the two middle layers. No need to expand the
+// layer and parity predicates inside the running circuit.
+fn core4(a0:Bool,b0:Bool,c0:Bool,d0:Bool,e0:Bool,r:Bool)->Bool {
+    let hit0 = middle(a0,c0,e0,false);
+    let w0 = b0==r;
+    let a1 = a0!=w0;
+    let b1 = c0!=w0;
+    let c1 = e0!=w0;
+    let d1 = d0!=w0;
+    let e1 = b0;
+    let hit1 = middle(a1,c1,e1,false);
+    let w1 = b1==r;
+    let a2 = a1!=w1;
+    let b2 = c1!=w1;
+    let c2 = e1!=w1;
+    let d2 = d1!=w1;
+    let e2 = b1;
+    let hit2 = middle(a2,c2,e2,false);
+    let w2 = b2==r;
+    let a3 = a2!=w2;
+    let b3 = c2!=w2;
+    let c3 = e2!=w2;
+    let d3 = d2!=w2;
+    let e3 = b2;
+    let hit3 = middle(a3,c3,e3,false);
+    let w3 = b3==r;
+    let a4 = a3!=w3;
+    let b4 = c3!=w3;
+    let c4 = e3!=w3;
+    let d4 = d3!=w3;
+    let e4 = b3;
+    let reset = (a4==a0) && (b4==b0) && (c4==c0) && (d4==d0) && (e4==e0);
+    reset && (hit0 || hit1 || hit2 || hit3)
+}
+
+// Outside the middle layers the passive four-cycle fixes a.
+fn dev_orbit(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    if layer(a,b,c,d,e) {
+        if parity5(a,b,c,d,e) { core4(a,b,c,d,e,true) }
+        else { core4(a,b,c,d,e,false) }
+    } else {
+        let any = middle(a,c,e,false) || middle(a,e,d,false) ||
+                  middle(a,d,b,false) || middle(a,b,c,false);
+        any==capable(a,b,c,d,e)
+    }
+}

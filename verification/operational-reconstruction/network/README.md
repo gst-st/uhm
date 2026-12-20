@@ -203,6 +203,35 @@ and [36 finite cases](TransmissionControls.vr) with [type contracts and
 mutations](transmission_contracts.py). The population theorems and the
 bridge to actual production are Lean proofs.
 
+## Self-development and return of the production resource
+
+[Finite closure](../ActicaSelfDevelopment.lean) characterizes strict diagonal
+growth by the absence of a generated absorbing bound. [Internal activation](../ActicaInternalActivation.lean)
+connects it to A-8 via nonempty constructions and tests arbitrary words in a
+frozen command vocabulary. [Recurrent supply](../ActicaRecurrentSupply.lean)
+works at individual contacts with any binary delivery trace and reduces
+recurrence to a single receipt for autonomous finite media after the transient,
+or at any time for injective dynamics.
+
+[The return port](../ActicaReturnPort.lean) uses only four-site middle contacts
+and fixed wiring. Four attempts are optimal for covering all weight-two
+placements at a vacant outlet under fixed injective, weight-preserving
+preparations. [Coupled execution](../ActicaPoweredGrowth.lean) and
+[two certified sources](../ActicaReturnCases.lean) distinguish reusable
+access from permanent diversion to a sink. The model requires a nondestructive
+read during contact. It supplies neither a power budget for the drive nor
+unbounded storage for the source.
+
+Run the action audit with `--selection-sweep --replay-kernels` to include
+[DevelopmentSweep](../DevelopmentSweep.lean). It checks 12,288 calls to
+production over all six-site configurations. Run
+`python3 -B -m unittest test_development` here for independent set-based
+circuits and finite endomaps. Verum checks [two order steps](Development.vr)
+and [contact, reduction, duality and four-step coverage](ReturnPort.vr)
+against [types and mutations](development_contracts.py). The duality
+check transports the vacant-port calculation to the other polarity.
+Lean checks the unbounded theorems and the optimality claims.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

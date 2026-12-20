@@ -98,6 +98,8 @@ $$
 
 [T] A finite closed stock can instead support repeated copying and [recycling](./copying-and-renewal#stock). Sequential reuse and simultaneous expansion have different resource laws. No universal energetic price per action or mechanism producing matter follows here.
 
+[Resource return and the source’s own development](./renewed-development) can be tested in one circuit. It shows when a single pulse implies repeated supply and how to check whether a new command escapes the old vocabulary.
+
 ## A test that can fail {#test}
 
 [P] Fix the visits, wiring, delivery and census times before recording the descendants. Measure the three counts on single pairs. Withhold later generations. Compare both whole populations with the prediction. Reverse the active signal, remove one visit round and block one resource delivery separately. Recovery after complete merger would reveal another causal channel or an incorrect claim of merger.

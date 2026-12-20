@@ -1,0 +1,18 @@
+// Transport a trap through an arbitrary binary construction.
+public theorem dev_close(
+    X:Type,R:fn(X,X)->Type,m:fn(X,X)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(R(i,j),R(j,k))->R(i,k),
+    mono:fn<i:meta X,j:meta X,k:meta X,l:meta X>(R(i,j),R(k,l))->R(m(i,k),m(j,l)),
+    z:X,b:X,s:X,stop:R(z,m(z,z)),left:R(z,b),right:R(z,s)):
+    R(z,m(b,s))
+proof = trans(z,m(z,z),m(b,s),stop,mono(z,b,z,s,left,right));
+
+// A saturated signal z at the frozen maximal address a bounds every
+// further adaptive call from an old address b, with signal s below z.
+public theorem dev_old(
+    X:Type,R:fn(X,X)->Type,m:fn(X,X)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(R(i,j),R(j,k))->R(i,k),
+    mono:fn<i:meta X,j:meta X,k:meta X,l:meta X>(R(i,j),R(k,l))->R(m(i,k),m(j,l)),
+    z:X,b:X,s:X,a:X,cap:R(z,m(a,z)),address:R(a,b),signal:R(z,s)):
+    R(z,m(b,s))
+proof = trans(z,m(a,z),m(b,s),cap,mono(a,b,z,s,address,signal));

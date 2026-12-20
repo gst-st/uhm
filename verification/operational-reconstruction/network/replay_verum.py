@@ -20,6 +20,7 @@ from renewal_feedback_contracts import install as renewal_feedback_contracts
 from joint_contact_contracts import install as joint_contact_contracts
 from causal_pool_contracts import install as causal_pool_contracts
 from transmission_contracts import install as transmission_contracts
+from development_contracts import install as development_contracts
 from triple_noise_contracts import (logical as noise_types, specs as noise_specs,
                                      check_counts as check_noise_counts)
 from triple_lift_contracts import install as lift_contracts, check_controls as check_lift
@@ -2640,6 +2641,8 @@ CAUSAL_POOL_TYPES, CAUSAL_POOL_SPECS = causal_pool_contracts(
     app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 TRANSMISSION_TYPES, TRANSMISSION_SPECS = transmission_contracts(
     app,arity,arrow,quantify,telescope,UNIVERSE)
+DEVELOPMENT_TYPES, DEVELOPMENT_SPECS = development_contracts(
+    app,arity,quantify,telescope,UNIVERSE)
 TRIPLE_TYPES, TRIPLE_SPECS = triple_contracts(app,arity,pi,arrow,telescope,UNIVERSE)
 LIFT_TYPES, LIFT_SPECS = lift_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 INTERVAL_TYPES, INTERVAL_SPECS = interval_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
@@ -2658,6 +2661,7 @@ LOGICAL_TYPES = {
     **JOINT_CONTACT_TYPES,
     **CAUSAL_POOL_TYPES,
     **TRANSMISSION_TYPES,
+    **DEVELOPMENT_TYPES,
     **RETENTION_TYPES,
     **WAITING_TYPES,
     **FIRST_TYPES,
@@ -3324,6 +3328,7 @@ SPECS = [
     *JOINT_CONTACT_SPECS,
     *CAUSAL_POOL_SPECS,
     *TRANSMISSION_SPECS,
+    *DEVELOPMENT_SPECS,
     *TRIPLE_SPECS,
     *noise_specs(),
     *LIFT_SPECS,
@@ -3424,6 +3429,7 @@ def main():
              'joint_contact_contracts_sha256':digest((ROOT/'joint_contact_contracts.py').read_bytes()),
              'causal_pool_contracts_sha256':digest((ROOT/'causal_pool_contracts.py').read_bytes()),
              'transmission_contracts_sha256':digest((ROOT/'transmission_contracts.py').read_bytes()),
+             'development_contracts_sha256':digest((ROOT/'development_contracts.py').read_bytes()),
              'triple_contracts_sha256':digest((ROOT/'triple_contracts.py').read_bytes()),
              'triple_mixture_contracts_sha256':digest((ROOT/'triple_mixture_contracts.py').read_bytes()),
              'declarations':[]}
