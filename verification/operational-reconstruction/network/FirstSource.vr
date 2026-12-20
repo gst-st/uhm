@@ -1,0 +1,23 @@
+// A covered state has a predecessor under a commuting projection
+// whenever its lift does. Thus it cannot be an initial boundary.
+public theorem origin_factor(
+    X:Type,Y:Type,E:fn(X,X)->Type,H:fn(Y,Y)->Type,Void:Type,
+    f:fn(X)->X,g:fn(Y)->Y,q:fn(Y)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    push:fn<i:meta Y,j:meta Y>(H(i,j))->E(q(i),q(j)),
+    a:Y,b:Y,x:X,back:H(g(a),b),cover:E(q(b),x),link:E(f(q(a)),q(g(a))),
+    missing:fn<i:meta X>(E(f(i),x))->Void):
+    Void
+proof = missing(q(a),trans(f(q(a)),q(g(a)),x,link,
+    trans(q(g(a)),q(b),x,push(g(a),b,back),cover)));
+
+// Two metered paths merging at the same residual stock. Under exact
+// accounting, equal initial stocks imply equal cumulative transfers.
+public theorem origin_cancel(
+    X:Type,E:fn(X,X)->Type,add:fn(X,X)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(E(add(i,k),add(j,k)))->E(i,j),
+    a:X,b:X,u:X,v:X,z:X,
+    left:E(add(u,z),a),same:E(a,b),right:E(b,add(v,z))):
+    E(u,v)
+proof = cancel(u,v,z,trans(add(u,z),a,add(v,z),left,trans(a,b,add(v,z),same,right)));

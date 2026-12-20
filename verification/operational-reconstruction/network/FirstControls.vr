@@ -1,0 +1,59 @@
+// Each pair names the successor A (00), B (01) or C (1*).
+// Compare three backward image cuts with direct forward returns to A.
+fn origin_history(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let aa = !a && !b;
+    let ab = !a && b;
+    let ba = !c && !d;
+    let bb = !c && d;
+    let ca = !e && !f;
+    let cb = !e && f;
+    let i = aa || ba || ca;
+    let j = ab || bb || cb;
+    let k = a || c || e;
+    let u = (i && aa) || (j && ba) || (k && ca);
+    let v = (i && ab) || (j && bb) || (k && cb);
+    let w = (i && a) || (j && c) || (k && e);
+    let old = (u && aa) || (v && ba) || (w && ca);
+    let back = aa || (ab && ba) || (a && ca) ||
+               (ab && c && ca) || (a && cb && ba);
+    old==back
+}
+
+// t=true. Enumerate both objects, both commands and both payment levels.
+// An unfunded priced call refuses. A free call evaluates the actual row.
+fn apply_row(command:Bool,x:Bool)->Bool {
+    if command { true } else { x }
+}
+fn origin_rest(command:Bool,x:Bool,priced:Bool,grant:Bool)->Bool
+    ensures result
+{
+    let defined = !priced || grant;
+    let changed = apply_row(command,x)!=x;
+    (apply_row(x,x)==x) && (changed==(command && !x)) &&
+        (apply_row(command,true)) && (apply_row(true,false)) &&
+        ((defined && changed)==((!priced || grant) && command && !x)) &&
+        (grant || (defined!=priced))
+}
+
+// A single mark on the right selected wire, three left wires, no
+// other occupied sites. Test the entire A.c/A.e diversion condition.
+fn middle(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    if a!=b { c!=d } else { (a==b) && (c==d) && (a!=c) }
+}
+fn origin_bridge(a:Bool,c:Bool,e:Bool,r:Bool)->Bool
+    ensures result
+{
+    let hit = middle(a,c,e,r);
+    let x = a!=hit;
+    let y = c!=hit;
+    let z = e!=hit;
+    let q = r!=hit;
+    let back = middle(x,y,z,q);
+    let one = (a || c || e) && !(a && c) && !(a && e) && !(c && e);
+    let isolated = middle(a,c,e,false);
+    let together = middle(x,y,z,false);
+    ((x!=back)==a) && ((y!=back)==c) && ((z!=back)==e) && ((q!=back)==r) &&
+        (!one || (!isolated && (together==r)))
+}

@@ -109,4 +109,6 @@ At a dead end or with a self-loop the constant history is complete. Otherwise ev
 
 [What rules out waiting forever?](./waiting#deadline) When the state changes but the instrument remains silent, the first signal depends on hidden return paths and chain height.
 
+[Was there a first event?](./past-and-work#past) A finite autonomous rule lets us test the past of a particular present state without selecting a time origin.
+
 [Experimental tests](../../reference/falsifiability#first-event) · [Proofs and scope](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#first-event)

@@ -258,6 +258,36 @@ The action audit replays the seven modules. Verum checks
 with [separate statements and mutations](work_contracts.py). The full
 finite optimization, observation lower bound and infinite proofs are in Lean.
 
+## What requires a first event?
+
+[AnchorRest](../ActicaAnchorRest.lean) satisfies all thirteen strict
+conditions, injective naming and base category homogeneity. All commands
+fix the unique anchor. A reproduction certificate for every natural
+tariff leaves supply unspecified.
+
+[FirstBoundary](../ActicaFirstBoundary.lean) reconstructs the recurrent
+image from a finite autonomous update. [FirstHistory](../ActicaFirstHistory.lean)
+relates a bounded past to a positive admissible register, proves the
+elapsed plus remaining bound and the exact stock reconstruction test,
+and provides an infinite counterexample. [FirstSource](../ActicaFirstSource.lean)
+links a merger to a missing predecessor, rules out exact onto factors
+with positive reserve and exhibits indistinguishable futures at arbitrary
+initial stock gaps. The Actica realization uses the located invariant
+subspace and funded Autogeny calls.
+
+[JointStock](../ActicaJointStock.lean) proves the exact optimum for two
+rows under four specified contacts. [FirstLoad](../ActicaFirstLoad.lean)
+proves the activation criterion for menu extensions, the sharp five-mark
+increase and a wait control. Steering uses full-state access. No energy
+calibration, preparation or controller costs follow from counting marks.
+
+Run `python3 -B -m unittest test_first test_work` here. Reverse search
+checks all 1,024 joint configurations independently of the constructive
+schedule. The action bridge audit includes all six modules. Verum replays
+[two structural proofs](FirstSource.vr) and [three finite controls](FirstControls.vr)
+with their [independent bindings](work_contracts.py). The arbitrary-size
+and infinite statements are proved in Lean.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

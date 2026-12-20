@@ -76,7 +76,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaSelfDevelopment', 'ActicaInternalActivation', 'ActicaReturnPort',
            'ActicaPoweredGrowth', 'ActicaReturnCases', 'ActicaRecurrentSupply',
            'ActicaWork', 'ActicaWorkHorizon', 'ActicaWorkPort', 'ActicaWorkControl',
-           'ActicaWorkMotion', 'ActicaWorkScale', 'ActicaWorkRecharge')
+           'ActicaWorkMotion', 'ActicaWorkScale', 'ActicaWorkRecharge',
+           'ActicaAnchorRest', 'ActicaFirstBoundary', 'ActicaFirstHistory',
+           'ActicaFirstSource', 'ActicaJointStock', 'ActicaFirstLoad')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -185,4 +187,16 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Work.Port.select', 'UHM.Work.Motion.read4', 'UHM.Work.Motion.conserved',
                        'UHM.Work.Scale.release', 'UHM.Work.Scale.pay', 'UHM.Work.Scale.ledger',
                        'UHM.Work.Port.deliver', 'UHM.Work.Port.reverse', 'UHM.Work.Port.amount'))
+        public.update(('UHM.ActicaAnchorRest.model', 'UHM.ActicaAnchorRest.cert',
+                       'UHM.ActicaAnchorRest.plant', 'UHM.Work.Origin.book',
+                       'UHM.Work.Origin.first', 'UHM.Work.Origin.past',
+                       'UHM.Work.Origin.returns', 'UHM.Work.Origin.reserve',
+                       'UHM.Work.Origin.mark', 'UHM.Work.Origin.height',
+                       'UHM.Work.Origin.Fork.advance', 'UHM.Work.Origin.Fork.out',
+                       'UHM.Work.JointStock.table', 'UHM.Work.JointStock.charge',
+                       'UHM.Work.JointStock.bridge', 'UHM.Work.JointStock.shifted',
+                       'UHM.Work.JointStock.share', 'UHM.Work.JointStock.mirror',
+                       'UHM.Work.JointStock.reserve', 'UHM.Work.JointStock.isolated',
+                       'UHM.Work.exactReserve', 'UHM.Work.extendsMenu',
+                       'UHM.Work.delayed'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

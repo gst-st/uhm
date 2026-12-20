@@ -33,7 +33,37 @@ def install(app, arity, quantify, telescope, universe):
             ('apart', arity(eq('x', 'a'), 'Void')), ('probe', eq(f('x'), 'a')),
             ('rest', eq(f('a'), 'a'))], 'Void')
 
-    return {'work_chain': chain, 'work_depart': depart}, [
+    def factor():
+        eq, hrel, f, g, q = map(op, ('E', 'H', 'f', 'g', 'q'))
+        trans = quantify(xs('ijk'), arity(eq(i, j), eq(j, k), eq(i, k)))
+        push = quantify([('i', 'Y'), ('j', 'Y')], arity(hrel(i, j), eq(q(i), q(j))))
+        a, b, x = 'abx'
+        return telescope([
+            ('X', universe), ('Y', universe), ('E', rel), ('H', arity('Y', 'Y', universe)),
+            ('Void', universe), ('f', arity('X', 'X')), ('g', arity('Y', 'Y')),
+            ('q', arity('Y', 'X')), ('trans', trans), ('push', push),
+            ('a', 'Y'), ('b', 'Y'), ('x', 'X'), ('back', hrel(g(a), b)),
+            ('cover', eq(q(b), x)), ('link', eq(f(q(a)), q(g(a)))),
+            ('missing', quantify(xs('i'), arity(eq(f(i), x), 'Void')))], 'Void')
+
+    def cancel():
+        eq, add = op('E'), op('add')
+        trans = quantify(xs('ijk'), arity(eq(i, j), eq(j, k), eq(i, k)))
+        cut = quantify(xs('ijk'), arity(eq(add(i, k), add(j, k)), eq(i, j)))
+        a, b, u, v, z = 'abuvz'
+        return telescope([
+            ('X', universe), ('E', rel), ('add', arity('X', 'X', 'X')),
+            ('trans', trans), ('cancel', cut), *xs('abuvz'),
+            ('left', eq(add(u, z), a)), ('same', eq(a, b)), ('right', eq(b, add(v, z)))],
+            eq(u, v))
+
+    return {'work_chain': chain, 'work_depart': depart,
+            'origin_factor': factor, 'origin_cancel': cancel}, [
+        ('FirstSource.vr', 'pi-id', 'origin_factor', None, 'back:H(g(a),b)', 'back:H(g(b),b)'),
+        ('FirstSource.vr', 'pi-id', 'origin_cancel', None, 'right:E(b,add(v,z))', 'right:E(a,add(v,z))'),
+        ('FirstControls.vr', 'finite', 'origin_history', 64, 'ab && c && ca', 'ab && c && ba'),
+        ('FirstControls.vr', 'finite', 'origin_rest', 16, '!priced || grant;', '!priced && grant;'),
+        ('FirstControls.vr', 'finite', 'origin_bridge', 16, 'let y = c!=hit;', 'let y = c;'),
         ('Work.vr', 'pi-id', 'work_chain', None, 'finish:L(add(e,z)', 'finish:L(add(e,s)'),
         ('Work.vr', 'pi-id', 'work_depart', None, 'probe:E(f(x),a)', 'probe:E(f(a),a)'),
         ('WorkControls.vr', 'finite', 'work_charge', 16, 'ab && ac && ad', 'ab && ac'),
