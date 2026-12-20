@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "df238975bfba7c5de3965d30b6c8b85d7a94d49dabc4d162777494c6a7484455",
+  "binary_sha256": "d11b60d26d35c1c5b3d3979d0a9fa0623b98bf067760aeb5adffbe1a661d79b7",
   "external_python_seven": {
     "cuts": 64,
     "states": 2797,
@@ -452,6 +452,7 @@
     }
   ],
   "law_selection_contracts_sha256": "39a946aa08ffc699149fb3678d32c21de2f105e1053a3fd00554784568eda713",
+  "source_selection_contracts_sha256": "e4020c69570604a1b0a387326125ec8fb7200222752ad142cae459490bc1b1d0",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4287,6 +4288,33 @@
       "source_sha256": "8dddf6270dc9759ec08262afdfe3683173525ccc5b9540adf86b32e0c91a86db",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "ab3886796fbf4b80ddb3adf26ba14eae72b186a4395eb7c214552ce185bb72f1",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "source_collision",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "0c511e16fc6e053875cadbc0294e42d54a48c3fd6ff646da978dcecccac8ba9e",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "69220e4e4fceb49141241d42aebcf0e567c17775da1318784bfd5e32a8983e4d",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "source_supply",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "0c511e16fc6e053875cadbc0294e42d54a48c3fd6ff646da978dcecccac8ba9e",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "c8d3afb0221adb302bee188d39384f0739b6e9a5343d0fb623be8064e18ed3b8",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "source_blind",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "0c511e16fc6e053875cadbc0294e42d54a48c3fd6ff646da978dcecccac8ba9e",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "77491c43466f39a7bf1b69dba50aeffc8d60f3b5b82a29f41bbc0c847a657275",
       "mutation_rejected": "ill_typed_source"
     },
     {

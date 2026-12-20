@@ -7,6 +7,8 @@ A signal advances one step if a command opens a gate. Now let the command act on
 
 There are three different tests. Can we forget a distinction without losing a future prediction? Does the same rule describe the system at a coarser resolution? Can a long calculation amplify differences too small to see in a single step? The third test can overturn a verdict based on the first two at finite precision.
 
+For an arbitrary action table, [where does a threshold come from?](./source-selection) The same question determines which instruments can distinguish two sources while keeping them running.
+
 ## Which distinctions must survive? {#interval}
 
 [T] Take the action $m(a,x)$ of [Actica](./first-event#pair) and the update $d(x)$ actually selected by [Autogeny](./selective-symmetry#production). Keep them separate. A resource can realize a successor other than the diagonal $m(x,x)$. Specify which pairs $E$ a proposed description must identify and which readings must remain predictable. This choice defines the question.

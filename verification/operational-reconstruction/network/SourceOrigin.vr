@@ -1,0 +1,32 @@
+// A stalled signal y and a moving signal x receive the same command x.
+public theorem source_collision(
+    X:Type,m:fn(X,X)->X,d:fn(X)->X,E:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    sym:fn<i:meta X,j:meta X>(E(i,j))->E(j,i),
+    act:fn<a:meta X,i:meta X,j:meta X>(E(i,j))->E(m(a,i),m(a,j)),
+    x:X,y:X,pair:E(x,y),live:E(d(x),m(x,x)),stall:E(m(x,y),y)):E(x,d(x))
+proof = trans(x,y,d(x),pair,
+    sym(d(x),y,trans(d(x),m(x,y),y,
+        trans(d(x),m(x,x),m(x,y),live,act(x,x,y,pair)),stall)));
+
+// A Church path witnesses an actual number of renewals, independently
+// of E. Propagate the collision and transport the supplied resource.
+public theorem source_supply(
+    X:Type,d:fn(X)->X,E:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    step:fn<i:meta X,j:meta X>(E(i,j))->E(d(i),d(j)),
+    R:Type,pick:fn(X)->R,ok:fn(X,R)->Type,
+    factor:fn<i:meta X,j:meta X>(E(i,j),ok(j,pick(j)))->ok(j,pick(i)),
+    x:X,z:X,base:E(x,x),live:E(x,d(x)),works:ok(z,pick(z)),
+    reach:fn<P:meta fn(X,X)->Type>(P(x,x),fn<i:meta X>(P(x,i))->P(x,d(i)))->P(x,z)):ok(z,pick(x))
+proof = factor(x,z,reach(E,base,
+    |i:X| |a:E(x,i)| trans(x,d(x),d(i),live,step(x,i,a))),works);
+
+// A raw collision with disjoint feasible resources refutes every
+// memoryless selector through that port, even before composition.
+public theorem source_blind(
+    X:Type,Y:Type,R:Type,port:fn(X)->Y,read:fn(Y)->R,ok:fn(X,R)->Type,
+    x:X,y:X,left:ok(x,read(port(x))),right:ok(y,read(port(y))),
+    same:fn<P:meta fn(X,Y)->Type>(P(y,port(y)))->P(y,port(x)),
+    F:Type,apart:fn<r:meta R>(ok(x,r),ok(y,r))->F):F
+proof = apart(read(port(x)),left,same(|i:X| |a:Y| ok(i,read(a)),right));

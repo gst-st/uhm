@@ -57,6 +57,36 @@ unary transitions on three states, 334,800 surjective transfer cases,
 depth obstruction and 256 finite defect patterns checked against direct
 tree closure in a bounded window. Enumeration is a control for the proofs.
 
+## Selecting sources and instruments
+
+[SourceOrigin](SourceOrigin.lean) starts from an arbitrary operation on stages.
+An exact change of scale at every origin and one slowdown force a threshold
+relative to autonomous motion on the active branch. [SourceSurvey](SourceSurvey.lean)
+recovers the ordered readout under unit renewal and constructs a stage decoder
+from a simultaneous sweep of all phases. [ActicaSourceFreedom](../ActicaSourceFreedom.lean)
+gives two countermodels to unconditional threshold selection.
+[ActicaSourceBridge](../ActicaSourceBridge.lean) separates the A-8 ray from
+the hypotheses tying it to actual production.
+
+With retention, [ActicaSourceResponse](../ActicaSourceResponse.lean) proves
+the one-width to all-widths implication, the single-trial test and its
+sharp identification boundary. [ActicaSourceInstrument](../ActicaSourceInstrument.lean)
+constructs a finite controller from accessible distinctions and a shared
+resource. [ActicaSourceExperiment](../ActicaSourceExperiment.lean) checks
+that the actual cross trials with that controller give the claimed reports.
+[ActicaSourceCases](../ActicaSourceCases.lean) realizes the assumptions
+in the two signatures. [ActicaSourceSelection](../ActicaSourceSelection.lean)
+updates an irreversible exclusion bound for unique resource requirements
+and gives a delayed-failure counterexample at every finite horizon.
+
+[SourceOrigin.vr](SourceOrigin.vr) checks the structural collision, renewal
+and resource conflict arguments. The independent Pi types and three
+mutations are in [source_selection_contracts.py](source_selection_contracts.py).
+Run the Lean, bridge and Verum audits below and
+`python3 -B -m unittest -v test_source_selection test_law_selection test_law_rescaling`.
+Finite controls include every partition and every assignment of nonempty
+subsets of three resources on capped chains of sizes one through six.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.
