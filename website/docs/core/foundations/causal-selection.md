@@ -66,6 +66,8 @@ $$
 
 [T] Closure here concerns the composition of the population. Fresh trials, a common age, equal exposure, independent provision and faithful inheritance still have to be justified for an application. This model does not derive a closed energy budget, mutation or the first arrival of a persistent interaction from the primary axioms.
 
+The [imperfect transmission experiment](./causal-inheritance#threshold) lets offspring change their responses. It separates the need to transmit a difference, the need for accessible contacts and the supply of new carriers.
+
 ## A finite prediction and its limit {#forecast}
 
 [T] Suppose a certified deterministic context has at most $N$ modes. The mode at the signal stage and the signed input gap must determine whether the response follows the command's own renewal. This requirement concerns the entire law. A fit to the observed prefix cannot certify it. A repeated mode makes the remaining tracking tests repeat at a fixed gap. The two probes at depth $N$ therefore decide persistence.

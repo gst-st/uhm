@@ -46,6 +46,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/renewal-feedback',
         'core/foundations/reciprocal-contact',
         'core/foundations/causal-selection',
+        'core/foundations/causal-inheritance',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

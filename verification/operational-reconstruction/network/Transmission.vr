@@ -1,0 +1,40 @@
+// One step of the population bound. The coefficient inequality
+// d+k*a <= b*k only concerns one round. All rewrites below are
+// uniform order or semiring laws with no census parameters.
+public theorem relay_bound(
+    X:Type,L:fn(X,X)->Type,add:fn(X,X)->X,mul:fn(X,X)->X,
+    times:fn<i:meta X,j:meta X,x:meta X>(L(i,j))->L(mul(i,x),mul(j,x)),
+    sum:fn<i:meta X,j:meta X,x:meta X>(L(i,j))->L(add(x,i),add(x,j)),
+    expand:fn<i:meta X,j:meta X,x:meta X,y:meta X>(
+      L(mul(add(i,j),x),y))->L(add(mul(i,x),mul(j,x)),y),
+    right:fn<i:meta X,j:meta X,x:meta X,y:meta X>(
+      L(y,mul(mul(i,j),x)))->L(y,mul(i,mul(j,x))),
+    inner:fn<i:meta X,j:meta X,x:meta X,y:meta X,z:meta X>(
+      L(add(z,mul(mul(i,j),x)),y))->L(add(z,mul(i,mul(j,x))),y),
+    group:fn<i:meta X,j:meta X,x:meta X,y:meta X>(
+      L(add(i,add(j,x)),y))->L(add(add(i,j),x),y),
+    collect:fn<i:meta X,j:meta X,x:meta X,y:meta X>(
+      L(y,add(mul(i,j),mul(i,x))))->L(y,mul(i,add(j,x))),
+    n:X,g:X,a:X,b:X,d:X,k:X,cut:L(add(d,mul(k,a)),mul(b,k))):
+    L(add(add(mul(b,n),mul(d,g)),mul(k,mul(a,g))),mul(b,add(n,mul(k,g))))
+proof = collect(b,n,mul(k,g),add(add(mul(b,n),mul(d,g)),mul(k,mul(a,g))),
+    group(mul(b,n),mul(d,g),mul(k,mul(a,g)),add(mul(b,n),mul(b,mul(k,g))),
+    sum(add(mul(d,g),mul(k,mul(a,g))),mul(b,mul(k,g)),mul(b,n),
+    inner(k,a,g,mul(b,mul(k,g)),mul(d,g),
+    right(b,k,g,add(mul(d,g),mul(mul(k,a),g)),
+    expand(d,mul(k,a),g,mul(mul(b,k),g),
+    times(add(d,mul(k,a)),mul(b,k),g,cut)))))));
+
+// A physical census p occupies part of the live stock l. Even with
+// arbitrary recycling, growth beyond initial capacity c plus k forces
+// more than k additional places to have entered.
+public theorem relay_supply(
+    X:Type,add:fn(X,X)->X,L:fn(X,X)->Type,T:fn(X,X)->Type,
+    join:fn<i:meta X,j:meta X,x:meta X>(L(i,j),L(j,x))->L(i,x),
+    extend:fn<i:meta X,j:meta X,x:meta X>(T(i,j),L(j,x))->T(i,x),
+    cancel:fn<i:meta X,j:meta X,x:meta X>(T(add(x,i),add(x,j)))->T(i,j),
+    free:fn<i:meta X,j:meta X,x:meta X>(L(x,i))->L(x,add(j,i)),
+    c:X,k:X,p:X,l:X,f:X,r:X,room:L(p,l),total:L(add(f,l),add(c,r)),more:T(add(c,k),p)):
+    T(k,r)
+proof = cancel(k,r,c,extend(add(c,k),p,add(c,r),more,
+    join(p,add(f,l),add(c,r),free(l,f,p,room),total)));

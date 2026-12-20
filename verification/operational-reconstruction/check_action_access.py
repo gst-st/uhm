@@ -30,7 +30,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryCofinal', '+InquiryEventBoundary', '+InquiryThreshold', '+InquiryCompression',
                 '+InquiryOccurrence', '+InquiryWaiting', '+InquiryWaitingTime', '+InquiryCarry', '+InquiryProvision', '+InquirySymmetry',
                 '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance',
-                '+InquiryBranching',
+                '+InquiryBranching', '+InquiryReserve',
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -70,7 +70,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRenewalAccess', 'ActicaRenewalExamples', 'ActicaClosedRoute',
            'ActicaJointContact', 'ActicaRouteModels', 'ActicaContactWindow',
            'ActicaCausalContact', 'ActicaCausalSelection', 'ActicaCausalPool',
-           'ActicaCausalHorizon', 'ActicaCausalControls', 'ActicaCausalShares')
+           'ActicaCausalHorizon', 'ActicaCausalControls', 'ActicaCausalShares',
+           'ActicaTransmission', 'ActicaInheritance', 'ActicaTransmissionThreshold',
+           'ActicaReciprocalRelay', 'ActicaCapacity', 'ActicaPaidRelay', 'ActicaInheritanceCases')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -92,7 +94,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
     if args.selection_sweep:
         for sweep in ('SelectionSweep.lean', 'PrivateSweep.lean', 'RiskSweep.lean',
-                      'CausalPoolSweep.lean'):
+                      'CausalPoolSweep.lean', 'TransmissionSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
                            cwd=args.kernel.resolve(), check=True)
     from network.audit_lean import INSPECT, replay
@@ -163,5 +165,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Source.Feedback.Pool.births', 'UHM.Source.Feedback.Pool.generation',
                        'UHM.Source.Feedback.Pool.closed', 'UHM.Source.Feedback.Pool.census',
                        'UHM.Source.Feedback.Pool.cutoffModes', 'UHM.Source.Feedback.Pool.dilute',
-                       'UHM.Source.Feedback.Pool.routes'))
+                       'UHM.Source.Feedback.Pool.routes',
+                       'UHM.Source.Feedback.Transmission.carry', 'UHM.Source.Feedback.Transmission.litter',
+                       'UHM.Source.Feedback.Transmission.population', 'UHM.Source.Feedback.Transmission.relay',
+                       'UHM.Source.Feedback.Transmission.issue', 'UHM.Source.Feedback.Transmission.crowded',
+                       'UHM.Source.Feedback.Capacity.mass'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

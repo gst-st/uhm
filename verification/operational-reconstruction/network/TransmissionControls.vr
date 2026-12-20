@@ -1,0 +1,27 @@
+// Encode a local two-stage response by its two off-diagonal outputs.
+// false is the younger position in the next pair. Diagonal calls advance.
+fn apply_cell(x:Bool,y:Bool,lo:Bool,hi:Bool)->Bool {
+    if x==y { y } else { if y { hi } else { lo } }
+}
+
+fn relay_return(lo:Bool,hi:Bool)->Bool
+    ensures result
+{
+    let a = apply_cell(false,false,lo,hi);
+    let b = apply_cell(true,false,lo,hi);
+    let c = apply_cell(false,true,lo,hi);
+    let d = apply_cell(true,true,lo,hi);
+    let returned = (!a && b) || (!c && d);
+    let unequal_ok = !b && c;
+    returned != unequal_ok
+}
+
+// Each register may already be merged. No ordering premise is imposed.
+fn relay_copy(x:Bool,y:Bool,z:Bool,lo:Bool,hi:Bool)->Bool
+    ensures result
+{
+    let a = apply_cell(x,z,lo,hi);
+    let b = apply_cell(y,z,lo,hi);
+    let pass = if z { !hi } else { lo };
+    (a!=b)==((x!=y) && pass)
+}

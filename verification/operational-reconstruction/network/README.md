@@ -174,6 +174,35 @@ for common continuations, sum bounds and multiplicative bounds
 with [independent contracts and mutations](causal_pool_contracts.py).
 Lean verifies the population theorems.
 
+## Transmission under changing interactions
+
+[ActicaTransmission](../ActicaTransmission.lean) executes ordered pairs
+through reciprocal contacts with separate responses and signals per child.
+[ActicaInheritance](../ActicaInheritance.lean) compares two executed lists
+under a shared schedule. A missing encounter round kills both stocks.
+The block criterion weights restrictive contacts by the fraction of
+carriers still distinct. [ActicaTransmissionThreshold](../ActicaTransmissionThreshold.lean)
+proves the sharp constant-count threshold and a bound for varying counts.
+
+[ActicaReciprocalRelay](../ActicaReciprocalRelay.lean) derives a returning
+pair of addresses when each address acts as its own signal.
+[ActicaPaidRelay](../ActicaPaidRelay.lean) tests actual deliveries under
+sound diagonal calls and cross production. [ActicaCapacity](../ActicaCapacity.lean)
+projects a census to occupied places under Reserve and proves the
+double-exponential lower bound for the fully mixed pool. This projection
+does not certify the payload or price of a call.
+[ActicaInheritanceCases](../ActicaInheritanceCases.lean) tests alternating
+transmission, congestion, changed rules, routing and withheld resources.
+
+The action audit with `--selection-sweep` includes
+[TransmissionSweep](../TransmissionSweep.lean). Run
+`python3 -B -m unittest test_transmission` here to check all 65,536
+two-generation single-visit configurations and additional schedules.
+The Verum replay checks [two order arguments](Transmission.vr)
+and [36 finite cases](TransmissionControls.vr) with [type contracts and
+mutations](transmission_contracts.py). The population theorems and the
+bridge to actual production are Lean proofs.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

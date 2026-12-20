@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "2e8b5f07a09cf028bf540ee04911951d6eb8109e6727235e5630bcc1632d8868",
+  "binary_sha256": "fcf50e4a58742b5aebabb416a016cbd190855860e964c0d7b6db9c2180012e05",
   "external_python_seven": {
     "cuts": 64,
     "states": 2797,
@@ -456,6 +456,7 @@
   "renewal_feedback_contracts_sha256": "260028d8230fd78e57f962cd3b2f471835d7421f0e2e3fb3fa6f7f03e8b0779d",
   "joint_contact_contracts_sha256": "101829140a29d0b24df4866ce37396629cfc38742eff30d4024a3790801cfabb",
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
+  "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4400,6 +4401,42 @@
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "fb15b1f2538da59013c3b1f51934f57579e3c7194eb1553dc2af5b4786fc7e70",
       "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "relay_bound",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "00e3626e2fc2cfb28ff2a79cf19459d714dad244a628e3625caf0949603b3d69",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "132e378915cc53fa116b07866e634775a67ce5d3802275ef06a9a78bae980f64",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "relay_supply",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "00e3626e2fc2cfb28ff2a79cf19459d714dad244a628e3625caf0949603b3d69",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "9eec6c5a979171ea4fe890525fb6ceaec013f20a626a95496253ec6416346c8c",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "relay_return",
+      "profile": "finite",
+      "cases": 4,
+      "source_sha256": "ea98fc5ec0f846651012fe4e89cb3674a0c98595ac26e4b154d564f0678348c9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "bf6290d47a67767256e112048d4e2902187653657ba777b6b807cb27ab832a21",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "relay_copy",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "ea98fc5ec0f846651012fe4e89cb3674a0c98595ac26e4b154d564f0678348c9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "44dcdcd790c8716ff7e8f9e698172d30d1bb9d45ea4ed99bafcac5bc67536eb0",
+      "mutation_rejected": "type_mismatch"
     },
     {
       "name": "triple_identifiable",
