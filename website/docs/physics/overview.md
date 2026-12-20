@@ -50,6 +50,8 @@ The [local clock](../core/foundations/common-start#epoch) reconstructs a common 
 
 [T] [How to recognize an activation](../core/foundations/selective-symmetry#test). With only two possible replies, unchanged or advanced, one bit per trial tests whether an injective shift preserves the operation. A physical implementation needs an independently calibrated set of replies.
 
+[T] [When a rule becomes a law](../core/foundations/law-selection#paths). In a renewing threshold source, two rules can agree on self-motion and at every fixed experimental depth in the limit. Growing depth can separate them. A bound on disjoint excess jumps decides whether one error estimate holds at every scale and depth on the moving branch.
+
 [T] [What survives an act](../core/foundations/retention#absorber). A two-object source satisfies all thirteen strict conditions and its activation changes the anchor just once. For a calibrated self-update, two finite comparisons give persistent distinctions. Supplying arbitrarily many updates also requires an adequate balance.
 
 [T] [When an available response is inevitable](../core/foundations/waiting#deadline). With convex reading fibers and finite grade $n$, a signal inevitable in all complete histories arrives by step $n+1$. [Without finite height](../core/foundations/waiting#passive) two systems can agree on every possible finite record and disagree on the possibility of perpetual silence.

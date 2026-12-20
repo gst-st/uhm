@@ -13,6 +13,47 @@ The primitive data are distinguishable inputs and readouts, local changes of fra
 
 The physical continuum, a unique microscopic gauge group, a Standard Model matter spectrum and empirical equivalence of contemplative experiences each require new evidence. The additive reporting model is a protocol for future data. The three-station simulation uses unnormalized linear response amplitudes; unitarity of an individual link does not imply unitarity of the full discrete update. Cost-composition geometry, lattice gauge covariance, two-arm interference and additive effects have established precedents. The package contribution is their scoped operational synthesis, the exact probes and the counterexamples used to decide between the models.
 
+## Law selection
+
+[ActicaLawInterval](../ActicaLawInterval.lean) treats both input roles and
+the actual update as experiments. For required identifications E and
+protected reports the entire interval of congruences runs from the closure
+of E to agreement after every future word. It can be empty. The endpoints
+coincide exactly in the unique case. The production theorem checks the
+selected resource, the realized output and agreement with self-application
+on the quotient. It requires the two relevant sets of pairs to descend.
+
+[LawRescaling](LawRescaling.lean) derives the unknown coarse table, clock
+for a gate, microscopic preimage and fixed points with all grid origins.
+[LawEmergence](LawEmergence.lean) proves a uniform trichotomy using the
+mean absolute error over one sweep of origins. [ActicaLawScale](../ActicaLawScale.lean)
+realizes the arbitrary threshold family in the thirteen-condition signature
+and executes its self-reproduction certificate with a supplied unit. It
+also bounds the word depth required in the finite-capacity Boolean case.
+
+[ActicaLawDepth](../ActicaLawDepth.lean) proves the sharp depth estimate
+and its counterexample with a shared origin across the whole tree.
+[ActicaLawPaths](../ActicaLawPaths.lean) reduces arbitrary trees to threshold
+paths on the advancing branch and constructs a term for every path. A
+single error numerator valid for every positive width exists exactly when
+all ordered disjoint jump packings have bounded total excess. This is a
+rate criterion including unit width. It does not equate an arbitrary
+vanishing error with that rate.
+
+The network audit and the parent action bridge audit below cover these
+modules. [LawSelection.vr](LawSelection.vr) independently handles the
+structural proofs for context transport, rejection, scale composition,
+enabled runs, nested blocks and compilation given edge witnesses. Verum
+checks the six dependent types and rejects a changed premise in each.
+The integer path construction, inequalities and classifications use Lean.
+
+Run `python3 -B -m unittest -v test_law_selection test_law_rescaling` here.
+The independent checks include 46,656 interval problems for pairs of
+unary transitions on three states, 334,800 surjective transfer cases,
+309,400 periodic threshold experiments, a grid alignment failure, the
+depth obstruction and 256 finite defect patterns checked against direct
+tree closure in a bounded window. Enumeration is a control for the proofs.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

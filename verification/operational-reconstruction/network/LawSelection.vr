@@ -1,0 +1,149 @@
+// Two evaluations of one context start at x,y. The fold can append
+// either translation, a diagonal, or the selected update d. It never
+// mentions the candidate relation E. The diagonal needs two changes
+// of argument, with the mixed value m(j,i) between m(i,i) and m(j,j).
+public theorem law_context_transport(
+    X:Type,m:fn(X,X)->X,d:fn(X)->X,E:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    left:fn<a:meta X,i:meta X,j:meta X>(E(i,j))->E(m(a,i),m(a,j)),
+    right:fn<a:meta X,i:meta X,j:meta X>(E(i,j))->E(m(i,a),m(j,a)),
+    update:fn<i:meta X,j:meta X>(E(i,j))->E(d(i),d(j)),
+    x:X,y:X,p:X,q:X,required:E(x,y),
+    run:fn<M:meta fn(X,X)->Type>(
+        M(x,y),
+        fn<a:meta X,i:meta X,j:meta X>(M(i,j))->M(m(a,i),m(a,j)),
+        fn<a:meta X,i:meta X,j:meta X>(M(i,j))->M(m(i,a),m(j,a)),
+        fn<i:meta X,j:meta X>(M(i,j))->M(m(i,i),m(j,j)),
+        fn<i:meta X,j:meta X>(M(i,j))->M(d(i),d(j)))->M(p,q)):E(p,q)
+proof = run(E,required,left,right,
+    |i:X| |j:X| |e:E(i,j)| trans(m(i,i),m(j,i),m(j,j),
+        right(i,i,j,e),left(j,i,j,e)),update);
+
+// Read a distinguishing experiment backwards, starting from the actual
+// reports. Its witness is independent of the proposed identification.
+// At each preceding pair build a refutation of membership in E.
+public theorem law_context_reject(
+    X:Type,m:fn(X,X)->X,d:fn(X)->X,E:fn(X,X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    left:fn<a:meta X,i:meta X,j:meta X>(E(i,j))->E(m(a,i),m(a,j)),
+    right:fn<a:meta X,i:meta X,j:meta X>(E(i,j))->E(m(i,a),m(j,a)),
+    update:fn<i:meta X,j:meta X>(E(i,j))->E(d(i),d(j)),
+    B:Type,read:fn(X)->B,
+    sound:fn<i:meta X,j:meta X>(E(i,j))->Path<B>(read(i),read(j)),
+    x:X,y:X,
+    witness:fn<M:meta fn(X,X)->Type>(
+        fn<i:meta X,j:meta X>(fn<F:meta Type>(Path<B>(read(i),read(j)))->F)->M(i,j),
+        fn<a:meta X,i:meta X,j:meta X>(M(m(a,i),m(a,j)))->M(i,j),
+        fn<a:meta X,i:meta X,j:meta X>(M(m(i,a),m(j,a)))->M(i,j),
+        fn<i:meta X,j:meta X>(M(m(i,i),m(j,j)))->M(i,j),
+        fn<i:meta X,j:meta X>(M(d(i),d(j)))->M(i,j))->M(x,y),
+    R:Type,required:E(x,y)):R
+proof = witness(|i:X| |j:X| forall e:E(i,j). R,
+    |i:X| |j:X| |apart:fn<F:meta Type>(Path<B>(read(i),read(j)))->F|
+        |e:E(i,j)| apart(R,sound(i,j,e)),
+    |a:X| |i:X| |j:X| |fail:fn(E(m(a,i),m(a,j)))->R|
+        |e:E(i,j)| fail(left(a,i,j,e)),
+    |a:X| |i:X| |j:X| |fail:fn(E(m(i,a),m(j,a)))->R|
+        |e:E(i,j)| fail(right(a,i,j,e)),
+    |i:X| |j:X| |fail:fn(E(m(i,i),m(j,j)))->R|
+        |e:E(i,j)| fail(trans(m(i,i),m(i,j),m(j,j),
+            left(i,i,j,e),right(j,i,j,e))),
+    |i:X| |j:X| |fail:fn(E(d(i),d(j)))->R|
+        |e:E(i,j)| fail(update(i,j,e)))(required);
+
+// h(fine(x)) and middle(h(x)) may be different representatives. The second
+// local comparison ends at middle(h(fine(x))). Stability carries the first
+// comparison forward to bridge this gap.
+public theorem law_scale_two(
+    X:Type,Y:Type,fine:fn(X)->X,middle:fn(Y)->Y,h:fn(X)->Y,E:fn(Y,Y)->Type,
+    trans:fn<i:meta Y,j:meta Y,k:meta Y>(E(i,j),E(j,k))->E(i,k),
+    stable:fn<i:meta Y,j:meta Y>(E(i,j))->E(middle(i),middle(j)),
+    x:X,first:E(h(fine(x)),middle(h(x))),second:E(h(fine(fine(x))),middle(h(fine(x))))):
+    E(h(fine(fine(x))),middle(middle(h(x))))
+proof = trans(h(fine(fine(x))),middle(h(fine(x))),middle(middle(h(x))),
+    second,stable(h(fine(x)),middle(h(x)),first));
+
+// The same transport works along a shared word of enabled actions.
+// The action need only be enabled at the actual fine state.
+public theorem law_scale_run(
+    X:Type,Y:Type,A:Type,fine:fn(A,X)->X,middle:fn(A,Y)->Y,h:fn(X)->Y,E:fn(Y,Y)->Type,
+    enabled:fn(A,X)->Type,
+    trans:fn<i:meta Y,j:meta Y,k:meta Y>(E(i,j),E(j,k))->E(i,k),
+    stable:fn<a:meta A,i:meta Y,j:meta Y>(E(i,j))->E(middle(a,i),middle(a,j)),
+    local:fn<a:meta A,i:meta X>(enabled(a,i))->E(h(fine(a,i)),middle(a,h(i))),
+    x:X,p:X,q:Y,base:E(h(x),h(x)),
+    run:fn<M:meta fn(X,Y)->Type>(
+        M(x,h(x)),fn<a:meta A,i:meta X,j:meta Y>(
+            enabled(a,i),M(i,j))->M(fine(a,i),middle(a,j)))->M(p,q)):E(h(p),q)
+proof = run(|i:X| |j:Y| E(h(i),j),base,
+    |a:A| |i:X| |j:Y| |ok:enabled(a,i)| |e:E(h(i),j)|
+        trans(h(fine(a,i)),middle(a,h(i)),middle(a,j),local(a,i,ok),stable(a,h(i),j,e)));
+
+// Each block counts b fine steps. The outer fold counts c blocks and
+// advances the middle state once per block. On a natural number clock
+// this gives b*c fine ticks. First compare the middle states up to E,
+// then project the same run to c middle steps for the k comparison.
+// The map k must preserve E into F.
+public theorem law_scale_tower(
+    X:Type,Y:Type,Z:Type,N:Type,zero:N,succ:fn(N)->N,b:N,c:N,
+    fine:fn(X)->X,middle:fn(Y)->Y,coarse:fn(Z)->Z,h:fn(X)->Y,k:fn(Y)->Z,
+    E:fn(Y,Y)->Type,F:fn(Z,Z)->Type,
+    mid:fn<i:meta Y,j:meta Y,r:meta Y>(E(i,j),E(j,r))->E(i,r),
+    top:fn<i:meta Z,j:meta Z,r:meta Z>(F(i,j),F(j,r))->F(i,r),
+    stable:fn<i:meta Y,j:meta Y>(E(i,j))->E(middle(i),middle(j)),
+    carry:fn<i:meta Y,j:meta Y>(E(i,j))->F(k(i),k(j)),
+    inner:fn<u:meta X,v:meta X>(
+        fn<P:meta fn(N,X)->Type>(P(zero,u),
+            fn<t:meta N,s:meta X>(P(t,s))->P(succ(t),fine(s)))->P(b,v)
+        )->E(h(v),middle(h(u))),
+    outer:fn<u:meta Y,v:meta Y>(
+        fn<P:meta fn(N,Y)->Type>(P(zero,u),
+            fn<t:meta N,s:meta Y>(P(t,s))->P(succ(t),middle(s)))->P(c,v)
+        )->F(k(v),coarse(k(u))),
+    x:X,p:X,q:Y,base:E(h(x),h(x)),
+    run:fn<M:meta fn(N,X,Y)->Type>(M(zero,x,h(x)),
+        fn<n:meta N,u:meta X,v:meta X,w:meta Y>(
+            fn<P:meta fn(N,X)->Type>(P(zero,u),
+                fn<t:meta N,s:meta X>(P(t,s))->P(succ(t),fine(s)))->P(b,v),
+            M(n,u,w))->M(succ(n),v,middle(w)))->M(c,p,q)):
+    F(k(h(p)),coarse(k(h(x))))
+proof = top(k(h(p)),k(q),coarse(k(h(x))),
+    carry(h(p),q,run(|n:N| |u:X| |w:Y| E(h(u),w),base,
+        |n:N| |u:X| |v:X| |w:Y|
+        |block:fn<P:meta fn(N,X)->Type>(P(zero,u),
+            fn<t:meta N,s:meta X>(P(t,s))->P(succ(t),fine(s)))->P(b,v)|
+        |e:E(h(u),w)| mid(h(v),middle(h(u)),middle(w),inner(u,v,block),stable(h(u),w,e)))),
+    outer(h(x),q,|pred:fn(N,Y)->Type| |start:pred(zero,h(x))|
+        |step:fn<t:meta N,s:meta Y>(pred(t,s))->pred(succ(t),middle(s))|
+        run(|n:N| |u:X| |w:Y| pred(n,w),start,
+            |n:N| |u:X| |v:X| |w:Y|
+            |block:fn<Q:meta fn(N,X)->Type>(Q(zero,u),
+                fn<t:meta N,s:meta X>(Q(t,s))->Q(succ(t),fine(s)))->Q(b,v)|
+            |e:pred(n,w)| step(n,w,e))));
+
+// Compile a path of threshold crossings into a term witness. The path
+// contains no term predicate. Each edge supplies an independently
+// counted (by its fold) sequence of repeated uses of the left subtree.
+public theorem law_path_realize(
+    X:Type,F:fn(X,X)->X,next:fn(X)->X,
+    B:fn(X,X)->Type,R:fn(X,X)->Type,
+    leaf:fn<u:meta X,x:meta X>(B(u,x))->R(u,x),
+    node:fn<u:meta X,x:meta X,y:meta X>(
+        R(u,x),R(next(u),y))->R(next(u),F(x,y)),
+    a:X,z:X,
+    walk:fn<M:meta fn(X,X)->Type>(
+        fn<u:meta X,x:meta X>(B(u,x))->M(u,x),
+        fn<u:meta X,x:meta X,k:meta X>(
+            M(u,x),
+            fn<P:meta fn(X,X)->Type>(
+                fn<y:meta X>(B(next(u),y))->P(u,y),
+                fn<y:meta X>(P(u,y))->P(u,F(x,y)))->P(u,k)
+        )->M(next(u),k))->M(a,z)):R(a,z)
+proof = walk(R,leaf,
+    |u:X| |x:X| |k:X| |left:R(u,x)|
+    |edge:fn<P:meta fn(X,X)->Type>(
+        fn<y:meta X>(B(next(u),y))->P(u,y),
+        fn<y:meta X>(P(u,y))->P(u,F(x,y)))->P(u,k)|
+    edge(|w:X| |y:X| R(next(w),y),
+        |y:X| |base:B(next(u),y)| leaf(next(u),y,base),
+        |y:X| |right:R(next(u),y)| node(u,x,y,left,right)));
