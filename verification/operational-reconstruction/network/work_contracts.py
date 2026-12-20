@@ -80,9 +80,51 @@ def install(app, arity, quantify, telescope, universe):
             ('same', eq(x, flip(x))), ('natural', eq(g(flip(x)), flip(g(x)))),
             ('exchange', eq(fst(flip(g(x))), snd(g(x))))], eq(fst(g(x)), snd(g(x))))
 
+    def separating():
+        eq, d, b = map(op, ('E', 'd', 'b'))
+        trans = quantify(xs('ijk'), arity(eq(i, j), eq(j, k), eq(i, k)))
+        lift = quantify(xs('ij'), arity(eq(i, j), eq(d(i), d(j))))
+        x, y = 'xy'
+        return telescope([
+            ('X', universe), ('E', rel), ('Void', universe),
+            ('d', arity('X', 'X')), ('b', arity('X', 'X')),
+            ('trans', trans), ('push', lift), *xs('xy'),
+            ('same', eq(x, y)), ('hit', arity(eq(d(x), b(y)), 'Void')),
+            ('neutral', eq(d(y), b(y)))], 'Void')
+
+    def crossed():
+        eq = op('E')
+        chain = quantify(xs('ijk'), arity(eq(i, j), eq(j, k), eq(i, k)))
+        back = quantify(xs('ij'), arity(eq(i, j), eq(j, i)))
+        return telescope([
+            ('X', universe), ('E', rel), ('chain', chain), ('back', back),
+            *xs(['left', 'right', 'u', 'v', 'reference']),
+            ('first', eq('left', 'u')), ('second', eq('right', 'v')),
+            ('a', eq('u', 'reference')), ('b', eq('v', 'reference'))], eq('left', 'right'))
+
+    def delayed():
+        eq, hrel, step, offer = map(op, ('E', 'H', 'step', 'offer'))
+        forward = quantify(xs('ij'), arity(eq(i, j), eq(step(i), step(j))))
+        observe = quantify(xs('ij'), arity(eq(i, j), hrel(offer(i), offer(j))))
+        return telescope([
+            ('X', universe), ('Y', universe), ('E', rel), ('H', arity('Y', 'Y', universe)),
+            ('Void', universe), ('step', arity('X', 'X')), ('offer', arity('X', 'Y')),
+            ('forward', forward), ('observe', observe), *xs(['on', 'off']),
+            ('merge', eq('on', 'off')),
+            ('distinguish', arity(hrel(offer(step('on')), offer(step('off'))), 'Void'))], 'Void')
+
     return {'work_chain': chain, 'work_depart': depart,
             'origin_factor': factor, 'origin_cancel': cancel,
-            'polarity_three': polarity, 'wire_lock': wire}, [
+            'polarity_three': polarity, 'wire_lock': wire,
+            'separating_row': separating, 'crossed_step': crossed,
+            'delayed_offer': delayed}, [
+        ('Readiness.vr', 'pi-id', 'delayed_offer', None, 'merge:E(on,off)', 'merge:E(off,on)'),
+        ('ReadinessControls.vr', 'finite', 'readiness_windows', 256,
+         '|| (d && a);', '|| (c && a);'),
+        ('FirstContact.vr', 'pi-id', 'separating_row', None, 'same:E(x,y)', 'same:E(x,x)'),
+        ('FirstContact.vr', 'pi-id', 'crossed_step', None, 'b:E(v,reference)', 'b:E(u,reference)'),
+        ('ContactControls.vr', 'finite', 'granted_pair', 128, 'a && x && y', 'a && x'),
+        ('ContactControls.vr', 'finite', 'phase_classes', 64, 'let z2 = z1!=y1;', 'let z2 = z1;'),
         ('Actuality.vr', 'pi-id', 'polarity_three', None, 'first:L(x,t(t(x)))', 'first:L(x,t(x))'),
         ('Actuality.vr', 'pi-id', 'wire_lock', None, 'same:E(x,flip(x))', 'same:E(x,x)'),
         ('ActualityControls.vr', 'finite', 'polarity_three_sites', 64, 'fits(q,r,i,j)', 'fits(q,r,j,i)'),

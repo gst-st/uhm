@@ -1,0 +1,17 @@
+// Four cyclic slots. Is continuous readiness for two consecutive
+// slots sufficient against any partner covering every such window?
+// Whenever it fails, the complementary stream is a silent opponent.
+fn cover2(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    (a || b) && (b || c) && (c || d) && (d || a)
+}
+fn joint4(a:Bool,b:Bool,c:Bool,d:Bool,i:Bool,j:Bool,k:Bool,l:Bool)->Bool {
+    (a && i) || (b && j) || (c && k) || (d && l)
+}
+fn readiness_windows(a:Bool,b:Bool,c:Bool,d:Bool,i:Bool,j:Bool,k:Bool,l:Bool)->Bool
+    ensures result
+{
+    let full = (a && b) || (b && c) || (c && d) || (d && a);
+    let must = !cover2(i,j,k,l) || joint4(a,b,c,d,i,j,k,l);
+    let evades = cover2(!a,!b,!c,!d) && !joint4(a,b,c,d,!a,!b,!c,!d);
+    (!full || must) && (full!=evades)
+}

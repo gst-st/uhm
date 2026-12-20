@@ -1,0 +1,35 @@
+// Two binary clocks with a reversible joint mark change only on 11.
+// Compare the log with the number of successful grants, never just
+// the final reading (two differences can cancel).
+fn granted_pair(x:Bool,y:Bool,h:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let t = h!=(a && x && y);
+    let u = t!=(b && (x!=a) && (y!=a));
+    let v = u!=(c && (x!=(a!=b)) && (y!=(a!=b)));
+    let w = v!=(d && (x!=((a!=b)!=c)) && (y!=((a!=b)!=c)));
+    let two = (a && (b || c || d)) || (b && (c || d)) || (c && d);
+    let predicted = (x==y) && (two || (x && (a || b || c || d)));
+    ((h!=t) || (h!=u) || (h!=v) || (h!=w))==predicted
+}
+
+// Left toggles. Right increments a two-bit phase. Compare four
+// completed steps with congruence at an arbitrary target row.
+fn phase_classes(x:Bool,y:Bool,z:Bool,u:Bool,v:Bool,w:Bool)->Bool
+    ensures result
+{
+    let x1 = !x;
+    let y1 = !y;
+    let z1 = z!=y;
+    let x2 = !x1;
+    let y2 = !y1;
+    let z2 = z1!=y1;
+    let x3 = !x2;
+    let y3 = !y2;
+    let z3 = z2!=y2;
+    let hit0 = (x==u) && (y==v) && (z==w);
+    let hit1 = (x1==u) && (y1==v) && (z1==w);
+    let hit2 = (x2==u) && (y2==v) && (z2==w);
+    let hit3 = (x3==u) && (y3==v) && (z3==w);
+    (hit0 || hit1 || hit2 || hit3)==((x!=u)==(y!=v))
+}

@@ -1,0 +1,11 @@
+// If the memories after a pulse and after silence coincide, a common
+// silent continuation cannot give a delayed true report on just one.
+public theorem delayed_offer(
+    X:Type,Y:Type,E:fn(X,X)->Type,H:fn(Y,Y)->Type,Void:Type,
+    step:fn(X)->X,offer:fn(X)->Y,
+    forward:fn<i:meta X,j:meta X>(E(i,j))->E(step(i),step(j)),
+    observe:fn<i:meta X,j:meta X>(E(i,j))->H(offer(i),offer(j)),
+    on:X,off:X,merge:E(on,off),
+    distinguish:fn(H(offer(step(on)),offer(step(off))))->Void):
+    Void
+proof = distinguish(observe(step(on),step(off),forward(on,off,merge)));

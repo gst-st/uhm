@@ -80,7 +80,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaAnchorRest', 'ActicaFirstBoundary', 'ActicaFirstHistory',
            'ActicaFirstSource', 'ActicaJointStock', 'ActicaFirstLoad',
            'ActicaOccasion', 'ActicaPossibility', 'ActicaReport', 'ActicaMultiplet',
-           'ActicaPairWord', 'ActicaNeutral', 'ActicaContactOrigin')
+           'ActicaPairWord', 'ActicaNeutral', 'ActicaContactOrigin',
+           'ActicaRendezvous', 'ActicaContactTest', 'ActicaCrossing',
+           'ActicaIssuedContact', 'ActicaMovingSilence', 'ActicaFairContact',
+           'ActicaReadiness')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -211,4 +214,22 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Neutral.Undo', 'UHM.Neutral.mate', 'UHM.Neutral.other',
                        'UHM.Neutral.turn', 'UHM.Neutral.edges',
                        'UHM.Multiplet.Anonymous', 'UHM.Multiplet.copies'))
+        public.update(('UHM.Rendezvous.Period', 'UHM.Rendezvous.meets', 'UHM.ContactTest.run',
+                       'UHM.ContactTest.First', 'UHM.ContactTest.differs', 'UHM.ContactTest.apart',
+                       'UHM.ContactTest.free', 'UHM.ContactTest.site', 'UHM.Crossing.ray',
+                       'UHM.Crossing.localStep', 'UHM.Crossing.Quiet', 'UHM.Crossing.Test',
+                       'UHM.Crossing.latch', 'UHM.Crossing.Ring.lamp', 'UHM.Crossing.Ring.prev',
+                       'UHM.Crossing.Ring.next', 'UHM.Crossing.Ring.swap', 'UHM.Crossing.Ring.gate',
+                       'UHM.Crossing.Ring.undo', 'UHM.IssuedContact.paid', 'UHM.IssuedContact.reply',
+                       'UHM.IssuedContact.trace', 'UHM.MovingSilence.localTick', 'UHM.MovingSilence.write',
+                       'UHM.MovingSilence.tick', 'UHM.MovingSilence.back', 'UHM.MovingSilence.mark',
+                       'UHM.MovingSilence.openTick', 'UHM.MovingSilence.issue', 'UHM.FairContact.Quiet',
+                       'UHM.FairContact.Silent', 'UHM.FairContact.Reach', 'UHM.FairContact.Block',
+                       'UHM.FairContact.Blocks', 'UHM.FairContact.Circuit', 'UHM.FairContact.counter',
+                       'UHM.FairContact.pass', 'UHM.FairContact.check', 'UHM.FairContact.Schedule',
+                       'UHM.FairContact.Necessary', 'UHM.FairContact.unmarked'))
+        public.update(('UHM.Readiness.meetsAt', 'UHM.Readiness.Often', 'UHM.Readiness.Stable',
+                       'UHM.Readiness.Covers', 'UHM.Readiness.Ready', 'UHM.Readiness.Gate.memory',
+                       'UHM.Readiness.Gate.out', 'UHM.Readiness.Gate.Sound',
+                       'UHM.Readiness.Gate.Reliable', 'UHM.Readiness.Gate.hold'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

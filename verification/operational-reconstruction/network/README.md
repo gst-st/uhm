@@ -314,6 +314,33 @@ Verum checks [two structural steps](Actuality.vr) and
 [two finite models](ActualityControls.vr) against
 [independent types and mutations](work_contracts.py).
 
+## What makes a first contact inevitable?
+
+[ContactTest](../ActicaContactTest.lean) compares the connected update
+with its independently calibrated disconnected reference only until
+the first difference. [Rendezvous](../ActicaRendezvous.lean) classifies
+reachable pairs of phases after the transient. [IssuedContact](../ActicaIssuedContact.lean)
+tracks actual resource deliveries, refusals and successful calls in
+the two foundational interfaces. [MovingSilence](../ActicaMovingSilence.lean)
+exhibits a reversible fully funded source where phase alone prevents
+the effect forever, even though both local states change on every call.
+
+[Readiness](../ActicaReadiness.lean) proves the exact window criterion,
+the obstruction for reversible finite sources and the two-state minimum
+for remembering a request against arbitrary recurrent partners.
+[Crossing](../ActicaCrossing.lean) bounds the depth of a full crossed
+preparation test. [FairContact](../ActicaFairContact.lean) verifies a
+decision procedure for asynchronous schedules. It separately tests that
+an infinite schedule meeting all port obligations exists. None of these
+criteria implies that physical execution starts.
+
+Run the action audit with `--replay-kernels` and
+`python3 -B -m unittest test_contact` here. Verum checks
+[comparison](FirstContact.vr), [memory](Readiness.vr),
+[phase and delivery controls](ContactControls.vr) and
+[window controls](ReadinessControls.vr) with
+[independent signatures and negative tests](work_contracts.py).
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

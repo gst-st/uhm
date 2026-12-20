@@ -1,0 +1,22 @@
+// On the prefix where states agree, if the next actual and reference
+// states differ, the tested row must distinguish the two laws.
+public theorem separating_row(
+    X:Type,E:fn(X,X)->Type,Void:Type,d:fn(X)->X,b:fn(X)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    push:fn<i:meta X,j:meta X>(E(i,j))->E(d(i),d(j)),
+    x:X,y:X,same:E(x,y),hit:fn(E(d(x),b(y)))->Void,
+    neutral:E(d(y),b(y))):
+    Void
+proof = hit(trans(d(x),d(y),b(y),push(x,y,same),neutral));
+
+// One inductive step transporting local indistinguishability
+// through both intervened joint trajectories.
+public theorem crossed_step(
+    X:Type,E:fn(X,X)->Type,
+    chain:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    back:fn<i:meta X,j:meta X>(E(i,j))->E(j,i),
+    left:X,right:X,u:X,v:X,reference:X,
+    first:E(left,u),second:E(right,v),a:E(u,reference),b:E(v,reference)):
+    E(left,right)
+proof = chain(left,reference,right,chain(left,u,reference,first,a),
+    back(right,reference,chain(right,v,reference,second,b)));
