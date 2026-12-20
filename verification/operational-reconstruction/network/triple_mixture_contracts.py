@@ -189,7 +189,24 @@ def install(app, arity, arrow, quantify, telescope, universe):
         return telescope(inputs,lt(norm(plus(t('x','U'),t('y','Vv'))),
                                     mul('g',add(mul('x','H'),mul('y','J')))))
 
+    def polar():
+        D,L,R,B = map(op, ('D','L','R','B'))
+        inputs = repeated('X Y Z K',universe)
+        inputs += [('D',arity('X','Y','Z')), ('L',arity(*'KKXXX')), ('R',arity(*'KKYYY')),
+                   ('B',arity(*'KKZZZ')), ('add',arity(*'ZZZ'))]
+        i,j,x,y,h,k,z,u = 'ijxyhkzu'
+        inputs += [
+            ('left',law('ijxyh','KKXXY',D(L(i,j,x,y),h),B(i,j,D(x,h),D(y,h)),'Z')),
+            ('right',law('ijxhk','KKXYY',D(x,R(i,j,h,k)),B(i,j,D(x,h),D(x,k)),'Z')),
+            ('distribute',law('ijxyzu','KKZZZZ',add(B(i,j,x,y),B(i,j,z,u)),
+                              B(i,j,add(x,z),add(y,u)),'Z'))]
+        inputs += repeated('a b','K') + repeated('p q r','X') + repeated('v w u','Y')
+        a,b,p,q,r,v,w = 'abpqrvw'
+        return telescope(inputs,eq('Z',add(D(L(a,b,p,q),u),D(r,R(a,b,v,w))),
+                                   B(a,b,add(D(p,u),D(r,v)),add(D(q,u),D(r,w)))))
+
     controls = [
+        ('mixture_polar', polar, 'D(r,R(a,b,v,w))', 'D(r,R(a,b,w,v))'),
         ('mixture_minor_cone', minor_cone, 'right:lt(norm(Vv),mul(g,J))', 'right:lt(norm(Vv),mul(g,H))'),
         ('mixture_contrast', contrast, 'hi:le(sq(b),h)', 'hi:le(sq(a),h)'),
         ('mixture_budget', budget, 'strictBound:lt(e,mul(g,m))', 'strictBound:le(e,mul(g,m))'),

@@ -1,7 +1,8 @@
 """A continuous packing obstruction for two probability vectors on seven sites.
 
-Coordinates are 4N p(1-p), in [0,N]. All boxes are closed, including the
-common face of the two children. A budget is in units of 4N p. No point
+Coordinates are 4N p(1-p), in [0,N]. The rescaled bound uses p/H in
+place of p, where H bounds every four-site sum. All boxes are closed,
+including the common face of the children. A budget is in units of 4N p. No point
 is rounded onto a grid. Only consequences of strict separation are rounded
 outwards. An inconclusive terminal box invalidates the certificate.
 """
@@ -21,9 +22,9 @@ def _mass(x, n):
     return 2*n-root-int(root*root < v)
 
 
-def _budget(lo, hi, n, row):
+def _budget(lo, hi, n, row, cap=None):
     costs = [_mass(lo[i], n) for i in row]
-    free = 4*n-sum(costs)
+    free = (4*n if cap is None else cap)-sum(costs)
     if free < 0:
         return False
     for i, paid in zip(row, costs, strict=True):
@@ -36,11 +37,11 @@ def _budget(lo, hi, n, row):
     return True
 
 
-def _tighten(lo, hi, n, distance2, floor):
+def _tighten(lo, hi, n, distance2, floor, cap):
     """Return a coordinate to bisect, or None for a proved contradiction."""
     while True:
         old = lo[:], hi[:]
-        if not all(_budget(lo, hi, n, row) for row in (range(7), range(7, 14))):
+        if not all(_budget(lo, hi, n, row, cap) for row in (range(7), range(7, 14))):
             return None
         width, pick = -1, None
         for i, j in PAIRS:
@@ -81,7 +82,7 @@ def _tighten(lo, hi, n, distance2, floor):
             return pick
 
 
-def cover(n=1200, distance2=None, *, floor=0):
+def cover(n=1200, distance2=None, *, floor=0, cap=None):
     """Number of initial boxes and total visited nodes for a closed cover."""
     if type(n) is not int or n <= 0 or n % 6:
         raise ValueError('positive integer scale divisible by six required')
@@ -89,6 +90,8 @@ def cover(n=1200, distance2=None, *, floor=0):
         distance2 = (n//2)**2
     if type(floor) is not int or not 0 <= floor <= n:
         raise ValueError('bad coordinate floor')
+    if cap is not None and (type(cap) is not int or cap < 4*n):
+        raise ValueError('invalid rescaled mass budget')
     step = n//3
     if type(distance2) is not int or distance2 < 2*step**2:
         raise ValueError('unverified single occupancy')
@@ -102,7 +105,7 @@ def cover(n=1200, distance2=None, *, floor=0):
         while stack:
             lo, hi = stack.pop()
             nodes += 1
-            k = _tighten(lo, hi, n, distance2, floor)
+            k = _tighten(lo, hi, n, distance2, floor, cap)
             if k is not None:
                 mid = (lo[k]+hi[k])//2
                 left, right = hi[:], lo[:]
@@ -132,17 +135,80 @@ def with_floor(rank):
     return cover(n, radius.numerator**2, floor=n//12)
 
 
+def nested_rank():
+    """Certify the joint cost of two nested response restrictions.
+
+    Sort the five bright masses h_i increasingly. For i<j put
+    u_ij=2h_i/(h_i+h_j) in [0,1], u_ji=2-u_ij. The upper triangle
+    increases under interval inclusion reversed. Cutting all ten
+    entries at the same height gives a convex decomposition into
+    order-preserving 0/1 arrays. The row cost
+      A_i = 10 sum u_ij² - (sum u_ij)² = 40 F_i(0)
+    is convex by Cauchy on the four neighbours. The two nested trace
+    bounds (k=2 and k=3) with weights 2/5 and 3/5 cost
+      (7 A_1 + 7 A_2 + 3 A_3) / 1600
+    before the shared factors from the two dark sites.
+    """
+    pairs = tuple(combinations(range(5), 2))
+    count = peak = 0
+    for bits in product(range(2), repeat=len(pairs)):
+        u = dict(zip(pairs, bits, strict=True))
+        # It suffices to test the covering relations of the interval order.
+        if any(j-i >= 2 and v > min(u[i+1,j], u[i,j-1]) for (i,j), v in u.items()):
+            continue
+        count += 1
+        u.update({(j,i): 2-u[i,j] for i,j in pairs})
+        def row(i):
+            vals = [u[i,j] for j in range(5) if i != j]
+            return 10*sum(x*x for x in vals)-sum(vals)**2
+        peak = max(peak, 7*(row(0)+row(1))+3*row(2))
+    if count != 42:
+        raise ArithmeticError('incomplete order cover')
+    bound = Q(peak,1600)
+    # sigma = xy/(x+y)^2 <= 1/4. The xy row costs <= 5 sigma^2,
+    # carrying weight 7/20, while the other rows cost <= (1-2 sigma) B.
+    if Q(7,16) > 2*bound:
+        raise ArithmeticError('unabsorbed dark row')
+    return bound
+
+
+def rescaled(rank):
+    """Use a four-site budget instead of the total in the scalar bound.
+
+    A gain above 9/625 forces every pair sum above m=2/75. Each
+    triple then exceeds 3m/2, so every quartet has mass at most
+    H=1-3m/2. The centred contrast lemma requires only that the
+    chosen pair and any two spectators have combined mass <= H.
+    Scaling each axis by 1/H raises the packing budget by the same
+    factor. The gain scales linearly.
+    """
+    threshold, m = Q(9,625), Q(2,75)
+    if type(rank) is not Q or rank <= 0 or rank*m**2 > threshold**2:
+        raise ArithmeticError('unjustified rescaled floor')
+    h = 1-3*m/2
+    n = 1200
+    cap, radius = 4*n/h, 32*n*threshold/h
+    floor = 4*n*(m/h)*(1-m/h)
+    if cap.denominator != 1 or radius.denominator != 1:
+        raise ArithmeticError('inexact rescaled parameters')
+    return cover(n, radius.numerator**2, floor=floor.numerator//floor.denominator,
+                 cap=cap.numerator)
+
+
 def verify(rank=None):
     """Certified upper bound on squared RMS gain, including both factors."""
     triple_warp.verify()
     cover()
     if rank is not None:
         with_floor(rank)
-        return Q(3,200)**2
+        rescaled(nested_rank())
+        return Q(9,625)**2
     # 64 gamma² <= (distance/(4N))² <= 1/64.
     return Q(1, 4096)
 
 
 if __name__ == '__main__':
     print('Occupancies and boxes:', cover())
-    print('Upper bound on squared gain:', verify())
+    print('Basic upper bound on squared gain:', verify())
+    print('Nested rank coefficient:', nested_rank())
+    print('Rescaled occupancies and boxes:', rescaled(nested_rank()))

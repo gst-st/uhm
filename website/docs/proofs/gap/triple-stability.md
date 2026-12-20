@@ -340,7 +340,7 @@ There are $923$ primitive centres per facet, hence $7\cdot6\cdot923^2=35\,781\,0
 Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
 
 $$
-\gamma_{\rm loc}\le\Gamma_2\le 3/200=0.015.
+\gamma_{\rm loc}\le\Gamma_2\le 9/625=0.0144.
 $$
 
 **A shared test direction on every pair of simplices.** Split the first coordinate into bins at $0.093,0.220$ and the second at $0.143$. Two of the seven labelled points must occupy the same one of the six cells. Call their sites $u,v$. For each shot use $a,b$ for their masses, $t=(a+b)/2$, $S=1-a-b$. On the ten edges of the five remaining sites solve the following equations simultaneously for both shots, with $x_{ij}=x_{ji}$.
@@ -413,6 +413,45 @@ For both radii split the square into nine equal squares. Two points in one squar
 
 If the orthogonal separation cannot exceed $Y\le D$, a distance above $D$ requires a gap above $\lfloor\sqrt{D^2-Y^2}\rfloor$ on this axis. When one ordering cannot achieve it, enforce the other. Split any unresolved box, keeping both halves. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_packing.py) visits $492$ and $4180$ boxes. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TriplePackingReplay.lean) changes the order of the tests and visits $494$ and $4234$. Both exhaust the continuous boxes with outward rounding. [The field proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) takes the sparse witness, scalar certificate and packing implications as premises. The finite replays run outside the proof kernel. The rank argument is analytic.
 
+### Combining two subspace bounds {#nested-rank}
+
+**Two nested subspaces.** Let $s=x+y$ be the sum of the two smallest populations in one shot. For any second shot,
+
+$$
+\gamma^2\le\frac9{32}s^2.
+$$
+
+Start with positive populations. The trace inequality derived below for intermediate populations holds for any $s>0$. Sort the other five masses in increasing order. Retain the first two difference rows, then the first three. The first restriction leaves at least one direction, the second at least two. Both subspaces constrain the same $\gamma^2$.
+
+Set $\sigma=xy/s^2=\alpha(1-\alpha)\le1/4$. With $w_i,F_i,K_i$ as in the trace bound,
+
+$$
+(1+w_i)^2(1-2\sigma-K_i)=(1-4\sigma)(2w_i+1+2\sigma)\ge0 .
+$$
+
+Each $F_i$ decreases. In the last row for the pair $x,y$ each of the five entries is at most $xy/s=s\sigma$. Thus for $k=2,3$,
+
+$$
+\frac{\gamma^2}{s^2}\le (1-2\sigma)B_k+\frac{5\sigma^2}{2(k-1)},
+\qquad B_k=\frac{\sum_{i=1}^k F_i(0)}{4(k-1)}.
+$$
+
+Both $B_k$ are convex in the ten coordinates $u_{ij}=2w_i/(w_i+w_j)$, $i<j$. The reverse coordinate is $2-u_{ij}$ and Cauchy on four neighbours makes the quadratic form in $F_i$ nonnegative. These coordinates lie in $[0,1]$ and satisfy $u_{ij}\le u_{ab}$ whenever $i\le a<b\le j$. Cut all ten at a common threshold $r\in[0,1]$. Averaging the arrays $\mathbf 1_{\{u_{ij}\ge r\}}$ in $r$ recovers the point. It suffices to check order-preserving binary arrays. Of $1024$ possibilities, $42$ qualify. The maximum of $(2B_2+3B_3)/5$ on them is $9/32$. Hence
+
+$$
+\gamma^2/s^2\le (1-2\sigma)\frac9{32}+\frac74\sigma^2\le\frac9{32}.
+$$
+
+At a boundary take limits after clearing $s$.
+
+**Four-site budget.** If $\gamma>9/625$, every pair in either shot carries more than $2/75$ of the mass. Adding three pair bounds shows that every triple carries more than $1/25$. The remaining four sites have less than $H=24/25$.
+
+Rescale both rows by setting $p'=p/H$ and $q'=q/H$. The response is homogeneous of degree one, giving gain $\gamma/H$. Each row now sums to $25/24$. The geometric bound only requires positivity and $i+j\le S=1-a-b$ for any two spectator sites. The quartet bound guarantees this. For any pair its rescaled mass $z$ lies between $1/36$ and $1-1/36$. The upper limit follows by adding a disjoint pair.
+
+For $N=1200$ the packing budget on each axis is now $4N/H=5000$. Any two coordinates on one axis sum to at least $4Nz(1-z)\ge129$. The required distances strictly exceed $32N(9/625)/H=576$. This is impossible in all $36$ occupancy patterns. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_packing.py) closes $8934$ boxes and [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TriplePackingReplay.lean) visits $8942$ in a different order. Both programs independently enumerate the binary arrays and check the rational constants. The dimension count, trace bounds and passage from binary arrays to arbitrary populations are analytic.
+
+[Lean derives the scalar bounds](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleNested.lean), including monotonicity, convexity, both row contributions and the floor on coordinate sums. [The connection to the original operator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) proves homogeneity and the final bound given the packing and sparse witness premises. Within a search cell, for each pair we can take $H$ to be the largest combined mass of those two sites and any two spectators over all vertices of both shots. Affinity extends this budget to the interior.
+
 ### A six-site perturbation that follows the chord {#six-site}
 
 Omit site $o$ and divide the other six into three pairs. Choosing one member from each gives eight triples, the vertices of a cube. Give adjacent vertices opposite signs $v_B=\pm1$ and put zero elsewhere. For endpoints $p,q$ write $P_B=m_B(p)$ and $Q_B=m_B(q)$. The trial is
@@ -448,11 +487,72 @@ Thus $\gamma^2\le e^2/8$. For $h'=0$ both shots concentrate at the omitted site 
 
 For the parabolic examples below with $a=28,34,52$, extend the line to both boundary facets. Independently mix $1/400$ of any distribution on the respective support into each endpoint. The exact vertex tests give $\gamma<0.000484$ throughout all three families. At $a=322$ no matching passes even at the central chord. This last failure distinguishes an inconclusive test from a proof of a better design.
 
-**Geometric obstructions.** Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).
+### Why vertex gains are insufficient {#blind-midpoint}
+
+**Every strictly positive two-shot design is the midpoint of two strictly positive designs with zero gain.** This includes the strict local maximum.
+
+Call a pair of sites heavy in a row if it carries at least half the mass. Two heavy pairs must meet because the other sites have positive mass. We can select two disjoint pairs that are light in both rows. Number sites from zero. In the cycle $01,23,16,02,36$ consecutive pairs are disjoint. The pair $45$ is disjoint from all five. Colour a pair by the first row in which it is heavy, using a third colour if it is light in both. If no two disjoint light pairs existed, the colour of $45$ would be forbidden throughout the cycle. An odd cycle cannot be coloured with the remaining two colours.
+
+In each row $p$ let $A,B$ be the masses of the selected pairs and $R=1-A-B>0$. Take $t>0$ no greater than any of the four populations. Construct two rows $u,v$ site by site for each $i$.
+
+$$
+(u_i,v_i)=
+\begin{cases}
+(t,2p_i-t) & i\in I,\\
+(2p_i-t,t) & i\in J,\\
+\big(p_i(1-2B)/R,\ p_i(1-2A)/R\big) & i\notin I\cup J.
+\end{cases}
+$$
+
+Here $I,J$ are the first and second site pairs. Both rows are strictly positive, normalized and satisfy $u+v=2p$. The first design ties the populations on $I$ in both shots, the second ties them on $J$. The contrast bound gives zero in both cases. Lean verifies [pair selection](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleDisjoint.lean) and [the midpoint construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMidpoint.lean). Only the step from ties to zero gain uses the premises of the contrast bound.
+
+Even exact gain values at the ends of a segment can both be zero while the best design lies inside. Excluding a region requires control of how the directions change together.
+
+### Coupling weak response modes {#coupled-modes}
+
+Let vertex $i$ supply two chord endpoints $p_i,q_i$ and vectors $v_i,w_i$ with zero pair sums. Mix all four objects with the same coefficients $\lambda_i$. The direction can now track the geometry. For each pair of vertices define
+
+$$
+\begin{aligned}
+X_{ij}&=D_{p_i}v_j+D_{p_j}v_i,& Y_{ij}&=D_{q_i}w_j+D_{q_j}w_i,\\
+U_{ij}&=D_{p_i}w_j+D_{p_j}w_i,& V_{ij}&=D_{q_i}v_j+D_{q_j}v_i.
+\end{aligned}
+$$
+
+Write $L_h(z)=2\langle h,z\rangle-\|h\|^2$. It suffices to find a common $h$ satisfying the following conditions for every $i\le j$ and every actual setting $r$ on any chord in the family.
+
+$$
+\langle h,U_{ij}\rangle,\langle h,V_{ij}\rangle\ge0,\qquad
+\|A(r)(X_{ij}-Y_{ij})\|^2 < \tau^2 L_h(X_{ij}+Y_{ij}).
+$$
+
+Indeed $\sum_{ij}\lambda_i\lambda_j X_{ij}=2D_pv$, and likewise for the other three expressions. At fixed $r$ the squared norm is convex and the right side affine. Average and apply the single-residual criterion to the doubled vectors. This proves $\gamma<\tau$ for any two settings on any such chord. Terms with $i\ne j$ capture the interaction between modes. [The Lean theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCoupled.lean) carries out both interpolations and the passage to the original energy. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) checks the bilinear polarization identity.
+
+[The search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_coupled.py) uses all $14+14$ coordinates of the two kernels. In each of the four parabolic families $a=28,34,52,322$, independently mix up to $1/125$ of any distribution on the respective facet into each endpoint. All four families satisfy $\gamma<499/10^6$. Each certificate checks $36$ vertices and $666$ symmetric conditions. Its pairs of directions span a space of dimension $28$. This dimension concerns the span across the family and makes no claim about the multiplicity of the smallest singular value.
+
+**All quadratic chords through the linear preparation.** On sites $i=1,\ldots,7$ consider nonnegative populations proportional to the values of a polynomial of degree at most two. These form a polygon in the simplex. At each vertex at least two populations vanish, so the roots must be neighbours or the two extreme sites. Each of the seven possibilities gives a vertex after choosing the sign.
+
+Draw lines through $q_i=i/28$ and every vertex, extending to the opposite edges. This gives $14$ boundary points and $7$ sectors up to reversal. Both edges are fixed within a sector. Central projection between the edges is continuous and one-to-one, so the image of an interval lies between the images of its ends. For exclusion we let the endpoints move independently within these intervals. On splitting, we project the midpoint of the first interval afresh.
+
+For any two settings sharing a chord through $q$ we obtain $\gamma<0.00045$. [The independent Lean program](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleCoupledReplay.lean) reconstructed the sectors and checked $425$ nodes, $216$ leaves and $10\,804$ interval bounds. The certificate arithmetic runs outside the proof kernel. The vertex classification and central projection argument are analytic. Chords missing $q$ require a separate check. Even moving both settings by up to $10^{-5}$ each in max norm in the full simplex gives $\gamma<0.00049$ by continuity.
+
+### Further geometric obstructions {#other-obstructions}
+
+Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).
 
 For the line obstruction let $V$ be the kernel of pair incidence and $D_p$ the diagonal of triple masses. With positive populations, $\ker A(p)=D_pV\subset\ker N$. The determinant of $[D_pV,D_qV]$ in fixed bases has degree $14$ in each row and changes sign under a site transposition. Indeed, this permutation swaps ten pairs of triples and one pair of sites, and the two basis changes on $V$ cancel. An invertible mixing of the two preparations multiplies the determinant by the fourteenth power of the mixing determinant. Choose the first mixed row constant on the six sites. Alternation then requires a Vandermonde factor of degree $15$ in the second row. This forces zero. Continuity covers vanishing populations.
 
 Exchanging the two rows identifies each relative rank permutation with its inverse. Two numerical searches over the $2636$ resulting order regions found no better point. Each search samples a region and cannot exclude the rest of it.
+
+A further [full-spectrum search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py) starts one path in each of the $2636$ order chambers. For singular values $s_i$ of the equal-exposure operator and $m>0$ we have
+
+$$
+\left(\sum_{i=1}^{28}s_i^{-2m}\right)^{-1/(2m)}
+\le\gamma\le
+28^{1/(2m)}\left(\sum_{i=1}^{28}s_i^{-2m}\right)^{-1/(2m)} .
+$$
+
+Use the limit at a zero singular value. Compare the sum with its largest term and with that term times the number of summands. Increasing $m$ concentrates weight on the weak modes while preserving equal weights on each tied subspace. The numerical proposal smooths the objective near zero. Candidates are compared on the original operator. The search found no improvement and does not exclude any whole chamber.
 
 **How quickly does information return?** Hold a positive $q$ with distinct entries fixed. Normalize $p_i\propto1+\varepsilon q_i^d$ to unit mass. The same departure from a uniform input has very different effects depending on its direction.
 

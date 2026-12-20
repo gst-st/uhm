@@ -244,15 +244,15 @@ def Frame (p : Fin 7 → F) (u v : Fin 7) (x : Fin 10 → F) (z : Fin 35 → F) 
 
 private theorem frame_scaled (base : F → F → F → F) {scale limit : F}
     {p : Fin 7 → F} {u v : Fin 7} {x : Fin 10 → F} {z : Fin 35 → F}
-    (m : 0 < scale) (ok : Prepared p)
+    (m : 0 < scale) (ok : ∀ i, 0 < p i)
     (check : ∀ t i j, t+t = p u+p v → 0 < i → 0 < j → i+j ≤ 1-p u-p v →
       scale * B (p u) (p v) t (1-p u-p v) i j base ≤ limit)
     (w : Frame p u v x z) :
     scale * sqNorm (response p z) ≤ limit*sqNorm x := by
   obtain ⟨t,L,ht,mid,valid,hz,rows⟩ := w
   have pos (e) : 0 < L.s e := pos_sum (valid e).1 (valid e).2.1
-  have upper := shot base mid (1-p u-p v) hz (fun e => nz (pos_sum (ok.1 u) (pos e)))
-    (fun e => nz (pos_sum (ok.1 v) (pos e))) (fun e => nz (pos_sum ht (pos e))) rows
+  have upper := shot base mid (1-p u-p v) hz (fun e => nz (pos_sum (ok u) (pos e)))
+    (fun e => nz (pos_sum (ok v) (pos e))) (fun e => nz (pos_sum ht (pos e))) rows
   refine Std.IsPreorder.le_trans _ _ _ (scale_ineq m upper) ?_
   unfold sqNorm
   rw [← sum_mul, ← sum_mul]
@@ -274,7 +274,7 @@ private theorem frame_bound {n : Nat} {bin : F → Fin n} {limit : F}
     16000000 * sqNorm (response p z) ≤ (limit*limit)*sqNorm x := by
   have m : (0 : F) < 16000000 := by
     rw [← natCast_eq_ofNat 16000000]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
-  exact frame_scaled center m ok (fun t i j => check _ _ _ _ _ same (ok.1 u) (ok.1 v)) w
+  exact frame_scaled center m ok.1 (fun t i j => check _ _ _ _ _ same (ok.1 u) (ok.1 v)) w
 
 /-- Common solution of the homogeneous linear system. All inequalities
 in the result are derived independently of the witness selection. -/
@@ -455,9 +455,9 @@ private theorem contrast_any (base : F → F → F → F) (φ : F → F) (check 
 omit [DecidableLE F] in
 /-- Any pair of site labels yields an upper bound on the RMS gain.
 There is no finite grid and no sorting of the seven sites. -/
-theorem mapped_bound (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F} {g : F}
+theorem mapped_positive (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F} {g : F}
     (u v : Fin 7) (ne : u ≠ v) (check : EdgeBound base φ)
-    (ok : ∀ k, Prepared (d k)) (w : Witnesses d) (gain : Gain d (2*g)) :
+    (ok : ∀ k i, 0 < d k i) (w : Witnesses d) (gain : Gain d (2*g)) :
     64*g ≤ square (φ (d 0 v)-φ (d 0 u)) + square (φ (d 1 v)-φ (d 1 u)) := by
   obtain ⟨x,z,⟨e,hx⟩,node,norm,frames⟩ := w u v ne
   have pos : 0 < sqNorm x := Std.lt_iff_le_and_not_ge.mpr
@@ -466,7 +466,7 @@ theorem mapped_bound (base : F → F → F → F) (φ : F → F) {d : Fin 2 → 
     rw [← natCast_eq_ofNat 16]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
   have bound (k : Fin 2) : 16*sqNorm (response (d k) z) ≤ square (φ (d k v)-φ (d k u))*sqNorm x :=
     frame_scaled base m (ok k) (fun t i j => contrast_any base φ check _ _ _
-      i j ((ok k).1 u) ((ok k).1 v)) (frames k)
+      i j ((ok k) u) ((ok k) v)) (frames k)
   have upper := OrderedAdd.add_le_add (bound 0) (bound 1)
   have two : energy d z = sqNorm (response (d 0) z) + sqNorm (response (d 1) z) := by
     have emp (f : Fin 0 → F) : total f = 0 := rfl
@@ -480,6 +480,13 @@ theorem mapped_bound (base : F → F → F → F) (φ : F → F) {d : Fin 2 → 
         show (4 : F) = 2 * 2 from ofNat_mul 2 2]
     ac_rfl, mul_comm (_ + _) (sqNorm x)] at raw
   exact cancel_pos pos raw
+
+omit [DecidableLE F] in
+theorem mapped_bound (base : F → F → F → F) (φ : F → F) {d : Fin 2 → Fin 7 → F} {g : F}
+    (u v : Fin 7) (ne : u ≠ v) (check : EdgeBound base φ)
+    (ok : ∀ k, Prepared (d k)) (w : Witnesses d) (gain : Gain d (2*g)) :
+    64*g ≤ square (φ (d 0 v)-φ (d 0 u)) + square (φ (d 1 v)-φ (d 1 u)) :=
+  mapped_positive base φ u v ne check (fun k => (ok k).1) w gain
 
 omit [DecidableLE F] in
 theorem contrast_bound {d : Fin 2 → Fin 7 → F} {g : F}
@@ -532,6 +539,71 @@ theorem ranked_ceiling {d : Fin 2 → Fin 7 → F} {g : F}
   have via := scale_ineq pos (mapped_bound shifted warp u v ne check ok w gain)
   rw [← mul_assoc, ← ofNat_mul 625 64] at via
   exact Std.IsPreorder.le_trans _ _ _ via h
+
+omit [DecidableLE F] in
+/-- The measurement scale is linear even though every individual
+coefficient contains a denominator. No normalization at the new scale. -/
+theorem dilate {d : Fin 2 → Fin 7 → F} {g c : F} (hc : 0 < c)
+    (hd : ∀ k, Prepared (d k)) (gain : Gain d (2*g)) :
+    Gain (fun k i => c*d k i) (2*(c*c*g)) := by
+  intro z hz
+  have resp (k) : response (fun i => c*d k i) z = fun e => c*response (d k) z e := by
+    have div (b) : c*(z b / mass (fun i => c*d k i) b) = z b / mass (d k) b := by
+      have hm := mass_pos (hd k) b
+      have eq : mass (fun i => c*d k i) b = c * mass (d k) b := by
+        unfold mass
+        rw [left_distrib,left_distrib]
+      apply cancel (nz hm)
+      rw [eq,← mul_assoc,mul_comm _ c,div_out _ (nz (OrderedRing.mul_pos hc hm)),div_out _ (nz hm)]
+    have tab (e) : c * table (fun i => c*d k i) z e = table (d k) z e := by
+      unfold table
+      rw [← pair_scale]
+      simp only [div]
+    funext e
+    unfold response
+    rw [← tab]
+    dsimp only
+    ac_rfl
+  have eq : energy (fun k i => c*d k i) z = (c*c)*energy d z := by
+    unfold energy
+    simp only [resp,sqNorm_scale,sum_mul]
+  rw [eq,show 2*(c*c*g)*sqNorm z = (c*c)*(2*g*sqNorm z) by ac_rfl]
+  exact scale_ineq (OrderedRing.mul_pos hc hc) (gain z hz)
+
+/-- Invoke the packing bound at the scale of the largest quartet.
+The size, rank and layout premises are needed only above the target.
+A row of the dilated design can have total mass greater than one. -/
+theorem quartet_ceiling {d : Fin 2 → Fin 7 → F} {g c : F}
+    (hc : 0 < c) (factor : 24*c = 25)
+    (ok : ∀ k, Prepared (d k)) (gain : Gain d (2*g))
+    (check : EdgeBound (shifted (F := F)) warp)
+    (layout : 81 < 390625*g → Witnesses (fun k i => c*d k i))
+    (pack : 81 < 390625*g → ∃ u v, u ≠ v ∧
+      625*(square (warp (c*d 0 v)-warp (c*d 0 u)) +
+           square (warp (c*d 1 v)-warp (c*d 1 u))) ≤ 9) :
+    390625*g ≤ 81 := by
+  by_cases same : 390625*g ≤ 81
+  · exact same
+  have high := Std.lt_iff_le_and_not_ge.mpr
+    ⟨(Std.IsLinearPreorder.le_total _ _).resolve_left same,same⟩
+  obtain ⟨u,v,ne,h⟩ := pack high
+  have pos : (0 : F) < 625 := by
+    rw [← natCast_eq_ofNat 625]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  have via := scale_ineq pos (mapped_positive shifted warp u v ne check
+    (fun k i => OrderedRing.mul_pos hc ((ok k).1 i)) (layout high) (dilate hc ok gain))
+  rw [← mul_assoc, ← ofNat_mul 625 64] at via
+  have p : (0 : F) < 576 := by
+    rw [← natCast_eq_ofNat 576]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  have r := scale_ineq p (Std.IsPreorder.le_trans _ _ _ via h)
+  have eq : 576*(40000*(c*c*g)) = 64*(390625*g) := by
+    calc
+      _ = (24*c)*(24*c)*40000*g := by rw [ofNat_mul 24 24]; ac_rfl
+      _ = _ := by rw [factor,← ofNat_mul 25 25,← ofNat_mul 625 40000,
+                       ← mul_assoc,← ofNat_mul 64 390625]
+  rw [eq,← ofNat_mul 576 9,ofNat_mul 64 81] at r
+  have m : (0 : F) < 64 := by
+    rw [← natCast_eq_ofNat 64]; exact OrderedRing.pos_natCast_of_pos _ (by decide)
+  exact cancel_pos m r
 
 omit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F]
     [OrderedRing F] [DecidableEq F] [DecidableLE F] in

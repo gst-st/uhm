@@ -236,3 +236,25 @@ proof = subst(norm(plus(t(x,U),t(y,Vv))),add(mul(x,mul(g,H)),mul(y,mul(g,J))),
         triangle(t(x,U),t(y,Vv),@builtin_refl(t(x,U))),
         combine(norm(t(x,U)),norm(t(y,Vv)),mul(x,mul(g,H)),mul(y,mul(g,J)),
             scale(x,U,mul(g,H),px,left),scale(y,Vv,mul(g,J),py,right))));
+
+// Coupled modes. Interpolate the entire first mode (p,v) with (q,w)
+// while holding (r,u) fixed. Reversing the roles gives the second
+// interpolation, then use the diagonal. No positivity is needed here.
+public theorem mixture_polar(
+    X:Type,Y:Type,Z:Type,K:Type,
+    D:fn(X,Y)->Z,L:fn(K,K,X,X)->X,R:fn(K,K,Y,Y)->Y,
+    B:fn(K,K,Z,Z)->Z,add:fn(Z,Z)->Z,
+    left:fn<i:meta K,j:meta K,x:meta X,y:meta X,h:meta Y>(Path<K>(i,i))->
+        Path<Z>(D(L(i,j,x,y),h),B(i,j,D(x,h),D(y,h))),
+    right:fn<i:meta K,j:meta K,x:meta X,h:meta Y,k:meta Y>(Path<K>(i,i))->
+        Path<Z>(D(x,R(i,j,h,k)),B(i,j,D(x,h),D(x,k))),
+    distribute:fn<i:meta K,j:meta K,x:meta Z,y:meta Z,z:meta Z,u:meta Z>(Path<K>(i,i))->
+        Path<Z>(add(B(i,j,x,y),B(i,j,z,u)),B(i,j,add(x,z),add(y,u))),
+    a:K,b:K,p:X,q:X,r:X,v:Y,w:Y,u:Y):
+    add(D(L(a,b,p,q),u),D(r,R(a,b,v,w)))==
+    B(a,b,add(D(p,u),D(r,v)),add(D(q,u),D(r,w)))
+proof by
+    rewrite(left(a,b,p,q,u,@builtin_refl(a)));
+    rewrite(right(a,b,r,v,w,@builtin_refl(a)));
+    rewrite(distribute(a,b,D(p,u),D(q,u),D(r,v),D(r,w),@builtin_refl(a)));
+    reflexivity;

@@ -267,6 +267,70 @@ def _certify(pair):
     return counts
 
 
+def _ordered_gaps(raw):
+    # exp(asinh x) covers the positive half-line with polynomial tails.
+    # Large line-search steps therefore preserve nonzero populations.
+    return np.exp(np.arcsinh(raw.reshape(2,7)))
+
+
+def moment_objective(raw, order, power):
+    """Log inverse power mean of all 28 gains, up to a constant.
+
+    Positive gaps give a point in the requested ordering chamber.
+    A common weight on each tied singular subspace makes the gradient
+    invariant under rotations of its frame. This is a proposal only.
+    """
+    from scipy.special import logsumexp
+
+    require(type(power) is int and power > 0, 'expected positive integral power')
+    gaps = _ordered_gaps(raw)
+    increasing = np.cumsum(gaps,axis=1)
+    value = np.take_along_axis(increasing,order,axis=1)
+    gain,log_grad = design._gains_and_gradients(np.log(value))
+    # The design may be exactly singular even for distinct coordinates.
+    # A numerical floor only smooths exploration near that zero set.
+    squared = gain**2 + np.finfo(float).eps**2
+    z = -power*np.log(squared)
+    norm = logsumexp(z)
+    weights = np.exp(z-norm)*gain/squared
+    by_value = -(weights @ log_grad).reshape(2,7)/value
+    sorted_grad = np.take_along_axis(by_value, np.argsort(order,axis=1),axis=1)
+    gradient = gaps*np.cumsum(sorted_grad[:,::-1],axis=1)[:,::-1]
+    return norm/(2*power), gradient.ravel()/np.hypot(1.,raw)
+
+
+def moment_search(limit):
+    """One interior path per chamber modulo row exchange. No cell is pruned."""
+    from scipy.optimize import minimize
+
+    jobs = list(chambers())
+    require(1 <= limit <= len(jobs), 'invalid number of chambers')
+    best = None
+    for offset in range(0,limit,32):
+        block = jobs[offset:min(limit,offset+32)]
+        initial = starts(block)
+        for number,(rank,seed) in enumerate(zip(block,initial,strict=True),offset+1):
+            order = np.array((tuple(range(7)),rank))
+            gaps = np.diff(np.sort(seed,axis=1),prepend=0.)
+            x = np.sinh(np.log(gaps/gaps.mean(axis=1,keepdims=True))).ravel()
+            for power in (1,16,512,16384):
+                result = minimize(moment_objective,x,args=(order,power),method='BFGS',
+                                  jac=True,options=dict(maxiter=36,gtol=1e-8))
+                x = result.x
+                raw = np.take_along_axis(np.cumsum(_ordered_gaps(x),axis=1),order,axis=1)
+                pair = raw/raw.sum(axis=1,keepdims=True)
+                score = design.gain(*pair)
+                if best is None or score > best[0]:
+                    best = score,pair
+                if score > float(LOCAL_UPPER):
+                    challenger = _certify(pair)
+                    if challenger is not None:
+                        return dict(attempts=number,certified_improvement=challenger)
+    score,pair = best
+    return dict(attempts=limit,best_float=score,pair=pair.tolist(),
+                certified_improvement=_certify(pair))
+
+
 def explore(limit, *, pressure=False):
     """One constrained or cluster-seeking start per visited rank chamber."""
     jobs = list(chambers())
@@ -313,6 +377,8 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, default=32)
-    parser.add_argument('--pressure', action='store_true')
+    method = parser.add_mutually_exclusive_group()
+    method.add_argument('--pressure',action='store_true')
+    method.add_argument('--moments',action='store_true')
     args = parser.parse_args()
-    print(json.dumps(explore(args.limit, pressure=args.pressure)))
+    print(json.dumps(moment_search(args.limit) if args.moments else explore(args.limit, pressure=args.pressure)))

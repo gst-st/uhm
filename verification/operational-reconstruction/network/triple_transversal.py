@@ -33,7 +33,7 @@ def _counts(cell):
                               for row in side) for side in cell)
 
 
-def warped_cap(cell):
+def warped_cap(cell, *, local_budget=False):
     """Squared gain cap for two convex hulls, including their interiors.
 
     Bound each product Δ*S by its symmetrized quadratic Bernstein hull.
@@ -41,12 +41,21 @@ def warped_cap(cell):
     """
     scale, groups = _counts(cell)
 
-    def extent(group, u, v):
-        data = [(p[u]-p[v], scale-p[u]-p[v]) for p in group]
+    def extent(group, u, v, height):
+        data = [(p[u]-p[v], height-p[u]-p[v]) for p in group]
         return max(abs(x*t+y*s) for i, (x,s) in enumerate(data) for y,t in data[i:])
 
-    return Q(min(sum(extent(group, u, v)**2 for group in groups)
-                 for u,v in combinations(AXES, 2)), 256*scale**4)
+    def bound(u, v):
+        # The centred proof uses only these four sites at a time.
+        # Choose ONE budget for both shots and all vertices. A smaller
+        # local height must be paid for in the denominator as well.
+        height = scale
+        if local_budget:
+            spectators = [i for i in AXES if i not in (u,v)]
+            height = max(p[u]+p[v]+sum(sorted(p[i] for i in spectators)[-2:])
+                         for group in groups for p in group)
+        return Q(sum(extent(group,u,v,height)**2 for group in groups),height**2)
+    return min(bound(u,v) for u,v in combinations(AXES,2))/(256*scale**2)
 
 
 def _mass(row):

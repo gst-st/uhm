@@ -791,7 +791,7 @@ or a fixed cost per switch changes the design problem.
   stronger multiplier 17. The volume comparison uses analytic integration
   over two forest edges. The lower bounds exceed 0.40% on two endpoint
   facets or 0.57% on the product of input simplices, in flat coordinates.
-  The global search now starts at squared gain 9/40000. The
+  The global search starts at squared gain 81/390625. The
   [population-dependent centre](triple_warp.py) gives the transformed
   contrast x(1−x). [Packing](triple_packing.py) uses both mass budgets
   simultaneously, first alone and then with the two-smallest-masses
@@ -809,6 +809,31 @@ or a fixed cost per switch changes the design problem.
   propagates the norm bound through positive mixtures. [Exact tests](test_triple_packing.py)
   check all 105 supports, 5145 pure-site pairs and the three parabolic
   families. The fourth parabolic chord is a negative control.
+  The [nested trace argument](TripleNested.lean) combines two restrictions
+  of the same difference rows. The analytic trace and common-cut
+  decomposition reduce the bound to 42 ordered binary arrays. The
+  resulting two-site cost 9/32 forces a budget of 24/25 on any four
+  sites above the target. Dilation in TripleCollision and the third
+  continuous packing cover yield gain at most 9/625. Inside a cell
+  the code recomputes the quartet budget separately for each site pair.
+* [Every interior design](TripleMidpoint.lean) is the midpoint of two
+  strictly positive designs with different joint site collisions. The
+  [disjointness lemma](TripleDisjoint.lean) uses six edges. Passing from
+  ties to zero gain uses the sparse witness and contrast premises.
+  This obstructs interpolation of vertex gains even at a true maximizer.
+  [Coupled trials](triple_coupled.py) interpolate 28 kernel coordinates
+  in the same convex hull as the endpoints. [Lean](TripleCoupled.lean)
+  proves the symmetric mixed test by two convex extensions and a diagonal
+  restriction. Verum independently checks the polarization identity.
+  [Integer replay](checks/TripleCoupledReplay.lean) reconstructs four
+  facet products with admixture 1/125 (including parameter 322) at
+  target 499/10^6. The second stream covers all quadratic chords through
+  (1,...,7)/28 at target 450/10^6. Its polygon and central projection
+  arguments are analytic. The replay builds all seven sectors, bisects
+  the first end and recomputes the other projectively at every split.
+  The global question on the full product of simplices remains open.
+  The optional inverse-moment search follows all 28 singular gains in
+  each order chamber and only accepts improvements by integer comparison.
   The optional second-peak check reruns the local proof on a different
   doublet and uses a strict tube cover without local acceptance leaves.
   Its gain interval is disjoint from the leading peak's interval.
@@ -935,6 +960,8 @@ python3 -B triple_pair_local.py
 python3 -B triple_joint_ceiling.py
 python3 -B triple_packing.py
 python3 -B triple_transversal.py
+python3 -B triple_coupled.py --stream | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean
+python3 -B triple_coupled.py --fan | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean --fan
 lake env lean -DwarningAsError=true --run checks/TripleWarpReplay.lean
 lake env lean -DwarningAsError=true --run checks/TriplePackingReplay.lean
 python3 -B triple_chord.py --stream | lake env lean -DwarningAsError=true --run checks/TripleChordReplay.lean
@@ -947,6 +974,7 @@ python3 -B triple_pair_rounding.py
 lake env lean -DwarningAsError=true --run checks/TripleCountReplay.lean
 python3 -B triple_pair_explore.py --limit 2636
 python3 -B triple_pair_explore.py --limit 2636 --pressure
+python3 -B triple_pair_explore.py --limit 2636 --moments
 python3 -B triple_pair_challenge.py
 python3 -B triple_parabola.py
 python3 -B -m unittest discover -p 'test_triple*.py'

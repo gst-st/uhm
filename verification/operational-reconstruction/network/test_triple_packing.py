@@ -20,7 +20,10 @@ class JointPackingTests(TestCase):
     def test_packing_obstruction(self):
         self.assertEqual(pack.cover(), (36,492))
         self.assertEqual(pack.with_floor(free.RANK_SQ), (36,4180))
-        self.assertEqual(pack.verify(free.RANK_SQ), Q(9,40000))
+        self.assertEqual(pack.nested_rank(), Q(9,32))
+        self.assertEqual(pack.rescaled(pack.nested_rank()), (36,8934))
+        self.assertEqual(pack.verify(free.RANK_SQ), Q(9,625)**2)
+        self.assertLess(Q(9,625)**2, Q(9,40000))
         # Coarse intervals cannot certify this radius. Unresolved ≠ excluded.
         with self.assertRaisesRegex(ArithmeticError, 'unresolved'):
             pack.cover(48)
@@ -28,7 +31,42 @@ class JointPackingTests(TestCase):
             pack.cover(1200,1)
         with self.assertRaisesRegex(ArithmeticError,'floor'):
             pack.with_floor(Q(1))
-        self.assertEqual(free.refine(0)[2], Q(3,200))
+        with self.assertRaisesRegex(ArithmeticError,'floor'):
+            pack.rescaled(free.RANK_SQ)
+        with self.assertRaisesRegex(ValueError,'budget'):
+            pack.cover(cap=4799)
+        self.assertEqual(free.refine(0)[2], Q(9,625))
+
+    def test_nested_row_coefficients_and_four_site_budget(self):
+        # Evaluate the uncollapsed two-row coefficients, including ties,
+        # directly on the original masses, independently of the order cuts.
+        for counts in ((1,1,1,1,1,1,1), (0,2,3,3,4,5,6), (2,3,3,4,5,8,11),
+                       (1,6,7,8,8,13,24), (0,1,1,1,1,1,70)):
+            x,y,*h = probability(counts)
+            t = x+y
+            sigma = x*y/t**2
+            def cost(i,d):
+                a = [h[i]/(h[i]+v+d) for j,v in enumerate(h) if i != j]
+                return sum(v*v for v in a)-sum(a)**2/10
+            costs = []
+            for i,r in enumerate(h):
+                k = ((x*(r+2*y))**2+(y*(r+2*x))**2)/(t*(r+t))**2
+                self.assertLessEqual(k,1-2*sigma)
+                self.assertGreaterEqual(cost(i,0),cost(i,x))
+                self.assertGreaterEqual(cost(i,x),cost(i,y))
+                costs.append(k*(cost(i,x)+cost(i,y))/4)
+            residual = sum((x*y/(r+t)/t)**2 for r in h)
+            two = (sum(costs[:2])+residual)/2
+            three = (sum(costs[:3])+residual)/4
+            self.assertLessEqual((2*two+3*three)/5, Q(9,32))
+            if t > Q(2,75):
+                z = [v*Q(25,24) for v in probability(counts)]
+                self.assertTrue(all(sum(a)<1 for a in combinations(z,4)))
+                coords = [4800*v*(1-v) for v in z]
+                self.assertTrue(all(a+b >= 129 for a,b in combinations(coords,2)))
+                lo,hi = list(map(int,coords)),[1200]*7
+                self.assertTrue(pack._budget(lo,hi,1200,range(7),5000))
+                self.assertTrue(all(l <= v <= h for l,v,h in zip(lo,coords,hi)))
 
     def test_inverse_and_both_branches(self):
         n = 1200

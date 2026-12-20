@@ -17,6 +17,7 @@ import triple_ceiling as ceiling
 import triple_pair_ceiling as refined
 import triple_packing as packing
 import triple_transversal as transversal
+import triple_coupled as coupled
 import triple_pair_design as design
 from check_observed_noise import AXES, TRIPLES, require
 
@@ -417,7 +418,7 @@ def _covered(cell, regions):
                for region in regions)
 
 
-def _cell_ceiling(cell):
+def _cell_ceiling(cell, rank=RANK_SQ):
     """Bound squared gain before any spectral evaluation or subdivision.
 
     For each fixed label pair the mass and the absolute contrast are
@@ -433,7 +434,7 @@ def _cell_ceiling(cell):
                for vertices in (a, b) for i, j in combinations(AXES, 2))
     contrast = min(max(abs(v[i]-v[j]) for v in a)**2 + max(abs(v[i]-v[j]) for v in b)**2
                    for i, j in combinations(AXES, 2))
-    return min(RANK_SQ*mass**2, Q(contrast, 64))/scale**2
+    return min(rank*mass**2, Q(contrast, 64))/scale**2
 
 
 def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
@@ -441,6 +442,7 @@ def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
     unit = 10**15
     _check_projection(design._N, design._C)
     upper = _sqrt_up(packing.verify(RANK_SQ), unit)
+    rank = packing.nested_rank()
     todo = [(-upper, 0, (_simplex(True), _simplex(False)))]
     for iteration in iterations:
         if not todo or -todo[0][0] <= lower + tolerance:
@@ -448,12 +450,15 @@ def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
         cap, _, cell = heappop(todo)
         if _covered(cell, regions):
             continue
-        cap = max(cap, -_sqrt_up(min(_cell_ceiling(cell), transversal.warped_cap(cell)), unit))
+        ceiling = min(_cell_ceiling(cell, rank), transversal.warped_cap(cell, local_budget=True))
+        cap = max(cap, -_sqrt_up(ceiling, unit))
         if -cap <= lower:
             continue
         # One fixed matching must work for all corners before any cell
         # can be dropped. The direction changes with its two endpoints.
         if lower > 0 and transversal.certify(cell, lower) is not None:
+            continue
+        if lower > 0 and coupled.exclude(cell, lower):
             continue
         diameter, left, right = _split(cell)
         scale = 1 + int(1/diameter)
