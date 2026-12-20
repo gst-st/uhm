@@ -1,0 +1,30 @@
+// Compare two feedback executions with the same self-renewing second
+// input. The path constructor sees neither the order nor its proof.
+public theorem renewal_order(
+    X:Type,m:fn(X,X)->X,R:fn(X,X)->Type,
+    mono:fn<a:meta X,b:meta X,c:meta X>(R(a,b))->R(m(a,c),m(b,c)),
+    x:X,y:X,s:X,u:X,v:X,w:X,first:R(x,y),
+    run:fn<P:meta fn(X,X,X)->Type>(P(x,y,s),
+        fn<a:meta X,b:meta X,c:meta X>(P(a,b,c))->P(m(a,c),m(b,c),m(c,c)))->P(u,v,w)):R(u,v)
+proof = run(|a:X| |b:X| |c:X| R(a,b),first,
+    |a:X| |b:X| |c:X| |e:R(a,b)| mono(a,b,c,e));
+
+// Two tracks with a common renewable floor. Retention below and
+// invariance above determine a unique greatest survivor.
+public theorem renewal_survivor(
+    X:Type,E:fn(X,X)->Type,L:fn(X,X)->Type,
+    anti:fn<i:meta X,j:meta X>(E(i,j),E(j,i))->Path<X>(i,j),
+    x:X,a:X,b:X,sa:L(x,a),sb:L(x,b),
+    below:fn<i:meta X>(L(x,i))->E(i,a),
+    above:fn<i:meta X>(L(x,i))->E(i,b)):Path<X>(a,b)
+proof = anti(a,b,above(a,sa),below(b,sb));
+
+// Two different offspring ports cannot both open on one report if
+// every child inherits the same response function.
+public theorem renewal_fork(
+    X:Type,Y:Type,U:Type,read:fn(X)->Y,p:fn(Y)->U,
+    left:fn(U)->Type,right:fn(U)->Type,
+    x:X,y:X,a:left(p(read(x))),b:right(p(read(y))),
+    F:Type,conflict:fn<i:meta U>(left(i),right(i))->F,
+    tied:fn<P:meta fn(X,Y)->Type>(P(x,read(x)))->P(x,read(y))):F
+proof = conflict(p(read(y)),tied(|i:X| |z:Y| left(p(z)),a),b);

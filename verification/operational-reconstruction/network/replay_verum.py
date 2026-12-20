@@ -16,6 +16,7 @@ from inquiry_selection_law_contracts import (install as selection_law_contracts,
                                               check_controls as check_selection_law_controls)
 from law_selection_contracts import install as law_selection_contracts
 from source_selection_contracts import install as source_selection_contracts
+from renewal_feedback_contracts import install as renewal_feedback_contracts
 from triple_noise_contracts import (logical as noise_types, specs as noise_specs,
                                      check_counts as check_noise_counts)
 from triple_lift_contracts import install as lift_contracts, check_controls as check_lift
@@ -2628,6 +2629,8 @@ LAW_SELECTION_TYPES, LAW_SELECTION_SPECS = law_selection_contracts(
     app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 SOURCE_SELECTION_TYPES, SOURCE_SELECTION_SPECS = source_selection_contracts(
     app,arity,pi,arrow,quantify,telescope,UNIVERSE)
+RENEWAL_FEEDBACK_TYPES, RENEWAL_FEEDBACK_SPECS = renewal_feedback_contracts(
+    app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 TRIPLE_TYPES, TRIPLE_SPECS = triple_contracts(app,arity,pi,arrow,telescope,UNIVERSE)
 LIFT_TYPES, LIFT_SPECS = lift_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 INTERVAL_TYPES, INTERVAL_SPECS = interval_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
@@ -2642,6 +2645,7 @@ LOGICAL_TYPES = {
     **SELECTION_LAW_TYPES,
     **LAW_SELECTION_TYPES,
     **SOURCE_SELECTION_TYPES,
+    **RENEWAL_FEEDBACK_TYPES,
     **RETENTION_TYPES,
     **WAITING_TYPES,
     **FIRST_TYPES,
@@ -3304,6 +3308,7 @@ SPECS = [
     *SELECTION_LAW_SPECS,
     *LAW_SELECTION_SPECS,
     *SOURCE_SELECTION_SPECS,
+    *RENEWAL_FEEDBACK_SPECS,
     *TRIPLE_SPECS,
     *noise_specs(),
     *LIFT_SPECS,
@@ -3400,6 +3405,7 @@ def main():
              'native_grid_rounding':[],
              'law_selection_contracts_sha256':digest((ROOT/'law_selection_contracts.py').read_bytes()),
              'source_selection_contracts_sha256':digest((ROOT/'source_selection_contracts.py').read_bytes()),
+             'renewal_feedback_contracts_sha256':digest((ROOT/'renewal_feedback_contracts.py').read_bytes()),
              'triple_contracts_sha256':digest((ROOT/'triple_contracts.py').read_bytes()),
              'triple_mixture_contracts_sha256':digest((ROOT/'triple_mixture_contracts.py').read_bytes()),
              'declarations':[]}

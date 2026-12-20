@@ -87,6 +87,35 @@ Run the Lean, bridge and Verum audits below and
 Finite controls include every partition and every assignment of nonempty
 subsets of three resources on capped chains of sizes one through six.
 
+## Feedback, starting age and reproduction
+
+[ActicaRenewalFeedback](../ActicaRenewalFeedback.lean) feeds the response
+into the command input. The separate scale test feeds it into the signal
+input. For a recurrent loss within B steps the moving-frame response
+settles by B times one plus the initial positive lead, independent of
+which valid B was supplied. [ActicaLastLoss](../ActicaLastLoss.lean)
+characterizes scale consistency for any pointwise settled response.
+[ActicaRenewalModes](../ActicaRenewalModes.lean) derives settling from a
+finite deterministic context for tracking and accounts for transients.
+
+[ActicaRenewalLineage](../ActicaRenewalLineage.lean) counts a fixed bank
+of inherited reactions at two opposed contacts. Parallel contacts remove
+the advantage. A delayed raw readout can merge the two signals even
+when the law is identifiable after clock compensation.
+[ActicaRenewalAccess](../ActicaRenewalAccess.lean) executes actual production
+and uses a pulse port and a shared clock for calibration.
+[ActicaRenewalExamples](../ActicaRenewalExamples.lean) checks recurrent and
+isolated losses and the end-to-end population criterion. The action bridge
+audit includes all six modules and exports the constructive procedures.
+[RenewalFeedback.vr](RenewalFeedback.vr) checks the structural order,
+survivor and incompatible-contact arguments with three independent
+negative controls in [renewal_feedback_contracts.py](renewal_feedback_contracts.py).
+
+Run `python3 -B -m unittest test_renewal_feedback test_renewal_lineage`
+here. The finite checks cover 376 periodic profiles, 930 transient and
+periodic binary schedules and 1,176 calibration and contact comparisons.
+These counts describe finite controls, not the domain of the proofs.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

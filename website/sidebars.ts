@@ -43,6 +43,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/selective-symmetry',
         'core/foundations/law-selection',
         'core/foundations/source-selection',
+        'core/foundations/renewal-feedback',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

@@ -29,7 +29,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryPort', '+InquiryNucleation', '+InquiryRack', '+InquiryCircuit', '+InquiryMixing',
                 '+InquiryCofinal', '+InquiryEventBoundary', '+InquiryThreshold', '+InquiryCompression',
                 '+InquiryOccurrence', '+InquiryWaiting', '+InquiryWaitingTime', '+InquiryCarry', '+InquiryProvision', '+InquirySymmetry',
-                '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey',
+                '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance',
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -64,7 +64,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaShiftGroup', 'ActicaSelective', 'ActicaTransportLaw',
            'ActicaLawInterval', 'ActicaLawScale', 'ActicaLawDepth', 'ActicaLawPaths',
            'ActicaLawPhase', 'ActicaSourceFreedom', 'ActicaSourceInstrument', 'ActicaSourceBridge',
-           'ActicaSourceResponse', 'ActicaSourceCases', 'ActicaSourceExperiment', 'ActicaSourceSelection')
+           'ActicaSourceResponse', 'ActicaSourceCases', 'ActicaSourceExperiment', 'ActicaSourceSelection',
+           'ActicaRenewalFeedback', 'ActicaLastLoss', 'ActicaRenewalModes', 'ActicaRenewalLineage',
+           'ActicaRenewalAccess', 'ActicaRenewalExamples')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -144,5 +146,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ActicaContextTrial.Returns', 'UHM.ActicaContextTrial.Matched',
                        'UHM.LawSource.machine', 'UHM.LawSource.certificate',
                        'UHM.Source.build', 'UHM.SourceFreedom.certificate', 'UHM.SourceCases.machine',
-                       'UHM.SourceCases.certificate', 'UHM.Source.report', 'UHM.Source.floorAt'))
+                       'UHM.SourceCases.certificate', 'UHM.Source.report', 'UHM.Source.floorAt',
+                       'UHM.Source.Feedback.effective', 'UHM.Source.Feedback.result',
+                       'UHM.Source.Feedback.population', 'UHM.Source.Feedback.countOnBench',
+                       'UHM.Source.Feedback.onceModes'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

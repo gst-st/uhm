@@ -453,6 +453,7 @@
   ],
   "law_selection_contracts_sha256": "39a946aa08ffc699149fb3678d32c21de2f105e1053a3fd00554784568eda713",
   "source_selection_contracts_sha256": "e4020c69570604a1b0a387326125ec8fb7200222752ad142cae459490bc1b1d0",
+  "renewal_feedback_contracts_sha256": "260028d8230fd78e57f962cd3b2f471835d7421f0e2e3fb3fa6f7f03e8b0779d",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4315,6 +4316,33 @@
       "source_sha256": "0c511e16fc6e053875cadbc0294e42d54a48c3fd6ff646da978dcecccac8ba9e",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "77491c43466f39a7bf1b69dba50aeffc8d60f3b5b82a29f41bbc0c847a657275",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "renewal_order",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "a549d3cca400ff836fa5c78ba0ccf84b57c00e80f3d667e6b84439a75e736ec0",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "144f8ca5a6d0c1868ecd687dc95af3ab8485546e8aeb5380a45353f31ce17361",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "renewal_survivor",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "a549d3cca400ff836fa5c78ba0ccf84b57c00e80f3d667e6b84439a75e736ec0",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "8af18cd51368be42efbe81b6c984ff54595ea3a4e3f57c29a895bb16e61efbe9",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "renewal_fork",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "a549d3cca400ff836fa5c78ba0ccf84b57c00e80f3d667e6b84439a75e736ec0",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "b37ef28dfd0758f6836ee640d733692651da548a8fd74e11ba871d1b43abacfb",
       "mutation_rejected": "ill_typed_source"
     },
     {

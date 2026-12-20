@@ -105,6 +105,8 @@ $$
 
 [T] In a [realization of both signatures](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSourceCases.lean) the law, raw readings and executed stages are fixed. The limit is one. A single resource change at stage $d>0$ requires $d+1$ reports for maintenance and $\max(2,d)+1$ for both tasks. Two alternating resources defeat every finite controller of this class. Any finite constant record can be shared by a source that keeps going and one that demands a new resource too late for the chosen capacity.
 
+The [last loss theorem](./renewal-feedback#last-loss) asks how feedback can produce scale consistency and when seeing it helps a lineage reproduce.
+
 ## A test that can fail {#test}
 
 [P] Fix the ray, resource tests, admissible restarts, command preparation, scale and port before measuring outcomes. Check diagonal motion, retention, one slowdown and shifted blocks. Keep a different width and off-diagonal pairs for prediction. For a three-report device apply command two to stage zero. A report of one predicts a single-step limit. A report of two leaves every limit of two or more possible. Refine the sensor before claiming a unique law. A mismatch on a reserved pair rejects the joint model. No finite series establishes the universal premises.

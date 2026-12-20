@@ -32,7 +32,7 @@ theorem freeze (h : Candidate 0 m) (forward : Forward m)
   rw [s.diagonal,h.rate,h.stall forward lt] at a
   exact eq.trans a.symm
 
-private theorem count (n : Nat) (f : Nat → Nat) (range : ∀ i, f i < n)
+theorem noInjection (n : Nat) (f : Nat → Nat) (range : ∀ i, f i < n)
     (inj : ∀ i j, i ≤ n → j ≤ n → f i = f j → i = j) : False := by
   induction n generalizing f with
   | zero => exact Nat.not_lt_zero _ (range 0)
@@ -78,7 +78,7 @@ private theorem cap (h : Candidate 0 m) (forward : Forward m)
   by_cases e : f n = f (n+1)
   · exact e
   exfalso
-  apply count (n+1) (fun i => (f i).val) (fun i => (f i).isLt)
+  apply noInjection (n+1) (fun i => (f i).val) (fun i => (f i).isLt)
   have ordered (i j : Nat) (lt : i < j) (le : j ≤ n+1) (eq : f i = f j) : False := by
     have stop := freeze h forward ok lt eq
     exact e ((runTail ok stop n (by omega)).trans (runTail ok stop (n+1) (by omega)).symm)
