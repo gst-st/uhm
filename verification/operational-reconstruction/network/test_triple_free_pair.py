@@ -93,6 +93,20 @@ class FreePairTests(TestCase):
         with self.assertRaisesRegex(ValueError, 'invalid search'):
             rounding.flexible(0)
 
+    def test_independent_preparation_totals(self):
+        # The search ranks only proposals. The bordered test uses the
+        # rational populations and both exposures have weight 1/2.
+        pair = rounding.flexible(80*10**9, radius=4, offsets=range(-128,129))
+        self.assertEqual(tuple(map(sum,pair)), (75058095472,75058095376))
+        self.assertLess(max(map(sum,pair)), 97476184945)
+        system = free._scaled_system(pair)
+        low = Q(499436892314931930773449196,10**30)
+        self.assertGreater(low, Q(499436892314931930676187,10**27))
+        self.assertTrue(free._above(system,low))
+        self.assertFalse(free._above(system,low+Q(1,10**30)))
+        with self.assertRaisesRegex(ValueError, 'offset'):
+            rounding.flexible(6,offsets=(-6,))
+
     def test_rounding_is_not_a_grid_optimum(self):
         p, q = free.RECIPE
         self.assertEqual((sum(p), sum(q)), (10**11, 10**11))

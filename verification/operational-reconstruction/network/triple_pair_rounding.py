@@ -71,9 +71,10 @@ def _reduce(rows):
     return rows
 
 
-def _ellipsoid(rows, origin, radius_squared, scale):
+def _ellipsoid(rows, origin, radius_squared, scale, *, basis=None):
     """All shifts in the translated graph ellipsoid, with exact endpoints."""
-    basis = _reduce(rows.copy())
+    if basis is None:
+        basis = _reduce(rows.copy())
     d = len(basis)
     # Projection divided by scale must be unimodular: squared determinant 1.
     change = [[x//scale for x in row[:d]] for row in basis]
@@ -228,14 +229,14 @@ def propose(limit=16):
     return _rows(centre+shifts[winner], total)
 
 
-def flexible(maximum=10**11, radius=6, transverse=10**7):
-    """Search counts and their common denominator together.
+def flexible(maximum=10**11, radius=6, transverse=10**7, *, offsets=(0,)):
+    """Search both count vectors with totals N and N+k, k in offsets.
 
-    A thirteenth column contributes -N times the continuous root in
-    the SAME rounded metric as the counts. Compute it on integers to
-    avoid cancellation of two terms of order N. A final coordinate
-    bounds N. The ellipsoid only proposes candidates. No optimality
-    among all denominators is inferred from its finite extent.
+    A thirteenth row contributes -N times the continuous root. Each
+    offset translates only the second block by -k times its root.
+    Construct both in integer arithmetic so terms of order N cancel
+    exactly. The ranking uses the two actual denominators. It only
+    proposes a design for the original unweighted two-shot gain test.
     """
     maximum = index(maximum)
     require(maximum > 0 and index(radius) > 0 and transverse > 0, 'invalid search bounds')
@@ -247,14 +248,33 @@ def flexible(maximum=10**11, radius=6, transverse=10**7):
              for i in range(12)]
     graph.append([0]*12 + [1] + [-round(Fraction(_dot(col, point), local.UNIT))
                                   for col in cols] + [scale*radius//(2*maximum)])
-    shifts = [v for v in _ellipsoid(graph, [0]*len(graph[0]), (radius*scale)**2, 1)
-              if 0 < v[12] <= maximum]
-    require(shifts, 'empty denominator search')
-    z = np.array([[(x*local.UNIT-v[12]*m)/local.UNIT
-                   for x, m in zip(v[:12], point, strict=True)] for v in shifts])
-    totals = np.array([[v[12]] for v in shifts], dtype=float)
-    best = shifts[np.argmax(_rank(a, h, z, totals))]
-    return _rows(best, best[12])
+    basis = _reduce(graph.copy())
+    top, result = -np.inf, None
+    for offset in offsets:
+        k = index(offset)
+        require(abs(k) < maximum, 'no positive count totals for this offset')
+        origin = [0]*13 + [-round(Fraction(k*_dot(col[6:],point[6:]), local.UNIT))
+                           for col in cols] + [0]
+        shifts = [v for v in _ellipsoid(graph, origin, (radius*scale)**2, 1, basis=basis)
+                  if 0 < v[12] <= maximum and 0 < v[12]+k <= maximum]
+        if not shifts:
+            continue
+        # Use probability displacements directly. Exposure remains 1/2
+        # for each shot even if the two preparation counts differ.
+        def displacement(v):
+            totals = (v[12],)*6+(v[12]+k,)*6
+            return [(x*local.UNIT-n*m)/(local.UNIT*n)
+                    for x,n,m in zip(v[:12], totals, point, strict=True)]
+
+        scores = _rank(a, h, np.array(list(map(displacement,shifts))), 1.0)
+        j = np.argmax(scores)
+        if scores[j] > top:
+            v = shifts[j]
+            first, second = v[:6], v[6:12]
+            result = (first+(v[12]-sum(first),), second+(v[12]+k-sum(second),))
+            top = scores[j]
+    require(result is not None and all(min(row) > 0 for row in result), 'empty denominator search')
+    return result
 
 
 if __name__ == '__main__':

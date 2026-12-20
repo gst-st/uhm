@@ -829,6 +829,12 @@ or a fixed cost per switch changes the design problem.
   two superior designs with fewer counts. Run `flexible(2*10**10)` and
   `flexible(10**11)` in triple_pair_rounding. Integer inertia bounds are
   checked in test_triple_free_pair. This search gives lower bounds only.
+  Allowing separate preparation totals with equal exposure improves
+  the attained lower bound even with fewer counts in each row.
+  Run `flexible(80*10**9, radius=4, offsets=range(-128,129))`.
+  The [Lean count replay](checks/TripleCountReplay.lean) checks both
+  designs on an explicit tangent basis, independently of the bordered
+  comparison. The replay is an executable outside the proof kernel.
   [Lean](TripleGrid.lean) independently recomputes all four tilted
   Hessians and both strips. The replay pipeline below compares the
   28 integer coefficients, intercepts and widths before enumeration.
@@ -938,6 +944,7 @@ python3 -B triple_family.py --secondary
 lake env lean -DwarningAsError=true --run checks/TripleContrastReplay.lean
 python3 -B triple_persistent.py
 python3 -B triple_pair_rounding.py
+lake env lean -DwarningAsError=true --run checks/TripleCountReplay.lean
 python3 -B triple_pair_explore.py --limit 2636
 python3 -B triple_pair_explore.py --limit 2636 --pressure
 python3 -B triple_pair_challenge.py

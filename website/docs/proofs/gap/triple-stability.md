@@ -232,6 +232,25 @@ $$
 
 [Checking the original matrix](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_triple_free_pair.py) gives $499436892314931930676186<10^{27}\gamma\le499436892314931930676187$. The gap to the local optimum is below $1.66\cdot10^{-22}$. Even $N=17\,248\,348\,842$ admits a pair with $10^{27}\gamma>499436892314931927696982$, above every fixed-denominator design in the certified box. These are two feasible examples. Optimality over all denominators remains open.
 
+**Two count totals, equal exposure.** Each setting is normalized separately. Let the totals be $N$ and $M=N+k$. The [proposal search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_rounding.py) translates the second block by $-kq_*$ before rounding, and ranks the two probability displacements with their own denominators. Using $N,M\le80\,000\,000\,000$ and $|k|\le128$ gives
+
+$$
+\begin{aligned}
+N&=75\,058\,095\,472,\quad M=75\,058\,095\,376,\\
+Np&=(770513363,1861283075,4532602228,8122800988,\\
+&\qquad 8530346995,10925493670,40315055153),\\
+Mq&=(8058464279,6240446084,4770038033,23520628029,\\
+&\qquad 15079190002,6859542634,10529786315).
+\end{aligned}
+$$
+
+$$
+499436892314931930773449196 < 10^{30}\gamma
+\le 499436892314931930773449197.
+$$
+
+Both totals are smaller than $97\,476\,184\,945$. The improvement in gain exceeds $9.72\cdot10^{-23}$. The local continuous peak still exceeds this pair by less than $6.86\cdot10^{-23}$. These are comparisons of mathematical precision. The [Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleCountReplay.lean) checks both intervals independently of the Python bordered matrix. It constructs $28$ node-balanced columns, verifies an identity minor, separately clears each column's denominators and tests the shifted Gram matrices by exact elimination. Each shot has weight $1/2$. The search does not exhaust the allowed count vectors.
+
 ### The whole line through the two preparations {#free-chord}
 
 **Where could a better pair lie?** Let $p_*,q_*$ be the exact local maximizer above. Extend the line through them in both directions until a population first vanishes. Allow each preparation to move independently anywhere on this closed segment. The unique optimum up to exchange is $\{p_*,q_*\}$. The same holds if each shot can deviate from the segment by $10^{-16}$ in the maximum norm while remaining in the simplex. This includes extrapolation beyond either optimum and the diagonal where both settings coincide.
