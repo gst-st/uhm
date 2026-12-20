@@ -1,0 +1,137 @@
+"""Independent native terms and semantic mutations for TripleMixture.vr."""
+
+
+def install(app, arity, arrow, quantify, telescope, universe):
+    def op(name):
+        return lambda *args: app(name, *args)
+
+    def repeated(names, ty):
+        return [(name, ty) for name in names.split()]
+
+    def eq(ty, x, y):
+        return 'id', ty, x, y
+
+    def rule(names, types, *terms):
+        return quantify(list(zip(names, types, strict=True)), arity(*terms))
+
+    def law(names, types, lhs, rhs, carrier='K'):
+        # The final ordinary parameter of a meta telescope is reflexivity
+        # on its first variable. It encodes no additional mathematical law.
+        return rule(names, types, eq(types[0], names[0], names[0]), eq(carrier, lhs, rhs))
+
+    add, mul, le = map(op, ('add', 'mul', 'le'))
+    scalar = arity('K', 'K', 'K')
+    order = arity('K', 'K', universe)
+
+    def determinant():
+        D, L, R, t, sub, diff = map(op, ('D', 'L', 'R', 't', 'sub', 'diff'))
+        inputs = repeated('X Y Z K', universe)
+        inputs += [('D', arity('X', 'Y', 'Z')), ('L', arity('K', 'K', 'X', 'X', 'X')),
+                   ('R', arity('K', 'K', 'Y', 'Y', 'Y'))]
+        inputs += repeated('add sub', arity('Z', 'Z', 'Z')) + repeated('mul diff', scalar)
+        inputs += [('t', arity('K', 'Z', 'Z'))]
+        i, j, k, x, y, z, u, h = 'ijkxyzuh'
+        inputs += [
+            ('first', law('ijxyh', 'KKXXY', D(L(i,j,x,y),h),
+                          add(t(i,D(x,h)), t(j,D(y,h))), 'Z')),
+            ('second', law('ijxhk', 'KKXYY', D(x,R(i,j,h,k)),
+                           add(t(i,D(x,h)), t(j,D(x,k))), 'Z')),
+            ('expand', law('ijkxy', 'KKKZZ', t(i,add(t(j,x),t(k,y))),
+                           add(t(mul(i,j),x), t(mul(i,k),y)), 'Z')),
+            ('comm', law('ij', 'KK', mul(i,j), mul(j,i))),
+            ('group', law('xyzu', 'ZZZZ', add(add(x,y),add(z,u)), add(add(x,u),add(y,z)), 'Z')),
+            ('cancel', law('xyz', 'ZZZ', sub(add(x,z),add(y,z)), sub(x,y), 'Z')),
+            ('shift', law('xyzu', 'ZZZZ', sub(add(x,y),add(z,u)), sub(sub(x,u),sub(z,y)), 'Z')),
+            ('scalars', law('ijx', 'KKZ', t(diff(i,j),x), sub(t(i,x),t(j,x)), 'Z')),
+            ('vectors', law('ixy', 'KZZ', t(i,sub(x,y)), sub(t(i,x),t(i,y)), 'Z'))]
+        inputs += repeated('a b c d', 'K') + repeated('p q', 'X') + repeated('v w', 'Y')
+        a, b, c, d, p, q, v, w = 'abcdpqvw'
+        left = D(L(a,b,p,q), R(d,c,v,w))
+        right = D(L(c,d,p,q), R(b,a,v,w))
+        det = diff(mul(a,d), mul(b,c))
+        return telescope(inputs, eq('Z', sub(left,right), t(det,sub(D(p,v),D(q,w)))))
+
+    def quarter():
+        def four(x):
+            return add(add(x,x), add(x,x))
+
+        sq, pred = map(op, ('sq', 'P'))
+        i, j = 'ij'
+        inputs = [('K', universe)] + repeated('add mul sq', scalar) + [('le', order)]
+        inputs += repeated('one q x y', 'K') + [
+            ('grow', rule('ij', 'KK', eq('K',i,i), le(i,add(i,j)))),
+            ('reflect', rule('ij', 'KK', le(add(i,i),add(j,j)), le(i,j))),
+            ('subst', quantify([('i','K'), ('j','K'), ('P',arrow('K',universe))],
+                               arity(eq('K',i,j), pred(i), pred(j)))),
+            ('polar', law('ij', 'KK', add(four(mul(i,j)),sq(i,j)), mul(add(i,j),add(i,j)))),
+            ('unit', eq('K', mul('one','one'), 'one')),
+            ('total', eq('K', add('x','y'), 'one')),
+            ('quarter', eq('K', 'one', four('q')))]
+        return telescope(inputs, le(mul('x','y'), 'q'))
+
+    def interval():
+        plus, t, n, pos, pred = map(op, ('plus', 't', 'n', 'pos', 'P'))
+        i, j, k, l, u, v = 'ijkluv'
+        inputs = repeated('V K', universe) + repeated('add mul', scalar) + [
+            ('le', order), ('pos', arrow('K',universe)), ('plus', arity('V','V','V')),
+            ('t', arity('K','V','V')), ('n', arrow('V','K')),
+            ('refl', rule('i', 'K', eq('K',i,i), le(i,i))),
+            ('tri', rule('uvij', 'VVKK', le(n(u),i), le(n(v),j), le(n(plus(u,v)),add(i,j)))),
+            ('times', rule('ijuk', 'KKVK', le(i,j), le(n(u),k), le(n(t(i,u)),mul(j,k)))),
+            ('hom', law('iu', 'KV', mul(i,n(u)), n(t(i,u)))),
+            ('dist', law('ijkl', 'KKKK', mul(add(i,j),mul(k,l)), mul(k,add(mul(i,l),mul(j,l))))),
+            ('copy', quantify([('u','V'), ('v','V'), ('P',arrow('V',universe))],
+                              arity(eq('V',u,v), pred(v), pred(u)))),
+            ('transport', rule('ijkl', 'KKKK', eq('K',i,k), eq('K',j,l), le(k,l), le(i,j))),
+            ('cancel', rule('ijk', 'KKK', pos(k), le(mul(k,i),mul(k,j)), le(i,j)))]
+        inputs += repeated('x y a b q B', 'K') + repeated('err e f', 'V')
+        mass, weight = add('a','b'), mul('x','y')
+        weighted = plus(t('a','e'), t('b','f'))
+        inputs += [('mass', pos(mass)), ('weight', le(weight,'q')),
+                   ('lo', le(n('e'),'B')), ('hi', le(n('f'),'B')),
+                   ('gap', eq('V', t(mass,'err'), t(weight,weighted)))]
+        return telescope(inputs, le(n('err'), mul('q','B')))
+
+    def rectangle():
+        mix, lt = map(op, ('mix', 'lt'))
+        i, j, p, q, r, s, k = 'ijpqrsk'
+
+        def both(f, g):
+            return add(mul(r,f), mul(s,g))
+
+        def panel(prefix):
+            row0 = mix('u','v',prefix+'00',prefix+'01')
+            row1 = mix('u','v',prefix+'10',prefix+'11')
+            return mix('x','y',row0,row1)
+
+        split = quantify([('r','K'), ('s','K'), ('P',universe)],
+                         arity(eq('K',add(r,s),'one'), arrow(lt('z',r),'P'), arrow(lt('z',s),'P'), 'P'))
+        inputs = [('K', universe)] + repeated('add mul', scalar) + [('mix', arity(*'KKKKK'))]
+        inputs += repeated('le lt', order) + repeated('z one', 'K') + [
+            ('split', split),
+            ('weak', rule('rij', 'KKK', le('z',r), lt(i,j), le(mul(r,i),mul(r,j)))),
+            ('strong', rule('rij', 'KKK', lt('z',r), lt(i,j), lt(mul(r,i),mul(r,j)))),
+            ('first', rule('ijpq', 'KKKK', lt(i,p), le(j,q), lt(add(i,j),add(p,q)))),
+            ('second', rule('ijpq', 'KKKK', le(i,p), lt(j,q), lt(add(i,j),add(p,q)))),
+            ('dist', rule('rspqk', 'KKKKK', eq('K',k,k),
+                          eq('K',mul(k,mix(r,s,p,q)),both(mul(k,p),mul(k,q))))),
+            ('blend', law('rsij', 'KKKK', mix(r,s,i,j), both(i,j))),
+            ('carry', rule('ijpq', 'KKKK', eq('K',i,p), eq('K',j,q), lt(p,q), lt(i,j))),
+            ('mono', rule('rij', 'KKK', le('z',r), le(i,j), le(mul(r,i),mul(r,j)))),
+            ('chain', rule('ijpq', 'KKKK', le(i,j), lt(j,p), le(p,q), lt(i,q)))]
+        inputs += repeated('x y u v g energy norm e00 e01 e10 e11 l00 l01 l10 l11', 'K')
+        inputs += [('h'+var, le('z',var)) for var in 'xyuvg']
+        inputs += [(x+y, eq('K',add(x,y),'one')) for x,y in ('xy','uv')]
+        inputs += [('h'+idx, lt('e'+idx,mul('g','l'+idx))) for idx in ('00','01','10','11')]
+        inputs += [('upper', le('energy',panel('e'))), ('lower', le(panel('l'),'norm'))]
+        return telescope(inputs, lt('energy', mul('g','norm')))
+
+    controls = [
+        ('mixture_determinant', determinant, 't(diff(mul(a,d),mul(b,c)),sub(D(p,v),D(q,w)))',
+         't(diff(mul(b,c),mul(a,d)),sub(D(p,v),D(q,w)))'),
+        ('mixture_quarter', quarter, 'le(mul(x,y),q)\nproof', 'le(mul(x,x),q)\nproof'),
+        ('mixture_interval', interval, 'le(n(err),mul(q,B))', 'le(n(err),mul(mul(q,q),B))'),
+        ('mixture_rectangle', rectangle, 'h11:lt(e11,mul(g,l11))', 'h11:le(e11,mul(g,l11))')]
+    types = {name: fun for name, fun, _, _ in controls}
+    specs = [('TripleMixture.vr', 'pi-id', name, None, old, new) for name, _, old, new in controls]
+    return types, specs

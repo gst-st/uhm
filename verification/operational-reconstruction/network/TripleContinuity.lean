@@ -17,15 +17,49 @@ omit [Std.LawfulOrderLT F] [DecidableEq F] in
 private theorem nn_sum {x y : F} (hx : 0 ≤ x) (hy : 0 ≤ y) : 0 ≤ x+y := by
   simpa only [add_zero] using OrderedAdd.add_le_add hx hy
 
+private theorem sum_cases {a b c : F} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    0 < a+b+c ∨ a = 0 := by
+  by_cases h : a = 0
+  · exact Or.inr h
+  have hp : 0 < a := Std.lt_iff_le_and_not_ge.mpr
+    ⟨ha, fun le => h (Std.IsPartialOrder.le_antisymm _ _ le ha)⟩
+  have s := OrderedAdd.add_le_add (Std.IsPreorder.le_refl a) (nn_sum hb hc)
+  rw [add_zero, ← add_assoc] at s
+  exact Or.inl (Preorder.lt_of_lt_of_le hp s)
+
+private theorem coeff_bounds {a b c : F} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    0 ≤ qcoeff a b c ∧ qcoeff a b c ≤ a := by
+  rcases sum_cases ha hb hc with s | eq
+  · constructor
+    · apply cancel_order s
+      rw [mul_zero,mul_comm, coeff_cancel (nz s)]
+      exact nonneg_prod ha hb
+    · apply cancel_order s
+      rw [mul_comm, coeff_cancel (nz s), mul_comm _ a]
+      apply OrderedAdd.sub_nonneg_iff.mp
+      rw [show a*(a+b+c)-a*b = a*(a+c) by blind_ring]
+      exact nonneg_prod ha (nn_sum ha hc)
+  · rw [eq,qcoeff,zero_mul,zero_mul]
+    exact ⟨Std.IsPreorder.le_refl _,Std.IsPreorder.le_refl _⟩
+
 /-- The mixed mass factors give a positive decomposition of the
 one-sided slack, including when two or more populations coincide. -/
-theorem qcoeff_step {a b c u v w h : F}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
-    (hu : 0 < u) (hv : 0 < v) (hw : 0 < w)
+theorem qcoeff_step_closed {a b c u v w h : F}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w)
     (hh : 0 ≤ h) (da : a-u ≤ h) (db : b-v ≤ h) (dc : w-c ≤ h) :
     qcoeff a b c - qcoeff u v w ≤ h := by
-  have s := pos_sum (pos_sum ha hb) hc
-  have t := pos_sum (pos_sum hu hv) hw
+  rcases sum_cases ha hb hc with s | e
+  case inr =>
+    rw [e, qcoeff, zero_mul, zero_mul]
+    apply OrderedAdd.sub_nonneg_iff.mp
+    rw [show ∀ x : F, h-(0-x) = h+x by intros; blind_ring]
+    exact nn_sum hh (coeff_bounds hu hv hw).1
+  rcases sum_cases hu hv hw with t | e
+  case inr =>
+    rw [show qcoeff u v w = 0 by rw [e, qcoeff, zero_mul, zero_mul], sub_eq_add_neg, neg_zero, add_zero]
+    rw [e, sub_eq_add_neg, neg_zero, add_zero] at da
+    exact Std.IsPreorder.le_trans _ _ _ (coeff_bounds ha hb hc).2 da
   apply cancel_order (OrderedRing.mul_pos s t)
   rw [mul_comm _ (_ - _), sub_mul, ← mul_assoc, coeff_cancel (Preorder.ne_of_gt s),
     mul_comm (a+b+c) (u+v+w), ← mul_assoc (qcoeff u v w), coeff_cancel (Preorder.ne_of_gt t)]
@@ -37,13 +71,21 @@ theorem qcoeff_step {a b c u v w h : F}
   apply nn_sum
   · apply nn_sum
     · exact nn_sum
-        (nonneg_prod (Preorder.le_of_lt (OrderedRing.mul_pos hb (pos_sum hv hw)))
+        (nonneg_prod (nonneg_prod hb (nn_sum hv hw))
           (OrderedAdd.sub_nonneg_iff.mpr da))
-        (nonneg_prod (Preorder.le_of_lt (OrderedRing.mul_pos hu (pos_sum ha hc)))
+        (nonneg_prod (nonneg_prod hu (nn_sum ha hc))
           (OrderedAdd.sub_nonneg_iff.mpr db))
-    · exact nonneg_prod (Preorder.le_of_lt (OrderedRing.mul_pos hu hb))
+    · exact nonneg_prod (nonneg_prod hu hb)
         (OrderedAdd.sub_nonneg_iff.mpr dc)
-  · exact nonneg_prod (Preorder.le_of_lt (OrderedRing.mul_pos (pos_sum ha hc) (pos_sum hv hw))) hh
+  · exact nonneg_prod (nonneg_prod (nn_sum ha hc) (nn_sum hv hw)) hh
+
+theorem qcoeff_step {a b c u v w h : F}
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hu : 0 < u) (hv : 0 < v) (hw : 0 < w)
+    (hh : 0 ≤ h) (da : a-u ≤ h) (db : b-v ≤ h) (dc : w-c ≤ h) :
+    qcoeff a b c - qcoeff u v w ≤ h :=
+  qcoeff_step_closed (Preorder.le_of_lt ha) (Preorder.le_of_lt hb) (Preorder.le_of_lt hc)
+    (Preorder.le_of_lt hu) (Preorder.le_of_lt hv) (Preorder.le_of_lt hw) hh da db dc
 
 private theorem five_bound (v : Fin 35 → F) (e : Fin 21) :
     pairSum v e * pairSum v e ≤ 5 * pairSum (fun b => v b * v b) e := by
@@ -80,22 +122,22 @@ private theorem three (v : Fin 35 → F) : total (pairSum v) = 3 * total v := by
 
 variable {p q : Fin 7 → F} {h : F}
 
-private theorem entry_bound (hp : Prepared p) (hq : Prepared q)
+private theorem entry_bound (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
     (hh : 0 ≤ h) (near : ∀ i, p i-q i ≤ h ∧ q i-p i ≤ h)
     (z : Fin 35 → F) {e b i} (ok : aligned e b i) :
     z b*(rawCoeff p e b - rawCoeff q e b) * (z b*(rawCoeff p e b - rawCoeff q e b))
        ≤ h*h*(z b*z b) := by
   rw [incident_coeff p ok, incident_coeff q ok]
-  have le := qcoeff_step (hp.1 (pair e).1) (hp.1 (pair e).2) (hp.1 i)
-    (hq.1 _) (hq.1 _) (hq.1 _) hh (near _).1 (near _).1 (near _).2
-  have ge := qcoeff_step (hq.1 (pair e).1) (hq.1 (pair e).2) (hq.1 i)
-    (hp.1 _) (hp.1 _) (hp.1 _) hh (near _).2 (near _).2 (near _).1
+  have le := qcoeff_step_closed (hp (pair e).1) (hp (pair e).2) (hp i)
+    (hq _) (hq _) (hq _) hh (near _).1 (near _).1 (near _).2
+  have ge := qcoeff_step_closed (hq (pair e).1) (hq (pair e).2) (hq i)
+    (hp _) (hp _) (hp _) hh (near _).2 (near _).2 (near _).1
   apply OrderedAdd.sub_nonneg_iff.mp
   have sq := nonneg_prod (nonneg_prod (OrderedAdd.sub_nonneg_iff.mpr le)
       (OrderedAdd.sub_nonneg_iff.mpr ge)) (square_nonneg (z b))
   exact Eq.mp (congrArg (fun t => 0 ≤ t) (by blind_ring)) sq
 
-private theorem row_bound (hp : Prepared p) (hq : Prepared q)
+private theorem row_bound (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
     (hh : 0 ≤ h) (near : ∀ i, p i-q i ≤ h ∧ q i-p i ≤ h)
     (z : Fin 35 → F) (e : Fin 21) :
     (response p z e - response q z e)*(response p z e - response q z e) ≤
@@ -118,7 +160,7 @@ private theorem row_bound (hp : Prepared p) (hq : Prepared q)
 
 /-- The same modulus holds on the node kernel and after averaging any
 number of preparations. No independence of preparation errors is assumed. -/
-theorem response_perturbation (hp : Prepared p) (hq : Prepared q)
+theorem response_perturbation_closed (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
     (hh : 0 ≤ h) (near : ∀ i, p i-q i ≤ h ∧ q i-p i ≤ h)
     (z : Fin 35 → F) :
     sqNorm (fun e => response p z e - response q z e) ≤ 15 * (h*h) * sqNorm z := by
@@ -129,5 +171,64 @@ theorem response_perturbation (hp : Prepared p) (hq : Prepared q)
   rw [Semiring.ofNat_mul 5 3]
   rw [← mul_assoc (h*h) (3 : F), mul_comm (h*h) (3 : F), ← mul_assoc 5, ← mul_assoc]
   exact Std.IsPreorder.le_refl _
+
+theorem response_perturbation (hp : Prepared p) (hq : Prepared q)
+    (hh : 0 ≤ h) (near : ∀ i, p i-q i ≤ h ∧ q i-p i ≤ h)
+    (z : Fin 35 → F) :
+    sqNorm (fun e => response p z e - response q z e) ≤ 15 * (h*h) * sqNorm z :=
+  response_perturbation_closed (fun i => Preorder.le_of_lt (hp.1 i))
+    (fun i => Preorder.le_of_lt (hq.1 i)) hh near z
+
+/-- Weighted triangle estimate in squared units. No norm, root or
+spectral decomposition is needed. -/
+private theorem weighted {n : Nat} (a b : F) (u v : Fin n → F) :
+    a*b*sqNorm u ≤ (a+b)*b*sqNorm v +
+      (a+b)*a*sqNorm (fun i => u i-v i) := by
+  unfold sqNorm
+  rw [← sum_mul, ← sum_mul, ← sum_mul, ← sum_add]
+  apply sum_mono
+  intro i
+  apply OrderedAdd.sub_nonneg_iff.mp
+  have s := square_nonneg (b*v i - a*(u i-v i))
+  exact Eq.mp (congrArg (fun x => 0 ≤ x) (by blind_ring)) s
+
+private theorem per_shot {a b : F} (ha : 0 < a) (hb : 0 < b)
+    (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
+    (hh : 0 ≤ h) (err : 15*(h*h) ≤ b*b)
+    (near : ∀ i, p i-q i ≤ h ∧ q i-p i ≤ h) (z : Fin 35 → F) :
+    a*b*sqNorm (response p z) ≤ (a+b)*b*sqNorm (response q z) +
+      (a+b)*a*(b*b*sqNorm z) := by
+  have d := response_perturbation_closed hp hq hh near z
+  have e := nonneg_prod (OrderedAdd.sub_nonneg_iff.mpr err) (sqNorm_nonneg z)
+  rw [sub_mul,OrderedAdd.sub_nonneg_iff] at e
+  refine Std.IsPreorder.le_trans _ _ _ (weighted a b (response p z) (response q z)) ?_
+  exact OrderedAdd.add_le_add (Std.IsPreorder.le_refl _)
+    (scale_ineq (OrderedRing.mul_pos (pos_sum ha hb) ha)
+      (Std.IsPreorder.le_trans _ _ _ d e))
+
+/-- A strict exclusion at RMS threshold a extends to an entire closed
+tube at threshold a+b. Zero populations and zero triple masses are allowed.
+Here b can be any positive rational majorant of sqrt(15) times the radius. -/
+theorem tube_exclusion {a b : F} (ha : 0 < a) (hb : 0 < b)
+    {d c : Fin 2 → Fin 7 → F}
+    (hd : ∀ j i, 0 ≤ d j i) (hc : ∀ j i, 0 ≤ c j i)
+    (hh : 0 ≤ h) (err : 15*(h*h) ≤ b*b)
+    (near : ∀ j i, d j i-c j i ≤ h ∧ c j i-d j i ≤ h)
+    (base : ¬ Gain c (2*(a*a))) : ¬ Gain d (2*((a+b)*(a+b))) := by
+  intro hg
+  apply base
+  intro z hz
+  have t := sum_mono (fun j => per_shot ha hb (hd j) (hc j) hh err (near j) z)
+  have two (x : F) : total (fun _ : Fin 2 => x) = 2*x := by
+    simp only [total, Fin.foldr_succ, Fin.foldr_zero, add_zero]
+    rw [show (2 : F) = 1+1 from ofNat_add 1 1, right_distrib, one_mul]
+  rw [sum_add, sum_mul, sum_mul, two] at t
+  have le := Std.IsPreorder.le_trans _ _ _
+    (scale_ineq (OrderedRing.mul_pos ha hb) (hg z hz)) t
+  apply cancel_order (OrderedRing.mul_pos (pos_sum ha hb) hb)
+  apply OrderedAdd.sub_nonneg_iff.mp
+  have slack := OrderedAdd.sub_nonneg_iff.mpr le
+  unfold energy at slack ⊢
+  exact Eq.mp (congrArg (fun x => 0 ≤ x) (by blind_ring)) slack
 
 end UHM.Triples

@@ -1,0 +1,154 @@
+// D is bilinear, for example D(p,v)_T = (sum of p over T)*v_T.
+// X,Y are the two input spaces, Z the output, K the scalar carrier.
+// The two mixture operations belong to X,Y respectively. No positivity,
+// invertibility, normalization or blind direction is assumed here.
+public theorem mixture_determinant(
+    X:Type,Y:Type,Z:Type,K:Type,
+    D:fn(X,Y)->Z,L:fn(K,K,X,X)->X,R:fn(K,K,Y,Y)->Y,
+    add:fn(Z,Z)->Z,sub:fn(Z,Z)->Z,mul:fn(K,K)->K,diff:fn(K,K)->K,t:fn(K,Z)->Z,
+    left:fn<i:meta K,j:meta K,x:meta X,y:meta X,h:meta Y>(Path<K>(i,i))->
+        Path<Z>(D(L(i,j,x,y),h),add(t(i,D(x,h)),t(j,D(y,h)))),
+    right:fn<i:meta K,j:meta K,x:meta X,h:meta Y,k:meta Y>(Path<K>(i,i))->
+        Path<Z>(D(x,R(i,j,h,k)),add(t(i,D(x,h)),t(j,D(x,k)))),
+    expand:fn<i:meta K,j:meta K,k:meta K,x:meta Z,y:meta Z>(Path<K>(i,i))->
+        Path<Z>(t(i,add(t(j,x),t(k,y))),add(t(mul(i,j),x),t(mul(i,k),y))),
+    comm:fn<i:meta K,j:meta K>(Path<K>(i,i))->Path<K>(mul(i,j),mul(j,i)),
+    group:fn<x:meta Z,y:meta Z,z:meta Z,u:meta Z>(Path<Z>(x,x))->
+        Path<Z>(add(add(x,y),add(z,u)),add(add(x,u),add(y,z))),
+    cancel:fn<x:meta Z,y:meta Z,z:meta Z>(Path<Z>(x,x))->Path<Z>(sub(add(x,z),add(y,z)),sub(x,y)),
+    shift:fn<x:meta Z,y:meta Z,z:meta Z,u:meta Z>(Path<Z>(x,x))->
+        Path<Z>(sub(add(x,y),add(z,u)),sub(sub(x,u),sub(z,y))),
+    scalars:fn<i:meta K,j:meta K,x:meta Z>(Path<K>(i,i))->Path<Z>(t(diff(i,j),x),sub(t(i,x),t(j,x))),
+    vectors:fn<i:meta K,x:meta Z,y:meta Z>(Path<K>(i,i))->Path<Z>(t(i,sub(x,y)),sub(t(i,x),t(i,y))),
+    a:K,b:K,c:K,d:K,p:X,q:X,v:Y,w:Y):
+    sub(D(L(a,b,p,q),R(d,c,v,w)),D(L(c,d,p,q),R(b,a,v,w)))==
+    t(diff(mul(a,d),mul(b,c)),sub(D(p,v),D(q,w)))
+proof by
+    rewrite(left(a,b,p,q,R(d,c,v,w),@builtin_refl(a)));
+    rewrite(left(c,d,p,q,R(b,a,v,w),@builtin_refl(c)));
+    rewrite(right(d,c,p,v,w,@builtin_refl(d)));
+    rewrite(right(d,c,q,v,w,@builtin_refl(d)));
+    rewrite(right(b,a,p,v,w,@builtin_refl(b)));
+    rewrite(right(b,a,q,v,w,@builtin_refl(b)));
+    rewrite(expand(a,d,c,D(p,v),D(p,w),@builtin_refl(a)));
+    rewrite(expand(b,d,c,D(q,v),D(q,w),@builtin_refl(b)));
+    rewrite(expand(c,b,a,D(p,v),D(p,w),@builtin_refl(c)));
+    rewrite(expand(d,b,a,D(q,v),D(q,w),@builtin_refl(d)));
+    rewrite(comm(c,b,@builtin_refl(c)));
+    rewrite(comm(c,a,@builtin_refl(c)));
+    rewrite(comm(d,b,@builtin_refl(d)));
+    rewrite(comm(d,a,@builtin_refl(d)));
+    rewrite(group(t(mul(a,d),D(p,v)),t(mul(a,c),D(p,w)),t(mul(b,d),D(q,v)),t(mul(b,c),D(q,w)),
+                  @builtin_refl(t(mul(a,d),D(p,v)))));
+    rewrite(group(t(mul(b,c),D(p,v)),t(mul(a,c),D(p,w)),t(mul(b,d),D(q,v)),t(mul(a,d),D(q,w)),
+                  @builtin_refl(t(mul(b,c),D(p,v)))));
+    rewrite(cancel(add(t(mul(a,d),D(p,v)),t(mul(b,c),D(q,w))),
+                   add(t(mul(b,c),D(p,v)),t(mul(a,d),D(q,w))),
+                   add(t(mul(a,c),D(p,w)),t(mul(b,d),D(q,v))),
+                   @builtin_refl(add(t(mul(a,d),D(p,v)),t(mul(b,c),D(q,w))))));
+    rewrite(shift(t(mul(a,d),D(p,v)),t(mul(b,c),D(q,w)),t(mul(b,c),D(p,v)),t(mul(a,d),D(q,w)),
+                  @builtin_refl(t(mul(a,d),D(p,v)))));
+    rewrite(scalars(mul(a,d),mul(b,c),sub(D(p,v),D(q,w)),@builtin_refl(mul(a,d))));
+    rewrite(vectors(mul(a,d),D(p,v),D(q,w),@builtin_refl(mul(a,d))));
+    rewrite(vectors(mul(b,c),D(p,v),D(q,w),@builtin_refl(mul(b,c))));
+    reflexivity;
+
+// K consists of nonnegative scalars. twice(i) = i+i and
+// sq(i,j) = (i-j)^2. The polarization equality is an identity of
+// polynomials for unrestricted i,j. Only x,y must sum to one.
+// q is defined by q+q+q+q=1. No division rule for a signed term.
+public theorem mixture_quarter(
+    K:Type,add:fn(K,K)->K,mul:fn(K,K)->K,sq:fn(K,K)->K,le:fn(K,K)->Type,
+    one:K,q:K,x:K,y:K,
+    grow:fn<i:meta K,j:meta K>(Path<K>(i,i))->le(i,add(i,j)),
+    reflect:fn<i:meta K,j:meta K>(le(add(i,i),add(j,j)))->le(i,j),
+    subst:fn<i:meta K,j:meta K,P:meta fn(K)->Type>(Path<K>(i,j),P(i))->P(j),
+    polar:fn<i:meta K,j:meta K>(Path<K>(i,i))->Path<K>(
+        add(add(add(mul(i,j),mul(i,j)),add(mul(i,j),mul(i,j))),sq(i,j)),mul(add(i,j),add(i,j))),
+    unit:Path<K>(mul(one,one),one),total:Path<K>(add(x,y),one),
+    quarter:Path<K>(one,add(add(q,q),add(q,q)))):
+    le(mul(x,y),q)
+proof = reflect(mul(x,y),q,
+    reflect(add(mul(x,y),mul(x,y)),add(q,q),
+        subst(one,add(add(q,q),add(q,q)),|s:K| le(add(add(mul(x,y),mul(x,y)),add(mul(x,y),mul(x,y))),s),quarter,
+        subst(mul(one,one),one,|s:K| le(add(add(mul(x,y),mul(x,y)),add(mul(x,y),mul(x,y))),s),unit,
+        subst(add(x,y),one,|s:K| le(add(add(mul(x,y),mul(x,y)),add(mul(x,y),mul(x,y))),mul(s,s)),total,
+        subst(add(add(add(mul(x,y),mul(x,y)),add(mul(x,y),mul(x,y))),sq(x,y)),mul(add(x,y),add(x,y)),
+              |s:K| le(add(add(mul(x,y),mul(x,y)),add(mul(x,y),mul(x,y))),s),polar(x,y,@builtin_refl(x)),
+              grow(add(add(mul(x,y),mul(x,y)),add(mul(x,y),mul(x,y))),sq(x,y),
+                   @builtin_refl(add(add(mul(x,y),mul(x,y)),add(mul(x,y),mul(x,y)))))))))));
+
+// Let a=x*m0, b=y*m1, err=F-x*F0-y*F1. K is the nonnegative
+// scalar cone and n is a norm on V. Only a+b must be positive.
+// This also works with a smaller panel-specific q bounding x*y.
+public theorem mixture_interval(
+    V:Type,K:Type,add:fn(K,K)->K,mul:fn(K,K)->K,le:fn(K,K)->Type,pos:fn(K)->Type,
+    plus:fn(V,V)->V,t:fn(K,V)->V,n:fn(V)->K,
+    refl:fn<i:meta K>(Path<K>(i,i))->le(i,i),
+    tri:fn<u:meta V,v:meta V,i:meta K,j:meta K>(le(n(u),i),le(n(v),j))->le(n(plus(u,v)),add(i,j)),
+    times:fn<i:meta K,j:meta K,u:meta V,k:meta K>(le(i,j),le(n(u),k))->le(n(t(i,u)),mul(j,k)),
+    hom:fn<i:meta K,u:meta V>(Path<K>(i,i))->Path<K>(mul(i,n(u)),n(t(i,u))),
+    dist:fn<i:meta K,j:meta K,k:meta K,l:meta K>(Path<K>(i,i))->
+        Path<K>(mul(add(i,j),mul(k,l)),mul(k,add(mul(i,l),mul(j,l)))),
+    copy:fn<u:meta V,v:meta V,P:meta fn(V)->Type>(Path<V>(u,v),P(v))->P(u),
+    transport:fn<i:meta K,j:meta K,k:meta K,l:meta K>(Path<K>(i,k),Path<K>(j,l),le(k,l))->le(i,j),
+    cancel:fn<i:meta K,j:meta K,k:meta K>(pos(k),le(mul(k,i),mul(k,j)))->le(i,j),
+    x:K,y:K,a:K,b:K,q:K,B:K,err:V,e:V,f:V,
+    mass:pos(add(a,b)),weight:le(mul(x,y),q),lo:le(n(e),B),hi:le(n(f),B),
+    gap:Path<V>(t(add(a,b),err),t(mul(x,y),plus(t(a,e),t(b,f))))):
+    le(n(err),mul(q,B))
+proof = cancel(n(err),mul(q,B),add(a,b),mass,
+    transport(mul(add(a,b),n(err)),mul(add(a,b),mul(q,B)),n(t(add(a,b),err)),mul(q,add(mul(a,B),mul(b,B))),
+        hom(add(a,b),err,@builtin_refl(add(a,b))),dist(a,b,q,B,@builtin_refl(a)),
+        copy(t(add(a,b),err),t(mul(x,y),plus(t(a,e),t(b,f))),
+             |s:V| le(n(s),mul(q,add(mul(a,B),mul(b,B)))),gap,
+             times(mul(x,y),q,plus(t(a,e),t(b,f)),add(mul(a,B),mul(b,B)),weight,
+                 tri(t(a,e),t(b,f),mul(a,B),mul(b,B),
+                     times(a,a,e,B,refl(a,@builtin_refl(a)),lo),
+                     times(b,b,f,B,refl(b,@builtin_refl(b)),hi))))));
+
+// K now ranges over ordered scalars, so the affine lower supports l_ij
+// need not be positive as a premise. mix(x,y,i,j)=x*i+y*j.
+// The branch rule says that two numbers adding to one cannot BOTH be
+// nonpositive. Only one weight in each pair needs to be strictly positive.
+// A local proof for an edge is used twice across rows and once down columns.
+// For two equally exposed shots one can take energy = sum of squared
+// responses, norm = squared trial norm and g = twice the squared target.
+public theorem mixture_rectangle(
+    K:Type,add:fn(K,K)->K,mul:fn(K,K)->K,mix:fn(K,K,K,K)->K,
+    le:fn(K,K)->Type,lt:fn(K,K)->Type,z:K,one:K,
+    split:fn<r:meta K,s:meta K,P:meta Type>(Path<K>(add(r,s),one),fn(lt(z,r))->P,fn(lt(z,s))->P)->P,
+    weak:fn<r:meta K,i:meta K,j:meta K>(le(z,r),lt(i,j))->le(mul(r,i),mul(r,j)),
+    strong:fn<r:meta K,i:meta K,j:meta K>(lt(z,r),lt(i,j))->lt(mul(r,i),mul(r,j)),
+    first:fn<i:meta K,j:meta K,p:meta K,q:meta K>(lt(i,p),le(j,q))->lt(add(i,j),add(p,q)),
+    second:fn<i:meta K,j:meta K,p:meta K,q:meta K>(le(i,p),lt(j,q))->lt(add(i,j),add(p,q)),
+    dist:fn<r:meta K,s:meta K,p:meta K,q:meta K,k:meta K>(Path<K>(k,k))->
+        Path<K>(mul(k,mix(r,s,p,q)),add(mul(r,mul(k,p)),mul(s,mul(k,q)))),
+    blend:fn<r:meta K,s:meta K,i:meta K,j:meta K>(Path<K>(r,r))->
+        Path<K>(mix(r,s,i,j),add(mul(r,i),mul(s,j))),
+    carry:fn<i:meta K,j:meta K,p:meta K,q:meta K>(Path<K>(i,p),Path<K>(j,q),lt(p,q))->lt(i,j),
+    mono:fn<r:meta K,i:meta K,j:meta K>(le(z,r),le(i,j))->le(mul(r,i),mul(r,j)),
+    chain:fn<i:meta K,j:meta K,p:meta K,q:meta K>(le(i,j),lt(j,p),le(p,q))->lt(i,q),
+    x:K,y:K,u:K,v:K,g:K,energy:K,norm:K,e00:K,e01:K,e10:K,e11:K,l00:K,l01:K,l10:K,l11:K,
+    hx:le(z,x),hy:le(z,y),hu:le(z,u),hv:le(z,v),hg:le(z,g),
+    xy:Path<K>(add(x,y),one),uv:Path<K>(add(u,v),one),
+    h00:lt(e00,mul(g,l00)),h01:lt(e01,mul(g,l01)),h10:lt(e10,mul(g,l10)),h11:lt(e11,mul(g,l11)),
+    upper:le(energy,mix(x,y,mix(u,v,e00,e01),mix(u,v,e10,e11))),
+    lower:le(mix(x,y,mix(u,v,l00,l01),mix(u,v,l10,l11)),norm)):
+    lt(energy,mul(g,norm))
+proof = (|edge:fn<r:meta K,s:meta K,i:meta K,j:meta K,p:meta K,q:meta K>(
+    le(z,r),le(z,s),Path<K>(add(r,s),one),lt(i,mul(g,p)),lt(j,mul(g,q)))->lt(mix(r,s,i,j),mul(g,mix(r,s,p,q)))|
+    chain(energy,mix(x,y,mix(u,v,e00,e01),mix(u,v,e10,e11)),mul(g,mix(x,y,mix(u,v,l00,l01),mix(u,v,l10,l11))),mul(g,norm),upper,
+          edge(x,y,mix(u,v,e00,e01),mix(u,v,e10,e11),mix(u,v,l00,l01),mix(u,v,l10,l11),hx,hy,xy,
+               edge(u,v,e00,e01,l00,l01,hu,hv,uv,h00,h01),
+               edge(u,v,e10,e11,l10,l11,hu,hv,uv,h10,h11)),
+          mono(g,mix(x,y,mix(u,v,l00,l01),mix(u,v,l10,l11)),norm,hg,lower)))(
+    |r:K| |s:K| |i:K| |j:K| |p:K| |q:K|
+    |hr:le(z,r)| |hs:le(z,s)| |unit:Path<K>(add(r,s),one)| |a:lt(i,mul(g,p))| |b:lt(j,mul(g,q))|
+    carry(mix(r,s,i,j),mul(g,mix(r,s,p,q)),add(mul(r,i),mul(s,j)),add(mul(r,mul(g,p)),mul(s,mul(g,q))),
+        blend(r,s,i,j,@builtin_refl(r)),dist(r,s,p,q,g,@builtin_refl(g)),
+        split(r,s,lt(add(mul(r,i),mul(s,j)),add(mul(r,mul(g,p)),mul(s,mul(g,q)))),unit,
+            |pr:lt(z,r)| first(mul(r,i),mul(s,j),mul(r,mul(g,p)),mul(s,mul(g,q)),
+                               strong(r,i,mul(g,p),pr,a),weak(s,j,mul(g,q),hs,b)),
+            |ps:lt(z,s)| second(mul(r,i),mul(s,j),mul(r,mul(g,p)),mul(s,mul(g,q)),
+                                weak(r,i,mul(g,p),hr,a),strong(s,j,mul(g,q),ps,b)))));

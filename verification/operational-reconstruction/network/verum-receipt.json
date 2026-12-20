@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "5abbac5d73d7b1a114e7fc9fa041d61008d91c5ed3a4299b55ff07cdada06ac2",
+  "binary_sha256": "27e79d22579a1360f735c6d19c8b80fdf89d2a00be076ff5b5c79f09e152ff74",
   "external_python_seven": {
     "cuts": 64,
     "states": 2797,
@@ -372,7 +372,7 @@
     "sources": {
       "triple_interval_contracts.py": "4639bc2de685045dfc42028d011fcb2c7d82ae35959853245020f3d90387597b",
       "triple_pair_local.py": "19be8740712b2ff83f6319b924b5c8118f1ca099897541048b2d49640a50053f",
-      "triple_free_pair.py": "6ff355e32c2460eb81abeb13a5aee2dfe8343a8a701684ef93508cd7fe4cd626",
+      "triple_free_pair.py": "96a7e9d390c2aa97c432a53bc8981ca619b59895bbbd8914ee449baf3d6b3046",
       "triple_pair_design.py": "e982a34c1bb23a58b7bb6b2e85692091062011aac3218ff7dec8e91ff8a553f9",
       "check_observed_noise.py": "c4b9d21ee73a2e72c9420063953310cc6b0805d1f2264009ddf0d7d08093abb2",
       "triple_pair_grid.py": "cf2f20bd55934f3a8513820afb467f87bf570282fd74191f94042b07f98a5d0e",
@@ -452,6 +452,7 @@
     }
   ],
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
+  "triple_mixture_contracts_sha256": "5ce7a65ee00277d896eb60037ac40ea807dd17985448b089dc50ba8b45258e5d",
   "declarations": [
     {
       "name": "bell_quadratic",
@@ -5239,6 +5240,42 @@
       "source_sha256": "5208fc293049c95cd2d482f59479f1479ad399d99feef518c6e8ed911fae023d",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "53a343a4237809117caec9a72570b6caf288353f46e57e925d0b4163def19216",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "mixture_determinant",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c20693e8cd158bce64800011564b242f14f91d10d15276c0e31a78d8e189dbf9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "1899159b5d1eba784003a667061fb6f48804e6af1a1d948cb4d163bd582fb135",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "mixture_quarter",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c20693e8cd158bce64800011564b242f14f91d10d15276c0e31a78d8e189dbf9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "512ba76c36c9bdbb6a9541aef2acde2568bd90b969b45aca365e954a2c46df9a",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "mixture_interval",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c20693e8cd158bce64800011564b242f14f91d10d15276c0e31a78d8e189dbf9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "04a9505567670a3b9041d805ec2e961da044c5207ae727044a7d7b02a49006cd",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "mixture_rectangle",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c20693e8cd158bce64800011564b242f14f91d10d15276c0e31a78d8e189dbf9",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "5830a0d5b6b77a57087fbd60dd35b00256b5b918033a37f55b71e1549c1afa32",
       "mutation_rejected": "ill_typed_source"
     }
   ]

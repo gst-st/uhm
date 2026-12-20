@@ -15,6 +15,7 @@ import numpy as np
 
 import triple_ceiling as ceiling
 import triple_pair_ceiling as refined
+import triple_joint_ceiling as joint
 import triple_pair_design as design
 from check_observed_noise import AXES, TRIPLES, require
 
@@ -411,7 +412,7 @@ def _covered(cell, regions):
 def _scan(iterations, lower, best, tolerance, regions=(), refute=None):
     """Keep an upper bound on every cell not discharged by a local proof."""
     unit = 10**15
-    upper = _sqrt_up(refined_ceiling(), unit)
+    upper = _sqrt_up(joint.verify(), unit)
     todo = [(-upper, 0, (_simplex(True), _simplex(False)))]
     for iteration in iterations:
         if not todo or -todo[0][0] <= lower + tolerance:
@@ -512,7 +513,7 @@ if __name__ == '__main__':
     print('rounded gain interval', pair_interval(CANDIDATE, 10**15))
     print('integer recipe', RECIPE)
     print('recipe gain interval', pair_interval(RECIPE, 10**15))
-    print('global squared gain ceiling', refined_ceiling())
+    print('joint squared gain ceiling', joint.verify())
     if args.audit:
         print('global audit', audit_optimum(args.steps))
     else:

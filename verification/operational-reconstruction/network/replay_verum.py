@@ -17,6 +17,7 @@ from inquiry_selection_law_contracts import (install as selection_law_contracts,
 from triple_noise_contracts import (logical as noise_types, specs as noise_specs,
                                      check_counts as check_noise_counts)
 from triple_lift_contracts import install as lift_contracts, check_controls as check_lift
+from triple_mixture_contracts import install as mixture_contracts
 from triple_interval_contracts import (install as interval_contracts, check_controls as check_interval,
                                        grid_rounding, rounding_instances)
 from triple_contracts import install as triple_contracts, check_minor, check_moments, orientation_source
@@ -2624,11 +2625,13 @@ SELECTION_LAW_TYPES, SELECTION_LAW_SPECS = selection_law_contracts(
 TRIPLE_TYPES, TRIPLE_SPECS = triple_contracts(app,arity,pi,arrow,telescope,UNIVERSE)
 LIFT_TYPES, LIFT_SPECS = lift_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
 INTERVAL_TYPES, INTERVAL_SPECS = interval_contracts(app,arity,pi,arrow,quantify,telescope,UNIVERSE)
+MIXTURE_TYPES, MIXTURE_SPECS = mixture_contracts(app,arity,arrow,quantify,telescope,UNIVERSE)
 
 LOGICAL_TYPES = {
     **TRIPLE_TYPES,
     **LIFT_TYPES,
     **INTERVAL_TYPES,
+    **MIXTURE_TYPES,
     **noise_types(app,arity,pi,arrow,quantify,telescope,UNIVERSE),
     **SELECTION_LAW_TYPES,
     **RETENTION_TYPES,
@@ -3295,6 +3298,7 @@ SPECS = [
     *noise_specs(),
     *LIFT_SPECS,
     *INTERVAL_SPECS,
+    *MIXTURE_SPECS,
 ]
 
 def replay(checker, profile, source, theorem):
@@ -3385,6 +3389,7 @@ def main():
              'external_python_interval':interval,
              'native_grid_rounding':[],
              'triple_contracts_sha256':digest((ROOT/'triple_contracts.py').read_bytes()),
+             'triple_mixture_contracts_sha256':digest((ROOT/'triple_mixture_contracts.py').read_bytes()),
              'declarations':[]}
     for name,source,mutant,kind in rounding_instances(numerators,outputs,grid['denominator_bits']):
         result = verify(checker,'finite',source,name,4*54,mutant)

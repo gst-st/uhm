@@ -217,13 +217,69 @@ $$
 
 The right side is bounded upwards over the count box. The [exact lattice enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_rounding.py) encloses the two strips in an ellipsoid with outward rounding, verifies the integer basis change and completes squares with integer arithmetic. Only $56$ shifts satisfy both strip bounds. For $55$ of them a rational plane in the node kernel exhibits a direction below the trial level. An independent full inertia test on every finalist confirms exactly one pair above $\tau$.
 
+### The whole line through the two preparations {#free-chord}
+
+**Where could a better pair lie?** Let $p_*,q_*$ be the exact local maximizer above. Extend the line through them in both directions until a population first vanishes. Allow each preparation to move independently anywhere on this closed segment. The unique optimum up to exchange is $\{p_*,q_*\}$. The same holds if each shot can deviate from the segment by $10^{-16}$ in the maximum norm while remaining in the simplex. This includes extrapolation beyond either optimum and the diagonal where both settings coincide.
+
+There is a reason to separate the choice of line from the two positions on it. Write $P$ for pair incidence and $D_p$ for the diagonal of triple masses. For positive rows put $z=D_pD_q u$. A common invisible direction exists precisely when some $u\ne0$ satisfies
+
+$$
+P D_p u=P D_q u=0.
+$$
+
+Indeed the measured rows divide out one diagonal, and zero pair sums imply node balance after multiplication by the other diagonal. These equations are linear in the two preparations. An invertible change of rows preserves their common solution space. [Lean proves both directions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMix.lean) for strictly positive normalized inputs and outputs. A singular change gives two identical rows. Thus moving along a line can alter noise sensitivity even when it cannot restore lost information.
+
+**A witness that moves with the experiment.** On each rectangle interpolate four node-balanced trial vectors $z_{ij}$ bilinearly. For one shot hold the other parameter at an endpoint. Write $x+y=1$, $x,y\ge0$ for the interpolation weights, $a,b$ for the two site populations of an observed pair, $m$ for one incident triple mass and $r_i=z_i/m_i$ for the two endpoint ratios of that component. Interpolate the weights $z_i$ before dividing by the mass. With $F=abz/m$ the exact error is
+
+$$
+\begin{aligned}
+F-x F_0-y F_1&=xy\,\frac{x m_0 E_0+y m_1 E_1}{x m_0+y m_1},\\
+E_0&=-(a_1-a_0)(b_1-b_0)r_0+
+\left(a_0b_0\frac{m_1}{m_0}-a_1b_1\right)(r_1-r_0).
+\end{aligned}
+$$
+
+Swap the endpoints for $E_1$. All triple masses on this chord are positive. Each summand therefore costs at most $\max(|E_0|,|E_1|)/4$ in absolute error. Add these five allowances to the absolute endpoint row sums. Convexity of the square bounds the energy by the interpolation of the resulting squared bounds. The other shot parameter enters this response linearly. With a common reference $v$, the denominator satisfies
+
+$$
+\|z\|^2\ge L(z)=2\langle v,z\rangle-\|v\|^2.
+$$
+
+Let $U_{ij}$ be the sum of the padded squares for both shots at a corner. If $U_{ij}<2\tau^2 L(z_{ij})$ at all four corners, then $\gamma<\tau$ everywhere on the rectangle. This also forces the interpolated witness to stay nonzero. [Lean derives this test for the original response](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleChord.lean). [Verum checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) the bilinear identity, the quarter bound, the weighted error estimate and strict interpolation.
+
+The [subdivision](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_chord.py) uses rational endpoints with error at most $10^{-22}$. Put $h=10^{-16}+10^{-22}$ and subtract $4h$ from the certified lower endpoint of the local gain to obtain $\tau$. The [perturbation theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleContinuity.lean) covers the entire tube. The [independent Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleChordReplay.lean) reconstructs the endpoint bounds from the dyadic root box and checks every split. In one replay $4931$ rectangles passed the strict test and $13$ lay wholly inside one of the two local boxes after allowing for $h$. The directions are numerical proposals, so the tree can vary. This result uses the local certificate and its analytic premises below.
+
 ### What can be excluded globally {#pair-cap}
 
 Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
 
 $$
-\gamma_{\rm loc}\le\Gamma_2\le\sqrt{64543/175000000}<0.019205.
+\gamma_{\rm loc}\le\Gamma_2\le\sqrt{11177/32000000}<0.018690.
 $$
+
+**A shared test direction on every pair of simplices.** Split the first coordinate into bins at $0.093,0.220$ and the second at $0.143$. Two of the seven labelled points must occupy the same one of the six cells. Call their sites $u,v$. For each shot use $a,b$ for their masses, $t=(a+b)/2$, $S=1-a-b$. On the ten edges of the five remaining sites solve the following equations simultaneously for both shots, with $x_{ij}=x_{ji}$.
+
+$$
+\sum_{j\ne i}\frac{x_{ij}}{t+p_i+p_j}=0.
+$$
+
+Multiply the five equations of a shot by $t/2+p_i$ and sum. Both shots give the very same equation $\sum_{i<j}x_{ij}=0$. Thus the ten rows are dependent, so there is a nonzero solution. Put $z_{uij}=x_{ij}$ and $z_{vij}=-x_{ij}$ with all other entries zero. This single direction is node-balanced and $\|z\|^2=2\|x\|^2$.
+
+For an edge put $i,j$ for its two masses and $s=i+j$. Subtracting a multiple of the corresponding zero equation allows centring by $R$. Cauchy on the four neighbours of each remaining site cancels the factor $1/4$ from $(t-a)^2$ or $(t-b)^2$. Hence $\|A(p)z\|^2\le\sum_{i<j}x_{ij}^2 B$, with
+
+$$
+\begin{aligned}
+R(c,k)&=\frac{2c+S}{2(c+S)(c+k)},\\
+B&=(b-a)^2\left[
+\left(\frac{ij}{(a+s)(b+s)}\right)^2+
+\sum_{c=a,b}\sum_{k=i,j}
+\left(\frac{ck}{t+s}\left(\frac1{c+s}-R(c,k)\right)\right)^2\right].
+\end{aligned}
+$$
+
+Both sums count positions even when masses tie. For $L=85$ in the first shot and $L=123$ in the second, the [integer certificate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_joint_ceiling.py) proves $16B\le (L/1000)^2$. By symmetry take $a\le b$ in one bin and $0\le i\le j$ with $i+j\le S$. Each of the three lower bins gives six simplices by coupling the ordered barycentric weights of the two triangles. Each of the two upper bins gives a simplex bisected along an edge. In all $22$ cases clearing the squared denominators leaves a homogeneous polynomial of degree $20$ with nonnegative coefficients.
+
+Dividing by the two exposures and the doubled norm gives $(85^2+123^2)/(64\cdot10^6)$. Continuity covers zero populations. [Lean checks the reduction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCollision.lean) from the five scalar inequalities and the common witness to the bound. The linear dependence argument, identification of the sparse rows, triangulation and coefficient evaluation remain outside that proof.
 
 **Geometric obstructions.** Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).
 
@@ -334,4 +390,4 @@ $$
 
 [Finite elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleInverseBox.lean) constructs the inverse and bounds its error. [Block elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSchurBox.lean) and [variation formulas](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleVariationBox.lean) give the [interval system theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleSystemBox.lean) on the original fifteen coordinates. With enclosed inputs and a successful flag it gives enclosures of all assembled expressions for the residual, Jacobian and curvature. [Symmetry](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleHessianBox.lean) and [pullback of the sign](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCurvatureBox.lean) justify the two successive changes of basis in the tilt test. A singular matrix could not pass that test.
 
-[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleInterval.vr) checks fourteen parametric implications, including the tilted bounds, affine errors and rounding allowance. Seven generated checks replay the signed rounding of the $28$ strip integers. The [generator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_interval_contracts.py) supplies the numerators, bit tables and discarded-bit flags. The equality of the full computed summary to the record is checked by execution. The analytic identification of the assembled expressions with the Schur derivatives along whole segments, the secant conditions and compactness remain explicit proof obligations. The continuous upper bound, exact lattice enumeration and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) are outside the kernels. Global optimality remains open.
+[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleInterval.vr) checks fourteen parametric implications, including the tilted bounds, affine errors and rounding allowance. Seven generated checks replay the signed rounding of the $28$ strip integers. The [generator](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_interval_contracts.py) supplies the numerators, bit tables and discarded-bit flags. The equality of the full computed summary to the record is checked by execution. The analytic identification of the assembled expressions with the Schur derivatives along whole segments, the secant conditions and compactness remain explicit proof obligations. The numeric inputs to the continuous upper bound, exact lattice enumeration and [numerical solver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_recovery.py) are outside the kernels. Global optimality remains open.

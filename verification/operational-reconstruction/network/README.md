@@ -724,7 +724,14 @@ or a fixed cost per switch changes the design problem.
   elimination on the full node kernel. The [strict local optimum](triple_pair_local.py)
   uses a dyadic contraction, two active modes and a negative Hessian
   certificate. No observed cover or outcome enters the design.
-  The [uniform cap](triple_pair_ceiling.py) on squared gain is
+  The [joint ceiling](triple_joint_ceiling.py) used by global subdivision is
+  11177/32000000 on squared gain. Partition the seven bivariate site
+  populations into six cells. The two midpoint systems on the five
+  remaining sites have the same weighted row sum. A common nonzero vector
+  therefore exists. [Lean](TripleCollision.lean) reduces the bound to this
+  sparse representation and five scalar interval tests. Twenty-two
+  simplices and their degree-20 coefficient signs are checked over the
+  integers in Python. The separate [spectrum cap](triple_pair_ceiling.py) is
   64543/175000000. Sort either preparation and let s be its smallest
   two masses combined. Use the unrestricted rank bound below 1/35,
   the trace on k−1 surviving directions for 1/35 ≤ s ≤ 1/20, and a
@@ -746,6 +753,20 @@ or a fixed cost per switch changes the design problem.
   same relabelled region. A lower endpoint above the local upper endpoint
   refutes optimality. Only a covering proof for the entire remainder
   below the local lower endpoint can certify it. The present result is open.
+* [Mixing](TripleMix.lean) classifies exact loss of rank for every pair
+  of positive mixtures, including extrapolations. For conditioning,
+  [the chord search](triple_chord.py) covers the entire square of the
+  line through the local root clipped to the simplex. This also covers
+  independent max-norm perturbations of size 10^-16. [Lean](TripleChord.lean)
+  proves the moving-vector interpolation test from signed endpoint bounds.
+  [Verum](TripleMixture.vr) independently checks the bilinear identity,
+  error and rectangle implications. [The Lean executable](checks/TripleChordReplay.lean)
+  consumes a preorder stream of bisections, local leaves and integer
+  directions, checking the entire tree independently of the optimizer.
+  At each split the higher half comes first. Radius 10^-22 is reserved
+  for rounding the two endpoints. Execution is separate from proof-term
+  replay. The result inherits the analytic premises of the local certificate.
+  Different lines remain in the global problem.
 * [Lattice search](triple_pair_rounding.py) proposes a count pair by
   reducing the graph of two traceless derivatives. [Finite certification](triple_pair_grid.py)
   starts from the rounded centre, with no input from this search other than
@@ -848,6 +869,8 @@ python3 -B triple_experiment.py
 python3 -B triple_pair_design.py --search
 python3 -B triple_free_pair.py --search --audit --steps 4096
 python3 -B triple_pair_local.py
+python3 -B triple_joint_ceiling.py
+python3 -B triple_chord.py --stream | lake env lean -DwarningAsError=true --run checks/TripleChordReplay.lean
 python3 -B triple_pair_rounding.py
 python3 -B triple_pair_explore.py --limit 2636
 python3 -B triple_pair_explore.py --limit 2636 --pressure
