@@ -54,6 +54,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/inevitable-contact',
         'core/foundations/pending-and-arrow',
         'core/foundations/retention-and-entropy',
+        'core/foundations/correlations-and-time',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

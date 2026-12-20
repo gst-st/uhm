@@ -1,0 +1,40 @@
+// Every binary spin and three-site environment. The same autonomous
+// contact is used six times. Test both the midpoint and exact return.
+fn contact_echo(s:Bool,a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let t = s!=a;
+    let u = t!=b;
+    let v = u!=c;
+    let w = v!=a;
+    let x = w!=b;
+    let y = x!=c;
+    (y==s) && (v==(s!=(a!=(b!=c)))) && (w==(s!=(b!=c)))
+}
+
+// Two equal-weight trials. A pair disperses precisely if the
+// incoming spins agree and the contacts differ. The opposite
+// transition needs correlated spin and contact changes.
+fn pair_order(s:Bool,t:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let p = s!=b;
+    let q = t!=c;
+    let spread = (s==t) && (p!=q);
+    let gather = (s!=t) && (p==q);
+    (spread==((s==t) && (b!=c))) && (gather==((s!=t) && (b!=c)))
+}
+
+// u,v stand for the parity of arbitrary blocks on either side
+// of one missing cell. The two completions give opposite returns.
+// The same holds on hiding the spin instead.
+fn hidden_return(s:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let before = s!=u;
+    let low = before!=v;
+    let high = (!before)!=v;
+    let same_tape = u!=v;
+    let flipped_spin = (!u)!=v;
+    (low!=high) && (same_tape!=flipped_spin)
+}

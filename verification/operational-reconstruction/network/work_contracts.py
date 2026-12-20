@@ -162,13 +162,28 @@ def install(app, arity, quantify, telescope, universe):
             ('tot', le(add('c', 'd'), add('a', 'b'))), ('more', le('b', 'd'))],
             le('c', 'a'))
 
-    return {'work_chain': chain, 'work_depart': depart,
+    def double_delay():
+        e, p, f, g, r, w = map(op, ('E', 'P', 'f', 'g', 'r', 'w'))
+        endo = arity('X', 'X')
+        flip = quantify(xs('ij'), arity(e(i, j), e(g(r(i)), r(f(j)))))
+        even = quantify(xs('ij'), arity(e(i, r(j)), p(w(i), w(j))))
+        return telescope([
+            ('X', universe), ('V', universe), ('E', rel), ('P', arity('V', 'V', universe)),
+            ('f', endo), ('g', endo), ('r', endo), ('w', arity('X', 'V')),
+            ('flip', flip), ('even', even), *xs('xy'), ('hit', e('y', f('x')))],
+            p(w(g(r('y'))), w(f(f('x')))))
+
+    return {'double_delay': double_delay, 'work_chain': chain, 'work_depart': depart,
             'origin_factor': factor, 'origin_cancel': cancel,
             'polarity_three': polarity, 'wire_lock': wire,
             'separating_row': separating, 'crossed_step': crossed,
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('Correlations.vr', 'pi-id', 'double_delay', None, 'w(f(f(x))))\nproof', 'w(f(x)))\nproof'),
+        ('CorrelationControls.vr', 'finite', 'hidden_return', 8, 'let high = (!before)!=v;', 'let high = before!=v;'),
+        ('CorrelationControls.vr', 'finite', 'contact_echo', 16, 'let w = v!=a;', 'let w = v!=b;'),
+        ('CorrelationControls.vr', 'finite', 'pair_order', 16, 'gather==((s!=t)', 'gather==((s==t)'),
         ('Retention.vr', 'pi-id', 'threshold_balance', None, 'more:L(b,d)', 'more:L(d,b)'),
         ('Retention.vr', 'pi-id', 'wave_collision', None, 'earlier(gap(y))', 'earlier(y)'),
         ('Retention.vr', 'pi-id', 'vital_alternative', None, 'tail:L(y)', 'tail:L(x)'),

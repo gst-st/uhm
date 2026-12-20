@@ -89,7 +89,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRepeatCost',
            'ActicaLateService', 'ActicaVital', 'ActicaFluctuation',
            'ActicaWindowVolume', 'ActicaReturnBudget', 'ActicaThermalSource',
-           'ActicaConcentration', 'ActicaEntropyScale')
+           'ActicaConcentration', 'ActicaEntropyScale',
+           'ActicaOrientationBias', 'ActicaCorrelationAge', 'ActicaRecordBudget',
+           'ActicaCorrelationRing', 'ActicaCorrelationLaw', 'ActicaHiddenParity')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -277,4 +279,22 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Concentration.faces', 'UHM.Concentration.exchange', 'UHM.EntropyScale.Scale',
                        'UHM.EntropyScale.size', 'UHM.EntropyScale.copies', 'UHM.EntropyScale.Gain',
                        'UHM.EntropyScale.bits', 'UHM.EntropyScale.weight'))
+        public.update(('UHM.OrientationBias.Motion', 'UHM.OrientationBias.trace',
+                       'UHM.OrientationBias.Closed', 'UHM.OrientationBias.restrict',
+                       'UHM.OrientationBias.mass', 'UHM.OrientationBias.surplus',
+                       'UHM.OrientationBias.gap', 'UHM.OrientationBias.circle',
+                       'UHM.OrientationBias.mark', 'UHM.CorrelationAge.aged',
+                       'UHM.CorrelationAge.loss', 'UHM.RecordBudget.record',
+                       'UHM.RecordBudget.mult', 'UHM.RecordBudget.Fresh',
+                       'UHM.RecordBudget.tapes', 'UHM.RecordBudget.spin',
+                       'UHM.RecordBudget.undo', 'UHM.RecordBudget.tap',
+                       'UHM.CorrelationRing.Site', 'UHM.CorrelationRing.tick',
+                       'UHM.CorrelationRing.turn', 'UHM.CorrelationRing.ring',
+                       'UHM.CorrelationRing.width', 'UHM.CorrelationRing.parity',
+                       'UHM.CorrelationRing.words', 'UHM.CorrelationRing.sites',
+                       'UHM.CorrelationLaw.weight', 'UHM.CorrelationLaw.ambient',
+                       'UHM.CorrelationLaw.mark', 'UHM.CorrelationLaw.start',
+                       'UHM.CorrelationLaw.tally', 'UHM.CorrelationLaw.hits',
+                       'UHM.CorrelationLaw.on', 'UHM.CorrelationLaw.first',
+                       'UHM.HiddenParity.memory'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

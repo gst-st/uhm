@@ -1,0 +1,10 @@
+// f and g are whole k-step maps. Relate a reversed endpoint y
+// to the double delay via the conjugacy and an even readout.
+public theorem double_delay(
+    X:Type,V:Type,E:fn(X,X)->Type,P:fn(V,V)->Type,
+    f:fn(X)->X,g:fn(X)->X,r:fn(X)->X,w:fn(X)->V,
+    flip:fn<i:meta X,j:meta X>(E(i,j))->E(g(r(i)),r(f(j))),
+    even:fn<i:meta X,j:meta X>(E(i,r(j)))->P(w(i),w(j)),
+    x:X,y:X,hit:E(y,f(x))):
+    P(w(g(r(y))),w(f(f(x))))
+proof = even(g(r(y)),f(f(x)),flip(y,f(x),hit));

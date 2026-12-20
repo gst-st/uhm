@@ -110,3 +110,5 @@ $$
 Доказан условный механизм возникновения перепада объёма. Чтобы объяснить устойчивую термодинамическую стрелу мира, ещё нужно вывести физическую меру, начальные корреляции и то, почему при новых взаимодействиях снова доступна среда с нужной подготовкой. Просто считать её каждый раз свежей означало бы заранее выбрать направление времени.
 
 Lean проверяет общие утверждения в указанных модулях. Verum независимо проверяет [три шага вывода](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/Retention.vr) и [конечные таблицы](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RetentionControls.vr). [Контроль формулировок](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/work_contracts.py) включает преднамеренные ошибки. [Перебор малых систем](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_thermal.py) проверяет границы и случаи смены знака.
+
+[Где хранится направление времени?](./correlations-and-time) Проследим за образованием и повторным использованием записи в замкнутой среде.

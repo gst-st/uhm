@@ -417,6 +417,35 @@ Run the action audit with `--replay-kernels` and
 [three algebraic steps](Retention.vr) and [two finite controls](RetentionControls.vr)
 with [statement bindings and mutations](work_contracts.py).
 
+## Orientation, recurrent contacts and hidden records
+
+* [OrientationBias](../ActicaOrientationBias.lean) pairs centred words under
+  time reversal. It separates selection imbalance from preparation imbalance
+  and bounds every even sensor by the positive part of the weight difference.
+* [CorrelationAge](../ActicaCorrelationAge.lean) transports an even law by a
+  reversible action. At age k its unnormalised orientation equals lost overlap
+  at delay 2k. With stationary even background and an even mark the two
+  endpoint readings attain the bound. The branch multiplicities are explicit.
+* [CorrelationRing](../ActicaCorrelationRing.lean) embeds a controlled flip
+  and circulating register in the issued self-application. It also gives the
+  one-contact criterion for any joint input counts. [CorrelationLaw](../ActicaCorrelationLaw.lean)
+  derives both laps, the local comparison, the invariant tape distribution
+  and the exact orientation from a single preparation. [HiddenParity](../ActicaHiddenParity.lean)
+  gives two equally massive comparison ensembles. Every proper marginal
+  agrees, yet one predicts the return exactly and the other splits evenly.
+* [RecordBudget](../ActicaRecordBudget.lean) characterises conditional uniformity
+  by equal word fibres and exhibits a shortest reversible register. Each
+  equally weighted initial instance includes the entire unobserved environment.
+
+Run `python3 -B -m unittest test_correlations` in this directory. It independently
+pushes microscopic counts forward, including biased mixtures, omission of each
+site, and controls for the hypotheses of the double-delay law. The Lean
+entry point is [check_action_access.py](../check_action_access.py).
+Verum checks the [relational reversal step](Correlations.vr) and
+[three Boolean controls](CorrelationControls.vr) against the independent
+[statement bindings and mutations](work_contracts.py). The full sums,
+recurrences and arbitrary register lengths are proved in Lean.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

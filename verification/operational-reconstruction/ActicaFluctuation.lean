@@ -11,7 +11,7 @@ namespace UHM.Fluctuation
 
 variable {X M : Type} {xs : List X} {f g : X → X} {n : Nat}
 
-private theorem reorder {ys : List X} (unique : xs.Nodup) (sub : xs ⊆ ys)
+theorem reorder {ys : List X} (unique : xs.Nodup) (sub : xs ⊆ ys)
     (same : xs.length = ys.length) : xs.Perm ys := by
   induction xs generalizing ys with
   | nil =>
