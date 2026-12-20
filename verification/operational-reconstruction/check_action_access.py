@@ -86,7 +86,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaReadiness',
            'ActicaPending', 'ActicaRequestCost', 'ActicaArrowCut',
            'ActicaStored', 'ActicaFibreCost', 'ActicaPendingSource',
-           'ActicaRepeatCost')
+           'ActicaRepeatCost',
+           'ActicaLateService', 'ActicaVital', 'ActicaFluctuation',
+           'ActicaWindowVolume', 'ActicaReturnBudget', 'ActicaThermalSource',
+           'ActicaConcentration', 'ActicaEntropyScale')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -256,4 +259,22 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.PendingSource.silent', 'UHM.PendingSource.undoDrive'))
         public.update(('UHM.RepeatCost.Cell', 'UHM.RepeatCost.Index', 'UHM.RepeatCost.Writes',
                        'UHM.RepeatCost.wave', 'UHM.RepeatCost.source', 'UHM.RepeatCost.target'))
+        public.update(('UHM.Continuation.Possible', 'UHM.Continuation.Retains', 'UHM.Continuation.Late',
+                       'UHM.Continuation.Safe', 'UHM.Continuation.Enabled', 'UHM.Continuation.Serve',
+                       'UHM.Continuation.Terminal', 'UHM.Continuation.Fork.edge', 'UHM.Continuation.Fork.perform',
+                       'UHM.Vital.Lives', 'UHM.Vital.CycleAhead', 'UHM.Vital.probe',
+                       'UHM.Vital.policy', 'UHM.Vital.Survives', 'UHM.Vital.Rescue',
+                       'UHM.Vital.usable', 'UHM.Vital.Robust', 'UHM.Fluctuation.cell',
+                       'UHM.Fluctuation.volume', 'UHM.Fluctuation.transitions', 'UHM.Fluctuation.paths',
+                       'UHM.Fluctuation.arrivals', 'UHM.Fluctuation.smallCells', 'UHM.Fluctuation.drops',
+                       'UHM.WindowVolume.Holds', 'UHM.WindowVolume.Index', 'UHM.WindowVolume.slots',
+                       'UHM.WindowVolume.sample', 'UHM.WindowVolume.prior', 'UHM.ReturnBudget.Window',
+                       'UHM.ReturnBudget.remains', 'UHM.ReturnBudget.survivors', 'UHM.ReturnBudget.wave',
+                       'UHM.ReturnBudget.budget', 'UHM.ThermalSource.Guarantee', 'UHM.Concentration.Table',
+                       'UHM.Concentration.micro', 'UHM.Concentration.shortage', 'UHM.Concentration.row',
+                       'UHM.Concentration.visible', 'UHM.Concentration.hidden', 'UHM.Concentration.Flat',
+                       'UHM.Concentration.Spreads', 'UHM.Concentration.sorted', 'UHM.Concentration.mixed',
+                       'UHM.Concentration.faces', 'UHM.Concentration.exchange', 'UHM.EntropyScale.Scale',
+                       'UHM.EntropyScale.size', 'UHM.EntropyScale.copies', 'UHM.EntropyScale.Gain',
+                       'UHM.EntropyScale.bits', 'UHM.EntropyScale.weight'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

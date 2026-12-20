@@ -76,24 +76,25 @@ theorem member {xs : List I} {f : I → X} {y : X} {i : I} :
     i ∈ fibre xs f y ↔ i ∈ xs ∧ f i = y := by
   simp only [fibre,List.mem_filter,decide_eq_true_eq]
 
+theorem fit {l zs : List I} (once : l.Nodup) (sub : l ⊆ zs) :
+    l.length ≤ zs.length := by
+  induction l generalizing zs with
+  | nil => exact Nat.zero_le _
+  | cons x xs ih =>
+    obtain ⟨a,b,rfl⟩ := List.append_of_mem (sub List.mem_cons_self)
+    obtain ⟨different,unique⟩ := List.nodup_cons.mp once
+    have shorter : xs ⊆ a ++ b := by
+      intro y hy
+      rcases List.mem_append.mp (sub (List.mem_cons_of_mem x hy)) with u|v
+      · exact List.mem_append_left _ u
+      exact List.mem_append_right _ ((List.mem_cons.mp v).resolve_left
+        (fun eq => different (eq ▸ hy)))
+    have len := ih unique shorter
+    simp only [List.length_cons,List.length_append] at len ⊢
+    omega
+
 private theorem bound {ys : List (Fin m)} (nd : ys.Nodup) : ys.length ≤ m := by
-  have aux (l zs : List (Fin m)) (once : l.Nodup) (sub : l ⊆ zs) :
-      l.length ≤ zs.length := by
-    induction l generalizing zs with
-    | nil => exact Nat.zero_le _
-    | cons x xs ih =>
-      obtain ⟨a,b,rfl⟩ := List.append_of_mem (sub List.mem_cons_self)
-      obtain ⟨different,unique⟩ := List.nodup_cons.mp once
-      have shorter : xs ⊆ a ++ b := by
-        intro y hy
-        rcases List.mem_append.mp (sub (List.mem_cons_of_mem x hy)) with u|v
-        · exact List.mem_append_left _ u
-        exact List.mem_append_right _ ((List.mem_cons.mp v).resolve_left
-          (fun eq => different (eq ▸ hy)))
-      have len := ih _ unique shorter
-      simp only [List.length_cons,List.length_append] at len ⊢
-      omega
-  have h := aux ys (List.finRange m) nd (fun {_} _ => List.mem_finRange _)
+  have h := fit (zs := List.finRange m) nd (fun {_} _ => List.mem_finRange _)
   rwa [List.length_finRange] at h
 
 /-- Counting on just one fibre. Injectivity is needed only on the
@@ -114,7 +115,7 @@ theorem lower (xs : List I) (once : xs.Nodup) (f : I → X) (y : X)
 
 variable [DecidableEq I]
 
-private theorem index_lt {xs : List I} {x : I} (h : x ∈ xs) :
+theorem index_lt {xs : List I} {x : I} (h : x ∈ xs) :
     xs.idxOf x < xs.length := by
   induction xs with
   | nil => contradiction

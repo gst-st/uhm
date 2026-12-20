@@ -1,0 +1,37 @@
+// Exhaust every endomap of four microstates. With preparation 00,
+// three guaranteed usable delays occupy the entire complement.
+fn unequal_bits(x:Bool,y:Bool,i:Bool,j:Bool)->Bool {
+    (x!=i) || (y!=j)
+}
+fn lookup(x:Bool,y:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    (!x && ((!y && a) || (y && b))) || (x && ((!y && c) || (y && d)))
+}
+fn return_at_capacity(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool,g:Bool,h:Bool)->Bool
+    ensures result
+{
+    let perm = unequal_bits(a,b,c,d) && unequal_bits(a,b,e,f) &&
+        unequal_bits(a,b,g,h) && unequal_bits(c,d,e,f) &&
+        unequal_bits(c,d,g,h) && unequal_bits(e,f,g,h);
+    let x = lookup(a,b,a,c,e,g);
+    let y = lookup(a,b,b,d,f,h);
+    let u = lookup(x,y,a,c,e,g);
+    let v = lookup(x,y,b,d,f,h);
+    let i = lookup(u,v,a,c,e,g);
+    let j = lookup(u,v,b,d,f,h);
+    let holds = (a || b) && (x || y) && (u || v);
+    !perm || !holds || (!i && !j)
+}
+
+// All two-state private graphs and both possible service edges
+// from state 0. Compare bounded paths with reachable cycles.
+fn last_offer(a:Bool,b:Bool,c:Bool,d:Bool,s:Bool,t:Bool)->Bool
+    ensures result
+{
+    let from0 = (a && (a || b)) || (b && (c || d));
+    let from1 = (c && (a || b)) || (d && (c || d));
+    let private0 = a || (b && c) || (b && d);
+    let private1 = d || (c && b) || (c && a);
+    let by_walk = ((a || s) && from0) || ((b || t) && from1);
+    let by_cycle = private0 || (s && private0) || (t && private1);
+    by_walk==by_cycle
+}

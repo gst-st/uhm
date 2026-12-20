@@ -1,0 +1,31 @@
+// Cancelling the earlier prefix of two intersecting waves
+// leaves a positive-time return to the preparation.
+public theorem wave_collision(
+    X:Type,E:fn(X,X)->Type,Void:Type,
+    earlier:fn(X)->X,gap:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X>(E(earlier(i),earlier(j)))->E(i,j),
+    x:X,y:X,hit:E(earlier(x),earlier(gap(y))),outside:fn(E(x,gap(y)))->Void):
+    Void
+proof = outside(cancel(x,gap(y),hit));
+
+// An indefinite tail after the last offer starts with one real
+// step. The private branch would give an unaided indefinite run.
+public theorem vital_alternative(
+    X:Type,G:fn(X,X)->Type,H:fn(X,X)->Type,L:fn(X)->Type,Void:Type,
+    x:X,y:X,tail:L(y),exposed:fn(L(x))->Void,
+    prepend:fn<i:meta X,j:meta X>(G(i,j),L(j))->L(i),
+    cases_:fn(fn(G(x,y))->Void,fn(H(x,y))->Void)->Void,
+    lost:fn(H(x,y),L(y))->Void):
+    Void
+proof = cases_(|e:G(x,y)| exposed(prepend(x,y,e,tail)),|e:H(x,y)| lost(e,tail));
+
+// One direction of the threshold balance. If more excess becomes
+// hidden while the total does not grow, visible excess cannot rise.
+public theorem threshold_balance(
+    X:Type,L:fn(X,X)->Type,add:fn(X,X)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(L(i,j),L(j,k))->L(i,k),
+    mono:fn<i:meta X,j:meta X,k:meta X>(L(j,k))->L(add(i,j),add(i,k)),
+    strip:fn<i:meta X,j:meta X,k:meta X>(L(add(i,k),add(j,k)))->L(i,j),
+    a:X,b:X,c:X,d:X,tot:L(add(c,d),add(a,b)),more:L(b,d)):
+    L(c,a)
+proof = strip(c,a,b,trans(add(c,b),add(c,d),add(a,b),mono(c,b,d,more),tot));

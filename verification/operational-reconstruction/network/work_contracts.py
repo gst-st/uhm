@@ -132,11 +132,49 @@ def install(app, arity, quantify, telescope, universe):
             ('hit', pred('y')), ('encode', arity(pred('y'), read(label('y')))),
             ('decode', arity(read(label('x')), pred('x')))], 'Void')
 
+    def wave_collision():
+        eq, early, gap = map(op, ('E', 'earlier', 'gap'))
+        back = quantify(xs('ij'), arity(eq(early(i), early(j)), eq(i, j)))
+        return telescope([
+            ('X', universe), ('E', rel), ('Void', universe), ('earlier', arity('X', 'X')),
+            ('gap', arity('X', 'X')), ('cancel', back), *xs('xy'),
+            ('hit', eq(early('x'), early(gap('y')))),
+            ('outside', arity(eq('x', gap('y')), 'Void'))], 'Void')
+
+    def vital_alternative():
+        private, offer, lives = map(op, ('G', 'H', 'L'))
+        prepend = quantify(xs('ij'), arity(private(i, j), lives(j), lives(i)))
+        cases = arity(arity(private('x', 'y'), 'Void'), arity(offer('x', 'y'), 'Void'), 'Void')
+        return telescope([
+            ('X', universe), ('G', rel), ('H', rel), ('L', arity('X', universe)),
+            ('Void', universe), *xs('xy'), ('tail', lives('y')),
+            ('exposed', arity(lives('x'), 'Void')), ('prepend', prepend), ('cases_', cases),
+            ('lost', arity(offer('x', 'y'), lives('y'), 'Void'))], 'Void')
+
+    def threshold_balance():
+        le, add = op('L'), op('add')
+        trans = quantify(xs('ijk'), arity(le(i, j), le(j, k), le(i, k)))
+        mono = quantify(xs('ijk'), arity(le(j, k), le(add(i, j), add(i, k))))
+        strip = quantify(xs('ijk'), arity(le(add(i, k), add(j, k)), le(i, j)))
+        return telescope([
+            ('X', universe), ('L', rel), ('add', arity('X', 'X', 'X')),
+            ('trans', trans), ('mono', mono), ('strip', strip), *xs('abcd'),
+            ('tot', le(add('c', 'd'), add('a', 'b'))), ('more', le('b', 'd'))],
+            le('c', 'a'))
+
     return {'work_chain': chain, 'work_depart': depart,
             'origin_factor': factor, 'origin_cancel': cancel,
             'polarity_three': polarity, 'wire_lock': wire,
             'separating_row': separating, 'crossed_step': crossed,
-            'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre}, [
+            'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
+            'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
+            'threshold_balance': threshold_balance}, [
+        ('Retention.vr', 'pi-id', 'threshold_balance', None, 'more:L(b,d)', 'more:L(d,b)'),
+        ('Retention.vr', 'pi-id', 'wave_collision', None, 'earlier(gap(y))', 'earlier(y)'),
+        ('Retention.vr', 'pi-id', 'vital_alternative', None, 'tail:L(y)', 'tail:L(x)'),
+        ('RetentionControls.vr', 'finite', 'return_at_capacity', 256,
+         '!perm || !holds', '!holds'),
+        ('RetentionControls.vr', 'finite', 'last_offer', 64, 't && private1', 't && private0'),
         ('Pending.vr', 'pi-id', 'rewind_pair', None, 'merge:E(f(f(x)),f(f(y)))', 'merge:E(f(f(x)),f(f(x)))'),
         ('Pending.vr', 'pi-id', 'label_fibre', None, 'invariant:E(label(y),label(x))',
          'invariant:E(label(x),label(y))'),

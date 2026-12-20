@@ -380,6 +380,43 @@ Run the action audit with `--replay-kernels` and
 [overflow, inverse and two-write controls](PendingControls.vr)
 with [independent signatures and mutations](work_contracts.py).
 
+## Continued action and entropy
+
+[Late service](../ActicaLateService.lean) characterizes the permitted
+delays for retaining a chosen family of actions. Keeping every exact
+transition possible is equivalent on a traversed edge to a return path.
+[Vital](../ActicaVital.lean) derives a two-valued test from a different
+intervention. On the last offer the source can take a private step or
+accept service. Only private production remains afterwards. Walk length
+equal to the inventory size detects indefinite private production and
+the proof builds a policy. Always available certified self-production
+would remove the need for external rescue.
+
+[ThermalSource](../ActicaThermalSource.lean) transports this test along
+funded calls in both foundational interfaces. The withdrawal graphs are
+fixed before inspecting the waiting law. For an unrestricted permutation,
+a guarantee at delays 1 through n from *every* initially incapable state
+exists iff the capable volume is at least n times the incapable volume.
+[WindowVolume](../ActicaWindowVolume.lean) constructs a meeting law and
+bounds occupancy for arbitrary finer readings sampled across all delays.
+[ReturnBudget](../ActicaReturnBudget.lean) bounds the sum of uninterrupted
+durations even without a guarantee, proves forced return at saturation
+and proves that the window test is invariant under inverting the law.
+
+[Fluctuation](../ActicaFluctuation.lean) checks inverse word counts
+and conditional frequency bounds under uniform preparation. The exact
+integer comparisons in [EntropyScale](../ActicaEntropyScale.lean) use
+strict volume order and independent composition. [Concentration](../ActicaConcentration.lean)
+allows nonuniform microscopic weights. It gives the threshold balance
+and opposite signs under one fixed site exchange. None of the proofs
+postulates a fresh bath, derives a physical measure or selects a cosmic
+past boundary.
+
+Run the action audit with `--replay-kernels` and
+`python3 -B -m unittest test_thermal test_arrow`. Verum checks
+[three algebraic steps](Retention.vr) and [two finite controls](RetentionControls.vr)
+with [statement bindings and mutations](work_contracts.py).
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.
