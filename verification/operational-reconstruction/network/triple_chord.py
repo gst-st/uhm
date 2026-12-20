@@ -158,6 +158,20 @@ def cover(segments, proof, padding=Q(0), *, limit=100000, stream=None):
     require(type(radius) is Q and type(level) is Q and len(a) == len(b) == 7 and
             all(type(l) is type(h) is Q and 0 < l <= h <= 1
                 for l, h in [*a, *b]), 'invalid local enclosure')
+    def inside(p, q):
+        return ((_near(p, a, radius) and _near(q, b, radius)) or
+                (_near(p, b, radius) and _near(q, a, radius)))
+    return _cover(segments, level, padding, limit, stream, inside)
+
+
+def strict_cover(segments, target, padding=Q(0), *, limit=100000, stream=None):
+    """Prove a strict bound everywhere, with no use of local optimality."""
+    require(type(target) is Q and type(padding) is Q and 0 <= 4*padding < target,
+            'invalid strict target or padding')
+    return _cover(segments, target-4*padding, padding, limit, stream, None)
+
+
+def _cover(segments, level, padding, limit, stream, inside):
     require(len(segments) == 2 and all(len(s) == 2 for s in segments)
             and all(len(row) == 7 and min(row) >= 0 and sum(row) == 1 and
                     all(type(x) is Q for x in row) for s in segments for row in s),
@@ -170,8 +184,7 @@ def cover(segments, proof, padding=Q(0), *, limit=100000, stream=None):
         require(steps < index(limit), ('unresolved rectangles', len(pending), boxes, local))
         steps += 1
         p, q = ends = pending.pop()
-        if ((_near(p, a, radius) and _near(q, b, radius)) or
-                (_near(p, b, radius) and _near(q, a, radius))):
+        if inside is not None and inside(p, q):
             local += 1
             if stream is not None:
                 print('L', file=stream)

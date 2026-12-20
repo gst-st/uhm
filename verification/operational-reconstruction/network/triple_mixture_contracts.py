@@ -126,7 +126,29 @@ def install(app, arity, arrow, quantify, telescope, universe):
         inputs += [('upper', le('energy',panel('e'))), ('lower', le(panel('l'),'norm'))]
         return telescope(inputs, lt('energy', mul('g','norm')))
 
+    def budget():
+        sq, pos, lt = map(op, ('sq','pos','lt'))
+        i,j,k,p,q = 'ijkpq'
+        inputs = [('K',universe)] + repeated('add mul sq', scalar)
+        inputs += [('le',order), ('lt',order), ('pos',arrow('K',universe))]
+        inputs += [
+            ('polar', law('ij','KK', add(sq(i,j),mul(add(i,i),add(j,j))), mul(add(i,j),add(i,j)))),
+            ('grow', rule('ij','KK', eq('K',i,i), le(i,add(i,j)))),
+            ('carry', rule('ijk','KKK',eq('K',j,k),le(i,j),le(i,k))),
+            ('left', rule('ijk','KKK',le(i,j),le(mul(k,i),mul(k,j)))),
+            ('right', rule('ijk','KKK',le(i,j),le(mul(i,k),mul(j,k)))),
+            ('strict', rule('ijk','KKK',pos(k),lt(i,j),lt(mul(k,i),mul(k,j)))),
+            ('commute', law('ijk','KKK',mul(i,mul(j,k)),mul(j,mul(i,k)))),
+            ('shift', rule('ijk','KKK',eq('K',i,j),le(j,k),le(i,k))),
+            ('chain', rule('ijpq','KKKK',le(i,j),lt(j,p),le(p,q),lt(i,q)))]
+        inputs += repeated('u v e g m n','K')
+        r = add('u','v')
+        inputs += [('nonzero',pos(mul(r,r))), ('strictBound',lt('e',mul('g','m'))),
+                   ('support',le(mul(mul(r,r),'m'),'n'))]
+        return telescope(inputs,lt(mul(sq('u','v'),'e'),mul('g','n')))
+
     controls = [
+        ('mixture_budget', budget, 'strictBound:lt(e,mul(g,m))', 'strictBound:le(e,mul(g,m))'),
         ('mixture_determinant', determinant, 't(diff(mul(a,d),mul(b,c)),sub(D(p,v),D(q,w)))',
          't(diff(mul(b,c),mul(a,d)),sub(D(p,v),D(q,w)))'),
         ('mixture_quarter', quarter, 'le(mul(x,y),q)\nproof', 'le(mul(x,x),q)\nproof'),

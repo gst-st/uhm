@@ -264,6 +264,58 @@ Let $U_{ij}$ be the sum of the padded squares for both shots at a corner. If $U_
 
 The [subdivision](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_chord.py) uses rational endpoints with error at most $10^{-22}$. Put $h=10^{-16}+10^{-22}$ and subtract $4h$ from the certified lower endpoint of the local gain to obtain $\tau$. The [perturbation theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleContinuity.lean) covers the entire tube. The [independent Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleChordReplay.lean) reconstructs the endpoint bounds from the dyadic root box and checks every split. In one replay $4931$ rectangles passed the strict test and $13$ lay wholly inside one of the two local boxes after allowing for $h$. The directions are numerical proposals, so the tree can vary. This result uses the local certificate and its analytic premises below.
 
+### Excluding whole families of lines {#line-families}
+
+**Two distinct peaks.** The gain has at least two inequivalent strict local maxima. The [interval calculation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_family.py) for the lower peak gives
+
+$$
+471692755128059942384830645\le 10^{30}\gamma_{\rm other}
+\le471692755128059942384830646 .
+$$
+
+It uses the same Schur and curvature tests, with penalty $4$ and radius $2^{-33}$. The disjoint gain intervals rule out equivalence by relabelling or exchanging shots. A separate [strict cover](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_chord.py) excludes its entire chord plus a max-norm tube of radius $5\cdot10^{-6}$ around each shot. Every rectangle must pass the strict test, including the one containing the lower peak. These results use the interval evaluator and the analytic assumptions of the local proof.
+
+**A single residual for a continuum of settings.** Let $p,q$ be endpoints, $r=ap+bq$, $s=cp+dq$, with nonnegative coefficients summing to one in each row. Assume all triple masses are positive, allowing individual zeros. Choose two pair-balanced vectors $v,w\in\ker P$ and a reference $h$. Write
+
+$$
+X=D_pv,\quad Y=D_qw,\quad R=X-Y,\quad
+L=2\langle h,X+Y\rangle-\|h\|^2 .
+$$
+
+A sufficient test to exclude every pair at threshold $\tau>0$ is
+
+$$
+\langle h,D_pw\rangle,\ \langle h,D_qv\rangle\ge0,\qquad
+\|A(t)R\|^2<\tau^2 L\quad\forall t\in[p,q].
+$$
+
+Only one variable remains in this test. To see why, use the two parts of a trial direction
+
+$$
+x=D_r(dv+cw),\qquad y=D_s(bv+aw),\qquad z=x+y.
+$$
+
+Both parts are node-balanced. The first vanishes in the first measurement and the second in the second. Their difference is $(ad-bc)R$. Therefore the summed energy of $z$ equals that of $R$ multiplied by $(ad-bc)^2$. Put $k=ad+bc$. Expanding the tangent lower bound at $kh$ gives
+
+$$
+\|z\|^2\ge k^2 L+4k\big(ac\langle h,D_pw\rangle+bd\langle h,D_qv\rangle\big).
+$$
+
+Since $(ad-bc)^2\le k^2$, for $k>0$ the two estimates give $\gamma<\tau$. At $k=0$ both shots repeat one endpoint and a single-shot kernel applies. [Lean proves the reduction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleFamily.lean) and [Verum checks the determinant and strict comparison](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr).
+
+**Independent endpoint variation.** Keep $v,w,h$ fixed over two convex sets of endpoints. At any fixed actual shot $t$, the squared residual response is convex in the two endpoints, and $L$ is affine. Thus check all vertex pairs at *all possible actual shots*, including those on other chords in the family. For a nominal shot $t_0$ with $\|t-t_0\|_\infty\le e$, the extra allowance in the response norm is at most $\sqrt{15}\,e\|R\|$. The small residual controls the price of moving the line.
+
+**Exact coverage.** Choose endpoints $p_0,q_0$ with precisely one zero each, at different sites, and reduced denominators at most $12$ independently. For each endpoint $u_0$ independently allow all mixtures of the form
+
+$$
+u=(1-\varepsilon)u_0+\varepsilon y,\qquad
+\varepsilon=1/1000,\qquad y\in\Delta(\operatorname{supp}u_0).
+$$
+
+Every pair on every resulting chord has gain strictly below the [attained threshold](#grid) $\tau=4994368923149319267/10^{22}$. Each family needs $6^2$ vertex pairs. The segment joining the two barycentres gives $e=5\varepsilon/6$. The [search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_family.py) proposes directions using singular vectors. The [independent Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleFamilyReplay.lean) accepts only integer directions satisfying all kernel, support and interval checks. It computes orbit sizes and rejects duplicates and incomplete coverage. This is a finite replay separate from the field proof.
+
+There are $923$ primitive centres per facet, hence $7\cdot6\cdot923^2=35\,781\,018$ labelled oriented families, or $8778$ classes up to symmetry. The size of the remaining problem matters. In the product of two fixed endpoint facets these families occupy only $923^2\varepsilon^{10}=8.51929\cdot10^{-25}$ of the flat volume. The small simplices are disjoint because distinct rational centres differ by at least $1/144$ in some coordinate. This fraction concerns the endpoint coordinates, with no claim about a distribution of experiments.
+
 ### What can be excluded globally {#pair-cap}
 
 Let $\Gamma_2$ be the supremum for two equally exposed preparations. The following bounds apply to the entire pair of simplices, including the limit at zero populations. The gap between them is open.
@@ -347,6 +399,14 @@ T(a)={}&3a^6-610a^5+56651a^4-3007368a^3\\
 $$
 
 [Exact elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_parabola.py) verifies the identity at the fifteen integers from $0$ to $14$ and checks ranks at the roots. [Lean proves](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleParabolaFactor.lean) the interpolation implication and $T(a)>0$ over the entire real line by a positive constant plus three weighted squares. The determinant samples and degree bound are external inputs. At $a=-3$ only one site is dark. On $\ker N$ the node identity below recovers every missing pair equation from the bright pairs, so the determinant test still applies.
+
+**Can another measurement recover the missing direction?** For $a=28,34,52$ a single weight difference stays invisible everywhere on the positive part of the line. For $a=322$ any two distinct positive positions lose one direction, yet **any three distinct positive positions recover all the weights**. This statement concerns exact identifiability. It gives no uniform stability as positions coalesce.
+
+To see why the positions can move, divide a common invisible vector by the product of the $k$ triple masses and call the result $u$. After cancellation the equations are $P\prod_{j\ne i}D_{r_j}u=0$ for each omitted setting $i$. The products omitting one factor form a basis of binary forms of degree $k-1$. Evaluation at the projective zero of each factor isolates its omitted product. Hence the nullity depends only on $k$ on a fixed line. [Lean proves the three-position equivalence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TriplePersistent.lean) by two successive linear eliminations. The [integer rank checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_persistent.py) give $(14,1,1,1,1)$ in the first three cases and $(14,1,0,0,0)$ in the fourth, for one through five positions.
+
+More generally put $R_B=m_B(p)/m_B(q)$ for triple masses at two positive settings. For each pair, five moment equations suffice to separate all distinct ratios by Vandermonde inversion. Thus after five positions only persistent directions remain. Within a ratio class $\lambda$, group sites by the values of $p_i-\lambda q_i$. Only triples with zero sum of those values occur. A pair determines the value of its third site, so each multiset of three values separates. In a group of size $n$ used $m$ times, the local condition is the kernel of incidence from $m$-subsets to $(m-1)$-subsets. The [finite check](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_triple_persistent.py) verifies the span and rank of the local alternating vectors for all $18$ possible sizes. Imposing the condition in each factor leaves the tensor product of these kernels.
+
+Equivalently, persistence requires and suffices that three disjoint pairs can be chosen with equal values within each pair and zero sum across the three chosen values. Give the eight transversals alternating signs and multiply them by $m_B(q)$. On that support the two masses are proportional. For $a=28,34,52$ the respective matchings are $(16)(25)(34)$, $(17)(26)(35)$ and $(27)(36)(45)$. The general spanning argument and the numerical ranks are separate from the Lean implications.
 
 **Two nearly dark sites.** Let $x\ge y$ be the two smallest populations of either preparation $p$. Then $\gamma^2\le(569/1280)(x+y)^2$, regardless of the other preparation $q$. To see why, take the kernel of the pair-versus-triple incidence matrix and multiply each component by its triple mass at $q$. These at least fourteen independent directions annihilate $A(q)$ and belong to $\ker N$ by the vanishing pair sums. Setting the ten bright rows of $A(p)$ to zero leaves a subspace of dimension at least four.
 

@@ -15,4 +15,10 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "TripleStationary", "TripleStrip", "TripleGrid",
   "TripleInverseBox", "TripleSchurBox", "TripleResponseBox", "TripleVariationBox",
   "TripleJetBox", "TripleSparseBox", "TripleSystemBox", "TripleHessianBox", "TripleCurvatureBox",
-  "TripleParabola", "TripleParabolaFactor", "TripleMix", "TripleChord", "TripleCollision"]
+  "TripleParabola", "TripleParabolaFactor", "TripleMix", "TripleChord", "TripleCollision",
+  "TripleFamily", "TriplePersistent"]
+
+[[lean_exe]]
+name = "triple_family_replay"
+srcDir = "checks"
+root = "TripleFamilyReplay"

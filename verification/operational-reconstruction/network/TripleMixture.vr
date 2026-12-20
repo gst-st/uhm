@@ -152,3 +152,33 @@ proof = (|edge:fn<r:meta K,s:meta K,i:meta K,j:meta K,p:meta K,q:meta K>(
                                strong(r,i,mul(g,p),pr,a),weak(s,j,mul(g,q),hs,b)),
             |ps:lt(z,s)| second(mul(r,i),mul(s,j),mul(r,mul(g,p)),mul(s,mul(g,q)),
                                 weak(r,i,mul(g,p),hr,a),strong(s,j,mul(g,q),ps,b)))));
+
+// u=ad and v=bc are nonnegative cross products. sq(u,v)=(u-v)^2.
+// This law on the nonnegative cone retains the strict inequality even
+// when the determinant vanishes. The repeated pure endpoint (u+v=0)
+// is handled separately by the single-shot kernel in TripleFamily.lean.
+public theorem mixture_budget(
+    K:Type,add:fn(K,K)->K,mul:fn(K,K)->K,sq:fn(K,K)->K,
+    le:fn(K,K)->Type,lt:fn(K,K)->Type,pos:fn(K)->Type,
+    polar:fn<i:meta K,j:meta K>(Path<K>(i,i))->
+        Path<K>(add(sq(i,j),mul(add(i,i),add(j,j))),mul(add(i,j),add(i,j))),
+    grow:fn<i:meta K,j:meta K>(Path<K>(i,i))->le(i,add(i,j)),
+    carry:fn<i:meta K,j:meta K,k:meta K>(Path<K>(j,k),le(i,j))->le(i,k),
+    left:fn<i:meta K,j:meta K,k:meta K>(le(i,j))->le(mul(k,i),mul(k,j)),
+    right:fn<i:meta K,j:meta K,k:meta K>(le(i,j))->le(mul(i,k),mul(j,k)),
+    strict:fn<i:meta K,j:meta K,k:meta K>(pos(k),lt(i,j))->lt(mul(k,i),mul(k,j)),
+    commute:fn<i:meta K,j:meta K,k:meta K>(Path<K>(i,i))->Path<K>(mul(i,mul(j,k)),mul(j,mul(i,k))),
+    shift:fn<i:meta K,j:meta K,k:meta K>(Path<K>(i,j),le(j,k))->le(i,k),
+    chain:fn<i:meta K,j:meta K,p:meta K,q:meta K>(le(i,j),lt(j,p),le(p,q))->lt(i,q),
+    u:K,v:K,e:K,g:K,m:K,n:K,
+    nonzero:pos(mul(add(u,v),add(u,v))),strictBound:lt(e,mul(g,m)),support:le(mul(mul(add(u,v),add(u,v)),m),n)):
+    lt(mul(sq(u,v),e),mul(g,n))
+proof = chain(mul(sq(u,v),e),mul(mul(add(u,v),add(u,v)),e),
+    mul(mul(add(u,v),add(u,v)),mul(g,m)),mul(g,n),
+    right(sq(u,v),mul(add(u,v),add(u,v)),e,
+        carry(sq(u,v),add(sq(u,v),mul(add(u,u),add(v,v))),mul(add(u,v),add(u,v)),
+              polar(u,v,@builtin_refl(u)),grow(sq(u,v),mul(add(u,u),add(v,v)),@builtin_refl(sq(u,v))))),
+    strict(e,mul(g,m),mul(add(u,v),add(u,v)),nonzero,strictBound),
+    shift(mul(mul(add(u,v),add(u,v)),mul(g,m)),mul(g,mul(mul(add(u,v),add(u,v)),m)),mul(g,n),
+        commute(mul(add(u,v),add(u,v)),g,m,@builtin_refl(mul(add(u,v),add(u,v)))),
+        left(mul(mul(add(u,v),add(u,v)),m),n,g,support)));

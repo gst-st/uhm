@@ -766,7 +766,25 @@ or a fixed cost per switch changes the design problem.
   At each split the higher half comes first. Radius 10^-22 is reserved
   for rounding the two endpoints. Execution is separate from proof-term
   replay. The result inherits the analytic premises of the local certificate.
-  Different lines remain in the global problem.
+* [Family exclusion](TripleFamily.lean) transports two pair-kernel vectors
+  and bounds both measurements using a single residual on one segment.
+  The field proof includes convex interpolation over independently variable
+  endpoints, the zero cross-weight case, and the perturbation estimate on
+  the residual itself. [Verum](TripleMixture.vr) checks the determinant
+  and strict comparison. [The generator](triple_family.py) searches for
+  witnesses. [The separate Lean program](checks/TripleFamilyReplay.lean)
+  derives the orbit keys, multiplicities, full count, six vertices of each
+  endpoint cell and all inequalities from the two primitive endpoints and
+  two integer vectors. Its square-root-free comparison checks both signs
+  before squaring. A truncated stream, even if every record passes, fails.
+  Each endpoint has one zero on a different site and reduced denominator
+  at most 12 before mixing 1/1000 of any distribution on its support.
+  All 8778 orbits (35781018 oriented labelled families) fail to reach
+  4994368923149319267/10^22 at any positions along the chords.
+  This is a small subset of the full ten-dimensional space of lines.
+  The optional second-peak check reruns the local proof on a different
+  doublet and uses a strict tube cover without local acceptance leaves.
+  Its gain interval is disjoint from the leading peak's interval.
 * [Lattice search](triple_pair_rounding.py) proposes a count pair by
   reducing the graph of two traceless derivatives with a quadratic
   loss metric on their common kernel. [Finite certification](triple_pair_grid.py)
@@ -799,6 +817,12 @@ or a fixed cost per switch changes the design problem.
   parameters for a ≥ −3 are 28, 34, 52 and 322. Each loses one direction.
   [Lean witnesses](TripleParabola.lean) verify both normalized shots
   and the actual common kernel without invoking a determinant.
+  [Persistence](TriplePersistent.lean) eliminates any three pairwise
+  distinct positions and proves a sufficient proportional-support test for
+  a common direction. [Exact ranks](triple_persistent.py) distinguish
+  persistent losses at 28, 34 and 52 from a loss repaired by any third
+  distinct positive setting at 322. The five-position interpolation and
+  tensor-product argument are mathematical steps outside the kernel.
   [Interpolation](TripleParabolaFactor.lean) uses the degree bound and
   fifteen values of the normalized polynomial as inputs. It proves the
   sextic factor strictly positive by a weighted sum of squares plus a
@@ -877,6 +901,10 @@ python3 -B triple_free_pair.py --search --audit --steps 4096
 python3 -B triple_pair_local.py
 python3 -B triple_joint_ceiling.py
 python3 -B triple_chord.py --stream | lake env lean -DwarningAsError=true --run checks/TripleChordReplay.lean
+lake build triple_family_replay
+python3 -B triple_family.py --stream | .lake/build/bin/triple_family_replay
+python3 -B triple_family.py --secondary
+python3 -B triple_persistent.py
 python3 -B triple_pair_rounding.py
 python3 -B triple_pair_explore.py --limit 2636
 python3 -B triple_pair_explore.py --limit 2636 --pressure
