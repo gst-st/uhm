@@ -54,14 +54,15 @@ def column (p q : Row) (z : Vec) : Except String Column := do
 
 def dot {n : Nat} (a b : Fin n → Int) : Int := total fun i => a i*b i
 
-def above (cols : Array Column) (num den : Int) : Except String Bool := do
-  let mut mat := cols.map fun u => cols.map fun v =>
-    den^2 * (dot u.a v.a + dot u.b v.b) - 2*num^2*dot u.z v.z
+def positive (data : Array (Array Int)) (n : Nat) : Except String Bool := do
+  unless n > 0 && data.size == n && data.all (fun row => row.size == n) do
+    throw "wrong Gram dimension"
+  let mut mat := data
   let mut prev : Int := 1
-  for k in [:28] do
+  for k in [:n] do
     let pivot := mat[k]![k]!
     if pivot ≤ 0 then return false
-    for i in [k+1:28] do
+    for i in [k+1:n] do
       let mut row := mat[i]!
       for j in [k+1:i+1] do
         let num := pivot*row[j]! - row[k]!*mat[j]![k]!
@@ -70,6 +71,73 @@ def above (cols : Array Column) (num den : Int) : Except String Bool := do
       mat := mat.set! i row
     prev := pivot
   return true
+
+def above (cols : Array Column) (num den : Int) : Except String Bool :=
+  positive (cols.map fun u => cols.map fun v =>
+    den^2 * (dot u.a v.a + dot u.b v.b) - 2*num^2*dot u.z v.z) 28
+
+/- Dual test on all 14+14 coordinates of the two pair kernels.
+Check dimension, independence and balance of the alternating transversals. -/
+def pairBasis : Except String (Array Vec) := do
+  let rows : Array Vec := Array.ofFn fun e t => if hits (e : Fin 21) t then 1 else 0
+  unless ← positive (rows.map fun x => rows.map (dot x)) 21 do throw "dependent pair rows"
+  let mut vs : Array Vec := #[]
+  for t in axes 35 do
+    let (i,j,k) := triple t
+    if i.val ≥ 1 && j.val ≥ 3 && k.val ≥ 5 then
+      let rest := (axes 7).filter fun u => !has t u
+      let val (b : Fin 35) (u : Fin 7) : Int := if has b u then 1 else 0
+      let v : Vec := fun b => (val b i - val b rest[0]!) *
+        (val b j - val b rest[1]!) * (val b k - val b rest[2]!)
+      unless (axes 21).all (fun e => pairSum v e == 0) do throw "nonzero pair sums"
+      vs := vs.push v
+  unless ← positive (vs.map fun x => vs.map (dot x)) 14 do throw "incomplete pair basis"
+  return vs
+
+structure Trial where
+  z : Vec
+  sign : Int
+  left : Table
+  middle : Table
+  right : Table
+
+def trial (p m q : Row) (v : Vec) (s : Int) : Except String Trial := do
+  let mut d := 1
+  for t in axes 35 do
+    if v t != 0 then
+      for r in [p,m,q] do
+        d := Nat.lcm d (total r * mass r t).natAbs
+  if d == 0 then throw "zero denominator"
+  let z := fun t => (d : Int) * v t
+  let image (r : Row) : Except String Table := do
+    let mut out := #[]
+    for t in axes 35 do
+      let den := total r * mass r t
+      unless den > 0 && z t % den == 0 do throw "inexact response"
+      out := out.push (z t / den)
+    let nums := out
+    let table := Array.ofFn fun e => r (pair e).1 * r (pair e).2 *
+      pairSum (fun t => nums[t.val]!) e
+    return fun e => table[e.val]!
+  return ⟨z, s, ← image p, ← image m, ← image q⟩
+
+def residual (x y : Vector Int 7) : Except String Unit := do
+  let p : Row := x.get
+  let q : Row := y.get
+  unless total p == 10^11 && total q == total p && x.all (· > 0) && y.all (· > 0) do
+    throw "invalid control segment"
+  let m : Row := fun i => 617921*p i + 382079*q i
+  let vs ← pairBasis
+  let mut cols : Array Trial := #[]
+  for (r,s) in [(p,1),(q,-1)] do
+    for v in vs do
+      cols := cols.push (← trial p m q (fun t => mass r t * v t) s)
+  let form (a : Int) := cols.map fun u => cols.map fun v =>
+    let energy := 20251*dot u.left v.left + 1000000*dot u.middle v.middle +
+      16534*dot u.right v.right
+    u.sign*v.sign*10^20*energy - 1036785*a^2*dot u.z v.z
+  unless ← positive (form 6813223) 28 do throw "dual separation failed"
+  if ← positive (form 6813300) 28 then throw "inconsistent upper bound"
 
 def check (x y : Vector Int 7) (low den : Int) : Except String (Int × Int) := do
   let p : Row := x.get
@@ -84,6 +152,10 @@ def check (x y : Vector Int 7) (low den : Int) : Except String (Int × Int) := d
 end CountReplay
 open CountReplay
 def main : IO Unit := do
+  IO.ofExcept (residual
+    #v[1026555970,2479789908,6038791953,10822018521,11364992600,14556049703,53711801345]
+    #v[10736302640,8314154595,6355127990,31336563897,20090024829,9138977754,14028848295])
+  IO.println "Residual separator verified on both pair kernels."
   let old ← IO.ofExcept (check
     #v[1000647599,2417204597,5886384013,10548890786,11078161207,14188681920,52356214823]
     #v[10465338221,8104320709,6194736320,30545686995,19582989764,8908326857,13674786079]

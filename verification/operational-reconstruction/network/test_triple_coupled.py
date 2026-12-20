@@ -12,6 +12,7 @@ import triple_free_pair as free
 import triple_pair_design as design
 import triple_pair_explore as explore
 import triple_persistent as persistent
+import triple_residual as residual
 import triple_transversal as cube
 
 
@@ -20,6 +21,52 @@ def row(xs):
 
 
 class CoupledTests(TestCase):
+    def test_actual_pairs_break_uniform_barrier(self):
+        cells = list(residual.paired())
+        self.assertEqual([n for _,n in cells],[1225,1225])
+        for (cell,_),goal in zip(cells,(500,499),strict=True):
+            target = Q(goal,10**6)
+            self.assertLess(target,residual.LOW)
+            with patch.object(coupled,'verify',side_effect=AssertionError('wrong scope')):
+                self.assertTrue(coupled.exclude(cell,target))
+            vertices = tuple(product(*cell))
+            h,modes = coupled.propose(vertices,endpoints_only=True)
+            self.assertFalse(coupled.verify(vertices,h,modes,target))
+
+    def test_uniform_residual_obstruction(self):
+        self.assertGreater(residual.certify(),0)
+        # No strictly positive separator at this level without an
+        # interior setting. Move that setting close to an endpoint.
+        near = residual.pencil(free.RECIPE,Q(1,10**6),residual.WEIGHTS)
+        self.assertFalse(residual.obstruction(near,residual.LOW))
+        with self.assertRaisesRegex(ValueError,'invalid measure'):
+            residual.pencil(free.RECIPE,residual.AT,(1,-1,1))
+
+    def test_residual_forms_on_exact_combination(self):
+        # Reconstruct with fractions, without using column denominators.
+        weights = (2,3,5)
+        pair = ((1,2,3,4,5,6,7),(2,1,3,1,4,1,2))
+        rows = residual.sample(pair,Q(1,2))
+        a,b = residual.pencil(pair,Q(1,2),weights)
+        v = residual.basis()
+        x,y = [np.array(cube._mass(r),dtype=object)[:,None]*v for r in rows[::2]]
+        d = np.arange(1,29,dtype=object)
+        from math import isqrt
+        for i in range(28):
+            # infer the column scale only from its measured norm
+            col = (x if i < 14 else y)[:,i%14]
+            d[i] *= isqrt(b[i,i]//(sum(weights)*(col@col)))
+        u,w = x@d[:14],y@d[14:]
+        num = 0
+        for r,weight in zip(rows,weights,strict=True):
+            counts = np.array(row(r),dtype=object)
+            masses = counts @ design._NODE
+            image = counts[design._I]*counts[design._J]*(design._PAIR@((u-w)/masses))
+            num += weight*(image@image)
+        unit = np.arange(1,29,dtype=object)
+        self.assertEqual(unit@a@unit,num)
+        self.assertEqual(unit@b@unit,sum(weights)*((u+w)@(u+w)))
+
     def test_midpoint_of_two_exactly_singular_interiors(self):
         def split(p):
             a,b,c,d = next((i,j,k,l) for i,j in combinations(range(7),2)

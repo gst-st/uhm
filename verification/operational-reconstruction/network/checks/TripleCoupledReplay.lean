@@ -79,7 +79,7 @@ structure Frame where
 def cross (a b x y : Dir) : Dir := Vector.ofFn fun k => a[k]*y[k] + b[k]*x[k]
 
 /-- The two faces have the same cardinality and scale. Radius r/d
-is measured in max norm. The threshold is in millionths. -/
+is measured in max norm. The threshold is in hundred-millionths. -/
 structure Hull where
   p : Row
   q : Row
@@ -110,8 +110,8 @@ doubles after a split. The radius remains that of the original hull. -/
 def cover (g : Hull) (z : Dir) (tangent : Int) : Nat → Row → Row → Nat
   | 0, _, _ => 0
   | fuel+1, p, q =>
-    let a := peak p q z * (g.d*10^6)^2
-    let b := 15*dot z z * (g.r*sum p*10^6)^2
+    let a := peak p q z * (g.d*10^8)^2
+    let b := 15*dot z z * (g.r*sum p*10^8)^2
     let c := tangent * (g.threshold*g.d*sum p)^2
     if a+b < c ∧ 4*a*b < (c-a-b)^2 then 1 else
       let m := p.zipWith (·+·) q
@@ -120,14 +120,23 @@ def cover (g : Hull) (z : Dir) (tangent : Int) : Nat → Row → Row → Nat
       if l == 0 || r == 0 then 0 else l+r
 
 /-- The two factors of a polarized term can be different vertices. -/
-def panel (g : Hull) (h : Dir) (s t : Frame) : Nat := Id.run do
+def panel (g : Hull) (h : Dir) (s t : Frame) (endpointsOnly : Bool) : Nat := Id.run do
   if dot h (cross s.p t.p s.w t.w) < 0 || dot h (cross s.q t.q s.v t.v) < 0 then
     return 0
   let x := cross s.p t.p s.v t.v
   let y := cross s.q t.q s.w t.w
   let tangent := total fun i : Fin 35 => h[i]*(2*(x[i]+y[i])-h[i])
   if tangent ≤ 0 then return 0
-  return cover g (x.zipWith (·-·) y) tangent (g.depth+1) g.p g.q
+  let z := x.zipWith (·-·) y
+  if endpointsOnly then
+    let upper (a : Int) : Int := a.toNat.sqrt + (1 : Int)
+    let err := upper (15*g.r^2*dot z z)
+    let a := upper (peak g.p g.p z) + err
+    let b := upper (peak g.q g.q z) + err
+    let lhs : Int := (a*a+b*b)*(10 : Int)^16
+    let rhs : Int := 2*tangent*(g.threshold*g.d)^2
+    return if lhs < rhs then 1 else 0
+  return cover g z tangent (g.depth+1) g.p g.q
 
 def read (n : Nat) : IO (Array Int) := do
   let line ← (← IO.getStdin).getLine
@@ -136,7 +145,8 @@ def read (n : Nat) : IO (Array Int) := do
   unless xs.length == n do throw (IO.userError "invalid row length")
   return xs.toArray
 
-def replay (xs ys : Array Row) (scale threshold : Int) (depth : Nat) : IO Nat := do
+def replay (xs ys : Array Row) (scale threshold : Int) (depth : Nat)
+    (endpointsOnly : Bool := false) : IO Nat := do
   let some g := hull xs ys scale threshold depth | throw (IO.userError "invalid hull")
   let raw ← read 35
   let h : Dir := Vector.ofFn fun i => 2*scale*raw[i.val]!
@@ -152,7 +162,7 @@ def replay (xs ys : Array Row) (scale threshold : Int) (depth : Nat) : IO Nat :=
   let mut count := 0
   for hi : i in [:frames.size] do
     for hj : j in [i:frames.size] do
-      let n := panel g h frames[i] frames[j]
+      let n := panel g h frames[i] frames[j] endpointsOnly
       if n == 0 then throw (IO.userError s!"failed mixed test {i},{j}")
       count := count+n
   return count
@@ -165,7 +175,7 @@ def check (a : Int) : IO Unit := do
   let some r := endRay q p | throw (IO.userError "missing second ray")
   let some xs := face (l.map (· * sum r)) | throw (IO.userError "invalid first face")
   let some ys := face (r.map (· * sum l)) | throw (IO.userError "invalid second face")
-  let n ← replay xs ys (125*sum l*sum r) 499 0
+  let n ← replay xs ys (125*sum l*sum r) 49900 0
   unless n == 666 do throw (IO.userError "incomplete polarization")
   IO.println s!"a={a}: {xs.size*ys.size} corners, {n} panels"
 
@@ -257,18 +267,39 @@ def fan : IO Unit := do
       let ((a,r),(b,s)) := arc
       let scale := [a,b,r,s].foldl (fun d p => Nat.lcm d (sum p).toNat) 1
       let norm (p : Row) := p.map (· * ((scale : Int) / sum p))
-      let n ← replay #[norm a,norm b] #[norm r,norm s] scale 450 6
+      let n ← replay #[norm a,norm b] #[norm r,norm s] scale 45000 6
       closed := closed+1
       panels := panels+n
       stack := rest
   unless visited+initial.length == 2*closed do throw (IO.userError "unfinished fan")
   IO.println s!"{initial.length} roots, {visited} nodes, {closed} leaves, {panels} panels"
 
+def primary : Row :=
+  #v[1026555970,2479789908,6038791953,10822018521,11364992600,14556049703,53711801345]
+def companion : Row :=
+  #v[10736302640,8314154595,6355127990,31336563897,20090024829,9138977754,14028848295]
+
+def paired (p q : Row) (den goal : Int) : IO Unit := do
+  let cell (r : Row) : Array Row := Array.ofFn fun i : Fin 7 =>
+    Vector.ofFn fun j => (den-1)*r[j] + if i == j then 10^11 else 0
+  let n ← replay (cell p) (cell q) (den*10^11) goal 0 true
+  unless n == 1225 do throw (IO.userError "missing paired tests")
+  IO.println s!"Endpoint admixture 1/{den}, {n} mixed tests"
+
 end CoupledReplay
+open CoupledReplay
 
 def main (args : List String) : IO Unit := do
   match args with
   | [] => for a in [28,34,52,322] do CoupledReplay.check a
   | ["--fan"] => CoupledReplay.fan
-  | _ => throw (IO.userError "expected --fan or no arguments")
+  | ["--residual"] =>
+    let n ← replay #[primary] #[companion] (10^11) 68133 16
+    IO.println s!"Single residual upper bound, {n} panels"
+  | ["--paired"] =>
+    paired primary companion 2000000 50000
+    paired #v[1825347286,3598624524,4028909914,6254039353,10019491141,11755831943,62517755839]
+      #v[10039721437,2688068183,7272652647,31679568553,19612970988,14612272404,14094745788]
+      50000 49900
+  | _ => throw (IO.userError "expected --fan, --residual, --paired or no arguments")
   unless (← (← IO.getStdin).getLine).isEmpty do throw (IO.userError "trailing data")

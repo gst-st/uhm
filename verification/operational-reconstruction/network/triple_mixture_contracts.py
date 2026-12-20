@@ -205,7 +205,21 @@ def install(app, arity, arrow, quantify, telescope, universe):
         return telescope(inputs,eq('Z',add(D(L(a,b,p,q),u),D(r,R(a,b,v,w))),
                                    B(a,b,add(D(p,u),D(r,v)),add(D(q,u),D(r,w)))))
 
+    def separator():
+        U,T,lt = map(op, ('avgA','avgB','lt'))
+        i,j,k = 'ijk'
+        inputs = [('K',universe)] + repeated('avgA avgB',scalar) + repeated('le lt',order)
+        inputs += [('first',rule('ijk','KKK',lt(i,k),lt(j,k),lt(U(i,j),k))),
+                   ('second',rule('ijk','KKK',lt(i,k),lt(j,k),lt(T(i,j),k))),
+                   ('chain',rule('ijk','KKK',le(i,j),lt(j,k),lt(i,k))),
+                   ('relax',rule('ijk','KKK',lt(i,j),le(j,k),lt(i,k)))]
+        inputs += repeated('a b c h n','K')
+        inputs += [('low',le('n',T(U('a','b'),'c'))),('tangent',le('h','n')),
+                   ('left',lt('a','h')),('middle',lt('b','h')),('right',lt('c','h'))]
+        return telescope(inputs,lt('n','n'))
+
     controls = [
+        ('mixture_separator', separator, 'middle:lt(b,h)', 'middle:le(b,h)'),
         ('mixture_polar', polar, 'D(r,R(a,b,v,w))', 'D(r,R(a,b,w,v))'),
         ('mixture_minor_cone', minor_cone, 'right:lt(norm(Vv),mul(g,J))', 'right:lt(norm(Vv),mul(g,H))'),
         ('mixture_contrast', contrast, 'hi:le(sq(b),h)', 'hi:le(sq(a),h)'),

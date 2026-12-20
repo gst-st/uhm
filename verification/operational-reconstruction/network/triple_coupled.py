@@ -33,7 +33,7 @@ def _geometry(vertices):
     return scale,data,mid,radius
 
 
-def propose(vertices):
+def propose(vertices, *, endpoints_only=False):
     """Solve in all 28 coordinates with one common tangent normalization.
 
     Freeze only the response metric at the barycentre. Transport the
@@ -43,7 +43,7 @@ def propose(vertices):
     _,_,_,radius = _geometry(vertices)
     rows = np.array(vertices,dtype=float)
     mid = rows.mean(axis=0)
-    z = np.linspace(*mid,9)
+    z = mid if endpoints_only else np.linspace(*mid,9)
     ops = ((z[:,design._I]*z[:,design._J])[:,:,None]
            * design._PAIR/(z @ design._NODE)[:,None,:])
     metric = np.vstack((ops.reshape(-1,35), np.eye(35)*np.sqrt(15*len(z))*float(radius)))
@@ -53,7 +53,13 @@ def propose(vertices):
         return metric @ np.hstack((x,-y)), np.hstack((x,y))
 
     a,c = maps(mid)
-    ref = c @ np.linalg.svd(a,full_matrices=False)[2][-1]
+    if endpoints_only:
+        # Normalize by the actual trial norm ||D_p v + D_q w||.
+        # The loss here is the sum of the two observed energies.
+        basis,tri = np.linalg.qr(c)
+        ref = basis @ np.linalg.svd(np.linalg.solve(tri.T,a.T).T,full_matrices=False)[2][-1]
+    else:
+        ref = c @ np.linalg.svd(a,full_matrices=False)[2][-1]
     ref /= np.linalg.norm(ref)
     units = 2**40
     h = tuple(int(round(x*units))*360 for x in ref)
@@ -84,6 +90,15 @@ def verify(vertices, h, modes, target, *, depth=6):
     hull. The uniform transfer charge uses the maximum endpoint radius.
     Return zero for an inconclusive cover.
     """
+    return _verify(vertices,h,modes,target,depth,False)
+
+
+def verify_endpoints(vertices,h,modes,target):
+    """Certify the joint hull of actual shot pairs, never the swept chords."""
+    return _verify(vertices,h,modes,target,0,True)
+
+
+def _verify(vertices,h,modes,target,depth,endpoints_only):
     scale,data,mid,radius = _geometry(vertices)
     require(type(target) is Q and target > 0 and index(depth) >= 0, 'bad threshold or depth')
     require(len(modes) == len(data) and len(h) == 35 and all(len(vw)==2 for vw in modes),
@@ -103,7 +118,17 @@ def verify(vertices, h, modes, target, *, depth=6):
             return 0
         r = tuple(i-j for i,j in zip(x,y))
         err = isqrt(15*radius.numerator**2*fam._dot(r,r))+1
-        panels = fam._small(mid,r,Q(err,radius.denominator),target**2*tangent,depth)
+        if endpoints_only:
+            # The two settings move independently around different
+            # centres. Pay the transfer of the SAME mixed residual in
+            # each shot. Squared costs add before the threshold test.
+            energy = 0
+            for centre in mid:
+                sq = max(chord._row_bounds((centre,centre),(r,r)))
+                energy += (Q(isqrt(sq)+1,sum(centre)) + Q(err,radius.denominator))**2
+            panels = int(energy < 2*target**2*tangent)
+        else:
+            panels = fam._small(mid,r,Q(err,radius.denominator),target**2*tangent,depth)
         if not panels:
             return 0
         count += panels
@@ -119,12 +144,18 @@ def exclude(cell,target):
     if any(min(trans._mass(p)) == 0 for group in cell for p in group):
         return False
     vertices = tuple(product(*cell))
-    try:
-        with np.errstate(over='raise',divide='raise',invalid='raise'):
-            h,modes = propose(vertices)
-    except (np.linalg.LinAlgError, FloatingPointError, OverflowError):
-        return False
-    return bool(verify(vertices,h,modes,target))
+    # This caller needs only actual pairs. Even an optimal uniform
+    # residual can be too weak. A singular normalization does not
+    # certify a cell, so retain the chord test for such cells as well.
+    for check in (verify_endpoints,verify):
+        try:
+            with np.errstate(over='raise',divide='raise',invalid='raise'):
+                h,modes = propose(vertices,endpoints_only=check is verify_endpoints)
+        except (np.linalg.LinAlgError, FloatingPointError, OverflowError):
+            continue
+        if check(vertices,h,modes,target):
+            return True
+    return False
 
 
 def polygon():

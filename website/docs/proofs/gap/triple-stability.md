@@ -536,6 +536,38 @@ Draw lines through $q_i=i/28$ and every vertex, extending to the opposite edges.
 
 For any two settings sharing a chord through $q$ we obtain $\gamma<0.00045$. [The independent Lean program](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleCoupledReplay.lean) reconstructed the sectors and checked $425$ nodes, $216$ leaves and $10\,804$ interval bounds. The certificate arithmetic runs outside the proof kernel. The vertex classification and central projection argument are analytic. Chords missing $q$ require a separate check. Even moving both settings by up to $10^{-5}$ each in max norm in the full simplex gives $\gamma<0.00049$ by continuity.
 
+### When the positions of both shots matter {#residual-limit}
+
+Fix the [rational pair](#free-pair) with denominator $10^{11}$. Even on the segment between its two rows, there is a strict limit to reusing one residual. For $v,w\in\ker P$ put $X=D_pv$, $Y=D_qw$, $S=X+Y$, $R=X-Y$ and $r(t)=(1-t)p+tq$. Consider the most favourable uniform ratio, dropping both cross sign conditions and replacing the tangent by the exact squared norm.
+
+$$
+\rho=\inf_{S\ne0}\max_{0\le t\le1}\frac{\|A(r(t))R\|}{\|S\|},
+\qquad 0.0006813223<\rho<0.00068133 .
+$$
+
+**Lower obstruction.** Use $t=(0,382079/10^6,1)$ with relative weights $\mu=(20251,10^6,16534)$ and $\ell=6813223/10^{10}$. At these three settings the quadratic form
+
+$$
+\sum_{j=1}^3\mu_j\left(\|A(r(t_j))R\|^2-\ell^2\|S\|^2\right)
+$$
+
+is positive definite on the full $14+14$ coordinates. [Integer elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_residual.py) and [independent Lean replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleCountReplay.lean) check the rank of $P$, the basis of its kernel, exact column scalings and all leading minors. On the unit sphere of coefficients this form has a strictly positive minimum and $\|S\|^2$ is bounded above. This gives a uniform strict margin on the ratio. The three settings only test simultaneous inequalities. They do not change the experiment.
+
+The same separation holds for any fixed nonnegative mixture of squared responses, normalized by the corresponding sum of squared norms. Add the quadratic inequalities with the mixture weights. A tangent can only reduce the available norm budget. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCoupled.lean) proves the averaging implication and [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleMixture.vr) checks its order argument.
+
+**Upper witness.** A least generalized eigenvector of the weighted problem proposes a single residual. Rounding, projection and the [mixed test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleCoupledReplay.lean) on the entire segment certify the strict upper endpoint including the signs. The threshold $\rho$ belongs to the proof method. A single uniform test cannot reach $\gamma_{\rm loc}$ even here. The [two-position construction](#free-chord) retains the dependence on both shots that the uniform test drops.
+
+**A test for the actual pair.** For a hull of ordered pairs keep separate centres $p_0,q_0$ with a common maximum coordinate radius $e$. For each mixed term let $R=X_{ij}-Y_{ij}$. It suffices to check the two signs and
+
+$$
+\sum_{r\in(p_0,q_0)} \left(\|A(r)R\|+\sqrt{15}\,e\|R\|\right)^2
+< 2\tau^2 L_h(X_{ij}+Y_{ij}).
+$$
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleCoupled.lean) transfers each cost separately. The mixed test then applies at the two endpoints. This covers the joint hull of shot pairs only. It makes no claim about all positions between the shots.
+
+In the [global search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_coupled.py) this test runs before the whole-chord test. Around the rational control pair, mix each row independently with any probability vector at fraction $1/2000000$. The result satisfies $\gamma<0.0005$. Around the [second peak's rational seed](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_family.py) the same construction with fraction $1/50000$ gives $\gamma<0.000499$. Each product has $49$ vertices and $1225$ mixed conditions. Only the latter bound excludes a competing maximum.
+
 ### Further geometric obstructions {#other-obstructions}
 
 Draw the seven points $(p_i,q_i)$ in the plane. Six on one line or five on one ray from the origin force $\gamma=0$. Exchanging the preparations by an involution with $1,2,3$ transpositions leaves at least $5,2,1$ invisible directions, respectively. These statements also constrain entire neighbourhoods through [bounds on the distance to the exceptional sets](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_explore.py).

@@ -831,6 +831,17 @@ or a fixed cost per switch changes the design problem.
   (1,...,7)/28 at target 450/10^6. Its polygon and central projection
   arguments are analytic. The replay builds all seven sectors, bisects
   the first end and recomputes the other projectively at every split.
+  [Dual obstruction](triple_residual.py) brackets the best fixed
+  residual on the rational control segment strictly between 0.0006813223
+  and 0.00068133. A three-point separating measure is an algebraic test
+  of simultaneous inequalities, with no change of experimental exposure.
+  [Lean integer elimination](checks/TripleCountReplay.lean) checks the
+  lower obstruction and the coupled replay checks a feasible upper
+  witness. Lean and Verum verify the averaging implication separately.
+  The product search first transfers the two endpoint costs separately
+  and checks their sum. The paired replay covers two 12-dimensional
+  neighbourhoods at thresholds 500/10^6 and 499/10^6, respectively.
+  Only the second result excludes a competing maximum.
   The global question on the full product of simplices remains open.
   The optional inverse-moment search follows all 28 singular gains in
   each order chamber and only accepts improvements by integer comparison.
@@ -962,6 +973,8 @@ python3 -B triple_packing.py
 python3 -B triple_transversal.py
 python3 -B triple_coupled.py --stream | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean
 python3 -B triple_coupled.py --fan | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean --fan
+python3 -B triple_residual.py --stream | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean --residual
+python3 -B triple_residual.py --paired | lake env lean -DwarningAsError=true --run checks/TripleCoupledReplay.lean --paired
 lake env lean -DwarningAsError=true --run checks/TripleWarpReplay.lean
 lake env lean -DwarningAsError=true --run checks/TriplePackingReplay.lean
 python3 -B triple_chord.py --stream | lake env lean -DwarningAsError=true --run checks/TripleChordReplay.lean

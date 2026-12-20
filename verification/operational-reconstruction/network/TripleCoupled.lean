@@ -114,4 +114,39 @@ theorem exclude [IsCharP F 0] (l m : Weights F) (hg : 0 < g)
   exact Family.exclude l m hg hr hs (ker_mix v v 1 1) (ker_mix w w 1 1)
     test.1 test.2.1 test.2.2
 
+/-- The two-shot test spends a single squared budget at two different
+centres. No bound at an unobserved interior setting is required. -/
+theorem paired_transfer {x y : Vec F} {a b e f : F} (p q : Point F)
+    (hr : ∀ i, 0 ≤ r i) (hs : ∀ i, 0 ≤ s i)
+    (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
+    (he : 0 ≤ e) (ha : 0 < a) (hb : 0 < b) (hf : 0 < f)
+    (nearP : ∀ i, r i-p i ≤ e ∧ p i-r i ≤ e)
+    (nearQ : ∀ i, s i-q i ≤ e ∧ q i-s i ≤ e)
+    (ap : cost p (gap x y) ≤ a*a) (bq : cost q (gap x y) ≤ b*b)
+    (err : 15*(e*e)*sqNorm (gap x y) ≤ f*f)
+    (small : (a+f)*(a+f)+(b+f)*(b+f) < (g+g)*tangentNorm h (plus x y)) :
+    Test g r s h x y := by
+  exact Preorder.lt_of_le_of_lt (OrderedAdd.add_le_add
+    (transfer hr hp he nearP ha hf ap err)
+    (transfer hs hq he nearQ hb hf bq err)) small
+
+/-- A separating measure on three settings rules out every fixed residual,
+even if its supporting vector can be chosen after seeing the measure.
+The two convex combinations encode arbitrary nonnegative relative weights.
+This tests a sufficient certificate, not the gain of a three-shot plan. -/
+theorem separator (u t : Weights F) (p m q : Point F) (x y : Vec F) (hg : 0 ≤ g)
+    (lower : g * sqNorm (plus x y) ≤
+      avg t (avg u (cost p (gap x y)) (cost m (gap x y))) (cost q (gap x y))) :
+    ¬ (cost p (gap x y) < g*tangentNorm h (plus x y) ∧
+       cost m (gap x y) < g*tangentNorm h (plus x y) ∧
+       cost q (gap x y) < g*tangentNorm h (plus x y)) := by
+  rintro ⟨a,b,c⟩
+  have diag (w : Weights F) (z : F) : avg w z z = z := by
+    unfold avg blend
+    rw [← right_distrib,w.sum,one_mul]
+  have upper := avg_lt t (avg_lt u a b) c
+  rw [diag u,diag t] at upper
+  have bad := Preorder.lt_of_le_of_lt lower upper
+  exact (Std.not_lt_of_ge (scale (norm_le h (plus x y)) hg)) bad
+
 end UHM.Triples.Coupled

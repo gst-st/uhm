@@ -258,3 +258,18 @@ proof by
     rewrite(right(a,b,r,v,w,@builtin_refl(a)));
     rewrite(distribute(a,b,D(p,u),D(q,u),D(r,v),D(r,w),@builtin_refl(a)));
     reflexivity;
+
+// A three-point separating measure. avgA and avgB are fixed convex
+// averages. The endpoint and interior tests share one residual and
+// one threshold h. n is the energy budget before tangent relaxation.
+public theorem mixture_separator(
+    K:Type,avgA:fn(K,K)->K,avgB:fn(K,K)->K,le:fn(K,K)->Type,lt:fn(K,K)->Type,
+    first:fn<i:meta K,j:meta K,k:meta K>(lt(i,k),lt(j,k))->lt(avgA(i,j),k),
+    second:fn<i:meta K,j:meta K,k:meta K>(lt(i,k),lt(j,k))->lt(avgB(i,j),k),
+    chain:fn<i:meta K,j:meta K,k:meta K>(le(i,j),lt(j,k))->lt(i,k),
+    relax:fn<i:meta K,j:meta K,k:meta K>(lt(i,j),le(j,k))->lt(i,k),
+    a:K,b:K,c:K,h:K,n:K,
+    low:le(n,avgB(avgA(a,b),c)),tangent:le(h,n),left:lt(a,h),middle:lt(b,h),right:lt(c,h)):
+    lt(n,n)
+proof = relax(n,h,n,chain(n,avgB(avgA(a,b),c),h,low,
+    second(avgA(a,b),c,h,first(a,b,h,left,middle),right)),tangent);
