@@ -109,6 +109,20 @@ $$
 
 [T] Each block edge can be refined into unit edges. A unit path can discard backtracking by truncating a previous jump at the next departure. Conversely ordinary steps fill every gap between disjoint jumps. Thus the largest total excess, or its unbounded growth, decides the estimate. If all enhancements fit inside $[L,U]$ in the sense that $p(i)\le i+1$ or $L\le i$ and $p(i)\le U+1$, then $c=U-L$ suffices. A defect at one site can disappear even in arbitrarily deep compositions. A repeated defect may remain visible. A common rate across all widths is stronger than convergence alone.
 
+## How doubling the scale can hide a failure {#resonance}
+
+[T] Keep the same renewing source and use all grid origins. Change only the block width. Let the even addresses have one extra unit of reach.
+
+$$
+p(i)=i+1+\mathbf 1_{i\bmod 2=0}.
+$$
+
+[T] At **every even width** the mean error against $G_1$ is at most $1/b$ for every expression, regardless of its depth. Round the reference position $u$ up to the nearest even integer $q(u)$. If $x\le q(u)$, the last possible threshold is sampled at or below $q(u)+b-1$. That boundary address is odd, so no threshold can exceed $q(u)+b=q(u+b)$. The barrier renews itself.
+
+[T] At **every odd width** there is no finite error bound uniform in depth. Start at zero. From an even $x$ the last comparison is at even $x+b-1$, so the path can reach $x+b+1$, again even. The reference advances by just $b$. Every repetition adds one to the gap. The construction above turns the path into an expression. In particular, averaging over origins does not remove this effect.
+
+[P] Testing widths $2,4,8,\ldots$ alone would miss this failure at every stage. Preselect neighbouring widths $2^n$ and $2^n+1$ and grow the number of reuses along with the width. The [barrier and recurrence proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaLawPhase.lean) also apply to sources without period two.
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

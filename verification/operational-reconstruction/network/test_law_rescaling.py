@@ -129,6 +129,23 @@ class LawEmergenceTests(unittest.TestCase):
                             for s in range(b))
                 self.assertEqual(total, depth)
 
+    def test_alternating_scale_resonance(self):
+        # One operation tree for each width and height. Reuse the
+        # previous command and feed its output back as the signal.
+        for b in range(1, 13):
+            count = 2 * b
+            x = 0
+            coarse = [0] * b
+            for level in range(1, count + 1):
+                y = level * b
+                signals = [(y + s) // b for s in range(b)]
+                for _ in range(level):
+                    y = block((2, 1), b, True, x, y)
+                    signals = [v + (v <= u) for u, v in zip(coarse, signals)]
+                x, coarse = y, signals
+                residual = [(x + s) // b - v for s, v in enumerate(coarse)]
+                self.assertEqual(sum(map(abs, residual)), level if b % 2 else 0)
+
     def test_disjoint_gains_against_tree_closure(self):
         # Below and above the finite support every threshold is i+1.
         # Enumerate all ordered disjoint packings independently of the

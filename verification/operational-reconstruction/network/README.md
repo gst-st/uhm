@@ -38,7 +38,10 @@ paths on the advancing branch and constructs a term for every path. A
 single error numerator valid for every positive width exists exactly when
 all ordered disjoint jump packings have bounded total excess. This is a
 rate criterion including unit width. It does not equate an arbitrary
-vanishing error with that rate.
+vanishing error with that rate. [ActicaLawPhase](../ActicaLawPhase.lean)
+proves a barrier criterion and a recurrent path obstruction. Under one
+alternating rule all even widths have an all-depth numerator at most one.
+Every odd width has unbounded error as the depth is allowed to grow.
 
 The network audit and the parent action bridge audit below cover these
 modules. [LawSelection.vr](LawSelection.vr) independently handles the
