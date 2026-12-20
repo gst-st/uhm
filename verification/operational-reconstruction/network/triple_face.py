@@ -4,7 +4,9 @@ All ordered pairs of uniform five-site preparations have zero minimum gain.
 No nonzero balanced separately affine field (including a matrix of trials)
 can keep its RMS trace ratio at or below 1/100 on all these pairs.
 """
-from itertools import combinations, product
+from fractions import Fraction as Q
+from itertools import combinations, combinations_with_replacement, product
+from math import lcm
 
 import numpy as np
 
@@ -61,10 +63,11 @@ def compress(matrix, groups):
     return np.add.reduceat(rows[:, order], starts, axis=1)
 
 
-def positive(matrix):
+def positive(matrix, scale=10**4):
     """Strict positivity by Schur elimination with a lower matrix at every step."""
     require(matrix.dtype == object and np.array_equal(matrix, matrix.T), 'matrix')
-    a = matrix * 10**4
+    require(type(scale) is int and scale > 0, 'scale')
+    a = matrix * scale
     least = None
     while len(a):
         pivot = a[0, 0]
@@ -77,6 +80,34 @@ def positive(matrix):
     return least
 
 
+def ordered():
+    """Hold one shot uniform. Evaluate the other at the 28 midpoints
+    of an ordered simplex, in the basis of values at its seven vertices.
+    """
+    vertices = [[Q(int(k <= i), i+1) for k in AXES] for i in AXES]
+    rows = {}
+    denominator = 21
+    for i, j in combinations_with_replacement(AXES, 2):
+        p = np.array([(a+b)/2 for a, b in zip(vertices[i], vertices[j], strict=True)])
+        mass = p @ _NODE
+        a = _PAIR * (p[_I]*p[_J])[:, None] / np.where(mass, mass, 1)
+        denominator = lcm(denominator, *(v.denominator for v in a.flat))
+        rows[i, j] = a
+    uniform = _PAIR.astype(object) * (denominator // 21)
+    base = 1250**2 * (uniform.T @ uniform) - 2*denominator**2*np.eye(35, dtype=object)
+    node = _NODE.astype(object)
+    penalty = (1250 * denominator)**2 * (node.T @ node)
+    g = np.kron(np.eye(7, dtype=object), penalty).reshape(7, 35, 7, 35)
+    for (i, j), row in rows.items():
+        scaled = row*denominator
+        require(all(v.denominator == 1 for v in scaled.flat), 'nonintegral entry')
+        a = np.array([[v.numerator for v in line] for line in scaled], dtype=object)
+        block = base + 1250**2 * (a.T @ a)
+        for u, v in product((i, j), repeat=2):
+            g[u, :, v, :] += block
+    return denominator, positive(g.reshape(245, 245), scale=1)
+
+
 def check():
     matrix = form()
     return [(len(g), positive(compress(matrix, g)))
@@ -85,3 +116,4 @@ def check():
 
 if __name__ == '__main__':
     print(check())
+    print('ordered', ordered())

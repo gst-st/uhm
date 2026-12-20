@@ -79,10 +79,8 @@ def entry (x y : Coord) : Int :=
   let m := if b == c then h*g else 0
   1000000*(100*(w + 1000000*z) - 18*m)
 
-def check (moves : List Nat) : IO Unit := do
-  let groups ← partition moves
-  let mut a := groups.map fun u => groups.map fun v =>
-    (u.size : Int) * v.foldl (fun sum y => sum + entry u[0]! y) 0
+def eliminate (matrix : Matrix) : IO Unit := do
+  let mut a := matrix
   let n := a.size
   for i in [:n] do
     for j in [:i] do
@@ -103,8 +101,53 @@ def check (moves : List Nat) : IO Unit := do
       a := a.set! i row
   IO.println s!"{n} positive pivots, minimum {least}"
 
+def check (moves : List Nat) : IO Unit := do
+  let groups ← partition moves
+  eliminate (groups.map fun u => groups.map fun v =>
+    (u.size : Int) * v.foldl (fun sum y => sum + entry u[0]! y) 0)
+
+/-- Direct evaluation at the midpoints of uniform prefixes. D only
+clears fractions. Verify every division, including the fixed shot. -/
+def ordered : IO Unit := do
+  let d : Int := 11179629901440
+  unless d % 21 == 0 do throw (IO.userError "uniform denominator")
+  let mut g := Array.replicate 245 (Array.replicate 245 (0:Int))
+  for i in [:7] do
+    for j in [i:7] do
+      let q := fun k : Fin 7 =>
+        (if k.val ≤ i then j+1 else 0) + (if k.val ≤ j then i+1 else 0)
+      let size := total q
+      unless size == 2*(i+1)*(j+1) do throw (IO.userError "prefix mass")
+      let mut cols := #[]
+      for b in List.finRange 35 do
+        let mut col := #[]
+        for e in List.finRange 21 do
+          let num := d * q (pair e).1 * q (pair e).2
+          let den : Int := ↑(size * mass q b)
+          if hits e b && num != 0 then
+            unless den > 0 && num % den == 0 do throw (IO.userError "midpoint denominator")
+            col := col.push (num / den)
+          else
+            col := col.push 0
+        cols := cols.push col
+      for b in [:35] do
+        for c in [:35] do
+          let n := card (masks[b]! &&& masks[c]!)
+          let mut value : Int := (d/21)^2 * ↑(n*(n-1)/2)
+          for e in [:21] do
+            value := value + cols[b]![e]!*cols[c]![e]!
+          let v := 1250^2*value - (if b == c then 2*d^2 else 0)
+          for s in [i,j] do
+            for t in [i,j] do
+              g := g.modify (35*s+b) fun row => row.modify (35*t+c) (· + v)
+          if i == j then
+            g := g.modify (35*i+b) fun row =>
+              row.modify (35*i+c) (· + (1250*d)^2 * (n:Int))
+  eliminate g
+
 end FaceReplay
 
 def main : IO Unit := do
   FaceReplay.check [0,2,3]
   FaceReplay.check [0,1,2]
+  FaceReplay.ordered

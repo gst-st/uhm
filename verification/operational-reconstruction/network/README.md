@@ -891,6 +891,11 @@ or a fixed cost per switch changes the design problem.
   [Kernel lemmas](TriplePivot.lean) justify conservative rounding,
   the Schur step and column aggregation from the declared identities.
   Assembly, symmetry reduction and finite execution are outside the kernel.
+  Even inside any single pair of strict order chambers the ratio must
+  exceed 1/2000 somewhere. The same executables also check the 245 pivots
+  for a uniform shot paired with all 28 ordered prefix midpoints. Apply
+  this one-variable certificate to a nonzero slice near the uniform
+  shot, then move the operator alone by [continuity](TripleContinuity.lean).
   [Pure faces](TripleFace.lean) give a different obstruction. With the
   cleared ray equations and uniform pair sums, a separately affine
   balanced field vanishes. Two-sided errors in the constant terms imply

@@ -50,6 +50,11 @@ class PureFaceTests(unittest.TestCase):
 
 
 class TraceBarrierTests(unittest.TestCase):
+    def test_ordered_chamber(self):
+        denominator, pivot = face.ordered()
+        self.assertEqual(denominator % 21, 0)
+        self.assertGreater(pivot, 0)
+
     def test_form_against_direct_responses_and_pivots(self):
         matrix = face.form()
         # Use the original row formula at all 441 points. Lifting a

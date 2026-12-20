@@ -769,6 +769,23 @@ The penalty is identically zero on admissible columns. If $Q$ is positive defini
 
 At each positive pivot $a$ with cross column $v$ and trailing block $D$ of order $m$, continue with $D-\lfloor vv^\top/a\rfloor-mI$ using entrywise floor. This lies below the exact Schur complement in quadratic form order. Indeed the lost fraction matrix has entries in $[0,1)$ and its quadratic form is at most $(\sum|u_i|)^2\le m\|u\|^2$. Both runs give only positive pivots, with respective minima $370574301$ and $62032437$ in the displayed integer scale. [Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_face.py) sums both orbit indices using indicator arrays. The [Lean executable](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleFaceReplay.lean) builds the orbits by transpositions, counts shared active edges and uses one representative per row orbit. [Kernel proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TriplePivot.lean) justify rounding, elimination and aggregation given the entry and form identities. Symmetry reduction and conversion of the original measurements to the matrix are analytic. The finite runs execute outside the kernel.
 
+### Sorting both shots still requires more than one chart {#ordered-barrier}
+
+**Theorem.** Prescribe any two label orders, independently. Within this single product of order chambers every nonzero separately affine balanced field violates the trace inequality at threshold $1/2000$ somewhere with both preparations strictly positive and strictly ordered. The assertion concerns a field nonzero somewhere in the chamber. It does not require constant rank.
+
+Fix the first shot at the uniform $u$. Order the second by decreasing population and write $v_i$ for the uniform distribution on its first $i$ sites. The seven vertices and all edge midpoints are $q_{ij}=(v_i+v_j)/2$ for $1\le i\le j\le7$. On this slice any affine column has values $y_{ij}/2$ with $y_{ij}=x_i+x_j$ and $x_i=z(v_i)$. Put $D=11179629901440$ and $L(r)=DA(r)$. The matrix of the following form on $245$ coordinates is positive definite.
+
+$$
+\begin{aligned}
+&\sum_{i\le j}\left[1250^2\left(\|L(u)y_{ij}\|^2+\|L(q_{ij})y_{ij}\|^2\right)-2D^2\|y_{ij}\|^2\right]\\
+&\qquad +(1250D)^2\sum_i\|Nx_i\|^2 .
+\end{aligned}
+$$
+
+[Python](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_face.py) computes the common denominator from fractions. [Lean replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/TripleFaceReplay.lean) checks every active division on the prefix counts and obtains the same minimum pivot $49709604742252242536743392359$ by the [same elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TriplePivot.lean) without symmetry reduction. Summing over columns gives a point among these $28$ with RMS trace ratio above $1/1250$ for every nonzero affine slice.
+
+Now choose a strictly ordered first preparation $p$ with $\|p-u\|_\infty<10^{-4}$ for which the slice $q\mapsto Z(p,q)$ is nonzero. Such a slice exists since an affine function of $p$ vanishing throughout that open set would vanish throughout the chamber. Apply the uniform-shot certificate to **this very slice**, keeping its coefficients frozen. Changing only the measuring operator from $A(u)$ to $A(p)$ loses at most $\sqrt{15/2}\,10^{-4}$ in RMS trace ratio by the [closed-simplex bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TripleContinuity.lean) applied to each column. Thus the ratio exceeds $1/1250-\sqrt{15/2}\,10^{-4}>1/2000$. Moving the second shot slightly into the strict chamber preserves this strict inequality by continuity. This argument uses no bound on the derivatives of the chosen field.
+
 ### What continuity forces at pure corners {#face-obstruction}
 
 There is a separate obstruction even for nonlinear fields when exact invisibility is required on every face with one pure shot. At $q=e_j$ the second operator vanishes. For a triple $B=\{u,v,w\}$ missing $i$, set $r_i=0,\ r_w=c\in\{1,2\}$ and the remaining five entries to one. For $t>0$ put $L=1+(5+c)t,\ p=(e_i+tr)/L,\ Z(t)=Lz(p,e_j)$. In row $uv$ the unnormalized masses of the five triples are $1+2t,(2+c)t,3t,3t,3t$. Hence
