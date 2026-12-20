@@ -151,28 +151,37 @@ def strip_shifts(normals, offsets, widths, limit):
             yield n
 
 
-def _shifts(b, offset, scale=10**6, radius=40):
-    """Search the rounded differential graph for numerical proposals."""
-    rows = np.hstack((np.eye(12), np.rint(scale*b.T))).astype(int).tolist()
-    displacement = [0]*12 + np.rint(scale*b@offset).astype(int).tolist()
-    for shift in _ellipsoid(rows, displacement, radius**2, 1):
-        if max(map(abs, shift)) <= 11:
+def _metric(b, hessian, transverse):
+    """Search in the local metric of the two active modes.
+
+    The traceless derivative prices the two transverse directions. On
+    its kernel price the quadratic loss of the dual scalarization. The
+    leading identity coordinates preserve the integer shifts exactly.
+    Rounding this metric affects the proposals only, never certification.
+    """
+    normal = b.shape[0]
+    tangent = np.linalg.svd(b, full_matrices=True)[2][normal:]
+    loss = -tangent @ hessian @ tangent.T
+    root = np.linalg.cholesky((loss+loss.T)/2).T @ tangent
+    return np.vstack((root/10, transverse*b))
+
+
+def _shifts(b, hessian, offset, limit, radius=40, scale=10**6):
+    metric = _metric(b, hessian, 4*scale)
+    rows = [[int(i == j) for j in range(len(offset))] +
+            [round(float(x)*scale) for x in col] for i, col in enumerate(metric.T)]
+    displacement = [0]*len(offset) + [round(float(x)*scale) for x in metric @ offset]
+    for shift in _ellipsoid(rows, displacement, (radius*scale)**2, 1):
+        if max(map(abs, shift)) <= limit:
             yield shift
 
 
-def propose():
-    """Round in the certified frame, keeping the last coordinate dependent."""
-    total = 10**11
-    centre = np.array(free.CANDIDATE)[:, :6].ravel()
+def _geometry():
     w, y = local._frame(free.CANDIDATE)
     y = local._polish(w, y)
     _, jac = local._system(y, w)
     a = jac[:3, :12].floating()
     b = np.vstack((a[0]-a[2], 2*a[1]))
-    offset = np.array([float(int(n)-Fraction(x*total, local.UNIT))
-                       for n, x in zip(centre, y.m[:12], strict=True)])
-    shifts = np.array(list(_shifts(b, offset)))
-    require(len(shifts) > 0, 'empty lattice search')
 
     def curvature(diagonal, twice_off_diagonal):
         # Differentiate tr(Y S) at fixed level with the specified Y.
@@ -185,13 +194,67 @@ def propose():
 
     h11 = curvature(0, 0)
     h = np.stack((curvature(1, 0), curvature(0, 1)-h11, h11))
-    z = shifts + offset
-    second = np.einsum('ki,sij,kj->ks', z, h, z)
-    d, e, f = (z@a.T + second/(2*total)).T
+    return tuple(y.m[:12]), a, b, h, jac[3:, :12].floating()
+
+
+def _rank(a, h, z, totals):
     # Twice the smaller eigenvalue of the predicted 2x2 Schur displacement.
-    winner = np.argmax(d+f-np.hypot(d-f, 2*e))
-    rows = (centre+shifts[winner]).reshape(2, 6)
-    return tuple(tuple(map(int, row))+(total-int(row.sum()),) for row in rows)
+    second = np.einsum('ki,sij,kj->ks', z, h, z)
+    d, e, f = ((z@a.T + second/(2*totals))/totals).T
+    return d+f-np.hypot(d-f, 2*e)
+
+
+def _rows(flat, total):
+    result = []
+    for j in (0, 6):
+        row = tuple(map(int, flat[j:j+6]))
+        result.append(row+(total-sum(row),))
+    require(all(min(row) > 0 for row in result), 'proposal outside open simplex')
+    return tuple(result)
+
+
+def propose(limit=16):
+    """Round in the certified frame, keeping the last coordinate dependent."""
+    total = sum(free.CANDIDATE[0])
+    centre = np.array(free.CANDIDATE)[:, :6].ravel()
+    limit = index(limit)
+    require(limit >= 0, 'negative proposal radius')
+    point, a, b, h, hessian = _geometry()
+    offset = np.array([float(int(n)-Fraction(x*total, local.UNIT))
+                       for n, x in zip(centre, point, strict=True)])
+    shifts = np.array(list(_shifts(b, hessian, offset, limit)))
+    require(len(shifts) > 0, 'empty lattice search')
+    winner = np.argmax(_rank(a, h, shifts+offset, total))
+    return _rows(centre+shifts[winner], total)
+
+
+def flexible(maximum=10**11, radius=6, transverse=10**7):
+    """Search counts and their common denominator together.
+
+    A thirteenth column contributes -N times the continuous root in
+    the SAME rounded metric as the counts. Compute it on integers to
+    avoid cancellation of two terms of order N. A final coordinate
+    bounds N. The ellipsoid only proposes candidates. No optimality
+    among all denominators is inferred from its finite extent.
+    """
+    maximum = index(maximum)
+    require(maximum > 0 and index(radius) > 0 and transverse > 0, 'invalid search bounds')
+    point, a, b, h, hessian = _geometry()
+    scale = 100*maximum
+    metric = _metric(b, hessian, transverse)
+    cols = [[round(float(x)*scale) for x in row] for row in metric]
+    graph = [[int(i == j) for j in range(13)] + [col[i] for col in cols] + [0]
+             for i in range(12)]
+    graph.append([0]*12 + [1] + [-round(Fraction(_dot(col, point), local.UNIT))
+                                  for col in cols] + [scale*radius//(2*maximum)])
+    shifts = [v for v in _ellipsoid(graph, [0]*len(graph[0]), (radius*scale)**2, 1)
+              if 0 < v[12] <= maximum]
+    require(shifts, 'empty denominator search')
+    z = np.array([[(x*local.UNIT-v[12]*m)/local.UNIT
+                   for x, m in zip(v[:12], point, strict=True)] for v in shifts])
+    totals = np.array([[v[12]] for v in shifts], dtype=float)
+    best = shifts[np.argmax(_rank(a, h, z, totals))]
+    return _rows(best, best[12])
 
 
 if __name__ == '__main__':

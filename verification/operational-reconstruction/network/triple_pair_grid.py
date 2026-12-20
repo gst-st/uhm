@@ -131,7 +131,7 @@ def check_replay(stream, bands):
             'Lean/Python strip mismatch')
 
 
-def certify(limit=12, threshold=Q(4994368923149319209, 10**22), *, replay=None):
+def certify(limit=16, threshold=Q(4994368923149319267, 10**22), *, replay=None):
     """Return the unique maximizer if the exact comparison separates it."""
     seed = free.CANDIDATE
     bands = _integer_bands(strips(threshold, limit, seed), limit)

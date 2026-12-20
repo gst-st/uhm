@@ -62,7 +62,8 @@ class FreePairTests(TestCase):
 
     def test_lattice_proposal_and_integer_improvement(self):
         self.assertEqual(rounding.propose(), free.RECIPE)
-        for old, new in zip(free.CANDIDATE, free.RECIPE, strict=True):
+        self.assertEqual(rounding.propose(11), free.INNER_RECIPE)
+        for old, new in zip(free.CANDIDATE, free.INNER_RECIPE, strict=True):
             self.assertEqual(sum(new), 10**11)
             self.assertLessEqual(max(abs(x-y) for x, y in zip(old[:6], new[:6])), 11)
         previous = (
@@ -70,10 +71,27 @@ class FreePairTests(TestCase):
             (10736302646, 8314154594, 6355127996, 31336563909, 20090024835, 9138977751, 14028848269),
         )
         for pair, lower in ((previous, 4994368923149031734),
-                            (free.RECIPE, 4994368923149319209)):
+                            (free.INNER_RECIPE, 4994368923149319209),
+                            (free.RECIPE, 4994368923149319267)):
             system = free._scaled_system(pair)
             self.assertTrue(free._above(system, Q(lower, 10**22)))
             self.assertFalse(free._above(system, Q(lower+1, 10**22)))
+
+    def test_common_denominator_can_beat_the_fixed_grid_with_fewer_counts(self):
+        # Compare on the full node kernel. The proposal ranking is not evidence.
+        for maximum, count, lower in (
+                (2*10**10, 17248348842, 499436892314931927696982),
+                (10**11, 97476184945, 499436892314931930676186)):
+            pair = rounding.flexible(maximum)
+            self.assertEqual(tuple(map(sum, pair)), (count, count))
+            self.assertLess(count, maximum)
+            system = free._scaled_system(pair)
+            low = Q(lower, 10**27)
+            self.assertTrue(free._above(system, low))
+            self.assertFalse(free._above(system, low+Q(1, 10**27)))
+            self.assertFalse(free._above(free._scaled_system(free.RECIPE), low))
+        with self.assertRaisesRegex(ValueError, 'invalid search'):
+            rounding.flexible(0)
 
     def test_rounding_is_not_a_grid_optimum(self):
         p, q = free.RECIPE

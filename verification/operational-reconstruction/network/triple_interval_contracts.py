@@ -571,8 +571,8 @@ def grid_rounding(root, expect):
     w = local._Box(witness('frame',35,28))
     y = local._Box(witness('centre',1,15)[0])
     unit = local.UNIT
-    limit = 12
-    trial = Fraction(4994368923149319209,10**22)
+    limit = 16
+    trial = Fraction(4994368923149319267,10**22)
     seed = local.CANDIDATE
     den = sum(seed[0])
     expect(sum(seed[1]) == den and all(min(row) > 6*limit for row in seed),

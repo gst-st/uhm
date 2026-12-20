@@ -12,8 +12,8 @@ def counts : Vector Int 12 :=
      10736302645,8314154594,6355127996,31336563911,20090024835,9138977750]
 
 def denom : Int := 10^11
-def limit : Int := 12
-def trial : Int := 4994368923149319209^2 * (unit*10^6) / 10^44
+def limit : Int := 16
+def trial : Int := 4994368923149319267^2 * (unit*10^6) / 10^44
 def shift (i : Fin 12) : Int := unit*counts[i] - denom*read Witness.centre 0 i
 def size (i : Fin 12) : Int :=
   (absI (shift i) + limit*unit + denom - 1) / denom
@@ -26,8 +26,8 @@ def covered (i : Fin 12) : Bool :=
 theorem counts_covered : all 12 covered = true := by decide +kernel
 
 theorem trial_level :
-    trial*10^44 ≤ 4994368923149319209^2*(unit*10^6) ∧
-    4994368923149319209^2*(unit*10^6) < (trial+1)*10^44 := by decide +kernel
+    trial*10^44 ≤ 4994368923149319267^2*(unit*10^6) ∧
+    4994368923149319267^2*(unit*10^6) < (trial+1)*10^44 := by decide +kernel
 
 def point (i : Fin 15) : B :=
   ⟨if i.val = 12 then trial else read Witness.centre 0 i,0⟩

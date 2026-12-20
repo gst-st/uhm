@@ -27,11 +27,18 @@ CANDIDATE = (
     (10736302645, 8314154594, 6355127996, 31336563911, 20090024835, 9138977750, 14028848269),
 )
 
-# Lattice proposal on the same grid, reproduced by triple_pair_rounding.
-# Only the integer gain comparison decides improvement.
-RECIPE = (
+# Best in the inner count cube, retained as an independent comparison.
+INNER_RECIPE = (
     (1026555962, 2479789912, 6038791956, 10822018525, 11364992588, 14556049695, 53711801362),
     (10736302638, 8314154596, 6355127997, 31336563909, 20090024825, 9138977755, 14028848280),
+)
+
+
+# Proposed from the curvature on the traceless kernel. The exact finite
+# comparison in triple_pair_grid checks the larger cube independently.
+RECIPE = (
+    (1026555970, 2479789908, 6038791953, 10822018521, 11364992600, 14556049703, 53711801345),
+    (10736302640, 8314154595, 6355127990, 31336563897, 20090024829, 9138977754, 14028848295),
 )
 
 

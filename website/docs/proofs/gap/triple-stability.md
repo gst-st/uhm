@@ -150,14 +150,14 @@ The [pair certificate](https://github.com/gst-st/uhm/blob/main/verification/oper
 
 $$
 \begin{aligned}
-10^{11}p={}&(1026555962,2479789912,6038791956,10822018525,\\
-&11364992588,14556049695,53711801362),\\
-10^{11}q={}&(10736302638,8314154596,6355127997,31336563909,\\
-&20090024825,9138977755,14028848280).
+10^{11}p={}&(1026555970,2479789908,6038791953,10822018521,\\
+&11364992600,14556049703,53711801345),\\
+10^{11}q={}&(10736302640,8314154595,6355127990,31336563897,\\
+&20090024829,9138977754,14028848295).
 \end{aligned}
 $$
 
-[Integer elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) on $\ker N$ gives $4994368923149319209764539<10^{28}\gamma\le4994368923149319209764540$. At unit rate the worst-case error multiplier is below $2002.255$. In particular the restriction to two preparations is expensive. The 21-setting protocol above has a multiplier below $46.27$.
+[Integer elimination](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_free_pair.py) on $\ker N$ gives $4994368923149319267710207<10^{28}\gamma\le4994368923149319267710208$. At unit rate the worst-case error multiplier is below $2002.255$. In particular the restriction to two preparations is expensive. The 21-setting protocol above has a multiplier below $46.27$.
 
 ### A strict local maximum {#doublet}
 
@@ -198,9 +198,11 @@ c_q={}&(10736302645,8314154594,6355127996,\\
 \end{aligned}
 $$
 
-**Finite optimum.** Allow each of the twelve counts to move independently by at most $12$ units from this centre. The design in [the two rows above](#free-pair) is the unique maximizer among all $25^{12}=59\,604\,644\,775\,390\,625$ such choices. This covers every grid point in the continuous local cube since $10^{11}2^{-33}+1/2<13$. The resulting gap satisfies $9.8655<10^{21}(\gamma_{\rm loc}-\gamma)<9.8656$. The experimental significance of this difference depends on preparation accuracy.
+**Finite optimum.** Allow each of the twelve counts to move independently by at most $16$ units from this centre. The design in [the two rows above](#free-pair) is the unique maximizer among all $33^{12}=1\,667\,889\,514\,952\,984\,961$ such choices. This covers every grid point in the continuous local cube since $10^{11}2^{-33}+1/2<13$. The resulting gap satisfies $4.0709<10^{21}(\gamma_{\rm loc}-\gamma)<4.0710$. The experimental significance of this difference depends on preparation accuracy.
 
-**Why twelve coordinates reduce to two strips.** Set $\tau=4994368923149319209/10^{22}$ and round $10^6\tau^2$ down to a multiple of $2^{-208}$. At this fixed level any design with $\gamma>\tau$ must have $D\succeq0$. In turn use each of four multipliers
+**Why curvature matters.** Restricting all displacements to $12$ units reduces the best gain by between $5.7945\cdot10^{-21}$ and $5.7946\cdot10^{-21}$. With the same denominator it pays to move one coordinate by $15$ units. The proposal separates the two directions that split the weak modes to first order. On the kernel of this derivative it prices distance by the curvature of $\operatorname{tr}(YD)$. This finds a more distant lattice point with a smaller loss of sensitivity. The enumeration below checks the result independently of that metric.
+
+**Why twelve coordinates reduce to two strips.** Set $\tau=4994368923149319267/10^{22}$ and round $10^6\tau^2$ down to a multiple of $2^{-208}$. At this fixed level any design with $\gamma>\tau$ must have $D\succeq0$. In turn use each of four multipliers
 
 $$
 Y_\pm=Y\pm T/8,\qquad
@@ -215,7 +217,20 @@ $$
 \left|L\,\operatorname{tr}(TD)\right|\le 8L\Phi .
 $$
 
-The right side is bounded upwards over the count box. The [exact lattice enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_rounding.py) encloses the two strips in an ellipsoid with outward rounding, verifies the integer basis change and completes squares with integer arithmetic. Only $56$ shifts satisfy both strip bounds. For $55$ of them a rational plane in the node kernel exhibits a direction below the trial level. An independent full inertia test on every finalist confirms exactly one pair above $\tau$.
+The right side is bounded upwards over the count box. The [exact lattice enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/triple_pair_rounding.py) encloses the two strips in an ellipsoid with outward rounding, verifies the integer basis change and completes squares with integer arithmetic. Only $143$ shifts satisfy both strip bounds. For $142$ of them a rational plane in the node kernel exhibits a direction below the trial level. An independent full inertia test on every finalist confirms exactly one pair above $\tau$.
+
+**Freeing the denominator.** Fewer counts can give higher sensitivity. Add the common denominator $N$ to the twelve integer coordinates. The lattice search now seeks both a small displacement $n-Nx_*$ and a small splitting of the two modes. For $N=97\,476\,184\,945$ this gives
+
+$$
+\begin{aligned}
+Np={}&(1000647599,2417204597,5886384013,10548890786,\\
+ &11078161207,14188681920,52356214823),\\
+Nq={}&(10465338221,8104320709,6194736320,30545686995,\\
+ &19582989764,8908326857,13674786079).
+\end{aligned}
+$$
+
+[Checking the original matrix](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_triple_free_pair.py) gives $499436892314931930676186<10^{27}\gamma\le499436892314931930676187$. The gap to the local optimum is below $1.66\cdot10^{-22}$. Even $N=17\,248\,348\,842$ admits a pair with $10^{27}\gamma>499436892314931927696982$, above every fixed-denominator design in the certified box. These are two feasible examples. Optimality over all denominators remains open.
 
 ### The whole line through the two preparations {#free-chord}
 

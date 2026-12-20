@@ -768,16 +768,22 @@ or a fixed cost per switch changes the design problem.
   replay. The result inherits the analytic premises of the local certificate.
   Different lines remain in the global problem.
 * [Lattice search](triple_pair_rounding.py) proposes a count pair by
-  reducing the graph of two traceless derivatives. [Finite certification](triple_pair_grid.py)
+  reducing the graph of two traceless derivatives with a quadratic
+  loss metric on their common kernel. [Finite certification](triple_pair_grid.py)
   starts from the rounded centre, with no input from this search other than
   a rational trial level. It tests four tilted potentials over the full
   count box. Their affine tangents bound two strips. The exact enumeration
   verifies the integral change of basis, uses outward rounding of the
-  ellipsoid and checks both original strip inequalities. Of 25^12 choices
-  with each of twelve counts within 12 of the centre, 56 survive. A rational
-  plane excludes 55. The exhaustive inertia test repeats all 56 comparisons
+  ellipsoid and checks both original strip inequalities. Of 33^12 choices
+  with each of twelve counts within 16 of the centre, 143 survive. A rational
+  plane excludes 142. The exhaustive inertia test repeats all 143 comparisons
   independently. The unique winner satisfies
-  4994368923149319209764539 < 10^28 γ ≤ 4994368923149319209764540.
+  4994368923149319267710207 < 10^28 γ ≤ 4994368923149319267710208.
+  The radius-12 comparison is independently retained as a nested control.
+  Making the common denominator an additional lattice coordinate yields
+  two superior designs with fewer counts. Run `flexible(2*10**10)` and
+  `flexible(10**11)` in triple_pair_rounding. Integer inertia bounds are
+  checked in test_triple_free_pair. This search gives lower bounds only.
   [Lean](TripleGrid.lean) independently recomputes all four tilted
   Hessians and both strips. The replay pipeline below compares the
   28 integer coefficients, intercepts and widths before enumeration.

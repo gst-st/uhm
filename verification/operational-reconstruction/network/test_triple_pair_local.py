@@ -33,11 +33,16 @@ class LocalPairTests(TestCase):
 
         regions = tuple(free._regions(result))
         cells = []
-        for pair in (free.RECIPE, free.RECIPE[::-1]):
+        for pair in (free.INNER_RECIPE, free.INNER_RECIPE[::-1]):
             order = sorted(range(7), key=pair[0].__getitem__, reverse=True)
             cell = tuple((tuple(Q(row[i], sum(row)) for i in order),) for row in pair)
             self.assertTrue(free._covered(cell, regions))
             cells.append(cell)
+        # The larger box contains a better recipe outside the local cube.
+        for pair in (free.RECIPE, free.RECIPE[::-1]):
+            order = sorted(range(7), key=pair[0].__getitem__, reverse=True)
+            cell = tuple((tuple(Q(row[i], sum(row)) for i in order),) for row in pair)
+            self.assertFalse(free._covered(cell, regions))
         # Vertices covered by different regions cannot discharge a simplex.
         mixed = tuple(x + y for x, y in zip(*cells))
         self.assertFalse(free._covered(mixed, regions))
