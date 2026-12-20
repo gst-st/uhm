@@ -48,6 +48,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/causal-selection',
         'core/foundations/causal-inheritance',
         'core/foundations/renewed-development',
+        'core/foundations/available-work',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

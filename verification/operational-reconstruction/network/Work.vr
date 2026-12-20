@@ -1,0 +1,23 @@
+// Compose two independently metered transitions in a commutative
+// ordered sum. Left and right balances may both include supply.
+public theorem work_chain(
+    X:Type,L:fn(X,X)->Type,add:fn(X,X)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta X,j:meta X,k:meta X>(L(j,k))->L(add(i,j),add(i,k)),
+    swap:fn<i:meta X,j:meta X,k:meta X,h:meta X>(L(h,add(i,add(j,k))))->L(h,add(j,add(i,k))),
+    d:X,e:X,u:X,v:X,s:X,t:X,z:X,
+    start:L(add(d,t),add(u,s)),finish:L(add(e,z),add(v,t))):
+    L(add(d,add(e,z)),add(v,add(u,s)))
+proof = trans(add(d,add(e,z)),add(v,add(d,t)),add(v,add(u,s)),
+    swap(d,v,t,add(d,add(e,z)),plus(d,add(e,z),add(v,t),finish)),
+    plus(v,add(d,t),add(u,s),start));
+
+// Separation of two inputs can be pulled through one row. No
+// information about the diagonal was used to select the probe.
+public theorem work_depart(
+    X:Type,E:fn(X,X)->Type,f:fn(X)->X,Void:Type,
+    join:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(k,j))->E(i,k),
+    cancel:fn<i:meta X,j:meta X>(E(f(i),f(j)))->E(i,j),
+    x:X,a:X,apart:fn(E(x,a))->Void,probe:E(f(x),a),rest:E(f(a),a)):
+    Void
+proof = apart(cancel(x,a,join(f(x),a,f(a),probe,rest)));

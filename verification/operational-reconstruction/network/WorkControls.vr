@@ -1,0 +1,38 @@
+// Four equal integer units under complementary-pair exchange.
+// Check each binary weight vector separately. Lean covers all integers.
+fn pair_total(a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    ((a || b)==(c || d)) && ((a && b)==(c && d))
+}
+fn work_charge(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let ab = pair_total(a,b,c,d);
+    let ac = pair_total(a,c,b,d);
+    let ad = pair_total(a,d,b,c);
+    (ab && ac && ad)==((a==b) && (b==c) && (c==d))
+}
+
+fn fire(a:Bool,c:Bool,e:Bool,q:Bool)->Bool {
+    if a==q { (a!=c) && (c==e) } else { c!=e }
+}
+
+// During diversion the outlet is cleared before the second contact.
+// Joint input/output thresholds compare all four possible units.
+fn same(a:Bool,b:Bool,c:Bool,d:Bool,x:Bool,y:Bool,z:Bool,t:Bool)->Bool {
+    let two = (a && b) || (c && d) || ((a || b) && (c || d));
+    let pair = (x && y) || (z && t) || ((x || y) && (z || t));
+    let three = (a && b && (c || d)) || (c && d && (a || b));
+    let triple = (x && y && (z || t)) || (z && t && (x || y));
+    ((a || b || c || d)==(x || y || z || t)) && (two==pair) &&
+    (three==triple) && ((a && b && c && d)==(x && y && z && t))
+}
+fn work_sink(a:Bool,c:Bool,e:Bool,q:Bool)->Bool
+    ensures result
+{
+    let u = fire(a,c,e,q);
+    let paid = q!=u;
+    let v = fire(a!=u,c!=u,e!=u,false);
+    let w = u!=v;
+    same(a,c,e,q,a!=u,c!=u,e!=u,paid) &&
+    same(a!=u,c!=u,e!=u,false,a!=w,c!=w,e!=w,v)
+}

@@ -77,6 +77,8 @@ Use five sites $a,b,c,d,e$ and an outlet $q$. The [four-site contact](https://gi
 
 The model prescribes the local contact, wiring, nondestructive readout and execution of successive ticks. It does not price the drive, sensing or unbounded source memory. A finite returning medium cannot by itself provide indefinitely many distinguishable states. The mechanism makes no claim of net creation of matter or free energy.
 
+[Adding a receiver](./available-work#control) gives a tight bound on extraction and shows how a single observation changes the attainable result.
+
 [P] Fix the wiring and both sources before the trial. Run every initial row at both polarities, record each outlet before and during the loan, and predict later blocks from the first. Then freeze the command and separately divert the returned marks. A changed row after four ticks, a missing transfer in the stated range or a frozen command crossing its bound would falsify the corresponding implementation.
 
 Lean proves the unbounded statements. The [production sweep](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/DevelopmentSweep.lean) and [independent tests](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_development.py) check finite executions. Verum checks [two induction steps](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/Development.vr) and the [transfer, layer reduction, polarity and orbit](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReturnPort.vr) with [mutation controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/development_contracts.py).

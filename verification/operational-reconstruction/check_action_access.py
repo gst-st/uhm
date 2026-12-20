@@ -74,7 +74,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaTransmission', 'ActicaInheritance', 'ActicaTransmissionThreshold',
            'ActicaReciprocalRelay', 'ActicaCapacity', 'ActicaPaidRelay', 'ActicaInheritanceCases',
            'ActicaSelfDevelopment', 'ActicaInternalActivation', 'ActicaReturnPort',
-           'ActicaPoweredGrowth', 'ActicaReturnCases', 'ActicaRecurrentSupply')
+           'ActicaPoweredGrowth', 'ActicaReturnCases', 'ActicaRecurrentSupply',
+           'ActicaWork', 'ActicaWorkHorizon', 'ActicaWorkPort', 'ActicaWorkControl',
+           'ActicaWorkMotion', 'ActicaWorkScale', 'ActicaWorkRecharge')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -178,4 +180,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Powered.tick', 'UHM.Powered.history', 'UHM.Powered.actual',
                        'UHM.Powered.drain', 'UHM.Powered.spent', 'UHM.Powered.Continues',
                        'UHM.Powered.issued'))
+        public.update(('UHM.Work.best', 'UHM.Work.value', 'UHM.Work.store', 'UHM.Work.passive',
+                       'UHM.Work.Port.table', 'UHM.Work.Port.capacity', 'UHM.Work.Port.receive',
+                       'UHM.Work.Port.select', 'UHM.Work.Motion.read4', 'UHM.Work.Motion.conserved',
+                       'UHM.Work.Scale.release', 'UHM.Work.Scale.pay', 'UHM.Work.Scale.ledger',
+                       'UHM.Work.Port.deliver', 'UHM.Work.Port.reverse', 'UHM.Work.Port.amount'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

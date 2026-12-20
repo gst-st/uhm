@@ -77,6 +77,8 @@ $$
 
 Модель задаёт местный закон контакта, соединения, считывание без потери носителя и выполнение следующих тактов. Цена привода, считывания и неограниченной памяти источника здесь не вычислена. Сама конечная возвращающаяся среда не может предоставить бесконечно много различимых состояний. Создание вещества или свободной энергии из этого механизма не следует.
 
+[Проверка с накопителем](./available-work#control) даёт точную границу отбора и показывает, как одно наблюдение меняет доступный результат.
+
 [П] До опыта закрепим соединения и оба источника. Переберём все начальные ряды при обеих полярностях, запишем выход до выдачи и во время неё, предскажем следующие блоки по первому. Затем раздельно заморозим команду и отведём возвращаемые метки в накопитель. Изменение ряда через четыре такта, отсутствие передачи в указанном диапазоне или преодоление границы замороженной командой опровергнет соответствие реализации модели.
 
 Неограниченные утверждения доказаны в Lean. [Прогон производства](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/DevelopmentSweep.lean) и [независимые тесты](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_development.py) проверяют конечные исполнения. Verum проверяет [два шага индукции](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/Development.vr) и [передачу, разбиение по весу, смену полярности и орбиту](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReturnPort.vr) с [контрольными искажениями](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/development_contracts.py).

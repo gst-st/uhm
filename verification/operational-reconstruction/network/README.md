@@ -232,6 +232,32 @@ against [types and mutations](development_contracts.py). The duality
 check transports the vacant-port calculation to the other polarity.
 Lean checks the unbounded theorems and the optimality claims.
 
+## Motion, metered work and recovery
+
+[Work](../ActicaWork.lean) reconstructs the least nonnegative storage
+from signed transfers. [The horizon proof](../ActicaWorkHorizon.lean)
+uses distinct states on an improving path. With N states and no net
+gain on a cycle, N−1 steps suffice. The infinite ray proves why a
+cycle test alone fails without a finiteness condition.
+
+[Motion](../ActicaWorkMotion.lean) identifies a missing self-call from
+reversible rows and classifies integer additive readings of the
+four-wire contact. [Port](../ActicaWorkPort.lean) certifies a tight
+six-step horizon against every longer word. [Control](../ActicaWorkControl.lean)
+separates observing the outlet from one additional bit at entry.
+[Scale](../ActicaWorkScale.lean) proves unbounded cumulative imports
+under a fixed minimum and implements a decreasing-grant countermodel.
+[Recharge](../ActicaWorkRecharge.lean) retains the load in the inverse,
+accounts for the returned resource and rules out continued development
+funded solely by net extraction from this device.
+
+Run `python3 -B -m unittest test_work` here. It enumerates complete
+words via sets of occupied sites independently of the Lean recurrence.
+The action audit replays the seven modules. Verum checks
+[composition and departure](Work.vr) and [binary charge and load controls](WorkControls.vr)
+with [separate statements and mutations](work_contracts.py). The full
+finite optimization, observation lower bound and infinite proofs are in Lean.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.
