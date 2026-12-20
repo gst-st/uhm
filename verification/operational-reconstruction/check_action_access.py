@@ -68,7 +68,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaSourceResponse', 'ActicaSourceCases', 'ActicaSourceExperiment', 'ActicaSourceSelection',
            'ActicaRenewalFeedback', 'ActicaLastLoss', 'ActicaRenewalModes', 'ActicaRenewalLineage',
            'ActicaRenewalAccess', 'ActicaRenewalExamples', 'ActicaClosedRoute',
-           'ActicaJointContact', 'ActicaRouteModels', 'ActicaContactWindow')
+           'ActicaJointContact', 'ActicaRouteModels', 'ActicaContactWindow',
+           'ActicaCausalContact', 'ActicaCausalSelection', 'ActicaCausalPool',
+           'ActicaCausalHorizon', 'ActicaCausalControls', 'ActicaCausalShares')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -89,7 +91,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                            cwd=args.kernel.resolve(), check=True,
                            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'})
     if args.selection_sweep:
-        for sweep in ('SelectionSweep.lean', 'PrivateSweep.lean', 'RiskSweep.lean'):
+        for sweep in ('SelectionSweep.lean', 'PrivateSweep.lean', 'RiskSweep.lean',
+                      'CausalPoolSweep.lean'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(ROOT / sweep)],
                            cwd=args.kernel.resolve(), check=True)
     from network.audit_lean import INSPECT, replay
@@ -155,5 +158,10 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Source.Feedback.callAt', 'UHM.Source.Feedback.meet',
                        'UHM.Source.Feedback.descendants', 'UHM.Source.Feedback.Realization.engine',
                        'UHM.Source.Feedback.Realization.cert', 'UHM.Source.Feedback.Realization.reserve',
-                       'UHM.Source.Feedback.Realization.alternating'))
+                       'UHM.Source.Feedback.Realization.alternating',
+                       'UHM.Source.Feedback.Pool.offer', 'UHM.Source.Feedback.Pool.slot',
+                       'UHM.Source.Feedback.Pool.births', 'UHM.Source.Feedback.Pool.generation',
+                       'UHM.Source.Feedback.Pool.closed', 'UHM.Source.Feedback.Pool.census',
+                       'UHM.Source.Feedback.Pool.cutoffModes', 'UHM.Source.Feedback.Pool.dilute',
+                       'UHM.Source.Feedback.Pool.routes'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

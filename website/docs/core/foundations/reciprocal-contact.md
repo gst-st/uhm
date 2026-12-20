@@ -89,6 +89,8 @@ $$
 
 [T] With just these two stages offered to the actuator, the reciprocal product test recovers the opposed contacts of the [lineage experiment](./renewal-feedback#offspring). Under its recurrent loss bound, persistent lag, sufficiently wide calibration and composable finite reports, growth is equivalent to successful resource supply and identification of the settled law. The stock of contacts and inheritance protocol remain explicit. Choosing between two partners and solving the whole block are different tasks.
 
+In a [closed population](./causal-selection#selection) the carriers of these laws become the partners. Two same-signal trials identify differences that can sustain their own reproduction.
+
 ## Two controls that can reverse the conclusion {#controls}
 
 [T] **Keep an earlier partner.** Set $m(i,0)=1$ and $m(i,j)=1+\max(i,j)$ for positive signals. Every participant advances. Distinct positive stages cannot reproduce each other exactly, yet stage zero works with all of them. Omitting the available stock from the definition of conflict gives an incorrect prediction.

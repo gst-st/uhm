@@ -1,0 +1,47 @@
+// A common future signal sequence can vary freely. Once the two
+// commands coincide, a functional response cannot separate them.
+public theorem pool_merge(
+    X:Type,m:fn(X,X)->X,
+    cong:fn<a:meta X,b:meta X,c:meta X>(Path<X>(a,b))->Path<X>(m(a,c),m(b,c)),
+    x:X,y:X,u:X,v:X,hit:Path<X>(x,y),
+    run:fn<P:meta fn(X,X)->Type>(P(x,y),
+        fn<a:meta X,b:meta X,c:meta X>(P(a,b))->P(m(a,c),m(b,c)))->P(u,v)):Path<X>(u,v)
+proof = run(|a:X| |b:X| Path<X>(a,b),hit,cong);
+
+// Add weighted contributions of the two inherited orientations.
+// Both counts are bounded by a full lineage h, and a restrictive
+// member contributes at least h to d. Bound every summand by 4d.
+// The left fold contains no prior bound on the aggregate.
+public theorem pool_pressure(
+    X:Type,add:fn(X,X)->X,L:fn(X,X)->Type,
+    trans:fn<a:meta X,b:meta X,c:meta X>(L(a,b),L(b,c))->L(a,c),
+    mono:fn<a:meta X,b:meta X,c:meta X,e:meta X>(
+        L(a,b),L(c,e))->L(add(a,c),add(b,e)),
+    z:X,h:X,d:X,u:X,v:X,start:L(z,z),member:L(h,d),
+    fold:fn<P:meta fn(X,X)->Type>(P(z,z),
+        fn<i:meta X,j:meta X,a:meta X,b:meta X,w:meta X>(
+            P(i,j),L(a,h),L(b,h),L(w,add(add(a,b),add(a,b))))->
+            P(add(i,w),add(j,add(add(d,d),add(d,d)))))->P(u,v)):L(u,v)
+proof = fold(L,start,
+    |i:X| |j:X| |a:X| |b:X| |w:X| |prev:L(i,j)| |p:L(a,h)| |q:L(b,h)|
+    |cap:L(w,add(add(a,b),add(a,b)))|
+    mono(i,j,w,add(add(d,d),add(d,d)),prev,
+        trans(w,add(add(a,b),add(a,b)),add(add(d,d),add(d,d)),cap,
+            mono(add(a,b),add(d,d),add(a,b),add(d,d),
+                mono(a,d,b,d,trans(a,h,d,p,member),trans(b,h,d,q,member)),
+                mono(a,d,b,d,trans(a,h,d,p,member),trans(b,h,d,q,member))))));
+
+// After coalescence the competitor may still have a greater multiplier.
+// An initial factor k bounds the entire subsequent relative census.
+public theorem pool_ceiling(
+    X:Type,mul:fn(X,X)->X,L:fn(X,X)->Type,
+    mono:fn<a:meta X,b:meta X,c:meta X,e:meta X>(
+        L(a,b),L(c,e))->L(mul(a,c),mul(b,e)),
+    assoc:fn<k:meta X,x:meta X,y:meta X,w:meta X>(
+        L(w,mul(mul(k,x),y)))->L(w,mul(k,mul(x,y))),
+    k:X,x:X,y:X,u:X,v:X,initial:L(x,mul(k,y)),
+    run:fn<P:meta fn(X,X)->Type>(P(x,y),
+        fn<a:meta X,b:meta X,c:meta X,e:meta X>(P(a,b),L(c,e))->P(mul(a,c),mul(b,e)))->P(u,v)):L(u,mul(k,v))
+proof = run(|a:X| |b:X| L(a,mul(k,b)),initial,
+    |a:X| |b:X| |c:X| |e:X| |prev:L(a,mul(k,b))| |step:L(c,e)|
+    assoc(k,b,e,mul(a,c),mono(a,mul(k,b),c,e,prev,step)));

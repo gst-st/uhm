@@ -242,18 +242,19 @@ theorem merge (i j : Nat) (odd : j%2 = 1) :
   have b := outcomes (alternating i j) (j+1)
   omega
 
+theorem merged (i j : Nat) : play alternating i j 3 = j+3 := by
+  by_cases odd : j%2 = 1
+  · rw [play,merge i j odd,alternating_local.sync _]
+  rw [show 3 = 1+2 from rfl,restart,merge _ _ (by omega)]
+
 theorem erasure :
     Admitted alternating ∧ Exclusive (Together alternating) 0 ∧
     Settles alternating (fun _ j => j+1) ∧ NoLastLoss alternating := by
-  have e (i j : Nat) : play alternating i j 3 = j+3 := by
-    by_cases odd : j%2 = 1
-    · rw [play,merge i j odd,alternating_local.sync _]
-    rw [show 3 = 1+2 from rfl,restart,merge _ _ (by omega)]
   have settled : Settles alternating (fun _ j => j+1) := by
     intro i j
     refine ⟨2,fun t le => ?_⟩
     change play alternating i j (t+1) = j+1+t
-    rw [show t+1 = 3+(t-2) by omega,restart,e,alternating_local.self]
+    rw [show t+1 = 3+(t-2) by omega,restart,merged,alternating_local.self]
     omega
   refine ⟨admitted alternating_local,?_,settled,?_⟩
   · intro i j a _ _ _ x y

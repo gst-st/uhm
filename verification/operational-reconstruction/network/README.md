@@ -144,6 +144,36 @@ target choices on each of 4,096 synchronous three-input-stage tables with
 outputs 0 through 3, monotone rows through length seven, 1,764 binary
 delay and overshoot schedules, and controls for stale stock and erasure.
 
+## Causal selection across generations
+
+[ActicaCausalContact](../ActicaCausalContact.lean) changes the command
+while holding the signal fixed. It computes births from two addressed
+products of a partner's operation and checks both against production.
+[ActicaCausalSelection](../ActicaCausalSelection.lean) characterizes
+unbounded relative growth under any common sequence of finite nonempty
+partner pools. [ActicaCausalPool](../ActicaCausalPool.lean) generates
+the next pool from those same births. With equal seeding in both
+orientations, faithful inheritance, a common clock and fresh resources
+for every ordered contact, one resident outgrows another beyond every
+factor exactly when the first preserves a command difference forever
+and the second loses it. Contact pressure follows from the census.
+
+[ActicaCausalHorizon](../ActicaCausalHorizon.lean) extends the two
+probes to the entire reachable triangle and proves the finite-mode
+forecast. [ActicaCausalShares](../ActicaCausalShares.lean) bounds
+relative counts over any observed window without a mode bound, then
+gives the normalized limiting counts for certified modes in the
+presence of a persistent resident. [ActicaCausalControls](../ActicaCausalControls.lean)
+checks delayed erasure, dilution and restrictive partners that forget.
+
+Run `python3 -B ../check_action_access.py <kernel> --replay-kernels --selection-sweep`
+for the action audit including [CausalPoolSweep](../CausalPoolSweep.lean)
+and `python3 -B -m unittest test_causal_pool` for independent finite
+checks. [CausalPool.vr](CausalPool.vr) verifies the structural steps
+for common continuations, sum bounds and multiplicative bounds
+with [independent contracts and mutations](causal_pool_contracts.py).
+Lean verifies the population theorems.
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "d11b60d26d35c1c5b3d3979d0a9fa0623b98bf067760aeb5adffbe1a661d79b7",
+  "binary_sha256": "2e8b5f07a09cf028bf540ee04911951d6eb8109e6727235e5630bcc1632d8868",
   "external_python_seven": {
     "cuts": 64,
     "states": 2797,
@@ -455,6 +455,7 @@
   "source_selection_contracts_sha256": "e4020c69570604a1b0a387326125ec8fb7200222752ad142cae459490bc1b1d0",
   "renewal_feedback_contracts_sha256": "260028d8230fd78e57f962cd3b2f471835d7421f0e2e3fb3fa6f7f03e8b0779d",
   "joint_contact_contracts_sha256": "101829140a29d0b24df4866ce37396629cfc38742eff30d4024a3790801cfabb",
+  "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4371,6 +4372,33 @@
       "source_sha256": "4b71e209ef73465a963e6eb56a7b1ab7ae4a4bef03021dfd2928ee356000d385",
       "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
       "statement_sha256": "fe4ebe2dea2402c7c1e66cccef05d825186c8b1f1819c7ae79f2ba30523904a6",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "pool_merge",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "d38ba7f3f859ef90403ff503db6a8463e28f84009850d357d1c8dc3cdac0efdc",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "e44cf6b61ed533436e04baf2ea159140d02007972e9bf00c4679efecc7dccec5",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "pool_pressure",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "d38ba7f3f859ef90403ff503db6a8463e28f84009850d357d1c8dc3cdac0efdc",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "136b6e9b8198dec1c2b62df884f92a3d5caca3af6f9c9514abb555468bc0e68f",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "pool_ceiling",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "d38ba7f3f859ef90403ff503db6a8463e28f84009850d357d1c8dc3cdac0efdc",
+      "checker": "fe441795b44e1302a1c3397324e1613b3dcb9ac9929a09daf06d68fe4b5a6798",
+      "statement_sha256": "fb15b1f2538da59013c3b1f51934f57579e3c7194eb1553dc2af5b4786fc7e70",
       "mutation_rejected": "ill_typed_source"
     },
     {
