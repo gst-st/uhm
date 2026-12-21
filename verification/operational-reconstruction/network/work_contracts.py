@@ -191,7 +191,27 @@ def install(app, arity, quantify, telescope, universe):
             ('along', along), *xs('xyz'), ('a', same('x', 'y')), ('b', same('y', 'z')),
             ('pin', pin('x'))], pin('z'))
 
-    return {'spliced_loop': spliced_loop, 'carry_pin': carry_pin,
+    def ancestry_chain():
+        e, a, b, f, g, h0 = map(op, ('E', 'a', 'b', 'f', 'g', 'h'))
+        endo, read = arity('X', 'X'), arity('X', 'B')
+        trans = quantify([(s, 'B') for s in 'ijk'], arity(e(i, j), e(j, k), e(i, k)))
+        return telescope([
+            ('X', universe), ('B', universe), ('E', arity('B', 'B', universe)),
+            ('a', endo), ('b', endo), ('f', read), ('g', read), ('h', read),
+            ('chain', trans), ('x', 'X'), ('late', e(h0('x'), g(b('x')))),
+            ('early', e(g(b('x')), f(a(b('x')))))], e(h0('x'), f(a(b('x')))))
+
+    def missing_input():
+        e, see, hide = map(op, ('E', 'seen', 'hidden'))
+        endo = arity('X', 'X')
+        recover = quantify(xs('ij'), arity(e(see(i), see(j)), e(hide(i), hide(j)), e(i, j)))
+        return telescope([
+            ('X', universe), ('E', rel), ('V', universe), ('seen', endo), ('hidden', endo),
+            ('recover', recover), *xs('xy'), ('apart', arity(e('x', 'y'), 'V')),
+            ('same', e(see('x'), see('y'))), ('lost', e(hide('x'), hide('y')))], 'V')
+
+    return {'ancestry_chain': ancestry_chain, 'missing_input': missing_input,
+            'spliced_loop': spliced_loop, 'carry_pin': carry_pin,
             'double_delay': double_delay, 'work_chain': chain, 'work_depart': depart,
             'origin_factor': factor, 'origin_cancel': cancel,
             'polarity_three': polarity, 'wire_lock': wire,
@@ -199,6 +219,12 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('Lineage.vr', 'pi-id', 'ancestry_chain', None, 'late:E(h(x),g(b(x)))', 'late:E(h(x),g(x))'),
+        ('Lineage.vr', 'pi-id', 'missing_input', None, 'lost:E(hidden(x),hidden(y))', 'lost:E(hidden(x),hidden(x))'),
+        ('LineageControls.vr', 'finite', 'two_input', 64, 'parent!=a', 'parent!=b'),
+        ('LineageControls.vr', 'finite', 'prepared_pair', 64, 'v!=(u!=b)', 'v!=(u!=a)'),
+        ('LineageControls.vr', 'finite', 'swap_record', 16, 'let side = (u!=s)!=v;', 'let side = (u!=s)!=z;'),
+        ('LineageControls.vr', 'finite', 'shared_origin', 64, '((a!=c) || (x==z))', '((a!=c) || (x==y))'),
         ('LocalArrows.vr', 'pi-id', 'spliced_loop', None, 'c:L(z,x)', 'c:L(x,z)'),
         ('LocalArrows.vr', 'pi-id', 'carry_pin', None, 'pin:P(x)', 'pin:P(y)'),
         ('ArrowControls.vr', 'finite', 'cell_order', 16, 'next!=u;', 'next!=v;'),

@@ -1,0 +1,48 @@
+// a,b,c,d give all four entries, in order 00,01,10,11.
+fn lookup_lineage(a:Bool,b:Bool,c:Bool,d:Bool,u:Bool,v:Bool)->Bool {
+    (!u && ((!v && a) || (v && b))) || (u && ((!v && c) || (v && d)))
+}
+fn two_input(a:Bool,b:Bool,c:Bool,d:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let selfdual = (a!=d) && (b!=c);
+    let parent = ((a==b) && u) || ((a!=b) && v);
+    let read = lookup_lineage(a,b,c,d,u,v);
+    !selfdual || (read==(parent!=a))
+}
+
+// Bits a and b give the two observed orders. The first bit at
+// the arrival of the second port is toggled iff that order is ab.
+fn prepared_pair(x:Bool,y:Bool,u:Bool,v:Bool,a:Bool,b:Bool)->Bool
+    ensures result
+{
+    let left = y!=(x!=a);
+    let right = v!=(u!=b);
+    let aligned = (left!=right)==(a!=b);
+    let seed_match = (x!=y)==(u!=v);
+    aligned==seed_match
+}
+
+// A fresh side bit enables alignment. Arbitrary side bits are retained
+// in the visible output, so silent reuse is not allowed.
+fn swap_record(u:Bool,v:Bool,s:Bool,z:Bool)->Bool
+    ensures result
+{
+    let out = (u!=s)!=z;
+    let side = (u!=s)!=v;
+    let old = (u!=s)!=side;
+    let prior = (u!=s)!=out;
+    (old==v) && (prior==z) && (((u!=out)==s)==(!z))
+}
+
+// Two initial records. Each of three reports independently selects
+// a parent and a parity. Test both values of their relative sign.
+fn shared_origin(a:Bool,b:Bool,c:Bool,x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let flat = (x==y) && (y==z);
+    let other = ((x!=a)==(y!=b)) && ((y!=b)==(z!=c));
+    let consistent = ((a!=b) || (x==y)) && ((b!=c) || (y==z)) && ((a!=c) || (x==z));
+    let one = (a==b) && (b==c);
+    ((flat || other)==consistent) && ((flat && other)==(consistent && one))
+}

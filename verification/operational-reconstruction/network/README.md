@@ -446,6 +446,42 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## Selection of compatible orientations
+
+Keep the raw archive fixed. Test event acyclicity before interpreting any
+agreement. The dynamic variables are newly produced marks. Connectedness
+refers to shared comparisons. It does not imply that new transmissions are
+available or that they will be scheduled independently.
+
+* [RecordBirth](../ActicaRecordBirth.lean) computes the preparation parity
+  left by two actual encounters, the network criterion for a shared pair,
+  the excess of matching ordered draws and the sign of a two-trace transfer.
+  For tickets realized by those transfers, ancestry merger is necessary
+  and sufficient, even when every site updates.
+* [BinaryContact](../ActicaBinaryContact.lean) classifies neutral binary
+  outputs and realizes arbitrary pair rules in Actica and Autogeny.
+  [SignLineage](../ActicaSignLineage.lean) compiles fixed sequences into
+  signed parent maps. Masks must be consistent on each common ancestry
+  class for a target to be attainable.
+* [AncestorCount](../ActicaAncestorCount.lean) counts assignments.
+  [AgreementCost](../ActicaAgreementCost.lean) connects their multiplicities
+  to [FibreCost](../ActicaFibreCost.lean). For a reachable orientation,
+  the number of compatible starts is twice the exact auxiliary alphabet
+  needed to realize the whole visible map reversibly on one prepared slice.
+* [SelectionLimit](../ActicaSelectionLimit.lean) proves the equivalence for
+  arbitrary local tickets with an untouched site. [SweepBlocks](../ActicaSweepBlocks.lean)
+  bounds failures for independent draws with replacement. Repeated tickets
+  encode multiplicities. [OrientationShare](../ActicaOrientationShare.lean)
+  bounds the probability of a particular orientation by its initial share
+  and the unresolved fraction, under balanced parent incidence.
+
+Run `python3 -B -m unittest test_lineage test_local_arrows` for independent
+finite comparisons with direct gate replay and terminal communicating
+classes. [Lineage](Lineage.vr) checks two parametric steps and
+[LineageControls](LineageControls.vr) four finite tables. Each has a
+negative control in [work_contracts](work_contracts.py). The network
+inductions and quantitative bounds are checked in Lean.
+
 ## A common arrow from local records
 
 The finite experiment uses distinct occurrence names, already matched

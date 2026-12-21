@@ -214,6 +214,10 @@ variable [DecidableEq X]
 def width (xs : List X) (f : X → X) : Nat :=
   peak (fun y => (fibre xs f y).length) xs
 
+theorem width_le (xs : List X) (f : X → X) (m : Nat) :
+    width xs f ≤ m ↔ ∀ y ∈ xs, (fibre xs f y).length ≤ m := by
+  simpa only [width,Nat.mul_one] using peak_iff (fun y => (fibre xs f y).length) xs 1 m
+
 theorem grid_fibre (xs : List I) (f : I → X) (r : Nat) (y : X) :
     (fibre (grid xs r) (fun i => f i.1) y).length = (fibre xs f y).length * r := by
   have row (x : I) (l : List (Fin r)) :
@@ -308,9 +312,7 @@ theorem blank (m : Nat) :
 
 omit once in
 theorem width_pos (x : X) : 1 ≤ width xs f := by
-  have h := (peak_iff (fun y => (fibre xs f y).length) xs 1 (width xs f)).mp
-    (by rw [Nat.mul_one]; exact Nat.le_refl _) (f x) (full (f x))
-  rw [Nat.mul_one] at h
+  have h := (width_le xs f (width xs f)).mp (Nat.le_refl _) (f x) (full (f x))
   exact Nat.le_trans (List.length_pos_of_mem (member.mpr ⟨full x,rfl⟩)) h
 
 /-- With nonempty environment and no preparation restriction,
@@ -324,10 +326,8 @@ theorem unprepared (m : Nat) (pos : 0 < m) :
       (fun _ _ eq => eq)).mp h
     have one : width xs f ≤ 1 := Nat.le_of_mul_le_mul_right
       (show width xs f * m ≤ 1 * m by rw [Nat.one_mul]; exact le) pos
-    have room (y : X) : (fibre xs f y).length ≤ 1 := by
-      have peakOne := (peak_iff (fun y => (fibre xs f y).length) xs 1 1).mp
-        (by rw [Nat.mul_one]; exact one) y (full y)
-      rwa [Nat.mul_one] at peakOne
+    have room (y : X) : (fibre xs f y).length ≤ 1 :=
+      (width_le xs f 1).mp one y (full y)
     intro i j eq
     exact separated xs full f room (Prod.ext eq (Subsingleton.elim _ _))
   intro inj

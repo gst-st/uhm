@@ -1,0 +1,18 @@
+// Composition of two ancestry reads. The two equalities can be
+// established by evaluation at different ports of successive contacts.
+public theorem ancestry_chain(
+    X:Type,B:Type,E:fn(B,B)->Type,
+    a:fn(X)->X,b:fn(X)->X,f:fn(X)->B,g:fn(X)->B,h:fn(X)->B,
+    chain:fn<i:meta B,j:meta B,k:meta B>(E(i,j),E(j,k))->E(i,k),
+    x:X,late:E(h(x),g(b(x))),early:E(g(b(x)),f(a(b(x))))):
+    E(h(x),f(a(b(x))))
+proof = chain(h(x),g(b(x)),f(a(b(x))),late,early);
+
+// If two distinct preparations have merged visibly, recovering the
+// complete input requires the hidden outputs to be distinguishable.
+public theorem missing_input(
+    X:Type,E:fn(X,X)->Type,V:Type,seen:fn(X)->X,hidden:fn(X)->X,
+    recover:fn<i:meta X,j:meta X>(E(seen(i),seen(j)),E(hidden(i),hidden(j)))->E(i,j),
+    x:X,y:X,apart:fn(E(x,y))->V,same:E(seen(x),seen(y)),lost:E(hidden(x),hidden(y))):
+    V
+proof = apart(recover(x,y,same,lost));

@@ -94,7 +94,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaCorrelationRing', 'ActicaCorrelationLaw', 'ActicaHiddenParity',
            'ActicaMeetingMemory', 'ActicaEventOrder', 'ActicaMeetingPlan',
            'ActicaArrowTransport', 'ActicaArrowAssembly', 'ActicaArrowRelay',
-           'ActicaArrowBoundary', 'ActicaArrowObstruction')
+           'ActicaArrowBoundary', 'ActicaArrowObstruction',
+           'ActicaBinaryContact', 'ActicaSignLineage', 'ActicaAncestorCount',
+           'ActicaSweepBlocks', 'ActicaAgreementCost', 'ActicaSelectionLimit',
+           'ActicaOrientationShare', 'ActicaRecordBirth')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -315,4 +318,17 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ArrowRelay.Accepts', 'UHM.ArrowBoundary.Lead', 'UHM.ArrowBoundary.ends',
                        'UHM.ArrowBoundary.Local', 'UHM.ArrowBoundary.Admitted', 'UHM.ArrowObstruction.Point',
                        'UHM.ArrowObstruction.next', 'UHM.ArrowObstruction.line'))
+        public.update(('UHM.BinaryContact.Rule', 'UHM.BinaryContact.Neutral', 'UHM.BinaryContact.right',
+                       'UHM.BinaryContact.majority', 'UHM.BinaryContact.Pair', 'UHM.BinaryContact.step',
+                       'UHM.BinaryContact.exchange', 'UHM.SignLineage.Field', 'UHM.SignLineage.Layer',
+                       'UHM.SignLineage.applyLayer', 'UHM.SignLineage.Route', 'UHM.SignLineage.act',
+                       'UHM.SignLineage.compile', 'UHM.SignLineage.chain', 'UHM.SignLineage.paths',
+                       'UHM.SignLineage.Consistent', 'UHM.SignLineage.lookup', 'UHM.SignLineage.Stable',
+                       'UHM.AncestorCount.assignments', 'UHM.AncestorCount.count', 'UHM.AncestorCount.support',
+                       'UHM.AncestorCount.k', 'UHM.AncestorCount.sign', 'UHM.AncestorCount.agreement',
+                       'UHM.SweepBlocks.words', 'UHM.SweepBlocks.misses', 'UHM.AgreementCost.fieldEq',
+                       'UHM.AgreementCost.factor', 'UHM.SelectionLimit.Almost', 'UHM.SelectionLimit.Mergeable',
+                       'UHM.OrientationShare.Balanced', 'UHM.OrientationShare.share', 'UHM.OrientationShare.wins',
+                       'UHM.RecordBirth.seed', 'UHM.RecordBirth.Trace', 'UHM.RecordBirth.mark',
+                       'UHM.RecordBirth.transfer', 'UHM.RecordBirth.Recorded'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())
