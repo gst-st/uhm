@@ -466,6 +466,13 @@ a subsequent command. Sites are binary and the full state is visible.
   criterion for involutions without a size or departure bound. Fixed
   programs preserve the fourth response. A control bit breaks the law
   while retaining conservation, return and at most one departure.
+  [LocalActivation](../ActicaLocalActivation.lean) reduces the complete
+  test under return to the empty baseline and all elementary square
+  faces. Each one-bit increment is independent of the other inputs.
+  The four-site census enumerates every conservative involution with
+  at most one departure by matching states within each occupancy layer.
+  Of 5100 maps, 700 pass all disjoint two-transfer rectangles at weight
+  two and only seven pass every elementary face.
 * [BondTree](../ActicaBondTree.lean) and [MoveFlow](../ActicaMoveFlow.lean)
   track cut balances. [FlowSchedule](../ActicaFlowSchedule.lean) proves
   their sufficiency by executing available arrows and dropping surplus

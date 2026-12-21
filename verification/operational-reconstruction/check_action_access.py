@@ -122,7 +122,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaDirectDemand', 'ActicaDemandSaving', 'ActicaFlowSchedule',
            'ActicaMotionPath', 'ActicaMotionPair', 'ActicaMoveEffect',
            'ActicaMotionLaw', 'ActicaMotionPolicy', 'ActicaMotionHorizon',
-           'ActicaMotionSource', 'ActicaJointActivation')
+           'ActicaMotionSource', 'ActicaJointActivation', 'ActicaLocalActivation')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -555,5 +555,6 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.MotionHorizon.readRow', 'UHM.MotionHorizon.table',
                        'UHM.MotionHorizon.feedback',
                        'UHM.MotionSource.charge', 'UHM.JointActivation.Rectangle',
-                       'UHM.JointActivation.Linear', 'UHM.JointActivation.control'))
+                       'UHM.JointActivation.Linear', 'UHM.JointActivation.control',
+                       'UHM.LocalActivation.Faces'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

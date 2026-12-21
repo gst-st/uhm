@@ -47,7 +47,58 @@ def free_trials(sites):
             yield x, on, off, target_cost(costs, on, off)
 
 
+def commands(layer):
+    """Partition a fixed occupancy layer into fixed points and admissible pairs."""
+    if not layer:
+        yield ()
+        return
+    x, *rest = layer
+    for tail in commands(rest):
+        yield ((x, x), *tail)
+    for y in rest:
+        # Return forces a two-cycle. At most one occupied position may
+        # be vacated, so exactly one other position must become occupied.
+        if (x ^ y).bit_count() == 2:
+            for tail in commands([z for z in rest if z != y]):
+                yield ((x, y), (y, x), *tail)
+
+
+def rectangles_hold(f, trials):
+    # Sum of bit vectors as integers, not addition of packed bit masks.
+    return all((f[x] | f[w]) == (f[u] | f[v]) and (f[x] & f[w]) == (f[u] & f[v])
+               for x, u, v, w in trials)
+
+
 class MotionChecks(unittest.TestCase):
+    def test_activation_census(self):
+        levels = [[x for x in range(16) if x.bit_count() == i] for i in range(5)]
+        cubes = [(x, x | a, x | b, x | a | b) for x in range(16)
+                 for a, b in combinations(levels[1], 2) if not x & (a | b)]
+        # Disjoint moves at weight two give complementary pairs of opposite corners.
+        double = [(x, u, v, x ^ 15) for x in levels[2] for u, v in combinations(levels[2], 2)
+                  if u ^ v == 15 and x not in (u, v)]
+        self.assertEqual((len(cubes), len(double)), (24, 12))
+        ordered = [(x, y) for x, y in product(range(16), repeat=2) if x & y == x]
+        elementary = {tuple(x ^ pair if (x & pair).bit_count() == 1 else x for x in range(16))
+                      for pair in [0, *levels[2]]}
+        seen, accepted = set(), set()
+        limited = 0
+        for parts in product(*(commands(layer) for layer in levels)):
+            image = dict(pair for part in parts for pair in part)
+            f = tuple(image[x] for x in range(16))
+            self.assertNotIn(f, seen)
+            seen.add(f)
+            self.assertTrue(all(f[f[x]] == x and f[x].bit_count() == x.bit_count()
+                                and (x & ~f[x]).bit_count() <= 1 for x in range(16)))
+            ordered_outputs = all(f[x] & f[y] == f[x] for x, y in ordered)
+            self.assertEqual(ordered_outputs, f[0] == 0 and rectangles_hold(f, cubes))
+            limited += rectangles_hold(f, double)
+            if ordered_outputs:
+                accepted.add(f)
+                self.assertTrue(rectangles_hold(f, double))
+        self.assertEqual(accepted, elementary)
+        self.assertEqual((len(seen), limited, len(accepted)), (5100, 700, 7))
+
     def test_directed(self):
         sites = range(4)
         arcs = tuple(permutations(sites, 2))

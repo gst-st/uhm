@@ -61,6 +61,10 @@ Thus any fixed sequence of such commands that leaves the first three preparation
 
 One control bit suffices to cross the boundary. Exchange $a,d$ only when $b$ is marked. In the same four trials the inputs $1010,0110,1001$ stay fixed, while $0101\mapsto1100$. The command still conserves the number of marks, undoes itself and vacates at most one site. Adding a mark at the control site can now remove a mark elsewhere on output. This is a genuine joint activation. [General theorem and construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaJointActivation.lean).
 
+[T] There is a complete finite test under return. Check the empty input, then choose any two empty sites in any background and add a mark at neither, at each separately and at both. Check the diagonal sums. These small squares suffice because the change in each output bit on adding one mark is then independent of the other sites. At the empty input that change cannot be negative. [Local criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaLocalActivation.lean).
+
+On four labelled sites there are 5,100 commands that conserve the count, undo themselves and vacate at most one site. Of these, 700 obey the rectangle law for every pair of disjoint transfers at fixed occupancy two. Only seven pass all 24 elementary squares across occupancy levels. They are the idle command and the six exchanges. These counts enumerate maps, with no probability law on the maps.
+
 ## The cost of meeting both goals {#price}
 
 [T] Start every trial from the same preparation. Require the goals only at the end and leave all other sites free. Write $d(i,j)$ for the shortest directed path length, with infinity for a missing path. Let $S$ be the initially marked sites and $H$ the vacant ones.
