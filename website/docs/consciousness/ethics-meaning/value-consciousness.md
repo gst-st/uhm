@@ -120,6 +120,8 @@ In the [experiment with conflicting opportunities](/docs/core/foundations/priori
 
 A failed substitution can [make a new test binding](/docs/core/foundations/principle-revision#scope) even when every existing ability survives. Requiring the source to protect the future of another participant would be a further commitment.
 
+[Keeping the next answer possible](/docs/core/foundations/continuation-goal#signal) can require self-preservation without assigning any value to survival. The decisive question is whether the answer has to come from this carrier.
+
 Let $b_{ik}(x,u)$ be a declared benefit rate and $b^{\mathrm{term}}_{ik}(x)$ a terminal criterion. Define
 
 $$

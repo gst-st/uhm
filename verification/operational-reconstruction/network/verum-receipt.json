@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "cabbd74b61d4d8fb4bc102f63c69bf43fbd338fe3a845c611c3e275fe78a20d7",
+  "work_contracts_sha256": "79e0c3efcdae8bccf0d8529ba59978f21f47f166cd4c786ef1793f04fb957f2d",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4492,6 +4492,42 @@
       "source_sha256": "c4d2a92c349f6a6eda3ce135cd82f6dbac9d4c72b3c806e74760aafb8db56d5a",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "dcafb7aec4c28241dde3133a13b19d45a2dbb05802aaf2cdf6de1f45fa351dc0",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "aim_separation",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c39b9b31720557d56a00ea141e6583e276d73eff7070037530daf3acb6e10a8e",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "f36d054c0e543b33f261429394367e5c20580c4b5884614823e42f11f43a05cc",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "aim_reserve",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "c39b9b31720557d56a00ea141e6583e276d73eff7070037530daf3acb6e10a8e",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "4d9ee088c621e00f2b19dcc0bbdc1d780748cecdac62424bb0f9d4d946689b5c",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "aim_first",
+      "profile": "finite",
+      "cases": 8,
+      "source_sha256": "c4ebce8d13173905ae17670b523f50c846006eaa7c9e1255982b459c5790300f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "2817a83aca6aead8f53c5063161482d096d34d8411898454387f806e801ba816",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "aim_gate",
+      "profile": "finite",
+      "cases": 8,
+      "source_sha256": "c4ebce8d13173905ae17670b523f50c846006eaa7c9e1255982b459c5790300f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "d4a00aae46a91cd7e565271c69ab6298907621117d31b721de7b94f3562535d1",
       "mutation_rejected": "type_mismatch"
     },
     {

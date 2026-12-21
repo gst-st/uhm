@@ -162,7 +162,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaPrincipleLaw', 'ActicaPrincipleProbe', 'ActicaPrincipleIdentity',
            'ActicaPrincipleScan', 'ActicaPrincipleLoop', 'ActicaPrinciplePrice',
            'ActicaPrincipleSource', 'ActicaPrincipleForce', 'ActicaPrinciplePair',
-           'ActicaPrincipleContact')
+           'ActicaPrincipleContact',
+           'ActicaAimTrace', 'ActicaAimMachine', 'ActicaAimRun', 'ActicaAimFork',
+           'ActicaAimThreshold', 'ActicaAimTiming', 'ActicaAimSignal',
+           'ActicaAimReserve', 'ActicaAimGoal', 'ActicaAimSource')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -180,7 +183,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         'test_first_bit.py', 'test_trace_constraint.py',
                         'test_acquired_observation.py', 'test_carrier_need.py',
                         'test_need_origin.py', 'test_internal_value.py', 'test_priority.py',
-                        'test_criterion.py', 'test_principle.py'):
+                        'test_criterion.py', 'test_principle.py', 'test_aim.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -848,5 +851,32 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Principle.intact',
                        'UHM.Principle.frozen',
                        'UHM.Principle.sound',
-                       'UHM.Principle.viable'))
+                       'UHM.Principle.viable',
+                       'UHM.Aim.tally',
+                       'UHM.Aim.total',
+                       'UHM.Aim.First',
+                       'UHM.Aim.localPort',
+                       'UHM.Aim.missed',
+                       'UHM.Aim.micro',
+                       'UHM.Aim.start',
+                       'UHM.Aim.path',
+                       'UHM.Aim.elapsed',
+                       'UHM.Aim.clear',
+                       'UHM.Aim.sustained',
+                       'UHM.Aim.live',
+                       'UHM.Aim.receiver',
+                       'UHM.Aim.applyWord',
+                       'UHM.Aim.CanSignal',
+                       'UHM.Aim.credit',
+                       'UHM.Aim.stock',
+                       'UHM.Aim.observe',
+                       'UHM.Aim.batch',
+                       'UHM.Aim.answers',
+                       'UHM.Aim.delimited',
+                       'UHM.Aim.serves',
+                       'UHM.Aim.sensors',
+                       'UHM.Aim.testTime',
+                       'UHM.Aim.exposed',
+                       'UHM.Aim.delay',
+                       'UHM.Aim.envelope'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

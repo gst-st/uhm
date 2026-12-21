@@ -73,6 +73,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/priority-revision',
         'core/foundations/evaluation-criteria',
         'core/foundations/principle-revision',
+        'core/foundations/continuation-goal',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

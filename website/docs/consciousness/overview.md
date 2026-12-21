@@ -44,6 +44,8 @@ One can still test a specific relation to experience. If a person judges the nee
 
 [A second experiment](/docs/core/foundations/principle-revision#experiment) also holds the physical history fixed. Only the tests required for approval differ. Read the first response to a new encounter and the response after review separately. The difference can establish a change of rule without establishing awareness of that change.
 
+[Whose future is protected?](/docs/core/foundations/continuation-goal#scope) A single memory exchange can redirect the ability to act to another carrier. This leaves open both the experience of the original and the identity of its successor.
+
 ## Can the question write the answer? {#writing}
 
 Suppose two questions compete for one free place in memory. Either answer can be retained on a fresh trial. Ask both and the first answer occupies the place. A later reader may identify **which question came first** even if nothing about the episode survived. To test retention, vary the original episode independently of question order. To test the effect of asking, keep the episode fixed and reverse the order. [An experiment with both controls](./empirical/overview#order-test)

@@ -294,6 +294,47 @@ implications](CarrierNeed.vr) and [finite tables](CarrierNeedControls.vr)
 with altered obligations under the statement bindings in
 [work_contracts.py](work_contracts.py).
 
+## Continuation and the next choice
+
+A [live pair](../ActicaAimFork.lean) changes indefinitely under ordinary
+recovery. It can [distinguish fresh commands](../ActicaAimSignal.lean)
+after any ordinary wait. With equal word lengths, two surviving runs
+end in exactly the same state. The [adaptive tree theorem](../ActicaAimReserve.lean)
+therefore needs b+k live independent pairs for k binary replies with b
+left at every leaf. Three steps per fork suffice. No replacements or
+repairs, separate inputs, output levels only. With a separate end marker
+one ready pair sustains any finite depth by choosing one or two cycles.
+
+The [pre-contact switch](../ActicaAimMachine.lean) uses a second path,
+distinct from the post-advance command bit. Each connected
+[missed threshold](../ActicaAimTrace.lean) writes one pulse during
+recovery. [On the actual path](../ActicaAimRun.lean) refusal first
+occurs when this cumulative record exceeds the ready level. A fresh
+receiver must be supplied separately. Under full erasure
+[two different levels](../ActicaAimThreshold.lean) at or above two
+are necessary and sufficient for a refusal. The [order of encounters](../ActicaAimTiming.lean)
+and elapsed step order can reverse.
+
+[Swap the registers](../ActicaAimGoal.lean) after fourteen steps on
+two matched preparations. Then generalize to every ready level m ≥ 4.
+With only the pair history visible, even two hidden sensors can prepare
+every record from 0 to m+1. Reconnect levels 2 and 3. Every complete
+cycle adds two pulses and one ready level. The first refusal follows
+max(0,m+1−x) completed encounters from record x. The m+2 possible
+delays require m+2 distinct codes for an exact forecast at fixed m.
+[Actica and Autogeny](../ActicaAimSource.lean) preserve a nonconstant
+overshoot label in both indefinitely active and terminating examples.
+The experiment identifies the carrier of the next choice. A fixed
+higher-order rule produces all observations.
+
+Run `python3 -B -m unittest test_aim` here. The [independent simulator](test_aim.py)
+searches small reply trees, records whole pair histories and tests the
+delay spectrum by contact updates. The action audit with `--origins-sweep`
+checks step and receiver samples in Lean. Verum replays the
+[two logical implications](Aim.vr) and [two finite circuits](AimControls.vr)
+with [separate statement bindings and mutations](work_contracts.py).
+The unbounded inductions and the source realization are Lean proofs.
+
 ## Learning which tests bind
 
 Keep the capacity history and the binding tests in separate registers.

@@ -28,6 +28,8 @@ Can two sources agree on **every** comparison today and disagree tomorrow? In a 
 
 [Which tests should bind a decision?](/docs/core/foundations/principle-revision#experiment) Two equally accurate rules disagree after the same encounter. The difference disappears once both sources review their judgments.
 
+[Why keep going?](/docs/core/foundations/continuation-goal#experiment) Two devices are in the same condition. One keeps working, the other spends its last pulse starting a receiver. Exchange their records and the decisions trade places.
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |

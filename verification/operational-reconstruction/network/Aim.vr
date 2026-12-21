@@ -1,0 +1,18 @@
+// Within a fixed-duration trial from one source, two surviving
+// runs are equal. A separating output refutes joint survival.
+public theorem aim_separation(
+    X:Type,Y:Type,P:fn(X)->Type,E:fn(X,X)->Type,H:fn(Y,Y)->Type,
+    read:fn(X)->Y,V:Type,x:X,y:X,
+    unique:fn(P(x),P(y))->E(x,y),
+    transport:fn<a:meta X,b:meta X>(E(a,b))->H(read(a),read(b)),
+    apart:fn(H(read(x),read(y)))->V,left:P(x),right:P(y)):V
+proof = apart(transport(x,y,unique(left,right)));
+
+// A surviving signal after two successive words requires a
+// live starting carrier, even if the first word is not observed.
+public theorem aim_reserve(
+    X:Type,P:fn(X)->Type,S:fn(X)->Type,f:fn(X)->X,g:fn(X)->X,
+    before:fn<a:meta X>(P(f(a)))->P(a),
+    back:fn<a:meta X>(P(g(a)))->P(a),
+    costs:fn<a:meta X>(S(a))->P(a),x:X,possible:S(g(f(x)))):P(x)
+proof = before(x,back(f(x),costs(g(f(x)),possible)));

@@ -58,6 +58,8 @@ A controller can [compare two recoveries](/docs/core/foundations/origin-of-need#
 
 [Before reusing a decision](/docs/core/foundations/principle-revision#review), try to break it by adding one elementary demand to each stored test. Keep both the failed substitution and the new obligation it reveals. This local check suffices when those elementary operations generate all the allowed loads and the initial test remains available.
 
+[Check the deadline](/docs/core/foundations/continuation-goal#conflict) before attributing a change of goal. A device can appear to sacrifice its own future when the same receiver would have started after one recovery cycle. Record the time of the read and both outputs.
+
 Test the choice on two hidden initial loads with the same controller. A preset alternation can yield unbounded progress on both. Require each move to change a site and retain the possibility of reverse action and the correct first moves diverge. These are different engineering specifications.
 
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}

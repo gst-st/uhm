@@ -1,0 +1,24 @@
+// g=0. Bits a,b,c connect levels 2,3,4. Add 2(a+b) and a+c in
+// binary for the sum of the three windows [a], [a,b], [a,b,c].
+// The two high bits of each partial sum are obtained from carries.
+fn aim_first(a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let low = a!=c;
+    let carry = a&&c;
+    let mid = (a!=b)!=carry;
+    let high = (a&&b)||(carry&&(a!=b));
+    (high&&(mid||low))==(a&&b)
+}
+
+// Check both wirings including inconsistent masks. Low and high
+// report whether the two endpoint readings activate the receiver.
+fn aim_gate(low:Bool,high:Bool,refusal:Bool)->Bool
+    ensures result
+{
+    let active = !refusal;
+    let receiver = (active&&low)||(refusal&&high);
+    let reversed = (refusal&&low)||(active&&high);
+    let exclusive = (active!=receiver)&&(refusal!=reversed);
+    (exclusive&&receiver)==(!low&&high&&refusal)
+}

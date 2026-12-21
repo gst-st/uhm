@@ -325,6 +325,26 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def aim_separation():
+        p, e, h, read = map(op, ('P', 'E', 'H', 'read'))
+        transport = quantify(xs('ab'), arity(e('a', 'b'), h(read('a'), read('b'))))
+        return telescope([
+            ('X', universe), ('Y', universe), ('P', arity('X', universe)), ('E', rel),
+            ('H', arity('Y', 'Y', universe)), ('read', arity('X', 'Y')), ('V', universe),
+            *xs('xy'), ('unique', arity(p('x'), p('y'), e('x', 'y'))),
+            ('transport', transport), ('apart', arity(h(read('x'), read('y')), 'V')),
+            ('left', p('x')), ('right', p('y'))], 'V')
+
+    def aim_reserve():
+        p, s, f, g = map(op, ('P', 'S', 'f', 'g'))
+        def back(h):
+            return quantify(xs('a'), arity(p(h('a')), p('a')))
+        return telescope([
+            ('X', universe), ('P', arity('X', universe)), ('S', arity('X', universe)),
+            ('f', arity('X', 'X')), ('g', arity('X', 'X')), ('before', back(f)),
+            ('back', back(g)), ('costs', quantify(xs('a'), arity(s('a'), p('a')))),
+            ('x', 'X'), ('possible', s(g(f('x'))))], p('x'))
+
     def principle_retract():
         r, p, f, g = map(op, ('R', 'P', 'f', 'g'))
         keep = quantify(xs('ab'), arity(r('a', 'b'), p('b'), p('a')))
@@ -544,7 +564,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'principle_retract': principle_retract, 'principle_chain': principle_chain,
+    return {'aim_separation': aim_separation, 'aim_reserve': aim_reserve,
+            'principle_retract': principle_retract, 'principle_chain': principle_chain,
             'criterion_extend': criterion_extend, 'criterion_apart': criterion_apart,
             'priority_turn': priority_turn, 'priority_blind': priority_blind,
             'value_memory': value_memory, 'value_repeat': value_repeat,
@@ -569,6 +590,14 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('Aim.vr', 'pi-id', 'aim_separation', None,
+         'right:P(y)', 'right:P(x)'),
+        ('Aim.vr', 'pi-id', 'aim_reserve', None,
+         'possible:S(g(f(x)))', 'possible:S(f(g(x)))'),
+        ('AimControls.vr', 'finite', 'aim_first', 8,
+         'high&&(mid||low)', 'high&&(mid&&low)'),
+        ('AimControls.vr', 'finite', 'aim_gate', 8,
+         'exclusive&&receiver', 'exclusive&&reversed'),
         ('Principle.vr', 'pi-id', 'principle_retract', None,
          'yes:P(g(f(y)))', 'yes:P(f(g(y)))'),
         ('Principle.vr', 'pi-id', 'principle_chain', None,
