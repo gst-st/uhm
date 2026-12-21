@@ -129,7 +129,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaControlWitness', 'ActicaControlSurvey',
            'ActicaOutcomeConflict', 'ActicaTraceComparison', 'ActicaTraceCount',
            'ActicaPhaseRequests', 'ActicaPhaseCriterion', 'ActicaPhaseOrigin',
-           'ActicaPhaseControl')
+           'ActicaPhaseControl', 'ActicaReturnControl')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -610,5 +610,14 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.PhaseCriterion.weight', 'UHM.PhaseOrigin.Returns',
                        'UHM.PhaseOrigin.Least', 'UHM.PhaseOrigin.read',
                        'UHM.PhaseOrigin.window', 'UHM.PhaseControl.Realizes',
-                       'UHM.PhaseControl.schedule', 'UHM.PhaseControl.Distinction'))
+                       'UHM.PhaseControl.schedule', 'UHM.PhaseControl.Distinction',
+                       'UHM.ReturnControl.tail',
+                       'UHM.ReturnControl.dist',
+                       'UHM.ReturnControl.signal',
+                       'UHM.ReturnControl.width',
+                       'UHM.ReturnControl.witness',
+                       'UHM.ReturnControl.consensus',
+                       'UHM.ReturnControl.readCommand',
+                       'UHM.ReturnControl.Solves',
+                       'UHM.ReturnControl.command'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

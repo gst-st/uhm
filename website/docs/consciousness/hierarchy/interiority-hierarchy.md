@@ -9,8 +9,8 @@ slug: /consciousness/hierarchy/interiority-hierarchy
 
 The hierarchy separates an ontological interpretation, an operational classification, and the mathematical consequences of that classification. A density matrix does not by itself establish phenomenal consciousness. The identification of the operational L2 predicate with cognitive qualia remains the [two-aspect bridge](/docs/consciousness/foundations/two-aspect-monism) **[I]**.
 
-:::info Canonical definition and revision
-This page is the canonical definition of the hierarchy. The revision of 2026-10-03 replaces incompatible definitions of L3/L4 and the false Gap-injection theorem. Definitions have status **[D]**; algebraic consequences **[T]**; statements about organisms or phenomenal access **[H]/[I]**. The detailed proofs and counterexamples are in [Formal specification](/docs/proofs/consciousness/interiority-hierarchy).
+:::info What the hierarchy measures
+Definitions specify the model. Its algebraic consequences apply under those definitions. Statements about organisms and experience require independent evidence. See the [formal specification](/docs/proofs/consciousness/interiority-hierarchy) and the [constant encoder test](#constant-encoder).
 :::
 
 ## Typed input {#типизированный-вход}
@@ -110,6 +110,19 @@ The equality $R=1-\|\Gamma-I/7\|_F^2/P$ measures proximity to $I/7$. It is **not
 | $D\ge2$ | For the extension, $S_{vN}\ge\log2$ | Minimal phenomenal differentiation [H/I] |
 
 The thresholds are exact within these definitions. Their universal empirical interpretation requires independent tests; adopting them does not prove that every gated state has conscious experience. Additional [full viability constraints](/docs/core/dynamics/viability#полная-жизнеспособность), such as stress bounds or sustained dynamics, are recorded separately rather than silently added to this instantaneous gate.
+
+### Can a register pass while forgetting everything? {#constant-encoder}
+
+[T] Let $J$ be the seven by seven matrix of ones. Prepare the same state on every input with the channel $T(X)=\operatorname{Tr}(X)\Gamma_0$ where $\Gamma_0=(I+J)/14$. This is a physical preparation channel in the matrix model. The eigenvalues are $4/7$ once and $1/14$ six times. In the given frame, each population is $1/7$ and every off-diagonal entry is $1/14$.
+
+$$
+P=\frac5{14},\quad Q=\frac17,\quad R=\frac25,\quad
+\Phi=\frac32,\quad \mathrm{Coh}_E=\frac8{35},\quad D^{7D}=\frac{83}{35}.
+$$
+
+The 7D L1 proxy and all four L2 inequalities hold. Yet if this output is the only surviving record of a fair input bit, every later experiment confined to it has the same outcome distribution for both inputs. Even an adaptive guess succeeds with probability $1/2$. An independent copy of the bit would change the premise.
+
+This gives a negative control for any proposed encoder. Producing a valid state inside the window supplies no evidence that it retains the distinction needed for a decision. Test [access to the original episode](../foundations/phenomenal-distinction#adaptive) separately. The calculation settles neither the presence nor the absence of feeling.
 
 ## L3: tested metamodel capability {#l3-сетевое-сознание}
 

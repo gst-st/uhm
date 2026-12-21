@@ -257,7 +257,7 @@ Hopf bifurcation formalizes **cyclic oscillations** of Gap. Clinically this corr
 - Oscillations of engagement in organizations
 - Seasonal cycles of ecosystems
 
-The key difference from non-Markovian oscillations ([section 4 of Gap dynamics](/docs/core/dynamics/gap-dynamics#немарковские-эффекты)): Hopf oscillations are **non-decaying** limit cycles, whereas non-Markovian ones are decaying.
+A periodic orbit near a Hopf bifurcation can persist indefinitely. In the [linear exponential kernel example](./non-markovian#осцилляторная-когеренция), amplitude oscillations decay and the phase Gap can remain constant. The distinction concerns these specific models.
 :::
 
 **What CC adds [I].** In phenomenological psychiatry, bipolar cycling is often described descriptively without a low-dimensional bifurcation model. In CC's interpretive framework `[I]`, a Hopf bifurcation in reduced Gap dynamics provides a candidate mechanism: the stationary Gap profile loses stability and pairs of canonical dimensions periodically exchange coherence — for example, elevated **Dynamics–Interiority ($D \leftrightarrow E$)** coupling in an activated/manic phase alternating with heightened **Structure–Ground ($S \leftrightarrow O$)** rigidity or decoupling in a depressive phase. The frequency $\omega_H$ and amplitude $A$ are empirically measurable observables once a readout map is calibrated.
@@ -667,7 +667,7 @@ graph TD
 6. **Clinical interpretations `[I]`**: depression is modelled as a saddle-node collapse, bipolar cycling as a Hopf limit cycle on canonical axes (`D, E, S, O, A, L, U`), and post-traumatic growth as an attractor jump in a tristable ($A_5$-type) reduced landscape.
 
 :::tip Bridge to the Next Chapter
-Bifurcations describe discontinuous transitions — but real systems have **memory**: the past influences the present, and that influence is not instantaneous. In the [next chapter](./non-markovian) we will introduce the **memory kernel** $K(\tau)$ and show how non-Markovian dynamics generates Gap oscillations — "grief waves" and "clarity flashes" — as well as therapeutic windows in which intervention is most effective.
+A measured state can omit a relevant variable. The [next chapter](./non-markovian) derives an exact example and tests whether the missing variable changes the response to a command.
 :::
 
 ---
@@ -675,7 +675,7 @@ Bifurcations describe discontinuous transitions — but real systems have **memo
 **Related documents:**
 - [Definitions](./definitions) — measures $P$, $\Phi$, $R$, $\mathrm{Coh}_E$
 - [Theorems](./theorems) — fundamental results of CC
-- [Non-Markovian dynamics](./non-markovian) — memory kernel, oscillations, "grief cycles"
+- [Non-Markovian dynamics](./non-markovian) — kernels, oscillations and memory
 - [Predictions](./predictions) — verifiable consequences of CC
 - [Implementation](./implementation) — computational methods
 - [Philosophical foundations](./philosophy) — bifurcation and emergence

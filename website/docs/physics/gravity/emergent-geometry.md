@@ -9,24 +9,19 @@ description: "State distinguishability, the spectrum of three charges, and the o
 
 The Frobenius and Bures metrics compare preparations. A physical distance compares locations through an operation such as timing a signal. These measurements can vary independently.
 
-:::note Historical precursors
-The idea of the emergence of geometry traces back to several traditions:
+## A prediction in ticks {#probes}
 
-- **Bernhard Riemann** (1854) suggested that the metric of space could be determined by the physical content — the "binding force" determines the geometry.
-- **John Wheeler** (1960s) formulated the program of "geometrodynamics": spacetime is not an arena but a participant in physics.
-- **Alain Connes** (1994) showed that all geometry (metric, differential structure, integration) can be recovered from **algebraic data** — the spectral triple $(\mathcal{A}, \mathcal{H}, D)$.
-- **Ted Jacobson** (1995) derived the Einstein equations from horizon thermodynamics — the first example of "gravity from entropy".
+Place stations A, B and C in order along a chain. Suppose the front of each detectable signal advances by one cell per tick. Calibrate both clocks on AB, where each probe takes two ticks. The first probe takes three ticks on BC. If the probes share a distance, the second must now give **three ticks on BC and five on AC**. Four ticks on BC would exclude a single conversion of units if the disagreement exceeds the calibration error.
 
-The spectral construction below uses a Dirac operator on a chosen metric manifold. Its gravitational interpretation requires an observable that identifies the points of the manifold.
-:::
+Interference can hide an arrival. Reverse the sign of the amplitude on one arm and repeat. The leading amplitudes $a+b$ and $a-b$ can vanish together only if both paths are silent. With absolute intensity error at most $e$ and $\|a\|^2+\|b\|^2>2e$, a threshold between $e$ and $\|a\|^2+\|b\|^2-e$ separates at least one leading signal from the quiet baseline. Record every missed arrival. [Propagation and interference](../../geometry/response-metric)
 
-## Overview
+With a complete catalogue of transfers, attainable finite costs and relay composition, minimum costs satisfy the directed triangle inequality. Zero cost exactly for coincident stations and reciprocity give a metric. A partial catalogue yields only upper bounds. Comparing resolutions requires testing paths from the actual entry ports and bounding cumulative error under refinement. [Change of scale](../../geometry/network-scales) · [Limiting metric](../../geometry/common-limit)
 
-T-118–T-120 construct a mathematical product $\mathbb R\times S^3$ from a depth clock and a specified algebra of charge fluctuations. Two of the three charges carry colour information. Reading their joint spectrum as physical space is [I]. [Manifold construction](/docs/proofs/physics/emergent-manifold)
+## When do two instruments agree on three directions? {#directions}
 
-A different construction starts with achievable transfers between distinguishable stations. With a complete protocol class, finite attained costs, zero-cost separation and relay composition, the minimum cost is a directed distance. Reciprocity makes it symmetric. Agreement across probes and refinements needs further tests. Periodic examples realize a circle and a product of circles. A common physical distance in three space dimensions and a Lorentzian spacetime remain open. [Verified network results](/docs/reference/network-results)
+A different experiment counts distinguishable preparations reached by programs of increasing length. Under exchange, restoration, a reachable minimum and a shared finite set of commands, dimension can still vary. Assume also that each instrument sees a nonzero direction, the same programs restore both starts and their summed signal obeys the deflection laws with a live perpendicular pair. Then [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and growth is cubic.
 
----
+For example, weight the three squared coordinates by $(1,2,1)$ on one instrument and $(2,1,2)$ on the other. The sum weights all axes equally. The first two axes have ratios $1/2$ and $2$ between instruments. No common scale exists. Interpreting these directions as physical displacements still requires independent signal tests.
 
 ## 1. Space as a Structure of Distinctions
 
@@ -56,7 +51,7 @@ $$
 
 ## 2. Pre-metric on the Space of States
 
-### 2.1 Frobenius Metric
+### 2.1 Frobenius metric in finite dimension
 
 :::tip Theorem 4.1 [T]
 The space $\mathcal{D}(\mathcal{H})$ of density matrices with metric
@@ -94,7 +89,7 @@ $$
 \mathrm{Var}(\hat{\theta}_i) \geq [g^{(F)}(\rho)]^{-1}_{ii}
 $$
 
-### 3.2 Uniqueness of the Bures Metric {#единственность-метрики-бюреса}
+### 3.2 Minimality of the Bures metric {#единственность-метрики-бюреса}
 
 In the **classical** case the Fisher–Rao metric is the unique (up to normalization) monotone Riemannian metric on the simplex of probability distributions (Chentsov theorem, 1982). In the **quantum** case uniqueness is broken: by the Petz theorem (1996), on $\mathcal{D}(\mathcal{H})$ there exists an entire **family** of monotone metrics, parametrized by operator-monotone functions $f$.
 
@@ -139,7 +134,7 @@ This finite operator triple is an abstract internal datum on $\mathbb{C}^7$, not
 
 The macroscopic fluctuations of the three selected commuting charges fill $\mathbb R^3$. Minimal unitization gives $C(S^3)$. Two of the three charges are colour Cartan generators $\subset \mathrm{SU}(3)_C \subset G_2$, creating a direct Coleman–Mandula obstruction to identifying their joint spectrum with physical spatial coordinates; interpreting the spectrum as ordinary space is therefore an external premise `[I]`. T-118 supplies a time coordinate in the depth-clock scaling limit. [T-119 and T-120](/docs/proofs/physics/emergent-manifold#теорема-эмерджентное-пространство)
 
-### 4.2 Resolved Questions
+### 4.2 Inputs to the product construction
 
 | Question | Answer | Theorem |
 |--------|-------|---------|
@@ -181,17 +176,9 @@ This is the volume and Einstein–Hilbert part of the heat-kernel expansion. Oth
 | Lovelock classification | **[T]** under the four-dimensional metric and differential hypotheses | [T-121](/docs/proofs/physics/emergent-manifold#теорема-лавлок-замыкание) |
 | Vacuum topology $\Sigma^3 \cong S^3$ | **[T]** for the selected spatial algebra (T-119); round metric and $k=+1$ slicing **[C at supplied field, symmetry and global conditions]** | [T-120b](/docs/proofs/physics/emergent-manifold#следствие-вакуумная-топология) |
 
-### 5.3 Lovelock Gaps and Their Closure
+### 5.3 What Lovelock's classification assumes
 
-The Lovelock theorem (1971) states: the unique second-order tensor constructed from the metric and its derivatives up to second order, that is divergence-free, is the Einstein tensor $G_{\mu\nu} + \Lambda g_{\mu\nu}$. But the theorem **does not explain**:
-
-| Gap | Question | UHM answer | Theorem |
-|--------|--------|-----------|---------|
-| 1 | Why $d=4$? | The clock and the three selected charge fluctuations give a mathematical product of dimension four (with two colour charges). | T-120 [T] |
-| 2 | Why Lorentzian signature? | The heat-kernel expansion uses Riemannian geometry. A Lorentzian model requires additional analytic data. | T-53 [C] |
-| 3 | Why $\Lambda > 0$? | A supplied energy readout may have positive sign under explicit state and parameter conditions; autopoiesis and cohomology do not fix it. | T-71 [H] |
-
----
+In four dimensions the classification under the stated locality, covariance, symmetry, divergence and differential conditions gives linear combinations of the Einstein tensor and the metric. It leaves the coefficients free. Higher-curvature terms can change the differential order. [Field equations and limitations](./einstein-equations#34-ограничения-аргумента-лавлока)
 
 ## 6. Operational Network Geometry and Connection with Other Sections
 

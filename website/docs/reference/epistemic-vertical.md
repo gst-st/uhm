@@ -6,7 +6,7 @@ description: Theory levels with explicit premises instead of a global closure cl
 
 # The Epistemic Vertical
 
-The revision of 2026-10-03 withdraws the former verdict that all structural gaps are closed. The [mathematical kernel](/docs/reference/mathematical-kernel) and [premises](/docs/reference/premises) specify the current scopes. Coinciding numbers and finite machine checks do not transfer a proof between levels.
+A result transfers when the comparison preserves the actions and observations used in the argument. The [kernel](/docs/reference/mathematical-kernel#operational-kernel) specifies the tests. The [premises](/docs/reference/premises) identify the extra inputs.
 
 ## Three application domains {#этажи}
 
@@ -48,13 +48,11 @@ An agreement of seven, attenuation $1/3$, a score ceiling, or a group dimension 
 
 ## Independent inputs {#края}
 
-The assertion that exactly two inputs remain and everything else is a theorem is withdrawn. Beyond the quantum formalism and phenomenal identification, the site and metric, dimension and frame, dynamical family, controls and preparation, clocks, experiential extension and readout, observation law, and physical module bridges are specified. Independence or equivalence requires a model or proof; sentence count does not measure independent assumptions.
+Starting with actions still leaves a choice of preparations, accessible commands, sensors, costs and clocks. A quantum representation adds state and channel types. A claim of experience adds a rule relating records to a subject. Independence of two premises requires a separating model or a proof.
 
 ## Consistency discipline {#дисциплина}
 
-Each result has one current status and an explicit source. A historical closure verdict is not a proof premise. Changed assumptions propagate to dependent pages in both locales. Status checks, site builds, and numerical witnesses verify their stated properties; they are not formal verification of the whole corpus.
-
-General audit promises are replaced by checkable obligations. The [status registry](/docs/reference/status-registry) records current results, and the [identifiability protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability) states when measurements can test them independently.
+In the [wheel experiment](/docs/core/foundations/common-history#trial), rotating the mask preserves the number of samples required for return. Replacing the sensor can leave the period unchanged while changing this number. A comparison preserving only the period therefore cannot transport the controller guarantee. The [status registry](/docs/reference/status-registry) and the [identification protocol](/docs/applied/coherence-cybernetics/reconstruction-identifiability) distinguish scope of proof from scope of measurement.
 
 <a id="аудит-этаж-1"></a>
 <a id="аудит-этаж-2"></a>

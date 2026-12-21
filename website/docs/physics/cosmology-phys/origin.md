@@ -1,18 +1,28 @@
 ---
 sidebar_position: 0
-title: Origin of the Universe
-description: The primordial state and spontaneous symmetry breaking
+title: Initial conditions and the direction of time
+description: How a reversible system records an earlier event and what entropy production requires.
 ---
 
-# Origin and entropy: explicit models and open bridges
+# Can a reversible system remember the past?
 
-:::note Physical premises
-A density matrix and categorical definitions do not prove cosmogenesis, the necessity of the Universe or phenomenal experience. Identifying state, physical time and energy with cosmology requires separate hypotheses [H/I]. The exact dynamics below are distinct from that programme.
-:::
+## The double-delay experiment {#delay}
+
+A lamp passes a ring of switches. Each switch either toggles the lamp or lets it pass unchanged. Mark every occasion when the lamp is off. After one turn the lamp encodes the parity of all the switches relative to the mark. After two turns the entire state returns. The record can persist even when it gives no preferred direction.
+
+Take a finite reversible permutation with a time reversal. Start from a stationary distribution invariant under reversal and condition on **all** occurrences of a reversal-invariant mark $K$ of positive probability. After $k$ steps, the total variation distance between the ensemble and its reversal is
+
+$$
+A_k=1-\Pr(K_{2k}\mid K_0).
+$$
+
+Look back $k$ steps and the mark is certain. Look forward by the same amount and the detector sees the return frequency at twice the delay. At one full turn of the ring, $A_k=0$ even though a second turn predicts the mark with certainty. Selecting only first visits changes the ensemble. Mixing equal numbers of both orientations removes the asymmetry. [Derivation and controls](../../core/foundations/correlations-and-time#delay)
+
+To compare independent records, first check whether the events fit a [common order](../../core/foundations/local-arrows#order). To explain a persistent preference, specify the preparation and how records are renewed. Reversible contacts preserve joint entropy while redistributing information between the record and the environment. [Entropy balance](../../core/foundations/renewal-and-entropy#entropy)
 
 ## 1. Source and stationary state
 
-$I/7$ maximizes entropy of the selected register. It is not terminal in the category of7-dimensional CPTP processes; the terminal register has dimension1. A fixed register’s states do not specify the Universe’s initial state.
+The state $I/7$ maximizes the entropy of a seven-level register. Choosing that register leaves the initial state of the Universe open.
 
 For a unital linear generator, $\mathcal L(I/7)=0$. Normalized Fano dephasing plus a Hamiltonian with connected coupling graph has this unique stationary density. In the HS inner product,
 
@@ -22,9 +32,9 @@ $$
 
 Under that connectivity there are no stationary or purely imaginary traceless modes, and the finite-dimensional flow approaches $I/7$.
 
-Nonlinear injection can change this only through specified targets and rates. A gate closed at $I/7$ makes the addition vanish there. Nonzero external injection with a different target can make the source nonstationary: that is a property of the chosen open model, not of the category.
+A feedback term that vanishes at $I/7$ leaves this state stationary. A nonzero injection towards a different target can move it. The target and rate are additional inputs.
 
-## 2. T-271: exact entropy derivative
+## 2. Entropy rate (T-271)
 
 **[T under full rank and a differentiable trajectory].** For $S(\rho)=-\mathrm{Tr}(\rho\log\rho)$ and $\mathrm{Tr}\dot\rho=0$,
 
@@ -43,7 +53,7 @@ For the specified field $\dot\rho=-i[H,\rho]+\mathcal D\rho+a(\sigma-\rho)$:
 
 Purity alone determines neither entropy nor its flux. The consciousness reading is an interpretation that a matrix derivative does not prove.
 
-## 3. T-273/T-276: physical erasure cost
+## 3. Physical cost of erasure (T-273 and T-276)
 
 **[C under a physical erasure protocol].** For initially independent system and thermal reservoir and global unitary evolution, the Reeb–Wolf equality reads
 

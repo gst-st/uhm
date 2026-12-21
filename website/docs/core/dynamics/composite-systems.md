@@ -7,7 +7,7 @@ description: "Correct tensor composition, marginal states, correlation certifica
 
 # Composite Systems, Correlations and Gap
 
-Two simultaneously represented holons use a tensor-product state space. This gives exact tools for marginals and correlations. It does not by itself identify correlation with empathy or seven internal axes with spacetime. This revision of 2026-10-03 replaces the former ambiguous 14-dimensional block model and distinguishes proven matrix statements from proposed physical bridges.
+Two simultaneously represented holons use a tensor-product state space. This gives exact tools for marginals and correlations. It does not by itself identify correlation with empathy or seven internal axes with spacetime. Two seven-dimensional registers have a joint space of dimension 49. A direct sum of dimension 14 would label alternative sectors.
 
 ## 1. Composite coherence matrix {#составная-матрица}
 

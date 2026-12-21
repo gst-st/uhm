@@ -6,7 +6,7 @@ description: Exact threshold theorem, operational discrimination and explicit bi
 
 # Structural majority and critical purity
 
-The revision of 2026-10-03 separates an exact matrix theorem from its interpretation as survival. The number $2/N$ is retained as the canonical structural-majority cut [D]. It is not a universal threshold of distinguishability, symmetry breaking or biological life.
+The matrix bound below motivates choosing $2/N$ as a structural majority threshold [D]. Each application to survival, symmetry breaking or distinguishability needs a separate test.
 
 ## Exact theorem {#теорема-фробениусова-различимость}
 

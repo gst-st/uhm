@@ -48,9 +48,28 @@ A successful functional or geometric test corroborates its model at its tested s
 
 Lawvere's theorem concerns a weakly point-surjective evaluator $A\to B^A$ and fixed points of endomorphisms of $B$. Its assumptions do not hold for every internal map from states to reports or experience. The alleged T-214 prohibition is therefore withdrawn. A chosen noise channel may erase particular phase information; this does not make all physical observations insensitive to phases or decide a philosophical no-go.
 
+## Does a question retrieve a trace or write one? {#order-test}
+
+**Prospective design.** A machine receives one of two equiprobable signals $m=0,1$. After a delay it receives the same two prompts in an independently randomized order $o=AB,BA$. A late query requests either the signal or the first prompt. Balance all eight combinations. Reveal the mapping to response keys only at the query. Hold out fresh trials and key assignments. The evaluator retains the source record for scoring. The machine cannot consult that archive.
+
+| Sole surviving record at query time | Best signal accuracy | Best order accuracy |
+|---|---|---|
+| Signal alone, protected through both prompts | 1 | $1/2$ |
+| First prompt alone, later writes blocked | $1/2$ | 1 |
+| Both bits with independent readout | 1 | 1 |
+| [Constant L2 proxy](../hierarchy/interiority-hierarchy#constant-encoder) | $1/2$ | $1/2$ |
+
+[T] Each omitted bit is independent of the record, query and key assignment. A perfect decoder of the available bits attains the stated maxima. A fallible decoder can score lower. Above-chance performance on both questions rules out either pure one-source model under the stated information restrictions. It need not imply perfect storage of two bits. A device that switches which bit it stores across trials can also outperform chance on both.
+
+The [checked exchange](/docs/core/foundations/first-bit#order) realizes the second row. Prepare $x$ with $x,Ax,Bx$ allowed and $ABx=BAx$ forbidden. Execute an attempt exactly when it preserves admissibility. The first command writes its own identity into the final state. Repeat the losing command to test persistence. Remove the restriction to recover the common endpoint. Verify the preparation separately and keep all intermediate readings outside the decision path.
+
+[Pr] Include single prompts and matched silent intervals. Compare the effect of reversing order within each signal, and of changing the signal within each order. Keep raw replies, delays, omissions and invalid actions. Count only correct replies as successes on assigned trials. Before unblinding, register the allowed channels, trial counts, independent replication units, tolerances for leakage and simultaneous uncertainty intervals for both scores. An interval crossing the relevant bound leaves the comparison open. The [human report design](./practice-models#reports) has a different target. There the original experience has no external answer key.
+
 ## Scope of evidence {#non-claims}
 
 Protocols proposed here have status **[Pr/H]** unless an explicit mathematical theorem is stated with its assumptions. A simulation of a formula checks code/model consistency; it is not independent evidence of a biological interpretation. A reconstructed threshold trained against the same behavioural threshold cannot validate that threshold. There is no universal clinical diagnosis, cognitive-depth ceiling or no-zombie conclusion from a static scalar.
+
+These designs are prospective. A preregistration requires a dated, fixed plan available for comparison with what was run. A [published preregistered comparison](../comparative/consciousness-theories) supplies an example of that distinction. Its registration does not cover these proposals. The tables here give conditional predictions. No participant or agent scores are reported.
 
 ## Sources and dependencies {#sources}
 

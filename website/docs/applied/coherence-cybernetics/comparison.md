@@ -56,16 +56,9 @@ These theories can be divided into four families:
 - **Physical:** Orch-OR — ties consciousness to quantum gravity
 - **CC** — aims to connect all four perspectives within one 7-dimensional model
 
-### 1.2 Master Comparison Table
+### 1.2 What would a comparison require?
 
-| Characteristic | IIT (Tononi) | FEP (Friston) | GWT (Baars) | Autopoiesis (Maturana) | Orch-OR (Penrose) | HOT (Rosenthal) | RPT (Lamme) | AST (Graziano) | **CC** |
-|---|---|---|---|---|---|---|---|---|---|
-| **Central object** | Structure $\Phi$ | Model $q(\theta)$ | Workspace | Living cell | Microtubules | 2nd-order thought | Recurrent loops | Attention model | **$\Gamma \in \mathcal{D}(\mathbb{C}^7)$** |
-| **Measure of consciousness** | $\Phi_{\text{IIT}}$ | None explicit | GW access | None quant. | Objective reduction | None quant. | None quant. | None quant. | **Four margins ($P, R, \Phi, D_{\text{diff}}$); scalar $C = \Phi R$ `[D]` (`T-140`)** |
-| **Dynamics** | None | Var. inference | None | Qualitative | Quantum gravity | None | None | None | **$\mathcal{L}_\Omega + \mathcal{R}$ (open + nonlinear)** |
-| **Threshold** | $\Phi > 0$ | None | Access | Autopoiesis | OR-event | HOT of HOT | Rec. loop | Model | **$P{>}2/7 \land R{\geq}1/3 \land \Phi{\geq}1 \land D_{\text{diff}}{\geq}2$ `[D]`** |
-| **Falsifiability** | Weak | Weak | Moderate | Weak | Weak | Moderate | Moderate | Moderate | **Conditional (given calibrated bridge)** |
-| **Computability** | NP-hard | Approx. | None | None | Unclear | None | None | None | **$O(N^3)$, $N{=}7$** |
+Specify a common preparation, intervention and readout. Include the cost of reconstructing the state. The arithmetic of $P=\sum_{ij}|\Gamma_{ij}|^2$ takes $O(N^2)$ operations once the entries are known. This says nothing about the number of observations required to estimate them. It also gives no complexity ordering of theories answering different questions.
 
 ---
 
@@ -167,36 +160,15 @@ AST (2013) proposes that consciousness is a model of one's own attention. This r
 
 ---
 
-## 3. Summary Predictions Table {#сводная-таблица}
+## 3. Experiments that distinguish claims {#сводная-таблица}
 
-What does each theory claim or test, and with what epistemic status in CC? This table separates proved mathematical theorems from definitions, conditional results, hypotheses, and withdrawn claims.
+[Pr] Compare concrete models under the same access restrictions. A framework that supplies no prediction for a chosen observation leaves this comparison open.
 
-| Prediction / Structural Claim | IIT | FEP | GWT | Autopoiesis | Orch-OR | HOT | RPT | AST | **CC** |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Conditional E-balance / No-Zombie | ? | No | No | No | Yes | No | No | No | **Conditional `[C]`** (`T-38a` `[✗]`) |
-| Quantitative capability thresholds | ~Yes | No | No | No | No | No | No | No | **Defined `[D]`** (non-emptiness `[T]`, `T-124`) |
-| Seven-sector diagnostic panel | No | No | No | No | No | No | No | No | **Defined `[D]`** (`T-92`) |
-| E-coherence–regeneration coupling | No | No | No | No | No | No | No | No | **Hypothesis `[H]`** (`T-39h` `[✗]`) |
-| Universal SAD ceiling = 3 | No | No | No | No | No | No | No | No | **Withdrawn `[✗]`** (`T-136`, `T-217`) |
-| Pre-linguistic cognition | Yes | Yes | No | Yes | ? | No | Yes | No | **Yes `[I]`** |
-| Neural oscillations from gap | No | No | No | No | ? | No | No | No | **Yes `[H]`** |
-| Optimality N=7 for learning | No | No | No | No | No | No | No | No | **Hypothesis `[H]`** (`T-113`) |
-| Operating window $P \in (2/7, 3/7]$ | No | No | No | No | No | No | No | No | **Defined `[D]`** (non-emptiness `[T]`, `T-124`) |
-| Recurrent processing time ~200 ms | No | No | ~Yes | No | No | No | **Yes** | No | No |
-| Theory of mind | No | Partially | No | No | No | Partially | No | **Yes** | No |
-| Neural implementation (specific pathways) | No | **Yes** | **Yes** | No | **Yes** | No | **Yes** | Partially | No |
-
-:::tip How to Read This Table
-- **`[T]`** = strictly proved theorem in CC
-- **`[C]`** = proved conditionally under explicitly stated assumptions
-- **`[D]`** = formal definition / convention in CC
-- **`[H]`** = testable or mathematical hypothesis
-- **`[I]`** = philosophical / semantic interpretation
-- **`[✗]`** = withdrawn universal claim (retained explicitly for transparency)
-- **Yes** (no marker) = the alternative theory predicts or models this feature
-- **~Yes** = predicts with caveats
-- **No** = the theory does not address this question
-:::
+| Question | Intervention | What would discriminate? |
+|---|---|---|
+| Does immediate access suffice? | Remove earlier readings from the [clock test](./measurement-protocol#phase-record). | One identical record requiring two commands rules out a guaranteed decision from that record. |
+| Is an apparent channel law informative? | [Change a line intensity](./fano-fingerprint#measurement). | Predict the affected pairs before measuring them. Uniform decay alone fits several laws. |
+| Can a reduced law be reused? | [Grow the depth](./research-programs#reuse) at fixed resolution. | A separating expression rejects exact agreement despite coincident motion on the diagonal. |
 
 ---
 
@@ -257,7 +229,7 @@ In the next chapter we move from theory to practice: [Measurement Methodology](.
 ---
 
 **Further Reading:**
-- [Unique Predictions](./predictions) — the complete list of falsifiable predictions
+- [Predictions and tests](./predictions) — the complete list of falsifiable predictions
 - [Philosophical Foundations](./philosophy) — the ontological status of CC
 - [Comparison of Theories of Consciousness](/docs/consciousness/comparative/consciousness-theories) — detailed analysis
 - [Panpsychism: A Critical Analysis](/docs/consciousness/comparative/panpsychism-analysis) — why CC ≠ panpsychism
@@ -268,6 +240,6 @@ In the next chapter we move from theory to practice: [Measurement Methodology](.
 
 **Related documents:**
 - [Philosophical Foundations](/docs/applied/coherence-cybernetics/philosophy)
-- [Unique Predictions of CC](/docs/applied/coherence-cybernetics/predictions)
+- [Predictions and tests](/docs/applied/coherence-cybernetics/predictions)
 - [Measurement Methodology](/docs/applied/coherence-cybernetics/measurement)
 - [Introduction to CC](/docs/applied/coherence-cybernetics/introduction)

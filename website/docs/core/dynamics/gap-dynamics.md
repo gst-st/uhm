@@ -195,14 +195,14 @@ where:
 - $K_{ij}(\tau - s)$ — **memory kernel**, modelling non-Markovian bath memory
 - $\mathcal{R}_{ij}$ — regenerative term
 
-Unlike the Markovian limit ($K_{ij}(t) = -\Gamma_2 \delta(t)$ — instantaneous decoherence), a finite-time memory kernel allows temporary coherence backflow from the environment.
+In the short-memory limit the convolution approaches a local damping term $-\Gamma_2\gamma_{ij}$ at fixed positive time for continuous input. The relaxation rate stays finite. A finite memory time by itself does not imply a revival. Dependence on past inputs can also arise when the observer sees only [part of a Markov state](../foundations/common-history#return).
 
 ### 4.2 Damped oscillations with an exponential memory kernel
 
 #### Model ansatz 5.0 / T-94 (Single-exponential memory kernel) [D/H] {#теорема-ядро-экспоненциальное}
 
 :::info Scope [D/H]
-Choosing an exponential memory kernel $K(t) = -\Gamma_2 \omega_c e^{-\omega_c t}$ ($\omega_c > 0, \Gamma_2 > 0$) is a standard **single-mode / Lorentzian-bath Markovian-embedding ansatz** (`[D/H]`) characterized by memory cutoff rate $\omega_c$ and Markovian decoherence rate $\Gamma_2 = -\int_0^\infty K(t)\,dt$. (Compactness of the state's phase torus $(S^1)^{21}$ does not determine the environment's spectral density or force a single-exponential kernel; the earlier `[T]` derivation claim has been re-scoped.)
+The model chooses $K(t)=-\Gamma_2\omega_c e^{-\omega_c t}$ with $\omega_c,\Gamma_2>0$ and $\Gamma_2=-\int_0^\infty K(t)\,dt$. The phase space of the observed system leaves the response of its environment open. A single exponential can be tested against the response to a second pulse at an independently chosen delay.
 :::
 
 :::tip Theorem 5.1 (Damped regimes of the exponential memory kernel) [T]
@@ -220,7 +220,7 @@ $$
 \gamma = \frac{\omega_c}{2}, \qquad \omega_r = \sqrt{\omega_c \Gamma_2 - \frac{\omega_c^2}{4}} > 0
 $$
 
-producing damped oscillations of the form $x(\tau) = e^{-\gamma\tau}(C_1 \cos\omega_r\tau + C_2 \sin\omega_r\tau)$.
+producing damped oscillations of the form $x(\tau) = e^{-\gamma\tau}(C_1 \cos\omega_r\tau + C_2 \sin\omega_r\tau)$. The original equation fixes $\dot x(0)=0$, hence $C_1=x(0)$ and $C_2=\gamma x(0)/\omega_r$. Prescribing an independent initial derivative would introduce a prepared memory.
 
 **(b) Critical damping — $\omega_c = 4\Gamma_2$ ($\Delta = 0$):** double root $r = -2\Gamma_2$.
 
@@ -228,7 +228,13 @@ producing damped oscillations of the form $x(\tau) = e^{-\gamma\tau}(C_1 \cos\om
 :::
 
 :::info Discrete implementation [T-135]
-For a digital agent the exponential memory kernel is discretized via Z-transform with $O(1)$ complexity per step (instead of $O(T^2)$): auxiliary variable $M[n]$ with recursion $M[n+1] = e^{-\omega_c\delta\tau}M[n] + (-\Gamma_2\omega_c)\Gamma[n+1]$. More details: [T-135 [T]](/docs/proofs/consciousness/operationalization#t-135).
+The sampling convention matters. Set $h>0$, $q=e^{-\omega_c h}$ and $M(0)=0$. If the input $x$ is held at $x_n$ on $[nh,(n+1)h)$, integration of $\dot M=-\omega_c M-\Gamma_2\omega_c x$ gives the exact memory update
+
+$$
+M_{n+1}=qM_n-\Gamma_2(1-q)x_n .
+$$
+
+For the separately defined rectangle sum $M_n=-h\Gamma_2\omega_c\sum_{j=0}^{n}q^{n-j}x_j$ use $M_0=-h\Gamma_2\omega_c x_0$ and $M_{n+1}=qM_n-h\Gamma_2\omega_c x_{n+1}$. Mixing the two conventions changes the initial data and the gain. For the held input $x=1$ the exact response is $-\Gamma_2(1-q^n)$ at tick $n$. Omitting the factor $h$ from the sum makes its steady magnitude diverge as the step shrinks. Both recursions take constant work per scalar per step. Integrating a coupled, continuously varying $x$ is a separate problem. [Derivation of T-135](/docs/proofs/consciousness/operationalization#t-135).
 :::
 
 ### 4.3 Regimes of the exponential memory kernel

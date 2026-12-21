@@ -527,7 +527,7 @@ The two genuine linear sectors define two distinct dynamical timescales `[C]/[I]
 | Massive (transverse) modes | $\sim 1$–$40$ Hz | $25$–$1000$ ms | Rapid perceptual and cognitive updates, alpha/beta/gamma rhythms |
 | Quasi-Goldstone (orbit) modes | $\sim 0.005$–$0.02$ Hz | $50$–$200$ s | Infra-slow fluctuations, mind-wandering, slow attentional reallocation |
 
-Long-term personal continuity is not sustained by a mythical non-decaying topological mode, but by **non-Markovian memory kernels** (see [Non-Markovian Dynamics](./non-markovian)) and active thermodynamic regeneration $\mathcal{R}$.
+A slow mode alone cannot establish personal continuity. A [Markov state can store a record](./non-markovian#немарковость-и-идентичность). Test what survives by varying the preparation and reading the outcome after a delay.
 
 <a id="полный-спектр"></a>
 
@@ -631,10 +631,10 @@ In the [next chapter](./g2-noether-cc) we translate the $G_2$ Noether charge for
 - [G₂ Structure](/docs/physics/gauge-symmetry/g2-structure) — $G_2 = \mathrm{Aut}(\mathbb{O})$
 - [CC Phase Diagram](./phase-diagram-cc) — cybernetic interpretation of phases
 - [Falsifiability](/docs/reference/falsifiability) — prediction verification criteria
-- [CC Predictions](./predictions) — unique predictions of the theory
+- [Predictions and tests](./predictions)
 - [Topological Protection of Coherence](./topological-protection) — protection of Gap configurations
 - [Gap Thermodynamics](/docs/core/dynamics/gap-thermodynamics) — potential $V_{\text{Gap}}$, $T_{\text{eff}}$
 - [Coherence Matrix](/docs/core/dynamics/coherence-matrix) — definition of $\Gamma$ and its properties
 - [Seven Dimensions](/docs/core/structure/dimension-u) — semantics of A, S, D, L, E, O, U
 - [Measurement Methodology](./measurement) — how to detect Goldstone modes experimentally
-- [Comparison with Alternatives](./comparison) — uniqueness of the mode prediction for CC
+- [Comparison with alternatives](./comparison)

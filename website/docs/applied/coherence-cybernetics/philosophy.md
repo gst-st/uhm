@@ -162,7 +162,7 @@ Each empirical reading needs a specified observation and a feasible outcome that
 
 ### 2.2 Falsifiability: What Does CC Risk?
 
-Karl Popper taught that a genuine scientific theory must be *risky* — it must specify observations that would refute a stated model or empirical bridge. Aligned with [Unique Predictions](./predictions), CC advances concrete, scoped falsifiable tests (replacing earlier retracted claims such as universal `T-38a [✗]` No-Zombie, universal `SAD <= 3` `T-136 [✗]`, or universal $N = 7$ learning impossibility `T-113 [H]`):
+Karl Popper taught that a genuine scientific theory must be *risky* — it must specify observations that would refute a stated model or empirical bridge. Aligned with [Predictions and tests](./predictions), CC advances concrete, scoped falsifiable tests (replacing earlier retracted claims such as universal `T-38a [✗]` No-Zombie, universal `SAD <= 3` `T-136 [✗]`, or universal $N = 7$ learning impossibility `T-113 [H]`):
 
 1. **Restricted E-balance (Pred 1 `[H]`):** Within a declared restricted model class with controlled inputs, rates, gate, and dissipation, testing whether stationary viability obeys the restricted purity-flux balance.
 2. **Rank-7 decoherence-anisotropy law (Pred 23 `[T]` algebra / `[C]` mapping):** Under a pre-registered channel mapping, the 21 pairwise decoherence rates of the Fano-jump dissipator must satisfy 14 exact $\mathrm{PG}(2,2)$ linear relations better than non-Fano permutations.
@@ -423,7 +423,7 @@ In the next chapter we leave the philosophical Olympus and descend to earth: [Co
 **Further reading:**
 - [Two-aspect monism](/docs/consciousness/foundations/two-aspect-monism) — formal development of the ontology
 - [Status registry](/docs/reference/status-registry) — complete classification of claims
-- [Unique predictions](./predictions) — falsifiable consequences
+- [Predictions and tests](./predictions) — falsifiable consequences
 - [Panpsychism: critical analysis](/docs/consciousness/comparative/panpsychism-analysis) — why CC is not panpsychism
 - [Ethics and meaning](/docs/consciousness/ethics-meaning/value-consciousness) — practical ethics of coherence
 
@@ -432,5 +432,5 @@ In the next chapter we leave the philosophical Olympus and descend to earth: [Co
 **Related documents:**
 - [Comparison with alternative theories](/docs/applied/coherence-cybernetics/comparison)
 - [Two-aspect monism](/docs/consciousness/foundations/two-aspect-monism)
-- [Unique predictions of CC](/docs/applied/coherence-cybernetics/predictions)
+- [Predictions and tests](/docs/applied/coherence-cybernetics/predictions)
 - [Introduction to CC](/docs/applied/coherence-cybernetics/introduction)

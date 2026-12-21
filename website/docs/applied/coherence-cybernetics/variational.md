@@ -6,7 +6,7 @@ description: "Equations of motion under a specified phase action, energy balance
 
 # Variational derivation under an explicit action
 
-:::warning Scope — 2026-10-03
+:::warning Variational assumptions
 The following results use the specified action, spaces of variations and boundary conditions. To identify a phase action with open-system dynamics, derive both from a common microscopic model.
 :::
 

@@ -8,7 +8,7 @@ description: "Typed representation towers, independent predictive certificates a
 
 A representation tower and a self-model iteration are different constructions. Neither gives a biological depth merely by counting layers or iterations. This page follows the [typed mathematical kernel](/docs/reference/mathematical-kernel) and the [canonical hierarchy](./interiority-hierarchy): L2 requires $\mathsf{Cap}_2$; L3 additionally requires independent nonconstant metamodel predictions; L4 is a compatible all-order ideal.
 
-:::warning Revision 2026-10-03
+:::warning Score and cognitive depth
 The former universal equivalence between SAD and L-levels ([T-136](/docs/proofs/consciousness/operationalization#t-136) **[✗]**), cognitive ceiling $\mathrm{SAD}_{\max} = 3$, and identification of every depth increase with an $A_4$ catastrophe are **withdrawn [✗]**. An optional score still has a ceiling of three by its definition; this is not a theorem limiting cognition. The corrected algebraic statement for [T-142](/docs/proofs/consciousness/operational-closure#t-142) retains only the off-diagonal attenuation identity and the arithmetic of the stipulated score.
 :::
 

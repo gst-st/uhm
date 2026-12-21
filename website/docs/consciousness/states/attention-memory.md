@@ -21,6 +21,12 @@ Matrix inequalities below are **[T]**. Chosen control objectives and kernel fami
 
 Historical models; constrained coherence control; operational tests of attention; kernel families; recoverability and forgetting; interaction with memory.
 
+## Memory that changes when questioned {#active-memory}
+
+A person asked about the beginning of a sound and then its end may use the first answer to shape the second. An apparent trace of the sound can therefore be a trace of the interview. Vary the sound and the order of questions independently. Include a delay without a question, a sham cue and separate trials with each question alone. Keep the questioner's transcript out of the participant's view.
+
+In the [two-bit cell](/docs/core/foundations/local-arrows#cell) one contact toggles the first bit, the other toggles the second only if the first is set. Starting at $00$, the two orders leave $11$ and $10$. An unknown initial second bit defeats this inference. The example explains why a comparison needs a known preparation. It supplies a control for [testing active memory](../empirical/overview#order-test) without assuming that a person implements this cell.
+
 ## 1. Historical perspective: attention {#история-внимание}
 
 ### 1.1 William James (1890)

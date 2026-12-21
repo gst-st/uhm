@@ -10,9 +10,20 @@ description: A mathematical research programme on state dynamics, physical measu
 <a id="etymology-of-the-name"></a>
 <a id="research-program"></a>
 
-UHM is a mathematical research programme on organization, state dynamics and consciousness. It proposes a seven-role numerical model together with a psychophysical interpretation. Its verified constructions, chosen definitions and unverified physical bridges have different statuses; the [mathematical kernel](/docs/reference/mathematical-kernel) and [premise ledger](/docs/reference/premises) make these distinctions explicit.
+Can an action change what a system will be able to do next? Imagine a wheel with four positions and a lamp. The wheel advances by one position per tick. Can you stop it at zero just by watching the lamp? If it lights up twice in a row on each turn, **two readings suffice**. If it lights up only at zero, you may need three. Allow one wrong reading and the limits become six and seven. The mechanism has stayed the same. What matters is which possibilities remain open after the observation.
 
-Start with [states and composition](/docs/core/foundations/operational-processes). Which experiments can tell two preparations apart? What follows from connecting devices before we choose a quantum model?
+UHM studies this relation between action, observation and the ability to act again. [Work through the wheel experiment](/docs/core/foundations/common-history#return) or start from [how to compare preparations](/docs/core/foundations/operational-processes).
+
+## One question across four domains {#directions}
+
+| Domain | What would settle a concrete question? |
+|---|---|
+| [Action and self-organization](/docs/core/foundations/common-history#outcome) | Can the source issue the operation that moves it? A model can contain such an operation while every command named inside it leaves it still. |
+| [Physics](/docs/physics/overview) | Calibrate clocks on one path. Do two probes agree on other paths and after intermediate sites are hidden? This tests the proposed common geometry. |
+| [Coherence cybernetics](/docs/applied/coherence-cybernetics/introduction) | For each record, find one command that keeps every compatible state viable. Repeat on the successors. A successful first move can still lead to a dead end. |
+| [Consciousness](/docs/consciousness/overview) | Can the system use a distinction in an unforeseen task, retain it and report it? These capacities can come apart. A claim about felt experience needs an additional argument. |
+
+The example uses four positions and a binary observation. It needs no choice of Hilbert space. The following seven-role representation is one model in which we can ask more specific questions.
 
 ## What is mathematically specified
 
@@ -48,7 +59,7 @@ The native model chooses $\mathcal H=\mathbb C^7$ and a labelled orthonormal fra
 | O | Ground |
 | U | Unity |
 
-Functional names alone prove neither independence nor minimal Hilbert-space dimension. The [replacement minimality results](/docs/proofs/minimality/theorem-minimality-7) give $N\geq7$ under explicit coding/diagnosability assumptions, or for a faithful representation of the chosen algebra $\mathbb C\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)$. Applying either premise to every autonomous or conscious system is an additional hypothesis.
+Functional names alone prove neither independence nor minimal Hilbert-space dimension. The [minimality results](/docs/proofs/minimality/theorem-minimality-7) give $N\geq7$ under explicit coding/diagnosability assumptions, or for a faithful representation of the chosen algebra $\mathbb C\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)$. Applying either premise to every autonomous or conscious system is an additional hypothesis.
 
 For a specified positive octonionic three-form, its symmetry group is $G_2$ [T]. Deriving that form from physical organization requires the explicit premises of the [structural construction](/docs/proofs/minimality/theorem-octonionic-derivation). A seven-dimensional role list or an unoriented Fano incidence diagram does not supply the whole structure without those inputs.
 
@@ -121,7 +132,7 @@ A specified network and transfer protocol can yield a common distance for calibr
 <a id="key-results"></a>
 <a id="what-the-theory-derives"></a>
 
-**[T]** means a theorem under its stated assumptions, **[D]** a definition or chosen model, **[C]** a conditional conclusion, **[H]** a hypothesis, **[I]** an interpretation, **[Pr]** a research programme, and **[✗]** a withdrawn statement. A theorem inside a chosen numerical model is not automatically a theorem about every physical or conscious system. To prevent overclaiming from $\mathcal{D}(\mathbb{C}^7)$ alone, UHM explicitly separates three ontological strata ([Stratified UHM Ontology Matrix](/docs/reference/frontier-ledger#stratified-ontology)): **Stratum A** ($\mathcal{D}(\mathbb{C}^7)+\mathrm{PG}(2,2)$ internal theorems), **Stratum B** (`(Cl₀)+KO-6+(P)` Clifford/CCvS Pati–Salam lift `F-42`), and **Stratum C** (background-free 4D simplicial Regge/CDT gravity required after `Super-F-40`, plus external CP, dark-energy $SU(2)_d$, and singlet $\mathbf{1}_F$ FIMP sectors).
+**[T]** means a theorem under its stated assumptions, **[D]** a definition or chosen model, **[C]** a conditional conclusion, **[H]** a hypothesis, **[I]** an interpretation, **[Pr]** a research programme, and **[✗]** a claim excluded as a premise. The [physical hypotheses](./reference/frontier-ledger#stratified-ontology) specify the extra data each model needs.
 
 ## Navigation
 

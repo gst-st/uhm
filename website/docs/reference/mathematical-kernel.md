@@ -6,7 +6,20 @@ description: Canonical domains, assumptions and valid bridges of UHM
 
 # Typed mathematical kernel
 
-This page fixes the mathematical interface of UHM after the foundational revision of 2026-10-03. A theorem concerns its stated objects and assumptions; an interpretation does not change their types. The numerical state model is retained, while the formerly asserted identification of categorical logic, channels, attractors and experience is replaced by explicit bridges.
+## From action to a usable record {#operational-kernel}
+
+For a deterministic source let $F_a:X\to X$ be the available actions and $b:X\to Y$ the readout. For a finite word $w$ write $F_w$ for the actions in execution order. Include the empty word. Define
+
+$$
+x\sim y\quad\Longleftrightarrow\quad
+  \forall w\quad b(F_w x)=b(F_w y).
+$$
+
+[T] This is the coarsest equivalence that preserves the readout and is stable under each action. Prepending $a$ to each test word proves stability. Conversely, induction on words proves that any stable equivalence preserving $b$ refines this one. Readout equality alone is sufficient exactly when it is already stable. With partial commands, include refusal in the record and specify what happens after refusal. For random replies, equality of one-time means cannot replace a law of records under interventions.
+
+A decision has a different type. Let $C(r)$ be the states still possible at the decision after report $r$, and $A(x)$ the commands meeting the objective at $x$. A particular command is justified precisely when it belongs to $\bigcap_{x\in C(r)}A(x)$. On a finite menu one may take the first such command in a fixed order. A sustainable choice must also leave a usable continuation for every possible reply. [Exact command criterion](../core/foundations/common-history#commands) · [Control](../applied/coherence-cybernetics/sensorimotor#obstructions)
+
+The linear construction below instantiates the observation problem for a specified family of quantum operations and expectation values.
 
 ## States and processes {#states-processes}
 

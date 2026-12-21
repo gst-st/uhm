@@ -115,7 +115,7 @@ Before sampling a network ensemble, specify a response that distinguishes an add
 
 ## 9. π<sub>bio</sub>: observation model and identification {#pi-bio-protocol}
 
-The neural estimator $\hat\pi_\theta$ is [D]; its interpretation and calibration are [H]. Structural automorphisms of $\mathcal D(\mathbb C^7)$ do not identify a map from neural data. The former “structural uniqueness by $G_2$” claim is withdrawn (2026-10-03): continuity of an encoder supplies no inverse. Use the [observation-fiber and informational-completeness theorems](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem), the [mathematical kernel's threshold definitions](/docs/reference/mathematical-kernel#thresholds), and the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol).
+The neural estimator $\hat\pi_\theta$ is [D]; its interpretation and calibration are [H]. Structural automorphisms of $\mathcal D(\mathbb C^7)$ do not identify a map from neural data. A constant encoder is continuous and erases every input distinction. [Test it on the L2 criteria](/docs/consciousness/hierarchy/interiority-hierarchy#constant-encoder). Use the [observation-fiber and informational-completeness theorems](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem), the [mathematical kernel's threshold definitions](/docs/reference/mathematical-kernel#thresholds), and the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol).
 
 ### 9.1. Measurement design
 
@@ -178,7 +178,7 @@ The mathematical assertions concern the stated objects. An operational interpret
 
 ## 11. T-217: the 3-type construction and the missing operational bridge {#t-217}
 
-:::warning Status correction 2026-10-03
+:::warning Scope of the result
 The former theorem that $\tau_{\le3}(\mathbf{Exp}_\infty)$ is a specified experiential tricategory with **exactly** three LGKS 2-cell classes and one new 3-cell, forcing $K=4$ and a universal L3 threshold $1/4$, is **retracted [✗]**. What survives is the standard 3-truncation construction **[T]**. Identifying it with operational metacognition requires a specified model and bridge **[Pr]**.
 :::
 
@@ -368,7 +368,7 @@ T-222 is a theorem about states; it is checked by computation, not by experiment
 
 ## 17. T-223: Representation dependence and conditional invariance {#t-223}
 
-:::warning Revised 2026-10-03
+:::warning Scope of the result
 The former universal Putnam-triviality foreclosure is withdrawn [✗]. Its proof used the now-withdrawn T-42a/T-123 claim that dynamic compatibility alone determines every encoder up to $G_2$. The replacement below is a conditional theorem about specified, reversibly comparable encodings. It does not establish that the physical-to-state bridge is unique or intrinsic.
 :::
 

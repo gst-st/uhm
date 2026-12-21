@@ -6,7 +6,7 @@ description: "Exact discrimination, selected signal dynamics, safety certificate
 
 # Conditional Learning Bounds
 
-:::info Scope and correction, 2026-10-03
+:::info Learning assumptions
 Bounds require a specified observation experiment, task, learner and admissible dynamics. A seven-role implementation can be tested against smaller implementations under matched observations and budgets.
 :::
 

@@ -517,13 +517,13 @@ $$
 **Дальнейшее чтение:**
 - [Диагностика](./diagnostics) — практическое руководство по мониторингу
 - [Реализация](./implementation) — вычислительная реализация
-- [Уникальные предсказания](./predictions) — что проверять
+- [Предсказания и проверки](./predictions) — что проверять
 - [Программы исследований](./research-programs) — план экспериментов
 
 ---
 
 **Связанные документы:**
 - [Протокол измерений](/docs/applied/coherence-cybernetics/measurement-protocol)
-- [Уникальные предсказания КК](/docs/applied/coherence-cybernetics/predictions)
+- [Предсказания и проверки](/docs/applied/coherence-cybernetics/predictions)
 - [Сравнение с альтернативными теориями](/docs/applied/coherence-cybernetics/comparison)
 - [Междисциплинарный мост](/docs/applied/coherence-cybernetics/interdisciplinary)

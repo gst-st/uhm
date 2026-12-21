@@ -1,0 +1,45 @@
+// The four cyclic pairs must be distinct. This does not require
+// selecting a preferred phase or naming a particular detector.
+fn phase_pairs(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let ab = (a!=b)||(b!=c);
+    let ac = (a!=c)||(b!=d);
+    let ad = (a!=d)||(b!=a);
+    let bc = (b!=c)||(c!=d);
+    let bd = (b!=d)||(c!=a);
+    let cd = (c!=d)||(d!=a);
+    let resolves = ab&&ac&&ad&&bc&&bd&&cd;
+    resolves == ((a!=c)&&(b!=d))
+}
+
+// A collision of three successive readings implies a shorter period.
+fn phase_triples(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let first = (a!=b)||(b!=c)||(c!=d);
+    let second = (a!=c)||(b!=d)||(c!=a);
+    let third = (a!=d)||(b!=a)||(c!=b);
+    let fourth = (b!=c)||(c!=d)||(d!=a);
+    let fifth = (b!=d)||(c!=a)||(d!=b);
+    let sixth = (c!=d)||(d!=a)||(a!=b);
+    let unique = first&&second&&third&&fourth&&fifth&&sixth;
+    unique == ((a!=c)||(b!=d))
+}
+
+// Two distinct rotations always differ in at least two slots per full turn.
+fn phase_margin(a:Bool,b:Bool,c:Bool,d:Bool,x:Bool,y:Bool,z:Bool,w:Bool)->Bool
+    ensures result
+{
+    let rot1 = (x==b)&&(y==c)&&(z==d)&&(w==a);
+    let rot2 = (x==c)&&(y==d)&&(z==a)&&(w==b);
+    let rot3 = (x==d)&&(y==a)&&(z==b)&&(w==c);
+    let turn = rot1||rot2||rot3;
+    let full = (a!=c)||(b!=d);
+    let p = a!=x;
+    let q = b!=y;
+    let r = c!=z;
+    let s = d!=w;
+    let two = (p&&q)||((p||q)&&r)||((p||q||r)&&s);
+    !(turn && full) || two
+}

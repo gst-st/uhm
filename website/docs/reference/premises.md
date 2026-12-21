@@ -6,6 +6,10 @@ description: "Operational primitives, selected state models and independently te
 
 # Premises of UHM
 
+## What is available to the source? {#commands}
+
+Actica supplies evaluations. Autogeny adds a specified form of reproduction. To obtain an experiment, state separately which evaluations have accessible names, which commands are executable, how a record persists and what observations determine success. [A source with a moving evaluation and no moving internal command](../core/foundations/common-history#outcome) separates these obligations. [Two sources agreeing on one history](../core/foundations/first-bit#start) show why feedback needs an intervention off that history.
+
 ## Starting from a laboratory {#как-читать}
 
 A laboratory supplies typed preparations and processes, sequential and parallel wiring, and records for closed experiments. In the specified test class two preparations are operationally equivalent exactly when every allowed intervention gives the same record. Saying that a record is a probability distribution adds structure. A classical fair-coin laboratory with one fixed pointer can distinguish $n$ symbols for every finite $n$. The composition rules alone therefore determine neither complex amplitudes nor a seven-point alphabet. [Operational results](./network-results) · [Mathematical kernel](./mathematical-kernel).

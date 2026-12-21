@@ -65,6 +65,20 @@ Expand compatibility with a record as existence of an intermediate observation. 
 
 The [Lean module](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/InquiryExperienceControl.lean) proves `Plant.feedback_iff` using [equivariant selection](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/InquirySymmetry.lean), finite-run preservation (`Plant.invariance`), the incompatible-pair obstruction (`Plant.collision`), the pullback (`Plant.relay`) and both examples. It treats deterministic policies on the supplied readings. Randomized policies, finding a smaller invariant region and discovering a memory update are separate questions.
 
+## Can the same record be used again? {#future-record}
+
+[P] Consider a deterministic device with a finite set of states $x$, commands $u$, a total transition $F_u(x)$ and protected readings $r(x)$. Include availability and refusal in the readings or transitions if they matter. For a proposed summary $q$, ask for functions on its values that compute both the readings and the next summary.
+
+$$
+r(x)=\bar r(q(x)),\qquad q(F_u(x))=\bar F_u(q(x)).
+$$
+
+[T] Such functions exist on the image of $q$ exactly when equal summaries imply equal readings and equal successor summaries for every command. Necessity follows by substitution. For sufficiency choose any representative and apply the equations. Both results are independent of the choice.
+
+Start by grouping equal readings. Split each group by the groups reached under each command, then repeat until stable. After $h$ rounds two states are together exactly when every word of length at most $h$ yields equal final readings. Induct on the first command. Each strict refinement adds a group, so a finite table yields the coarsest exact summary. Keep a separating word for each split. In the [general law selection test](/docs/core/foundations/law-selection#interval), when a state can itself serve as a command, include substitution in both input positions and the actual renewal step.
+
+**[T] A distinction can be needed for prediction alone.** A clock advances around $1100$ and reports its current bit. Phases 0 and 1 both show 1 and both allow the advance. One step later they show 1 and 0. The clock can run safely on a constant policy if all phases are allowed. Predicting the bit after arbitrary waiting requires four classes. [How to test a noisy clock](./measurement-protocol#phase-record)
+
 ## Action and optimisation {#теорема-оптимальное-действие}
 
 An action $u\in\mathcal U$ selects an admissible channel $\Lambda_u$, or a specified evolution segment. For a declared loss $\ell$,

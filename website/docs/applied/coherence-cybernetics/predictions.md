@@ -1,23 +1,14 @@
 ---
 sidebar_position: 20
-title: Unique Predictions
-description: CC predictions absent from other theories
+title: Predictions and tests
+description: Which predictions follow from a model, which require calibration, and what evidence would distinguish two explanations.
 ---
 
-# Unique Predictions of CC
+# Predictions and tests
 
-> *"A theory that cannot be refuted by any conceivable event is non-scientific. Irrefutability is not a virtue of a theory (as people often think) but a vice."*
-> — Karl Popper, "Conjectures and Refutations" (1963)
+Seven measured decay rates can predict fourteen others. Suppose all fourteen agree. Have we found the generator? In [test 23](#предсказание-23) an exact fit can still require a negative intensity. Conversely a uniform table can satisfy several mechanisms at once. Both cases call for a further measurement.
 
-:::info Who this chapter is for
-23 predictions and model tests of CC — stratified explicitly by status (`[T]`, `[C]`, `[D]`, `[H]`, `[I]`, `[✗]`) — with verification protocols and scope-specific falsification criteria. The reader will learn how CC's testable constructions compare with IIT, FEP, and GWT.
-:::
-
-In the [previous chapter](./stability) we established exact geometric margins ($r_{\mathrm{HS}}$, $r_B \ge r_{\mathrm{HS}}/\sqrt{2}$), Grönwall trajectory perturbation bounds, and purity-flux balance. Now we collect the 23 numbered predictions of CC in one place, aligned with the [Status Registry](/docs/reference/status-registry), specifying for each: its **exact scope**, **how to test it**, and **what a failure actually refutes** (a formal implication, a conditional model reduction, or an empirical bridge).
-
-Science differs from philosophy not in the depth of its questions but in the willingness to put its answers to the test of experiment. Popper called this the demarcation criterion: the boundary between science and non-science runs through **falsifiability** — knowing in advance which observations would reject a specified model or empirical bridge.
-
-This chapter organizes the 23 predictions of CC by theme: from fundamental balance laws through architectural hypotheses and numerical thresholds to conditional dynamical scaling and neural-data reconstruction. Each entry states its status explicitly (`[T]`, `[C]`, `[D]`, `[H]`, `[I]`, or `[✗]` where an earlier universal formulation was withdrawn) so that exact mathematical identities are never conflated with untested empirical bridges.
+The [23 numbered entries](#prediction-index) include definitions, consequences of specified models and empirical hypotheses. For each experiment, state what is supplied, which response is withheld and what would count against the model. Read the [status registry](/docs/reference/status-registry) alongside the [measurement protocol](./measurement-protocol).
 
 :::note On notation
 In this document:
@@ -33,7 +24,7 @@ In this document:
 
 ## I. Fundamental Predictions: Consciousness and Viability
 
-The first group of predictions concerns the deepest idea of CC — the indissoluble connection between interiority and stability. In most theories consciousness is either an epiphenomenon (does not affect dynamics) or a separate postulate (introduced externally). CC asserts something radically different: a system with an E-dependent feedback law can have a different recovery rate, conditional on the target, gate, dissipation, and resources.
+An E-dependent feedback law can change a recovery rate. Its effect depends on the target, gate, dissipation and available resources.
 
 ### Prediction 1: Conditional E-coherence balance {#предсказание-1}
 
@@ -53,7 +44,7 @@ A correlation with biological recovery is [H], requiring an identifiable observa
 
 ## II. Architectural Predictions: Structure and Dimensionality
 
-The second group of predictions concerns the *architecture* of conscious systems — what is the minimal "design" necessary for the emergence of experience, learning, and social interaction. These predictions make CC unique among theories of consciousness: instead of vague statements about "complexity" and "integration" it names specific numbers.
+A dimension fixed when designing a device needs a separate argument for its necessity. Compare architectures with different dimensions on the same task.
 
 ### Prediction 3: A seven-component stress panel {#предсказание-3}
 
@@ -63,47 +54,9 @@ The seven stress scores define a panel in a specified frame. The equivalence bet
 
 For window monitoring use the exact four margins and uncertainty-set verdict. For empirical stress classification, preregister the coding rules and test held-out stressors against competing models. The ability to assign a label to every item does not prove independent dimensionality or exhaustive causal coverage.
 
-### Prediction 4: Pre-linguistic cognition is complete {#предсказание-4}
+### 4. Cognition without a verbal report {#предсказание-4}
 
-**Intuition.** It is often assumed that consciousness and language are inseparable — that "to think" means "to think in words". CC shows that this is an anthropocentric fallacy. The cognitive hierarchy K1–K5 arranges five levels of cognition, of which language (K5) is only the top — not the foundation. Animals without language function fully at levels K1–K4.
-
-:::info Prediction [I]
-
-$$
-\exists \, \mathrm{Cognition}(\mathbb{H}) \text{ with } \mathrm{Language}(\mathbb{H}) = \varnothing
-$$
-
-Full cognition (levels K1–K4) is possible without language (K5).
-
-**Status:** [I] — an interpretation following from the definitions of cognitive levels K1–K5.
-:::
-
-**See:** [Cognitive hierarchy](/docs/consciousness/comparative/cognitive-hierarchy)
-
-**Uniqueness of the prediction.** GWT links consciousness to global availability of information, often associated with linguistic representations. Higher-Order Theories (HOT) tie consciousness to metacognitive reports, implicitly presupposing language. CC explicitly separates cognition and language as orthogonal axes.
-
-**Cognitive function hierarchy:**
-
-```mermaid
-graph LR
-    K1[K1: Interiority] --> K2[K2: Emotions] --> K3[K3: Categories] --> K4[K4: Planning] --> K5[K5: Language]
-```
-
-**Verifiability:**
-Animals without language demonstrate levels K1–K4:
-- Corvids: planning (K4), tool making
-- Primates: categorisation (K3), social learning
-- All vertebrates: emotional responses (K2)
-- All systems with $\rho_E \neq 0$: [interiority](/docs/proofs/consciousness/interiority-hierarchy#уровень-0-интериорность-interiority) (K1/L0)
-
-**Experimental verification:**
-1. Compare behavioural correlates of K1–K4 in aphasic patients (loss of language with preserved intellect) and healthy controls.
-2. **Prediction:** K1–K4 scores in aphasic patients are preserved at >80% of normal.
-3. *Falsification:* if aphasia systematically destroys K3 or K4 — the link "cognition → language" is stronger than CC predicts.
-
-**Interdisciplinary consequences:**
-- *Ethology:* provides grounds for full cognitive study of non-linguistic species.
-- *AI ethics:* systems without a language module may possess cognitive levels K1–K4, which has ethical implications.
+[I] The [cognitive hierarchy](/docs/consciousness/comparative/cognitive-hierarchy) separates language from other capabilities. To test a specific dissociation, teach a choice through demonstrations, change the layout, then score transfer to unfamiliar objects without verbal instructions. Control for spatial cues and reward history. Success shows transfer under this protocol. It cannot establish the absence of internal language or the presence of experience.
 
 ### Prediction 10: Dimension and learning (`T-113`) {#предсказание-10}
 
@@ -123,46 +76,23 @@ A lower bound must identify operationally independent observables or an informat
 
 ## III. Thresholds and Robustness
 
-The third group of predictions concerns *numerical thresholds* — specific parameter values at which qualitative transitions occur. Numerical predictions are precisely what distinguishes a scientific theory from philosophical speculation: they are testable, and they are risky.
+The same number can be a definition inside the model and a hypothesis about measured behaviour.
 
 ### Prediction 5: Collective consciousness {#предсказание-5}
 
 Represent the members of a proposed collective by a joint state. The mathematical test asks whether it factors into its marginal states. Identifying the collective as a subject requires an additional observation law.
 
-:::info Prediction. Necessary correlation [T], subject interpretation [H]
-**Necessary condition [T].** A collective can differ from a set of separate subjects only if its members' joint state is correlated: a product state is fixed by its marginals, and the mutual information
+[T] Mutual information
 
 $$
 I(\mathbb{H}_1 : \mathbb{H}_2) = S(\rho_1) + S(\rho_2) - S(\rho_{12}) = D(\rho_{12} \,\|\, \rho_1 \otimes \rho_2)
 $$
 
-vanishes exactly on products, so the condition is $I > 0$; for $n$ members the analogue is a positive total correlation $\sum_i S(\rho_i) - S(\rho_{1 \ldots n}) > 0$. The condition is necessary, not sufficient: coupled thermostats meet it too.
+vanishes exactly on products. For $n$ members the analogous quantity is $\sum_i S(\rho_i)-S(\rho_{1\ldots n})$. A positive value detects dependence, which can arise even from a common input.
 
 **Interaction.** A coupling that commutes with the product anchor leaves a stationary product state. An interaction is therefore insufficient to ensure $I>0$. [CC-7](./theorems#теорема-93-эмерджентность)
 
-**Sufficiency [H].** A correlated group is a subject when its joint state, aggregated to $\mathcal{D}(\mathbb{C}^7)$, passes the four-condition window. This is a hypothesis, not a theorem. [Theorem 9.5](./theorems#теорема-95-каноническая-агрегация) fixes the aggregation by three natural requirements — the only linear, permutation-invariant map $\mathcal{D}(\mathbb{C}^{7^n}) \to \mathcal{D}(\mathbb{C}^7)$ that returns a member's state on an uncoupled group is the mean of the members' marginals — and that map depends on the marginals alone, so it cannot see the correlation that the necessary condition requires. Under it a weakly coupled group of identical members aggregates to within $O(g)$ of one member (T-72 [T]), and at strong coupling the aggregate can fall to $I/7$ ([Theorem 9.6](./theorems#теорема-96-сильная-связь)): the canonical aggregation cannot certify a collective level above the members' at any coupling. An aggregation that sees correlations must give up linearity, permutation invariance or consistency on uncoupled groups, and the corpus fixes none; nor does it have an exclusion rule deciding whether members and group can be subjects at once ([boundary problem](/docs/consciousness/comparative/panpsychism-analysis#проблема-границы)). Research programme [Pr]: a correlation-sensitive aggregation — necessarily non-linear, non-symmetric or inconsistent on uncoupled groups — or an exclusion rule, that turns the hypothesis into a criterion.
-:::
-
-**See:** [Theorem 9.1](./theorems#теорема-91-фрактальное-замыкание), [Theorem 9.3](./theorems#теорема-93-эмерджентность)
-
-**Experimental verification:**
-1. Measure the correlation between members' states — the mutual information, or the total correlation for $n > 2$, of the reconstructed joint $\Gamma$ — for groups with varying degrees of coordination (jazz quartet vs. random musicians).
-2. Apply hyperscanning (simultaneous EEG of several subjects).
-3. **Prediction:** the correlation is positive for a coordinated group and absent for an unconnected one. This tests only the necessary condition; a positive result does not show that the group is a subject.
-
-**Verifiability:**
-Measurement of the correlation between members for groups with varying degrees of integration:
-- Families
-- Teams
-- Organisations
-- Ecosystems
-
-**Criterion:** $I > 0$ (total correlation for $n > 2$) — a necessary condition [T]. Without correlation between members there is no collective subject in any sense the theory can state.
-
-**Interdisciplinary consequences:**
-- *Sociology:* formalises a necessary condition for Durkheim's "collective consciousness" — correlation between members' states; whether a correlated collective is a subject remains a hypothesis [H].
-- *Ecology:* raises the question of the correlation structure of an ecosystem's joint state; whether a forest is "one organism" in the strict sense the theory does not decide.
-- *Organisational science:* gives a necessary, not a sufficient, condition for a team to be "more than the sum of its parts" — correlation of its members' states.
+[H] Requiring dependence for a collective subject is an additional premise. The [mean of the marginals](./theorems#теорема-95-каноническая-агрегация) cannot detect it. Compare two fair independent bits with two copies of one fair bit. The marginals coincide and the mutual information is zero and one bit respectively. Both preparations have the same aggregate. A proposed collective test must name a joint measurement and specify how to distinguish interaction from shared stimulation. [Boundary problem](/docs/consciousness/comparative/panpsychism-analysis#проблема-границы)
 
 ### Prediction 6: Purity gate for viability (`T-5`, `T-96`, `T-129`) {#предсказание-6}
 
@@ -190,22 +120,11 @@ All four gates must be checked **separately**; no single scalar replaces the con
 :::note Why $2/7$ in the HS-majority convention?
 For a declared 7-dimensional state space $\mathcal{D}(\mathbb{C}^7)$:
 1. $P(\Gamma) = 1/7 + \|\Gamma - I/7\|_F^2$, so $P > 1/7$ is equivalent to $\Gamma \neq I/7$ (`[T]`).
-2. The chosen cut $P_{\mathrm{crit}} = 2/7 = 2/N$ (`T-5 [D]`) marks the shell $\|\Gamma - I/7\|_F^2 = 1/7 = \|I/7\|_F^2$, where the traceless signal power exceeds the maximally mixed background power.
+2. At $P=2/7$ the two squared norms are equal. The traceless part dominates strictly above this boundary.
 3. Under the integration definition $\Phi = (P - P_{\mathrm{diag}})/P_{\mathrm{diag}}$, the condition $\Phi \ge 1$ automatically implies $P \ge 2 P_{\mathrm{diag}} \ge 2/7$ (`T-129 [T]`), connecting the two defined cuts algebraically.
 :::
 
-**Uniqueness of the prediction.** IIT and GWT specify qualitative thresholds ($\Phi > 0$, ignition) without fixed dimensionless numerical bounds. CC fixes explicit numerical cuts on $\mathcal{D}(\mathbb{C}^7)$ so that an independently reconstructed state $\widehat{\Gamma}$ produces a sharp, testable binary verdict.
-
-**Experimental verification:**
-1. In subjects crossing consciousness transitions (anaesthesia, sleep), record EEG/HRV and TMS-EEG; reconstruct $\widehat\Gamma$ via a pre-registered $\pi_{\mathrm{bio}}$ frozen on independent calibration data with no viability penalty ([SUB-1, SUB-2](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)).
-2. Compute $\widehat P$ and the full four-gate verdict $\mathrm{Cons}(\widehat\Gamma)$ with uncertainty intervals; compute PCI (Perturbational Complexity Index) independently.
-3. **Hypothesis `[H]`:** The consciousness/unconsciousness transition aligns with $\widehat P$ crossing $2/7$, and $\mathrm{Cons}(\widehat\Gamma)$ agrees with $\mathrm{PCI}_{\max} > 0.31$ at Cohen's $\kappa \geq 0.8$ (P8.4).
-
-**Falsification scope:** Failure of empirical concordance rejects the biological bridge or encoder $\pi_{\mathrm{bio}}$ `[H]`, without contradicting the algebraic identity $P = 1/7 + \|\Gamma - I/7\|_F^2$ or `T-129`.
-
-**Interdisciplinary consequences `[H/I]`:**
-- *Anaesthesiology:* motivates testing reconstructed purity $\widehat{P}$ alongside empirical depth-of-anaesthesia indices.
-- *Clinical neuroscience:* separates exact matrix-margin monitoring from clinical diagnosis, requiring prospective validation.
+[H] Test alignment with a separately measured behavioural transition and agreement with PCI as two distinct hypotheses. The [protocol](./measurement-protocol#replication-ready-tms-eeg) preserves inconclusive cases and freezes the readout before scoring.
 
 ### Prediction 7: Stability radius (T-104) {#предсказание-7}
 
@@ -247,35 +166,11 @@ $\Phi \in (1, 3/2]$, $R \geq 2/5$, every diagonal entry $1/7$; $P_c = 0.318, 0.3
 
 The fourth group of predictions concerns *learning bounds* — the minimum resources needed for cognitive activity. These predictions are especially valuable for AI engineering, as they establish theoretically grounded lower bounds.
 
-### Prediction 8: Perceptual information capacity (T-107) {#предсказание-8}
+### 8. One use of a seven-dimensional quantum register (T-107) {#предсказание-8}
 
-**Intuition.** How much information can a system extract from a single observation? Intuitively the answer depends on the "size" of internal space: the more dimensions, the more one can "absorb" in a single glance. CC gives a precise upper bound: $\log_2 7 \approx 2.81$ bits. This is not a postulate but a consequence of the dimensionality of $\mathbb{C}^7$.
+[T] Encode a classical label $X$ by preparing one state on $\mathbb C^7$. With no other information about $X$, a measurement yielding $Y$ satisfies $I(X:Y)\le\log_2 7$ bits. Seven equiprobable orthogonal preparations and their basis measurement attain equality. [Holevo bound](./sensorimotor#теорема-информационная-ёмкость)
 
-:::info Prediction [T] — measurable in AI systems
-
-$$
-C_{\mathrm{Enc}} \leq \log_2 7 \approx 2.81 \text{ bits/observation}
-$$
-
-Maximum information extractable per single observation is bounded by the dimensionality of internal space ($N = 7$).
-:::
-
-**Uniqueness of the prediction.** FEP speaks of minimising free energy but names no bottleneck in throughput. IIT measures information but does not bound the rate of its extraction. CC is the only theory deriving a *specific numerical bound* on perceptual throughput.
-
-**Experimental verification:**
-1. For a CC agent (SYNARC) measure mutual information $I(\text{obs}; \delta\Gamma)$ between the observation and the $\Gamma$ update.
-2. **Prediction:** $I \leq 2.81$ bits.
-3. *Falsification:* $I > \log_2 7$ systematically — CC is falsified (or the system is not 7-dimensional).
-
-**Verifiability:** For AI systems implementing the CC architecture, measure the mutual information between the observation and the $\Gamma$ update. If $I(\text{obs}; \delta\Gamma) > \log_2 7$ — CC is falsified (or the system uses a non-7-dimensional formalism).
-
-**Connection with bounded rationality:** The bound $\leq 2.81$ bits is a **derived** bound, not postulated. Predicts a specific bottleneck for perceptual systems based on CC.
-
-**See:** [Sensorimotor theory](./sensorimotor#информационная-ёмкость)
-
-**Interdisciplinary consequences:**
-- *Cognitive psychology:* echoes Miller's results (7±2) — but in CC this is not an empirical finding but a theoretical consequence.
-- *Neuroscience:* predicts an upper bound on information extractable in one processing cycle (one "tick" of neural processing).
+[T] A classical record of matrix entries can carry more. For eight equiprobable labels $j=0,\ldots,7$ write $\operatorname{diag}(j/8,1-j/8,0,\ldots,0)$. Reading the first entry exactly recovers three bits. Measuring one physical preparation does not reveal that entry. Information in a software update therefore cannot test T-107 without the specified channel and measurement.
 
 ### Prediction 9: Combined necessary learning lower bound (`T-109`–`T-112`) {#предсказание-9}
 
@@ -473,7 +368,7 @@ At the chosen inputs, the self-consistency expression yields $0.0569$ in the sec
 
 ---
 
-## VIII. Engineering Predictions: Linear Quantum Channels and Digital Implementations
+## VII. Engineering Predictions: Linear Quantum Channels and Digital Implementations
 
 The eighth group addresses verification in digital and quantum-channel implementations.
 
@@ -502,44 +397,19 @@ A channel is CPTP iff $J \succeq 0$ and $\mathrm{Tr}_{\mathrm{out}} J = I_d$, re
 
 ---
 
-## IX. Empirical Predictions: Neural Data
+## VIII. Empirical Predictions: Neural Data
 
-The ninth group addresses empirical testing on biological systems, where observation models, identifiability, and clinical labels must be specified and pre-registered independently.
+The final group addresses empirical testing on biological systems, where observation models, identifiability, and clinical labels must be specified and pre-registered independently.
 
 ### Prediction 21: Reconstruction of $\Gamma$ from neural data ($\pi_{\mathrm{bio}}$, P8) {#предсказание-21}
 
-**Intuition.** Testing CC on living brains requires a pre-registered readout $\pi_{\mathrm{bio}}$ mapping physiological recordings (EEG/MEG, fMRI, HRV) to valid density matrices $\widehat{\Gamma} \in \mathcal{D}(\mathbb{C}^7)$ with quantified uncertainty. Notice that universal $G_2$-uniqueness of encoders is withdrawn (`T-42a [✗]`): the choice of biological readout and frame is an explicit part of the empirical hypothesis.
+[H] Freeze a specified readout $\pi_{\mathrm{bio}}$ on independent calibration sessions. Record every required modality or validate a reduced model separately. The measured hypotheses concern the frequency of four-gate verdicts in wakefulness, the purity distribution in deep sleep and agreement with independently computed PCI. Define each population, outcome and success margin in advance. [Protocol P8](./measurement-protocol#тестируемые-предсказания-p8)
 
-:::info Prediction `[H]` — falsifiable
-There exists an independently pre-registered, reproducible, PSD- and trace-preserving readout
-
-$$
-\pi_{\mathrm{bio}}: (\mathrm{EEG/MEG}, \mathrm{fMRI}, \mathrm{HRV}) \to \mathcal{D}(\mathbb{C}^7)
-$$
-
-(without claiming universal $G_2$-uniqueness, which is withdrawn under `T-42a [✗]`) such that, frozen on independent calibration data with no viability penalty, on held-out sessions:
-- waking states pass the declared four-gate window ($P \in (2/7, 3/7]$, $\Phi \ge 1$, $D_{\mathrm{diff}} \ge 2$),
-- deep sedation / NREM3 falls below the viability cut ($P \le 2/7$), and
-- the reconstructed four-gate verdict agrees with independent clinical markers (e.g., $\mathrm{PCI}_{\max} > 0.31$).
-:::
-
-**Experimental verification:**
-1. Pre-register the readout $\pi_{\mathrm{bio}}$, preprocessing, and uncertainty model; calibrate on independent training sessions and freeze all parameters.
-2. Collect simultaneous TMS-EEG + HRV recordings across wakefulness, sleep, and anaesthesia in held-out subjects.
-3. Verify: (a) synthetic ground-truth recovery under the declared observation model, (b) PSD, unit trace, and test–retest reproducibility within tomography confidence intervals ([Γ-tomography §6.4](./measurement#оценка-gamma)), and (c) held-out concordance of the four-gate verdict with $\mathrm{PCI}_{\max} > 0.31$ (P8.4).
-*(Correction: sleep–waking critical exponent testing is governed by the conditional hypotheses of Pred 17 / `T-161` and does **not** follow automatically from $\pi_{\mathrm{bio}}$; failure to observe $\beta = 1/4$ does not falsify the polynomial theorem `T-161`.)*
-
-**Falsification criteria:** Systematic non-PSD outputs, failure of test–retest reproducibility beyond tomography CI, or held-out clinical concordance $\kappa < 0.4$ falsifies the specific $\pi_{\mathrm{bio}}$ hypothesis (P8.4).
-
-**Source:** [$\pi_{\mathrm{bio}}$ protocol](/docs/applied/coherence-cybernetics/measurement-protocol#протокол-pi-bio) `[H]`
-
-**Interdisciplinary consequences `[H]`:**
-- *Clinical neuroscience:* provides a falsifiable, state-space test bed alongside PCI and behavioral coma scales.
-- *Neuropharmacology:* enables testing whether anaesthetic trajectories cross the four declared capability margins systematically.
+[D] The constant readout $I/7$ is positive, has unit trace and repeats perfectly. These checks alone certify no discrimination. Require predictions of withheld measurements and propagate uncertainty over all compatible states. Failure challenges the chosen procedure. It cannot exclude every possible readout.
 
 ### Prediction 22: Spectral gap and neural oscillations `[H]` {#предсказание-22}
 
-**Intuition.** The brain exhibits characteristic oscillatory bands (alpha ~10 Hz, gamma ~40 Hz). Under a primitive linear Liouvillian $\mathcal{L}_0$ (`T-39a [T]` under connected $H$ and positive dephasing), the spectral gap $\lambda_{\mathrm{gap}}(\mathcal{L}_0) > 0$ defines a characteristic relaxation/oscillation scale once physical rate units $\omega_0$ are calibrated from data.
+[T] A mode $e^{(-a+i b)t}$ decays at rate $a$ and oscillates at $|b|/(2\pi)$. A purely real negative eigenvalue gives decay with no oscillation. A positive relaxation gap therefore supplies no nonzero frequency by itself.
 
 **Prediction `[H]`:** Once physical units are independently calibrated, the characteristic frequency scale of fast coherent dynamics tracks the linear Liouvillian spectral scale:
 
@@ -566,91 +436,54 @@ $$
 r_{ij} = \frac{1}{6}\sum_{p\,:\,|\ell_p \cap \{i,j\}| = 1} \gamma_p, \qquad \gamma_p \ge 0,
 $$
 
-so the 21-vector of pairwise rates lies in a 7-dimensional linear subspace: **14 exact linear relations** hold with the specific $\mathrm{PG}(2,2)$ Fano incidence pattern (non-isomorphic 7-line designs span different subspaces). Noiseless identifiable pairwise rates uniquely determine the seven line rates $\gamma_p$ by least squares on the rank-7 incidence matrix.
+[T] The 21 slopes satisfy 14 independent equalities. With fixed labels the three pairs sharing a pole have equal rates. The seven recovered intensities must also be nonnegative. [Line tomography](./fano-fingerprint#t-226) gives the inverse and a positive table passing every equality with one recovered intensity of $-1$.
 
-**Uniqueness of the prediction.** The rank-7 constraint with single-incidence $\mathrm{PG}(2,2)$ structure distinguishes the Fano-jump dissipator from both isotropic single-rate models (rank 1) and unstructured 21-rate models.
+[Pr] Preselect one pair per pole, then predict the remaining fourteen. Test the simultaneous uncertainty set against both restrictions. Uniform rates fit every labelling. To discriminate mechanisms, vary one line intensity independently. Increasing it by $\delta$ leaves the three poles on the line unchanged and raises the other four rates by $\delta/6$. [Control experiment](./fano-fingerprint#measurement)
 
-**Experimental verification:**
-1. Pre-register the channel-to-axis mapping; estimate the 21 pairwise decoherence rates from perturbational rate-tomography protocols on held-out sessions.
-2. Project the rate vector onto the rank-7 Fano incidence subspace and compare residual error against a permutation null over non-isomorphic 7-triple designs.
-3. **PASS:** Residual consistent with estimation noise and significantly lower than non-Fano permutations. **FAIL:** Statistically significant residual — falsifies the calibrated Fano-jump dissipator model under the registered mapping.
+## Decision rules {#decision-protocols}
 
-**Status:** `[T]` for the rank-7 incidence algebra; `[C]` for empirical mapping of channel pairs to measurable observables. Source: [T-258/T-262](/docs/core/dynamics/evolution#теорема-динамическая-трихотомия), [Effective Temperature §8](/docs/applied/coherence-cybernetics/effective-temperature#линейные-температуры).
+[Pr] Fix the unit of replication, stopping rule, sample size, uncertainty method and error tolerance before testing. Include an inconclusive outcome. These are proposed tests.
 
----
+| Test | Independent evidence | Decision |
+|---|---|---|
+| 2 | Recovery slope under matched inputs | A confidence interval wholly above a predeclared minimum supports the slope hypothesis. One wholly below rejects it. |
+| 12 | Unused iteration counts | Check the amplitude ratios against the predicted band. Score task transfer separately. |
+| 21 | Held-out participants | For P8.4 an interval entirely at or above $0.8$ supports concordance, one strictly below $0.4$ rejects it. [Uncertain verdicts](./measurement-protocol#тестируемые-предсказания-p8) |
+| 23 | Fourteen withheld slopes | A simultaneous region disjoint from the allowed cone rejects the calibrated generator at the chosen level. An intersection leaves it compatible. |
 
-## Decision Protocols: pass/fail for the near-term testable subset {#decision-protocols}
+## Index of predictions {#prediction-index}
 
-A prediction earns scientific weight only with an explicit **decision rule**: what measured value counts as PASS, what counts as FAIL, at what sample size. Below are the protocols for the predictions testable with current instruments (the physics-sector pass/fail table lives in [Falsifiability](/docs/reference/falsifiability#f-gap-1-внутри-триплетный-gap-ниже-межтриплетного)). Estimation of $\widehat\Gamma$, $\widehat P$ and the required $N$ follow the [Γ-tomography theorem §6.4](/docs/applied/coherence-cybernetics/measurement#оценка-gamma).
-
-| Pred | Protocol (observable → decision) | PASS | FAIL | Current status (2026) |
-|---|---|---|---|---|
-| **5–7** (thresholds) | Anaesthesia induction/emergence; estimate $\widehat P(t)$ via $\pi_{\mathrm{bio}}$ frozen on wakefulness, with no viability penalty ([SUB-1, SUB-2](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)) — not via a PCI calibration; locate loss/recovery of consciousness (LOC/ROC) | LOC/ROC coincides with $\widehat P$ crossing $2/7$ within one anaesthetic time-constant, and $\mathrm{Cons}(\widehat\Gamma)$ agrees with $\mathrm{PCI}_{\max} > 0.31$ at $\kappa \geq 0.8$ | $\widehat P$ crosses $2/7$ with no behavioural transition, LOC/ROC occurs at $\widehat P$ far from $2/7$, or $\kappa < 0.4$ | UNTESTED — no $\pi_{\mathrm{bio}}$ session exists. The earlier "PARTIAL — clinical PCI threshold $0.31$ maps to $P_{\text{crit}}$" rested on a two-point line that put $2/7$ at $0.31$ by construction |
-| **1** (Conditional E-balance) | Within a declared restricted model class (fixed admissible inputs, gate, target, and dissipation), test whether stationary $P > 2/7$ satisfies the restricted purity-flux balance (`T-38a [✗]` withdrawn universally) | Measured flux satisfies the restricted balance inequality within CI | Violation of the restricted balance under verified model premises (externally supported low-$\mathrm{Coh}_E$ counterexamples are allowed) | UNTESTED (needs $\pi_{\mathrm{bio}}$ and controlled inputs) |
-| **2** ($\kappa \propto \mathrm{Coh}_E$) | Perturb interoceptive integration; measure recovery rate $\widehat\kappa$ against $\widehat{\mathrm{Coh}}_E$ across conditions | $\widehat\kappa$ monotone increasing in $\widehat{\mathrm{Coh}}_E$, slope $> 0$ at $p < 0.01$ | no dependence, or negative slope | UNTESTED |
-| **12** (depth diagnostics) | Freeze Fano channel and detector; measure held-out amplitude ratios, then independently test metamodel tasks | Ratios agree with $3^{-n}$ within declared uncertainty; task bridge passes independently | Channel-law discrepancy or failed held-out task association | Arithmetic ceiling is defined; cognitive bridge UNTESTED |
-| **21** ($\pi_{\mathrm{bio}}$) | Reconstruct $\widehat\Gamma$ from EEG per [Γ-tomography §6.4](/docs/applied/coherence-cybernetics/measurement#оценка-gamma); check PSD, unit trace, test–retest | $\widehat\Gamma \succeq 0$, reproducible across sessions (within the tomography CI) | non-PSD or irreproducible embedding | UNTESTED (reference implementation pending) |
-
-**Verdict legend.** **PASSING** — measurement inside the pass band; **CONSISTENT** — not excluded, but beyond current sensitivity; **PARTIAL** — indirect/calibration-dependent support; **UNTESTED** — no experiment has probed the band. A single FAIL falsifies the corresponding claim at its status level. The physics-sector pass/fail table (with current 2026 verdicts) lives in [Falsifiability →](/docs/reference/falsifiability#summary-table-of-predictions).
-
----
-
-## Summary Table of Predictions
-
-| # | Prediction | Formula / Scope | Status | Status in other theories |
-|---|-----------|-----------------|--------|------------------------|
-| 1 | [Conditional E-balance](#предсказание-1) | Restricted purity-flux balance (universal `T-38a [✗]` withdrawn) | **[H]** | Absent |
-| 2 | [E-coherence ↔ regeneration](#предсказание-2) | $\kappa = \kappa_b + \kappa_0\mathrm{Coh}_E$ (convention `[D]`; biological recovery `[H]`) | **[D/H]** | Absent |
-| 3 | [7-dimensional stress panel](#предсказание-3) | $\sigma_{\mathrm{sys}} \in \mathbb{R}^7$ (selected panel; exact monitoring uses 4 margins) | **[D/H]** | Absent |
-| 4 | [Pre-linguistic cognition](#предсказание-4) | $\mathrm{Cognition} \not\Rightarrow \mathrm{Language}$ | **[I]** | Partial in [FEP](/docs/reference/glossary#связанные-теории) |
-| 5 | [Collective consciousness](#предсказание-5) | Correlation criterion $I > 0$ (`CC-7`) | **[T]** necessary / **[H]** sufficiency | [IIT](/docs/reference/glossary#связанные-теории): exclusion — a group is a subject only as a maximum of integrated information |
-| 6 | [Purity gate](#предсказание-6) | Strict cut $P > P_{\mathrm{crit}} = 2/7$ (`T-5 [D]`, `T-96`, `T-129`; no E-axis population bound follows) | **[T]** under specified purity gate / **[H]** biological bridge | Absent |
-| 7 | [Stability radius](#предсказание-7) | $r_{\mathrm{HS}} = \sqrt{P-1/7}-\sqrt{1/7}$, $r_B \ge r_{\mathrm{HS}}/\sqrt{2}$ (`T-104`) | **[T]** geometry / **[H]** physical robustness | Absent |
-| 8 | [Enc capacity](#предсказание-8) | $C_{\mathrm{Enc}} \leq \log_2 7 \approx 2.81$ bits (`T-107`) | **[T]** | Absent |
-| 9 | [Learning lower bound](#предсказание-9) | $n_* \ge n_{\mathrm{LB}} := \max(L_1, L_2, L_3)$ (`T-109`–`T-112`, Helstrom/fidelity $L_F$) | **[T]** for one specified task | Absent |
-| 10 | [Dimension & learning](#предсказание-10) | Seven-role testable architecture (`T-113`; universal $N=7$ lower bound unproved) | **[H]** | Absent |
-| 11 | [Dimension & social learning](#предсказание-11) | Role architecture $3_{\text{ToM}} + 3_{\text{ISL}} + 1_U = 7$ (additive lower bound withdrawn) | **[H]** | Absent |
-| 12 | [Declared depth diagnostics](#предсказание-12) | $3^{-n}$ amplitude survival; score ceiling $\le 3$ only under `T-142` convention | **[T/D]** law; **[H]** cognitive bridge | Arithmetic implementation checks |
-| 13 | [Conditional genesis time](#предсказание-13) | $n_{\min} = \lfloor\ln(1-h/w)/\ln r\rfloor + 1$ for $w > h$ (`T-148`; former universal formula `[✗]`) | **[C]** constant-input depolarizing recurrence | Absent |
-| 14 | [Phase detuning & co-rotation](#предсказание-14) | Lorentzian suppression $a\lvert\rho^*_{ij}\rvert/\sqrt{(d+a)^2+\omega_{ij}^2}$ (co-rotation removes detuning; not universally necessary at small $H$) | **[T]** fixed-coefficient scalar model | Absent |
-| 15 | [Attractor inside the window](#предсказание-15) | $P^* \in (P_c, P_\infty)$, $P_\infty \leq 5/14 < 3/7$ (`T-124c`) | **[C at (MaxΦ)]** | Absent |
-| 16 | [Conditional passage law](#предсказание-16) | $T=a^{-1}\log[y_f(a+by_0)/(y_0(a+by_f))]$ under $\dot y=ay+by^2$ (universal avalanche `[✗]`) | **[T]** conditional reduction / **[H]** identification | No universal avalanche |
-| 17 | [Conditional sextic exponents](#предсказание-17) | $\alpha=1/2,\beta=1/4,\gamma=1,\delta=5$; $\nu=1/2$ needs spatial Gaussian model (`T-161`) | **[C]** tuned scalar model plus phenomenological bridge | Untested |
-| 18 | [Coordinate covariance ratio $19/49$](#предсказание-18) | Uniform eigenvalue $19\alpha/49$ for supplied polynomial (`T-13`; Ward symmetry leaves 2 free amplitudes) | **[T]** supplied covariance / **[H]** physical suppression | Absent |
-| 19 | [Choi–diamond validation](#предсказание-19) | $\frac{1}{d}\|J(\Delta)\|_1 \le \|\Delta\|_\diamond \le \|J(\Delta)\|_1 \le \sqrt{dN}\|J(\Delta)\|_F$ (`T-152`; feature $O(49D)$ `[✗]`) | **[C]** linear quantum channels $M_d \to M_N$ | Absent |
-| 20 | [Analytical $\varepsilon_{\mathrm{eff}}$](#предсказание-20) | $\varepsilon_{\mathrm{eff}} = 4\lvert\bar{\gamma}\rvert_{\mathrm{sect}}/(9(1+\Sigma_0/4))$ (`T-216`) | **[C at (SV)]** / **[H]** | Absent |
-| 21 | [$\pi_{\mathrm{bio}}$: neural data → $\Gamma$](#предсказание-21) | Pre-registered PSD readout $\pi_{\mathrm{bio}}: \mathrm{EEG/fMRI/HRV} \to \mathcal{D}(\mathbb{C}^7)$ (universal $G_2$-uniqueness `T-42a [✗]` withdrawn) | **[H]** | Partial in [IIT](/docs/reference/glossary#связанные-теории) |
-| 22 | [Spectral gap → neural oscillations](#предсказание-22) | $\nu_{\mathrm{conscious}} \sim \lambda_{\mathrm{gap}}(\mathcal{L}_0)/(2\pi)$ (`T-39a`, `T-131`) | **[H]** | Absent |
-| 23 | [Rank-7 decoherence-anisotropy law](#предсказание-23) | $r_{ij} = \tfrac{1}{6}\sum_{p:\,\lvert\ell_p\cap\{i,j\}\rvert=1}\gamma_p$ (14 exact linear rate relations; `T-258`/`T-262`) | **[T]** rate law / **[C]** mapping | Absent |
+| # | Prediction | Formula / Scope | Status |
+|---|-----------|-----------------|--------|
+| 1 | [Conditional E-balance](#предсказание-1) | Restricted purity-flux balance (universal `T-38a [✗]` withdrawn) | **[H]** |
+| 2 | [E-coherence ↔ regeneration](#предсказание-2) | $\kappa = \kappa_b + \kappa_0\mathrm{Coh}_E$ (convention `[D]`; biological recovery `[H]`) | **[D/H]** |
+| 3 | [7-dimensional stress panel](#предсказание-3) | $\sigma_{\mathrm{sys}} \in \mathbb{R}^7$ (selected panel; exact monitoring uses 4 margins) | **[D/H]** |
+| 4 | [Pre-linguistic cognition](#предсказание-4) | $\mathrm{Cognition} \not\Rightarrow \mathrm{Language}$ | **[I]** |
+| 5 | [Collective subject](#предсказание-5) | $I>0$ | [T] dependence, [H] collective subject |
+| 6 | [Purity gate](#предсказание-6) | Strict cut $P > P_{\mathrm{crit}} = 2/7$ (`T-5 [D]`, `T-96`, `T-129`; no E-axis population bound follows) | **[T]** under specified purity gate / **[H]** biological bridge |
+| 7 | [Stability radius](#предсказание-7) | $r_{\mathrm{HS}} = \sqrt{P-1/7}-\sqrt{1/7}$, $r_B \ge r_{\mathrm{HS}}/\sqrt{2}$ (`T-104`) | **[T]** geometry / **[H]** physical robustness |
+| 8 | [Quantum register](#предсказание-8) | $I(X:Y)\le\log_2 7$ bits | [T] one preparation |
+| 9 | [Learning lower bound](#предсказание-9) | $n_* \ge n_{\mathrm{LB}} := \max(L_1, L_2, L_3)$ (`T-109`–`T-112`, Helstrom/fidelity $L_F$) | **[T]** for one specified task |
+| 10 | [Dimension & learning](#предсказание-10) | Seven-role testable architecture (`T-113`; universal $N=7$ lower bound unproved) | **[H]** |
+| 11 | [Dimension & social learning](#предсказание-11) | Role architecture $3_{\text{ToM}} + 3_{\text{ISL}} + 1_U = 7$ (additive lower bound withdrawn) | **[H]** |
+| 12 | [Declared depth diagnostics](#предсказание-12) | $3^{-n}$ amplitude survival; score ceiling $\le 3$ only under `T-142` convention | **[T/D]** law; **[H]** cognitive bridge |
+| 13 | [Conditional genesis time](#предсказание-13) | $n_{\min} = \lfloor\ln(1-h/w)/\ln r\rfloor + 1$ for $w > h$ (`T-148`; former universal formula `[✗]`) | **[C]** constant-input depolarizing recurrence |
+| 14 | [Phase detuning & co-rotation](#предсказание-14) | Lorentzian suppression $a\lvert\rho^*_{ij}\rvert/\sqrt{(d+a)^2+\omega_{ij}^2}$ (co-rotation removes detuning; not universally necessary at small $H$) | **[T]** fixed-coefficient scalar model |
+| 15 | [Attractor inside the window](#предсказание-15) | $P^* \in (P_c, P_\infty)$, $P_\infty \leq 5/14 < 3/7$ (`T-124c`) | **[C at (MaxΦ)]** |
+| 16 | [Conditional passage law](#предсказание-16) | $T=a^{-1}\log[y_f(a+by_0)/(y_0(a+by_f))]$ under $\dot y=ay+by^2$ (universal avalanche `[✗]`) | **[T]** conditional reduction / **[H]** identification |
+| 17 | [Conditional sextic exponents](#предсказание-17) | $\alpha=1/2,\beta=1/4,\gamma=1,\delta=5$; $\nu=1/2$ needs spatial Gaussian model (`T-161`) | **[C]** tuned scalar model plus phenomenological bridge |
+| 18 | [Coordinate covariance ratio $19/49$](#предсказание-18) | Uniform eigenvalue $19\alpha/49$ for supplied polynomial (`T-13`; Ward symmetry leaves 2 free amplitudes) | **[T]** supplied covariance / **[H]** physical suppression |
+| 19 | [Choi–diamond validation](#предсказание-19) | $\frac{1}{d}\|J(\Delta)\|_1 \le \|\Delta\|_\diamond \le \|J(\Delta)\|_1 \le \sqrt{dN}\|J(\Delta)\|_F$ (`T-152`; feature $O(49D)$ `[✗]`) | **[C]** linear quantum channels $M_d \to M_N$ |
+| 20 | [Analytical $\varepsilon_{\mathrm{eff}}$](#предсказание-20) | $\varepsilon_{\mathrm{eff}} = 4\lvert\bar{\gamma}\rvert_{\mathrm{sect}}/(9(1+\Sigma_0/4))$ (`T-216`) | **[C at (SV)]** / **[H]** |
+| 21 | [$\pi_{\mathrm{bio}}$: neural data → $\Gamma$](#предсказание-21) | Pre-registered PSD readout $\pi_{\mathrm{bio}}: \mathrm{EEG/fMRI/HRV} \to \mathcal{D}(\mathbb{C}^7)$ (universal $G_2$-uniqueness `T-42a [✗]` withdrawn) | **[H]** |
+| 22 | [Spectral gap → neural oscillations](#предсказание-22) | $\nu_{\mathrm{conscious}} \sim \lambda_{\mathrm{gap}}(\mathcal{L}_0)/(2\pi)$ (`T-39a`, `T-131`) | **[H]** |
+| 23 | [Rank-7 decoherence-anisotropy law](#предсказание-23) | $r_{ij} = \tfrac{1}{6}\sum_{p:\,\lvert\ell_p\cap\{i,j\}\rvert=1}\gamma_p$ (14 exact linear rate relations; `T-258`/`T-262`) | **[T]** rate law / **[C]** mapping |
 
 ---
 
-## Theory Comparison: CC vs IIT vs FEP vs GWT {#сравнение-теорий}
+## Comparing explanations {#сравнение-теорий}
 
-The following table compares the scope of testable predictions across frameworks. "+" indicates a declared model prediction (with its exact epistemic status); "~" indicates a qualitative statement without a numerical forecast; "-" indicates absence of the prediction.
-
-| Prediction | CC | IIT | FEP | GWT |
-|---|:---:|:---:|:---:|:---:|
-| Conditional E-balance | **[H]** restricted flux balance (`T-38a [✗]` withdrawn) | - | - | - |
-| E-dependent regeneration model | **[D/H]** ($\kappa = \kappa_b + \kappa_0\mathrm{Coh}_E$) | - | - | - |
-| 7-component stress panel | **[D/H]** (7 components; 4 exact margins separate) | - | ~ (free energy) | - |
-| Declared capability thresholds | **[D/T]** ($P_{\mathrm{crit}} = 2/7$, $R_{\mathrm{th}} = 1/3$, $\Phi_{\mathrm{th}} = 1$, $D_{\mathrm{diff}} \ge 2$) | ~ ($\Phi > 0$, no number) | - | ~ (ignition, no number) |
-| 7-axis learning architecture | **[H]** (`T-113`; universal $N=7$ unproved) | - | - | - |
-| Collective consciousness | ~ (`[T]` $I > 0$ necessary / `[H]` sufficient) | **+** (exclusion: only a maximum of integrated information is a subject) | - | - |
-| Self-awareness depth | Declared score arithmetic (`T-142`) | No audited comparison | No audited comparison | No audited comparison |
-| Conditional genesis time | **[C]** (`T-148`, $w > h$ recurrence) | - | ~ (self-organisation) | - |
-| Combined learning lower bound | **[T]** ($n_* \ge n_{\mathrm{LB}}$, `T-109`–`T-112`) | - | ~ (expected free energy) | - |
-| Critical exponents | **[C]** tuned sextic mean-field reduction (`T-161`) and tested bridge | No audited comparison | No audited comparison | No audited comparison |
-| Stability radius | **[T]** geometric $r_{\mathrm{HS}}, r_B$ (`T-104`) / **[H]** physical | - | ~ (resilience) | - |
-| Phase detuning & co-rotation | **[T]** scalar Lorentzian detuning (not universally necessary at small $H$) | - | - | - |
-| Neural oscillations from spectral gap | **[H]** | - | - | - |
-| Reconstruction of $\Gamma$ from neurodata | **[H]** | ~ ($\Phi$ from connectome) | - | - |
-| Yukawa hierarchy | **[C/H]** ($\varepsilon_{\mathrm{eff}} \approx 0.055\text{–}0.059$, `T-216`) | - | - | - |
-| Coordinate covariance ratio $19/49$ | **[T]** supplied polynomial (`T-13`) / **[H]** physical $\Lambda$ | - | - | - |
-
-Numerical model estimates require an explicit preparation, readout and withheld observation to count as independently testable predictions.
-
-Where IIT, FEP, and GWT typically remain qualitative frameworks without fixed dimensionless thresholds, CC supplies explicit finite-dimensional equations and stratified empirical hypotheses (`[T]`, `[C]`, `[D]`, `[H]`) so that each assumption can be tested and falsified independently.
+[Pr] Require each candidate to predict the same withheld observation under the same intervention. In test 23 compare the line model with equal rates and with independent site noise. The latter gives $r_{ij}=a_i+a_j$. Changing one site affects six pairs. Changing one line affects twelve. These signatures discriminate the specified interventions when the actuators are independently calibrated. If only a uniform baseline is observed, record a tie. [Comparison with other frameworks](./comparison#сводная-таблица)
 
 ---
 

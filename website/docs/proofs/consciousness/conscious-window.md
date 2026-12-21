@@ -14,7 +14,7 @@ Explicit conditions for reconstruction, nonempty window witnesses, local stabili
 
 ## §1. Reconstruction and identifiability (replacement for T-123) {#t-123}
 
-:::warning T-123 withdrawn, 2026-10-03
+:::warning T-123 withdrawn
 A seven-dimensional state space and its symmetry group do not prove a unique neural or digital encoder, canonical empirical axis meanings or equivalence of all representations. The former proof invoked the withdrawn universal readings of T-42a and T-40f. A comparison $\pi_2\circ\pi_1^{-1}$ also requires an inverse of $\pi_1$, which continuity does not provide.
 :::
 

@@ -30,6 +30,12 @@ A replay of the right sequence can also occur after erasure. [The registration e
 
 Two goals now separate. Recovering a property requires it to agree within each observable class. Acting safely only requires a command that works for the entire class. [Coherence cybernetics](/docs/applied/coherence-cybernetics/introduction#feedback) adds a further test when changing the names of the controls should leave the physical choice unchanged.
 
+## Can the question write the answer? {#writing}
+
+Suppose two questions compete for one free place in memory. Either answer can be retained on a fresh trial. Ask both and the first answer occupies the place. A later reader may identify **which question came first** even if nothing about the episode survived. To test retention, vary the original episode independently of question order. To test the effect of asking, keep the episode fixed and reverse the order. [An experiment with both controls](./empirical/overview#order-test)
+
+Three results make the difference precise. Separate successes can be [incompatible on one history](/docs/core/foundations/common-history#comparison). Checking feasibility after each move can [record order](/docs/core/foundations/first-bit#order). Even reports that agree on every overlap can impose [a circular order](/docs/core/foundations/local-arrows#circuit). Each claim concerns particular operations on records. None counts subjects or establishes a common felt present.
+
 ## What would count against a model? {#comparison}
 
 [H] Compare the same two questions with a real, sham or omitted question in between. A difference can reveal an effect of asking. Its mechanism remains open. In [a proposed comparison of practice models](./empirical/practice-models#reports), two adjacent agreement probabilities of $0.90$ lead to predictions of $0.64$ or $0.82$ when the middle question is omitted under two different laws. An ordinary memory updated by the question can reproduce the former value too. These are conditional predictions. No human result is claimed.
@@ -61,6 +67,8 @@ P=\frac17+\|\Gamma-I/7\|_F^2,\qquad\frac17\le R\le1,\qquad
 $$
 
 Canonical $R$ carries no information beyond purity; it is not model-prediction accuracy. $R_M=1-\|\Gamma-M\Gamma\|_F^2/P$ and iteration fidelity compare different states and require different calibration. See [Self-Observation](./foundations/self-observation).
+
+A [constant preparation channel](./hierarchy/interiority-hierarchy#constant-encoder) passes the entire numerical test below in the 7D proxy mode while erasing every input distinction. This is why **L2 does not entail access to a past event or establish genuine experience**. Failing the test also leaves the phenomenal question open.
 
 ## The scalar capability window {#сознательное-окно}
 

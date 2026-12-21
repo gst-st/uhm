@@ -6,7 +6,7 @@ description: Exact dephasing, conditional primitivity, instrument classification
 
 # Lindblad generators and specified instruments
 
-The revision of 2026-10-03 retains the explicit atomic/Fano model and its exact algebra, while withdrawing the assertion that a topos classifier uniquely supplies its operators. The state model, observation frame, rates and instrument are input data. A CPTP channel, its recorded instrument and its infinitesimal generator are distinct objects.
+The atomic and Fano models specify the frame, rates and instrument. The subobject classifier of a topos leaves these inputs open. A channel describes the total update, an instrument also records outcomes, and an infinitesimal generator specifies evolution for a continuous semigroup.
 
 ## GKSL scope {#деривация-из-классификатора}
 

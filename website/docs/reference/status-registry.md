@@ -7,7 +7,7 @@ title: "Status of results"
 
 Numbers identify specific claims and their assumptions. A theorem about an assigned representation, action, instrument or encoder applies to those data. A physical or phenomenal identification has its own evidential status. A result marked **[✗]** cannot serve as a premise. [Mathematical kernel](./mathematical-kernel) · [Premises](./premises) · [Verified network results](./network-results).
 
-**395 rows** cover T-1–T-352, including lettered and decimal identifiers. **0** numbers carry two live rows with different statements (genuine collisions: 0).
+For action, record and control results, use the [network table](./network-results). It identifies each result by its experiment and gives the premises alongside the conclusion. A [test spanning three domains](./falsifiability#three-tests) separates apparatus calibration, control success and access to a report.
 
 ## Status markers {#стратификация-строгости}
 

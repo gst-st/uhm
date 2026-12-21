@@ -10,6 +10,7 @@ Run: python3 website/scripts/check_hierarchy_kernel.py
 Requires NumPy, as does the companion core numerical audit.
 """
 import math
+from itertools import combinations, product
 import numpy as np
 
 checks = 0
@@ -73,6 +74,92 @@ def check_passage_and_memory():
     check('oscillatory memory regime', 4 * gain * tau > 1)
 
 
+def check_sampled_memory():
+    # Compare both conventions to direct sums over the same nonconstant input.
+    gamma, omega = 1.5, .7
+    x = np.array([1., 2., 0., -3., .25])
+    for h in (1., .19, .003):
+        q = math.exp(-omega * h)
+        held, rectangle = [0.], [-h * gamma * omega * x[0]]
+        for left, right in zip(x, x[1:]):
+            held.append(q * held[-1] - gamma * (1 - q) * left)
+            rectangle.append(q * rectangle[-1] - h * gamma * omega * right)
+        # Integrate each constant interval using the primitive of the kernel.
+        direct, sampled = [], []
+        for n in range(x.size):
+            weights = np.exp(-omega * h * np.arange(n, -1, -1))
+            direct.append(-gamma * np.diff(weights) @ x[:n])
+            sampled.append(-h * gamma * omega * weights @ x[:n+1])
+        check(f'held-input memory at step {h}', held, direct)
+        check(f'rectangle memory at step {h}', rectangle, sampled)
+
+
+def check_constant_encoder():
+    # Candidate witnesses at the L2 gate, including a blind replacement channel.
+    rho = (np.eye(7) + np.ones((7, 7))) / 14
+    check('constant state spectrum', np.linalg.eigvalsh(rho), [1/14]*6 + [4/7])
+    purity = np.trace(rho @ rho)
+    diagonal = np.diag(rho) @ np.diag(rho)
+    interior = (2 * (rho[4] @ rho[4]) - rho[4, 4]**2) / purity
+    reflection, integration = 1/(7*purity), (purity-diagonal)/diagonal
+    diff = 1 + 6*interior
+    check('constant state readings',
+          [purity, diagonal, reflection, integration, interior, diff],
+          [5/14, 1/7, 2/5, 3/2, 8/35, 83/35])
+    check('constant state clears proxy gates', interior > 0 and purity > 2/7
+          and reflection >= 1/3 and integration >= 1 and diff >= 2)
+    a, b = (np.outer(x, x) for x in np.eye(7)[:2])
+    check('perfectly distinct inputs', np.trace(a @ b), 0)
+    check('sole surviving record is identical', np.trace(a)*rho, np.trace(b)*rho)
+
+    # Same scores, different commands. Conjugate the actual states instead
+    # of reading the answer off the permutations in the cybernetics table.
+    basis = np.fft.ifft(np.eye(7), norm='ortho')
+    projectors = [np.outer(x, x.conj()) for x in basis.T]
+    family = np.array([(np.eye(7) + 7*p)/14 for p in projectors])
+    check('constant preparation is the zero phase', family[0], rho)
+    check('all seven share populations and coherence magnitudes', abs(family), rho)
+    reads = [np.trace(projectors[0] @ f) for f in family[:2]]
+    check('projective probe separates laws without disjoint outcomes', reads, [4/7, 1/14])
+    safe = []
+    for i, j in ((1, 2), (0, 2)):
+        permuted = basis.copy()
+        permuted[:, [i, j]] = basis[:, [j, i]]
+        unitary = permuted @ basis.conj().T
+        updated = unitary @ family @ unitary.conj().T
+        check('commands preserve all displayed statistics', abs(updated), rho)
+        safe.append([any(np.allclose(state, target) for target in family[:2])
+                     for state in updated[:2]])
+    check('no common safe command', safe == [[True, False], [False, True]])
+
+
+def check_return_windows():
+    # Enumerate observed words directly, independently of the distance bound.
+    def feasible(mask, n, errors, target_modulus):
+        replies = {}
+        for start in range(4):
+            clean = sum(mask[(start+k) % 4] << k for k in range(n))
+            command = -(start+n) % target_modulus
+            for count in range(min(errors, n)+1):
+                for flips in combinations(range(n), count):
+                    record = clean ^ sum(1 << k for k in flips)
+                    if replies.setdefault(record, command) != command:
+                        return False
+        return True
+
+    for mask in product((0, 1), repeat=4):
+        for e in range(3):
+            # Truncate only the numerical cross-check. The unbounded claim is
+            # proved separately using identical rotations or the Lean theorem.
+            first = next((n for n in range(4*e+4) if feasible(mask, n, e, 4)), None)
+            expected = (None if mask[:2] == mask[2:] else
+                        4*e + (2 if sum(mask) == 2 else 3))
+            check(f'exact return for {mask}, e={e}', first == expected)
+            if mask in ((0, 1, 0, 1), (1, 0, 1, 0)):
+                first_even = next((n for n in range(2*e+2) if feasible(mask, n, e, 2)), None)
+                check(f'even return for {mask}, e={e}', first_even == 2*e+1)
+
+
 def check_uniform_phase():
     # Deterministic quadrature of a uniform ANGLE, not a uniform sine magnitude.
     theta = np.linspace(-np.pi, np.pi, 1000000, endpoint=False)
@@ -116,6 +203,9 @@ def check_operational_tower():
 if __name__ == '__main__':
     check_swallowtail_and_sextic()
     check_passage_and_memory()
+    check_sampled_memory()
+    check_constant_encoder()
+    check_return_windows()
     check_uniform_phase()
     check_operational_tower()
     print(f'Hierarchy kernel: {checks} scoped numerical checks passed.')

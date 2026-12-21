@@ -8,7 +8,7 @@ description: "Typed numerical self-models, frozen quantum channels, and their ca
 
 In the evolution equation, $\varphi$ denotes a specified numerical self-model: a map taking a current state $\Gamma$ to a target state. A fixed point $\varphi(\Gamma_*)=\Gamma_*$ expresses consistency of this map. Reading that equality as accurate self-knowledge requires an independent representation/error model [I]. The fixed point is not automatically a stationary state of the full dynamics or a conscious state.
 
-:::info Canonical typing — revised 2026-10-03
+:::info Objects and maps
 The rigorous definitions and proofs are in [Formalization of φ](/docs/proofs/categorical/formalization-phi). A **logical support reflector** $L_G$ in a topos slice, a **numerical map** $M=\varphi$ on density matrices, a **frozen CPTP realization** $\mathcal C_\lambda$, and an **asymptotic basin retraction** $r$ are different constructions. Their former unconditional equivalence is withdrawn [✗].
 :::
 

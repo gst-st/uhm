@@ -166,7 +166,62 @@ def evaluate : IO Unit := do
     print(f'Lean agrees on {total} earliest phases and refusals')
 
 
+def compare_return_commands():
+    """Execute the same finite reader for exact and even-position return."""
+    source = """import ActicaReturnControl
+open UHM.ReturnControl
+def evaluate : IO Unit := do
+  let mut out := ""
+  for m in [:16] do
+    for e in [:2] do
+      for n in [:8] do
+        let phases := List.finRange 4
+        let f := fun (i : Fin 4) (t : Nat) => m.testBit ((i.val+t) % 4)
+        for r in [:(2^n : Nat)] do
+          let z := fun j => r.testBit j
+          for target in [4, 2] do
+            let need := fun i => (command n i).val % target
+            let ans := readCommand f need e n z phases
+            out := out.push (match ans with | none => '-' | some k => Char.ofNat (48+k))
+  IO.println out
+#eval evaluate
+"""
+    result = subprocess.run(["lean", "-DwarningAsError=true", "--stdin"],
+                            input=source, text=True, capture_output=True, check=False)
+    if result.returncode:
+        raise RuntimeError((result.stdout + result.stderr)[:2000])
+    rows = iter(result.stdout.strip())
+    tested = recovered = 0
+    for mask in range(16):
+        for e in range(2):
+            for n in range(8):
+                for report in range(1 << n):
+                    # Simulate the wheel one tick at a time, scoring commands
+                    # against all possible terminal positions of this report.
+                    ends = []
+                    for start in range(4):
+                        pos, wrong = start, 0
+                        for tick in range(n):
+                            wrong += ((mask >> pos) & 1) != ((report >> tick) & 1)
+                            pos = (pos + 1) % 4
+                        if wrong <= e:
+                            ends.append(pos)
+                    for target in (4, 2):
+                        safe = [k for k in range(target) if ends and
+                                all((pos + k) % target == 0 for pos in ends)]
+                        expected = str(safe[0]) if safe else '-'
+                        actual = next(rows, None)
+                        if actual != expected:
+                            raise AssertionError((mask, e, n, report, target, expected, actual))
+                        recovered += int(target == 2 and len(ends) > 1 and bool(safe))
+                        tested += 1
+    if next(rows, None) is not None or not recovered:
+        raise AssertionError('unexpected output or no goal-dependent recovery')
+    print(f'Lean agrees on {tested} decisions, including {recovered} parity recoveries')
+
+
 if __name__ == "__main__" and sys.argv[1:] == ["--check-lean"]:
     compare_lean()
+    compare_return_commands()
 elif __name__ == "__main__":
     unittest.main()

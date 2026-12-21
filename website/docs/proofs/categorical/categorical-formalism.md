@@ -7,7 +7,7 @@ format: md
 
 # Categorical formalism: processes, sheaves and interpretation
 
-:::info Revised mathematical foundation — 2026-10-03
+:::info Objects and morphisms
 We begin with [operational processes](/docs/core/foundations/operational-processes) before choosing a quantum model. Adopting **(QG)** ($\mathbb C^7$, $\mathcal D(\mathbb C^7)$, Born rule, linear CPTP channels) is an explicit modelling postulate [P]/[D]. The process category, the site of open subsets, the numerical state and the phenomenal interpretation have different types. In particular, $\operatorname{Sh}_\infty(\operatorname{Open}_B(D_7), J_{\mathrm{open}}) \simeq \operatorname{Sh}_\infty(B^{48})$ is a locally contractible topological sheaf category (blind to $\mathbb C$, convexity, and metric) rather than a load-bearing dynamical primitive; it does not select seven dimensions, a Hamiltonian, a state encoder or a phenomenal bridge. The canonical notation is fixed in the [mathematical kernel](/docs/reference/mathematical-kernel).
 :::
 
@@ -133,7 +133,7 @@ Items 1, 2, 4 and 5 are checked in `check_core_numbers.py` (`test_enriched_yoned
 
 ### 6.3 The state-space site and continuous channel maps {#63-топология-гротендика-на-densitymat-и-exp}
 
-:::info Canonical construction — revised 2026-10-03
+:::info Objects and morphisms
 The process category of states and CPTP arrows is separate from the site of open subsets of the state space. The site below constructs an $\infty$-topos rigorously. CPTP contractivity ensures continuity of process maps; it does not give categorical pullbacks of channels or a covering topology on their process category.
 :::
 

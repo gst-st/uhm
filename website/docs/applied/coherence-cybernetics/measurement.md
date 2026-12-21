@@ -517,13 +517,13 @@ In the next chapter we will show how the language of CC unites *different discip
 **Further Reading:**
 - [Diagnostics](./diagnostics) — practical guide to monitoring
 - [Implementation](./implementation) — computational implementation
-- [Unique Predictions](./predictions) — what to test
+- [Predictions and tests](./predictions) — what to test
 - [Research Programs](./research-programs) — experimental plan
 
 ---
 
 **Related Documents:**
 - [Measurement Protocol](/docs/applied/coherence-cybernetics/measurement-protocol)
-- [Unique CC Predictions](/docs/applied/coherence-cybernetics/predictions)
+- [Predictions and tests](/docs/applied/coherence-cybernetics/predictions)
 - [Comparison with Alternative Theories](/docs/applied/coherence-cybernetics/comparison)
 - [Interdisciplinary Bridge](/docs/applied/coherence-cybernetics/interdisciplinary)

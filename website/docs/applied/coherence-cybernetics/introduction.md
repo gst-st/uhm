@@ -27,6 +27,21 @@ A controller must sometimes respect renaming. Swapping the labels on two leads a
 
 In [the study of experience](/docs/consciousness/overview#episode) the same issue appears when a participant retains a distinction that a recorder loses. An observer who receives only the registered report must work with the whole set of compatible episodes. A change in what the participant can report need not change what they can use to act.
 
+## When the task itself requires a bit {#one-history}
+
+[P] A lamp repeats $1101000$. A request lists offsets where the lamp must be on. We can wait for a starting phase but must use **one start for the whole list**. A command proposes moving a request from offset 3 to 2. May the controller accept it?
+
+| Current list | After the move | First possible start, counting from zero |
+|---|---|---|
+| $0,3$ | $0,2$ | $1$ |
+| $0,1,3$ | $0,1,2$ | None |
+
+[T] Both initial lists work at phase zero. For the first change, positions 1 and 3 are lit. For the second we need three successive lights, which never occur. A rule that accepts every feasible move must read the extra mark at 1 or its equivalent. A rule allowed to refuse everything can ignore it. [One common history](/docs/core/foundations/common-history#experiment)
+
+[T] Require progress just for an isolated mark. The request $3$ must move, while $0,1,3$ must wait. Insert $0$ and then $1$. At one insertion the decision switches even if the controller may decline some feasible moves. This is a [control bit](/docs/core/foundations/first-bit#condition). Its location can depend on the policy. The proof forces sensitivity to context without specifying a memory circuit.
+
+A further question concerns [future use of a record](./sensorimotor#future-record). Two histories can allow the same command now and require different decisions after one more step. The [measurement protocol](./measurement-protocol#phase-record) gives an example with an exact cost in readings.
+
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}
 
 [D] In one UHM realization let $f_j$ be the seven orthonormal Fourier vectors in a fixed frame, with entries $f_j(k)=e^{2\pi i j k/7}/\sqrt7$. Prepare

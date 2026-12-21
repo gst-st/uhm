@@ -7,7 +7,7 @@ format: md
 
 # Interiority Hierarchy: Rigorous Specification
 
-This specification proves finite-dimensional consequences of the [canonical typed hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy). The identification of an operational capability with phenomenal consciousness is a separate **[I]/[H]** bridge. Definitions are **[D]**; verified implications under stated assumptions are **[T]**. The revision of 2026-10-03 replaces unsupported universal threshold, topology and phase claims with exact propositions and counterexamples.
+This specification proves finite-dimensional consequences of the [canonical typed hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy). The identification of an operational capability with phenomenal consciousness is a separate **[I]/[H]** bridge. Definitions are **[D]**; verified implications under stated assumptions are **[T]**.
 
 ## 1. State, frame and experiential data
 

@@ -10,13 +10,7 @@ Predicting a recorded outcome requires a preparation, an instrument with labelle
 
 ## 1. Statement of the Measurement Problem {#1-постановка-проблемы}
 
-### 1.1 The Standard Problem
-
-In standard quantum mechanics, the **measurement problem** consists of three interrelated questions:
-
-1. **The reduction problem:** Why does the state $|\psi\rangle = \sum_k c_k |a_k\rangle$ "collapse" to a specific $|a_k\rangle$ upon measurement?
-2. **The probability problem (Born rule):** Why is the probability of outcome $k$ equal to $p_k = |c_k|^2$?
-3. **The preferred basis problem:** What determines the basis $\{|a_k\rangle\}$ in which "reduction" occurs?
+For an ideal measurement of a pure state $|\psi\rangle = \sum_k c_k |a_k\rangle$, three questions arise. Which coupling selects the basis $\{|a_k\rangle\}$? Why should the relative frequency approach $|c_k|^2$? What singles out one recorded result? We can specify an instrument to calculate the probabilities and conditional states while leaving the origin of those rules open.
 
 ## 2. The specified measurement instrument {#2-измерение-из-omega}
 
@@ -60,10 +54,11 @@ For the specified dephasing generator the fixed algebra consists of blocks index
 For a selected target $\sigma$ and fixed rate, the replacement channel below gives a controlled example of feedback towards a target. Applying this description to an organism requires an independent measurement of the target, rate and response.
 
 <a id="73-self-consistency-condition"></a>
+<a id="73-условие-самосогласованности"></a>
 
 ### 7.1 Self-consistency of a specified map
 
-:::tip Theorem 7.1: fixed replacement channel [T under fixed parameters]
+:::tip Fixed replacement channel
 Fix $\sigma\in D_7$ and $0<k\le1$ independently of the input. The linear operator map
 
 $$
@@ -93,13 +88,33 @@ Multiplying the difference by a scalar depending on the current marginal leaves 
 
 G4 gives a sharper resource statement for the canonical feedback ray with known target direction. For $d\ge3$ and fixed $0\le\mu<1$, the exact output conditioned on success needs three or four independent preparations per attempt, depending on $\mu$. No deterministic exact implementation with a finite input bound exists on the whole ray. A computational-speedup claim would also have to count repreparations, success probability, precision and readout. [Proof and assumptions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/feedback.md)
 
-## 9. Finite-Budget Quantum Darwinism and the Silent Operational Fiber $\mathcal{K}_{\mathrm{act}}$ {#quantum-darwinism-fiber}
+## 9. How much coherence can a detector see? {#quantum-darwinism-fiber}
 
-Connecting global unitary dynamics to classical records accessible to a finite-budget observer (`ToEFrontierObstructions.lean`, `ToEFrontierPhysicsTheorems.lean`, `verify_six_problems.py`) resolves the operational part of the measurement problem without modifying linear unitarity:
+Take two orthogonal pointer states. Each leaves a pure record in each of $M$ initially independent fragments. Write $a$ for the initial off-diagonal amplitude and $c$ for the common magnitude of the overlap of the two possible records in one fragment. Each fragment traced out multiplies the magnitude of the cross term by $c$. An observer with the pointer and $k<M$ fragments retains a cross term of magnitude
 
-1. **Exponential coherence trapping with zero spontaneous heating (`darwinism_coherence_strict_decay_cq`, `commuting_unitary_zero_heating_cq`) [T]:** Under unitary broadcast of a pointer record across $M$ environment fragments with per-fragment overlap $0 < c < 1$, any finite-budget observer accessing at most $k < M$ fragments sees off-diagonal coherence decay strictly as $a\cdot c^{M-k}$ into the inaccessible operational fiber $\mathcal{K}_{\mathrm{act}}$, while global commuting unitarity strictly preserves $\mathrm{Tr}(H U \rho U^\dagger) = \mathrm{Tr}(H\rho)$ (zero spontaneous heating, unlike objective-collapse models).
-2. **Exact superposition-mixture indistinguishability and Darwinism plateau [T]:** For a coherent branch state ($M = 8$ holons, $\lvert\alpha\rvert^2 = 0.3$, $\lvert\beta\rvert^2 = 0.7$), the maximum trace-norm difference between the globally pure superposition and the classical mixture across all observers capped at $k < M$ is $2.67\times 10^{-17}$ (identically zero), while mutual information reaches the full classical plateau $I(S:E_k) = H(S) = 0.881291\,\mathrm{bit}$ already at $k = 1$ fragment (guaranteeing inter-observer objectivity).
-3. **Categorical resource boundary and remaining interpretive fork (`cappedActuation_no_descent_iso`, `nonTrivial_silent_gauge_automorphism`, `Pronk2CatGeneral.lean`) [T] / [I]:** Unbounded strict 2-categorical enactment and non-cyclic `Perf` (`BiPushout2Data`, `perf2_internal_bc_mate_iso`, `perf2_preserves_R_E2` in `Pronk2CatGeneral.lean`) satisfy Pronk localization `(BF1)–(BF5)` and invertible Beck–Chevalley descent `(O-AC2)` [T]. By contrast, resource-capped actuation (`F-6`, `cappedActuation_no_descent_iso`, `CM-4a`/`CM-4b`) breaks naive Beck–Chevalley descent on the syntactic shadow (`Reif`) [✗], and the silent kernel carries nontrivial gauge automorphisms (`F-6b`, $\pi_1(\mathcal{K}_{\mathrm{act}}) \neq 0$) [T]. Within strictly linear unitary evolution, the single remaining non-derivable element is the ontological fork between relational/Everettian branching and a testable physical single-outcome collapse mechanism [I].
+$$
+|a|\,c^{M-k}.
+$$
+
+For $0<c<1$ and $a\ne0$ the residual is nonzero at any finite size. For orthogonal records, $c=0$, losing even one fragment makes the reduced superposition and mixture identical. This explains why the two cases require different interference tests. Neither calculation selects an individual outcome. If the global unitary commutes with the Hamiltonian, mean energy is conserved by that separate assumption. [Interference test](./many-worlds)
+
+## 10. What does replay add to a Bell experiment? {#bell}
+
+A different model starts from four tables of sign pairs. Each setting pair $i,j$ has the same positive integer total $D$ and agreement count $H_{ij}$. Set $E_{ij}=2H_{ij}/D-1$ and $S=E_{00}+E_{01}+E_{10}-E_{11}$. To test the proposed mechanism, one also needs an instrument that executes words of commands. Its reading $q$ gives a second difference $Q(w)=q(ww)-2q(w)+q(\varnothing)$.
+
+Assume integer readings, the [exchange and restoration laws](../../core/foundations/bell-limit#data) and a reachable minimum in each preparation. Calibrate the response to a positive pulse and its eraser. For faithful replay of sign pairs in row $i$ the required comparisons are
+
+$$
+Q_i(A_i)=Q_i(B_j)=D,\qquad Q_i(A_iB_j)=4H_{ij}.
+$$
+
+Reserve the word $B_0B_1$ for a separate trial. Its two commands use only the right instrument. With $g=Q_0(B_0B_1)-Q_1(B_0B_1)$ the [conditional bound](../../core/foundations/bell-limit#bound) is
+
+$$
+S^2\le 8+2g/D.
+$$
+
+At $g=0$ the right responses agree on all continuations and $|S|\le2\sqrt2$. At $S=3$ the word must reveal $g/D\ge1/2$. Equal one-button frequencies alone allow a [two-register example](../../core/foundations/bell-limit#controls) with $S=4$ and $g=4D$. This is a test of an extension of the sign experiment. Ordinary Bell data supply no replay device. A physical comparison must also specify how events are [sampled](../../core/foundations/source-and-sampling#clock) and how uncertainty affects the [decision](../../reference/falsifiability#bell).
 
 **Related models and definitions**
 

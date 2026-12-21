@@ -16,6 +16,12 @@
 
 Identifying those roles with physical fields or with felt experience requires additional assumptions and independent observations. The Standard Model particle spectrum, physical spacetime dynamics and a criterion for consciousness remain open research questions.
 
+## A worked experiment
+
+A wheel turns through four positions. A controller must return it to zero using one binary sensor and a single final command. With at most *e* wrong bits in the observation, the shortest guaranteed window is *4e + 2* for the mask 1100 and *4e + 3* for 1000. The period alone does not determine what a controller can do. This is an exact model prediction for a proposed experiment.
+
+[Experiment and assumptions](https://holon.sh/docs/core/foundations/common-history#return) · [Lean proof for arbitrary error budgets](verification/operational-reconstruction/ActicaReturnControl.lean) · [Verum checks for all four-bit masks](verification/operational-reconstruction/network/ReturnControl.vr) · [Independent controls](https://holon.sh/docs/reference/falsifiability#three-tests)
+
 ## Documentation
 
 Read the introduction in [English](https://holon.sh/docs/intro) or [Russian](https://holon.sh/ru/docs/intro).
@@ -23,7 +29,7 @@ Read the introduction in [English](https://holon.sh/docs/intro) or [Russian](htt
 | Section | Description |
 |---------|-------------|
 | [Introduction](https://holon.sh/docs/intro) | Overview of the theory, axioms, and key concepts |
-| [Core Theory](https://holon.sh/docs/core/foundations/axiom-omega) | Axiomatic foundations, seven dimensions, dynamics, and categorical formalism |
+| [Core Theory](https://holon.sh/docs/reference/mathematical-kernel#operational-kernel) | Actions, observable distinctions, control and representation |
 | [Consciousness](https://holon.sh/docs/consciousness/overview) | Two-aspect monism, interiority hierarchy, phenomenology, and ethics |
 | [Physics](https://holon.sh/docs/physics/overview) | Operational network results and conditional models of particles, gravity and cosmology |
 | [Formal Proofs](https://holon.sh/docs/proofs/minimality/theorem-minimality-7) | Dimension bounds under explicit assumptions, dynamics and categorical constructions |

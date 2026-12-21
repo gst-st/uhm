@@ -7,7 +7,7 @@ description: "Exact channel and orientation theorems, with explicit dimension an
 
 # Octonionic structure: conditional derivations
 
-The unconditional bridge AP+PH+QG+V ⇒ octonions is withdrawn [✗] (2026-10-03). Several steps used false implications. The substantial pure mathematics and canonical-orientation theorem survive; their application now declares its inputs. Canonical orientation solves the orientation problem **after a Fano plane is given**, not the selection of that plane or of seven physical coordinates.
+AP+PH+QG+V ⇒ octonions [✗] lacks a selection argument. The canonical orientation theorem starts with **a given Fano plane**. Selecting the plane and identifying seven physical coordinates are separate problems.
 
 ## §1. Pure Mathematics [T] {#чистая-математика}
 

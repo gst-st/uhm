@@ -7,7 +7,7 @@ format: md
 
 # Typed Formalization of Self-Modelling φ
 
-:::info Canonical definitions — revised 2026-10-03
+:::info Types of self-model
 This page distinguishes logical support, a numerical self-model, and a dynamical limit. They have different domains and universal properties. The symbol $\varphi$ in an evolution equation denotes the numerical map $M$ defined below; it never denotes the support reflector without an explicitly specified realization bridge.
 :::
 
@@ -63,7 +63,7 @@ The reflector forgets witness multiplicity and higher homotopy while retaining l
 
 ### Withdrawal of the untyped equivalence {#эквивалентность-определений-phi}
 
-:::warning Withdrawn 2026-10-03 [✗]: categorical ⇔ dynamical ⇔ idempotent
+:::warning Withdrawn [✗]: categorical ⇔ dynamical ⇔ idempotent
 The former inclusion $\mathrm{Sub}(G)\hookrightarrow\mathcal E$ cannot have the stated left adjoint for an arbitrary $G$. Its terminal object is $G\hookrightarrow G$; a right adjoint preserves terminal objects, forcing $G$ to be terminal in $\mathcal E$. Equivalently, the former Hom formula with $S=G$ forces $\operatorname{Map}_{\mathcal E}(X,G)\simeq *$ for every $X$. The corrected adjunction lives in $\mathcal E_{/G}$, whose terminal object is $G\to G$. [Right adjoints preserve limits — Kerodon](https://kerodon.net/tag/02KE).
 
 Idempotence of a state map is insufficient for an adjunction: it provides no functor on morphisms, unit, or universal mapping-space equivalence. Even an idempotent functor need not be a reflector. In a discrete category with objects $x,y$, the constant functor to $y$ is idempotent, but the inclusion of $\{y\}$ has no such left adjoint because $\operatorname{Hom}(x,y)=\varnothing$ while $\operatorname{Hom}(y,y)=\{\mathrm{id}\}$. Conversely, finite-step $M_{\mathrm{coh}}$ is not idempotent. There is no proven equivalence between $L_G$, $M$, and a dynamical limit.
@@ -162,7 +162,7 @@ $$
 
 The positive series has trace one; it equals $\sigma$ only if $\mathcal P(\sigma)=\sigma$.
 
-**Withdrawn 2026-10-03 [✗]: Theorem 2.2, compulsory E-accentuation.** The scalar conditions $R\geq1/3$, $\Phi\geq1$, and differentiation of a specified subsystem do not force $w_E>1/7$ in a feedback anchor. State conditions do not constrain an independent anchor law without a linking premise. The former $\alpha^*=37/49$ had no valid derivation. An E-accentuated anchor can be an explicit hypothesis; it is not a consequence of L2.
+**Withdrawn [✗]: Theorem 2.2, compulsory E-accentuation.** The scalar conditions $R\geq1/3$, $\Phi\geq1$, and differentiation of a specified subsystem do not force $w_E>1/7$ in a feedback anchor. State conditions do not constrain an independent anchor law without a linking premise. The former $\alpha^*=37/49$ had no valid derivation. An E-accentuated anchor can be an explicit hypothesis; it is not a consequence of L2.
 
 For the family $\sigma(a)=a|E\rangle\langle E|+(1-a)\sum_{i\ne E}|i\rangle\langle i|/6$, the exact purity is $a^2+(1-a)^2/6$. For $a\geq1/7$, $P(\sigma)>2/7$ holds iff $a>(1+\sqrt6)/7\approx0.4928$ [T within this family]. A diagonal anchor has $\Phi=0$, so its viable purity does not establish an integrated conscious fixed point. The maximal-integration anchor of $M_J$ follows from (MaxΦ)/(Eq-V) [Pr], not from the support adjunction.
 #### Theorem T-191 (Convergence of the φ-tower) [T] {#t-191-сходимость-φ-башни}

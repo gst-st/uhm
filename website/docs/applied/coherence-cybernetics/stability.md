@@ -6,7 +6,7 @@ description: "Exact Hilbert–Schmidt distance to purity boundaries, Bures lower
 
 # Stability: geometric margins and controlled dynamics
 
-:::warning Mathematical revision — 2026-10-03
+:::warning Stability assumptions
 Distance to a static boundary, stability of an equilibrium and recovery under control require distinct hypotheses. A budget for admissible perturbations depends on the selected flow and metric.
 :::
 

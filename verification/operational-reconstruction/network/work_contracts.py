@@ -424,6 +424,9 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('ReturnControl.vr', 'finite', 'phase_pairs', 16, 'resolves == ((a!=c)&&(b!=d))', 'resolves == ((a!=c)||(b!=d))'),
+        ('ReturnControl.vr', 'finite', 'phase_triples', 16, 'unique == ((a!=c)||(b!=d))', 'unique == ((a!=c)&&(b!=d))'),
+        ('ReturnControl.vr', 'finite', 'phase_margin', 256, 'turn && full', 'turn'),
         ('TraceConstraint.vr', 'pi-id', 'trace_incompatibility', None, 'right:E(y,z)', 'right:E(z,y)'),
         ('TraceConstraint.vr', 'pi-id', 'trace_common_phase', None, 'fit:L(y,z)', 'fit:L(z,y)'),
         ('TraceConstraintControls.vr', 'finite', 'trace_star', 16, 'let bc = b!=c', 'let bc = b==c'),

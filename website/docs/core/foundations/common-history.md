@@ -80,6 +80,56 @@ The first return ensures that all states before it are distinct. Recognizing any
 
 Fix the readout, the period, the two lists and the allowed move before testing. Compare with a control that lets each offset choose its own phase. All four lists then succeed. To apply the refusal conclusion to observations, the period must be established independently. A finite trace alone cannot exclude a later change of law.
 
+## How many readings guarantee success? {#return}
+
+A wheel advances by one position per tick. Its four positions are labelled $0,1,2,3$. A sensor reports one bit before each advance. Starting at an unknown phase $i$, collect $n$ readings. At phase $i+n$ choose once how many more ticks $k\in\{0,1,2,3\}$ to advance so that the wheel stops at zero. The command must work at **every** starting phase with at most $e$ substituted bits in the entire record. The model excludes missing ticks, extra feedback and a clock that reveals the start.
+
+**Exact return threshold [T].** Read the sensor around the wheel as a four-bit word. The minimum number of readings is
+
+| Sensor up to rotation and bit inversion | No errors | One error | At most $e$ errors |
+|---|---|---|---|
+| $1100$ | 2 | 6 | $4e+2$ |
+| $1000$ | 3 | 7 | $4e+3$ |
+| $1010$ or $1111$ | Impossible | Impossible | Impossible |
+
+Both sensors in the first two rows have least period four. For $1100$ the consecutive pairs $11,10,00,01$ identify all four starts. For $1000$ two starts produce $00$. Their next bits differ. The wheel follows a deterministic rule at every tick, yet a controller seeing just those two readings cannot always choose the right command.
+
+### Why the threshold is sharp {#margin}
+
+Let $w_i(n)$ be the ideal record from phase $i$. Let $d$ count the positions at which two records disagree. A guaranteed command exists precisely when
+
+$$
+\min_{i\ne j} d(w_i(n),w_j(n)) > 2e .
+$$
+
+If the distance is at most $2e$, divide the differing positions into two sets of at most $e$ each. By changing one set on each side we obtain the same report from both starts. Their required commands differ. Conversely, the triangle inequality makes the start unique whenever this bound holds. Choose the unique phase within the error allowance and advance by $-(i+n)$ modulo four. Outside the allowance the model gives no guarantee.
+
+Every pair of different rotations of a word of least period four differs at least twice per turn, since their numbers of ones agree. After $e$ turns, one further disagreement suffices. It occurs within two readings for $1100$ and three for $1000$. To see that one fewer reading fails, use starts $2,3$ for $1100$ and $1,2$ for $1000$. Both pairs differ exactly twice per turn and agree for the remaining prefix. A shorter period leaves identical records at distinct phases forever.
+
+The same proof gives a rule for **any** finite cycle. For each pair of phases list the offsets where the two outputs disagree, in increasing order starting at offset zero. The shortest safe window is one plus the latest position of disagreement number $2e+1$ among all pairs. If a pair never differs, exact return is impossible. For objectives that allow several commands per phase, test the intersection of the permitted command sets over **all** phases compatible with the report. Pairwise intersections alone may miss a joint conflict.
+
+### What changes when the goal changes? {#commands}
+
+**Command criterion [T].** Consider any finite list covering all possible starts. Each $x$ gives a binary trace $w_x$ and requires a particular command $u(x)$ at the deadline. Commands have decidable equality. For the same substitution allowance a successful rule exists exactly when
+
+$$
+u(x)\ne u(y)\quad\Longrightarrow\quad
+d(w_x(n),w_y(n))>2e
+\quad\text{for every pair }x,y.
+$$
+
+Scan the list for the first trace consistent with the report. If none fits, abstain. If several fit, the inequality guarantees that all require the same command. The collision construction proves necessity. The algorithm reads only the first $n$ bits. It needs neither a distribution on starts nor a way to observe the actual start.
+
+For example, ask only to finish on **an even position**. With the alternating mask $1010$ all odd starts look alike, as do all even starts. The two classes disagree at every tick. Exactly $2e+1$ readings suffice and are necessary. Count the intervening steps and use the inferred parity to decide whether to advance once. The very same sensor prevents exact return forever. A measure of memory or access that omits the goal cannot tell these cases apart.
+
+### A test with separate controls {#trial}
+
+Before the trial, measure the stepping rule and the two sensor masks independently. Hide the phase reference from the controller. For one error, test every starting phase and every single substitution as well as clean records. With six readings, $1100$ must permit return in all cases. With $1000$, phases 1 and 2 yield $000100$ and $001000$. Either can be reported as $000000$. Returning from the first needs one tick and from the second needs zero. Repeat with seven readings, when both sensors permit return. The reference sensor scores the final position.
+
+One failed controller does not establish impossibility. The shared record with incompatible commands does. A device succeeding on both copies of that record would warrant checking for a phase leak, an extra input or an error in the stepping model. This is a proposed apparatus test. The number of samples differs from the number of bits of internal memory. The result establishes neither a subjective experience of duration nor a universal physical clock.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnControl.lean) checks the collision construction for arbitrary windows and the exact thresholds for both representative sensors at every error allowance. It proves the general command criterion and finite use of the report. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReturnControl.vr) checks the two- and three-reading criteria for all 16 sensors and the full-turn bound on pairs of words. The general cycle rule above is the mathematical extension by the same distance argument.
+
 ## Scope and verification {#checks}
 
 The necessity concerns a source or controller that must honor requests on one history. It follows from requiring joint realization and retaining the other requests. The actic axioms alone leave open whether the source can issue, compare and revise such requests. [The general network argument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlNetwork.lean) gives a necessary switch even with optional refusals when isolated transfers work and only the two endpoints may be exchanged.

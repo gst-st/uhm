@@ -6,7 +6,7 @@ description: Explicit assumptions, genuine sheaf site and categorical/numerical 
 
 # Axiom Ω⁷ and its typed realization
 
-UHM postulates one structured ontology [P]/[I]. We begin with [operational processes](/docs/core/foundations/operational-processes) before choosing a quantum model. Stepping from operational equivalence classes to the Hilbert-space realization **(QG)** — $\mathcal H=\mathbb C^7$, density matrices $\mathcal D(\mathbb C^7)$, the Born rule, and linear CPTP channels — is an **explicit modelling postulate** [P]/[D]. Likewise, $\operatorname{Sh}_\infty(\operatorname{Open}_B(D_7), J_{\mathrm{open}}) \simeq \operatorname{Sh}_\infty(B^{48})$ is a locally contractible topological sheaf category (blind to $\mathbb C$, convexity, and the Bures metric) rather than a load-bearing dynamical primitive. Calling the resulting record one primitive does not erase its independent assumptions. This page and the [typed kernel](/docs/reference/mathematical-kernel) replace the former untyped derivations (2026-10-03).
+Ω⁷ designates a particular realization of the [operational kernel](/docs/reference/mathematical-kernel#operational-kernel). It supplies a state representation, a frame and a family of processes. The [conditions for seven distinguishable states](./why-seven) refer to a specified action table. Passing from that table to a complex seven-dimensional quantum system requires a representation and independent physical evidence.
 
 ## Explicit axiomatics {#аксиоматика}
 

@@ -9,6 +9,16 @@ title: "Falsifiability and predictions"
 
 An experimental claim needs a preparation, allowed interventions, recorded outcomes and a predicted distribution or interval. For a latent state $x$ and calibrated observation law $O$, let $C(y)$ contain every state compatible with the record $y$ and the calibration uncertainty. A predicted quantity $F$ is identified at $y$ exactly when $F$ is constant on $C(y)$. If a measured contrast lies outside the entire compatible prediction range after allowing for noise, it challenges the joint model. An interval overlapping competing predictions leaves the comparison unresolved. [Identifiability](../applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem).
 
+## One record, three independent decisions {#three-tests}
+
+Use the [four-phase experiment](../core/foundations/common-history#trial). Freeze the masks and the error allowance before looking at a result.
+
+1. **Physics.** Verify the step, phase and mask with a separate instrument. A skipped tick falls outside the substitution model. Count such trials and report them separately.
+2. **Control.** Give the controller only the recorded bits. At six readings and one error, the same all-zero report can require two different commands for the narrow mask. Check that the reference input is hidden. A failure on the wide mask tests the implementation against an explicit successful policy.
+3. **Access.** After a randomly chosen delay, ask for the phase or a move to a newly announced target. Score phase reports and actual returns separately. A memorized return instruction need not support a new goal. Check for stored commands that can be converted to the new goal, since those can carry the whole phase too.
+
+Changing the mask while holding the source fixed tests the role of the readout. To test a specific model of a person's reports requires a [separate prediction and comparison model](../consciousness/empirical/practice-models).
+
 ## An intervention with competing outcomes {#summary-table-of-predictions}
 
 On a network with two coherent arrival paths, two contributions at the same time can cancel in one detector setting. A calibrated sign reversal on one arm changes their sum into a difference. When at least one arm carries a nonzero amplitude, the two settings cannot both vanish. This statement assumes a linear response, control of the relative phase in the measured representation and a detector sensitive to the specified mode. A dark receiver alone does not identify a long path. A distinct experiment compares first-arrival delays for two calibrated probes on the same chain. [Network results and witnesses](./network-results).

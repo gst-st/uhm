@@ -19,6 +19,25 @@ Which prediction changes if we measure one more pair of channels? Start with a d
 
 A Jacobian rank depends on the perturbations and tolerance. An order effect $f(g(x))-g(f(x))$ requires both compositions to be defined in a common output space. A connectivity score depends on the chosen graph. Treat these as candidate features [H]. Assigning an axis name to each feature leaves its relation to a matrix entry untested.
 
+## How many samples before the command? {#phase-record}
+
+[P] A clock advances by one step around four phases. Read either $1100$ or $1000$ cyclically from an unknown phase. The task is to choose the exact number of further steps modulo four to return to phase zero. Read before each advance, including the last one. For start $i$ and $n$ readings, issue $-(i+n)$ modulo four. Fix $n$ in advance. At most $e$ reported bits may be wrong, in arbitrary positions. No steps are lost or inserted.
+
+[T] With $n$ readings write down the four possible words. Distinct starts require distinct final commands. Correction is possible precisely when the minimum Hamming distance exceeds $2e$. At smaller or equal distance split the disagreements into two sets of size at most $e$ to construct one corrupted record compatible with both starts. Above the bound at most one start is compatible.
+
+| Readout | Shortest prefix separating all four phases without error | Minimum length for $e$ errors |
+|---|---|---|
+| $1100$ | $11,10,00,01$ | $4e+2$ |
+| $1000$ | $100,000,001,010$ | $4e+3$ |
+
+[T] Each complete turn contributes at least two disagreements per pair. The prefixes in the table add at least one. With one fewer reading, starts 0 and 1 for $1100$, or 1 and 2 for $1000$, differ exactly twice per turn and agree on the remaining prefix. Truncation gives the same obstruction at all shorter lengths. [Return theorem](/docs/core/foundations/common-history#return)
+
+[Pr] With one error, try all starts and each single inversion as well as clean runs at lengths 5, 6 and 7. Use an independent phase register for scoring only. Log the received bits, command and actual final phase. If a controller succeeds on every short trial, check for a second timing signal, a reset revealing the start or additional observations. An extra signal changes the test.
+
+### A check that counts ambiguous decisions {#ambiguous-records}
+
+[T] At length six there are $4(1+6)=28$ start and error combinations per sensor. For $1000$ the four clean records are $100010$, $000100$, $001000$ and $010001$. Only the middle pair is within distance two. Their one-error neighbourhoods intersect in exactly $000000$ and $001100$. Each ambiguous record occurs twice. A controller that issues a command only when certain can therefore act on 24 of the 28 trials. For $1100$ it can act on all 28. These counts weight each trial once. They imply no probability of failure without a distribution on starts and errors.
+
 ## Reconstructing a set of states {#алгоритм-pi-bio}
 
 [D] For a calibrated linear observation law let $M_a(\Gamma)=\operatorname{Tr}(H_a\Gamma)$ and let $C\succ0$ be the covariance of the observed vector $y$. With an orthonormal real basis $B_j$ of the traceless Hermitian space write

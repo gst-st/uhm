@@ -6,7 +6,7 @@ description: "Scope of cohesive modalities, SLD/Bures metric selection, and expl
 
 # Cohesive constructions and metric-selection scope
 
-:::warning Revision — 2026-10-03
+:::warning Structural assumptions
 Cohesion, differential cohesion, metric selection and phenomenal identification are separate inputs. Universal axiomatic equivalence T-190 is withdrawn [✗]. Neither terminal object nor classifier selects a seven-dimensional quantum register or unique dynamics.
 :::
 

@@ -9,7 +9,7 @@ slug: /consciousness/hierarchy/swallowtail-transitions
 
 A change of an operational label can occur along a smooth trajectory without a dynamical bifurcation. A bifurcation changes the local dynamics; a statistical phase transition needs a specified ensemble and limit. The [typed kernel](/docs/reference/mathematical-kernel) separates these notions. Phase-only Gap does not determine $\mathsf{Cap}_2$ or higher-order prediction certificates.
 
-:::warning Revision 2026-10-03
+:::warning Conditions for a transition
 The universal L0→L1 fold, L1→L2 cusp, L2→L3 swallowtail ([T-28](/docs/core/dynamics/gap-phase-diagram) **[✗]**), compulsory hysteresis and complete Gap-signature cascade ([T-28b](/docs/consciousness/hierarchy/gap-characterization#gap-инъекция) **[✗]**) are **withdrawn [✗]**. Three controls do not force an $A_4$ singularity. The conditional mathematical models below retain exact normal forms, discriminants and scaling calculations with their prerequisites.
 :::
 

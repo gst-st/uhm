@@ -71,9 +71,15 @@ A task result can inform a discussion of agency, welfare or moral status. Moving
 
 Compare an agent with and without a specified feedback signal at matched task access, compute budget and load. Before evaluation, record the model’s predictions for each condition and freeze the readout. A performance difference can support causal use of that signal. A model trained to emit the expected self-description may reproduce the words without using the monitored signal. Include that case as a control. Neither outcome tells whether speaking the words feels like anything.
 
+### How much observation suffices to act? {#return-test}
+
+[T] Give a controller a wheel with four positions and an unknown start. Before each tick it receives one bit. After $n$ ticks it must choose a single advance of zero to three positions ending at zero. With at most $e$ substituted bits, no missing ticks and no other cue, the [sharp minimum](/docs/core/foundations/common-history#return) is $4e+2$ readings for sensor $1100$ and $4e+3$ for $1000$. Both sensors have period four. For $e=0$, two readings suffice in the first case. In the second, $00$ leaves two starts requiring different commands.
+
+[Pr] Test all starts and allowed errors at the minimum and one reading below. The task harness alone retains the start, error locations and goal for scoring. Pass the ordered sensor replies and available actions through the normal interface. Let the shared policy choose the command. Score the actual final position. Perfect performance below the bound calls for checking the information path and trial coverage. Failure above it can expose a limitation of the tested policy. Neither result classifies experience. The [signal and prompt experiment](../empirical/overview#order-test) separately tests what the policy retained.
+
 ## Architecture comparisons require calibration {#сводная-таблица}
 
-Architecture names (MLP, Transformer, agent loop, AGI) do not determine $P,R,\Phi$ or a cognitive level. These quantities require a specified state encoder and diagnostics. In particular the canonical $R=1/(7P)$ lies in $[1/7,1]$; assigning $R\approx0$ from absence of an explicit self-model confuses it with other reflection diagnostics. Numerical self-modeling does not alone validate a phenomenal interpretation. The former architecture-to-L table is withdrawn as an uncalibrated assessment [✗].
+Architecture names (MLP, Transformer, agent loop, AGI) do not determine $P,R,\Phi$ or a cognitive level. These quantities require a specified state encoder and diagnostics. In particular the canonical $R=1/(7P)$ lies in $[1/7,1]$; assigning $R\approx0$ from absence of an explicit self-model confuses it with other reflection diagnostics. Numerical self-modeling does not alone validate a phenomenal interpretation.
 
 ## Open questions {#открытые-вопросы}
 

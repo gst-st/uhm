@@ -113,11 +113,11 @@ export const bridges: FrontierEntry[] = [
     highlight: {en: 'Try changing the order of two questions.', ru: 'Попробуйте поменять местами два вопроса.'},
   },
   {
-    id: 'control', symbol: '02', link: '/docs/applied/coherence-cybernetics/sensorimotor#obstructions',
+    id: 'control', symbol: '02', link: '/docs/core/foundations/common-history#return',
     stratum: {en: 'Coherence cybernetics', ru: 'Когерентная кибернетика'},
-    title: {en: 'When does a reading suffice for action?', ru: 'Когда показания достаточно для действия?'},
-    text: {en: 'One sensor reading can hide two situations that need opposite commands. Check every situation consistent with the reading before issuing a command.', ru: 'За одним показанием датчика могут скрываться две ситуации, требующие противоположных команд. Проверим, какое действие допустимо во всех совместимых ситуациях.'},
-    highlight: {en: 'A sharper sensor helps only if it separates the relevant cases.', ru: 'Точнее измерять полезно, если это разделяет нужные случаи.'},
+    title: {en: 'How long do you need to watch?', ru: 'Сколько нужно наблюдать?'},
+    text: {en: 'A wheel has four positions. You can see only a lamp. To stop at zero, two readings suffice if the lamp stays on for two ticks per turn. A single flash may take three readings.', ru: 'У колеса четыре положения. Видна только лампочка. Чтобы остановиться на нуле, хватит двух наблюдений, если свет горит два такта подряд за оборот. При одной вспышке может понадобиться три.'},
+    highlight: {en: 'Allow one wrong bit. The limits rise to six and seven.', ru: 'Допустим одну ошибку. Понадобится шесть и семь отсчётов.'},
   },
   {
     id: 'geometry', symbol: '03', link: '/docs/geometry/common-limit',
@@ -139,14 +139,14 @@ export const statusGroups = [
   {
     id: 'mathematics', badge: '[T]', title: {en: 'Proved', ru: 'Доказано'},
     items: [
-      {text: {en: 'A nontrivial internal symmetry, when present in the threshold family, is unique.', ru: 'В пороговом семействе возможна лишь одна нетождественная внутренняя симметрия.'}, link: '/docs/core/foundations/selective-symmetry#intrinsic'},
+      {text: {en: 'Every pair of requests can succeed while some triples fail on the same cycle.', ru: 'На одном цикле выполнимы все пары запросов, но лишь часть троек.'}, link: '/docs/core/foundations/common-history#experiment'},
       {text: {en: 'One bit can test transport with two allowed replies and an injective step.', ru: 'Для двух допустимых ответов и инъективного шага перенос проверяется по одному биту.'}, link: '/docs/core/foundations/selective-symmetry#test'},
     ],
   },
   {
     id: 'falsified', badge: '×', title: {en: 'Refuted by example', ru: 'Есть контрпример'},
     items: [
-      {text: {en: 'Self-tests alone certify every interaction.', ru: 'По самоприменению можно проверить все взаимодействия.'}, link: '/docs/core/foundations/selective-symmetry#family'},
+      {text: {en: 'Passing the numerical L2 tests guarantees memory of the input.', ru: 'Выполнение численных условий L2 гарантирует память о входе.'}, link: '/docs/consciousness/hierarchy/interiority-hierarchy#constant-encoder'},
       {text: {en: 'Keeping an organization intact guarantees a record of each act.', ru: 'При сохранении организации остаётся след каждого действия.'}, link: '/docs/core/foundations/retention#organization'},
     ],
   },
@@ -160,7 +160,7 @@ export const statusGroups = [
   {
     id: 'open', badge: '?', title: {en: 'Open', ru: 'Открытые вопросы'},
     items: [
-      {text: {en: 'What makes an available action occur?', ru: 'Почему доступное действие осуществляется?'}, link: '/docs/core/foundations/waiting'},
+      {text: {en: 'How does a source acquire a command that can change it?', ru: 'Как источник приобретает команду, способную его изменить?'}, link: '/docs/core/foundations/common-history#outcome'},
       {text: {en: 'Which physical sources keep producing new distinctions?', ru: 'Какие физические источники продолжают создавать новые различия?'}, link: '/docs/reference/falsifiability#inquiry-selection'},
     ],
   },

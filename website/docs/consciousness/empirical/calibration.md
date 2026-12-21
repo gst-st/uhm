@@ -61,7 +61,7 @@ Kleiner and Hoel separate the data a theory predicts from (*prediction data*: he
 - a reconstruction whose $\theta$ is fitted on report-labelled sessions tests nothing on those sessions — its agreement with the labels holds by construction;
 - after $\theta$ is frozen, the verdict depends on prediction data alone, and reports count as evidence only inside a declared domain $D_{\mathrm{nat}}$ (intact adult brains, natural sleep–wake states, standard anaesthetics).
 
-Every protocol below therefore follows the pre-registration SUB-1…SUB-6 of that section: $\theta$ frozen on wakefulness only; no viability penalty in confirmatory runs ($\lambda_2 = 0$ — with the default $\lambda_2 = 100$ the estimator returned $\hat P = 2/7$ for every sub-threshold state of the uniform family, so P8.2 could not be observed); phases from EEG, never from reaction times; verdicts registered before unblinding.
+Use SUB-1…SUB-6 as design constraints for a future registration. Estimate $\theta$ on wakefulness only, set $\lambda_2=0$ for confirmation, infer phases from EEG independently of reaction times and freeze predictions before unblinding. A penalty forcing $\hat P$ back to $2/7$ would conceal subthreshold outcomes in the uniform family.
 
 ## Protocols {#protocols}
 
@@ -99,7 +99,7 @@ Two distinct hypotheses on the [falsifiability page](/docs/reference/falsifiabil
 
 **Claim under test.** A proposed empirical bridge [H]/[I] maps rated valence to $\mathrm{sign}(dP/d\tau)$ and arousal to $\lvert dP/d\tau\rvert$ ([affective reports and purity change](/docs/consciousness/phenomenology/emotional-taxonomy#базовые-координаты); purity flux $\dot P = 2\operatorname{Tr}(\Gamma\dot\Gamma)$ is purely dynamical and requires an independent outcome to test any hedonic reading, cf. [T-147 [T]](/docs/proofs/consciousness/operational-closure#t-147), where two trace identities bound the Jacobian rank of a differentiable declared 30-feature readout by $\le 28$ without establishing an emotion taxonomy).
 
-**Protocol.** Within-subject time series: continuous valence and arousal ratings during an affect-inducing sequence, and $d\hat P/d\tau$ from $\pi_{\mathrm{bio}}$ with frozen $\theta$. **Pass:** sign agreement between rated valence and $d\hat P/d\tau$ above the rate obtained after circularly shifting the rating series (the null keeps both autocorrelations and breaks the alignment), pre-registered at $p < 0.01$. **Fail:** no agreement above the shifted null.
+**Proposed test.** Collect continuous valence and arousal ratings and estimate $d\hat P/d\tau$ independently with frozen $\theta$. Compare sign agreement for valence and the derivative with circular shifts within each participant. Specify zero handling, admissible shifts, the minimum excess agreement and the planned significance level ($0.01$ before multiplicity adjustment) in advance. This null requires exchangeability under the chosen shifts. An imprecise estimate cannot resolve a small effect.
 
 ### K6. Metacognition and the self-model — existing correspondence, sharpened [H] {#k6-metacognition}
 
@@ -129,7 +129,7 @@ Treat a correlation between an estimated $E$-coherence and a recovery rate as an
 
 ## Statistics {#statistics}
 
-- **Pre-registration.** Hypotheses, pass and fail thresholds, sample sizes, exclusion rules and the reference ensemble are registered before data are unblinded (SUB-4). A test that was not pre-registered counts as exploration, not as corroboration or refutation (the rule of the [in-silico suite](/docs/consciousness/subjects/ai-consciousness#agi-инженерные-тесты)).
+- **Preregistration.** Before unblinding, register hypotheses, decision bounds, sample sizes, exclusions and the reference ensemble (SUB-4). Publish deviations and label additional analyses exploratory. This plan also applies to the [engineering tests](/docs/consciousness/subjects/ai-consciousness#agi-инженерные-тесты).
 - **Power for correlations** (two-sided $\alpha = 0.05$, power 0.8, Fisher $z$): $r = 0.3$ needs $n = 85$; $r = 0.5$ needs $n = 29$; $r = 0.6$ needs $n = 20$.
 - **Power for concordance.** With chance agreement 0.5 and a true $\kappa = 0.8$, the half-width of the 95 % interval for $\kappa$ is about 0.20 at 35 sessions, 0.17 at 50 and 0.12 at 100. Separating the corroboration threshold 0.8 from the falsification threshold 0.4 needs about 35 sessions or more.
 - **Dependent pairs.** A dissimilarity matrix over $m$ stimuli has $m(m-1)/2$ entries (4278 for 93 colours), but they are not independent: significance comes from permutation of stimulus labels (Mantel-type tests), not from the pair count.

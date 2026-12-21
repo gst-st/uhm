@@ -7,7 +7,7 @@ description: "Conditional octonionic symmetry rigidity, finite-time flow injecti
 
 # Representation Rigidity and Operational Identifiability
 
-:::info Revised 2026-10-03
+:::info Scope of uniqueness
 A symmetry theorem classifies transformations that preserve a **specified** structure. It does not establish that two empirical encoders are related by such a transformation. The former unconditional representation-uniqueness theorem (registry rows 42a and T-123), including its Stone–von Neumann analogy, is withdrawn [✗]. This page replaces it with precise conditional rigidity and identification results.
 :::
 
