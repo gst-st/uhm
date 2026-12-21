@@ -1,0 +1,19 @@
+// Strict lead at the load, after release, and after writing back.
+// The two phase laws are hypotheses here. Lean derives them from contact.
+public theorem priority_turn(
+    X:Type,Y:Type,I:Type,L:fn(X,I)->Type,H:fn(Y,I)->Type,
+    fire:fn(X)->Y,finish:fn(X,Y)->X,w:fn(I)->I,
+    release:fn<a:meta X,b:meta I>(L(a,b))->H(fire(a),b),
+    feed:fn<a:meta X,y:meta Y,b:meta I>(L(a,b),H(y,b))->L(finish(a,y),w(b)),
+    x:X,i:I,lead:L(x,i)):L(finish(x,fire(x)),w(i))
+proof = feed(x,fire(x),i,lead,release(x,i,lead));
+
+// On two histories at the same offered state, a blind decoder
+// would have to output the two incompatible responses.
+public theorem priority_blind(
+    X:Type,Y:Type,Z:Type,E:fn(Z,Z)->Type,V:Type,
+    read:fn(X)->Z,blind:fn(Y)->Z,
+    join:fn<a:meta Z,b:meta Z,c:meta Z>(E(a,c),E(b,c))->E(a,b),
+    x:X,y:X,m:Y,left:E(read(x),blind(m)),right:E(read(y),blind(m)),
+    separated:fn(E(read(x),read(y)))->V):V
+proof = separated(join(read(x),read(y),blind(m),left,right));

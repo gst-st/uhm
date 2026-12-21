@@ -146,7 +146,13 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaNeedOrder', 'ActicaNeedEpisode', 'ActicaNeedAccess', 'ActicaNeedOrbit',
            'ActicaNeedRace', 'ActicaValueStep', 'ActicaValueTrace',
            'ActicaValueCalibration', 'ActicaValueBody', 'ActicaValueBlind',
-           'ActicaValueReplay', 'ActicaValueSign')
+           'ActicaValueReplay', 'ActicaValueSign',
+           'ActicaPriorityClosure', 'ActicaPriorityTransfer',
+           'ActicaPriorityPair', 'ActicaPriorityChoice',
+           'ActicaPriorityCycle', 'ActicaPriorityTest',
+           'ActicaPriorityWindow', 'ActicaPriorityFeedback',
+           'ActicaPriorityLimit', 'ActicaPriorityIntervention',
+           'ActicaPriorityCapacity')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -163,7 +169,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
                         'test_first_bit.py', 'test_trace_constraint.py',
                         'test_acquired_observation.py', 'test_carrier_need.py',
-                        'test_need_origin.py', 'test_internal_value.py'):
+                        'test_need_origin.py', 'test_internal_value.py', 'test_priority.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -744,5 +750,36 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.InternalValue.index',
                        'UHM.InternalValue.emit',
                        'UHM.InternalValue.More',
-                       'UHM.InternalValue.external'))
+                       'UHM.InternalValue.external',
+                       'UHM.Priority.fire',
+                       'UHM.Priority.quiet',
+                       'UHM.Priority.Writes',
+                       'UHM.Priority.fuel',
+                       'UHM.Priority.scope',
+                       'UHM.Priority.beats',
+                       'UHM.Priority.first',
+                       'UHM.Priority.peak',
+                       'UHM.Priority.levels',
+                       'UHM.Priority.routes',
+                       'UHM.Priority.returned',
+                       'UHM.Priority.settle',
+                       'UHM.Priority.probe',
+                       'UHM.Priority.pick',
+                       'UHM.Priority.outcome',
+                       'UHM.Priority.Frame',
+                       'UHM.Priority.choice',
+                       'UHM.Priority.turn',
+                       'UHM.Priority.prepared',
+                       'UHM.Priority.seed',
+                       'UHM.Priority.neutral',
+                       'UHM.Priority.transpose',
+                       'UHM.Priority.windowStep',
+                       'UHM.Priority.windowRun',
+                       'UHM.Priority.orient',
+                       'UHM.Priority.residue',
+                       'UHM.Priority.readback',
+                       'UHM.Priority.coupledTurn',
+                       'UHM.Priority.crest',
+                       'UHM.Priority.locked',
+                       'UHM.Priority.answer'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

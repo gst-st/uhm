@@ -325,6 +325,28 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def priority_turn():
+        l, h, fire, finish, w = map(op, ('L', 'H', 'fire', 'finish', 'w'))
+        release = quantify([('a', 'X'), ('b', 'I')], arity(l('a', 'b'), h(fire('a'), 'b')))
+        feed = quantify([('a', 'X'), ('y', 'Y'), ('b', 'I')],
+                        arity(l('a', 'b'), h('y', 'b'), l(finish('a', 'y'), w('b'))))
+        return telescope([
+            ('X', universe), ('Y', universe), ('I', universe),
+            ('L', arity('X', 'I', universe)), ('H', arity('Y', 'I', universe)),
+            ('fire', arity('X', 'Y')), ('finish', arity('X', 'Y', 'X')),
+            ('w', arity('I', 'I')), ('release', release), ('feed', feed),
+            ('x', 'X'), ('i', 'I'), ('lead', l('x', 'i'))], l(finish('x', fire('x')), w('i')))
+
+    def priority_blind():
+        e, read, blind = map(op, ('E', 'read', 'blind'))
+        join = quantify([(k, 'Z') for k in 'abc'], arity(e('a', 'c'), e('b', 'c'), e('a', 'b')))
+        return telescope([
+            ('X', universe), ('Y', universe), ('Z', universe), ('E', arity('Z', 'Z', universe)),
+            ('V', universe), ('read', arity('X', 'Z')), ('blind', arity('Y', 'Z')),
+            ('join', join), *xs('xy'), ('m', 'Y'),
+            ('left', e(read('x'), blind('m'))), ('right', e(read('y'), blind('m'))),
+            ('separated', arity(e(read('x'), read('y')), 'V'))], 'V')
+
     def value_memory():
         save, pick, e, s = map(op, ('save', 'pick', 'E', 'S'))
         respects = quantify([('a', 'Y'), ('b', 'Y'), ('w', 'X')],
@@ -484,7 +506,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'value_memory': value_memory, 'value_repeat': value_repeat,
+    return {'priority_turn': priority_turn, 'priority_blind': priority_blind,
+            'value_memory': value_memory, 'value_repeat': value_repeat,
             'origin_cross': origin_cross, 'origin_order': origin_order,
             'need_return': need_return, 'need_separation': need_separation,
             'contact_confined': contact_confined, 'contact_exclusion': contact_exclusion,
@@ -506,6 +529,14 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('Priority.vr', 'pi-id', 'priority_turn', None,
+         'lead:L(x,i)', 'lead:L(x,w(i))'),
+        ('Priority.vr', 'pi-id', 'priority_blind', None,
+         'right:E(read(y),blind(m))', 'right:E(read(x),blind(m))'),
+        ('PriorityControls.vr', 'finite', 'priority_image', 32,
+         'i&&l)||(!i&&r', 'i&&r)||(!i&&l'),
+        ('PriorityControls.vr', 'finite', 'priority_three', 64,
+         '(ab&&bc)', '(ab||bc)'),
         ('InternalValue.vr', 'pi-id', 'value_memory', None,
          'merged:E(save(x),save(y))', 'merged:E(save(y),save(x))'),
         ('InternalValue.vr', 'pi-id', 'value_repeat', None,

@@ -38,6 +38,8 @@ One can still test a specific relation to experience. If a person judges the nee
 
 [Change the success symbol](/docs/core/foundations/internal-value#sample) before a contact, then in a separate trial change it only after the source has registered a sample. The difference tests how that sample controls the next action. The sign of the effect on joint activity can differ from its sign for one partner. Neither measurement establishes pleasure or distress.
 
+[Transfer the two traces](/docs/core/foundations/priority-revision#test) to identically prepared pairs. A reversal that travels with those traces identifies an internal cause of the preference. Test the subject’s report separately. Neither a report of importance nor a change of feeling follows from the order of actions alone.
+
 ## Can the question write the answer? {#writing}
 
 Suppose two questions compete for one free place in memory. Either answer can be retained on a fresh trial. Ask both and the first answer occupies the place. A later reader may identify **which question came first** even if nothing about the episode survived. To test retention, vary the original episode independently of question order. To test the effect of asking, keep the episode fixed and reverse the order. [An experiment with both controls](./empirical/overview#order-test)

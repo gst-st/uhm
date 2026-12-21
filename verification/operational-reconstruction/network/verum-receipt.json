@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "7be0d617d85835552680d64abd8803a8df8afad07cf925da67eda38dafa48bc3",
+  "work_contracts_sha256": "3d84c25658f4b36279d6171c3bafc4b52452fb420925ea3648d957c56cd57514",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4492,6 +4492,42 @@
       "source_sha256": "c4d2a92c349f6a6eda3ce135cd82f6dbac9d4c72b3c806e74760aafb8db56d5a",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "dcafb7aec4c28241dde3133a13b19d45a2dbb05802aaf2cdf6de1f45fa351dc0",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "priority_turn",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "30b924de9cdc475e760134cf48483595d3b5ff3ddd4c1b0fc03ed66938b0da69",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "d074ae053dcf342ee71d499df43064f6e5d2f6af8ce1a8e0c8cbce69ece1fa91",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "priority_blind",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "30b924de9cdc475e760134cf48483595d3b5ff3ddd4c1b0fc03ed66938b0da69",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "99b06f90f18e39ca38add6d23e0a7982fdbc94379bacfd950844da49215e975a",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "priority_image",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "6769df9ac1d8ed4ce7fa0a4949592c7becc911c8949b73e55ac7f8d7c2a4d33f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "022909949a29e13ca29fa9f17d47de7460700170dd4cc6e58bdabd35b51525f2",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "priority_three",
+      "profile": "finite",
+      "cases": 64,
+      "source_sha256": "6769df9ac1d8ed4ce7fa0a4949592c7becc911c8949b73e55ac7f8d7c2a4d33f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "eada2c200244eb497ee8b4657bd1576d2c493d4cbdc7268ce663fda1a9f3eb4c",
       "mutation_rejected": "type_mismatch"
     },
     {

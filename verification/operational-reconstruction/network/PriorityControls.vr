@@ -1,0 +1,24 @@
+// All single-destination wirings (l,r), both leading sides (i)
+// and optional contact of the two routes with the leading level (p,q).
+fn priority_image(l:Bool,r:Bool,i:Bool,p:Bool,q:Bool)->Bool
+    ensures result
+{
+    let a = (p&&i&&l)||(q&&!i&&r);
+    let b = (p&&i&&!l)||(q&&!i&&!r);
+    let active = (p&&i)||(q&&!i);
+    let toLeft = (i&&l)||(!i&&r);
+    ((a!=b)==active)&&(a==(active&&toLeft))
+}
+
+// For three positions, test commutation on every argument for
+// each of the two adjacent transpositions, on every endomap. Code 10 and 11 denote the same third position.
+fn priority_three(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let fixA = !a&&!b;
+    let fixB = !c&&d;
+    let fixC = e;
+    let ab = (a==c)&&(a||(b!=d))&&e;
+    let bc = (!a&&!b)&&((c&&!e&&f)||(!c&&d&&e)||(!c&&!d&&!e&&!f));
+    (ab&&bc)==(fixA&&fixB&&fixC)
+}

@@ -22,6 +22,8 @@ Can the partners [organize themselves and distinguish how much recovery remains]
 
 What gives a signal [a positive or negative value](/docs/core/foundations/internal-value#outside)? A switch that keeps two partners working together can limit what one of them can do outside the pair.
 
+What if the two partners cannot both reach the next target? [Change a trace of the losing option](/docs/core/foundations/priority-revision#test). The same first action can lead to repetition, a tie or reversal.
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |

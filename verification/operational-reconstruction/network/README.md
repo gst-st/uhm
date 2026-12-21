@@ -294,6 +294,53 @@ implications](CarrierNeed.vr) and [finite tables](CarrierNeedControls.vr)
 with altered obligations under the statement bindings in
 [work_contracts.py](work_contracts.py).
 
+## Priority under conflicting opportunities
+
+[Choice](../ActicaPriorityChoice.lean) uses two simultaneous contacts.
+Only the trace that stays put while moving the other releases its action.
+The two outcomes give different carriers exclusive access to the same new
+target. A reverse port lets the lagging carrier catch up from either side.
+This extends the available contacts of the one-way pair.
+
+With outputs held, [the write relation](../ActicaPriorityClosure.lean)
+bounds the number of productive contacts and constructs a completion
+of any prefix. [The top set](../ActicaPriorityTransfer.lean) is transported
+by the routes when the old traces do not exceed the signal ceiling.
+[Two ports](../ActicaPriorityPair.lean) give the executable closure.
+[Iteration](../ActicaPriorityCycle.lean) and [paired trials](../ActicaPriorityTest.lean)
+separate a replay based on the current pair level from dependence on the
+initial contact. A single deterministic destination equivariant under all
+transpositions must be the identity when a third name is always available.
+
+With [a crossed write before each recovery step](../ActicaPriorityWindow.lean)
+the recovery time itself sets the number of writes. [The exact map](../ActicaPriorityFeedback.lean)
+gives a tie, a reversal or a smaller positive lead. For unequal traces at
+most one above the common pair level, the [initial gap](../ActicaPriorityLimit.lean)
+is a sharp upper bound on the number of recoveries until a tie or permanent
+alternation. [A matched intervention](../ActicaPriorityIntervention.lean)
+changes just the weaker trace while preserving the entire carrier path.
+The Actica and Autogeny embeddings operate on cycles with a constant
+organizational label. Contact order and wiring are explicit assumptions.
+
+[Exact predictive memory](../ActicaPriorityCapacity.lean) follows in a
+controlled family. At fixed pair level m and full retention take the
+first trace equal to m and vary the second trace y from zero through m.
+At probe n the answer is A exactly when n < m−y, followed by ties forever.
+Any two preparations differ at the earlier tie. A deterministic decoder
+given the probe number and no further history-specific signal therefore
+requires m+1 distinguishable initial codes. Storing the initial gap
+suffices. This counts codes for the whole future sequence at fixed m,
+not bits, carrier storage or a general bound on cognition.
+
+Run `python3 -B -m unittest test_priority` here. The action audit with
+`--origins-sweep` also checks 324 write closures and 260 timed returns
+from the [independent simulator](test_priority.py) in Lean. Use
+`--replay-kernels` to check proof exports. Verum checks the
+[composition and decoder implications](Priority.vr) and [finite routing
+and symmetry controls](PriorityControls.vr) against [bound statements
+and negative mutations](work_contracts.py). The unbounded timing and
+convergence arguments are checked in Lean.
+
 ## Internal significance and the sign of a switch
 
 [The two-step test](../ActicaValueStep.lean) quantifies over all

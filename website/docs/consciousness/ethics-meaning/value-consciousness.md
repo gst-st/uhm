@@ -114,6 +114,8 @@ $$
 
 Which opportunities should be protected? In the [two-carrier experiment](/docs/core/foundations/internal-value#outside), one intervention permits unlimited joint activity and removes an exactly specified set of targets from the partner’s immediate reach. Both effects follow from the same law. Giving priority to the pair, the partner or a negotiated constraint requires a further commitment.
 
+In the [experiment with conflicting opportunities](/docs/core/foundations/priority-revision#scope) the weaker option can take priority because a longer recovery gives its trace more time to grow. To infer a change in the standard of evaluation, one must also match the traces and vary the conflict. A claim about what ought to matter requires its own justification.
+
 Let $b_{ik}(x,u)$ be a declared benefit rate and $b^{\mathrm{term}}_{ik}(x)$ a terminal criterion. Define
 
 $$
