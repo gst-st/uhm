@@ -275,7 +275,35 @@ def install(app, arity, quantify, telescope, universe):
             ('c', e(left(right('x')), left(right('y')))),
             ('d', e(right(right('x')), right(right('y'))))], e('x', 'y'))
 
-    return {'continuation_step': continuation_step, 'return_pull': return_pull,
+    def seed_pin():
+        e, left, right = map(op, ('E', 'l', 'r'))
+        chain = quantify(xs('ijk'), arity(e(i, j), e(j, k), e(i, k)))
+        rev = quantify(xs('ij'), arity(e(i, j), e(j, i)))
+
+        def lift(f):
+            return quantify(xs('ij'), arity(e(i, j), e(f(i), f(j))))
+
+        x, y, s, t = 'xyst'
+        return telescope([
+            ('X', universe), ('E', rel), ('l', arity('X', 'X')), ('r', arity('X', 'X')),
+            *xs('st'), ('chain', chain), ('rev', rev), ('left', lift(left)), ('right', lift(right)),
+            *xs('xy'), ('pin', arity(e(x, left(x)), e(s, right(x)))),
+            ('hit', e(x, y)), ('last', e(y, left(y))), ('back', e(t, right(y)))], e(s, t))
+
+    def blank_required():
+        e, f = op('E'), op('f')
+        chain = quantify(xs('ijk'), arity(e(i, j), e(j, k), e(i, k)))
+        rev = quantify(xs('ij'), arity(e(i, j), e(j, i)))
+        lift = quantify(xs('ij'), arity(e(i, j), e(f(i), f(j))))
+        x, y, z = 'xyz'
+        return telescope([
+            ('X', universe), ('E', rel), ('f', arity('X', 'X')),
+            ('chain', chain), ('rev', rev), ('applyF', lift), *xs('xyz'),
+            ('a', e(x, f(f(x)))), ('b', e(y, f(f(y)))), ('u', e(f(x), z)),
+            ('v', e(f(y), z))], e(x, y))
+
+    return {'seed_pin': seed_pin, 'blank_required': blank_required,
+            'continuation_step': continuation_step, 'return_pull': return_pull,
             'display_history': display_history, 'split_obstruction': split_obstruction,
             'entropy_flow': entropy_flow, 'cycle_observation': cycle_observation,
             'ancestry_chain': ancestry_chain, 'missing_input': missing_input,
@@ -287,6 +315,11 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('CarrierChoice.vr', 'pi-id', 'seed_pin', None, 'last:E(y,l(y))', 'last:E(y,y)'),
+        ('CarrierChoice.vr', 'pi-id', 'blank_required', None, 'v:E(f(y),z)', 'v:E(f(x),z)'),
+        ('CarrierChoiceControls.vr', 'finite', 'socket_exchange', 16, 'let z = if s { a }', 'let z = if s { b }'),
+        ('CarrierChoiceControls.vr', 'finite', 'split_returns', 64, 'let rx = x;', 'let rx = y;'),
+        ('CarrierChoiceControls.vr', 'finite', 'boundary_carry', 16, 'let z = c!=(a&&b);', 'let z = c!=(a||b);'),
         ('ReturnMemory.vr', 'pi-id', 'continuation_step', None, 'same:E(obsFn(x),obsFn(y))',
          'same:E(obsFn(x),obsFn(x))'),
         ('ReturnMemory.vr', 'pi-id', 'return_pull', None, 'c:E(l(r(x)),l(r(y)))', 'c:E(l(r(x)),l(l(y)))'),

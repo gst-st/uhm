@@ -107,7 +107,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaDepthKernel', 'ActicaReturnQueue', 'ActicaReachableMemory',
            'ActicaReturnOrbit', 'ActicaReturnPairs', 'ActicaReturnCriterion',
            'ActicaReturnTest', 'ActicaReturnWindow', 'ActicaReturnBinary',
-           'ActicaReturnBridge', 'ActicaReturnEvidence', 'ActicaReturnStock')
+           'ActicaReturnBridge', 'ActicaReturnEvidence', 'ActicaReturnStock',
+           'ActicaReturnSelection', 'ActicaReturnReseed', 'ActicaCarrierContact',
+           'ActicaPathAddress', 'ActicaReturnLocal', 'ActicaCarrierBank',
+           'ActicaCarrierSupply', 'ActicaCarrierWindow', 'ActicaCarrierLaw')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -120,8 +123,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
-        subprocess.run([*launch, 'python3', '-B', str(network / 'test_return_memory.py'), '--check-lean'],
-                       cwd=args.kernel.resolve(), check=True)
+        for control in ('test_return_memory.py', 'test_carrier_choice.py'):
+            subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
+                           cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
                       'EchoSweep.lean', 'ActicaSweep.lean', 'ContextSweep.lean', 'ResolutionSweep.lean',
                       'InquirySweep.lean', 'AutonomySweep.lean', 'AssemblySweep.lean', 'InitiationSweep.lean',
@@ -429,4 +433,18 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ReturnStock.Legal', 'UHM.ReturnStock.load',
                        'UHM.ReturnStock.supply', 'UHM.ReturnStock.ledger',
                        'UHM.ReturnStock.inventory'))
+        public.update(('UHM.ReturnSelection.Rest', 'UHM.ReturnSelection.Meeting',
+                       'UHM.CarrierContact.Cell', 'UHM.CarrierContact.idle',
+                       'UHM.CarrierContact.digit', 'UHM.CarrierContact.charge',
+                       'UHM.CarrierContact.Valid', 'UHM.CarrierContact.load',
+                       'UHM.CarrierContact.flip', 'UHM.CarrierContact.recruit',
+                       'UHM.CarrierContact.contact', 'UHM.CarrierContact.CanRecruit',
+                       'UHM.PathAddress.code', 'UHM.PathAddress.next',
+                       'UHM.PathAddress.readout', 'UHM.ReturnLocal.first',
+                       'UHM.ReturnLocal.second', 'UHM.ReturnLocal.sockets',
+                       'UHM.CarrierBank.advance', 'UHM.CarrierBank.pack',
+                       'UHM.CarrierBank.word', 'UHM.CarrierBank.run',
+                       'UHM.CarrierBank.read', 'UHM.CarrierSupply.connect',
+                       'UHM.CarrierSupply.demand', 'UHM.CarrierSupply.stock',
+                       'UHM.CarrierSupply.trace'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

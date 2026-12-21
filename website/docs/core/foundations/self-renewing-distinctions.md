@@ -94,7 +94,7 @@ The test works because a shift shorter than a block can cross at most one bounda
 
 Otherwise only finitely many queues fit under the bound. One must repeat, and so must its future. This proves that positive net expansion is necessary somewhere. It need not occur at every step. An arbitrarily large stock alone is insufficient, as the three-symbol cycle shows.
 
-The feedback supplies the next signal internally. The model assumes that waiting entries can be stored. A hard capacity limit with a stop on overflow ends the process. Two return paths are a choice of organization, and the same Actica and Autogeny conditions admit both the repeating and the growing case. A law that physically provides storage or selects the growing branch remains to be derived. No increase in thermodynamic entropy or creation of random bits follows from this memory bound.
+Feedback supplies the next signal internally. The model assumes that waiting entries can be stored. A hard capacity limit with a stop on overflow ends the process. The same Actica and Autogeny conditions admit both repetition and growth. For actions on separate components we can [derive the branch and the exact demand for storage](./carrier-choice#local). No increase in thermodynamic entropy or creation of random bits follows from this memory bound.
 
 ## Independent checks and scope {#checks}
 

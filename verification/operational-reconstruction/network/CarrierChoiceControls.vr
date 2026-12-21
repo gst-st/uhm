@@ -1,0 +1,46 @@
+// Controlled transposition on all eight occupations at either control.
+// Check involution and the three nonzero thresholds of the charge.
+fn socket_exchange(a:Bool,b:Bool,c:Bool,s:Bool)->Bool
+    ensures result
+{
+    let x = if s { c } else { b };
+    let y = if s { b } else { a };
+    let z = if s { a } else { c };
+    let u = if s { z } else { y };
+    let v = if s { y } else { x };
+    let w = if s { x } else { z };
+    let two = (a&&b) || (a&&c) || (b&&c);
+    let pair = (x&&y) || (x&&z) || (y&&z);
+    (u==a) && (v==b) && (w==c) && ((x||y||z)==(a||b||c))
+        && (two==pair) && ((x&&y&&z)==(a&&b&&c))
+}
+
+// If both maps act on disjoint bits, the mixed square closes, even
+// for constant maps. The two untouched bits recover the parent.
+fn split_returns(a:Bool,b:Bool,c:Bool,d:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let lx = if x { b } else { a };
+    let ly = y;
+    let rx = x;
+    let ry = if y { d } else { c };
+    let lrx = if rx { b } else { a };
+    let rly = if ly { d } else { c };
+    (lx==lrx) && (rly==ry) && (x==rx) && (y==ly)
+}
+
+// Three occupied digits, followed by a free boundary if available.
+// Check the increment by subtracting one with independent borrows.
+fn boundary_carry(a:Bool,b:Bool,c:Bool,room:Bool)->Bool
+    ensures result
+{
+    let x = !a;
+    let y = b!=a;
+    let z = c!=(a&&b);
+    let need = a&&b&&c;
+    let stop = need && !room;
+    let expand = need && room;
+    let full = !x && !y && !z;
+    (!x==a) && ((y!=(!x))==b) && ((z!=(!x && !y))==c)
+        && (stop==(full && !room)) && (expand==(full && room))
+}

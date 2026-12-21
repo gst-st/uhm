@@ -1,0 +1,27 @@
+// A fixed left child determines the only possible periodic seed.
+// Here pin is the consequence of the first orbit's period pullback.
+// A second circuit supplies the last child y and its return t.
+public theorem seed_pin(
+    X:Type,E:fn(X,X)->Type,l:fn(X)->X,r:fn(X)->X,s:X,t:X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    rev:fn<i:meta X,j:meta X>(E(i,j))->E(j,i),
+    left:fn<i:meta X,j:meta X>(E(i,j))->E(l(i),l(j)),
+    right:fn<i:meta X,j:meta X>(E(i,j))->E(r(i),r(j)),
+    x:X,y:X,pin:fn(E(x,l(x)))->E(s,r(x)),
+    hit:E(x,y),last:E(y,l(y)),back:E(t,r(y))):
+    E(s,t)
+proof = chain(s,r(x),t,
+    pin(chain(x,y,l(x),hit,chain(y,l(y),l(x),last,rev(l(x),l(y),left(x,y,hit))))),
+    chain(r(x),r(y),t,right(x,y,hit),rev(t,r(y),back)));
+
+// Any local involution preserving a distinction cannot replace an
+// arbitrary unknown symbol with the same target as the prepared blank.
+public theorem blank_required(
+    X:Type,E:fn(X,X)->Type,f:fn(X)->X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    rev:fn<i:meta X,j:meta X>(E(i,j))->E(j,i),
+    applyF:fn<i:meta X,j:meta X>(E(i,j))->E(f(i),f(j)),
+    x:X,y:X,z:X,a:E(x,f(f(x))),b:E(y,f(f(y))),u:E(f(x),z),v:E(f(y),z)):
+    E(x,y)
+proof = chain(x,f(f(x)),y,a,chain(f(f(x)),f(f(y)),y,
+    applyF(f(x),f(y),chain(f(x),z,f(y),u,rev(f(y),z,v))),rev(y,f(f(y)),b)));
