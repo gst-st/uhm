@@ -325,6 +325,26 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def value_memory():
+        save, pick, e, s = map(op, ('save', 'pick', 'E', 'S'))
+        respects = quantify([('a', 'Y'), ('b', 'Y'), ('w', 'X')],
+                            arity(e('a', 'b'), s(pick('a', 'w'), pick('b', 'w'))))
+        return telescope([
+            ('X', universe), ('Y', universe), ('Z', universe), ('save', arity('X', 'Y')),
+            ('pick', arity('Y', 'X', 'Z')), ('E', arity('Y', 'Y', universe)),
+            ('S', arity('Z', 'Z', universe)), ('Void', universe), ('respects', respects),
+            *xs('xy'), ('merged', e(save('x'), save('y'))),
+            ('opposite', arity(s(pick(save('x'), 'y'), pick(save('y'), 'y')), 'Void'))], 'Void')
+
+    def value_repeat():
+        e, f, g = map(op, ('E', 'F', 'G'))
+        advance = quantify(xs('ab'), arity(e('a', 'b'), e(f('a'), f('b'))))
+        later = quantify(xs('ab'), arity(e('a', 'b'), e(g('a'), g('b'))))
+        return telescope([
+            ('X', universe), ('E', rel), ('F', arity('X', 'X')), ('G', arity('X', 'X')),
+            ('Void', universe), ('advance', advance), ('later', later), *xs('ij'),
+            ('collision', e(i, j)), ('apart', arity(e(g(f(i)), g(f(j))), 'Void'))], 'Void')
+
     def origin_cross():
         f, l, p, s = map(op, ('F', 'L', 'P', 'S'))
         lower = quantify(xs('abc'), arity(f('a', 'c'), l('b', 'c'), f('a', 'b')))
@@ -464,7 +484,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'origin_cross': origin_cross, 'origin_order': origin_order,
+    return {'value_memory': value_memory, 'value_repeat': value_repeat,
+            'origin_cross': origin_cross, 'origin_order': origin_order,
             'need_return': need_return, 'need_separation': need_separation,
             'contact_confined': contact_confined, 'contact_exclusion': contact_exclusion,
             'trace_incompatibility': trace_incompatibility, 'trace_common_phase': trace_common_phase,
@@ -485,6 +506,14 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('InternalValue.vr', 'pi-id', 'value_memory', None,
+         'merged:E(save(x),save(y))', 'merged:E(save(y),save(x))'),
+        ('InternalValue.vr', 'pi-id', 'value_repeat', None,
+         'collision:E(i,j)', 'collision:E(j,i)'),
+        ('InternalValueControls.vr', 'finite', 'value_future', 32,
+         '(release||retry)', '(release&&retry)'),
+        ('InternalValueControls.vr', 'finite', 'value_decoder', 32,
+         'd&&(!loss||!c)', 'd&&(!loss||c)'),
         ('NeedOrigin.vr', 'pi-id', 'origin_cross', None, 'near:L(j,S(j))', 'near:L(j,S(i))'),
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),

@@ -69,6 +69,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/acquired-observation',
         'core/foundations/need-for-development',
         'core/foundations/origin-of-need',
+        'core/foundations/internal-value',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

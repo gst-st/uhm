@@ -20,6 +20,8 @@ If that action spends the conditions that made it possible, [what must the sourc
 
 Can the partners [organize themselves and distinguish how much recovery remains](/docs/core/foundations/origin-of-need#meeting)? A separate test compares that physical distinction with a felt need.
 
+What gives a signal [a positive or negative value](/docs/core/foundations/internal-value#outside)? A switch that keeps two partners working together can limit what one of them can do outside the pair.
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |

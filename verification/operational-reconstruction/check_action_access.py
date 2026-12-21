@@ -144,7 +144,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRecontactBridge', 'ActicaCarrierGap',
            'ActicaContactCuts', 'ActicaMeetingLaw', 'ActicaContactFactor',
            'ActicaNeedOrder', 'ActicaNeedEpisode', 'ActicaNeedAccess', 'ActicaNeedOrbit',
-           'ActicaNeedRace')
+           'ActicaNeedRace', 'ActicaValueStep', 'ActicaValueTrace',
+           'ActicaValueCalibration', 'ActicaValueBody', 'ActicaValueBlind',
+           'ActicaValueReplay', 'ActicaValueSign')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -161,7 +163,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
                         'test_first_bit.py', 'test_trace_constraint.py',
                         'test_acquired_observation.py', 'test_carrier_need.py',
-                        'test_need_origin.py'):
+                        'test_need_origin.py', 'test_internal_value.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -717,5 +719,30 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.NeedOrder.stretch',
                        'UHM.NeedOrder.reset',
                        'UHM.NeedOrder.visit',
-                       'UHM.NeedOrder.race'))
+                       'UHM.NeedOrder.race',
+                       'UHM.InternalValue.drive',
+                       'UHM.InternalValue.wired',
+                       'UHM.InternalValue.Future',
+                       'UHM.InternalValue.Normal',
+                       'UHM.InternalValue.Policy',
+                       'UHM.InternalValue.run',
+                       'UHM.InternalValue.offset',
+                       'UHM.InternalValue.Row',
+                       'UHM.InternalValue.Productive',
+                       'UHM.InternalValue.separates',
+                       'UHM.InternalValue.policy',
+                       'UHM.InternalValue.Robust',
+                       'UHM.InternalValue.body',
+                       'UHM.InternalValue.Stored',
+                       'UHM.InternalValue.Moving',
+                       'UHM.InternalValue.erased',
+                       'UHM.InternalValue.tri',
+                       'UHM.InternalValue.Pattern',
+                       'UHM.InternalValue.BlindTrial',
+                       'UHM.InternalValue.stream',
+                       'UHM.InternalValue.wrap',
+                       'UHM.InternalValue.index',
+                       'UHM.InternalValue.emit',
+                       'UHM.InternalValue.More',
+                       'UHM.InternalValue.external'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

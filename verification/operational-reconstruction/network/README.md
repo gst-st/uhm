@@ -294,6 +294,44 @@ implications](CarrierNeed.vr) and [finite tables](CarrierNeedControls.vr)
 with altered obligations under the statement bindings in
 [work_contracts.py](work_contracts.py).
 
+## Internal significance and the sign of a switch
+
+[The two-step test](../ActicaValueStep.lean) quantifies over all
+subsequent settings. A refusal holds the mode. Later control is allowed
+only after a successful unilateral advance. With retention bounded by
+the old level, two possible changes are equivalent to arbitrary future
+lengths. One is insufficient. [Strict inclusion](../ActicaValueSign.lean)
+orders the attainable lengths. At equality the same intervention has
+the opposite sign for the peer's immediate range of external targets.
+
+[The trace criterion](../ActicaValueTrace.lean) also derives the
+retention bound for uninterrupted operation. After each advance the
+mode is forced on exactly the visited rows. [Calibration](../ActicaValueCalibration.lean)
+allows an unknown code per cycle. Under one or more losses, reliability
+for every code forces equality decoding and injective storage of the
+reference. [The physical implementation](../ActicaValueBody.lean)
+writes the actual reply at engagement. Only its stored trace and the
+next return signal enter the decoder. Realization in Actica and Autogeny
+holds for failing controllers too. No phenomenal or moral order is
+imported into the continuation test.
+
+With complete erasure a blind autonomous generator that advances once
+per query must visit [at least](../ActicaValueBlind.lean) 1 + N(N+1)/2
+states for cycles 0 through N with two further changes checked. The
+[matching finite generator](../ActicaValueReplay.lean) reuses the
+preceding block. This bound charges states of the generator, excluding
+the two carriers. It assumes no other inputs or external clock.
+
+Run `python3 -B -m unittest test_internal_value` here. The [independent
+checks](test_internal_value.py) explore both successor modes, compare
+autonomous generators, and vary the coding, register seed and decoder.
+The action audit with `--origins-sweep` cross-checks the physical updates
+in Lean. Use `--replay-kernels` for the exported theorem closures.
+Verum covers [two general transport arguments](InternalValue.vr)
+and [finite response and decoder tables](InternalValueControls.vr).
+[Statement bindings and mutations](work_contracts.py) accompany each
+declaration. The unbounded dynamical results are Lean proofs.
+
 ## From contact order to a comparison of needs
 
 [One-way contacts](../ActicaContactCuts.lean) are counted only on

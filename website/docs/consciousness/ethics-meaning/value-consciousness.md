@@ -112,6 +112,8 @@ $$
 
 ## 3. Value, development and choice {#определение-ценности}
 
+Which opportunities should be protected? In the [two-carrier experiment](/docs/core/foundations/internal-value#outside), one intervention permits unlimited joint activity and removes an exactly specified set of targets from the partner’s immediate reach. Both effects follow from the same law. Giving priority to the pair, the partner or a negotiated constraint requires a further commitment.
+
 Let $b_{ik}(x,u)$ be a declared benefit rate and $b^{\mathrm{term}}_{ik}(x)$ a terminal criterion. Define
 
 $$

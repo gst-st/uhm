@@ -1,0 +1,18 @@
+// Merging two stored references would identify the decisions at the
+// same arriving symbol. Their continuations supply opposite witnesses.
+public theorem value_memory(
+    X:Type,Y:Type,Z:Type,save:fn(X)->Y,pick:fn(Y,X)->Z,
+    E:fn(Y,Y)->Type,S:fn(Z,Z)->Type,Void:Type,
+    respects:fn<a:meta Y,b:meta Y,w:meta X>(E(a,b))->S(pick(a,w),pick(b,w)),
+    x:X,y:X,merged:E(save(x),save(y)),
+    opposite:fn(S(pick(save(x),y),pick(save(y),y)))->Void):Void
+proof = opposite(respects(save(x),save(y),y,merged));
+
+// A repeated blind state also repeats its entire future response.
+// Here F is the advance to the last block and G the advance to a pulse.
+public theorem value_repeat(
+    X:Type,E:fn(X,X)->Type,F:fn(X)->X,G:fn(X)->X,Void:Type,
+    advance:fn<a:meta X,b:meta X>(E(a,b))->E(F(a),F(b)),
+    later:fn<a:meta X,b:meta X>(E(a,b))->E(G(a),G(b)),
+    i:X,j:X,collision:E(i,j),apart:fn(E(G(F(i)),G(F(j))))->Void):Void
+proof = apart(later(F(i),F(j),advance(i,j,collision)));

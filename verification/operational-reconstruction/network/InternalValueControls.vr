@@ -1,0 +1,33 @@
+// Two 2-bit loads m = ab and s = cd, including overshoot.
+// Branch on the first step. For a shift enumerate both choices
+// of next mode. Retain the carry when testing the second change.
+fn value_future(a:Bool,b:Bool,c:Bool,d:Bool,on:Bool)->Bool
+    ensures result
+{
+    let f = (a&&!c)||((a==c)&&(b||!d));
+    let r = (c&&!a)||((a==c)&&(d||!b));
+    let carry = c&&d;
+    let h = c!=d;
+    let l = !d;
+    let nextForward = !carry&&((a&&!h)||((a==h)&&(b||!l)));
+    let nextBack = carry||(h&&!a)||((h==a)&&(l||!b));
+    let release = nextForward&&nextBack;
+    let retry = nextForward;
+    let two = (on&&f&&r)||(!on&&f&&(release||retry));
+    let same = (a==c)&&(b==d);
+    let behind = (!c&&a)||((a==c)&&(!d&&b));
+    two == ((on&&same)||(!on&&behind))
+}
+
+// Four decisions indexed by reference and current symbol.
+// Verify against the actual first decision in a lossless cycle
+// and both shift decisions in a cycle with one missing level.
+fn value_decoder(a:Bool,b:Bool,c:Bool,d:Bool,loss:Bool)->Bool
+    ensures result
+{
+    let direct = a&&(!loss||!b);
+    let reverse = d&&(!loss||!c);
+    let diagonal = a&&d;
+    let equality = diagonal&&!b&&!c;
+    (direct&&reverse)==((!loss&&diagonal)||(loss&&equality))
+}

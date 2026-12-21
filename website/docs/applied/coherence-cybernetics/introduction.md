@@ -50,6 +50,8 @@ There is a network test of the same requirement. In the [two-site contact law](/
 
 A controller can [compare two recoveries](/docs/core/foundations/origin-of-need#race) by advancing both once and stopping on the first ready signal. Count attempts on each side independently when auditing it. If one side gets extra service, the controller may reverse their order.
 
+[Replay without feedback](/docs/core/foundations/internal-value#clock) has an exact cost. For the first seven full-erasure cycles a deterministic controller without an outside clock needs 22 states. Even a perfect record can come from that controller. Perturb the remainder at the same query index to test actual dependence on the reply.
+
 Test the choice on two hidden initial loads with the same controller. A preset alternation can yield unbounded progress on both. Require each move to change a site and retain the possibility of reverse action and the correct first moves diverge. These are different engineering specifications.
 
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}

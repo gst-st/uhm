@@ -36,6 +36,8 @@ A successful return can hide the loss of a local trace. [Vary the recovery time]
 
 One can still test a specific relation to experience. If a person judges the need to be sharper one step before recovery than at readiness, compare episodes two and five steps away with different histories. The [comparison theorem](/docs/core/foundations/origin-of-need#order) specifies which further judgements follow and how a binary answer can pass the first test but fail the next.
 
+[Change the success symbol](/docs/core/foundations/internal-value#sample) before a contact, then in a separate trial change it only after the source has registered a sample. The difference tests how that sample controls the next action. The sign of the effect on joint activity can differ from its sign for one partner. Neither measurement establishes pleasure or distress.
+
 ## Can the question write the answer? {#writing}
 
 Suppose two questions compete for one free place in memory. Either answer can be retained on a fresh trial. Ask both and the first answer occupies the place. A later reader may identify **which question came first** even if nothing about the episode survived. To test retention, vary the original episode independently of question order. To test the effect of asking, keep the episode fixed and reverse the order. [An experiment with both controls](./empirical/overview#order-test)

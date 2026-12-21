@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "e26905c738e2ccc250a300f22dc171c8ad5aa3ced5ed219267c105bc04b5e3b3",
+  "binary_sha256": "4d563981642ac468564db96a890e246f8c136adaf3201e6c891c1f844b896f88",
   "external_python_seven": {
     "cuts": 64,
     "states": 2797,
@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "ca106446ceb8f5e0d6deddce76f6bbf1a9ac244c6636d5837d8984d6de2c417f",
+  "work_contracts_sha256": "7be0d617d85835552680d64abd8803a8df8afad07cf925da67eda38dafa48bc3",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4492,6 +4492,42 @@
       "source_sha256": "c4d2a92c349f6a6eda3ce135cd82f6dbac9d4c72b3c806e74760aafb8db56d5a",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "dcafb7aec4c28241dde3133a13b19d45a2dbb05802aaf2cdf6de1f45fa351dc0",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "value_memory",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8d4feb1921e852345ed72bbe8ad558e29ee5cc60503cfc3ae789b747df259f5c",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "289b49209ecd7a7c091a7b44d5ceef50a94a22c138097666739e034513bc3ca2",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "value_repeat",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8d4feb1921e852345ed72bbe8ad558e29ee5cc60503cfc3ae789b747df259f5c",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "435a9b99a0811d91ff75c2cb33430de8b51d6a6e992e0a5dd5f14eaffbab6ee6",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "value_future",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "3dd34fec893cbb83bfcb5a5a17057fbe2bf1be0fe845661c8fffc55c4a8f11a5",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "f546177a2a7c6b25fc72d4d05d6ed24e204da085d7adf47cbf58de38b2813692",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "value_decoder",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "3dd34fec893cbb83bfcb5a5a17057fbe2bf1be0fe845661c8fffc55c4a8f11a5",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "958aba0b2e101e64df6ad8a70c4300c012bf00f8f82e4e95f8a2f5ce34655e7c",
       "mutation_rejected": "type_mismatch"
     },
     {
