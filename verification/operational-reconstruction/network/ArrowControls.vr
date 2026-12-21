@@ -1,0 +1,32 @@
+// The actual reversible cell under the two arrival orders.
+// The second bit distinguishes them for the same initial cell.
+fn cell_order(x:Bool,y:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let xy = y!=(!x);
+    let yx = y!=x;
+    let next = x!=u;
+    let saved = y!=(x && v);
+    let recovered = next!=u;
+    (xy!=yx) && (x==recovered) && ((saved!=(recovered && v))==y)
+}
+
+// Exhaust the labels and both choices of root polarity.
+fn closed_path(a:Bool,b:Bool,c:Bool,p:Bool)->Bool
+    ensures result
+{
+    let q = p!=a;
+    let r = q!=b;
+    (((r!=p)==c)==(!((a!=b)!=c))) && ((p!=q)==a) && ((q!=r)==b)
+}
+
+// Three event edges, one per recorder, relative to a common fourth
+// event. Both orientations of the entire component are tested.
+fn common_first(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let sink = (x && !y) || (y && !z) || (z && !x);
+    let source = (!x && y) || (!y && z) || (!z && x);
+    let cycle = (x && y && z) || (!x && !y && !z);
+    (sink==source) && (source!=cycle)
+}

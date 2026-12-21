@@ -446,6 +446,52 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## A common arrow from local records
+
+The finite experiment uses distinct occurrence names, already matched
+across observers. A record is ordered in its own convention. No timestamps
+are supplied. A shared name denotes one joint occurrence. A delayed message
+with separate send and receive events must not be collapsed into one.
+
+* [MeetingMemory](../ActicaMeetingMemory.lean) realizes the two reversible
+  port actions in Actica and Autogeny. The order signal requires known
+  preparation. [MeetingPlan](../ActicaMeetingPlan.lean) constructs an
+  execution reproducing each requested comparison and cell bit.
+* [ArrowTransport](../ActicaArrowTransport.lean) proves the closed-walk
+  criterion, invariance under chart changes and the finite alternative.
+  [EventOrder](../ActicaEventOrder.lean) constructs the least strict order
+  and minimum ranks, proves scheduling freedom and separates infinite
+  unbounded pasts from finite constructions.
+* [ArrowAssembly](../ActicaArrowAssembly.lean) extracts the signs from
+  overlaps. On a connected comparison graph one propagated reading and
+  one event acyclicity check suffice. [ArrowObstruction](../ActicaArrowObstruction.lean)
+  exhibits a flat, connected and impossible archive.
+* [ArrowBoundary](../ActicaArrowBoundary.lean) derives directional evidence
+  from the return deficit of a marked preparation. [ArrowRelay](../ActicaArrowRelay.lean)
+  proves provenance of each local message, a finite construction and
+  agreement under explicit retention and delivery conditions. The relay
+  operates on retained comparisons, which must still be available for
+  communication. It does not assume a message can travel to a past encounter.
+
+Run `python3 -B -m unittest test_local_arrows` here. The [reference enumerator](local_arrows.py)
+accepts complete local sequences, a special case of the Lean comparison
+relations. For example, `list(readings(['Oab', 'cbO', 'Oac'], [(7,3), (0,0), (0,0)]))`
+after importing `readings` from `local_arrows` gives reversal flags
+`(False, True, False)` and depths 0, 1, 2, 3 for O, a, b, c. Port masses
+must be exact. A tie leaves both orientations open. No reading indicates
+inconsistency, multiple readings preserve the ambiguity.
+
+Grouping record pairs takes quadratic work in each row's length. Each
+component choice uses a linear pass over the resulting event chains.
+Enumeration may take exponentially many choices in the number of unpinned
+components. The [independent oracle](test_local_arrows.py) instead enumerates
+every serialization on small catalogues and projects it back onto each log.
+Lean's depth definition unfolds paths for verification and may also take
+exponential time. [Verum deductions](LocalArrows.vr) and [finite controls](ArrowControls.vr)
+cover selected logical and Boolean steps, with [independent types and
+mutations](work_contracts.py). The general theorems are replayed through
+[check_action_access.py](../check_action_access.py).
+
 ## Selective symmetry
 
 [ActicaSelective](../ActicaSelective.lean) checks a separating readout on the support of replies, the two-reply refusal bit, thirteen conditions with injective naming, and two distinct failures of transport. [ActicaShiftGroup](../ActicaShiftGroup.lean) classifies internal preserving commands and injective or surjective endomorphisms at any integer offset, all endomorphisms at positive offset, and rigidity at an anchor. These are properties of the binary operation, without a prescribed order on its automorphisms.

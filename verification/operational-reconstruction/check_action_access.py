@@ -91,7 +91,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaWindowVolume', 'ActicaReturnBudget', 'ActicaThermalSource',
            'ActicaConcentration', 'ActicaEntropyScale',
            'ActicaOrientationBias', 'ActicaCorrelationAge', 'ActicaRecordBudget',
-           'ActicaCorrelationRing', 'ActicaCorrelationLaw', 'ActicaHiddenParity')
+           'ActicaCorrelationRing', 'ActicaCorrelationLaw', 'ActicaHiddenParity',
+           'ActicaMeetingMemory', 'ActicaEventOrder', 'ActicaMeetingPlan',
+           'ActicaArrowTransport', 'ActicaArrowAssembly', 'ActicaArrowRelay',
+           'ActicaArrowBoundary', 'ActicaArrowObstruction')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -297,4 +300,19 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.CorrelationLaw.tally', 'UHM.CorrelationLaw.hits',
                        'UHM.CorrelationLaw.on', 'UHM.CorrelationLaw.first',
                        'UHM.HiddenParity.memory'))
+        public.update(('UHM.MeetingMemory.Cell', 'UHM.MeetingMemory.blank', 'UHM.MeetingMemory.gate',
+                       'UHM.MeetingMemory.Port', 'UHM.MeetingMemory.step', 'UHM.MeetingMemory.setting',
+                       'UHM.MeetingMemory.relevant', 'UHM.MeetingMemory.fire', 'UHM.MeetingMemory.run',
+                       'UHM.MeetingMemory.Pair', 'UHM.EventOrder.Walk', 'UHM.EventOrder.Before',
+                       'UHM.EventOrder.Acyclic', 'UHM.EventOrder.Strict', 'UHM.EventOrder.Ranking',
+                       'UHM.EventOrder.Predecessors', 'UHM.EventOrder.Bounded', 'UHM.EventOrder.explore',
+                       'UHM.EventOrder.depth', 'UHM.EventOrder.checkOrder', 'UHM.MeetingPlan.Plays',
+                       'UHM.ArrowTransport.Fits', 'UHM.ArrowTransport.Walk', 'UHM.ArrowTransport.NoOdd',
+                       'UHM.ArrowTransport.gauge', 'UHM.ArrowAssembly.overlap', 'UHM.ArrowAssembly.link',
+                       'UHM.ArrowAssembly.Valid', 'UHM.ArrowAssembly.flip', 'UHM.ArrowAssembly.Reached',
+                       'UHM.ArrowRelay.Hop', 'UHM.ArrowRelay.Run', 'UHM.ArrowRelay.From',
+                       'UHM.ArrowRelay.Sub', 'UHM.ArrowRelay.Closed', 'UHM.ArrowRelay.Fair',
+                       'UHM.ArrowRelay.Accepts', 'UHM.ArrowBoundary.Lead', 'UHM.ArrowBoundary.ends',
+                       'UHM.ArrowBoundary.Local', 'UHM.ArrowBoundary.Admitted', 'UHM.ArrowObstruction.Point',
+                       'UHM.ArrowObstruction.next', 'UHM.ArrowObstruction.line'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

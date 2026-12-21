@@ -1,0 +1,19 @@
+// Even agreement on all overlaps cannot make a directed event
+// circuit compatible with an irreflexive transitive order.
+public theorem spliced_loop(
+    X:Type,L:fn(X,X)->Type,V:Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(L(i,j),L(j,k))->L(i,k),
+    strict:fn<i:meta X>(L(i,i))->V,
+    x:X,y:X,z:X,a:L(x,y),b:L(y,z),c:L(z,x)):
+    V
+proof = strict(x,trans(x,z,x,trans(x,y,z,a,b),c));
+
+// Shift is equality of the relative conventions of two solutions.
+// Transport of that comparison and an anchor determine another site.
+public theorem carry_pin(
+    X:Type,S:fn(X,X)->Type,P:fn(X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(S(i,j),S(j,k))->S(i,k),
+    along:fn<i:meta X,j:meta X>(P(i),S(i,j))->P(j),
+    x:X,y:X,z:X,a:S(x,y),b:S(y,z),pin:P(x)):
+    P(z)
+proof = along(x,z,pin,trans(x,y,z,a,b));

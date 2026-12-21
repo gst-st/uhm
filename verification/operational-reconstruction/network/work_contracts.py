@@ -173,13 +173,37 @@ def install(app, arity, quantify, telescope, universe):
             ('flip', flip), ('even', even), *xs('xy'), ('hit', e('y', f('x')))],
             p(w(g(r('y'))), w(f(f('x')))))
 
-    return {'double_delay': double_delay, 'work_chain': chain, 'work_depart': depart,
+    def spliced_loop():
+        le = op('L')
+        trans = quantify(xs('ijk'), arity(le(i, j), le(j, k), le(i, k)))
+        strict = quantify(xs('i'), arity(le(i, i), 'V'))
+        return telescope([
+            ('X', universe), ('L', rel), ('V', universe), ('trans', trans),
+            ('strict', strict), *xs('xyz'), ('a', le('x', 'y')), ('b', le('y', 'z')),
+            ('c', le('z', 'x'))], 'V')
+
+    def carry_pin():
+        same, pin = op('S'), op('P')
+        trans = quantify(xs('ijk'), arity(same(i, j), same(j, k), same(i, k)))
+        along = quantify(xs('ij'), arity(pin(i), same(i, j), pin(j)))
+        return telescope([
+            ('X', universe), ('S', rel), ('P', arity('X', universe)), ('trans', trans),
+            ('along', along), *xs('xyz'), ('a', same('x', 'y')), ('b', same('y', 'z')),
+            ('pin', pin('x'))], pin('z'))
+
+    return {'spliced_loop': spliced_loop, 'carry_pin': carry_pin,
+            'double_delay': double_delay, 'work_chain': chain, 'work_depart': depart,
             'origin_factor': factor, 'origin_cancel': cancel,
             'polarity_three': polarity, 'wire_lock': wire,
             'separating_row': separating, 'crossed_step': crossed,
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('LocalArrows.vr', 'pi-id', 'spliced_loop', None, 'c:L(z,x)', 'c:L(x,z)'),
+        ('LocalArrows.vr', 'pi-id', 'carry_pin', None, 'pin:P(x)', 'pin:P(y)'),
+        ('ArrowControls.vr', 'finite', 'cell_order', 16, 'next!=u;', 'next!=v;'),
+        ('ArrowControls.vr', 'finite', 'closed_path', 16, 'let r = q!=b;', 'let r = p!=b;'),
+        ('ArrowControls.vr', 'finite', 'common_first', 8, '!x && !y && !z', '!x && !y && z'),
         ('Correlations.vr', 'pi-id', 'double_delay', None, 'w(f(f(x))))\nproof', 'w(f(x)))\nproof'),
         ('CorrelationControls.vr', 'finite', 'hidden_return', 8, 'let high = (!before)!=v;', 'let high = before!=v;'),
         ('CorrelationControls.vr', 'finite', 'contact_echo', 16, 'let w = v!=a;', 'let w = v!=b;'),
