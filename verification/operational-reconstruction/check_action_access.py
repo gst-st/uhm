@@ -158,7 +158,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaCriterionEpisode', 'ActicaCriterionRule',
            'ActicaCriterionOrbit', 'ActicaCriterionClock',
            'ActicaCriterionMemory', 'ActicaCriterionTest',
-           'ActicaCriterionRevision', 'ActicaCriterionSource', 'ActicaCriterionRepair')
+           'ActicaCriterionRevision', 'ActicaCriterionSource', 'ActicaCriterionRepair',
+           'ActicaPrincipleLaw', 'ActicaPrincipleProbe', 'ActicaPrincipleIdentity',
+           'ActicaPrincipleScan', 'ActicaPrincipleLoop', 'ActicaPrinciplePrice',
+           'ActicaPrincipleSource', 'ActicaPrincipleForce', 'ActicaPrinciplePair',
+           'ActicaPrincipleContact')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -176,7 +180,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         'test_first_bit.py', 'test_trace_constraint.py',
                         'test_acquired_observation.py', 'test_carrier_need.py',
                         'test_need_origin.py', 'test_internal_value.py', 'test_priority.py',
-                        'test_criterion.py'):
+                        'test_criterion.py', 'test_principle.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -822,5 +826,27 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Criterion.producer',
                        'UHM.Criterion.dry',
                        'UHM.Criterion.covers',
-                       'UHM.Criterion.repaired'))
+                       'UHM.Criterion.repaired',
+                       'UHM.Principle.law',
+                       'UHM.Principle.ExactOn',
+                       'UHM.Principle.move',
+                       'UHM.Principle.stableUnder',
+                       'UHM.Principle.Stable',
+                       'UHM.Principle.agreesAfter',
+                       'UHM.Principle.offers',
+                       'UHM.Principle.works',
+                       'UHM.Principle.judge',
+                       'UHM.Principle.fault',
+                       'UHM.Principle.breaks',
+                       'UHM.Principle.fringe',
+                       'UHM.Principle.inspect',
+                       'UHM.Principle.State',
+                       'UHM.Principle.tick',
+                       'UHM.Principle.initial',
+                       'UHM.Principle.run',
+                       'UHM.Principle.pending',
+                       'UHM.Principle.intact',
+                       'UHM.Principle.frozen',
+                       'UHM.Principle.sound',
+                       'UHM.Principle.viable'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

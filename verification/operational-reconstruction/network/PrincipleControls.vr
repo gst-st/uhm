@@ -1,0 +1,23 @@
+// Mask of four contexts at costs 0,1,2,2 on the plane 2p+q<=2.
+// a,b,c,d select (0,0),(0,1),(0,2),(1,0). After (2,1) is
+// recorded, A fits all except c, AA fits all except c and d.
+// Which old exact books admit precisely one of the new substitutions?
+fn principle_pair(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let exact = a&&b&&(c||d);
+    let first = !c;
+    let second = !d;
+    (exact&&(first!=second))==(a&&b&&(c!=d))
+}
+
+// Each bit is the outcome of the same experiment on two offers.
+// Old tests allow, and the third refutes the replacement exactly
+// when the rule accepts now and rejects after that test is admitted.
+fn principle_review(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let old = (!a||b)&&(!c||d);
+    let next = old&&(!e||f);
+    (old&&!next)==(!((a&&!b)||(c&&!d))&&e&&!f)
+}

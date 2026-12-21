@@ -325,6 +325,27 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def principle_retract():
+        r, p, f, g = map(op, ('R', 'P', 'f', 'g'))
+        keep = quantify(xs('ab'), arity(r('a', 'b'), p('b'), p('a')))
+        def lift(h):
+            return quantify(xs('ab'), arity(r('a', 'b'), r(h('a'), h('b'))))
+        return telescope([
+            ('X', universe), ('R', rel), ('P', arity('X', universe)), ('f', arity('X', 'X')),
+            ('g', arity('X', 'X')), ('V', universe), ('keep', keep),
+            ('left', lift(f)), ('right', lift(g)), *xs('xy'), ('yes', p(g(f('y')))),
+            ('no', arity(p(g(f('x'))), 'V')), ('approval', r('x', 'y'))], 'V')
+
+    def principle_chain():
+        r, p = map(op, ('R', 'P'))
+        both = quantify(xs('abc'), arity(r('a', 'b'), r('b', 'c'), r('a', 'c')))
+        return telescope([
+            ('X', universe), ('R', rel), ('P', arity('X', universe)), ('both', both),
+            *xs('xyz'), ('l', r('x', 'y')), ('r', r('y', 'z')),
+            ('first', arity(p('y'), p('x'))), ('last', arity(p('z'), p('y'))),
+            ('Result', universe), ('pack', arity(r('x', 'z'), arity(p('z'), p('x')), 'Result'))],
+            'Result')
+
     def criterion_extend():
         r, p, add = map(op, ('R', 'P', 'add'))
         keep = quantify(xs('ab'), arity(r('a', 'b'), p('b'), p('a')))
@@ -523,7 +544,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'criterion_extend': criterion_extend, 'criterion_apart': criterion_apart,
+    return {'principle_retract': principle_retract, 'principle_chain': principle_chain,
+            'criterion_extend': criterion_extend, 'criterion_apart': criterion_apart,
             'priority_turn': priority_turn, 'priority_blind': priority_blind,
             'value_memory': value_memory, 'value_repeat': value_repeat,
             'origin_cross': origin_cross, 'origin_order': origin_order,
@@ -547,6 +569,14 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('Principle.vr', 'pi-id', 'principle_retract', None,
+         'yes:P(g(f(y)))', 'yes:P(f(g(y)))'),
+        ('Principle.vr', 'pi-id', 'principle_chain', None,
+         'last:fn(P(z))->P(y)', 'last:fn(P(y))->P(z)'),
+        ('PrincipleControls.vr', 'finite', 'principle_pair', 16,
+         'first!=second', 'first==second'),
+        ('PrincipleControls.vr', 'finite', 'principle_review', 64,
+         'old&&(!e||f)', 'old&&(!f||e)'),
         ('Criterion.vr', 'pi-id', 'criterion_extend', None,
          'available:P(add(y,z))', 'available:P(add(x,z))'),
         ('Criterion.vr', 'pi-id', 'criterion_apart', None,

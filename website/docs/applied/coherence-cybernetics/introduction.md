@@ -56,6 +56,8 @@ A controller can [compare two recoveries](/docs/core/foundations/origin-of-need#
 
 [Before compressing a controller’s memory](/docs/core/foundations/evaluation-criteria#experiment), test both its current decisions and how they change after a new contact. Log which two signals belonged to the same encounter. Storing each maximum independently can invent a capability. An unchanging test suite can eventually miss every reversal.
 
+[Before reusing a decision](/docs/core/foundations/principle-revision#review), try to break it by adding one elementary demand to each stored test. Keep both the failed substitution and the new obligation it reveals. This local check suffices when those elementary operations generate all the allowed loads and the initial test remains available.
+
 Test the choice on two hidden initial loads with the same controller. A preset alternation can yield unbounded progress on both. Require each move to change a site and retain the possibility of reverse action and the correct first moves diverge. These are different engineering specifications.
 
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}

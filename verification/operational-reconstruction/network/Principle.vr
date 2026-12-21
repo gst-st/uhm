@@ -1,0 +1,18 @@
+// A rule preserving success and reusable under two elementary
+// operations cannot approve a replacement with this failure trace.
+public theorem principle_retract(
+    X:Type,R:fn(X,X)->Type,P:fn(X)->Type,f:fn(X)->X,g:fn(X)->X,V:Type,
+    keep:fn<a:meta X,b:meta X>(R(a,b),P(b))->P(a),
+    left:fn<a:meta X,b:meta X>(R(a,b))->R(f(a),f(b)),
+    right:fn<a:meta X,b:meta X>(R(a,b))->R(g(a),g(b)),
+    x:X,y:X,yes:P(g(f(y))),no:fn(P(g(f(x))))->V,approval:R(x,y)):V
+proof = no(keep(g(f(x)),g(f(y)),right(f(x),f(y),left(x,y,approval)),yes));
+
+// After appending one test, every substitution passing the old book
+// and the extra test still passes in a chain of two substitutions.
+public theorem principle_chain(
+    X:Type,R:fn(X,X)->Type,P:fn(X)->Type,
+    both:fn<a:meta X,b:meta X,c:meta X>(R(a,b),R(b,c))->R(a,c),
+    x:X,y:X,z:X,l:R(x,y),r:R(y,z),first:fn(P(y))->P(x),last:fn(P(z))->P(y),
+    Result:Type,pack:fn(R(x,z),fn(P(z))->P(x))->Result):Result
+proof = pack(both(x,y,z,l,r),|p:P(z)| first(last(p)));

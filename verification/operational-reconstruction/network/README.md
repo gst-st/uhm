@@ -294,6 +294,40 @@ implications](CarrierNeed.vr) and [finite tables](CarrierNeedControls.vr)
 with altered obligations under the statement bindings in
 [work_contracts.py](work_contracts.py).
 
+## Learning which tests bind
+
+Keep the capacity history and the binding tests in separate registers.
+An approval must continue to work under each of two independently
+repeatable contacts. The [closure theorem](../ActicaPrincipleLaw.lean)
+and [executable search](../ActicaPrincipleScan.lean) show that checking
+one shift of each binding test suffices when zero is protected. At release,
+[two changes on each pair](../ActicaPrincipleContact.lean) before
+substitution guarantee availability at every finite horizon afterwards.
+The physical interpretation assumes additive challenges, the same
+record on both channels and access to fresh test pairs.
+
+The [controller](../ActicaPrincipleLoop.lean) writes a counterexample
+or admits one encounter. Every review terminates. [Withdrawals recur
+arbitrarily late](../ActicaPrincipleForce.lean), with at least n−1
+of them before release after n encounters. The [sharp examples](../ActicaPrinciplePrice.lean)
+concern explicit test lists. No bound on arbitrary programs follows.
+The [frozen control](../ActicaPrincipleSource.lean) satisfies the same
+foundational axioms and develops without guaranteeing safe reuse.
+
+[Two minimum lists](../ActicaPrinciplePair.lean) agree on the full current
+order but disagree after one identical encounter, before further review.
+The [probe construction](../ActicaPrincipleProbe.lean) retains any valid
+prefix. [Identification](../ActicaPrincipleIdentity.lean) requires independent
+control of the preparation and a fixed rule during readout.
+
+Run `python3 -B -m unittest test_principle` here. The action audit with
+`--origins-sweep` compares the [contact simulator](test_principle.py)
+against the executed Lean decisions, updates and transfers.
+`--replay-kernels` checks exported closures. Verum checks [retraction
+and composition](Principle.vr) and [finite masks](PrincipleControls.vr)
+with [separate statement bindings](work_contracts.py) and negative mutations.
+The unbounded results are proved in Lean.
+
 ## Revising a standard of evaluation
 
 [Two gates](../ActicaCriterionGate.lean) must continue from a single

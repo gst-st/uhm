@@ -26,6 +26,8 @@ What if the two partners cannot both reach the next target? [Change a trace of t
 
 Can two sources agree on **every** comparison today and disagree tomorrow? In a [matched experiment](/docs/core/foundations/evaluation-criteria#memory), a single bit of how they got here determines the difference.
 
+[Which tests should bind a decision?](/docs/core/foundations/principle-revision#experiment) Two equally accurate rules disagree after the same encounter. The difference disappears once both sources review their judgments.
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |

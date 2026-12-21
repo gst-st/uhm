@@ -118,6 +118,8 @@ In the [experiment with conflicting opportunities](/docs/core/foundations/priori
 
 [An exchange rate between two capabilities](/docs/core/foundations/evaluation-criteria#cost) can reverse while the principle of preserving future options stays fixed. The result answers which substitutions preserve opportunities. A decision about whose opportunities matter still needs a separate reason.
 
+A failed substitution can [make a new test binding](/docs/core/foundations/principle-revision#scope) even when every existing ability survives. Requiring the source to protect the future of another participant would be a further commitment.
+
 Let $b_{ik}(x,u)$ be a declared benefit rate and $b^{\mathrm{term}}_{ik}(x)$ a terminal criterion. Define
 
 $$
