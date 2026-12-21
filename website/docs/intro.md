@@ -18,6 +18,8 @@ A harder case starts with a single command. [How can the source make its next in
 
 If that action spends the conditions that made it possible, [what must the source restore to act again](/docs/core/foundations/need-for-development#pair)?
 
+Can the partners [organize themselves and distinguish how much recovery remains](/docs/core/foundations/origin-of-need#meeting)? A separate test compares that physical distinction with a felt need.
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |

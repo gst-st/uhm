@@ -294,6 +294,41 @@ implications](CarrierNeed.vr) and [finite tables](CarrierNeedControls.vr)
 with altered obligations under the statement bindings in
 [work_contracts.py](work_contracts.py).
 
+## From contact order to a comparison of needs
+
+[One-way contacts](../ActicaContactCuts.lean) are counted only on
+successful displacement. For ordered starting levels a ≤ b ≤ K the
+meeting at K is forced after 2K−a−b changes iff no row a through K−1
+can move level K. Liveness and downward closure are both used.
+[Homogeneity](../ActicaMeetingLaw.lean) turns agreement of labelled
+outcomes at any one positive, attainable length from zero into the
+unit law. The paired threshold gives a different rhythm without
+homogeneity. [Projection](../ActicaContactFactor.lean) recovers the
+full-retention cycle from every order and distinguishes its derived
+phase from a physical control bit by single interventions.
+
+[Comparison](../ActicaNeedOrder.lean) takes a transitive relation,
+indifference at readiness and invariance of unfinished comparisons
+under one joint step. A single anchor then gives the order, its
+reverse or indifference. [Recovery](../ActicaNeedEpisode.lean)
+supplies the countdown from the actual rearm operation. [The quotient
+test](../ActicaNeedAccess.lean) includes initial silence and a sharp
+depth bound. [The reset trajectory](../ActicaNeedOrbit.lean) realizes
+every valid episode on one certified orbit under a distinct retention
+law. [The comparator](../ActicaNeedRace.lean) stops on the first
+signal and latches both answers. Subjective existence and a numerical
+experience scale are outside these conclusions.
+
+Run `python3 -B -m unittest test_need_origin` here. The independent
+[enumeration](test_need_origin.py) expands labelled paths before
+comparing endpoints, varies missing premises, and checks all binary
+relations on four depths. The action audit with `--origins-sweep`
+also checks path witnesses and direct comparison outputs in Lean.
+Use `--replay-kernels` for the theorem closures. Native Verum checks
+[two local inferences](NeedOrigin.vr) and [finite crossing and order
+tests](NeedOriginControls.vr), including the altered obligations in
+[work_contracts.py](work_contracts.py).
+
 ## Motion, metered work and recovery
 
 [Work](../ActicaWork.lean) reconstructs the least nonnegative storage

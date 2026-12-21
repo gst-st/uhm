@@ -72,6 +72,8 @@ For three vocabularies there is also a check on transfer. Learn A→B, B→C and
 | Whether a machine feels | Apply the same intervention and decoder tests, including failure controls | Even a perfect learned decoder certifies the tested capacity; identifying this with feeling requires a further bridge |
 | Why there is experience at all | State the proposed bridge and the independent difference it predicts | Neither an operational quotient nor a threshold in a seven-dimensional register entails existence of experience |
 
+The [recovery test](/docs/core/foundations/origin-of-need#test) separates a reported order from its intensity scale. Two scales can agree on every comparison and on every intensity up to a chosen boundary, then differ beyond it.
+
 ## A test where the answers can differ {#experiment}
 
 Use two gratings moving in opposite directions, one to each eye. Before the test, calibrate an eye-movement decoder on unambiguous physical alternations in a separate block. Fix the time window, minimum detectable effect, calibration error allowance, missing-data rule and exclusion criteria before opening the rivalry data.

@@ -48,6 +48,8 @@ At a given level list the commands that can still make progress. The [selection 
 
 There is a network test of the same requirement. In the [two-site contact law](/docs/core/foundations/need-for-development#cycle), a tie in reciprocal choice somewhere permits a two-event cycle on three sites. Test adjacent levels as well as self-contact. Perfect self-application can coexist with indefinite recycling at a fixed level.
 
+A controller can [compare two recoveries](/docs/core/foundations/origin-of-need#race) by advancing both once and stopping on the first ready signal. Count attempts on each side independently when auditing it. If one side gets extra service, the controller may reverse their order.
+
 Test the choice on two hidden initial loads with the same controller. A preset alternation can yield unbounded progress on both. Require each move to change a site and retain the possibility of reverse action and the correct first moves diverge. These are different engineering specifications.
 
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}

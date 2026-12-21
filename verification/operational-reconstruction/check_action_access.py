@@ -141,7 +141,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRecontact',
            'ActicaRecontactTime',
            'ActicaRecontactCapacity',
-           'ActicaRecontactBridge', 'ActicaCarrierGap')
+           'ActicaRecontactBridge', 'ActicaCarrierGap',
+           'ActicaContactCuts', 'ActicaMeetingLaw', 'ActicaContactFactor',
+           'ActicaNeedOrder', 'ActicaNeedEpisode', 'ActicaNeedAccess', 'ActicaNeedOrbit',
+           'ActicaNeedRace')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -157,7 +160,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
                         'test_first_bit.py', 'test_trace_constraint.py',
-                        'test_acquired_observation.py', 'test_carrier_need.py'):
+                        'test_acquired_observation.py', 'test_carrier_need.py',
+                        'test_need_origin.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -694,5 +698,24 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Recontact.wire',
                        'UHM.Recontact.clip',
                        'UHM.CarrierNeed.gap',
-                       'UHM.CarrierNeed.triple'))
+                       'UHM.CarrierNeed.triple',
+                       'UHM.ContactCuts.Path',
+                       'UHM.ContactCuts.ClosedAt',
+                       'UHM.ContactCuts.Forgets',
+                       'UHM.ContactCuts.paired',
+                       'UHM.ContactCuts.view',
+                       'UHM.NeedOrder.Countdown',
+                       'UHM.NeedOrder.Coherent',
+                       'UHM.NeedOrder.Episode',
+                       'UHM.NeedOrder.depth',
+                       'UHM.NeedOrder.recover',
+                       'UHM.NeedOrder.level',
+                       'UHM.NeedOrder.binary',
+                       'UHM.NeedOrder.Trial',
+                       'UHM.NeedOrder.sameProbe',
+                       'UHM.NeedOrder.Readable',
+                       'UHM.NeedOrder.stretch',
+                       'UHM.NeedOrder.reset',
+                       'UHM.NeedOrder.visit',
+                       'UHM.NeedOrder.race'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

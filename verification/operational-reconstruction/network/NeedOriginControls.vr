@@ -1,0 +1,25 @@
+// Above the diagonal a..f encode 01,02,03,12,13,23. From (0,0)
+// reach (0,3), (1,3), (2,3) and try to cross at three. Anything
+// beyond level three can finish the six events by moving the laggard.
+fn origin_meet(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let lower = (!b||a)&&(!c||b)&&(!e||d);
+    let zero = a&&b;
+    let one = zero||d;
+    let escape = (zero&&c)||(one&&e)||f;
+    let cut = !(c||e||f);
+    !lower || (cut==(!escape))
+}
+
+// Reflexive weak comparisons 01,10,12,21,02,20. All six
+// nontrivial transitivity clauses, one anchor, one joint step.
+fn origin_scale(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let chain = (!a||!c||e)&&(!e||!d||a)&&(!b||!e||c)
+                &&(!c||!f||b)&&(!d||!b||f)&&(!f||!a||d);
+    let step = (a==c)&&(b==d);
+    let uniform = (a==c)&&(a==e)&&(b==d)&&(b==f);
+    (!(a||b)) || ((chain&&step)==uniform)
+}

@@ -34,6 +34,8 @@ A concrete test of reuse is to select a new question after the original input ha
 
 A successful return can hide the loss of a local trace. [Vary the recovery time](/docs/core/foundations/need-for-development#trade) while holding the input and the other carrier fixed. In a two-site model the same result can be reconstructed from an erased trace with enough attempts. The distinction concerns the location of memory and the work of recovery. A felt need cannot be inferred from it.
 
+One can still test a specific relation to experience. If a person judges the need to be sharper one step before recovery than at readiness, compare episodes two and five steps away with different histories. The [comparison theorem](/docs/core/foundations/origin-of-need#order) specifies which further judgements follow and how a binary answer can pass the first test but fail the next.
+
 ## Can the question write the answer? {#writing}
 
 Suppose two questions compete for one free place in memory. Either answer can be retained on a fresh trial. Ask both and the first answer occupies the place. A later reader may identify **which question came first** even if nothing about the episode survived. To test retention, vary the original episode independently of question order. To test the effect of asking, keep the episode fixed and reverse the order. [An experiment with both controls](./empirical/overview#order-test)

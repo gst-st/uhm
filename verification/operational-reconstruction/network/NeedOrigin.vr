@@ -1,0 +1,17 @@
+// Step across an open row followed by a permitted response, without
+// identifying the missing lower cells with the open one.
+public theorem origin_cross(
+    X:Type,F:fn(X,X)->Type,L:fn(X,X)->Type,P:fn(X,X)->Type,S:fn(X)->X,
+    lower:fn<a:meta X,b:meta X,c:meta X>(F(a,c),L(b,c))->F(a,b),
+    right:fn<a:meta X,b:meta X>(P(a,b),F(a,b))->P(a,S(b)),
+    i:X,j:X,near:L(j,S(j)),edge:F(i,S(j)),start:P(i,j)):P(i,S(S(j)))
+proof = right(i,S(j),right(i,j,start,lower(i,j,S(j),edge,near)),edge);
+
+// The strict anchor propagates backwards through one more recovery
+// on each side, provided the reverse comparison would propagate forwards.
+public theorem origin_order(
+    X:Type,L:fn(X,X)->Type,Void:Type,
+    trans:fn<a:meta X,b:meta X,c:meta X>(L(a,b),L(b,c))->L(a,c),
+    x:X,y:X,z:X,u:X,v:X,w:X,down:fn(L(y,x))->L(w,v),
+    high:L(u,w),low:L(v,z),strict:fn(L(u,z))->Void,bad:L(y,x)):Void
+proof = strict(trans(u,v,z,trans(u,w,v,high,down(bad)),low));
