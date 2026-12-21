@@ -80,7 +80,7 @@ theorem noSplit (keep : Keeps F O) (same : O x = O y)
   exact back x i p eq fun u => back y j q eq' fun v => loops keep same split hp hq u v
 
 /-- Each new visit spends one entry from a finite catalogue. -/
-private theorem collision {a : Nat → Y} (ys : List Y) (cover : ∀ i, a i ∈ ys) :
+theorem collision {a : Nat → Y} (ys : List Y) (cover : ∀ i, a i ∈ ys) :
     ∃ i p : Nat, 0 < p ∧ i+p ≤ ys.length ∧ a i = a (i+p) := by
   have aux (m k : Nat) (l : List Y) (size : l.length = m)
       (all : ∀ t, a t ∈ l ∨ ∃ i < k, a i = a t) :

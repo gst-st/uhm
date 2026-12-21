@@ -253,7 +253,30 @@ def install(app, arity, quantify, telescope, universe):
             ('chain', chain), ('inj', inj), *xs('xyz'), ('a', e(p('x'), 'z')),
             ('b', e(p('y'), 'z')), ('different', arity(e('x', 'y'), 'V'))], 'V')
 
-    return {'display_history': display_history, 'split_obstruction': split_obstruction,
+    def continuation_step():
+        e, t, s, d = map(op, ('E', 't', 'obsFn', 'd'))
+        chain = quantify([(n, 'V') for n in 'ijk'], arity(e(i, j), e(j, k), e(i, k)))
+        flip = quantify([(n, 'V') for n in 'ij'], arity(e(i, j), e(j, i)))
+        deriv = quantify([(n, 'V') for n in 'ij'], arity(e(i, j), e(d(i), d(j))))
+        return telescope([
+            ('X', universe), ('V', universe), ('E', arity('V', 'V', universe)),
+            ('t', arity('X', 'X')), ('obsFn', arity('X', 'V')), ('d', arity('V', 'V')),
+            ('chain', chain), ('flip', flip), ('applyD', deriv), *xs('xy'),
+            ('stepX', e(s(t('x')), d(s('x')))), ('stepY', e(s(t('y')), d(s('y')))),
+            ('same', e(s('x'), s('y')))], e(s(t('x')), s(t('y'))))
+
+    def return_pull():
+        e, left, right = map(op, ('E', 'l', 'r'))
+        merge = quantify(xs('ij'), arity(e(left(i), left(j)), e(right(i), right(j)), e(i, j)))
+        return telescope([
+            ('X', universe), ('E', rel), ('l', arity('X', 'X')), ('r', arity('X', 'X')),
+            ('merge', merge), *xs('xy'), ('a', e(left(left('x')), left(left('y')))),
+            ('b', e(right(left('x')), right(left('y')))),
+            ('c', e(left(right('x')), left(right('y')))),
+            ('d', e(right(right('x')), right(right('y'))))], e('x', 'y'))
+
+    return {'continuation_step': continuation_step, 'return_pull': return_pull,
+            'display_history': display_history, 'split_obstruction': split_obstruction,
             'entropy_flow': entropy_flow, 'cycle_observation': cycle_observation,
             'ancestry_chain': ancestry_chain, 'missing_input': missing_input,
             'spliced_loop': spliced_loop, 'carry_pin': carry_pin,
@@ -264,6 +287,12 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('ReturnMemory.vr', 'pi-id', 'continuation_step', None, 'same:E(obsFn(x),obsFn(y))',
+         'same:E(obsFn(x),obsFn(x))'),
+        ('ReturnMemory.vr', 'pi-id', 'return_pull', None, 'c:E(l(r(x)),l(r(y)))', 'c:E(l(r(x)),l(l(y)))'),
+        ('ReturnMemoryControls.vr', 'finite', 'seven_replies', 32, 'let n = if v', 'let n = if u'),
+        ('ReturnMemoryControls.vr', 'finite', 'six_ambiguous', 2, 'let lastRight = !v;', 'let lastRight = !u;'),
+        ('ReturnMemoryControls.vr', 'finite', 'adjacent_blocks', 256, 'let lv = if v', 'let lv = if u'),
         ('RecordOrigins.vr', 'pi-id', 'display_history', None, 'right:E(q(o(g(f(x)))),o(f(x)))',
          'right:E(q(o(g(f(x)))),o(x))'),
         ('RecordOrigins.vr', 'pi-id', 'split_obstruction', None, 'b:E(p(y),z)', 'b:E(p(x),z)'),

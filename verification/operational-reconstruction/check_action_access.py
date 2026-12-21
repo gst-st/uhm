@@ -103,7 +103,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRenewalLaw', 'ActicaRenewalFrequency', 'ActicaPhaseEntropy',
            'ActicaRecordLift', 'ActicaDisplayEntropy', 'ActicaPersistentCuts',
            'ActicaAccessibleGrowth', 'ActicaProductMixer', 'ActicaCorrelationFront',
-           'ActicaRecordLaw', 'ActicaRecordStream', 'ActicaInverseContact')
+           'ActicaRecordLaw', 'ActicaRecordStream', 'ActicaInverseContact',
+           'ActicaDepthKernel', 'ActicaReturnQueue', 'ActicaReachableMemory',
+           'ActicaReturnOrbit', 'ActicaReturnPairs', 'ActicaReturnCriterion',
+           'ActicaReturnTest', 'ActicaReturnWindow', 'ActicaReturnBinary',
+           'ActicaReturnBridge', 'ActicaReturnEvidence', 'ActicaReturnStock')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -116,6 +120,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
+        subprocess.run([*launch, 'python3', '-B', str(network / 'test_return_memory.py'), '--check-lean'],
+                       cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
                       'EchoSweep.lean', 'ActicaSweep.lean', 'ContextSweep.lean', 'ResolutionSweep.lean',
                       'InquirySweep.lean', 'AutonomySweep.lean', 'AssemblySweep.lean', 'InitiationSweep.lean',
@@ -401,4 +407,26 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.RecordStream.undo', 'UHM.RecordStream.motion',
                        'UHM.RecordStream.seen', 'UHM.RecordStream.atTime',
                        'UHM.ContactOrigin.pulled', 'UHM.ContactOrigin.Parallel'))
+        public.update(('UHM.DepthKernel.Same', 'UHM.DepthKernel.same_decidable',
+                       'UHM.DepthKernel.table', 'UHM.ReturnQueue.step',
+                       'UHM.ReturnQueue.state', 'UHM.ReturnQueue.q',
+                       'UHM.ReachableMemory.Dynamics', 'UHM.ReachableMemory.run',
+                       'UHM.ReachableMemory.future', 'UHM.ReachableMemory.response',
+                       'UHM.ReachableMemory.advance', 'UHM.ReachableMemory.Reach',
+                       'UHM.ReachableMemory.Plateau', 'UHM.ReachableMemory.Exact',
+                       'UHM.ReachableMemory.FiniteExact', 'UHM.ReachableMemory.canonical',
+                       'UHM.ReachableMemory.Growth', 'UHM.ReachableMemory.orbit',
+                       'UHM.ReturnOrbit.Repeats', 'UHM.ReturnOrbit.Follows',
+                       'UHM.ReturnOrbit.Returns', 'UHM.ReturnPairs.children',
+                       'UHM.ReturnPairs.catalogue', 'UHM.ReturnTest.plant',
+                       'UHM.ReturnTest.closes', 'UHM.ReturnWindow.Covers',
+                       'UHM.ReturnBinary.Changes', 'UHM.ReturnBinary.Recovers',
+                       'UHM.ReturnBinary.bits', 'UHM.ReturnBinary.first',
+                       'UHM.ReturnBinary.second', 'UHM.ReturnBridge.ready',
+                       'UHM.ReturnBridge.attempt', 'UHM.ReturnBridge.progress',
+                       'UHM.ReturnBridge.Continues', 'UHM.ReturnBridge.room',
+                       'UHM.ReturnEvidence.detects',
+                       'UHM.ReturnStock.Legal', 'UHM.ReturnStock.load',
+                       'UHM.ReturnStock.supply', 'UHM.ReturnStock.ledger',
+                       'UHM.ReturnStock.inventory'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

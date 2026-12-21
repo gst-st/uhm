@@ -1,0 +1,41 @@
+// Evaluate all sixteen ordered pairs of Boolean maps at either seed.
+fn seven_replies(a:Bool,b:Bool,c:Bool,d:Bool,s:Bool)->Bool
+    ensures result
+{
+    let u = if s { b } else { a };
+    let v = if s { d } else { c };
+    let j = if u { b } else { a };
+    let k = if u { d } else { c };
+    let m = if v { b } else { a };
+    let n = if v { d } else { c };
+    let split = (u!=j) || (v!=k) || (u!=m) || (v!=n);
+    let recoverable = (a!=b) || (c!=d);
+    split == (recoverable && ((u!=s) || (v!=s)))
+}
+
+// Two opposite relabellings of the same counterexample. The two
+// right maps are constant opposite and complement respectively.
+fn six_ambiguous(s:Bool)->Bool
+    ensures result
+{
+    let u = s;
+    let v = !s;
+    let firstRight = !s;
+    let leftRight = !u;
+    let lastRight = !v;
+    (v==firstRight) && (leftRight==firstRight) && (lastRight!=firstRight)
+}
+
+// An equivalent pair of consecutive symbols must stay equivalent
+// both within and across the boundary between descendant blocks.
+fn adjacent_blocks(a:Bool,b:Bool,c:Bool,d:Bool,x:Bool,y:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let lx = if x { b } else { a };
+    let rx = if x { d } else { c };
+    let ly = if y { b } else { a };
+    let lu = if u { b } else { a };
+    let ru = if u { d } else { c };
+    let lv = if v { b } else { a };
+    (x!=u) || (y!=v) || ((lx==lu) && (rx==ru) && (ly==lv))
+}

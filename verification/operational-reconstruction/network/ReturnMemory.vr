@@ -1,0 +1,19 @@
+// A successor is determined by the full continuation behaviour.
+public theorem continuation_step(
+    X:Type,V:Type,E:fn(V,V)->Type,t:fn(X)->X,obsFn:fn(X)->V,d:fn(V)->V,
+    chain:fn<i:meta V,j:meta V,k:meta V>(E(i,j),E(j,k))->E(i,k),
+    flip:fn<i:meta V,j:meta V>(E(i,j))->E(j,i),
+    applyD:fn<i:meta V,j:meta V>(E(i,j))->E(d(i),d(j)),
+    x:X,y:X,stepX:E(obsFn(t(x)),d(obsFn(x))),stepY:E(obsFn(t(y)),d(obsFn(y))),same:E(obsFn(x),obsFn(y))):
+    E(obsFn(t(x)),obsFn(t(y)))
+proof = chain(obsFn(t(x)),d(obsFn(x)),obsFn(t(y)),stepX,
+    chain(d(obsFn(x)),d(obsFn(y)),obsFn(t(y)),applyD(obsFn(x),obsFn(y),same),flip(obsFn(t(y)),d(obsFn(y)),stepY)));
+
+// Pull back a period through both children at a stable depth.
+public theorem return_pull(
+    X:Type,E:fn(X,X)->Type,l:fn(X)->X,r:fn(X)->X,
+    merge:fn<i:meta X,j:meta X>(E(l(i),l(j)),E(r(i),r(j)))->E(i,j),
+    x:X,y:X,a:E(l(l(x)),l(l(y))),b:E(r(l(x)),r(l(y))),
+    c:E(l(r(x)),l(r(y))),d:E(r(r(x)),r(r(y)))):
+    E(x,y)
+proof = merge(x,y,merge(l(x),l(y),a,b),merge(r(x),r(y),c,d));
