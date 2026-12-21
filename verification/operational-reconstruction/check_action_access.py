@@ -100,7 +100,12 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaOrientationShare', 'ActicaRecordBirth',
            'ActicaEntropyLedger', 'ActicaParityCycle', 'ActicaReadyOrder',
            'ActicaPairRenewal', 'ActicaReadinessEntropy', 'ActicaRenewalTape',
-           'ActicaRenewalLaw', 'ActicaRenewalFrequency', 'ActicaPhaseEntropy')
+           'ActicaRenewalLaw', 'ActicaRenewalFrequency', 'ActicaPhaseEntropy',
+           'ActicaRecordLift', 'ActicaDisplayEntropy', 'ActicaPersistentCuts',
+           'ActicaAccessibleGrowth', 'ActicaProductMixer', 'ActicaCorrelationFront',
+           'ActicaRecordLaw', 'ActicaRecordStream', 'ActicaInverseContact')
+if len(modules) != len(set(modules)):
+    raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
               'export LEAN_PATH="$1:$2:$LEAN_PATH"; shift 2; exec "$@"',
@@ -368,4 +373,32 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.RenewalFrequency.zeros', 'UHM.RenewalFrequency.sum',
                        'UHM.RenewalFrequency.agrees', 'UHM.RenewalFrequency.top',
                        'UHM.PhaseEntropy.agree', 'UHM.PhaseEntropy.table'))
+        public.update(('UHM.RecordLift.Retains', 'UHM.RecordLift.Lifts',
+                       'UHM.RecordLift.New', 'UHM.RecordLift.Fibre',
+                       'UHM.RecordLift.Match', 'UHM.RecordLift.localMap',
+                       'UHM.RecordLift.send', 'UHM.RecordLift.takeBack',
+                       'UHM.RecordLift.assemble', 'UHM.DisplayEntropy.mass',
+                       'UHM.DisplayEntropy.weight', 'UHM.DisplayEntropy.Split',
+                       'UHM.PersistentCuts.now', 'UHM.PersistentCuts.Keeps',
+                       'UHM.PersistentCuts.Repeats', 'UHM.AccessibleGrowth.Forks',
+                       'UHM.AccessibleGrowth.Supply', 'UHM.ProductMixer.Aligned',
+                       'UHM.ProductMixer.Separate', 'UHM.ProductMixer.Relabeling',
+                       'UHM.ProductMixer.RankAtMostOne', 'UHM.ProductMixer.advance',
+                       'UHM.ProductMixer.two', 'UHM.ProductMixer.search',
+                       'UHM.ProductMixer.boost', 'UHM.ProductMixer.preparation',
+                       'UHM.CorrelationFront.Bank', 'UHM.CorrelationFront.Source',
+                       'UHM.CorrelationFront.lo', 'UHM.CorrelationFront.push',
+                       'UHM.CorrelationFront.heads', 'UHM.CorrelationFront.tail',
+                       'UHM.CorrelationFront.pack', 'UHM.CorrelationFront.step',
+                       'UHM.CorrelationFront.back', 'UHM.CorrelationFront.motion',
+                       'UHM.CorrelationFront.read', 'UHM.CorrelationFront.prev',
+                       'UHM.RecordLaw.selected', 'UHM.RecordLaw.after',
+                       'UHM.RecordLaw.roll', 'UHM.RecordLaw.showLast',
+                       'UHM.RecordLaw.words', 'UHM.RecordLaw.histogram',
+                       'UHM.RecordLaw.countBit', 'UHM.RecordLaw.likelihood',
+                       'UHM.RecordStream.Feed', 'UHM.RecordStream.World',
+                       'UHM.RecordStream.prepend', 'UHM.RecordStream.move',
+                       'UHM.RecordStream.undo', 'UHM.RecordStream.motion',
+                       'UHM.RecordStream.seen', 'UHM.RecordStream.atTime',
+                       'UHM.ContactOrigin.pulled', 'UHM.ContactOrigin.Parallel'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

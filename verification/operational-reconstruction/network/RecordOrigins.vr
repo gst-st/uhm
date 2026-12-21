@@ -1,0 +1,19 @@
+// Recover the original reading using two (possibly different) contacts.
+public theorem display_history(
+    X:Type,B:Type,E:fn(B,B)->Type,f:fn(X)->X,g:fn(X)->X,
+    o:fn(X)->B,p:fn(B)->B,q:fn(B)->B,
+    compose:fn<i:meta B,j:meta B,k:meta B>(E(i,j),E(j,k))->E(i,k),
+    carry:fn<i:meta B,j:meta B>(E(i,j))->E(p(i),p(j)),
+    x:X,left:E(p(o(f(x))),o(x)),right:E(q(o(g(f(x)))),o(f(x)))):
+    E(p(q(o(g(f(x))))),o(x))
+proof = compose(p(q(o(g(f(x))))),p(o(f(x))),o(x),carry(q(o(g(f(x)))),o(f(x)),right),left);
+
+// If the predecessor map is injective, two children of one reading
+// cannot be separated. This uses no decidability or measure.
+public theorem split_obstruction(
+    X:Type,E:fn(X,X)->Type,V:Type,p:fn(X)->X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(E(i,k),E(j,k))->E(i,j),
+    inj:fn<i:meta X,j:meta X>(E(p(i),p(j)))->E(i,j),
+    x:X,y:X,z:X,a:E(p(x),z),b:E(p(y),z),different:fn(E(x,y))->V):
+    V
+proof = different(inj(x,y,chain(p(x),p(y),z,a,b)));

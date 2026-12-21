@@ -446,6 +446,45 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## Origin of correlations and direction of retained records
+
+Fix the split between the two subsystems and the reading before choosing
+preparations. The counts below describe entire finite populations.
+
+* [ProductMixer](../ActicaProductMixer.lean) classifies the reversible
+  contacts preserving all independent inputs on a finite rectangle.
+  A violating input pair gives a minimal witness and positive product
+  preparations with arbitrarily small relative contrast.
+  [ContactOrigin](../ActicaInverseContact.lean) tests a specified output
+  by pulling back its minors. With two positive levels the input must be
+  constant along a family of parallel lines. An isolated exceptional
+  weight excludes all permutations of the same rectangle. Every uniform
+  pair-marginal triple admits a unique side preparation for the parity gate.
+* [RecordLift](../ActicaRecordLift.lean) characterizes reversible
+  realizability by a matching at each fibre of the reading.
+  [PersistentCuts](../ActicaPersistentCuts.lean) excludes a retained
+  split if both trajectories ever repeat a reading.
+  [AccessibleGrowth](../ActicaAccessibleGrowth.lean) distinguishes
+  delayed splits from branching at every occupied label and time.
+  [DisplayEntropy](../ActicaDisplayEntropy.lean) tests strict growth
+  on a fixed, possibly nonuniform sample by integer products.
+* [CorrelationFront](../ActicaCorrelationFront.lean) implements an
+  invertible scan through the issued Actica and Autogeny update.
+  [RecordLaw](../ActicaRecordLaw.lean) counts the words producing a
+  reading and separates conditioning on a mark from outgoing dependence.
+  [RecordStream](../ActicaRecordStream.lean) proves prefix consistency,
+  the exact image on infinite feeds and a diagonal obstruction for
+  countable catalogues. No infinite product measure is assumed.
+
+Run `python3 -B -m unittest test_origins`. Checks cover all permutations
+of the 2 by 2 and 2 by 3 rectangles, all two-level positive patterns
+with levels 1 and 3 on the latter, fixed-port growth and the difference
+between independent and repeated sites. [Verum](RecordOrigins.vr)
+replays two recovery and separation implications and [three Boolean
+controls](RecordOriginsControls.vr) with separate bindings in
+[work_contracts.py](work_contracts.py). The general results above use
+the Lean export and kernel replays in [check_action_access.py](../check_action_access.py).
+
 ## Renewal of agreement and entropy
 
 The working bit is the disagreement of two preparations in the

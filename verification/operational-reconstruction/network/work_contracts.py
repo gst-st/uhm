@@ -231,7 +231,30 @@ def install(app, arity, quantify, telescope, universe):
             ('advance', advance), ('readout', readout), *xs('xy'),
             ('u', e(t(t('x')), 'y')), ('v', e(t('y'), 'x'))], d(r(t(t(t('x')))), r('x')))
 
-    return {'entropy_flow': entropy_flow, 'cycle_observation': cycle_observation,
+    def display_history():
+        e, f, g, o, p, q = map(op, ('E', 'f', 'g', 'o', 'p', 'q'))
+        compose = quantify([(n, 'B') for n in 'ijk'], arity(e(i, j), e(j, k), e(i, k)))
+        lift = quantify([(n, 'B') for n in 'ij'], arity(e(i, j), e(p(i), p(j))))
+        first = o(f('x'))
+        second = o(g(f('x')))
+        return telescope([
+            ('X', universe), ('B', universe), ('E', arity('B', 'B', universe)),
+            ('f', arity('X', 'X')), ('g', arity('X', 'X')), ('o', arity('X', 'B')),
+            ('p', arity('B', 'B')), ('q', arity('B', 'B')), ('compose', compose),
+            ('carry', lift), ('x', 'X'), ('left', e(p(first), o('x'))),
+            ('right', e(q(second), first))], e(p(q(second)), o('x')))
+
+    def split_obstruction():
+        e, p = map(op, ('E', 'p'))
+        chain = quantify(xs('ijk'), arity(e(i, k), e(j, k), e(i, j)))
+        inj = quantify(xs('ij'), arity(e(p(i), p(j)), e(i, j)))
+        return telescope([
+            ('X', universe), ('E', rel), ('V', universe), ('p', arity('X', 'X')),
+            ('chain', chain), ('inj', inj), *xs('xyz'), ('a', e(p('x'), 'z')),
+            ('b', e(p('y'), 'z')), ('different', arity(e('x', 'y'), 'V'))], 'V')
+
+    return {'display_history': display_history, 'split_obstruction': split_obstruction,
+            'entropy_flow': entropy_flow, 'cycle_observation': cycle_observation,
             'ancestry_chain': ancestry_chain, 'missing_input': missing_input,
             'spliced_loop': spliced_loop, 'carry_pin': carry_pin,
             'double_delay': double_delay, 'work_chain': chain, 'work_depart': depart,
@@ -241,6 +264,12 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('RecordOrigins.vr', 'pi-id', 'display_history', None, 'right:E(q(o(g(f(x)))),o(f(x)))',
+         'right:E(q(o(g(f(x)))),o(x))'),
+        ('RecordOrigins.vr', 'pi-id', 'split_obstruction', None, 'b:E(p(y),z)', 'b:E(p(x),z)'),
+        ('RecordOriginsControls.vr', 'finite', 'recover_site', 8, 'let m = x!=y;', 'let m = x!=e;'),
+        ('RecordOriginsControls.vr', 'finite', 'mark_slice', 8, 'let peer = x!=d;', 'let peer = y!=d;'),
+        ('RecordOriginsControls.vr', 'finite', 'keep_marks', 256, 'let d = t!=w;', 'let d = t!=s;'),
         ('RenewalExchange.vr', 'pi-id', 'entropy_flow', None, 'drop:S(a,c)', 'drop:S(c,a)'),
         ('RenewalExchange.vr', 'pi-id', 'cycle_observation', None, 'v:E(t(y),x)', 'v:E(y,x)'),
         ('RenewalExchangeControls.vr', 'finite', 'correlation_orbit', 8, 'let e1 = x!=y;', 'let e1 = x!=e;'),
