@@ -1,0 +1,16 @@
+// If the unchanged and displaced outputs both satisfied one exact
+// requirement, symmetry and composition would identify them.
+public theorem trace_incompatibility(
+    X:Type,E:fn(X,X)->Type,Void:Type,
+    flip:fn<i:meta X,j:meta X>(E(i,j))->E(j,i),
+    join:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    x:X,y:X,z:X,distinct:fn(E(z,x))->Void,left:E(y,x),right:E(y,z)):Void
+proof = distinct(join(z,y,x,flip(y,z,right),left));
+
+// Project witnesses of one common phase to a smaller request.
+public theorem trace_common_phase(
+    X:Type,L:fn(X,X)->Type,W:fn(X)->Type,
+    trans:fn<i:meta X,j:meta X,k:meta X>(L(i,j),L(j,k))->L(i,k),
+    realize:fn<i:meta X,j:meta X>(L(i,j),W(j))->W(i),
+    x:X,y:X,z:X,less:L(x,y),fit:L(y,z),row:W(z)):W(x)
+proof = realize(x,z,trans(x,y,z,less,fit),row);

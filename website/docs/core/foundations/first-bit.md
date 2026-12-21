@@ -31,6 +31,8 @@ Ignore the constraint for a moment. Edge exchanges can connect these arrangement
 
 Now strip away the surroundings of that pair one mark at a time. All inputs remain legal. Eventually the isolated mark must move. At one step, removing a single outside mark $k$ switches the response. Put it back. It stays in place while both endpoints change their answer. Two inputs differing at one site give outputs differing at exactly three. This [single-site witness](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlBit.lean) survives even if commands sometimes decline a legal exchange. Different backgrounds can give different witnesses.
 
+Where does the set of admissible arrangements come from? [One common history](./common-history#comparison) can impose a restriction even when every request is individually feasible.
+
 ## How order writes a bit {#order}
 
 For the next construction fix a further rule. Perform each attempted action whenever its result is admissible, otherwise wait. Test admissibility after each individual attempt. For a reversible exchange this rule is itself reversible.

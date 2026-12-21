@@ -325,6 +325,24 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def trace_incompatibility():
+        e = op('E')
+        flip = quantify(xs('ij'), arity(e(i, j), e(j, i)))
+        join = quantify(xs('ijk'), arity(e(i, j), e(j, k), e(i, k)))
+        return telescope([('X', universe), ('E', rel), ('Void', universe),
+                          ('flip', flip), ('join', join), *xs('xyz'),
+                          ('distinct', arity(e('z', 'x'), 'Void')),
+                          ('left', e('y', 'x')), ('right', e('y', 'z'))], 'Void')
+
+    def trace_common_phase():
+        l, witness = op('L'), op('W')
+        trans = quantify(xs('ijk'), arity(l(i, j), l(j, k), l(i, k)))
+        realize = quantify(xs('ij'), arity(l(i, j), witness(j), witness(i)))
+        return telescope([('X', universe), ('L', rel), ('W', arity('X', universe)),
+                          ('trans', trans), ('realize', realize), *xs('xyz'),
+                          ('less', l('x', 'y')), ('fit', l('y', 'z')),
+                          ('row', witness('z'))], witness('x'))
+
     def bit_triangle():
         e, g = op('E'), op('g')
         chain = quantify(xs('ijk'), arity(e(i, j), e(j, k), e(i, k)))
@@ -388,7 +406,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'bit_triangle': bit_triangle, 'bit_growth': bit_growth,
+    return {'trace_incompatibility': trace_incompatibility, 'trace_common_phase': trace_common_phase,
+            'bit_triangle': bit_triangle, 'bit_growth': bit_growth,
             'motion_reflect': motion_reflect, 'motion_splice': motion_splice,
             'path_balance': path_balance, 'owner_split': owner_split,
             'bridge_pin': bridge_pin, 'tag_collision': tag_collision,
@@ -405,6 +424,12 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('TraceConstraint.vr', 'pi-id', 'trace_incompatibility', None, 'right:E(y,z)', 'right:E(z,y)'),
+        ('TraceConstraint.vr', 'pi-id', 'trace_common_phase', None, 'fit:L(y,z)', 'fit:L(z,y)'),
+        ('TraceConstraintControls.vr', 'finite', 'trace_star', 16, 'let bc = b!=c', 'let bc = b==c'),
+        ('TraceConstraintControls.vr', 'finite', 'trace_four', 16, '(a&&c)||(b&&d)', '(a&&c)&&(b&&d)'),
+        ('TraceConstraintControls.vr', 'finite', 'trace_boundary', 8, 'alone && !withOne', 'alone && withOne'),
+        ('TraceConstraintControls.vr', 'finite', 'trace_seven', 128, '!(c||e||f||g)', '!(c||e||f)'),
         ('FirstBit.vr', 'pi-id', 'bit_triangle', None, 'q:E(g(y),z)', 'q:E(g(x),z)'),
         ('FirstBit.vr', 'pi-id', 'bit_growth', None, 'rest:le(z,s)', 'rest:le(s,z)'),
         ('FirstBitControls.vr', 'finite', 'bit_period', 16, 'let j = c&&d', 'let j = c||d'),

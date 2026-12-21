@@ -3376,6 +3376,20 @@ def verify(checker, profile, source, name, cases, mutant):
                 mutation_rejected=reason)
 
 
+def check_registry(specs, logical_types):
+    """Every receipt name denotes one declaration and one checking mode."""
+    owners = {}
+    parametric = set()
+    for filename, _, name, cases, _, _ in specs:
+        if name in owners:
+            raise ValueError(f'duplicate declaration {name} in {owners[name]} and {filename}')
+        owners[name] = filename
+        if cases is None:
+            parametric.add(name)
+    diff = parametric.symmetric_difference(logical_types)
+    expect(not diff, f'logical contract mismatch for {sorted(diff)}')
+
+
 def main():
     from seven_partition_audit import check_seven_partitions
     p = argparse.ArgumentParser(description=__doc__)
@@ -3383,6 +3397,7 @@ def main():
     p.add_argument('--report',type=Path)
     args=p.parse_args()
     checker=args.checker.resolve(strict=True)
+    check_registry(SPECS, LOGICAL_TYPES)
     check_bell_controls((ROOT/'BellControls.vr').read_text(),
                         (ROOT/'BellReplayControls.vr').read_text(), compact, expect)
     check_flow_controls((ROOT/'BellFlowControls.vr').read_text(), compact, expect)

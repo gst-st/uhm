@@ -126,7 +126,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaControlBit', 'ActicaControlOrder', 'ActicaControlNetwork',
            'ActicaControlCycle', 'ActicaControlStock', 'ActicaRetainedCopy',
            'ActicaControlCopy', 'ActicaControlSource', 'ActicaControlBirth',
-           'ActicaControlWitness', 'ActicaControlSurvey')
+           'ActicaControlWitness', 'ActicaControlSurvey',
+           'ActicaOutcomeConflict', 'ActicaTraceComparison', 'ActicaTraceCount',
+           'ActicaPhaseRequests', 'ActicaPhaseCriterion', 'ActicaPhaseOrigin',
+           'ActicaPhaseControl')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -141,7 +144,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
     if args.origins_sweep:
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
-                        'test_first_bit.py'):
+                        'test_first_bit.py', 'test_trace_constraint.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -591,5 +594,21 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ControlWitness.gated', 'UHM.ControlWitness.plain',
                        'UHM.ControlWitness.orbit', 'UHM.ControlWitness.Realized',
                        'UHM.ControlNetwork.Refusal', 'UHM.ControlSurvey.Covers',
-                       'UHM.ControlSurvey.avoid', 'UHM.ControlSurvey.active'))
+                       'UHM.ControlSurvey.avoid', 'UHM.ControlSurvey.active',
+                       'UHM.OutcomeConflict.hit', 'UHM.OutcomeConflict.Boundary.emptyTable',
+                       'UHM.OutcomeConflict.Boundary.Point', 'UHM.OutcomeConflict.Boundary.atLevel',
+                       'UHM.OutcomeConflict.Boundary.model', 'UHM.OutcomeConflict.Boundary.plant',
+                       'UHM.TraceComparison.Pair', 'UHM.TraceComparison.Record',
+                       'UHM.TraceComparison.Request', 'UHM.TraceComparison.changes',
+                       'UHM.TraceComparison.Joint', 'UHM.TraceComparison.Waiting',
+                       'UHM.TraceComparison.records', 'UHM.TraceComparison.replace',
+                       'UHM.TraceComparison.base', 'UHM.TraceComparison.Split',
+                       'UHM.PhaseRequests.Samples', 'UHM.PhaseRequests.sites',
+                       'UHM.PhaseRequests.Period', 'UHM.PhaseRequests.row',
+                       'UHM.PhaseRequests.table', 'UHM.PhaseRequests.meets',
+                       'UHM.PhaseRequests.first', 'UHM.PhaseRequests.allowed',
+                       'UHM.PhaseCriterion.weight', 'UHM.PhaseOrigin.Returns',
+                       'UHM.PhaseOrigin.Least', 'UHM.PhaseOrigin.read',
+                       'UHM.PhaseOrigin.window', 'UHM.PhaseControl.Realizes',
+                       'UHM.PhaseControl.schedule', 'UHM.PhaseControl.Distinction'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

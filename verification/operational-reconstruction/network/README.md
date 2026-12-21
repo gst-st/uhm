@@ -446,6 +446,59 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## Joint feasibility from one history
+
+[OutcomeConflict](../ActicaOutcomeConflict.lean) uses the identity in A2
+and a distinguishing evaluation in A6. Exact demands for the two
+different names have separate witnesses and no common result. A4 brings
+the evaluations to internal commands when both have names. A model of
+all thirteen axioms, A5 injectivity and TEpsHom omits just the moving
+evaluation from the naming map. Its orbit from the anchor is unbounded
+while every word of object commands is stationary. The Autogeny
+production at the supplied resource agrees on every input.
+
+[TraceComparison](../ActicaTraceComparison.lean) reads whether each
+successive name equals the initial one. One change among three evaluations
+gives three records. All six pairs can differ individually. Replacing
+the last comparison in a star can force a triangle of three pairwise
+different binary values. No enlargement of the trace set can realize it.
+Any safe exchange-or-wait policy moving the isolated request must switch
+on an exterior bit. No global decision procedure for name equality is
+assumed. An executable implementation needs access to its comparisons.
+
+[PhaseRequests](../ActicaPhaseRequests.lean) instead uses one autonomous
+history. A request selects offsets that must all read true at a common
+start. The finite search returns the earliest witness or excludes every
+future start under periodicity. [TraceCount](../ActicaTraceCount.lean)
+counts the initial support and all distinct one-mark relocations.
+[PhaseCriterion](../ActicaPhaseCriterion.lean) proves selective feasibility
+at equal size iff the window contains at least two marks and two vacancies.
+The proof covers repeated rotations. With all singleton transfers available
+on a connected graph the same criterion forces contextual exchange.
+For a nonempty signal it also characterizes retained copying by the
+policy executing every feasible exchange.
+
+[PhaseOrigin](../ActicaPhaseOrigin.lean) derives two readings with the
+same least period from the first return of any source with decidable state
+equality and period at least four. Recognizing just the starting point
+gives uniform feasibility. Recognizing the first two points gives selective
+feasibility. The actic and certified production histories agree at every
+step for an invariant label. [PhaseControl](../ActicaPhaseControl.lean)
+proves the decision boundary on forward iterates. Separate starting times
+for the individual requests would erase this obstruction. The results
+concern feasibility and the response required of a controller. No axiom
+has been added that makes a source build or run such a controller.
+
+Run `python3 -B -m unittest test_trace_constraint` here. The action
+bridge's `--origins-sweep` compares earliest times and refusals from
+Lean against independent rotations for every binary word and mask of
+length 1 through 8. [TraceConstraint](TraceConstraint.vr) replays two
+parametric deductions. [Finite checks](TraceConstraintControls.vr)
+cover the star, four-phase criterion, optional refusal and seven-phase
+example. The [runner](replay_verum.py) rejects duplicate declaration
+names and checks exact agreement of the parametric inventory with
+the independent logical contracts before replay.
+
 ## The first control bit
 
 [ControlWitness](../ActicaControlWitness.lean) realizes two distinct transfer

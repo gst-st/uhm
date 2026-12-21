@@ -1,0 +1,66 @@
+// All binary histories at four instants. A star is realizable by
+// changing once. A triangle is impossible even with extra actions.
+fn trace_star(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let ab = a!=b;
+    let ac = a!=c;
+    let ad = a!=d;
+    let bc = b!=c;
+    let star = ab && ac && ad;
+    let triangle = ab && ac && bc;
+    let shifted = ac && bc;
+    !triangle && (star == (ab && (b==c) && (c==d))) &&
+        (shifted == ((a==b) && (b!=c)))
+}
+
+// Four cyclic offsets. At fixed count a discrepancy between
+// neighboring and opposite requests is the only possible obstruction.
+fn trace_four(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let next = (a&&b)||(b&&c)||(c&&d)||(d&&a);
+    let across = (a&&c)||(b&&d);
+    let two = (a!=b) && (c!=d);
+    let halves = (a==b) && (c==d) && (a!=c);
+    (next!=across) == (two||halves)
+}
+
+// The three stages of deletion from the star. No eagerness at
+// the intermediate state is assumed. Track the first failed move.
+fn trace_boundary(alone:Bool,withOne:Bool,withBoth:Bool)->Bool
+    ensures result
+{
+    let early = alone && !withOne;
+    let late = withOne && !withBoth;
+    !(alone && !withBoth) || (early!=late)
+}
+
+// Common phase for the seven rotations of a single reading.
+// A choice of phase for each requested offset would accept all masks.
+fn trace_seven(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool,g:Bool)->Bool
+    ensures result
+{
+    let zero = !(c||e||f||g);
+    let one = !(d||f||g||a);
+    let two = !(e||g||a||b);
+    let three = !(f||a||b||c);
+    let four = !(g||b||c||d);
+    let five = !(a||c||d||e);
+    let six = !(b||d||e||f);
+    let any = zero||one||two||three||four||five||six;
+    let triple = (a&&b&&d)||(b&&c&&e)||(c&&d&&f)||(d&&e&&g)||
+        (e&&f&&a)||(f&&g&&b)||(g&&a&&c);
+    let ab = a&&b;
+    let abc = ab&&c;
+    let pairC = ab||((a||b)&&c);
+    let pairD = pairC||((a||b||c)&&d);
+    let pairE = pairD||((a||b||c||d)&&e);
+    let pairF = pairE||((a||b||c||d||e)&&f);
+    let highD = abc||(pairC&&d);
+    let highE = highD||(pairD&&e);
+    let highF = highE||(pairE&&f);
+    let highG = highF||(pairF&&g);
+    let fourOrMore = (abc&&d)||(highD&&e)||(highE&&f)||(highF&&g);
+    any == (!highG || (triple && !fourOrMore))
+}
