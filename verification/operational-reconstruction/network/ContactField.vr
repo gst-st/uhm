@@ -1,0 +1,22 @@
+// Composition of two measured displacements in a cancellative action.
+// Intermediate states y and w can differ.
+public theorem path_balance(
+    X:Type,E:fn(X,X)->Type,add:fn(X,X)->X,
+    join:fn<i:meta X,j:meta X,k:meta X,p:meta X,q:meta X>(
+        E(add(i,p),j),E(add(j,q),k))->E(add(i,add(p,q)),k),
+    cut:fn<i:meta X,j:meta X,k:meta X,t:meta X>(
+        E(add(i,j),t),E(add(i,k),t))->E(j,k),
+    x:X,y:X,w:X,z:X,a:X,b:X,c:X,d:X,
+    u:E(add(x,a),y),v:E(add(y,b),z),r:E(add(x,c),w),s:E(add(w,d),z)):
+    E(add(a,b),add(c,d))
+proof = cut(x,add(a,b),add(c,d),z,join(x,y,z,a,b,u,v),join(x,w,z,c,d,r,s));
+
+// Equal internal states cannot yield different observations after the
+// same deterministic step, even when the present observation is empty.
+public theorem owner_split(
+    X:Type,Y:Type,E:fn(X,X)->Type,H:fn(Y,Y)->Type,Void:Type,
+    f:fn(X)->X,see:fn(X)->Y,
+    step:fn<i:meta X,j:meta X>(E(i,j))->E(f(i),f(j)),
+    read:fn<i:meta X,j:meta X>(E(i,j))->H(see(i),see(j)),
+    x:X,y:X,apart:fn(H(see(f(x)),see(f(y))))->Void,same:E(x,y)): Void
+proof = apart(read(f(x),f(y),step(x,y,same)));

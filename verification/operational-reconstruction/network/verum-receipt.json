@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "138133865d385ce6ece78fcbbe41fc4340c7c44c9b53dc92b427ebe23c008e46",
+  "work_contracts_sha256": "67bf083cb967ec9bba19828628fd8c91de92bf3bba0ceed1adddcb17ba963423",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4492,6 +4492,51 @@
       "source_sha256": "c4d2a92c349f6a6eda3ce135cd82f6dbac9d4c72b3c806e74760aafb8db56d5a",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "dcafb7aec4c28241dde3133a13b19d45a2dbb05802aaf2cdf6de1f45fa351dc0",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "path_balance",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "6d37b82e9b361d86eac76530577538800f1ebffdb8d0a722e506b703b9a41f95",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "356c356ca33cb83ce3e6db93d3a9a9603770d6fe809cfebcc8c1d3f81b9da10e",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "owner_split",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "6d37b82e9b361d86eac76530577538800f1ebffdb8d0a722e506b703b9a41f95",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "945648cc89e3031f0b720073d62596d867d0fd0c3fa2110d00629cfc25fadbcd",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "slot_conflict",
+      "profile": "finite",
+      "cases": 64,
+      "source_sha256": "10560a994b2dfa9f96d094919832aa4b09c0a0d16f03104363728fac589267a3",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "77c08e03579ad733ad6e106429e70fcfe8491ccb83a53de3098ea490cffb208d",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "loan_step",
+      "profile": "finite",
+      "cases": 16,
+      "source_sha256": "10560a994b2dfa9f96d094919832aa4b09c0a0d16f03104363728fac589267a3",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "6f0b3a654261aeb5c49ef8ef3f6ccc20185455b82dcdda423403dcbfc872fbc4",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "owner_cycle",
+      "profile": "finite",
+      "cases": 4,
+      "source_sha256": "10560a994b2dfa9f96d094919832aa4b09c0a0d16f03104363728fac589267a3",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "577417337b57538c1a7ace96007f253b9a95271c53d839e90ea661b5f2602f69",
       "mutation_rejected": "type_mismatch"
     },
     {

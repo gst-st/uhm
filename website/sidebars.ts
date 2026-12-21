@@ -62,6 +62,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/self-renewing-distinctions',
         'core/foundations/carrier-choice',
         'core/foundations/bond-genesis',
+        'core/foundations/contact-order',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

@@ -446,6 +446,40 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## Recovering contact costs, links and order
+
+[The experiment](../../../website/docs/core/foundations/contact-order.md)
+uses primary changes of binary requests and a register of interchangeable units.
+It separates observability, accounting, exclusion and deterministic scheduling.
+
+* [PassAmbiguity](../ActicaPassAmbiguity.lean) classifies the shortest
+  implementations of a rotation and gives an intermediate probe.
+  [ContactRow](../ActicaContactRow.lean) extracts the unique threshold and
+  remainder from a successful trial under the spare-unit law. Their difference
+  is the cost. Their minimum is the deposit.
+* [ContactField](../ActicaContactField.lean) constructs a potential on the
+  full finite cube iff reversal and square tests pass. Any covering list
+  works, even with repeats. [ContactCut](../ActicaContactCut.lean) proves
+  the exact criteria for separating the energy and the full reply tables.
+  [ContactOrder](../ActicaContactOrder.lean) derives thresholds for two
+  operations and proves the closed-set obstruction for arbitrary detours.
+* [ContactHosts](../ActicaContactHosts.lean) derives the actual transition
+  from the least external stock among feasible assignments and conservation.
+  [ContactSupply](../ActicaContactSupply.lean) identifies a common exclusive
+  host and [ContactCarrier](../ActicaContactCarrier.lean) connects its cost
+  to the memory experiment. Calibrating work per unit is a separate problem.
+* [HostAlternation](../ActicaHostAlternation.lean) derives the visible graph,
+  proves the memory bound, classifies the two-step map under reflection
+  symmetry and embeds motion, priority and rest into the same axiom system.
+  One step of the classification means one actual toggle.
+
+Run `python3 -B -m unittest test_contact_field` for direct matching, graph
+integration, incomplete-cube controls, cut enumeration and controller checks.
+The bridge flag `--origins-sweep` also compares actual Lean outputs with the
+independent implementation. [Verum](ContactField.vr) checks cancellation
+and the need for distinct internal states. [Finite controls](ContactFieldControls.vr)
+test ownership, eligibility and conservation. The full criteria are in Lean.
+
 ## What activates a source and supplies a writable cell?
 
 [BondOrigin](../ActicaBondOrigin.lean) realizes both a stationary diagonal and a

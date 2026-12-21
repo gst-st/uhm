@@ -114,7 +114,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaBondCell', 'ActicaBondPulse', 'ActicaBondCapacity',
            'ActicaBondPress', 'ActicaBondCapture', 'ActicaBondTree',
            'ActicaBondActivation', 'ActicaBondWork', 'ActicaBondMachine',
-           'ActicaBondOrbit', 'ActicaBondOrigin')
+           'ActicaBondOrbit', 'ActicaBondOrigin',
+           'ActicaPassAmbiguity', 'ActicaContactRow', 'ActicaContactField',
+           'ActicaContactCut', 'ActicaContactOrder', 'ActicaContactSupply',
+           'ActicaContactHosts', 'ActicaHostAlternation', 'ActicaContactCarrier')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -127,7 +130,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
-        for control in ('test_return_memory.py', 'test_carrier_choice.py', 'test_bond_genesis.py'):
+        for control in ('test_return_memory.py', 'test_carrier_choice.py',
+                        'test_bond_genesis.py', 'test_contact_field.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -480,4 +484,39 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.BondMachine.Equilibrated', 'UHM.BondOrbit.swap',
                        'UHM.BondOrbit.wire', 'UHM.BondOrbit.Transitive',
                        'UHM.BondOrigin.Realized'))
+        public.update(('UHM.PassAmbiguity.Edge', 'UHM.PassAmbiguity.next',
+                       'UHM.PassAmbiguity.Frame', 'UHM.PassAmbiguity.swap',
+                       'UHM.PassAmbiguity.run', 'UHM.PassAmbiguity.Effect',
+                       'UHM.PassAmbiguity.classify', 'UHM.PassAmbiguity.applyEffect',
+                       'UHM.PassAmbiguity.marker', 'UHM.ContactRow.Raw',
+                       'UHM.ContactRow.Row', 'UHM.ContactRow.Spare',
+                       'UHM.ContactRow.reply', 'UHM.ContactRow.cost',
+                       'UHM.ContactRow.reserve', 'UHM.ContactRow.extract',
+                       'UHM.ContactRow.chain', 'UHM.ContactField.State',
+                       'UHM.ContactField.Reading', 'UHM.ContactField.Table',
+                       'UHM.ContactField.toggle', 'UHM.ContactField.fee',
+                       'UHM.ContactField.Exact', 'UHM.ContactField.Closed',
+                       'UHM.ContactField.erase', 'UHM.ContactField.paid',
+                       'UHM.ContactField.potential', 'UHM.ContactField.difference',
+                       'UHM.ContactCut.mix', 'UHM.ContactCut.Separate',
+                       'UHM.ContactCut.Local', 'UHM.ContactOrder.run',
+                       'UHM.ContactOrder.Travel', 'UHM.ContactOrder.rim',
+                       'UHM.ContactOrder.ClosedAt', 'UHM.ContactOrder.Block',
+                       'UHM.ContactOrder.Starts', 'UHM.ContactOrder.Reversible',
+                       'UHM.ContactOrder.pair', 'UHM.ContactSupply.Packed',
+                       'UHM.ContactSupply.load', 'UHM.ContactSupply.increment',
+                       'UHM.ContactSupply.separate', 'UHM.ContactSupply.seats',
+                       'UHM.ContactSupply.count', 'UHM.ContactSupply.device',
+                       'UHM.ContactSupply.occupied', 'UHM.ContactSupply.vacant',
+                       'UHM.ContactSupply.single', 'UHM.ContactHosts.Eligible',
+                       'UHM.ContactHosts.Possible', 'UHM.ContactHosts.Least',
+                       'UHM.ContactHosts.Contact', 'UHM.HostAlternation.Visible',
+                       'UHM.HostAlternation.bits', 'UHM.HostAlternation.Allowed',
+                       'UHM.HostAlternation.Next', 'UHM.HostAlternation.Covers',
+                       'UHM.HostAlternation.mirror', 'UHM.HostAlternation.Marked',
+                       'UHM.HostAlternation.observe', 'UHM.HostAlternation.move',
+                       'UHM.HostAlternation.reflect', 'UHM.HostAlternation.stock',
+                       'UHM.HostAlternation.Realized', 'UHM.HostAlternation.priority',
+                       'UHM.ContactCarrier.sharedLoad', 'UHM.ContactCarrier.common',
+                       'UHM.ContactCarrier.deposit', 'UHM.ContactCarrier.opposite'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

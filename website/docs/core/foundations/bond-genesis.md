@@ -63,6 +63,8 @@ $$
 
 For a positive difference, take three stable patches and allow controlled transfers between pairs. Their eight possible digit triples fit in the nine modes of two patches. The third can be made idle by a reversible transformation. All first bits remain in place. If the original interaction stays on, the final block energy increases by **at least** $\Delta$. Changing the interaction instead requires a separate account of the switching apparatus. [Energy proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBondWork.lean). Stability alone does not explain relaxation into a stable state.
 
+In the [shared host model](./contact-order#host), feasible assignments determine the energy gap in units of external stock. The same experiment reveals how scarcity constrains order and how much memory alternation requires.
+
 ## How to free a cell without an external record {#press}
 
 [T] At fixed polarity of each patch, a reversible permutation of $k$ three-mode patches can free the first $j$ of them for every initial digit word precisely when

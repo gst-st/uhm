@@ -325,7 +325,30 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
-    return {'bridge_pin': bridge_pin, 'tag_collision': tag_collision,
+    def path_balance():
+        e, add = op('E'), op('add')
+        join = quantify(xs('ijkpq'), arity(e(add(i, 'p'), j), e(add(j, 'q'), k),
+                                           e(add(i, add('p', 'q')), k)))
+        cut = quantify(xs('ijkt'), arity(e(add(i, j), 't'), e(add(i, k), 't'), e(j, k)))
+        return telescope([
+            ('X', universe), ('E', rel), ('add', arity('X', 'X', 'X')),
+            ('join', join), ('cut', cut), *xs('xywzabcd'),
+            ('u', e(add('x', 'a'), 'y')), ('v', e(add('y', 'b'), 'z')),
+            ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
+            e(add('a', 'b'), add('c', 'd')))
+
+    def owner_split():
+        e, hrel, f, see = map(op, ('E', 'H', 'f', 'see'))
+        step = quantify(xs('ij'), arity(e(i, j), e(f(i), f(j))))
+        read = quantify(xs('ij'), arity(e(i, j), hrel(see(i), see(j))))
+        return telescope([
+            ('X', universe), ('Y', universe), ('E', rel), ('H', arity('Y', 'Y', universe)),
+            ('Void', universe), ('f', arity('X', 'X')), ('see', arity('X', 'Y')),
+            ('step', step), ('read', read), *xs('xy'),
+            ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
+
+    return {'path_balance': path_balance, 'owner_split': owner_split,
+            'bridge_pin': bridge_pin, 'tag_collision': tag_collision,
             'seed_pin': seed_pin, 'blank_required': blank_required,
             'continuation_step': continuation_step, 'return_pull': return_pull,
             'display_history': display_history, 'split_obstruction': split_obstruction,
@@ -339,6 +362,11 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('ContactField.vr', 'pi-id', 'path_balance', None, 'r:E(add(x,c),w)', 'r:E(add(x,c),y)'),
+        ('ContactField.vr', 'pi-id', 'owner_split', None, 'same:E(x,y)', 'same:E(x,x)'),
+        ('ContactFieldControls.vr', 'finite', 'slot_conflict', 64, 'a && (e||f)', 'a && (e||d)'),
+        ('ContactFieldControls.vr', 'finite', 'loan_step', 16, 'let debit = !on', 'let debit = on'),
+        ('ContactFieldControls.vr', 'finite', 'owner_cycle', 4, 'let t3 = if full', 'let t3 = if !full'),
         ('BondGenesis.vr', 'pi-id', 'bridge_pin', None, 'stable:E(b(a(x)),x)', 'stable:E(x,x)'),
         ('BondGenesis.vr', 'pi-id', 'tag_collision', None, 'same:H(t(x),t(y))', 'same:H(t(x),t(x))'),
         ('BondGenesisControls.vr', 'finite', 'bond_sector', 16, 'let z = a==d;', 'let z = a==c;'),

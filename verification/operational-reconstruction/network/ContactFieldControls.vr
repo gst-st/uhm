@@ -1,0 +1,39 @@
+// a,b,c are the eligible hosts of one request. d,e,f serve the other.
+// A direct assignment is tested against the single common host condition.
+fn slot_conflict(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let both = (a||b||c) && (d||e||f);
+    let fit = (a && (e||f)) || (b && (d||f)) || (c && (d||e));
+    let first = a && d && !(b||c||e||f);
+    let second = b && e && !(a||c||d||f);
+    let third = c && f && !(a||b||d||e);
+    (both && !fit)==(first||second||third)
+}
+
+// With a single shared seat, changing one request borrows exactly
+// on entry to the full pair and refunds exactly on exit from it.
+fn loan_step(a:Bool,b:Bool,i:Bool,free:Bool)->Bool
+    ensures result
+{
+    let before = a && b;
+    let after = if i { a && !b } else { !a && b };
+    let on = if i { b } else { a };
+    let other = if i { a } else { b };
+    let debit = !on && other;
+    let credit = on && other;
+    (debit==(after && !before)) && (credit==(before && !after))
+        && ((!debit || free)==(!after || before || free))
+}
+
+// The two empty representatives lead to opposite owners.
+// Four changes restore the entire internal state.
+fn owner_cycle(full:Bool,tag:Bool)->Bool
+    ensures result
+{
+    let t1 = if full { tag } else { !tag };
+    let t2 = if !full { t1 } else { !t1 };
+    let t3 = if full { t2 } else { !t2 };
+    let t4 = if !full { t3 } else { !t3 };
+    (t2!=tag) && (t4==tag) && (full || (t1!=tag))
+}
