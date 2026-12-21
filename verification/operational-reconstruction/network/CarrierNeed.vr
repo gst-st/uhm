@@ -1,0 +1,19 @@
+// The second copy of i reaches a height h. In a non-skipping
+// lower row this grants the adjacent response, closing the shuttle.
+public theorem need_return(
+    X:Type,F:fn(X,X)->Type,L:fn(X,X)->Type,
+    Y:Type,R:fn(Y,Y)->Type,
+    lower:fn<a:meta X,b:meta X,c:meta X>(L(b,c),F(a,c))->F(a,b),
+    join:fn<u:meta Y,v:meta Y,w:meta Y>(R(u,v),R(v,w))->R(u,w),
+    i:X,n:X,h:X,x:Y,y:Y,near:L(n,h),far:F(i,h),back:F(n,i),
+    write:R(x,y),merge:fn(F(n,i),F(i,n))->R(y,x)):R(x,x)
+proof = join(x,y,x,write,merge(back,lower(i,n,h,near,far)));
+
+// A single remainder cannot serve two levels separated by a full
+// restoration window. The translation t is order preserving.
+public theorem need_separation(
+    X:Type,L:fn(X,X)->Type,t:fn(X)->X,Void:Type,
+    shift:fn<a:meta X,b:meta X>(L(a,b))->L(t(a),t(b)),
+    trans:fn<a:meta X,b:meta X,c:meta X>(L(a,b),L(b,c))->L(a,c),
+    r:X,i:X,j:X,base:L(r,i),gap:L(t(i),j),late:fn(L(t(r),j))->Void):Void
+proof = late(trans(t(r),t(i),j,shift(r,i,base),gap));

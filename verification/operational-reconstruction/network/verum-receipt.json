@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "468ad653cf5a5f9f4173eca511e27a1ec15b55142fc804ae57d1b12e07ebfee1",
+  "work_contracts_sha256": "97eb84255f286312d198352d4463c12933f17259abc20a074cdb7588f890691a",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4492,6 +4492,42 @@
       "source_sha256": "c4d2a92c349f6a6eda3ce135cd82f6dbac9d4c72b3c806e74760aafb8db56d5a",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "dcafb7aec4c28241dde3133a13b19d45a2dbb05802aaf2cdf6de1f45fa351dc0",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "need_return",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "f9ab0fe89240ac07191e8ff907a1ce3a572b197b94f95f82a2bce95278b169a1",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "f7751f40397f15309c30b03bf2b32da96be09fbba462a512ca6f5c3b542ed837",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "need_separation",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "f9ab0fe89240ac07191e8ff907a1ce3a572b197b94f95f82a2bce95278b169a1",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "c2dc35c7c067fdff5ba82d083751fb6239540375e95d41bebbfaa45dc47b661f",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "need_window",
+      "profile": "finite",
+      "cases": 32,
+      "source_sha256": "45efe59cc045c9cc764e0a77c99612d9ff783e3b20fd3c1de391946d88709eda",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "ed3b895f870399e5eafd6ca40f3b3295d6bcf6c56434b06cd898344f29b3f44d",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "need_triangle",
+      "profile": "finite",
+      "cases": 64,
+      "source_sha256": "45efe59cc045c9cc764e0a77c99612d9ff783e3b20fd3c1de391946d88709eda",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "cd611fa427beadba1df5659ab0245f330af313046db3779ec69ecdb7554a9a12",
       "mutation_rejected": "type_mismatch"
     },
     {

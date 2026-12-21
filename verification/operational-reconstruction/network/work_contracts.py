@@ -325,6 +325,27 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def need_return():
+        f, l, r = op('F'), op('L'), op('R')
+        lower = quantify(xs('abc'), arity(l('b', 'c'), f('a', 'c'), f('a', 'b')))
+        join = quantify([(v, 'Y') for v in 'uvw'],
+                        arity(r('u', 'v'), r('v', 'w'), r('u', 'w')))
+        return telescope([
+            ('X', universe), ('F', rel), ('L', rel), ('Y', universe),
+            ('R', arity('Y', 'Y', universe)), ('lower', lower), ('join', join),
+            *xs('inh'), ('x', 'Y'), ('y', 'Y'), ('near', l('n', h)), ('far', f(i, h)),
+            ('back', f('n', i)), ('write', r('x', 'y')),
+            ('merge', arity(f('n', i), f(i, 'n'), r('y', 'x')))], r('x', 'x'))
+
+    def need_separation():
+        l, t = op('L'), op('t')
+        shift = quantify(xs('ab'), arity(l('a', 'b'), l(t('a'), t('b'))))
+        trans = quantify(xs('abc'), arity(l('a', 'b'), l('b', 'c'), l('a', 'c')))
+        return telescope([
+            ('X', universe), ('L', rel), ('t', arity('X', 'X')), ('Void', universe),
+            ('shift', shift), ('trans', trans), *xs('rij'), ('base', l('r', i)),
+            ('gap', l(t(i), j)), ('late', arity(l(t('r'), j), 'Void'))], 'Void')
+
     def contact_confined():
         r, m = op('R'), op('m')
         chain = quantify(xs('ijk'), arity(r(i, j), r(j, k), r(i, k)))
@@ -425,7 +446,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'contact_confined': contact_confined, 'contact_exclusion': contact_exclusion,
+    return {'need_return': need_return, 'need_separation': need_separation,
+            'contact_confined': contact_confined, 'contact_exclusion': contact_exclusion,
             'trace_incompatibility': trace_incompatibility, 'trace_common_phase': trace_common_phase,
             'bit_triangle': bit_triangle, 'bit_growth': bit_growth,
             'motion_reflect': motion_reflect, 'motion_splice': motion_splice,
@@ -444,6 +466,10 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('CarrierNeed.vr', 'pi-id', 'need_return', None, 'near:L(n,h)', 'near:L(h,n)'),
+        ('CarrierNeed.vr', 'pi-id', 'need_separation', None, 'gap:L(t(i),j)', 'gap:L(t(j),i)'),
+        ('CarrierNeedControls.vr', 'finite', 'need_window', 32, 'same||(h&&second)', 'same||second'),
+        ('CarrierNeedControls.vr', 'finite', 'need_triangle', 64, '(!b||a)&&(!c||b)', '(!b||a)&&(!b||c)'),
         ('MovingGoal.vr', 'pi-id', 'contact_confined', None, 'inside:R(s,y)', 'inside:R(y,s)'),
         ('MovingGoal.vr', 'pi-id', 'contact_exclusion', None, 'later:L(n,v)', 'later:L(v,n)'),
         ('MovingGoalControls.vr', 'finite', 'contact_row', 128, 'let lower = !far||near', 'let lower = !near||far'),

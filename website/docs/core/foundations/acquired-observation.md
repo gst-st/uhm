@@ -108,6 +108,8 @@ This is transfer within the specified contact family. Both copies must start wit
 
 For one fixed input the record settles after the first success. The repertoire of probes keeps growing. New evidence about other phenomena has to come from the environment being studied. A rising counter alone supplies no such evidence.
 
+The [carrier experiment](./need-for-development#meaning) removes the externally assigned growth target. It tests whether the source can keep interacting without making its next instrument.
+
 ## How to challenge the model {#test}
 
 [Protocol] Hide the load, fix the horizon in advance and compare inputs $t-1,t,t+1$ for $t>0$. First expose only the transition bit, then only the final position. In the first experiment the record separates $t-1$ from the rest. Distinguishing $t$ and $t+1$ takes one more probe. In the second experiment command $b$ leaves both loads $b,b+1$ at $b+1$ yet calls for opposite decisions. Success on both copies with identical prior histories would reveal another channel or a failure of the contact model. Laboratory confirmation and [subjective experience](/docs/consciousness/overview#access) each require further evidence.

@@ -260,6 +260,40 @@ Use `--replay-kernels` for the proof closures. Verum checks
 with a rejected mutation for each declaration. The unbounded claims
 and the exact cost of delayed choice are Lean theorems.
 
+## When continuation forces development
+
+[Contact](../ActicaCarrierNeed.lean) represents an actual write or a
+mutual merge on a directed edge. [Accounting](../ActicaCarrierCost.lean)
+derives the least nonnegative additive integer rank with zero for a
+vacancy. It bounds all event sequences regardless of scheduling or
+write fidelity. [Cycle detection](../ActicaCarrierCycle.lean) equates
+the absence of a two-event return on three sites at all levels with
+exclusion of every positive finite cycle. This needs lower firing rows
+and an active diagonal. [The four-event counterexample](../ActicaCarrierGap.lean)
+discharges every adjacent test when lower closure is dropped. Two sites
+with faithful writes cannot cycle. [The endpoint bound](../ActicaCarrierFrontier.lean)
+also exhibits a refusal test above any fixed command ceiling.
+
+[Autonomous recontact](../ActicaRecontact.lean) uses a residual level
+and no primitive copy instruction. [Retries](../ActicaRecontactTime.lean)
+change the activation condition. Each attempt includes a reciprocal
+test on the displaced result. [Capacity](../ActicaRecontactCapacity.lean)
+solves the finite interval cover over all encodings at a uniform attempt
+limit. The bound counts decoded values of the resting carrier only.
+[The bridge](../ActicaRecontactBridge.lean) checks the actual execution
+with the primary axioms, a constant organizational label, its network
+projection for faithful recontact and an indistinguishable finite prefix
+before arrest. These premises alone do not force motion.
+
+The action audit includes all nine modules. With `--origins-sweep` it
+executes Lean against [the independent simulator](test_carrier_need.py).
+For finite state graph and cover checks run
+`python3 -B -m unittest test_carrier_need` here. Use `--replay-kernels`
+for proof closure audits. The Verum replay covers the [two structural
+implications](CarrierNeed.vr) and [finite tables](CarrierNeedControls.vr)
+with altered obligations under the statement bindings in
+[work_contracts.py](work_contracts.py).
+
 ## Motion, metered work and recovery
 
 [Work](../ActicaWork.lean) reconstructs the least nonnegative storage

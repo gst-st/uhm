@@ -1,0 +1,26 @@
+// i = 2*a+b, r = 2*c+d. Keep the overflow bit for i+1, r+1
+// and r+2. h selects a second available attempt. Compare to i-r.
+fn need_window(a:Bool,b:Bool,c:Bool,d:Bool,h:Bool)->Bool
+    ensures result
+{
+    let same = ((a&&b)==(c&&d))&&((a!=b)==(c!=d))&&((!b)==(!d));
+    let second = ((a&&b)==c)&&((a!=b)==(!c))&&((!b)==d);
+    let recovered = same||(h&&second);
+    let borrow = !b&&d;
+    let negative = (!a&&c)||((a==c)&&borrow);
+    let high = (a!=c)!=borrow;
+    let within = !negative && !high && ((b==d)||h);
+    recovered == within
+}
+
+// Four levels, diagonal and lower triangle enabled. The six free
+// responses are 01,02,03,12,13,23. On lower rows, the three adjacent
+// returns alone detect every deviation from the unit law.
+fn need_triangle(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let low = (!b||a)&&(!c||b)&&(!e||d);
+    let cycle = a||d||f;
+    let unit = !(a||b||c||d||e||f);
+    !low || ((!cycle)==unit)
+}

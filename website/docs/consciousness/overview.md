@@ -32,6 +32,8 @@ Two goals now separate. Recovering a property requires it to agree within each o
 
 A concrete test of reuse is to select a new question after the original input has changed. In the [two-site experiment](/docs/core/foundations/acquired-observation#record), a retained count answers every earlier accessible threshold question and eventually serves as a command itself. The test establishes functional access within a specified family of questions. It leaves the character of any experience undetermined.
 
+A successful return can hide the loss of a local trace. [Vary the recovery time](/docs/core/foundations/need-for-development#trade) while holding the input and the other carrier fixed. In a two-site model the same result can be reconstructed from an erased trace with enough attempts. The distinction concerns the location of memory and the work of recovery. A felt need cannot be inferred from it.
+
 ## Can the question write the answer? {#writing}
 
 Suppose two questions compete for one free place in memory. Either answer can be retained on a fresh trial. Ask both and the first answer occupies the place. A later reader may identify **which question came first** even if nothing about the episode survived. To test retention, vary the original episode independently of question order. To test the effect of asking, keep the episode fixed and reverse the order. [An experiment with both controls](./empirical/overview#order-test)

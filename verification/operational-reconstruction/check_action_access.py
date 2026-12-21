@@ -133,7 +133,15 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaMovingGoal', 'ActicaReciprocalChoice',
            'ActicaLearningLoop', 'ActicaLearningSchedule',
            'ActicaLearningTrials', 'ActicaLearningSupply',
-           'ActicaLearningTransfer')
+           'ActicaLearningTransfer',
+           'ActicaCarrierNeed',
+           'ActicaCarrierCost',
+           'ActicaCarrierCycle',
+           'ActicaCarrierFrontier',
+           'ActicaRecontact',
+           'ActicaRecontactTime',
+           'ActicaRecontactCapacity',
+           'ActicaRecontactBridge', 'ActicaCarrierGap')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -149,7 +157,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
                         'test_first_bit.py', 'test_trace_constraint.py',
-                        'test_acquired_observation.py'):
+                        'test_acquired_observation.py', 'test_carrier_need.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -654,5 +662,37 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.LearningLoop.program',
                        'UHM.LearningLoop.save',
                        'UHM.LearningLoop.Correct',
-                       'UHM.LearningLoop.Ready'))
+                       'UHM.LearningLoop.Ready',
+                       'UHM.CarrierNeed.Slot',
+                       'UHM.CarrierNeed.Table',
+                       'UHM.CarrierNeed.Contact',
+                       'UHM.CarrierNeed.UnitLaw',
+                       'UHM.CarrierNeed.Step',
+                       'UHM.CarrierNeed.Walk',
+                       'UHM.CarrierNeed.scale',
+                       'UHM.CarrierNeed.weight',
+                       'UHM.CarrierNeed.sum',
+                       'UHM.CarrierNeed.CycleFree',
+                       'UHM.CarrierNeed.Port',
+                       'UHM.CarrierNeed.link',
+                       'UHM.CarrierNeed.row',
+                       'UHM.CarrierNeed.NoShuttle',
+                       'UHM.CarrierNeed.late',
+                       'UHM.CarrierNeed.Uniform',
+                       'UHM.Recontact.Pair',
+                       'UHM.Recontact.ready',
+                       'UHM.Recontact.spent',
+                       'UHM.Recontact.tick',
+                       'UHM.Recontact.orbit',
+                       'UHM.Recontact.Events',
+                       'UHM.Recontact.reciprocal',
+                       'UHM.Recontact.rearm',
+                       'UHM.Recontact.coupled',
+                       'UHM.Recontact.Restores',
+                       'UHM.Recontact.Fits',
+                       'UHM.Recontact.visible',
+                       'UHM.Recontact.wire',
+                       'UHM.Recontact.clip',
+                       'UHM.CarrierNeed.gap',
+                       'UHM.CarrierNeed.triple'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

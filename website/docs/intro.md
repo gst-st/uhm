@@ -16,6 +16,8 @@ UHM studies this relation between action, observation and the ability to act aga
 
 A harder case starts with a single command. [How can the source make its next instrument](/docs/core/foundations/acquired-observation) and use the answer to change its immediate objective?
 
+If that action spends the conditions that made it possible, [what must the source restore to act again](/docs/core/foundations/need-for-development#pair)?
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |
