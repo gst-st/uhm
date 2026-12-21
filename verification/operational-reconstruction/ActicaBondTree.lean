@@ -135,13 +135,13 @@ private theorem move_first {v : V} {vs : List V} (h : v ∈ vs) :
   obtain ⟨l,r,rfl⟩ := List.append_of_mem h
   exact ⟨l ++ r,List.perm_middle⟩
 
-/-- Only a crossing edge with unequal bits changes the count. -/
-theorem mass_exchange_iff {vs : List V} (nd : vs.Nodup) (e : Edge V)
+/-- Exact balance across a cut. Contacts outside the two ends cancel. -/
+theorem mass_balance {vs : List V} (nd : vs.Nodup) (e : Edge V)
     (inside : e.1 ∈ vs ∧ e.2 ∈ vs) (d x : Field V) :
-    mass vs d (exchange e x) = mass vs d x ↔ d e.1 = d e.2 ∨ x e.1 = x e.2 := by
+    mass vs d (exchange e x) + (d e.1 && x e.1).toNat + (d e.2 && x e.2).toNat =
+    mass vs d x + (d e.1 && x e.2).toNat + (d e.2 && x e.1).toNat := by
   by_cases eq : e.1 = e.2
-  · rw [exchange_fixed (congrArg x eq)]
-    exact iff_of_true rfl (.inl (congrArg d eq))
+  · rw [exchange_fixed (congrArg x eq),eq]
   obtain ⟨ws,first⟩ := move_first inside.1
   have second := (List.mem_cons.mp (first.mem_iff.mp inside.2)).resolve_left (Ne.symm eq)
   obtain ⟨zs,next⟩ := move_first second
@@ -156,8 +156,16 @@ theorem mass_exchange_iff {vs : List V} (nd : vs.Nodup) (e : Edge V)
     have b : v ≠ e.2 := fun h => right (h ▸ hv)
     simp [exchange,a,b]
   rw [mass_perm perm d (exchange e x),mass_perm perm d x]
-  simp only [mass_cons,exchange_left,exchange_right,rest,← Nat.add_assoc,Nat.add_right_cancel_iff]
-  cases d e.1 <;> cases d e.2 <;> cases x e.1 <;> cases x e.2 <;> decide
+  simp only [mass_cons,exchange_left,exchange_right,rest]
+  omega
+
+/-- Only a crossing edge with unequal bits changes the count. -/
+theorem mass_exchange_iff {vs : List V} (nd : vs.Nodup) (e : Edge V)
+    (inside : e.1 ∈ vs ∧ e.2 ∈ vs) (d x : Field V) :
+    mass vs d (exchange e x) = mass vs d x ↔ d e.1 = d e.2 ∨ x e.1 = x e.2 := by
+  have bal := mass_balance nd e inside d x
+  cases a : d e.1 <;> cases b : d e.2 <;> cases c : x e.1 <;> cases f : x e.2 <;>
+    simp [a,b,c,f] at bal ⊢ <;> omega
 
 theorem mass_sweep {vs : List V} (nd : vs.Nodup) {es : List (Edge V)}
     (cover : Covers vs es) {d : Field V} (same : Along es d) (x : Field V) :

@@ -446,6 +446,55 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## Joint actions and the origin of a conditional response
+
+[Four preparations](../../../website/docs/core/foundations/joint-actions.md)
+separate the order of moves, the cost of their goals and the response of
+a subsequent command. Sites are binary and the full state is visible.
+
+* [SingleContact](../ActicaSingleContact.lean) characterizes the identity
+  and a fixed exchange by inclusion, return and one departure at most.
+  Conservation follows. [ContactIndependence](../ActicaContactIndependence.lean)
+  separates all three tests, including the blind spot at fixed occupancy.
+  [MotionLaw](../ActicaMotionLaw.lean) recovers reciprocal links from
+  singleton probes and relates command words to actual transfers.
+* [MoveEffect](../ActicaMoveEffect.lean) classifies conflicts, commuting
+  moves and jointly opened directions. The mixed count can be positive
+  even if both moves together leave a dead end. An oriented transfer
+  differs from the underlying exchange, which works in either direction.
+  [JointActivation](../ActicaJointActivation.lean) proves the rectangle
+  criterion for involutions without a size or departure bound. Fixed
+  programs preserve the fourth response. A control bit breaks the law
+  while retaining conservation, return and at most one departure.
+* [BondTree](../ActicaBondTree.lean) and [MoveFlow](../ActicaMoveFlow.lean)
+  track cut balances. [FlowSchedule](../ActicaFlowSchedule.lean) proves
+  their sufficiency by executing available arrows and dropping surplus
+  circulations. Fixed directed restrictions are allowed. No intermediate
+  holding constraints, state-dependent links or per-edge quotas are assumed.
+  [MotionPath](../ActicaMotionPath.lean) traces the delivered mark and
+  vacancy. [MotionPair](../ActicaMotionPair.lean) proves the exact price,
+  tie, exclusion and saving tests. [DirectDemand](../ActicaDirectDemand.lean)
+  and [DemandSaving](../ActicaDemandSaving.lean) treat partial goals with
+  overlap on a complete graph.
+* [MotionPolicy](../ActicaMotionPolicy.lean) specifies shortest feedback.
+  [MotionHorizon](../ActicaMotionHorizon.lean) proves saturation and the
+  equality of every computed layer with the word search, including tie
+  order. The finite site list covers all sites, so every lookup hits.
+  [MotionSource](../ActicaMotionSource.lean) realizes the feedback through
+  the actic diagonal and the Autogeny update with the same step count.
+  A stationary source satisfies the axioms with the same conserved count.
+  Neither the commands nor a preference for shortest plans is forced.
+
+Run `python3 -B -m unittest test_motion_pair` for an independent search
+over all 4096 loopless directed graphs on four sites, partial demands,
+controlled exchanges and joint costs. Its `--check-lean` mode is included
+in `--origins-sweep`. It checks 4096 demand outcomes and 2048 actual
+feedback states on all eight undirected graphs on three sites.
+[Verum](MotionPair.vr) checks order reflection and joining traces.
+[Five finite controls](MotionPairControls.vr) test joint opening, the
+two-end bound, competing origins, the fourth corner and the control bit
+with [statement checks and mutations](work_contracts.py).
+
 ## Recovering contact costs, links and order
 
 [The experiment](../../../website/docs/core/foundations/contact-order.md)

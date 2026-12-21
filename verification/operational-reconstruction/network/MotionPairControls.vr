@@ -1,0 +1,64 @@
+// Two probes can each touch either end of a monitored move.
+// Neither end can be touched twice by disjoint probes.
+fn joint_open(x:Bool,y:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let disjoint = !(a&&c) && !(b&&d);
+    let initial = x && !y;
+    let left = (x!=a) && (y==b);
+    let right = (x!=c) && (y==d);
+    let finalOn = ((x!=a)!=c) && ((y!=b)==d);
+    let cross = (a&&d) || (b&&c);
+    let fresh = !initial && !left && !right && finalOn;
+    let lost = initial && !left && !right && !finalOn;
+    !disjoint || ((fresh==(!x && y && cross)) && (lost==(x && !y && cross)))
+}
+
+// Three disjoint probes cannot all be indispensable for a two-end test.
+// The 2-bit tag of each end names its unique writer or no writer.
+fn pair_suffices(x:Bool,y:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let finalOn = (x!=(a||b)) && (y==(c||d));
+    let omitOne = (x!=a) && (y==c);
+    let omitTwo = (x!=b) && (y==d);
+    let omitThree = (x!=(a!=b)) && (y==(c!=d));
+    !finalOn || omitOne || omitTwo || omitThree
+}
+
+// Two goals with two possible suppliers. Once both are individually
+// possible, exclusion means one and the same unique supplier.
+fn joint_sources(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let singles = (a||b) && (c||d);
+    let both = (a&&d) || (b&&c);
+    let tied = (a && c && !b && !d) || (b && d && !a && !c);
+    (singles && !both)==tied
+}
+
+// One output coordinate. The two diagonals agree on both extrema.
+// With three unchanged corners, the remaining bit is forced.
+fn fourth_corner(x:Bool,u:Bool,v:Bool,w:Bool,p:Bool,q:Bool,r:Bool,s:Bool)->Bool
+    ensures result
+{
+    let inputOK = ((x&&w)==(u&&v)) && ((x||w)==(u||v));
+    let outputOK = ((p&&s)==(q&&r)) && ((p||s)==(q||r));
+    let fixed = (p==x) && (q==u) && (r==v);
+    !(inputOK && outputOK && fixed) || (s==w)
+}
+
+// Apply the controlled exchange to every preparation of four sites.
+// The two disjoint exchanges independently set b and d.
+fn control_bit(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let p = if b { d } else { a };
+    let q = if b { a } else { d };
+    let twiceA = if b { q } else { p };
+    let twiceD = if b { p } else { q };
+    let changed = (p!=a) || (q!=d);
+    let trial = (a!=b) && (c!=d);
+    let balance = ((a&&d)==(p&&q)) && ((a||d)==(p||q));
+    (twiceA==a) && (twiceD==d) && balance && (!trial || (changed==(b&&d)))
+}

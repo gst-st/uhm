@@ -97,6 +97,8 @@ Retain one bit on release. With 2 occupied and 2 empty states, let exchanging ow
 
 The thirteen actic axioms and a certified update preserving external stock admit a fixed source, fixed priority and alternation. Requiring a change excludes the fixed source. The remaining assumptions specify what can force a step and what can retain the distinction. They leave open why a physical medium realizes this particular occupancy law, keeps the mark and continues to change.
 
+When can two actions run together, and when do they first activate a third? A [four-preparation experiment](./joint-actions#activation) separates the effects.
+
 ## A distinguishing experiment {#checks}
 
 [P] Prepare both single-owner states. Vary the spare stock independently. Measure each refusal and every returned unit, including reverse operations. The exclusive model predicts a one-unit surcharge for simultaneous occupancy. A pure deposit predicts full refund even when the order is forced. A shared service predicts that the second activation draws nothing after the first paid one unit. Then compare empty states reached after different owners. In the deterministic protocol a change of successor falsifies a description by visible occupancy alone. An external clock or a controller would also store information, so include their state in the test.

@@ -1,0 +1,20 @@
+// An inclusion-preserving involution reflects inclusion as well.
+public theorem motion_reflect(
+    X:Type,L:fn(X,X)->Type,f:fn(X)->X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(L(i,j),L(j,k))->L(i,k),
+    carry:fn<i:meta X,j:meta X>(L(i,j))->L(f(i),f(j)),
+    x:X,y:X,left:L(x,f(f(x))),right:L(f(f(y)),y),image:L(f(x),f(y))):
+    L(x,y)
+proof = chain(x,f(f(x)),y,left,
+    chain(f(f(x)),f(f(y)),y,carry(f(x),f(y),image),right));
+
+// Backward traces meet on a single transfer. Concatenation counts
+// the joining contact once.
+public theorem motion_splice(
+    X:Type,N:Type,P:fn(X,X,N)->Type,add:fn(N,N)->N,
+    join:fn<i:meta X,j:meta X,k:meta X,s:meta N,t:meta N>(
+        P(i,j,s),P(j,k,t))->P(i,k,add(s,t)),
+    a:X,b:X,c:X,d:X,u:N,v:N,one:N,
+    start:P(a,b,u),middle:P(b,c,one),finish:P(c,d,v)):
+    P(a,d,add(add(u,one),v))
+proof = join(a,c,d,add(u,one),v,join(a,b,c,u,one,start,middle),finish);

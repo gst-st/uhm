@@ -325,6 +325,26 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def motion_reflect():
+        le, f = op('L'), op('f')
+        chain = quantify(xs('ijk'), arity(le(i, j), le(j, k), le(i, k)))
+        lift = quantify(xs('ij'), arity(le(i, j), le(f(i), f(j))))
+        return telescope([
+            ('X', universe), ('L', rel), ('f', arity('X', 'X')), ('chain', chain),
+            ('carry', lift), *xs('xy'), ('left', le('x', f(f('x')))),
+            ('right', le(f(f('y')), 'y')), ('image', le(f('x'), f('y')))], le('x', 'y'))
+
+    def motion_splice():
+        path, add = op('P'), op('add')
+        merge = quantify(xs('ijk') + [('s', 'N'), ('t', 'N')],
+                         arity(path(i, j, 's'), path(j, k, 't'), path(i, k, add('s', 't'))))
+        return telescope([
+            ('X', universe), ('N', universe), ('P', arity('X', 'X', 'N', universe)),
+            ('add', arity('N', 'N', 'N')), ('join', merge), *xs('abcd'),
+            ('u', 'N'), ('v', 'N'), ('one', 'N'),
+            ('start', path('a', 'b', 'u')), ('middle', path('b', 'c', 'one')),
+            ('finish', path('c', 'd', 'v'))], path('a', 'd', add(add('u', 'one'), 'v')))
+
     def path_balance():
         e, add = op('E'), op('add')
         join = quantify(xs('ijkpq'), arity(e(add(i, 'p'), j), e(add(j, 'q'), k),
@@ -347,7 +367,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'path_balance': path_balance, 'owner_split': owner_split,
+    return {'motion_reflect': motion_reflect, 'motion_splice': motion_splice,
+            'path_balance': path_balance, 'owner_split': owner_split,
             'bridge_pin': bridge_pin, 'tag_collision': tag_collision,
             'seed_pin': seed_pin, 'blank_required': blank_required,
             'continuation_step': continuation_step, 'return_pull': return_pull,
@@ -362,6 +383,13 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('MotionPair.vr', 'pi-id', 'motion_reflect', None, 'image:L(f(x),f(y))', 'image:L(f(y),f(x))'),
+        ('MotionPair.vr', 'pi-id', 'motion_splice', None, 'middle:P(b,c,one)', 'middle:P(c,b,one)'),
+        ('MotionPairControls.vr', 'finite', 'joint_open', 64, 'let cross = (a&&d)', 'let cross = (a&&c)'),
+        ('MotionPairControls.vr', 'finite', 'pair_suffices', 64, 'let omitOne = (x!=a)', 'let omitOne = (x==a)'),
+        ('MotionPairControls.vr', 'finite', 'joint_sources', 16, 'let both = (a&&d)', 'let both = (a&&c)'),
+        ('MotionPairControls.vr', 'finite', 'fourth_corner', 256, '((p||s)==(q||r))', '((p||s)==(q||s))'),
+        ('MotionPairControls.vr', 'finite', 'control_bit', 16, 'changed==(b&&d)', 'changed==(b||d)'),
         ('ContactField.vr', 'pi-id', 'path_balance', None, 'r:E(add(x,c),w)', 'r:E(add(x,c),y)'),
         ('ContactField.vr', 'pi-id', 'owner_split', None, 'same:E(x,y)', 'same:E(x,x)'),
         ('ContactFieldControls.vr', 'finite', 'slot_conflict', 64, 'a && (e||f)', 'a && (e||d)'),

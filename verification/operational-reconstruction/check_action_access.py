@@ -117,7 +117,12 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaBondOrbit', 'ActicaBondOrigin',
            'ActicaPassAmbiguity', 'ActicaContactRow', 'ActicaContactField',
            'ActicaContactCut', 'ActicaContactOrder', 'ActicaContactSupply',
-           'ActicaContactHosts', 'ActicaHostAlternation', 'ActicaContactCarrier')
+           'ActicaContactHosts', 'ActicaHostAlternation', 'ActicaContactCarrier',
+           'ActicaMoveFlow', 'ActicaSingleContact', 'ActicaContactIndependence',
+           'ActicaDirectDemand', 'ActicaDemandSaving', 'ActicaFlowSchedule',
+           'ActicaMotionPath', 'ActicaMotionPair', 'ActicaMoveEffect',
+           'ActicaMotionLaw', 'ActicaMotionPolicy', 'ActicaMotionHorizon',
+           'ActicaMotionSource', 'ActicaJointActivation')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -131,7 +136,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
-                        'test_bond_genesis.py', 'test_contact_field.py'):
+                        'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -519,4 +524,36 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.HostAlternation.Realized', 'UHM.HostAlternation.priority',
                        'UHM.ContactCarrier.sharedLoad', 'UHM.ContactCarrier.common',
                        'UHM.ContactCarrier.deposit', 'UHM.ContactCarrier.opposite'))
+        public.update(('UHM.MoveFlow.Walk', 'UHM.SingleContact.Below',
+                       'UHM.SingleContact.Monotone', 'UHM.SingleContact.OneLoss',
+                       'UHM.SingleContact.Laws', 'UHM.SingleContact.atom',
+                       'UHM.ContactIndependence.Preserves', 'UHM.ContactIndependence.Elementary',
+                       'UHM.ContactIndependence.Three', 'UHM.ContactIndependence.triangle',
+                       'UHM.ContactIndependence.gated', 'UHM.ContactIndependence.next',
+                       'UHM.ContactIndependence.rotate', 'UHM.ContactIndependence.Four',
+                       'UHM.ContactIndependence.square', 'UHM.ContactIndependence.twin',
+                       'UHM.DirectDemand.size', 'UHM.DirectDemand.vacant',
+                       'UHM.DirectDemand.Disjoint', 'UHM.DirectDemand.Meets',
+                       'UHM.DirectDemand.Fits', 'UHM.DirectDemand.distance',
+                       'UHM.DirectDemand.Attain', 'UHM.DemandSaving.join',
+                       'UHM.DemandSaving.both', 'UHM.DemandSaving.slack',
+                       'UHM.DemandSaving.gain', 'UHM.FlowSchedule.Links',
+                       'UHM.FlowSchedule.flux', 'UHM.FlowSchedule.Balances',
+                       'UHM.MotionPath.Route', 'UHM.MotionPair.Within',
+                       'UHM.MotionPair.Cheapest', 'UHM.MotionPair.Fills',
+                       'UHM.MotionPair.Clears', 'UHM.MotionPair.Change',
+                       'UHM.MotionPair.Both', 'UHM.MotionPair.reverse',
+                       'UHM.MoveEffect.Ready', 'UHM.MoveEffect.Enabled',
+                       'UHM.MoveEffect.Separate', 'UHM.MoveEffect.openCount',
+                       'UHM.MoveEffect.effect', 'UHM.MoveEffect.delta',
+                       'UHM.MoveEffect.mixed', 'UHM.MoveEffect.links',
+                       'UHM.MoveEffect.Fresh', 'UHM.MoveEffect.Lost',
+                       'UHM.MotionLaw.play', 'UHM.MotionLaw.Trial',
+                       'UHM.MotionLaw.Link', 'UHM.MotionPolicy.can',
+                       'UHM.MotionPolicy.policy', 'UHM.MotionHorizon.states',
+                       'UHM.MotionHorizon.Row', 'UHM.MotionHorizon.Layer',
+                       'UHM.MotionHorizon.readRow', 'UHM.MotionHorizon.table',
+                       'UHM.MotionHorizon.feedback',
+                       'UHM.MotionSource.charge', 'UHM.JointActivation.Rectangle',
+                       'UHM.JointActivation.Linear', 'UHM.JointActivation.control'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())
