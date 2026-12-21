@@ -1,0 +1,15 @@
+// Context closure and preservation force the comparison on every
+// additional test. The representation of the record is arbitrary.
+public theorem criterion_extend(
+    X:Type,R:fn(X,X)->Type,P:fn(X)->Type,add:fn(X,X)->X,
+    keep:fn<a:meta X,b:meta X>(R(a,b),P(b))->P(a),
+    extend:fn<a:meta X,b:meta X,c:meta X>(R(a,b))->R(add(a,c),add(b,c)),
+    x:X,y:X,z:X,order:R(x,y),available:P(add(y,z))):P(add(x,z))
+proof = keep(add(x,z),add(y,z),extend(x,y,z,order),available);
+
+// A single distinguishing continuation refutes the order.
+public theorem criterion_apart(
+    X:Type,R:fn(X,X)->Type,P:fn(X)->Type,add:fn(X,X)->X,V:Type,
+    test:fn<a:meta X,b:meta X,c:meta X>(R(a,b),P(add(b,c)))->P(add(a,c)),
+    x:X,y:X,z:X,order:R(x,y),yes:P(add(y,z)),no:fn(P(add(x,z)))->V):V
+proof = no(test(x,y,z,order,yes));

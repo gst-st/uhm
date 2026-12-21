@@ -24,6 +24,8 @@ What gives a signal [a positive or negative value](/docs/core/foundations/intern
 
 What if the two partners cannot both reach the next target? [Change a trace of the losing option](/docs/core/foundations/priority-revision#test). The same first action can lead to repetition, a tie or reversal.
 
+Can two sources agree on **every** comparison today and disagree tomorrow? In a [matched experiment](/docs/core/foundations/evaluation-criteria#memory), a single bit of how they got here determines the difference.
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |

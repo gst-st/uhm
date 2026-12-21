@@ -294,6 +294,55 @@ implications](CarrierNeed.vr) and [finite tables](CarrierNeedControls.vr)
 with altered obligations under the statement bindings in
 [work_contracts.py](work_contracts.py).
 
+## Revising a standard of evaluation
+
+[Two gates](../ActicaCriterionGate.lean) must continue from a single
+recalled record. Two events at each gate suffice for any finite horizon.
+For joint feasibility C and additive challenges, the largest replacement
+relation preserving feasibility and stable under adding a common demand
+is inclusion of residual sets. [The finite comparison](../ActicaCriterionOrder.lean)
+checks each extreme challenge against the original joint records.
+
+[Actual recoveries](../ActicaCriterionEpisode.lean) record nonfinal
+shifts and retained level. At rank m their sum is m. Any one record
+gives a [lower bound](../ActicaCriterionCost.lean) on the number of later
+records needed to replace one unit of recovery by one of retention.
+From (m,0) the earliest possible reversal needs exactly m more encounters.
+Equality specifies every intervening point. Their [integer boundary](../ActicaCriterionGeometry.lean)
+gives the price 2p+q for the entire feasible menu. The mirrored price is
+p+2q. The two inputs are fixed throughout the experiment.
+
+[The controller](../ActicaCriterionRule.lean) uses the last two records.
+It repairs a missing substitution without making the latest record
+redundant in one step. [The feedback proof](../ActicaCriterionRepair.lean)
+checks the actual update on arbitrary valid histories of positive rank,
+shows why restricting admission to past guarantees would halt all growth,
+and identifies the indispensable boundary records at the optimum.
+[On the orbit from zero](../ActicaCriterionOrbit.lean) every turn doubles
+the rank. [Each finite demand](../ActicaCriterionTest.lean) eventually
+remains feasible. The minimum separating challenge at a turn grows as
+the rank divided by two, rounded down.
+
+[Total restoration time](../ActicaCriterionClock.lean) can separate
+opposing strict rankings when the rank is known. [Matching even the
+full comparison table](../ActicaCriterionMemory.lean) fixes all current
+feasibilities, yet leaves [two possible next standards](../ActicaCriterionRevision.lean).
+At fixed current comparisons a single bit is necessary in the worst case
+and sufficient for all future comparisons. [The exact quotient and the
+primary realizations](../ActicaCriterionSource.lean) also exhibit a second
+producer that misses one fixed demand forever. Both preserve the predicate
+of well-formed histories. This is a cycle-level certificate. It does not
+supply unlimited physical storage or select the repair protocol.
+
+Run `python3 -B -m unittest test_criterion` here. The action audit with
+`--origins-sweep` compares [an independent contact simulator](test_criterion.py)
+with Lean on 153 complete histories and their 153 successors. Use
+`--replay-kernels` for proof exports. The Verum receipt includes
+[context extension and refutation](Criterion.vr) and [finite controls
+for the first nontrivial reversal and split witnesses](CriterionControls.vr).
+[Statement bindings](work_contracts.py) include negative mutations.
+Arbitrary horizons and sharp minimality are checked in Lean.
+
 ## Priority under conflicting opportunities
 
 [Choice](../ActicaPriorityChoice.lean) uses two simultaneous contacts.

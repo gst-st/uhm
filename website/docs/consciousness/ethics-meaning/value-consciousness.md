@@ -116,6 +116,8 @@ Which opportunities should be protected? In the [two-carrier experiment](/docs/c
 
 In the [experiment with conflicting opportunities](/docs/core/foundations/priority-revision#scope) the weaker option can take priority because a longer recovery gives its trace more time to grow. To infer a change in the standard of evaluation, one must also match the traces and vary the conflict. A claim about what ought to matter requires its own justification.
 
+[An exchange rate between two capabilities](/docs/core/foundations/evaluation-criteria#cost) can reverse while the principle of preserving future options stays fixed. The result answers which substitutions preserve opportunities. A decision about whose opportunities matter still needs a separate reason.
+
 Let $b_{ik}(x,u)$ be a declared benefit rate and $b^{\mathrm{term}}_{ik}(x)$ a terminal criterion. Define
 
 $$

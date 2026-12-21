@@ -71,6 +71,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/origin-of-need',
         'core/foundations/internal-value',
         'core/foundations/priority-revision',
+        'core/foundations/evaluation-criteria',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

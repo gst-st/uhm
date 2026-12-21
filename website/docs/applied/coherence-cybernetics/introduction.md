@@ -54,6 +54,8 @@ A controller can [compare two recoveries](/docs/core/foundations/origin-of-need#
 
 [Measure how long an option can keep winning](/docs/core/foundations/priority-revision#limit). When each recovery step writes once across the pair, every repeat spends at least one unit of the initial lead. A longer run rules out this wiring and timing together. Log the pre-probe traces, recovery contacts and first tie separately.
 
+[Before compressing a controller’s memory](/docs/core/foundations/evaluation-criteria#experiment), test both its current decisions and how they change after a new contact. Log which two signals belonged to the same encounter. Storing each maximum independently can invent a capability. An unchanging test suite can eventually miss every reversal.
+
 Test the choice on two hidden initial loads with the same controller. A preset alternation can yield unbounded progress on both. Require each move to change a site and retain the possibility of reverse action and the correct first moves diverge. These are different engineering specifications.
 
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}

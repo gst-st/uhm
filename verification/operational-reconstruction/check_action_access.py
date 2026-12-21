@@ -152,7 +152,13 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaPriorityCycle', 'ActicaPriorityTest',
            'ActicaPriorityWindow', 'ActicaPriorityFeedback',
            'ActicaPriorityLimit', 'ActicaPriorityIntervention',
-           'ActicaPriorityCapacity')
+           'ActicaPriorityCapacity',
+           'ActicaCriterionGate', 'ActicaCriterionOrder',
+           'ActicaCriterionCost', 'ActicaCriterionGeometry',
+           'ActicaCriterionEpisode', 'ActicaCriterionRule',
+           'ActicaCriterionOrbit', 'ActicaCriterionClock',
+           'ActicaCriterionMemory', 'ActicaCriterionTest',
+           'ActicaCriterionRevision', 'ActicaCriterionSource', 'ActicaCriterionRepair')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -169,7 +175,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
                         'test_first_bit.py', 'test_trace_constraint.py',
                         'test_acquired_observation.py', 'test_carrier_need.py',
-                        'test_need_origin.py', 'test_internal_value.py', 'test_priority.py'):
+                        'test_need_origin.py', 'test_internal_value.py', 'test_priority.py',
+                        'test_criterion.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -781,5 +788,39 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Priority.coupledTurn',
                        'UHM.Priority.crest',
                        'UHM.Priority.locked',
-                       'UHM.Priority.answer'))
+                       'UHM.Priority.answer',
+                       'UHM.Criterion.Book',
+                       'UHM.Criterion.gate',
+                       'UHM.Criterion.trial',
+                       'UHM.Criterion.can',
+                       'UHM.Criterion.atLeast',
+                       'UHM.Criterion.favors',
+                       'UHM.Criterion.mirror',
+                       'UHM.Criterion.leans',
+                       'UHM.Criterion.valid',
+                       'UHM.Criterion.wave',
+                       'UHM.Criterion.finish',
+                       'UHM.Criterion.plane',
+                       'UHM.Criterion.listen',
+                       'UHM.Criterion.beginAt',
+                       'UHM.Criterion.observe',
+                       'UHM.Criterion.record',
+                       'UHM.Criterion.view',
+                       'UHM.Criterion.up',
+                       'UHM.Criterion.residue',
+                       'UHM.Criterion.step',
+                       'UHM.Criterion.directed',
+                       'UHM.Criterion.orbit',
+                       'UHM.Criterion.endpoint',
+                       'UHM.Criterion.time',
+                       'UHM.Criterion.total',
+                       'UHM.Criterion.ceilingAt',
+                       'UHM.Criterion.limit',
+                       'UHM.Criterion.same',
+                       'UHM.Criterion.bit',
+                       'UHM.Criterion.predictivelySame',
+                       'UHM.Criterion.producer',
+                       'UHM.Criterion.dry',
+                       'UHM.Criterion.covers',
+                       'UHM.Criterion.repaired'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

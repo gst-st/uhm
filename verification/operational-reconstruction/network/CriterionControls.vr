@@ -1,0 +1,24 @@
+// Start from (2,0). First coordinates u at rank 3 and v at rank 4.
+// u = 2a+b. v = 4 if c, otherwise 2d+e. Test each shifted record
+// against the actual later records, including the final obstruction.
+fn criterion_two(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool)->Bool
+    ensures result
+{
+    let g = !c&&!d&&!e;
+    let h = !c&&!d&&e;
+    let j = !c&&d&&!e;
+    let k = !c&&d&&e;
+    let base = (a!=b)||h||j||k;
+    let middle = (!a&&!b)||(!a&&b&&(g||h))||(a&&!b&&(h||j))||(a&&b&&(j||k));
+    (base&&middle&&g)==(!a&&b&&g)
+}
+
+// Two records, two replies each at a common test. A fictitious
+// concatenation succeeds alone exactly for the two split patterns.
+fn criterion_split(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let merged = (a||c)&&(b||d);
+    let actual = (a&&b)||(c&&d);
+    (merged&&!actual)==((a&&!b&&!c&&d)||(!a&&b&&c&&!d))
+}
