@@ -446,6 +446,40 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## What activates a source and supplies a writable cell?
+
+[BondOrigin](../ActicaBondOrigin.lean) realizes both a stationary diagonal and a
+moving one under the thirteen actic axioms and certified autogenic update, with
+the same initial patch and charge. The following laws specify the extra physics.
+
+* [BondPulse](../ActicaBondPulse.lean) sends a signal through an invertible
+  pass and its inverse and enqueues the two replies in that order. The FIFO
+  signal has an eventual period iff the pass fixes the seed. For a moving
+  seed, matching the first `7B - 1` readings requires more than `B` predictive
+  states for every power of two `B`. [BondOrbit](../ActicaBondOrbit.lean)
+  characterizes the ordered networks that force growth for every nonuniform
+  filling by transitivity of their transport. [BondTree](../ActicaBondTree.lean)
+  and [BondActivation](../ActicaBondActivation.lean) give the cut proof and the
+  failure of connectivity alone.
+* [BondCell](../ActicaBondCell.lean) reads a trit and a polarity on four
+  sites at charge two. [BondCapture](../ActicaBondCapture.lean) shows where
+  the missing trit goes when stopping at the idle port. [BondWork](../ActicaBondWork.lean)
+  classifies stable preparations by the pair energy gap and bounds the energy
+  increase at fixed positive gap. Stability and the controls are inputs.
+* [BondCapacity](../ActicaBondCapacity.lean) proves the exact reversible
+  packing bound. [BondPress](../ActicaBondPress.lean) frees one port on three
+  paired patches by ten conditional exchanges. [BondMachine](../ActicaBondMachine.lean)
+  connects prepared ports to address carry, proves the exact output prefix
+  and specifies failure after exhaustion.
+
+Run `python3 -B -m unittest test_bond_genesis` for independent finite checks.
+The shortest word calculation concerns just the 36 specified nearest-neighbour
+gates. The bridge flag `--origins-sweep` also compares the compiled Lean device
+against all 4096 raw inputs and checks finite output and refusal.
+[Verum](BondGenesis.vr) checks the cut and collision implications separately
+from [finite controls](BondGenesisControls.vr). The general orbit and capacity
+proofs are in Lean.
+
 ## Local selection and storage on demand
 
 The signal at a contact is observed in full. The two returns are

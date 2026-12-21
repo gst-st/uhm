@@ -110,7 +110,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaReturnBridge', 'ActicaReturnEvidence', 'ActicaReturnStock',
            'ActicaReturnSelection', 'ActicaReturnReseed', 'ActicaCarrierContact',
            'ActicaPathAddress', 'ActicaReturnLocal', 'ActicaCarrierBank',
-           'ActicaCarrierSupply', 'ActicaCarrierWindow', 'ActicaCarrierLaw')
+           'ActicaCarrierSupply', 'ActicaCarrierWindow', 'ActicaCarrierLaw',
+           'ActicaBondCell', 'ActicaBondPulse', 'ActicaBondCapacity',
+           'ActicaBondPress', 'ActicaBondCapture', 'ActicaBondTree',
+           'ActicaBondActivation', 'ActicaBondWork', 'ActicaBondMachine',
+           'ActicaBondOrbit', 'ActicaBondOrigin')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -123,7 +127,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
-        for control in ('test_return_memory.py', 'test_carrier_choice.py'):
+        for control in ('test_return_memory.py', 'test_carrier_choice.py', 'test_bond_genesis.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -447,4 +451,33 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.CarrierBank.read', 'UHM.CarrierSupply.connect',
                        'UHM.CarrierSupply.demand', 'UHM.CarrierSupply.stock',
                        'UHM.CarrierSupply.trace'))
+        public.update(('UHM.BondCell.Patch', 'UHM.BondCell.charge',
+                       'UHM.BondCell.mode', 'UHM.BondCell.assemble',
+                       'UHM.BondCell.complement', 'UHM.BondCell.swapA',
+                       'UHM.BondCell.swapB', 'UHM.BondCell.Swap',
+                       'UHM.BondCell.run', 'UHM.BondCapacity.Word',
+                       'UHM.BondCapacity.Prepares', 'UHM.BondPress.Paired',
+                       'UHM.BondPress.Triple', 'UHM.BondPress.view',
+                       'UHM.BondPress.Link', 'UHM.BondPress.Exchange',
+                       'UHM.BondPress.patchTurn', 'UHM.BondPress.modeTurn',
+                       'UHM.BondPress.Gate', 'UHM.BondPress.gate',
+                       'UHM.BondPress.applyWord', 'UHM.BondPress.execute',
+                       'UHM.BondPress.inventory', 'UHM.BondPress.press',
+                       'UHM.BondPress.Fresh', 'UHM.BondCapture.forward',
+                       'UHM.BondCapture.backward', 'UHM.BondCapture.turn',
+                       'UHM.BondCapture.revertTurn', 'UHM.BondCapture.delay',
+                       'UHM.BondCapture.arrival', 'UHM.BondTree.Edge',
+                       'UHM.BondTree.Field', 'UHM.BondTree.Path',
+                       'UHM.BondTree.Connected', 'UHM.BondTree.Uniform',
+                       'UHM.BondTree.Along', 'UHM.BondTree.Acyclic',
+                       'UHM.BondTree.AllBridges', 'UHM.BondTree.exchange',
+                       'UHM.BondTree.sweep', 'UHM.BondTree.Covers',
+                       'UHM.BondTree.mass', 'UHM.BondWork.energy',
+                       'UHM.BondWork.gap', 'UHM.BondWork.Stable',
+                       'UHM.BondWork.block', 'UHM.BondMachine.carry',
+                       'UHM.BondMachine.cycle', 'UHM.BondMachine.output',
+                       'UHM.BondMachine.port', 'UHM.BondMachine.residual',
+                       'UHM.BondMachine.Equilibrated', 'UHM.BondOrbit.swap',
+                       'UHM.BondOrbit.wire', 'UHM.BondOrbit.Transitive',
+                       'UHM.BondOrigin.Realized'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

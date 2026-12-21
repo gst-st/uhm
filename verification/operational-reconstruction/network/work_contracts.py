@@ -302,7 +302,31 @@ def install(app, arity, quantify, telescope, universe):
             ('a', e(x, f(f(x)))), ('b', e(y, f(f(y)))), ('u', e(f(x), z)),
             ('v', e(f(y), z))], e(x, y))
 
-    return {'seed_pin': seed_pin, 'blank_required': blank_required,
+    def bridge_pin():
+        e, mass, a, b, m = map(op, ('E', 'M', 'a', 'b', 'm'))
+        chain = quantify([(n, 'V') for n in 'ijk'], arity(mass(i, j), mass(j, k), mass(i, k)))
+        measure = quantify(xs('ij'), arity(e(i, j), mass(m(i), m(j))))
+        local = quantify(xs('i'), arity(mass(m(a(i)), m(i)), e(a(i), i)))
+        x = 'x'
+        return telescope([
+            ('X', universe), ('V', universe), ('E', rel), ('M', arity('V', 'V', universe)),
+            ('a', arity('X', 'X')), ('b', arity('X', 'X')), ('m', arity('X', 'V')),
+            ('chain', chain), ('measure', measure), ('localLaw', local), ('x', 'X'),
+            ('stable', e(b(a(x)), x)), ('cut', mass(m(a(x)), m(b(a(x)))))], e(a(x), x))
+
+    def tag_collision():
+        e, hrel, p, t = map(op, ('E', 'H', 'p', 't'))
+        join = quantify(xs('ijk'), arity(e(i, k), e(j, k), e(i, j)))
+        recover = quantify(xs('ij'), arity(e(p(i), p(j)), hrel(t(i), t(j)), e(i, j)))
+        x, y, z = 'xyz'
+        return telescope([
+            ('X', universe), ('Y', universe), ('E', rel), ('H', arity('Y', 'Y', universe)),
+            ('p', arity('X', 'X')), ('t', arity('X', 'Y')), ('together', join), ('recover', recover),
+            *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
+            ('same', hrel(t(x), t(y)))], e(x, y))
+
+    return {'bridge_pin': bridge_pin, 'tag_collision': tag_collision,
+            'seed_pin': seed_pin, 'blank_required': blank_required,
             'continuation_step': continuation_step, 'return_pull': return_pull,
             'display_history': display_history, 'split_obstruction': split_obstruction,
             'entropy_flow': entropy_flow, 'cycle_observation': cycle_observation,
@@ -315,6 +339,11 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('BondGenesis.vr', 'pi-id', 'bridge_pin', None, 'stable:E(b(a(x)),x)', 'stable:E(x,x)'),
+        ('BondGenesis.vr', 'pi-id', 'tag_collision', None, 'same:H(t(x),t(y))', 'same:H(t(x),t(x))'),
+        ('BondGenesisControls.vr', 'finite', 'bond_sector', 16, 'let z = a==d;', 'let z = a==c;'),
+        ('BondGenesisControls.vr', 'finite', 'time_label', 8, 'let twice = late && !y;', 'let twice = late && y;'),
+        ('BondGenesisControls.vr', 'finite', 'press_port', 8, 'let x9 = if x8', 'let x9 = if !x8'),
         ('CarrierChoice.vr', 'pi-id', 'seed_pin', None, 'last:E(y,l(y))', 'last:E(y,y)'),
         ('CarrierChoice.vr', 'pi-id', 'blank_required', None, 'v:E(f(y),z)', 'v:E(f(x),z)'),
         ('CarrierChoiceControls.vr', 'finite', 'socket_exchange', 16, 'let z = if s { a }', 'let z = if s { b }'),

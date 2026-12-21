@@ -89,6 +89,8 @@ For separate finite components under the self-enabling rule, the [combined theor
 
 [P] This is a mechanism for expanding accessible storage in a medium. Connecting a cell transfers its token into the active system. Even with the same token count and the same swaps, two idle switches remain fixed while two occupied digit positions force growth. The model specifies access, preparation, ordering and readout. It supplies no universal law that creates fresh carriers, pays for transport or forces the active preparation.
 
+What microscopic contacts actually force a change? The [exchange model](./bond-genesis#sweep) gives a criterion for arbitrary ordered networks and derives the supply of idle modes from restrictions on the initial configurations.
+
 ## Checks and background {#checks}
 
 The [independent tests](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_carrier_choice.py) cover all 2,220 ordered rules with a seed on one to three symbols, including the counterexamples, plus 6,561 schedules of eight deliveries. Lean proves the general statements. Verum checks [two parametric proof steps](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierChoice.vr) and [three finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierChoiceControls.vr) with [independent specifications and mutations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/work_contracts.py).

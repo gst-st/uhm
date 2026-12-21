@@ -1,0 +1,20 @@
+// The first edge is the only edge crossing this cut. A complete
+// fixed return plus conservation on the suffix pins the first move.
+public theorem bridge_pin(
+    X:Type,V:Type,E:fn(X,X)->Type,M:fn(V,V)->Type,a:fn(X)->X,b:fn(X)->X,m:fn(X)->V,
+    chain:fn<i:meta V,j:meta V,k:meta V>(M(i,j),M(j,k))->M(i,k),
+    measure:fn<i:meta X,j:meta X>(E(i,j))->M(m(i),m(j)),
+    localLaw:fn<i:meta X>(M(m(a(i)),m(i)))->E(a(i),i),
+    x:X,stable:E(b(a(x)),x),cut:M(m(a(x)),m(b(a(x))))):
+    E(a(x),x)
+proof = localLaw(x,chain(m(a(x)),m(b(a(x))),m(x),cut,measure(b(a(x)),x,stable)));
+
+// A reversible two-output readout cannot merge the time tags
+// of states arriving at a common prepared carrier.
+public theorem tag_collision(
+    X:Type,Y:Type,E:fn(X,X)->Type,H:fn(Y,Y)->Type,p:fn(X)->X,t:fn(X)->Y,
+    together:fn<i:meta X,j:meta X,k:meta X>(E(i,k),E(j,k))->E(i,j),
+    recover:fn<i:meta X,j:meta X>(E(p(i),p(j)),H(t(i),t(j)))->E(i,j),
+    x:X,y:X,z:X,left:E(p(x),z),right:E(p(y),z),same:H(t(x),t(y))):
+    E(x,y)
+proof = recover(x,y,together(p(x),p(y),z,left,right),same);

@@ -1,0 +1,53 @@
+// On every four-site pattern the balanced shell has exactly one
+// partner of the reference bit. A single turn cycles its position.
+fn bond_sector(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let x = a==b;
+    let y = a==c;
+    let z = a==d;
+    let one = (x||y||z) && !(x&&y) && !(y&&z) && !(x&&z);
+    let paired = (a!=b) && (c!=d);
+    let balanced = paired || ((a==b) && (c==d) && (a!=c));
+    (one==balanced) && (paired==(one && !x)) && (!one || (x!=y) || (y!=z))
+}
+
+// Transfer the phase of arrival into two bits. The three
+// possibilities are zero, one or two forward steps.
+fn time_label(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let one = (x||y||z) && !(x&&y) && !(y&&z) && !(x&&z);
+    let late = !x;
+    let twice = late && !y;
+    let first = if twice { z } else { if late { y } else { x } };
+    !one || (first && (x==(!late)) && (y==(late && !twice)) && (z==twice))
+}
+
+// One-hot modes on the three input patches, in line order.
+// Each pair of assignments implements a controlled transposition.
+fn press_port(a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let x0 = if a { b } else { false };
+    let y0 = if a { false } else { b };
+    let x1 = if x0 { !c } else { false };
+    let y1 = if x0 { false } else { !c };
+    let x2 = if x1 { !b } else { x0 };
+    let y2 = if x1 { x0 } else { !b };
+    let x3 = if x2 { a } else { !a };
+    let y3 = if x2 { !a } else { a };
+    let x4 = if x2 { c } else { x1 };
+    let y4 = if x2 { x1 } else { c };
+    let x5 = if x4 { y0 } else { x2 };
+    let y5 = if x4 { x2 } else { y0 };
+    let x6 = if y5 { x3 } else { false };
+    let y6 = if y5 { false } else { x3 };
+    let x7 = if y2 { y3 } else { x6 };
+    let y7 = if y2 { x6 } else { y3 };
+    let x8 = if y6 { y2 } else { x5 };
+    let y8 = if y6 { x5 } else { y2 };
+    let x9 = if x8 { y6 } else { x7 };
+    let y9 = if x8 { x7 } else { y6 };
+    x9 && !y9 && !y7
+}
