@@ -325,6 +325,27 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def bit_triangle():
+        e, g = op('E'), op('g')
+        chain = quantify(xs('ijk'), arity(e(i, j), e(j, k), e(i, k)))
+        carry = quantify(xs('ij'), arity(e(i, j), e(g(i), g(j))))
+        return telescope([
+            ('X', universe), ('E', rel), ('g', arity('X', 'X')),
+            ('chain', chain), ('carry', carry), *xs('xyz'),
+            ('p', e(g('x'), 'y')), ('q', e(g('y'), 'z')), ('r', e(g('z'), 'x'))],
+            e(g(g(g('x'))), 'x'))
+
+    def bit_growth():
+        le, lt = op('le'), op('lt')
+        args = [(name, 'N') for name in 'ijk']
+        cmp = arity('N', 'N', universe)
+        return telescope([
+            ('N', universe), ('le', cmp), ('lt', cmp),
+            ('compose', quantify(args, arity(le(i, j), lt(j, k), lt(i, k)))),
+            *((name, 'N') for name in 'xyzs'), ('lo', le('x', 'y')),
+            ('rise', lt('y', 'z')), ('rest', le('z', 's')),
+            ('extend', quantify(args, arity(lt(i, j), le(j, k), lt(i, k))))], lt('x', 's'))
+
     def motion_reflect():
         le, f = op('L'), op('f')
         chain = quantify(xs('ijk'), arity(le(i, j), le(j, k), le(i, k)))
@@ -367,7 +388,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'motion_reflect': motion_reflect, 'motion_splice': motion_splice,
+    return {'bit_triangle': bit_triangle, 'bit_growth': bit_growth,
+            'motion_reflect': motion_reflect, 'motion_splice': motion_splice,
             'path_balance': path_balance, 'owner_split': owner_split,
             'bridge_pin': bridge_pin, 'tag_collision': tag_collision,
             'seed_pin': seed_pin, 'blank_required': blank_required,
@@ -383,6 +405,12 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('FirstBit.vr', 'pi-id', 'bit_triangle', None, 'q:E(g(y),z)', 'q:E(g(x),z)'),
+        ('FirstBit.vr', 'pi-id', 'bit_growth', None, 'rest:le(z,s)', 'rest:le(s,z)'),
+        ('FirstBitControls.vr', 'finite', 'bit_period', 16, 'let j = c&&d', 'let j = c||d'),
+        ('FirstBitControls.vr', 'finite', 'bit_hosts', 32, 'let moved = !t || apart', 'let moved = t || apart'),
+        ('FirstBitControls.vr', 'finite', 'bit_fanout', 4, 'let x = b', 'let x = a'),
+        ('FirstBitControls.vr', 'finite', 'bit_bank', 8, 'let supply = !u', 'let supply = u'),
         ('MotionPair.vr', 'pi-id', 'motion_reflect', None, 'image:L(f(x),f(y))', 'image:L(f(y),f(x))'),
         ('MotionPair.vr', 'pi-id', 'motion_splice', None, 'middle:P(b,c,one)', 'middle:P(c,b,one)'),
         ('MotionPairControls.vr', 'finite', 'joint_open', 64, 'let cross = (a&&d)', 'let cross = (a&&c)'),

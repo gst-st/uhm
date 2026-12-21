@@ -105,6 +105,8 @@ With all contacts available, demands for marked and empty sites must be disjoint
 
 For elementary commands this rule runs both as diagonal self-application in Actica and as the certified update in Autogeny. They give the same state at every step. Success is equivalent to the balance test above on the recovered reciprocal graph. The stationary rule also satisfies the thirteen actic axioms, injectivity and the reproduction certificate with the same conserved count. The laws of the trials, the goal and the selection rule are explicit inputs. [Both realizations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotionSource.lean).
 
+How does a third site gain control over the exchange? The [first control bit criterion](./first-bit#condition) derives its role from restrictions on which marks can coexist.
+
 ## How to test the distinction {#checks}
 
 [P] Choose the probes, command, sites to read and goal before testing the pair. Prepare four independent copies. Verify that the four inputs form the rectangle, check both orders of the probes and keep the command fixed. Predict the fourth output from the first three at every site. A discrepancy rules out the stated class of fixed programs on these observed states. Hidden memory, an incomplete readout or a changing protocol can produce it too. Agreement on one rectangle cannot establish the universal law.

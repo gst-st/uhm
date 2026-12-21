@@ -1,0 +1,20 @@
+// Reversible bare moves commute. On the three admitted corners
+// the scheduled pair advances through one oriented triangle.
+public theorem bit_triangle(
+    X:Type,E:fn(X,X)->Type,g:fn(X)->X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    carry:fn<i:meta X,j:meta X>(E(i,j))->E(g(i),g(j)),
+    x:X,y:X,z:X,p:E(g(x),y),q:E(g(y),z),r:E(g(z),x)):
+    E(g(g(g(x))),x)
+proof = chain(g(g(g(x))),g(z),x,
+    carry(g(g(x)),z,chain(g(g(x)),g(y),z,carry(g(x),y,p),q)),r);
+
+// At a pair minimizing separation, retaining parent distance and
+// gaining a receiver distinction force a strict increase of distance.
+public theorem bit_growth(
+    N:Type,le:fn(N,N)->Type,lt:fn(N,N)->Type,
+    compose:fn<i:meta N,j:meta N,k:meta N>(le(i,j),lt(j,k))->lt(i,k),
+    x:N,y:N,z:N,s:N,lo:le(x,y),rise:lt(y,z),rest:le(z,s),
+    extend:fn<i:meta N,j:meta N,k:meta N>(lt(i,j),le(j,k))->lt(i,k)):
+    lt(x,s)
+proof = extend(x,z,s,compose(x,y,z,lo,rise),rest);

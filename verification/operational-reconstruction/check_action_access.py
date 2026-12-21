@@ -122,7 +122,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaDirectDemand', 'ActicaDemandSaving', 'ActicaFlowSchedule',
            'ActicaMotionPath', 'ActicaMotionPair', 'ActicaMoveEffect',
            'ActicaMotionLaw', 'ActicaMotionPolicy', 'ActicaMotionHorizon',
-           'ActicaMotionSource', 'ActicaJointActivation', 'ActicaLocalActivation')
+           'ActicaMotionSource', 'ActicaJointActivation', 'ActicaLocalActivation',
+           'ActicaControlBit', 'ActicaControlOrder', 'ActicaControlNetwork',
+           'ActicaControlCycle', 'ActicaControlStock', 'ActicaRetainedCopy',
+           'ActicaControlCopy', 'ActicaControlSource', 'ActicaControlBirth',
+           'ActicaControlWitness', 'ActicaControlSurvey')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -136,7 +140,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
-                        'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py'):
+                        'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
+                        'test_first_bit.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -557,4 +562,34 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.MotionSource.charge', 'UHM.JointActivation.Rectangle',
                        'UHM.JointActivation.Linear', 'UHM.JointActivation.control',
                        'UHM.LocalActivation.Faces'))
+        public.update(('UHM.ControlBit.Down', 'UHM.ControlBit.Safe',
+                       'UHM.ControlBit.Outside', 'UHM.ControlBit.Local',
+                       'UHM.ControlBit.Starts', 'UHM.ControlBit.Barrier',
+                       'UHM.ControlBit.Switch', 'UHM.ControlOrder.attempt',
+                       'UHM.ControlOrder.act', 'UHM.ControlOrder.fill',
+                       'UHM.ControlOrder.Fork', 'UHM.ControlNetwork.Unequal',
+                       'UHM.ControlCycle.round', 'UHM.ControlCycle.Third',
+                       'UHM.ControlCycle.Missing', 'UHM.ControlStock.visible',
+                       'UHM.ControlStock.load', 'UHM.ControlStock.valid',
+                       'UHM.ControlStock.pair', 'UHM.ControlStock.donor',
+                       'UHM.ControlStock.tick', 'UHM.RetainedCopy.Partition',
+                       'UHM.RetainedCopy.Code', 'UHM.RetainedCopy.Ready',
+                       'UHM.RetainedCopy.Copies', 'UHM.RetainedCopy.distance',
+                       'UHM.RetainedCopy.NoGrowth', 'UHM.RetainedCopy.FirstExpansion',
+                       'UHM.RetainedCopy.FallingEdge', 'UHM.RetainedCopy.FallingEdgeOn',
+                       'UHM.RetainedCopy.PreservesOn', 'UHM.ControlCopy.CanCopy',
+                       'UHM.ControlSource.sites', 'UHM.ControlSource.source',
+                       'UHM.ControlSource.certificate', 'UHM.ControlBirth.Slot',
+                       'UHM.ControlBirth.Bits', 'UHM.ControlBirth.region',
+                       'UHM.ControlBirth.mask', 'UHM.ControlBirth.content',
+                       'UHM.ControlBirth.meaning', 'UHM.ControlBirth.demand',
+                       'UHM.ControlBirth.allowed', 'UHM.ControlBirth.transfer',
+                       'UHM.ControlBirth.initial', 'UHM.ControlBirth.produce',
+                       'UHM.ControlBirth.device', 'UHM.ControlBirth.Birth',
+                       'UHM.ControlWitness.e', 'UHM.ControlWitness.f',
+                       'UHM.ControlWitness.prepared', 'UHM.ControlWitness.probe',
+                       'UHM.ControlWitness.gated', 'UHM.ControlWitness.plain',
+                       'UHM.ControlWitness.orbit', 'UHM.ControlWitness.Realized',
+                       'UHM.ControlNetwork.Refusal', 'UHM.ControlSurvey.Covers',
+                       'UHM.ControlSurvey.avoid', 'UHM.ControlSurvey.active'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

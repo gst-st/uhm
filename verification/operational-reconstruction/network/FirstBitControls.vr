@@ -1,0 +1,60 @@
+// Every restriction of the square based at 00. Bits a,b,c,d
+// indicate admissibility of 00,10,01,11. Apply the two attempts in
+// the same order three times and measure the first return.
+fn bit_period(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let h = a&&b;
+    let j = c&&d;
+    let v = a&&c;
+    let k = b&&d;
+    let x = h;
+    let y = if x { k } else { v };
+    let m = x!=(if y { j } else { h });
+    let n = y!=(if m { k } else { v });
+    let p = m!=(if n { j } else { h });
+    let q = n!=(if p { k } else { v });
+    let triangle = a && ((b&&c&&!d)||(b&&!c&&d)||(!b&&c&&d));
+    let third = (x||y) && !p && !q;
+    (triangle==third) && ((m||n)==third)
+}
+
+// A nonempty pair of eligibility lists over two hosts. The
+// receiver starts on its true rail. A transfer to its false rail
+// would make a second demand only for a true parent.
+fn bit_hosts(a:Bool,b:Bool,c:Bool,d:Bool,t:Bool)->Bool
+    ensures result
+{
+    let supported = (a||b) && (c||d);
+    let shared = (a&&!b&&c&&!d)||(!a&&b&&!c&&d);
+    let apart = (a&&d)||(b&&c);
+    let moved = !t || apart;
+    let decoded = !moved;
+    !supported || ((decoded==t)==(!t||shared))
+}
+
+// A background change at k is outside the two observed positions.
+// Compare accepting a transfer with refusing it on the larger input.
+fn bit_fanout(a:Bool,b:Bool)->Bool
+    ensures result
+{
+    let x = b;
+    let y = a;
+    let drop = (x&&!a) || (y&&!b);
+    let rise = (!x&&a) || (!y&&b);
+    (a==b) || (drop&&rise)
+}
+
+// Charging the donor explicitly makes the same switch visible
+// at fixed population. The two payloads are opposite and the two
+// background preparations exchange a mark with the donor.
+fn bit_bank(a:Bool,b:Bool,u:Bool)->Bool
+    ensures result
+{
+    let supply = !u;
+    let first = if u { a } else { b };
+    let second = if u { b } else { a };
+    let same = (a==first) && (b==second);
+    let kept = ((a&&b)==(first&&second)) && ((a||b)==(first||second));
+    kept && (supply!=u) && ((a==b) || (same==u))
+}

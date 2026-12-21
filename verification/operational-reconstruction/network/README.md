@@ -446,6 +446,62 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## The first control bit
+
+[ControlWitness](../ActicaControlWitness.lean) realizes two distinct transfer
+laws with the same anchor, charge and entire moving history in Actica and
+Autogeny. A second preparation of the same charge separates them. The
+observable transfer can therefore remain unconditional under all thirteen
+actic laws, A5 injectivity and the self-reproduction certificate.
+
+On a finite connected graph let admissible binary fillings be closed under
+deletion and include every singleton. Each edge command either exchanges
+its ends or waits, preserves admissibility and transfers either singleton.
+[ControlNetwork](../ActicaControlNetwork.lean) and
+[ControlBit](../ActicaControlBit.lean) force a switch under a change of
+one outside bit exactly when admissibility varies at fixed count. This
+necessity allows optional refusals. For the converse, unconditional
+exchanges work whenever admissibility depends only on count.
+
+With every admissible transfer executed, three other tests give the same
+criterion.
+
+* [ControlOrder](../ActicaControlOrder.lean) writes the order of two
+  competing attempts and retains it through any repetitions of the loser.
+  [ControlCycle](../ActicaControlCycle.lean) classifies two commuting
+  involutions checked separately. Exactly three admissible corners give
+  period three. [ControlStock](../ActicaControlStock.lean) realizes the
+  second operation with a counted, independently available donor site.
+  [ControlSource](../ActicaControlSource.lean) identifies every diagonal
+  iterate with its certified update on the actual admissible domain.
+* [RetainedCopy](../ActicaRetainedCopy.lean) extracts the first expanding
+  command on two prepared runs even when the parent changes code. With
+  conserved count, a single-site intervention can turn an output off.
+  The intervention need only be admissible. [ControlCopy](../ActicaControlCopy.lean)
+  proves the equivalence for some partition, codes and common exterior.
+  The initial receiver may be loaded. [ControlBirth](../ActicaControlBirth.lean)
+  separately proves the empty-receiver birth criterion for a specified
+  two-position encoding and one supplied unit. Both values transfer iff
+  both nonempty eligibility lists use the same unique host.
+* [ControlSurvey](../ActicaControlSurvey.lean) finds a finite, restoring
+  experiment independent of both the constraint and the start. From a
+  given start it detects a refusal iff a forbidden filling of its count
+  exists. For a guarantee over all hereditary rules with singleton
+  calibration, the unconstrained prefixes must visit every other filling
+  at that count with at least two marks. This condition suffices even for
+  an arbitrary family of trials. A connected four-site example moves
+  every edge twice per round forever without revealing its constraint.
+
+Run `python3 -B -m unittest test_first_bit` here. The independent model
+checks all 114 families against all 38 connected simple graphs on four
+sites, all 258 start and coverage pairs and every restriction of a square.
+The action bridge's `--origins-sweep` compares Lean with 43,776 donor
+transitions, 1,521 host-list pairs, 64 admission checks and 128 production
+trials. [FirstBit](FirstBit.vr) checks two parametric inference steps.
+[FirstBitControls](FirstBitControls.vr) checks the square, eligibility,
+local change and donor balance with separately registered mutations.
+General necessity and sufficiency are checked in Lean.
+
 ## Joint actions and the origin of a conditional response
 
 [Four preparations](../../../website/docs/core/foundations/joint-actions.md)

@@ -114,7 +114,7 @@ theorem size (vs : List V) : (states vs).length = 2^vs.length := by
     rw [states,List.length_append,List.length_map,ih,List.length_cons,Nat.pow_succ]
     omega
 
-private theorem supported (vs : List V) (x : Field V) (h : ∀ i, x i = true → i ∈ vs) :
+theorem supported (vs : List V) (x : Field V) (h : ∀ i, x i = true → i ∈ vs) :
     x ∈ states vs := by
   induction vs generalizing x with
   | nil =>
