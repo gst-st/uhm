@@ -30,6 +30,8 @@ A replay of the right sequence can also occur after erasure. [The registration e
 
 Two goals now separate. Recovering a property requires it to agree within each observable class. Acting safely only requires a command that works for the entire class. [Coherence cybernetics](/docs/applied/coherence-cybernetics/introduction#feedback) adds a further test when changing the names of the controls should leave the physical choice unchanged.
 
+A concrete test of reuse is to select a new question after the original input has changed. In the [two-site experiment](/docs/core/foundations/acquired-observation#record), a retained count answers every earlier accessible threshold question and eventually serves as a command itself. The test establishes functional access within a specified family of questions. It leaves the character of any experience undetermined.
+
 ## Can the question write the answer? {#writing}
 
 Suppose two questions compete for one free place in memory. Either answer can be retained on a fresh trial. Ask both and the first answer occupies the place. A later reader may identify **which question came first** even if nothing about the episode survived. To test retention, vary the original episode independently of question order. To test the effect of asking, keep the episode fixed and reverse the order. [An experiment with both controls](./empirical/overview#order-test)

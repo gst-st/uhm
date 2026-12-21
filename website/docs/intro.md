@@ -14,6 +14,8 @@ Can an action change what a system will be able to do next? Imagine a wheel with
 
 UHM studies this relation between action, observation and the ability to act again. [Work through the wheel experiment](/docs/core/foundations/common-history#return) or start from [how to compare preparations](/docs/core/foundations/operational-processes).
 
+A harder case starts with a single command. [How can the source make its next instrument](/docs/core/foundations/acquired-observation) and use the answer to change its immediate objective?
+
 ## One question across four domains {#directions}
 
 | Domain | What would settle a concrete question? |

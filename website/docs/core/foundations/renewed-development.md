@@ -61,6 +61,8 @@ $$
 
 [T] Suppose now that the medium updates autonomously by a fixed function, stays in a list of $N$ distinguishable states, and the pulse depends only on its present state. A state repeats no later than step $N$. Everything from that repetition on cycles. **One delivery at or after step $N$ is necessary and sufficient for recurrent supply.** For an injective update any single delivery suffices, since we can cancel the common prefix back to the start. A one-way switch can spend its sole pulse at entry. A reversible shift over all integers can leave the only working outlet behind forever.
 
+To test whether a growing repertoire actually improves observation, compare the [finest partitions available before and after a contact](./acquired-observation#limit).
+
 ## A physical return path in a discrete model {#port}
 
 Use five sites $a,b,c,d,e$ and an outlet $q$. The [four-site contact](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/InquiryProduct.lean) complements all four bits exactly when two are marked. It preserves the mark count and is its own inverse. Contact $a,c,e,q$. A change of the outlet delivers one enable. The source senses the change without retaining the carrier. Repeat the contact on its actual output. The borrowed mark returns. At opposite polarity a vacancy travels instead.

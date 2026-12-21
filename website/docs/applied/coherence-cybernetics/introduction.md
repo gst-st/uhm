@@ -42,6 +42,12 @@ In [the study of experience](/docs/consciousness/overview#episode) the same issu
 
 A further question concerns [future use of a record](./sensorimotor#future-record). Two histories can allow the same command now and require different decisions after one more step. The [measurement protocol](./measurement-protocol#phase-record) gives an example with an exact cost in readings.
 
+## When the next objective changes {#objective}
+
+At a given level list the commands that can still make progress. The [selection theorem](/docs/core/foundations/acquired-observation#goal) gives conditions under which today's failed tests identify exactly the commands that will work one level later. This calls for saving the transition bit before the two possible loads merge. A controller that stores every final position may already have lost the evidence.
+
+Test the choice on two hidden initial loads with the same controller. A preset alternation can yield unbounded progress on both. Require each move to change a site and retain the possibility of reverse action and the correct first moves diverge. These are different engineering specifications.
+
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}
 
 [D] In one UHM realization let $f_j$ be the seven orthonormal Fourier vectors in a fixed frame, with entries $f_j(k)=e^{2\pi i j k/7}/\sqrt7$. Prepare

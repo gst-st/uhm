@@ -1,0 +1,17 @@
+// A covered command a applied at a signal y below the initial load s
+// cannot break its bound if the maximal command b already stops there.
+public theorem contact_confined(
+    X:Type,R:fn(X,X)->Type,m:fn(X,X)->X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(R(i,j),R(j,k))->R(i,k),
+    both:fn<i:meta X,j:meta X,k:meta X,l:meta X>(R(i,j),R(k,l))->R(m(i,k),m(j,l)),
+    a:X,b:X,s:X,y:X,stop:R(s,m(b,s)),limit:R(b,a),inside:R(s,y)):R(s,m(a,y))
+proof = chain(s,m(b,s),m(a,y),stop,both(b,a,s,y,limit,inside));
+
+// Back-propagate a putative response above the next site using lower
+// closure. It would allow growth as well as the probe at the diagonal.
+public theorem contact_exclusion(
+    X:Type,F:fn(X,X)->Type,L:fn(X,X)->Type,Void:Type,
+    lower:fn<i:meta X,j:meta X,k:meta X>(L(j,k),F(i,k))->F(i,j),
+    i:X,n:X,v:X,diag:F(i,i),reverse:F(n,i),later:L(n,v),claimed:F(i,v),
+    excludes:fn(F(i,i),F(n,i),F(i,i),F(i,n))->Void):Void
+proof = excludes(diag,reverse,diag,lower(i,n,v,later,claimed));

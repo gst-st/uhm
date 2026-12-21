@@ -130,6 +130,8 @@ One failed controller does not establish impossibility. The shared record with i
 
 [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnControl.lean) checks the collision construction for arbitrary windows and the exact thresholds for both representative sensors at every error allowance. It proves the general command criterion and finite use of the report. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReturnControl.vr) checks the two- and three-reading criteria for all 16 sensors and the full-turn bound on pairs of words. The general cycle rule above is the mathematical extension by the same distance argument.
 
+The wheel has a fixed detector. What if a command can itself become the [next detector](./acquired-observation#cut)?
+
 ## Scope and verification {#checks}
 
 The necessity concerns a source or controller that must honor requests on one history. It follows from requiring joint realization and retaining the other requests. The actic axioms alone leave open whether the source can issue, compare and revise such requests. [The general network argument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlNetwork.lean) gives a necessary switch even with optional refusals when isolated transfers work and only the two endpoints may be exchanged.

@@ -66,6 +66,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/joint-actions',
         'core/foundations/first-bit',
         'core/foundations/common-history',
+        'core/foundations/acquired-observation',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

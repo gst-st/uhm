@@ -129,7 +129,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaControlWitness', 'ActicaControlSurvey',
            'ActicaOutcomeConflict', 'ActicaTraceComparison', 'ActicaTraceCount',
            'ActicaPhaseRequests', 'ActicaPhaseCriterion', 'ActicaPhaseOrigin',
-           'ActicaPhaseControl', 'ActicaReturnControl')
+           'ActicaPhaseControl', 'ActicaReturnControl',
+           'ActicaMovingGoal', 'ActicaReciprocalChoice',
+           'ActicaLearningLoop', 'ActicaLearningSchedule',
+           'ActicaLearningTrials', 'ActicaLearningSupply',
+           'ActicaLearningTransfer')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -144,7 +148,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
     if args.origins_sweep:
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
-                        'test_first_bit.py', 'test_trace_constraint.py'):
+                        'test_first_bit.py', 'test_trace_constraint.py',
+                        'test_acquired_observation.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control), '--check-lean'],
                            cwd=args.kernel.resolve(), check=True)
         for sweep in ('OriginsSweep.lean', 'CompositionSweep.lean', 'DimensionSweep.lean', 'TurnSweep.lean',
@@ -619,5 +624,35 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ReturnControl.consensus',
                        'UHM.ReturnControl.readCommand',
                        'UHM.ReturnControl.Solves',
-                       'UHM.ReturnControl.command'))
+                       'UHM.ReturnControl.command',
+                       'UHM.MovingGoal.Escapes',
+                       'UHM.MovingGoal.Stops',
+                       'UHM.ReciprocalChoice.Lower',
+                       'UHM.ReciprocalChoice.Probe',
+                       'UHM.ReciprocalChoice.Grow',
+                       'UHM.ReciprocalChoice.Path',
+                       'UHM.ReciprocalChoice.Determined',
+                       'UHM.ReciprocalChoice.Fires',
+                       'UHM.LearningLoop.hit',
+                       'UHM.LearningLoop.refused',
+                       'UHM.LearningLoop.State',
+                       'UHM.LearningLoop.start',
+                       'UHM.LearningLoop.tick',
+                       'UHM.LearningLoop.after',
+                       'UHM.LearningLoop.Move',
+                       'UHM.LearningLoop.Often',
+                       'UHM.LearningLoop.Run',
+                       'UHM.LearningLoop.Trial',
+                       'UHM.LearningLoop.replies',
+                       'UHM.LearningLoop.frontier',
+                       'UHM.LearningLoop.Serial',
+                       'UHM.LearningLoop.Stage',
+                       'UHM.LearningLoop.advance',
+                       'UHM.LearningLoop.machine',
+                       'UHM.LearningLoop.work',
+                       'UHM.LearningLoop.output',
+                       'UHM.LearningLoop.program',
+                       'UHM.LearningLoop.save',
+                       'UHM.LearningLoop.Correct',
+                       'UHM.LearningLoop.Ready'))
         replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())

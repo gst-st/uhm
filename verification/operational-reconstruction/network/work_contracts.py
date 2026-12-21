@@ -325,6 +325,25 @@ def install(app, arity, quantify, telescope, universe):
             *xs('xyz'), ('left', e(p(x), z)), ('right', e(p(y), z)),
             ('same', hrel(t(x), t(y)))], e(x, y))
 
+    def contact_confined():
+        r, m = op('R'), op('m')
+        chain = quantify(xs('ijk'), arity(r(i, j), r(j, k), r(i, k)))
+        both = quantify(xs('ijkl'), arity(r(i, j), r(k, 'l'), r(m(i, k), m(j, 'l'))))
+        return telescope([
+            ('X', universe), ('R', rel), ('m', arity('X', 'X', 'X')),
+            ('chain', chain), ('both', both), *xs('absy'),
+            ('stop', r('s', m('b', 's'))), ('limit', r('b', 'a')), ('inside', r('s', 'y'))],
+            r('s', m('a', 'y')))
+
+    def contact_exclusion():
+        f, l = op('F'), op('L')
+        lower = quantify(xs('ijk'), arity(l(j, k), f(i, k), f(i, j)))
+        excludes = arity(f(i, i), f('n', i), f(i, i), f(i, 'n'), 'Void')
+        return telescope([
+            ('X', universe), ('F', rel), ('L', rel), ('Void', universe),
+            ('lower', lower), *xs('inv'), ('diag', f(i, i)), ('reverse', f('n', i)),
+            ('later', l('n', 'v')), ('claimed', f(i, 'v')), ('excludes', excludes)], 'Void')
+
     def trace_incompatibility():
         e = op('E')
         flip = quantify(xs('ij'), arity(e(i, j), e(j, i)))
@@ -406,7 +425,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'trace_incompatibility': trace_incompatibility, 'trace_common_phase': trace_common_phase,
+    return {'contact_confined': contact_confined, 'contact_exclusion': contact_exclusion,
+            'trace_incompatibility': trace_incompatibility, 'trace_common_phase': trace_common_phase,
             'bit_triangle': bit_triangle, 'bit_growth': bit_growth,
             'motion_reflect': motion_reflect, 'motion_splice': motion_splice,
             'path_balance': path_balance, 'owner_split': owner_split,
@@ -424,6 +444,11 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('MovingGoal.vr', 'pi-id', 'contact_confined', None, 'inside:R(s,y)', 'inside:R(y,s)'),
+        ('MovingGoal.vr', 'pi-id', 'contact_exclusion', None, 'later:L(n,v)', 'later:L(v,n)'),
+        ('MovingGoalControls.vr', 'finite', 'contact_row', 128, 'let lower = !far||near', 'let lower = !near||far'),
+        ('MovingGoalControls.vr', 'finite', 'contact_route', 16, 'let hi = a!=b', 'let hi = a==b'),
+        ('MovingGoalControls.vr', 'finite', 'contact_split', 16, 'let sameReply = (y==v)', 'let sameReply = (y!=v)'),
         ('ReturnControl.vr', 'finite', 'phase_pairs', 16, 'resolves == ((a!=c)&&(b!=d))', 'resolves == ((a!=c)||(b!=d))'),
         ('ReturnControl.vr', 'finite', 'phase_triples', 16, 'unique == ((a!=c)||(b!=d))', 'unique == ((a!=c)&&(b!=d))'),
         ('ReturnControl.vr', 'finite', 'phase_margin', 256, 'turn && full', 'turn'),

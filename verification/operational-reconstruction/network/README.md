@@ -232,6 +232,34 @@ against [types and mutations](development_contracts.py). The duality
 check transports the vacant-port calculation to the other polarity.
 Lean checks the unbounded theorems and the optimality claims.
 
+## Acquired observations and delayed choice
+
+[Coverage](../ActicaMovingGoal.lean) gives an exact test for when
+self-application opens a new observable cut. The assumption that the
+cut can be read during contact is separate. [Reciprocal choice](../ActicaReciprocalChoice.lean)
+selects a firing law on the nonnegative ray under lower closure,
+initial reverse access and unique productive preservation of reverse
+access. The proof derives reachability by rows. Offset two admits a tie.
+
+[The loop](../ActicaLearningLoop.lean) registers refusal at contact.
+[Decision trees](../ActicaLearningTrials.lean) bound every adaptive
+experiment with serial command access on the refusal path. [Delayed
+choice](../ActicaLearningTransfer.lean) executes the loop through such
+a tree. A single decoder must decide for every handle up to B on an
+unseen copy of the same load, without receiving a new answer. The
+sharp training cost is B+1 probes. The read from memory is separate.
+[Schedules](../ActicaLearningSchedule.lean) characterize unbounded
+progress even with waits, while [pulse accounting](../ActicaLearningSupply.lean)
+charges three contact slots per round. The medium supplies no memory.
+
+Run `python3 -B -m unittest test_acquired_observation` here.
+The action audit with `--origins-sweep` also compares Lean execution
+with a wire simulation for all 64 bodies and a separate choice calculation.
+Use `--replay-kernels` for the proof closures. Verum checks
+[confinement and exclusion](MovingGoal.vr) and [finite contact tables](MovingGoalControls.vr)
+with a rejected mutation for each declaration. The unbounded claims
+and the exact cost of delayed choice are Lean theorems.
+
 ## Motion, metered work and recovery
 
 [Work](../ActicaWork.lean) reconstructs the least nonnegative storage

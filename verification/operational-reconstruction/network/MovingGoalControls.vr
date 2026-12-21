@@ -1,0 +1,46 @@
+// Entries on the diagonal and the next row. When the diagonal
+// probe is forced, lower closure rules out every higher probe.
+// Exactly one branch must remain in the rest of the row.
+fn contact_row(diag:Bool,back:Bool,near:Bool,far:Bool,opposite:Bool,post:Bool,next:Bool)->Bool
+    ensures result
+{
+    let sameProbe = diag&&back;
+    let sameGrow = diag&&near;
+    let farProbe = far&&post;
+    let farGrow = diag&&next;
+    let reachable = diag&&back&&opposite;
+    let lower = !far||near;
+    let unique = (sameProbe!=sameGrow)&&(farProbe!=farGrow);
+    let consequence = !near && !far && next;
+    !(reachable&&lower) || (unique == consequence)
+}
+
+// Two-bit coordinates and a third carry bit. Compare actual unit
+// successors in each branch to test the reverse direction after acting.
+fn contact_route(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let reverse = (!a&&c)||((a==c)&&(!b||d));
+    let fires = (!c&&a)||((c==a)&&(!d||b));
+    let hi = a!=b;
+    let lo = !b;
+    let sh = c!=d;
+    let sl = !d;
+    let afterGrow = !(a&&b)&&((!hi&&c)||((hi==c)&&(!lo||d)));
+    let afterProbe = (c&&d)||(!a&&sh)||((a==sh)&&(!b||sl));
+    let probe = fires&&afterProbe;
+    !reverse || ((probe!=afterGrow)&&(probe==fires))
+}
+
+// Equality of hidden loads at the serial frontier. Split the new
+// frontier into one cell and the unresolved tail. Four bits encode
+// the total order of the two loads relative to this address.
+fn contact_split(x:Bool,y:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let sameBefore = (x||y)&&(u||v);
+    let sameReply = (y==v);
+    let feasible = !(x&&y)&&!(u&&v);
+    let sameAfter = (x&&u)||(y&&v);
+    !feasible || ((sameBefore&&sameReply)==sameAfter)
+}
