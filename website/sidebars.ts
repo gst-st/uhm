@@ -57,6 +57,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/correlations-and-time',
         'core/foundations/local-arrows',
         'core/foundations/selection-of-arrows',
+        'core/foundations/renewal-and-entropy',
         'core/foundations/sign-and-reciprocity',
         'core/foundations/interaction-and-orientation',
         'core/foundations/two-interventions',

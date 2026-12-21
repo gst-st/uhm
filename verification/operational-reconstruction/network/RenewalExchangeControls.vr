@@ -1,0 +1,38 @@
+// The three bits are two preparation parities and a side bit.
+fn correlation_orbit(x:Bool,y:Bool,e:Bool)->Bool
+    ensures result
+{
+    let y1 = y!=e;
+    let e1 = x!=y;
+    let y2 = y1!=e1;
+    let e2 = x!=y1;
+    let y3 = y2!=e2;
+    let e3 = x!=y2;
+    (y3==y) && (e3==e) && ((x==y1)==((x!=y)==e)) && ((x!=y2)==e) && (e2==((x!=y)!=e))
+}
+
+// A reversible swap of 100 and 011. Compare with an independently
+// expressed majority readout and recover every input, including both helpers.
+fn restore_pair(d:Bool,h:Bool,k:Bool)->Bool
+    ensures result
+{
+    let swap = (h==k) && (h!=d);
+    let x = d!=swap;
+    let y = h!=swap;
+    let z = k!=swap;
+    let reverse = (y==z) && (x!=y);
+    let majority = (d && h) || (d && k) || (h && k);
+    (x==majority) && ((x!=reverse)==d) && ((y!=reverse)==h) && ((z!=reverse)==k)
+}
+
+// Equal pairs exchange their common bit with the disagreement.
+// The unused absolute sign is free.
+fn slot_read(u:Bool,v:Bool,h:Bool,k:Bool)->Bool
+    ensures result
+{
+    let d = u!=v;
+    let out = (d && h) || (d && k) || (h && k);
+    let v1 = u!=out;
+    let sender = (!u)!=out;
+    ((u!=v1)==out) && (sender==(!v1)) && ((h!=k) || (out==h)) && ((h==k) || (v1==v))
+}

@@ -210,7 +210,29 @@ def install(app, arity, quantify, telescope, universe):
             ('recover', recover), *xs('xy'), ('apart', arity(e('x', 'y'), 'V')),
             ('same', e(see('x'), see('y'))), ('lost', e(hide('x'), hide('y')))], 'V')
 
-    return {'ancestry_chain': ancestry_chain, 'missing_input': missing_input,
+    def entropy_flow():
+        le, lt, mul = map(op, ('L', 'S', 'mul'))
+        lower = quantify(xs('ijk'), arity(lt(i, j), le(j, k), lt(i, k)))
+        less = quantify(xs('ijk'), arity(lt(i, j), lt(mul(i, k), mul(j, k))))
+        cancel = quantify(xs('ijk'), arity(lt(mul(k, i), mul(k, j)), lt(i, j)))
+        return telescope([
+            ('X', universe), ('L', rel), ('S', rel), ('mul', arity('X', 'X', 'X')),
+            ('lower', lower), ('less', less), ('cancel', cancel), *xs('abcd'),
+            ('bound', le(mul('c', 'd'), mul('a', 'b'))), ('drop', lt('a', 'c'))], lt('d', 'b'))
+
+    def cycle_observation():
+        e, d, t, r = map(op, ('E', 'D', 't', 'r'))
+        compose = quantify(xs('ijk'), arity(e(i, j), e(j, k), e(i, k)))
+        advance = quantify(xs('ij'), arity(e(i, j), e(t(i), t(j))))
+        readout = quantify(xs('ij'), arity(e(i, j), d(r(i), r(j))))
+        return telescope([
+            ('X', universe), ('B', universe), ('E', rel), ('D', arity('B', 'B', universe)),
+            ('t', arity('X', 'X')), ('r', arity('X', 'B')), ('compose', compose),
+            ('advance', advance), ('readout', readout), *xs('xy'),
+            ('u', e(t(t('x')), 'y')), ('v', e(t('y'), 'x'))], d(r(t(t(t('x')))), r('x')))
+
+    return {'entropy_flow': entropy_flow, 'cycle_observation': cycle_observation,
+            'ancestry_chain': ancestry_chain, 'missing_input': missing_input,
             'spliced_loop': spliced_loop, 'carry_pin': carry_pin,
             'double_delay': double_delay, 'work_chain': chain, 'work_depart': depart,
             'origin_factor': factor, 'origin_cancel': cancel,
@@ -219,6 +241,11 @@ def install(app, arity, quantify, telescope, universe):
             'delayed_offer': delayed, 'rewind_pair': rewind, 'label_fibre': label_fibre,
             'wave_collision': wave_collision, 'vital_alternative': vital_alternative,
             'threshold_balance': threshold_balance}, [
+        ('RenewalExchange.vr', 'pi-id', 'entropy_flow', None, 'drop:S(a,c)', 'drop:S(c,a)'),
+        ('RenewalExchange.vr', 'pi-id', 'cycle_observation', None, 'v:E(t(y),x)', 'v:E(y,x)'),
+        ('RenewalExchangeControls.vr', 'finite', 'correlation_orbit', 8, 'let e1 = x!=y;', 'let e1 = x!=e;'),
+        ('RenewalExchangeControls.vr', 'finite', 'restore_pair', 8, 'let y = h!=swap;', 'let y = h;'),
+        ('RenewalExchangeControls.vr', 'finite', 'slot_read', 16, 'let v1 = u!=out;', 'let v1 = v!=out;'),
         ('Lineage.vr', 'pi-id', 'ancestry_chain', None, 'late:E(h(x),g(b(x)))', 'late:E(h(x),g(x))'),
         ('Lineage.vr', 'pi-id', 'missing_input', None, 'lost:E(hidden(x),hidden(y))', 'lost:E(hidden(x),hidden(x))'),
         ('LineageControls.vr', 'finite', 'two_input', 64, 'parent!=a', 'parent!=b'),

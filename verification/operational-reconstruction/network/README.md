@@ -446,6 +446,51 @@ Verum checks the [relational reversal step](Correlations.vr) and
 [statement bindings and mutations](work_contracts.py). The full sums,
 recurrences and arbitrary register lengths are proved in Lean.
 
+## Renewal of agreement and entropy
+
+The working bit is the disagreement of two preparations in the
+[encounter recorder](../ActicaRecordBirth.lean). Each full contact
+retains all microscopic information. Reading an extra permanent copy
+would add a new subsystem.
+
+* [ReadyOrder](../ActicaReadyOrder.lean) gives the exact obstruction
+  to improving an event by any permutation of a finite catalogue.
+  A heavier excluded state and a lighter included one witness a gain.
+* [ParityCycle](../ActicaParityCycle.lean) classifies all preparations
+  with uniform two-coordinate marginals. A three-step autonomous orbit
+  transfers a hidden parity bias into agreement, then into the environment
+  and back. [PhaseEntropy](../ActicaPhaseEntropy.lean) proves that the
+  first step saturates the permutation bound for the favourable bias
+  and spends precisely the lost mutual information.
+* [EntropyLedger](../ActicaEntropyLedger.lean) proves the integer
+  arithmetic–geometric mean bound with equality, the discrete Gibbs
+  inequality, the factorization criterion and the entropy balance for
+  arbitrary finite count tables. For positive total M, exp(M H) in nats
+  equals M^M divided by the product of n^n over cells. The Lean proofs
+  compare integer products, including empty cells with 0^0 = 1.
+* [PairRenewal](../ActicaPairRenewal.lean) connects the reversible
+  three-bit exchange to the local traces and proves global optimality
+  for the ordered input family, allowing correlations within a pair.
+  [ReadinessEntropy](../ActicaReadinessEntropy.lean) proves the entropy
+  cost for an initially independent working bit already at least as
+  likely to agree as to disagree.
+* [RenewalTape](../ActicaRenewalTape.lean) realizes the finite ring as
+  issued self-application and proves complete return. [RenewalLaw](../ActicaRenewalLaw.lean)
+  counts the first traversal of a product preparation with an arbitrary
+  unused tail. [RenewalFrequency](../ActicaRenewalFrequency.lean)
+  counts every contact through return for each fixed microstate without
+  a product assumption. The first-traversal law cannot be iterated past
+  the initial stock by treating used pairs as fresh.
+
+Run `python3 -B -m unittest test_environment test_lineage test_local_arrows`.
+[Independent checks](test_environment.py) include all rings of one
+through six pairs, all 2 × 4 tables of counts in 0..2, and all 70
+possible agreement preimages on eight states. Verum checks the
+[two parametric implications](RenewalExchange.vr) and
+[three finite controls](RenewalExchangeControls.vr) with mutations in
+[work_contracts](work_contracts.py). The general results are Lean proofs.
+No heat bath, temperature, energy scale or physical prior is inferred.
+
 ## Selection of compatible orientations
 
 Keep the raw archive fixed. Test event acyclicity before interpreting any

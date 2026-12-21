@@ -1,0 +1,23 @@
+// A reversible redistribution preserves the product J computed from
+// the joint cells. If the initial table factors, J = M_initial.
+// A decrease of the first entropy must then increase the second.
+public theorem entropy_flow(
+    X:Type,L:fn(X,X)->Type,S:fn(X,X)->Type,mul:fn(X,X)->X,
+    lower:fn<i:meta X,j:meta X,k:meta X>(S(i,j),L(j,k))->S(i,k),
+    less:fn<i:meta X,j:meta X,k:meta X>(S(i,j))->S(mul(i,k),mul(j,k)),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(S(mul(k,i),mul(k,j)))->S(i,j),
+    a:X,b:X,c:X,d:X,
+    bound:L(mul(c,d),mul(a,b)),drop:S(a,c)):
+    S(d,b)
+proof = cancel(d,b,a,lower(mul(a,d),mul(c,d),mul(a,b),less(a,c,d,drop),bound));
+
+// Joint recovery along a cycle forces equality of the recovered
+// statistic, even when the observed states in between differ.
+public theorem cycle_observation(
+    X:Type,B:Type,E:fn(X,X)->Type,D:fn(B,B)->Type,t:fn(X)->X,r:fn(X)->B,
+    compose:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    advance:fn<i:meta X,j:meta X>(E(i,j))->E(t(i),t(j)),
+    readout:fn<i:meta X,j:meta X>(E(i,j))->D(r(i),r(j)),
+    x:X,y:X,u:E(t(t(x)),y),v:E(t(y),x)):
+    D(r(t(t(t(x)))),r(x))
+proof = readout(t(t(t(x))),x,compose(t(t(t(x))),t(y),x,advance(t(t(x)),y,u),v));

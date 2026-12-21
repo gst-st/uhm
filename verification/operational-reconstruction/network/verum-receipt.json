@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "2ba26fc4d268f0bcc13aec887f61eb6a48051ef03e3ecb3001c304b1070073e9",
+  "work_contracts_sha256": "06ec06450375946083834d66ee24137fff6cd182326c6c3c95f6d19674eec902",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4492,6 +4492,51 @@
       "source_sha256": "c4d2a92c349f6a6eda3ce135cd82f6dbac9d4c72b3c806e74760aafb8db56d5a",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "dcafb7aec4c28241dde3133a13b19d45a2dbb05802aaf2cdf6de1f45fa351dc0",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "entropy_flow",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "da8b6cf8170282497d1327bfad2358a0c5462547312a4c23eebc9ca7316591b0",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "eaff081799bb19e41aa03b56d6617a4b894e43620c2c72c3c6afeb91cf38e69c",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "cycle_observation",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "da8b6cf8170282497d1327bfad2358a0c5462547312a4c23eebc9ca7316591b0",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "823804859b785b0b97704f39fa8125d06098c3803df38c2b00238e50ea29c9e2",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "correlation_orbit",
+      "profile": "finite",
+      "cases": 8,
+      "source_sha256": "9e53f5ab350551e98034e8a2ddf89a9acbf5d4137cd24f41bb0959c36d548ae2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "83bd846c0a9ddc6189bf0996644b571c769e1e66d8046181eb3e0a8bb8cd8ffd",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "restore_pair",
+      "profile": "finite",
+      "cases": 8,
+      "source_sha256": "9e53f5ab350551e98034e8a2ddf89a9acbf5d4137cd24f41bb0959c36d548ae2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "9e4cc15f61a5dde13e50060ef59fe64737319b40cfaedccb03a4fbe751fa089c",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "slot_read",
+      "profile": "finite",
+      "cases": 16,
+      "source_sha256": "9e53f5ab350551e98034e8a2ddf89a9acbf5d4137cd24f41bb0959c36d548ae2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "27874dbf5295d8d60db11fa0dd9782bd94ceacf6db31129108cc24b002671b78",
       "mutation_rejected": "type_mismatch"
     },
     {
