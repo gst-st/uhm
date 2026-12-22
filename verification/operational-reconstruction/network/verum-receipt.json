@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "5e60d1b9c1c621a883a273b08bdf5eb6b0cf968715bd68da5d22ea959b4bbe04",
+  "work_contracts_sha256": "1ccd8ab49a79ac06213c49ce2c650aadce37898960ce8ad5a9fd85c2d822d804",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4871,6 +4871,105 @@
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "824fba8c7157558da12e8a00b486b9f6b3be1fd0119d6ad914379281cf12eeee",
       "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "orbit_support_cover",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "2397e3189be5a5d881fd538eab22e0d2982aa94fe7227773a6cee2331df2b17e",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_return",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "90cfd65f1d8ccc78f33d2981a0871adb6ba2325bd21d00c91b005d1af7b07a4b",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_joint",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "9bd07a80043a14db26cb9c337a5fb3822dc01f14d51ed55325ba6b3ca8a5faab",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_diagonal",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "e2d1a81fdd5187860c0871ddeee2608015d9aaee74ef692e48e029c79c86e1f5",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_period",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "065af19896a3c7f044a5026d194a751babf1b387a91ab32e9dc0a3cf7630fbb8",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_square",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "a12c08bda9f5fd9d03383d0f4066353a50dfd3970cf1220615202111566f7ffe",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_exchange",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "3fe4656171204cb9c6ddf97b029c5afa59e0b4e6b56f96f85d3e1dc2502fd6f4",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_spread",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "e22f2c3625ddc2eecadf4ae7f6178993a9c254bfb63de37e192d77a00faa0c87",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_generate",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "6e6dae0cfd1ba67015179de34a9626f4677cc559dcb6303be0349a02d452808b",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_separate",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "b73d400c377e5db1803614bd27c296b567790fee5fcf396989e908de31ac4116",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "orbit_support_central",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "3dc5bf5d82f0b1f46a88f9b473c0bd6b52d56a9578ec532549f5517e13886e21",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "ac993415481a877ff323a29eeabcf485ac9a5e3e365d855994701e13c4a03bbd",
+      "mutation_rejected": "ill_typed_source"
     },
     {
       "name": "encounter_echo_conserve",

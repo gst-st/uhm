@@ -230,6 +230,27 @@ There is a further consequence. As soon as the transport law holds, **a path fro
 
 [Moving marker](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterScan.lean) · [Generation and odd return](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterGeneration.lean) · [Actica and Autogeny](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEncounter.lean) · [Access to a contact](./bond-genesis#joint-access) · [Single-pulse comparison](./from-action-to-physics#one-socket) · [Limits](/docs/reference/premises#route-limits).
 
+## Can one step force a joint return? {#joint-law}
+
+Imagine making a list of all pairs of readings possible immediately after an encounter. Apply the same action to both readings. **Does the resulting pair still occur on the list for that setting?** Another preparation may supply it. This test uses no clock and waits for no return.
+
+[P] Take a finite nonempty table. Every state can reach every other by a word in the available rows. Prepare every marker and probe input $(d,x)$ for each fixed ordered setting $(z,s)$. Keep the routes $G,H$ above. Here the marker always advances by the second actor. The entire step is
+$$
+F_{zs}(d,x)=(L_s d,\ \begin{cases}H x&x=d\\ G x&x\ne d.\end{cases})
+$$
+Write $I_{zs}$ for its image. Call the list closed if $(u,v)\in I_{zs}$ implies $(L_t u,L_t v)\in I_{zs}$ for every $t$. Test each setting separately.
+
+[T] **Closure is equivalent to the following inclusive alternative.** Either every starting pair returns under its own fixed step after some positive number of repetitions, or all actions commute. In the commuting case joint return holds exactly when all rows coincide. Thus a single observed dependence on order makes closure a necessary and sufficient test for joint return. Joint return itself is equivalent to bijective rows and $H=G$ at every setting.
+
+1. The marker projection of each closed list contains one point and all its successors. It covers the whole set. Every row is therefore onto and, by finiteness, bijective.
+2. At marker output $L_s d$ the only possible missing probe is $G d$. It is missing precisely if $H d\ne G d$. A full list at one marker propagates to every marker, since common actions permute probe values. Hence a defect leaves exactly one missing probe at **every** marker.
+3. Common actions must carry these missing entries to one another. The missing probe as a function of the marker is $K=L_s L_z L_s^{-1}$. It commutes with every row, in particular with $L_s$, so $K=L_z$. A defect is possible only for an actor commuting with every row.
+4. Start with an actor that fails to commute with some row. It has no defect for any second actor. Its successor has row $L_{L_s z}=L_s L_z L_s^{-1}$. If this commuted with every row, commuting with $L_s$ alone would make it equal to the original row, a contradiction. Reachability spreads the conclusion to the entire table. The step now acts by two permutations and the pair returns.
+
+Conversely a returning pair has a predecessor, so every list is full. If all rows commute, transitivity already makes each row onto by propagation of its image. Common actions then preserve the coincidence test and commute with both routes, giving closure. Transport in this branch says $L_{L_s z}=L_z$, hence transitivity forces equal rows.
+
+[Proof of the missing entry argument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitImage.lean) · [Exact alternative](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitReturn.lean) · [Reproduction of the record](/docs/reference/premises#joint-record) · [Finding the two actors](./bond-genesis#pair-graph).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.

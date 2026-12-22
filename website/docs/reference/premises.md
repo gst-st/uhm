@@ -57,6 +57,21 @@ The [moving marker](/docs/core/foundations/law-selection#return-law) removes the
 
 [Return and separation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterRecurrence.lean) · [Finest surviving distinctions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterMemory.lean) · [Experimental controls](./falsifiability#scan-test).
 
+### What exactly must reproduce? {#joint-record}
+
+[P] In the [one-step experiment](/docs/core/foundations/law-selection#joint-law), a valid record contains a fixed setting, an actor and a possible output pair. Reproduction applies that actor once to each output. Its meaning consists of the setting, actor and bit indicating whether the two readings coincide. The goal of coincidence is separate. The cost counts one application per port. Supplying two applications, access to all inputs and the coincidence switch are physical assumptions.
+
+[T] On a finite transitive table an Autogeny certificate for this record exists exactly when the one-step list is closed. A certificate supplies a valid successor for any actor written in the record. Conversely closure makes each row bijective, so the coincidence bit survives. With an order effect, this gives joint return and reproduction of the **entire response**. With a [connected graph of degree at most two](/docs/core/foundations/bond-genesis#pair-graph) this also gives distinct rows and return in the alternating scan, including its next turn.
+
+Two sources satisfy all thirteen Actica clauses, injective naming, distinct rows, transitivity and reproduction of the record.
+
+* On bits take $L_a x=a\oplus x$ and $z=s=1$. Starting at $(0,1)$ gives $(1,1)$, then $(0,0)$, then $(1,1)$ again. Each reading regains its own initial value separately. Their initial combination is lost. All actions commute.
+* On pairs of bits use componentwise addition modulo two and $L_a x=a+J(x+a)$ with $J(u,v)=(v,u+v)$. Order matters and every joint state returns. Every action has order three. No pair of self-inverse actions exists.
+
+These examples rule out both unconditional implications. Injective naming alone does not imply distinct response rows. The Actica realization, the type of record and its reproduction certificate play different roles.
+
+[Exact bridge](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrbit.lean) · [Countermodels](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrbitExamples.lean).
+
 ## What a returning signal presupposes {#memory-premises}
 
 [P] For [predictive memory](/docs/core/foundations/law-selection#endogenous-feedback), supply a closed deterministic table, all possible starts and a probe. For [localization](/docs/core/foundations/from-action-to-physics#return-clock), also supply complete coordinates and independent interventions. A missing environment can imitate a hidden internal carrier.

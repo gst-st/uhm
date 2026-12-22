@@ -27,7 +27,9 @@ contact_modules = ('OpenContact', 'ContactTransport', 'ContactOrbit', 'ContactCh
                    'ContactFormation', 'ContactRealization', 'ContactLimits', 'ContactDecision',
                    'EncounterMemory', 'EncounterOrbit', 'JunctionAccess', 'EncounterRecurrence',
                    'EncounterSocket', 'JunctionSwitch', 'EncounterLatch', 'EncounterScan',
-                   'EncounterGeneration')
+                   'EncounterGeneration',
+                   'OrbitSupport', 'OrbitImage', 'OrbitReturn', 'OrbitRigidity',
+                   'OrbitReach', 'OrbitConverse', 'OrbitCriterion', 'OrbitSeparation')
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionCharge', '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
@@ -187,7 +189,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRepertoireExamples', 'ActicaTraceDelay', 'ActicaTraceShield',
            'ActicaTraceWindow', 'ActicaTraceWheel', 'ActicaTracePort', 'ActicaTraceCost',
            'ActicaScaleLaw', 'ActicaScaleExamples', 'ActicaOrderLoop', 'ActicaEndogenous', 'ActicaPulseSource',
-           'ActicaContactFormation', 'ActicaEncounter')
+           'ActicaContactFormation', 'ActicaEncounter', 'ActicaOrbit', 'ActicaOrbitExamples')
 audit_modules = modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -211,6 +213,12 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                                     cwd=args.kernel.resolve(), check=True, stdout=subprocess.PIPE)
             flags = ['--lean'] if census == 'EncounterCensus' else []
             subprocess.run(['python3', '-B', str(network / control), *flags], check=True, input=tables.stdout)
+        for mode, flags in (('--lean', []), ('--motion', ['motion'])):
+            stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                                     str(network / 'checks/OrbitCensus.lean'), *flags],
+                                    cwd=args.kernel.resolve(), check=True, stdout=subprocess.PIPE)
+            subprocess.run(['python3', '-B', str(network / 'check_orbit_support.py'), mode],
+                           input=stream.stdout, check=True)
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
                         'test_first_bit.py', 'test_trace_constraint.py',
@@ -272,6 +280,12 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.EncounterLatch.report', 'UHM.EncounterScan.step',
                        'UHM.EncounterScan.turn', 'UHM.EncounterGeneration.Trial',
                        'UHM.EncounterGeneration.Tests'))
+        public.update(('UHM.OrbitImage.joint', 'UHM.OrbitImage.Seen',
+                       'UHM.OrbitImage.Closed', 'UHM.OrbitImage.Repeats',
+                       'UHM.OrbitSupport.Chain.pair', 'UHM.OrbitSupport.point',
+                       'UHM.OrbitSupport.Generates', 'UHM.ActicaOrbit.present',
+                       'UHM.ActicaOrbit.record', 'UHM.ActicaOrbit.reproduce',
+                       'UHM.ActicaOrbit.Observable', 'UHM.ActicaOrbitExamples.rotate'))
         public.update(('UHM.PulseOrigin.modulus', 'UHM.PulseCounter.joint', 'UHM.PulseCube.bits',
                        'UHM.PulseContact.selector', 'UHM.PulseMetric.readProbe',
                        'UHM.PulseMechanism.Bench.load', 'UHM.PulseMechanism.Bench.action',

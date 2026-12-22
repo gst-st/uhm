@@ -353,6 +353,19 @@ With $N$ states, the declared marker, turn and probe have at most $2N^2$ joint c
 
 A separate check over 7,841 scans with arbitrary second routes found 1,524 false passes from freezing the marker. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterEcho.vr) checks twelve general statements covering collisions, decoding, propagation and the algebraic induction on rows. The full device and its timing are proved in Lean. These counts are exhaustive controls on the stated finite domains. They give no physical frequency.
 
+### A one-step test and a prediction from two rows {#orbit-test}
+
+[P] Register the domain, pair, setting order, preparation and reset before measuring. Use two separate checks.
+
+1. Establish reachability and exhibit an input whose response changes with order. For each setting enumerate the [one-step outputs](/docs/core/foundations/law-selection#joint-law) and apply each actor to both readings together. One missing transformed output refutes closure. Incomplete preparation leaves the test open.
+2. For a predictive trial use only the registered pair to record the [walk](/docs/core/foundations/from-action-to-physics#reflection-table). Freeze its order and predict the remaining rows before opening them. An even period, a missing state, a displaced second centre or one wrong entry rejects the model for that pair. Construct the [edge graph](/docs/core/foundations/bond-genesis#pair-graph) using the full table as a separate diagnostic. It cannot serve as independent validation on those same data.
+
+[T] Two controls use $L_a x=2a-x$ on nine states. On integers modulo nine the pair $(0,1)$ covers the ring and $(0,3)$ gives three triangles. In total 27 of 36 pairs cover the ring. On pairs of residues modulo three every pair gives three triangles. All rows in both tables are self-inverse and the full repertoire reaches every state.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/OrbitCensus.lean) and [an independent enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_orbit_support.py) agree on five tests for all 19,700 tables through three states and all 39 pair decisions on transport laws with distinct rows through four states. Including four-state permutation tables brings the first enumeration to 351,476 tables. Dropping order dependence admits 950 false positives for joint return. Dropping reachability admits 420. Among 353 labelled transport laws with distinct rows on two through six states, 63 of 4,989 pairs generate. Every one reconstructed the complete table.
+
+A separate count allowing repeated rows gives 38,375 labelled transport laws on two through six states. Of these, 141 have both transitivity and an order effect. In 60 of those 141 some rows coincide. All 60 are relabellings of $L_a x=2a-x+3$ modulo six. Every one of their 900 pairs has a disconnected graph. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitSupport.vr) checks eleven general steps. Lean proves the complete criteria. These counts describe finite controls only.
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.

@@ -64,6 +64,29 @@ Record one bit per step for a single common period. **Each trace with a visit id
 
 [Visits and sampling](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/JunctionAccess.lean) · [Which switches separate inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/JunctionSwitch.lean) · [An alternative with one moving marker](./law-selection#return-law).
 
+## Where do the two self-inverse actions come from? {#pair-graph}
+
+[P] Take a finite table with every state reachable from every other. Suppose that order has an observable effect and the [one-step list is closed](./law-selection#joint-law). Transport follows. Pick two distinct states $a,b$. Draw one undirected edge between them. Carry **both ends together** by each available action, keep every edge obtained and repeat until nothing changes. All states count, including isolated points.
+
+[T] **Connectedness with at most two neighbours per vertex is equivalent to three properties together. Actors have distinct response rows, the chosen actions are self-inverse and those two actions reach the entire set from the first state.** This gives a test for each pair. The graph uses the entire repertoire to test whether two actions suffice.
+
+**Why must different actors have different rows?** First build a shift $R$ along the edge using the source itself. Find a word taking $a$ to $b$. If it exchanges the ends, use the second edge at $a$. It is a transported copy of the seed. A preliminary exchange if necessary gives a word fixing $a$ and taking $b$ to the other neighbour. Follow it by the original exchange. Now $R a=b$ and $R b\ne a$. At every step there is just one way to continue without going straight back. Connectedness and finiteness give a complete tour.
+
+On this tour an action either preserves direction or reverses it. A direction-preserving action would agree with a power of the shift on one edge and hence everywhere. Transport would repeat its row around the tour, contradicting the order effect. Thus $R L_x R=L_x$. It follows that $L_{R^k x}=R^{2k}L_x$. Each action is self-inverse because it reverses the tour. A product of two actions gives an even power of the shift, and multiplying a row by an even power gives another row.
+
+The key is that **the shift itself is a word in the actions**. It preserves direction, so $R=R^{2j}$ for some $j$. If $L_{R^k x}=L_x$, then $R^{2k}=1$, hence $R^k=(R^{2k})^j=1$. Equal rows belong to the same point.
+
+**How do two actions reach all states?**
+
+* Transport gives $L_{L_x x}=L_x$. Distinct rows force $L_x x=x$. Each action preserves edges. At a fixed centre it permutes at most two neighbours. Its square fixes both ends of an edge. This fixes the next point along any simple path, since only one exit remains. The square fixes every state.
+* An identity row would force a neighbouring actor to fix both ends of their edge by transport. Both rows would then coincide. Hence each action exchanges the neighbours of its centre. Two actions fixing the same vertex would agree on an edge and thus everywhere. Each has just one fixed point.
+* Write $A=L_a$, $B=L_b$, $T=BA$. The first return of $a$ under $T$ has odd length $m$. Otherwise the halfway point would be a second fixed point of $A$, since $ATA=T^{-1}$. Now $T^{(m+1)/2}a$ is fixed by $B$, so it is $b$. Both ends of the seed edge are reachable. Transport expresses the action at each reached point by conjugation in the two generators. The exchange of neighbours now extends reach along every path.
+* Conversely the [cyclic coordinates](./from-action-to-physics#reflection-table) turn the seed edge into a step of $(m+1)/2$ modulo $m$. Common actions preserve this step up to sign. Repeated translation gives all its translates. Twice the step is one modulo the period, so the graph is connected with degree two.
+
+For transitive permutations on at least three states **two is the lowest possible degree at every vertex of a connected graph obtained this way**. Some vertex has two neighbours, and every action carries them to distinct neighbours. This bound does not guarantee a pair attaining it. The [nine-state test](/docs/reference/falsifiability#orbit-test) separates the two requirements.
+
+[Deriving distinct rows](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitSeparation.lean) · [Rigidity](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitRigidity.lean) · [Reachability](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitReach.lean) · [Criterion and minimum degree](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitCriterion.lean).
+
 ## A test on the whole network {#sweep}
 
 [T] Each site is empty or occupied. A pass $F$ exchanges the contents at the endpoints of each contact in a given list, in order. The reverse list realizes $F^{-1}$. Start with the names of the sites and perform one pass. The resulting list tells us where each final value came from. Follow these names around their cycles.

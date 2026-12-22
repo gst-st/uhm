@@ -2,6 +2,55 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## From one step to two generating reflections
+
+For each fixed setting the marker advances by the second actor. A probe at the
+marker uses the renewed route. Prepare all input pairs. [OrbitImage](OrbitImage.lean)
+requires only that each one-step output remain possible under every common
+action on its two entries. A missing output forces the first actor to commute
+with all rows if the table is finite and acts transitively. [OrbitReturn](OrbitReturn.lean)
+proves the exact alternative under transitivity. Closure holds iff all joint
+states return or all rows commute. The commuting exception returns exactly
+when all rows coincide.
+
+[OrbitSupport](OrbitSupport.lean) transports one unordered edge by all finite
+words. For a finite transport law with distinct rows, the edge generates
+two spanning involutions iff its graph is connected with degree at most two.
+[OrbitRigidity](OrbitRigidity.lean) derives the reflections from their action
+on adjacent points. [OrbitReach](OrbitReach.lean) recovers the second centre
+from an odd return, then propagates access. [OrbitConverse](OrbitConverse.lean)
+proves necessity and reconstructs the entire table in cyclic coordinates.
+[OrbitCriterion](OrbitCriterion.lean) joins the tests and proves the lower
+bound on degree. [OrbitSeparation](OrbitSeparation.lean) derives distinct
+rows from transitivity, transport, an order effect and the two graph tests.
+The forward shift is itself a word in the rows and must therefore be an
+even power of itself. No fixed size or minimization principle is assumed.
+
+[ActicaOrbit](../ActicaOrbit.lean) instantiates the record in Autogeny and
+derives the alternating scan from the one-step test. [Countermodels](../ActicaOrbitExamples.lean)
+separate the hypotheses even under all thirteen Actica clauses.
+[Verum](OrbitSupport.vr) checks eleven parametric steps, including projection,
+centrality, rigidity and the final separation argument. Lean checks both complete equivalences and the
+coordinate theorem. Run the parent action bridge with `--origins-sweep`
+or compare the individual decisions directly.
+
+```sh
+set -o pipefail
+lake build +OrbitSeparation
+lake env lean -DwarningAsError=true --run checks/OrbitCensus.lean | python3 -B check_orbit_support.py --lean
+lake env lean -DwarningAsError=true --run checks/OrbitCensus.lean motion | python3 -B check_orbit_support.py --motion
+```
+
+These compare the generating pairs on faithful laws through four states
+and five predicates on every table through three states. Python extends
+the pair check through six states, including a separate search allowing
+repeated rows, and the motion check to permutation
+tables on four states. Every generating pair must reconstruct every entry.
+Two nine-state controls separate connectedness from local degree.
+The final five controls drop one premise at a time for the same labelled
+pair. They witness independence of reachability, order effect, one-step
+closure, connectedness and the degree bound for the combined conclusion.
+
 ## What a positive return tests
 
 [EncounterScan](EncounterScan.lean) tests the original and renewed action of

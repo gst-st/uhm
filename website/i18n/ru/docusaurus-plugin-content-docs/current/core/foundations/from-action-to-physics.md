@@ -74,6 +74,19 @@ description: Когда у сети появляются общая фаза, п
 
 [Распространение](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterOrbit.lean) · [Импульс и приёмник](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterSocket.lean) · [Устройство и ритм](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterLatch.lean) · [Полный вывод](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEncounter.lean).
 
+### Предсказание для каждой клетки таблицы {#reflection-table}
+
+[Т] Когда пара прошла [проверку по графу](./bond-genesis#pair-graph), занумеруем состояния, повторяя $T=L_b L_a$ из точки $a$. Остановимся при первом положительном возврате через $m$ шагов. Обозначим $q(i)=T^i a$. За один обход до возврата мы посетим каждое состояние ровно один раз. Для всей таблицы получаем
+$$
+m=|X|,\qquad m\equiv 1\pmod 2,\qquad q((m+1)/2)=b,\qquad
+L_{q(i)}(q(j))=q(2i-j).
+$$
+Индексы берутся по модулю $m$. Действительно, перенос даёт $L_{q(i)}=T^i L_a T^{-i}$, а первое действие обращает направление обхода. Это известный закон отражений на нечётном цикле. И координаты, и период получены из действий. Особой роли семёрки отсюда не следует.
+
+Например, если обход дал пять состояний в порядке $a,u,v,b,w$, действие в точке $v$ обязано перевести $u$ в $b$. Для такого предсказания достаточно двух исходных участников. Его можно проверить в независимом опыте. Полная проверка самого критерия отдельно требует доступа к остальным строкам.
+
+[Теорема о координатах](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitConverse.lean) · [От воспроизведения к сканированию с чередованием](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrbit.lean).
+
 ## Какую часть прошлого хранит настоящее {#clock}
 
 [Т] Пусть из начала достижим каждый класс. Часы с периодом $p$ читаются по текущему классу и прибавляют единицу при каждом событии. Они существуют ровно тогда, когда любые две истории из начала с одним концом имеют одинаковую длину по модулю $p$. Полагаем $p=0$ для точного счёта и $p=1$ для пустого показания.

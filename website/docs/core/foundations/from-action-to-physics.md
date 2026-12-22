@@ -74,6 +74,19 @@ With the spanning return tests passed, a report occurs exactly when the two visi
 
 [Propagation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterOrbit.lean) · [Pulse and receiver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterSocket.lean) · [Device and timing](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterLatch.lean) · [Complete inference](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEncounter.lean).
 
+### A prediction for every entry in the table {#reflection-table}
+
+[T] Once a pair passes the [graph criterion](./bond-genesis#pair-graph), label states by repeatedly applying $T=L_b L_a$ from $a$. Stop at its first positive return $m$. Write $q(i)=T^i a$. This one walk visits every state exactly once before returning. The entire table must obey
+$$
+m=|X|,\qquad m\equiv 1\pmod 2,\qquad q((m+1)/2)=b,\qquad
+L_{q(i)}(q(j))=q(2i-j).
+$$
+Indices are taken modulo $m$. Indeed transport gives $L_{q(i)}=T^i L_a T^{-i}$ and the first action reverses the walk. This is the familiar law of reflections on an odd cycle. Both the coordinates and their period come from the actions. Nothing here selects seven.
+
+For example, if the walk gives five states in the order $a,u,v,b,w$, the action at $v$ must send $u$ to $b$. One can make that prediction using only the first two actors and test it on an independent trial. Establishing the full criterion separately requires access to the other rows.
+
+[Coordinate theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitConverse.lean) · [From reproduction to the alternating scan](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrbit.lean).
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.

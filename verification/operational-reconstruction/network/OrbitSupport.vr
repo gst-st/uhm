@@ -1,0 +1,301 @@
+// A complete autonomous carrier Y exposes the joint state X through E.
+// Each projected state has a predecessor. The continuation sees a single
+// witness, so no choice of inverse functions is required.
+public theorem orbit_support_cover(
+    X:Type,Y:Type,T:fn(X)->X,U:fn(Y)->Y,E:fn(Y)->X,
+    push:fn<i:meta Y>()->Path<X>(T(E(i)),E(U(i))),
+    expose:fn<i:meta X,P:meta Type>(fn<j:meta Y>(Path<X>(E(j),i))->P)->P,
+    past:fn<i:meta Y,P:meta Type>(fn<j:meta Y>(Path<Y>(U(j),i))->P)->P,
+    x:X,R:Type,use:fn<i:meta X>(Path<X>(T(i),x))->R):R
+proof {
+    have witness: forall y:Y. forall e:Path<X>(E(y),x). forall z:Y. forall h:Path<Y>(U(z),y). T(E(z))==x
+        by intro(y), intro(e), intro(z), intro(h), rewrite(push(z)), rewrite(h), exact(e);
+    exact(expose(x,R,|y:Y| |e:Path<X>(E(y),x)|
+        past(y,R,|z:Y| |h:Path<Y>(U(z),y)| use(E(z),witness(y,e,z,h)))));
+}
+
+// A return in the carrier descends through an arbitrary observation
+// respecting one step. The same positive length works for the image.
+public theorem orbit_support_return(
+    X:Type,Y:Type,T:fn(X)->X,U:fn(Y)->Y,E:fn(Y)->X,
+    push:fn<i:meta Y>()->Path<X>(T(E(i)),E(U(i))),
+    N:Type,o:N,s:fn(N)->N,n:N,y:Y,p:fn(N)->Y,q:fn(N)->X,
+    start:Path<Y>(p(o),y),read:Path<X>(q(o),E(y)),
+    inside:fn<t:meta N>()->Path<Y>(p(s(t)),U(p(t))),
+    outside:fn<t:meta N>()->Path<X>(q(s(t)),T(q(t))),
+    steps:fn<M:meta fn(N)->Type>(M(o),fn<t:meta N>(M(t))->M(s(t)))->M(n),
+    closed:Path<Y>(p(s(n)),y)):q(s(n))==E(y)
+proof {
+    have base: q(o)==E(p(o)) by rewrite(start), exact(read);
+    have next: forall t:N. forall h:Path<X>(q(t),E(p(t))). q(s(t))==E(p(s(t)))
+        by intro(t), intro(h), rewrite(outside(t)), rewrite(h), rewrite(push(p(t))),
+            rewrite(inside(t)), reflexivity;
+    have same: q(s(n))==E(p(s(n))) by exact(next(n,steps(|t:N| q(t)==E(p(t)),base,next)));
+    rewrite(same); rewrite(closed); reflexivity;
+}
+
+// Independent shifts of the probe and marker spread a single point
+// of support to a whole rectangle. Each direction uses its own history.
+public theorem orbit_support_joint(
+    X:Type,act:fn(X,X)->X,P:fn(X,X)->Type,
+    left:fn<i:meta X,j:meta X,k:meta X>(P(j,k))->P(act(i,j),k),
+    right:fn<i:meta X,j:meta X,k:meta X>(P(j,k))->P(j,act(i,k)),
+    u:X,v:X,x:X,y:X,seed:P(u,v),
+    probe:fn<M:meta fn(X)->Type>(M(u),fn<i:meta X,j:meta X>(M(j))->M(act(i,j)))->M(x),
+    marker:fn<M:meta fn(X)->Type>(M(v),fn<i:meta X,j:meta X>(M(j))->M(act(i,j)))->M(y)):P(x,y)
+proof = marker(|k:X| P(x,k),
+    probe(|j:X| P(j,v),seed,|i:X| |j:X| left(i,j,v)),
+    |i:X| |k:X| right(i,x,k));
+
+// One independent shift suffices if simultaneous shifts are also
+// available. First move the marker together with the probe. The
+// unknown landing point of the probe can be corrected afterwards.
+public theorem orbit_support_diagonal(
+    X:Type,act:fn(X,X)->X,P:fn(X,X)->Type,
+    left:fn<i:meta X,j:meta X,k:meta X>(P(j,k))->P(act(i,j),k),
+    both:fn<i:meta X,j:meta X,k:meta X>(P(j,k))->P(act(i,j),act(i,k)),
+    u:X,v:X,x:X,y:X,seed:P(u,v),
+    probe:fn<z:meta X,M:meta fn(X)->Type>(M(z),fn<i:meta X,j:meta X>(M(j))->M(act(i,j)))->M(x),
+    marker:fn<M:meta fn(X)->Type>(M(v),fn<i:meta X,j:meta X>(M(j))->M(act(i,j)))->M(y)):P(x,y)
+proof = marker(
+    |k:X| forall q:fn<z:meta X>(P(z,k))->P(x,y). P(x,y),
+    |q:fn<z:meta X>(P(z,v))->P(x,y)| q(u,seed),
+    |i:X| |k:X| |ih:fn(fn<z:meta X>(P(z,k))->P(x,y))->P(x,y)|
+    |q:fn<z:meta X>(P(z,act(i,k)))->P(x,y)|
+        ih(|z:X| |h:P(z,k)| q(act(i,z),both(i,z,k,h))),
+    |z:X| |h:P(z,y)| probe(z,|j:X| P(j,y),h,|i:X| |j:X| left(i,j,y)));
+
+// A common positive return on a late image extends to the entire
+// support when every state has a predecessor. Iterate the preimage
+// continuation to an arbitrary depth, without choosing a section of T.
+public theorem orbit_support_period(
+    X:Type,T:fn(X)->X,
+    past:fn<i:meta X,P:meta Type>(fn<j:meta X>(Path<X>(T(j),i))->P)->P,
+    N:Type,o:N,s:fn(N)->N,n:N,k:N,p:fn(N,X)->X,
+    base:fn<i:meta X>()->Path<X>(p(o,i),i),
+    step:fn<t:meta N,i:meta X>()->Path<X>(p(s(t),i),T(p(t,i))),
+    steps:fn<t:meta N,M:meta fn(N)->Type>(M(o),fn<r:meta N>(M(r))->M(s(r)))->M(t),
+    closed:fn<i:meta X>()->Path<X>(p(s(k),p(n,i)),p(n,i)),x:X):p(s(k),x)==x
+proof {
+    have extend: forall t:N. forall i:X. forall j:X. forall l:X.
+            forall u:Path<X>(T(j),i). forall v:Path<X>(p(t,l),j). p(s(t),l)==i
+        by intro(t), intro(i), intro(j), intro(l), intro(u), intro(v),
+            rewrite(step(t,l)), rewrite(v), exact(u);
+    have enough: forall i:X. forall h:Path<X>(p(n,i),x). p(s(k),x)==x
+        by intro(i), intro(h), rewrite < h, exact(closed(i));
+    exact(steps(n,
+        |t:N| forall i:X. forall q:fn<l:meta X>(Path<X>(p(t,l),i))->Path<X>(p(s(k),x),x). p(s(k),x)==x,
+        |i:X| |q:fn<l:meta X>(Path<X>(p(o,l),i))->Path<X>(p(s(k),x),x)| q(i,base(i)),
+        |t:N|
+        |ih:fn<i:meta X>(fn<l:meta X>(Path<X>(p(t,l),i))->Path<X>(p(s(k),x),x))->Path<X>(p(s(k),x),x)|
+        |i:X| |q:fn<l:meta X>(Path<X>(p(s(t),l),i))->Path<X>(p(s(k),x),x)|
+            past(i,p(s(k),x)==x,|j:X| |u:Path<X>(T(j),i)|
+                ih(j,|l:X| |v:Path<X>(p(t,l),j)| q(l,extend(t,i,j,l,u,v)))),
+        x,enough));
+}
+
+// A fixed point of an injective map preserving a thin relation.
+// Its neighbours are fixed by the square. Induct along any undirected
+// path, retaining both the current point and its entire neighbourhood.
+public theorem orbit_support_square(
+    X:Type,R:fn(X,X)->Type,f:fn(X)->X,
+    push:fn<i:meta X,j:meta X>(R(i,j))->R(f(i),f(j)),
+    cancel:fn<i:meta X,j:meta X>(Path<X>(f(i),f(j)))->Path<X>(i,j),
+    thin:fn<i:meta X,j:meta X,k:meta X,l:meta X,P:meta Type>(R(i,j),R(i,k),R(i,l),
+        fn(Path<X>(j,k))->P,fn(Path<X>(j,l))->P,fn(Path<X>(k,l))->P)->P,
+    a:X,x:X,fixed:Path<X>(f(a),a),
+    path:fn<M:meta fn(X)->Type>(M(a),fn<i:meta X,j:meta X>(R(i,j),R(j,i),M(i))->M(j))->M(x)):f(f(x))==x
+proof {
+    have first: forall b:X. forall e:R(a,b). R(a,f(b))
+        by intro(b), intro(e), rewrite < fixed, exact(push(a,b,e));
+    have two: forall b:X. forall h:Path<X>(b,f(f(b))). f(f(b))==b
+        by intro(b), intro(h), rewrite < h, reflexivity;
+    have one: forall b:X. forall h:Path<X>(b,f(b)). f(f(b))==b
+        by intro(b), intro(h), rewrite < h, rewrite < h, reflexivity;
+    have tail: forall b:X. forall h:Path<X>(f(b),f(f(b))). f(f(b))==b
+        by intro(b), intro(h), exact(one(b,cancel(b,f(b),h)));
+    have fa: f(f(a))==a by rewrite(fixed), exact(fixed);
+    have neighbour: forall b:X. forall e:R(a,b). f(f(b))==b
+        by intro(b), intro(e), exact(thin(a,b,f(b),f(f(b)),f(f(b))==b,e,first(b,e),
+            first(f(b),first(b,e)),one(b),two(b),tail(b)));
+    have moved: forall v:X. forall w:X. forall r:R(v,w). forall fv:Path<X>(f(f(v)),v).
+            R(v,f(f(w)))
+        by intro(v), intro(w), intro(r), intro(fv), rewrite < fv, exact(push(f(v),f(w),push(v,w,r)));
+    have known: forall u:X. forall w:X. forall fu:Path<X>(f(f(u)),u).
+            forall h:Path<X>(u,w). f(f(w))==w
+        by intro(u), intro(w), intro(fu), intro(h), rewrite < h, exact(fu);
+    have equal: forall u:X. forall w:X. forall fu:Path<X>(f(f(u)),u).
+            forall h:Path<X>(u,f(f(w))). f(f(u))==f(f(w))
+        by intro(u), intro(w), intro(fu), intro(h), rewrite(fu), exact(h);
+    have overlap: forall u:X. forall w:X. forall fu:Path<X>(f(f(u)),u).
+            forall h:Path<X>(u,f(f(w))). f(f(w))==w
+        by intro(u), intro(w), intro(fu), intro(h),
+            exact(known(u,w,fu,cancel(u,w,cancel(f(u),f(w),equal(u,w,fu,h)))));
+    have reverse: forall w:X. forall h:Path<X>(w,f(f(w))). f(f(w))==w
+        by intro(w), intro(h), rewrite < h, reflexivity;
+    have shift: forall u:X. forall v:X. forall w:X. forall r:R(v,u). forall s:R(v,w).
+            forall fu:Path<X>(f(f(u)),u). forall fv:Path<X>(f(f(v)),v). f(f(w))==w
+        by intro(u), intro(v), intro(w), intro(r), intro(s), intro(fu), intro(fv),
+            exact(thin(v,u,w,f(f(w)),f(f(w))==w,r,s,moved(v,w,s,fv),
+                known(u,w,fu),overlap(u,w,fu),reverse(w)));
+    exact(path(
+        |i:X| forall k:fn(Path<X>(f(f(i)),i),fn<j:meta X>(R(i,j))->Path<X>(f(f(j)),j))->Path<X>(f(f(x)),x). f(f(x))==x,
+        |k:fn(Path<X>(f(f(a)),a),fn<j:meta X>(R(a,j))->Path<X>(f(f(j)),j))->Path<X>(f(f(x)),x)| k(fa,neighbour),
+        |i:X| |j:X| |r:R(i,j)| |s:R(j,i)|
+        |ih:fn(fn(Path<X>(f(f(i)),i),fn<z:meta X>(R(i,z))->Path<X>(f(f(z)),z))->Path<X>(f(f(x)),x))->Path<X>(f(f(x)),x)|
+        |k:fn(Path<X>(f(f(j)),j),fn<z:meta X>(R(j,z))->Path<X>(f(f(z)),z))->Path<X>(f(f(x)),x)|
+            ih(|fi:Path<X>(f(f(i)),i)| |near:fn<z:meta X>(R(i,z))->Path<X>(f(f(z)),z)|
+                k(near(j,r),|z:X| |t:R(j,z)| shift(i,j,z,s,t,fi,near(j,r)))),
+        |fx:Path<X>(f(f(x)),x)| |near:fn<z:meta X>(R(x,z))->Path<X>(f(f(z)),z)| fx));
+}
+
+// Any movement along the connected part rules out a fixed incident
+// edge. Hence all other neighbours of the centre must equal f(b).
+public theorem orbit_support_exchange(
+    X:Type,R:fn(X,X)->Type,f:fn(X)->X,
+    push:fn<i:meta X,j:meta X>(R(i,j))->R(f(i),f(j)),
+    cancel:fn<i:meta X,j:meta X>(Path<X>(f(i),f(j)))->Path<X>(i,j),
+    thin:fn<i:meta X,j:meta X,k:meta X,l:meta X,P:meta Type>(R(i,j),R(i,k),R(i,l),
+        fn(Path<X>(j,k))->P,fn(Path<X>(j,l))->P,fn(Path<X>(k,l))->P)->P,
+    a:X,b:X,c:X,x:X,fa:Path<X>(f(a),a),edge:R(a,b),other:R(a,c),
+    apart:fn<P:meta Type>(Path<X>(b,c))->P,
+    active:fn<P:meta Type>(Path<X>(f(x),x))->P,
+    path:fn<M:meta fn(X)->Type>(M(a),fn<i:meta X,j:meta X>(R(i,j),R(j,i),M(i))->M(j))->M(x)):f(b)==c
+proof {
+    have moved: forall v:X. forall w:X. forall r:R(v,w). forall fv:Path<X>(f(v),v).
+            R(v,f(w))
+        by intro(v), intro(w), intro(r), intro(fv), rewrite < fv, exact(push(v,w,r));
+    have known: forall u:X. forall w:X. forall fu:Path<X>(f(u),u).
+            forall h:Path<X>(u,w). f(w)==w
+        by intro(u), intro(w), intro(fu), intro(h), rewrite < h, exact(fu);
+    have equal: forall u:X. forall w:X. forall fu:Path<X>(f(u),u).
+            forall h:Path<X>(u,f(w)). f(u)==f(w)
+        by intro(u), intro(w), intro(fu), intro(h), rewrite(fu), exact(h);
+    have overlap: forall u:X. forall w:X. forall fu:Path<X>(f(u),u).
+            forall h:Path<X>(u,f(w)). f(w)==w
+        by intro(u), intro(w), intro(fu), intro(h),
+            exact(known(u,w,fu,cancel(u,w,equal(u,w,fu,h))));
+    have reverse: forall w:X. forall h:Path<X>(w,f(w)). f(w)==w
+        by intro(w), intro(h), rewrite < h, reflexivity;
+    have shift: forall u:X. forall v:X. forall w:X. forall r:R(v,u). forall s:R(v,w).
+            forall fu:Path<X>(f(u),u). forall fv:Path<X>(f(v),v). f(w)==w
+        by intro(u), intro(v), intro(w), intro(r), intro(s), intro(fu), intro(fv),
+            exact(thin(v,u,w,f(w),f(w)==w,r,s,moved(v,w,s,fv),
+                known(u,w,fu),overlap(u,w,fu),reverse(w)));
+    have still: forall fb:Path<X>(f(b),b). f(x)==x by intro(fb),
+        exact(path(
+        |i:X| forall k:fn(Path<X>(f(i),i),fn<j:meta X>(R(i,j))->Path<X>(f(j),j))->Path<X>(f(x),x). f(x)==x,
+        |k:fn(Path<X>(f(a),a),fn<j:meta X>(R(a,j))->Path<X>(f(j),j))->Path<X>(f(x),x)| k(fa,|j:X| |r:R(a,j)| shift(b,a,j,edge,r,fb,fa)),
+        |i:X| |j:X| |r:R(i,j)| |s:R(j,i)|
+        |ih:fn(fn(Path<X>(f(i),i),fn<z:meta X>(R(i,z))->Path<X>(f(z),z))->Path<X>(f(x),x))->Path<X>(f(x),x)|
+        |k:fn(Path<X>(f(j),j),fn<z:meta X>(R(j,z))->Path<X>(f(z),z))->Path<X>(f(x),x)|
+            ih(|fi:Path<X>(f(i),i)| |near:fn<z:meta X>(R(i,z))->Path<X>(f(z),z)|
+                k(near(j,r),|z:X| |t:R(j,z)| shift(i,j,z,s,t,fi,near(j,r)))),
+        |fx:Path<X>(f(x),x)| |near:fn<z:meta X>(R(x,z))->Path<X>(f(z),z)| fx));
+    have avoid: forall e:Path<X>(b,f(b)). f(b)==c
+        by intro(e), exact(active(f(b)==c,still(reverse(b,e))));
+    exact(thin(a,b,f(b),c,f(b)==c,edge,moved(a,b,edge,fa),other,avoid,
+        |e:Path<X>(b,c)| apart(f(b)==c,e),|h:Path<X>(f(b),c)| h));
+}
+
+// If a row acts as the identity, every row accessible from it
+// also acts as the identity. Reaching even one active row excludes
+// that initial case. Row surjectivity supplies a preimage.
+public theorem orbit_support_spread(
+    X:Type,act:fn(X,X)->X,
+    carry:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    onto:fn<i:meta X,j:meta X,P:meta Type>(fn<k:meta X>(Path<X>(act(i,k),j))->P)->P,
+    a:X,b:X,x:X,quiet:fn<i:meta X>()->Path<X>(act(a,i),i),
+    path:fn<M:meta fn(X)->Type>(M(a),fn<i:meta X,j:meta X>(M(j))->M(act(i,j)))->M(b)):act(b,x)==x
+proof {
+    have pass: forall i:X. forall j:X. forall h:fn<k:meta X>()->Path<X>(act(j,k),k).
+            forall z:X. forall w:X. forall e:Path<X>(act(i,w),z). act(act(i,j),z)==z
+        by intro(i), intro(j), intro(h), intro(z), intro(w), intro(e),
+            rewrite < e, rewrite(carry(i,j,w)), rewrite(h(w)), reflexivity;
+    exact(path(|j:X| forall k:X. act(j,k)==k,quiet,
+        |i:X| |j:X| |h:fn<k:meta X>()->Path<X>(act(j,k),k)| |z:X|
+            onto(i,z,act(act(i,j),z)==z,pass(i,j,h,z)),x));
+}
+
+// Seed-edge moves are reversal and continuation (i,j) -> (j,act(j,i)).
+// For any invariant P of the seed rows, the row at the reached endpoint
+// also preserves P. Applying the statement to reachability from either
+// seed allows each extra action to be replaced by a word in the seeds.
+public theorem orbit_support_generate(
+    X:Type,act:fn(X,X)->X,
+    carry:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    twice:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    a:X,b:X,y:X,x:X,
+    walk:fn<M:meta fn(X,X)->Type>(M(a,b),fn<i:meta X,j:meta X>(M(i,j))->M(j,i),
+        fn<i:meta X,j:meta X>(M(i,j))->M(j,act(j,i)))->M(y,x),
+    P:fn(X)->Type,left:fn<i:meta X>(P(i))->P(act(a,i)),
+    right:fn<i:meta X>(P(i))->P(act(b,i)),z:X,seed:P(z)):P(act(x,z))
+proof {
+    have conjugate: forall i:X. forall j:X. forall t:X. act(j,act(i,act(j,t)))==act(act(j,i),t)
+        by intro(i), intro(j), intro(t), rewrite < carry(j,i,act(j,t)), rewrite(twice(j,t)), reflexivity;
+    have next: forall i:X. forall j:X. forall hi:fn<t:meta X>(P(t))->P(act(i,t)).
+            forall hj:fn<t:meta X>(P(t))->P(act(j,t)).
+            forall t:X. forall h:P(t). P(act(act(j,i),t))
+        by intro(i), intro(j), intro(hi), intro(hj), intro(t), intro(h),
+            rewrite < conjugate(i,j,t), exact(hj(act(i,act(j,t)),hi(act(j,t),hj(t,h))));
+    exact(walk(
+        |i:X| |j:X| forall k:fn(fn<t:meta X>(P(t))->P(act(i,t)),
+            fn<t:meta X>(P(t))->P(act(j,t)))->P(act(x,z)). P(act(x,z)),
+        |k:fn(fn<t:meta X>(P(t))->P(act(a,t)),fn<t:meta X>(P(t))->P(act(b,t)))->P(act(x,z))| k(left,right),
+        |i:X| |j:X|
+        |ih:fn(fn(fn<t:meta X>(P(t))->P(act(i,t)),fn<t:meta X>(P(t))->P(act(j,t)))->P(act(x,z)))->P(act(x,z))|
+        |k:fn(fn<t:meta X>(P(t))->P(act(j,t)),fn<t:meta X>(P(t))->P(act(i,t)))->P(act(x,z))|
+            ih(|hi:fn<t:meta X>(P(t))->P(act(i,t))| |hj:fn<t:meta X>(P(t))->P(act(j,t))| k(hj,hi)),
+        |i:X| |j:X|
+        |ih:fn(fn(fn<t:meta X>(P(t))->P(act(i,t)),fn<t:meta X>(P(t))->P(act(j,t)))->P(act(x,z)))->P(act(x,z))|
+        |k:fn(fn<t:meta X>(P(t))->P(act(j,t)),fn<t:meta X>(P(t))->P(act(act(j,i),t)))->P(act(x,z))|
+            ih(|hi:fn<t:meta X>(P(t))->P(act(i,t))| |hj:fn<t:meta X>(P(t))->P(act(j,t))|
+                k(hj,next(i,j,hi,hj))),
+        |hy:fn<t:meta X>(P(t))->P(act(y,t))| |hx:fn<t:meta X>(P(t))->P(act(x,t))| hx(z,seed)));
+}
+
+// Set g = s after z. Whenever r carries s(d) to s(e), it also
+// carries g(d) to g(e). The case r=s gives commutation with s
+// by cancellation. Two preimages then give commutation with t.
+public theorem orbit_support_central(
+    X:Type,s:fn(X)->X,z:fn(X)->X,t:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(s(i),s(j)))->Path<X>(i,j),
+    onto:fn<i:meta X,P:meta Type>(fn<j:meta X>(Path<X>(s(j),i))->P)->P,
+    alongS:fn<d:meta X,e:meta X>(Path<X>(s(s(d)),s(e)))->Path<X>(s(s(z(d))),s(z(e))),
+    alongT:fn<d:meta X,e:meta X>(Path<X>(t(s(d)),s(e)))->Path<X>(t(s(z(d))),s(z(e))),
+    x:X):t(z(x))==z(t(x))
+proof {
+    have firstEq: forall d:X. s(s(d))==s(s(d)) by intro(d), reflexivity;
+    have part: forall d:X. s(z(d))==z(s(d))
+        by intro(d), exact(cancel(s(z(d)),z(s(d)),alongS(d,s(d),firstEq(d))));
+    have linked: forall d:X. forall e:X. forall u:Path<X>(s(d),x).
+            forall v:Path<X>(s(e),t(x)). t(s(d))==s(e)
+        by intro(d), intro(e), intro(u), intro(v), rewrite(u), rewrite(v), reflexivity;
+    have pass: forall d:X. forall e:X. forall h:Path<X>(t(s(d)),s(e)). t(z(s(d)))==z(s(e))
+        by intro(d), intro(e), intro(h), rewrite < part(d), rewrite < part(e), exact(alongT(d,e,h));
+    have lastStep: forall d:X. forall e:X. forall u:Path<X>(s(d),x).
+            forall v:Path<X>(s(e),t(x)). t(z(x))==z(t(x))
+        by intro(d), intro(e), intro(u), intro(v), rewrite < v, rewrite < u,
+            exact(pass(d,e,linked(d,e,u,v)));
+    exact(onto(x,t(z(x))==z(t(x)),|d:X| |u:Path<X>(s(d),x)|
+        onto(t(x),t(z(x))==z(t(x)),|e:X| |v:Path<X>(s(e),t(x))| lastStep(d,e,u,v))));
+}
+
+// u is a displacement of the tour. The row at u(a) is obtained by
+// transport. If it agrees with the row at a, every double displacement
+// fixes its input. A point reachable by double displacements must equal a.
+public theorem orbit_support_separate(
+    X:Type,u:fn(X)->X,f:fn(X)->X,g:fn(X)->X,a:X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(f(i),f(j)))->Path<X>(i,j),
+    carry:fn<i:meta X>()->Path<X>(g(u(i)),u(f(i))),
+    flip:fn<i:meta X>()->Path<X>(u(f(u(i))),f(i)),
+    same:fn<i:meta X>()->Path<X>(f(i),g(i)),
+    walk:fn<M:meta fn(X)->Type>(M(a),fn<i:meta X>(M(i))->M(u(u(i))))->M(u(a))):u(a)==a
+proof {
+    have equal: forall i:X. f(u(u(i)))==f(i)
+        by intro(i), rewrite(same(u(u(i)))), rewrite(carry(u(i))), exact(flip(i));
+    have next: forall i:X. forall h:Path<X>(i,a). u(u(i))==a
+        by intro(i), intro(h), rewrite(cancel(u(u(i)),i,equal(i))), exact(h);
+    have seed: a==a by reflexivity;
+    exact(walk(|i:X| i==a,seed,next));
+}
