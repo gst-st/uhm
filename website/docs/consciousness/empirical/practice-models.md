@@ -15,6 +15,12 @@ $$
 $$
 For example, if the two neighbouring probabilities are both 0.90, the general bound is $p_{AC}\ge 0.64$. A narrower hypothesis places all three question axes on a real plane and turns through the **same signed angle twice**. That hypothesis predicts the equality $p_{AC}=(2s-1)^2$ when both adjacent matches have probability $s$. Equal adjacent probabilities alone also permit turning back to the first axis. [Overlap bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PracticeOverlap.lean) · [Two-turn derivation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PracticeHoldout.lean)
 
+The range for equal adjacent scores follows by writing the “yes” vectors for A and C in the B basis. Choose their phases so the first components are $\sqrt s$. Then the second components have magnitude $\sqrt{1-s}$ and relative phase $\theta$. Thus
+$$
+p_{AC}=|s+(1-s)e^{i\theta}|^2\in[(2s-1)^2,1].
+$$
+Every point is attainable by varying $\theta$. This calculation assumes projective readout with the Born rule, stable axes and no additional evolution between questions. The aligned-turn prediction selects the lower endpoint. An actual B measurement erases the phase dependence and gives $s^2+(1-s)^2$ under the same reset assumptions.
+
 | Model fixed before the test | Direct A–C prediction at $s=0.90$ |
 |---|---|
 | Two equally directed turns, with B unmeasured | 0.64 |

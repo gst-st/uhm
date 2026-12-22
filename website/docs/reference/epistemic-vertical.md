@@ -37,7 +37,7 @@ The joint space of two seven-axis holons has dimension 49; a seven-dimensional a
 | Physical selection of seven axes | [P/H]; exact code and representation bounds require their own hypotheses |
 | Reconstruction uniqueness | [H] strong comparison (RI); measurement requires observation-law identifiability |
 | Terminal self-model of the Universe | Requires a carrier, clock extension, and dynamics; the terminal sheaf selects no numerical anchor |
-| Universal depth-three ceiling | Withdrawn; a selected SAD score and coding ladder do not bound general cognitive depth |
+| Cognitive depth | Neither a particular SAD score nor a [shared coding register](./premises#shared-register) limits the number of levels a controller can implement over time. |
 | Natural realization of a Fano doctrine | Proofs inside a chosen octonionic construction are relative to that construction; independent realization is tested separately |
 | Experience from structure | [P/I]; a numerical criterion does not derive phenomenal identification |
 | Physical spacetime and matter | [H/I] module, field, and clock bridges; finite algebraic computations do not replace them |

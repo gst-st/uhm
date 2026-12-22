@@ -81,7 +81,7 @@ Crucially, unlike thermodynamic phases in an infinite-volume limit ($N \to \inft
    $$
    t \cdot r = \frac{T_{\mathrm{phys}}}{T_c}.
    $$
-   At fixed $T_{\mathrm{phys}}$ and $T_c$, $(t, r)$ is restricted to a single hyperbola rather than an independent 2D plane! Treating $t$ and $r$ as independent controls requires either an independent noise-amplitude/FDT temperature $T_{\mathrm{eff}}$ or a distinct gated/state-dependent total rate $\kappa \neq \kappa_0$, explicitly specified.
+   At fixed $T_{\mathrm{phys}}$ and $T_c$, all measurements lie on one hyperbola. A distinct $\kappa$ alone need not create a second control. For instance $\kappa=2\kappa_0$ doubles the product but leaves the accessible set one-dimensional. To claim local two-parameter control, exhibit two independent inputs and a rank-two Jacobian for their map to $(t,r)$ at the operating point.
 2. **Withdrawal of the universal $A_4$ swallowtail three-phase derivation (`T-28 [✗]`):** Earlier text claimed that three phases are an "inevitable topological property of the Whitney $A_4$ swallowtail catastrophe." That claim is **withdrawn** (`T-28 [✗]`): the $A_4$ potential $x^5/5 + ax^3/3 + bx^2/2 + cx$ has a quartic derivative and therefore at most **two** nondegenerate interior minima, not three ([Gap Regimes §5](/docs/core/dynamics/gap-phase-diagram#катастрофы-уитни)). A confining **even sextic** potential (germ $A_5$, `T-161`) can possess three minima in specific parameter regions, and only when that reduced potential is explicitly derived or selected.
 :::
 
@@ -123,9 +123,7 @@ In the specific kinetic ansatz $\kappa = \kappa_{\mathrm{bootstrap}} + \kappa_0 
 | $r \approx r_{\mathrm{fold}}$ | Near fold boundary | Marginal maintenance; susceptible to perturbations |
 | $r < r_{\mathrm{fold}}$ | Dissipation dominates | No living stationary branch in the gated model (`T-259`) |
 
-:::info Heuristic $r_c$ vs. Exact Microscopic Boundary
-The old heuristic $r_c = P_{\mathrm{crit}}/(7P) \approx 2/(49P)$ is **not derived from the microscopic GKSL flow** and misses the exact gated fold by roughly two orders of magnitude ($0.116$ vs. $21.48$ at $P^* = 3/7$). Use the exact theorem `T-259` below for the isotropic replacement flow!
-:::
+Compare two experiments separately. Fixing the effective rate gives a linear stationary response. Fixing the supplied rate and feeding the current purity back into the gate gives a self-consistency equation. A numerical threshold in one experiment need not transfer to the other.
 
 ### 1.3 The Exact Feeding Window (`T-259`) {#точное-окно-питания}
 
@@ -136,15 +134,15 @@ Within the canonical isotropic Fano-dephasing plus replacement-flux flow, the ex
 :::tip Statement (`T-259`) `[T under the stated isotropic fixed-target flow]`
 Consider the isotropic model: uniform Fano dephasing with off-diagonal decay rate $\Gamma_2 > 0$, and replacement flux $\kappa_{\mathrm{eff}}(\rho^* - \Gamma)$ toward an equal-population target $\rho^*$ ($\mathrm{diag}(\rho^*) = 1/7$) of purity $P^*$ and coherent mass $C^* = P^* - 1/7$. Let $x = \kappa_{\mathrm{eff}}/\Gamma_2$. Then:
 
-1. **Stationary state.** $\Gamma_\infty$ has $\mathrm{diag}(\Gamma_\infty) = 1/7$ exactly and off-diagonal entries $\lambda\,\gamma^*_{ij}$ with retention factor $\lambda = x/(1+x)$; its purity is $P_\infty = 1/7 + \lambda^2 C^*$.
-2. **Floor (viability $\equiv$ integration on the equal-population stratum).** $P_\infty > P_{\mathrm{crit}} = 2/7$ (equivalently $\Phi_\infty > 1$ on this stratum) iff
+1. **Stationary state for $x>0$.** The diagonal is uniform and off-diagonals are $\lambda\gamma^*_{ij}$, where $\lambda=x/(1+x)$. Thus $P_\infty=1/7+\lambda^2 C^*$. For $x=0$ and pure dephasing every diagonal is stationary. The same formula then selects only the uniform-diagonal stratum.
+2. **Floor for $P^*>2/7$.** On this branch $P_\infty>2/7$ (equivalently $\Phi_\infty>1$) iff
    $$
    x > x_{\min} = \frac{\lambda_1}{1-\lambda_1}, \qquad \lambda_1 = \frac{1}{\sqrt{7P^* - 1}}.
    $$
    At the ceiling target $P^* = 3/7$: $x_{\min} = 1 + \sqrt{2} \approx 2.414$ (the silver ratio).
 3. **Ceiling (reflexivity).** $R_\infty = 1/(7P_\infty) \geq 1/3$ iff $P_\infty \leq 3/7$. For an over-pure target $P^* > 3/7$, the window is two-sided: $x \leq x_{\max} = \lambda_2/(1-\lambda_2)$ with $\lambda_2 = \sqrt{2}\,\lambda_1$ — dissipation bounds $P_\infty$ away from excessive purity (e.g., at $P^* = 0.60$, the window is $x \in (1.268,\, 3.775]$).
-4. **Nonviable target.** If $P^* \leq 2/7$, no finite $x$ achieves $P_\infty > 2/7$: a subcritical target cannot produce a viable stationary state.
-5. **Self-consistent gate: the exact fold `[T in the model]`.** Restoring $\kappa_{\mathrm{eff}} = \kappa \cdot g_V(P)\,(1 - 1/(7P))$ makes the living stationary branch appear through a saddle-node fold, which is **exact**: with $s = 7P - 2$ and $c = 7P^* - 1$, self-consistency forces $\Lambda^2 = (s+1)/c$, and the tangency condition reduces to the quintic
+4. **Subcritical target.** For $P^*\le2/7$ no finite $x>0$ achieves $P_\infty>2/7$.
+5. **Self-consistent gate.** Take $c=7P^*-1>1$, $s=7P-2$, $g_V(P)=\min(1,\max(0,s))$ and $\kappa_{\mathrm{eff}}=\kappa g_V(P)(1-1/(7P))$. Write $u=\kappa/\Gamma_2$ and $\Lambda=x/(1+x)$. Substitution on the active branch gives $\Lambda^2=(s+1)/c$. For $0<s<1$, differentiation of $u(\Lambda)$ gives the following tangency equation
    $$
    (2\Lambda - 1)\,(c^2\Lambda^4 - 1) \;=\; 4c\,\Lambda^2\,(1 - \Lambda),
    $$
@@ -153,7 +151,7 @@ Consider the isotropic model: uniform Fano dephasing with off-diagonal decay rat
 **Physical-bridge scope (`[C under physical rate matching]`):** Applying these exact dimensionless thresholds to any biological or artificial system additionally requires independently measured rates $(\kappa, \Gamma_2)$, an identified substrate model, and verification of the isotropic fixed-target assumptions.
 :::
 
-**Proof of (1)–(4).** Uniform Fano dephasing leaves the diagonal invariant, while replacement drives $\mathrm{diag}(\Gamma)$ to $\mathrm{diag}(\rho^*) = 1/7$. Each off-diagonal obeys $\dot{\gamma}_{ij} = -\Gamma_2\gamma_{ij} + \kappa_{\mathrm{eff}}(\gamma^*_{ij} - \gamma_{ij})$, whose unique fixed point is $\gamma_{\infty,ij} = \lambda \gamma^*_{ij}$ with $\lambda = x/(1+x)$. Hence $P_\infty = 1/7 + \lambda^2 C^*$. Strict monotonicity of $\lambda(x)$ on $(0,\infty)$ translates $2/7 < P_\infty \le 3/7$ directly into the stated bounds; on the equal-population stratum $\Phi = 7P - 1$, so $P_\infty > 2/7 \iff \Phi_\infty > 1$. For $P^* \le 2/7$, $\lambda < 1$ implies $P_\infty < P^* \le 2/7$. $\blacksquare$
+**Proof of (1)–(4).** The diagonal deviation from uniformity obeys $\dot d_i=-\kappa_{\rm eff} d_i$. Each off-diagonal obeys $\dot\gamma_{ij}=-(\Gamma_2+\kappa_{\rm eff})\gamma_{ij}+\kappa_{\rm eff}\gamma^*_{ij}$. For constant positive rates both relax to the values in (1). On the uniform diagonal $\Phi=7P-1$. Substitution and strict monotonicity of $x/(1+x)$ give the stated thresholds. Finally $P_\infty\le P^*$ with equality at finite $x$ only for $P^*=1/7$.
 
 Under the conditional grand-canonical thermodynamic dictionary (`T-258`, `[T under explicitly specified thermodynamic process]` + `[I]` for thermal chemical-potential reading; see [Sensorimotor §1.3](/docs/applied/coherence-cybernetics/sensorimotor#теорема-термодинамическая-трихотомия)), the unitary entropy contribution is zero and a unital dissipator cannot decrease entropy; reading the feeding ratio $r$ as an analogue of chemical potential is an **interpretive model dictionary** (`[I/C]`), not an automatic thermodynamic identity without a specified reservoir and energy balance.
 
@@ -167,7 +165,7 @@ $$
 g_{ij} = \frac{|\mathrm{Im}\,\gamma_{ij}|}{|\gamma_{ij}|}, \qquad W = \sum_{i \neq j} |\gamma_{ij}|^2, \qquad A_\eta = \mathrm{Var}_{S_\eta}(g_{ij}), \qquad J^2 := \|\mathrm{Im}\,\Gamma\|_F^2 = 2\sum_{i<j}|\gamma_{ij}|^2 g_{ij}^2.
 $$
 
-Selecting declared cutoffs $(w_0, a_0)$ partitions supported states into three **descriptive regimes `[D]`** (distinct from universal thermodynamic phases):
+Take $\eta>0$ and omit zero entries in the weighted sum for $J^2$. Assign III first if $P\le2/7$ or $W\le w_0$. Otherwise assign I or II by comparing the population variance on $S_\eta$ with $a_0$. If that support is empty report insufficient resolution. Indeed $S_\eta=\varnothing$ implies $W<42\eta^2$, so $w_0\ge42\eta^2$ rules out that ambiguity. A singleton has variance zero but supplies no comparison between pairs.
 
 ### 2.1 Schematic Regime Map `[D/C]`
 
@@ -197,7 +195,7 @@ graph LR
 ### 2.2 Regime I: Nonuniform Supported Gap Profile `[D]`
 
 :::tip Regime I Definition `[D]`
-**Descriptive test:** $W > w_0$ and $A_\eta > a_0$ (with all four capability gates checked separately: $P \in (2/7, 3/7]$, $\Phi \ge 1$, $D_{\mathrm{diff}} \ge 2$).
+**Descriptive test.** $P>2/7$, $W>w_0$ and $A_\eta>a_0$. Check the four capability conditions separately.
 
 - Supported coherences carry a **differentiated** phase-Gap distribution ($A_\eta > a_0$).
 - Notice that $W > w_0$ and $A_\eta > a_0$ do **not** by themselves prove spontaneous $G_2$-symmetry breaking or topological protection; those require an explicit symmetric dynamical model and spatial field structure ([Gap Regimes §2, §8](/docs/core/dynamics/gap-phase-diagram)).
@@ -208,7 +206,7 @@ graph LR
 ### 2.3 Regime II: Nearly Uniform Supported Gap Profile `[D]`
 
 :::warning Regime II Definition `[D]`
-**Descriptive test:** $W > w_0$ and $A_\eta \le a_0$.
+**Descriptive test.** $P>2/7$, $W>w_0$ and $A_\eta\le a_0$ on nonempty support.
 
 - Coherences remain supported ($W > w_0$), so purity can still exceed $2/7$, but the phase-Gap distribution across supported pairs shows low variance ($A_\eta \le a_0$).
 - Note that uniform random phases $\theta_{ij} \sim \mathrm{Unif}[0, 2\pi)$ do **not** give uniform Gap $g_{ij}$: the exact induced distribution is $p(g) = \frac{2}{\pi\sqrt{1-g^2}}$ with mean $2/\pi$ and variance $\frac{1}{2} - \frac{4}{\pi^2} \approx 0.0947$ (`[T under uniform-phase distribution]`, [Gap Regimes §2](/docs/core/dynamics/gap-phase-diagram#три-фазы)). Equal time averages across channels do not imply $G_2$-invariance.
@@ -219,9 +217,9 @@ graph LR
 ### 2.4 Regime III: Low Coherent Weight / Sub-Threshold Purity `[D]`
 
 :::danger Regime III Definition `[D]`
-**Descriptive test:** $W \le w_0$ (low off-diagonal coherent weight), or in the gated dynamical model (`T-259`) $r < r_{\mathrm{fold}}$ leading to collapse toward diagonal states ($P \le 2/7$, $\Phi \to 0$).
+**Descriptive test.** $W\le w_0$ or $P\le2/7$. A control setting below the fold describes a possible future loss of the active stationary branch. It does not classify an instantaneous observation.
 
-- Note an algebraic distinction: a **pure diagonal state** $\Gamma = |k\rangle\langle k|$ has $W = 0$ and $\Phi = 0$, yet $P = 1 > 2/7$! Thus low off-diagonal weight $W \le w_0$ fails the integration gate ($\Phi < 1$) even when purity alone is high.
+- A pure diagonal state has $P=1$ but $W=\Phi=0$. More generally $\Phi=W/\sum_i\Gamma_{ii}^2\le7W$, so $w_0<1/7$ suffices for $W\le w_0$ to imply $\Phi<1$. Equality at $W=1/7$ can pass the inclusive integration gate.
 - In the closed Fano-dephasing baseline ($\kappa = 0$, connected $H$), the maximally mixed state $I/7$ ($P = 1/7$, $\Phi = 0$) is the unique linear attractor; escaping below the closed gate $g_V(P) = 0$ requires external drive or a different gate specification ([Stability §6](./stability)).
 :::
 
@@ -243,8 +241,8 @@ This mean-field scaling is **conditional on choosing that scalar quartic model**
 
 ### 3.2 Discontinuous Jump and Hysteresis: Exact Fold (`T-259`) `[T in the model]`
 
-:::danger Saddle-Node Fold in the Gated Isotropic Flow (`T-259`) `[T in the model]`
-In the self-consistent gated flow of `T-259`, decreasing the feeding ratio $u = \kappa/\Gamma_2$ below the exact fold $u^*$ annihilates the viable stationary branch via a **saddle-node bifurcation**, causing a discontinuous drop to the sub-threshold branch (`P -> 1/7` under primitive baseline). Because the gated branch coexists with the dead fixed point $I/7$ for $u > u^*$, recovery exhibits **bistability/hysteresis**: crossing back from below the gate requires external perturbation or raising the state above the separatrix, not merely restoring $u > u^*$.
+:::info Loss of the active branch (T-259) [T in the model]
+The minimum of the stationary curve is a smooth fold below the switch $c^\dagger$ and occurs at the clamp boundary from the switch onward. The gate is closed for $P\le2/7$. On the uniform-diagonal stratum dephasing then gives $P(t)=1/7+(P(0)-1/7)e^{-2\Gamma_2t}$. Restoring $u$ alone cannot reopen the gate. This memory of the preparation differs from a cycle with two finite switching thresholds.
 :::
 
 ### 3.3 Continuous Decay Without Anisotropy {#деградация-ii-iii}
@@ -267,11 +265,7 @@ at the exact **tricritical point** where **both** $a = 0$ **and** the quartic co
 $$
 \beta = \frac{1}{4}, \qquad \gamma = 1, \qquad \delta = 5, \qquad \alpha = \frac{1}{2}.
 $$
-Its organizing singularity is the **$A_5$ sextic germ** (not $A_4$, correcting `T-28 [✗]`). Defining a spatial correlation length exponent ($\nu$) additionally requires a spatial field theory with a gradient term $|\nabla A|^2$.
-
-**What is withdrawn / NOT established:**
-1. **No universality for the full 7D matrix dynamics:** These exponents are algebraic consequences of a tuned even sextic scalar mean-field ansatz, **not** universal measured exponents of the $7 \times 7$ GKSL equation. Twenty-one coherence pairs are an internal mode count, not a spatial dimension or thermodynamic $N \to \infty$ limit ([Effective Temperature §9](./effective-temperature#параметр-порядка)).
-2. **No derived clinical prediction for borderline personality disorder (BPD):** Earlier text asserted that BPD corresponds to the tricritical point and predicted a universal neurophysiological exponent $\beta = 1/4$ in BPD patients. That claim is **removed**: a tuned scalar mean-field normal form does **not** derive psychiatric diagnoses, clinical suicidality mechanisms, or diagnostic exponents for BPD. Any empirical test of fluctuation scaling in clinical cohorts is an independent clinical hypothesis `[H]` requiring pre-registered observables, clinical controls, and statistical model comparison.
+To check the path dependence, set $z=A^2$. On the ordered branch $a+uz+wz^2=0$. With $u=0$ and $a<0$ this gives $|A|=(-a/w)^{1/4}$. With fixed $u>0$ one instead has $z\sim-a/u$. For $u<0$ equality of the energies at zero and a nonzero minimum gives $z=-3u/(4w)$ and $a=3u^2/(16w)$, a finite jump. These are properties of the $A_5$ scalar model. Spatial correlation lengths require a gradient term. Neither clinical exponents nor a thermodynamic limit follow from counting 21 pairs ([order parameter](./effective-temperature#параметр-порядка)).
 :::
 
 ---

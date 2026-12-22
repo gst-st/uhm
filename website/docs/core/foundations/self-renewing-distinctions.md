@@ -96,6 +96,8 @@ Otherwise only finitely many queues fit under the bound. One must repeat, and so
 
 Feedback supplies the next signal internally. The model assumes that waiting entries can be stored. A hard capacity limit with a stop on overflow ends the process. The same Actica and Autogeny conditions admit both repetition and growth. For actions on separate components we can [derive the branch and the exact demand for storage](./carrier-choice#local). No increase in thermodynamic entropy or creation of random bits follows from this memory bound.
 
+A large number of reachable states need not make prediction hard. Append an unobserved counter that never affects the replies or the available commands. Its value can grow without bound while the original predictor remains exact. Count distinguishable continuations instead.
+
 ## Independent checks and scope {#checks}
 
 Ultimate periodicity of morphic words is a classical decision problem. See [Pansiot](https://www.numdam.org/article/ITA_1986__20_1_43_0.pdf) and [Halava, Harju and Kärki](https://arxiv.org/abs/1108.3631). Here the subject is the specific queue law, its finite test and the operational cost of distinguishing its continuations.

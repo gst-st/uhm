@@ -132,6 +132,8 @@ One failed controller does not establish impossibility. The shared record with i
 
 The wheel has a fixed detector. What if a command can itself become the [next detector](./acquired-observation#cut)?
 
+For a fixed trace and a unique command per state the cost of explaining a received word is its Hamming distance to the proposed trace. Thus the wheel is an instance of the [sequential decision theorem](/docs/core/foundations/operational-processes#decision-margin) with one forced probe and the phase included in the state. Replacing the command by a set of permitted answers changes the terminal test even when the traces stay identical.
+
 ## Scope and verification {#checks}
 
 The necessity concerns a source or controller that must honor requests on one history. It follows from requiring joint realization and retaining the other requests. The actic axioms alone leave open whether the source can issue, compare and revise such requests. [The general network argument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlNetwork.lean) gives a necessary switch even with optional refusals when isolated transfers work and only the two endpoints may be exchanged.

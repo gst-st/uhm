@@ -11,13 +11,15 @@ description: "An additive ambiguity, the measurement that could remove it, and t
 
 <a id="механизм-1"></a>
 
-Let a network assign a real value to each configuration. Consider the records that depend on differences of those values, their extrema or the normalized probabilities in a fixed finite Gibbs ensemble. Add the same constant to every configuration. Every difference, minimizer and normalized probability is unchanged, while the value at a minimum changes by exactly the constant. In particular two models disagree on the alleged vacuum value while agreeing on every record in this menu. The finite ensemble statement follows by cancelling the same positive exponential in numerator and denominator.
+Let $E_i$ be the energy of configuration $i$. The shift $E_i\mapsto E_i+C$ preserves differences and the set of minimizers. In a fixed finite Gibbs ensemble it also multiplies all unnormalized weights by the same positive factor $e^{-\beta C}$, which cancels on normalization. The **value** of the minimum changes by $C$. Measuring it in calibrated units would already distinguish the models.
 
 ## What would remove the ambiguity? {#структурное-замыкание-лямбда}
 
 <a id="когомологическое-обнуление"></a>
 
-Let histories have a measured additive volume. An action term proportional to that volume need not cancel between histories of different volumes. If the observable is sensitive to an action contrast between two histories and their volumes differ by a known nonzero amount, that contrast can identify the coefficient *provided the other contributions and units have been fixed independently*. If all accessible histories have the same volume, no contrast in that menu separates any two coefficients. These are conditions on what the network can measure; neither a spectrum nor a dimensionless cancellation supplies the volume response.
+For histories with $S=S_0+bV$ and independently calibrated $S_0,V$, a resolved action difference gives $b=(\Delta S-\Delta S_0)/\Delta V$ whenever $\Delta V\ne0$. An absolute error $\epsilon$ in the corrected contrast gives uncertainty at most $\epsilon/|\Delta V|$ for exact volumes. If all accessible volumes agree, the contrast is independent of $b$.
+
+A phase detector returning only $e^{i\Delta S/\hbar}$ leaves every $b+2\pi n\hbar/\Delta V$ indistinguishable in this experiment. A second nonzero contrast whose volume ratio to the first is irrational removes the ambiguity for exact phases, since a common nonzero shift would make the ratio a quotient of integers. Finite precision requires separate error control and an admissible range.
 
 ## What a numerical prediction requires {#обновлённый-бюджет}
 

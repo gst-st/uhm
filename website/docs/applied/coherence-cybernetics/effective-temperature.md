@@ -44,7 +44,7 @@ A measured FDT temperature differs from $T_{\mathrm{phys}}$ only if calibrated f
 
 For fixed positive $\Gamma_2$ and $T_{\mathrm{phys}}$, the **chosen ratio** diverges as $\kappa_0\downarrow0$. At $\kappa_0=0$ it is undefined; if both rates tend to zero their ratio can have any limit. This algebra neither establishes a divergent FDT temperature nor proves death or coma. In a stationary finite-state model bounded observables have bounded variance, and a limit can also destroy stationarity or the inference of temperature.
 
-The earlier identification of $0.01$–$0.1\,\mathrm{s}^{-1}$ with hours–days was incorrect: reciprocal time scales are 10–100 seconds. No numerical neural-rate or “$10^3$ times body temperature” estimate is asserted here without an identified observation model and primary data.
+Rates $0.01$–$0.1\,\mathrm{s}^{-1}$ correspond to reciprocal times of 100–10 seconds. Assigning these rates to a neural process requires an observation model and data.
 
 ### 1.4 Fluctuation scale and stability {#два-режима}
 
@@ -132,6 +132,13 @@ T_{\mathrm{eff}}(\omega)=\frac{\omega S_{xx}(\omega)}{2k_B\operatorname{Im}\chi(
 $$
 
 For scalar mobility $m$ and curvature $c$, $\chi(\omega)=m/(mc-i\omega)$ and $S_{xx}=2mk_BT_{\mathrm{eff}}/((mc)^2+\omega^2)$. The zero-frequency expression is obtained by a limit, not division by zero. Specify angular versus ordinary frequency and one-sided versus two-sided spectra before comparing normalizations. Wiener–Khinchin defines the covariance/spectrum relation; it does not independently impose FDT.
+
+A detector can mimic a breakdown of FDT. Let $y=x+n$ with independent stationary noise of spectrum $N(\omega)$ insensitive to $h$. The susceptibility is unchanged, but using $S_{yy}$ gives
+$$
+T_{\rm app}(\omega)-T_{\rm eff}
+=\frac{((mc)^2+\omega^2)N(\omega)}{2mk_B}.
+$$
+Even flat noise in the measured band produces a rising ratio. Two synchronized unit-gain detectors with mutually independent noise independent of $x$ give cross-spectrum $S_{12}=S_{xx}$. A shared disturbance would survive this check.
 
 Preregister the observable, energy calibration, weak perturbation, time window, stationarity checks, detector noise, covariance estimation and uncertainty. Verify response linearity and test whether a common temperature fits the selected modes/frequencies. A frequency-dependent FDT ratio may be reported as an operational effective temperature [D/C], but thermodynamic meaning requires further equilibration conditions. See [Kubo](https://doi.org/10.1143/JPSJ.12.570) and the explicit nonequilibrium constructions of [Cugliandolo, Kurchan & Peliti](https://arxiv.org/abs/cond-mat/9611044).
 

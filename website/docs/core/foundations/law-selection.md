@@ -125,6 +125,8 @@ $$
 
 [P] Testing widths $2,4,8,\ldots$ alone would miss this failure at every stage. Preselect neighbouring widths $2^n$ and $2^n+1$ and grow the number of reuses along with the width. The [barrier and recurrence proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaLawPhase.lean) also apply to sources without period two.
 
+A finite error bound for each fixed depth need not control all depths. Even a displacement of $1/m$ per step tends to zero at each fixed depth as $m$ grows, yet gives unit error after $m$ aligned steps. A uniform claim must specify how the accumulated errors are bounded.
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

@@ -2,7 +2,7 @@
 slug: /proofs/dynamics/emergent-time
 sidebar_position: 2
 title: Theorem on emergent time
-description: Mathematical proof of the emergence of time from the structure of category C
+description: "Clock conditioning, directed histories, entropy and recurrence"
 ---
 
 # Theorem on Emergent Time
@@ -14,7 +14,7 @@ T-53a proves an equivariant bijection of **supplied** based cyclic label sets; t
 ## Contents
 
 1. [Problem statement](#1-постановка-проблемы)
-2. [Time from temporal modality on Ω](#время-из-модальности)
+2. [Supplied cyclic labels](#время-из-модальности)
    - [2.1 Algebraic definition ▷](#алгебраическое-определение)
    - [2.4 Connection to L-unification](#связь-с-l-унификацией)
    - [2.7 Time as modality in HoTT](#время-в-hott)
@@ -22,8 +22,8 @@ T-53a proves an equivariant bijection of **supplied** based cyclic label sets; t
    - [3.1a Page–Wootters as a theorem](#pw-как-теорема)
    - [3.8 Limit N → ∞](#предел-n-infty)
 4. [Information-geometric time](#4-информационно-геометрическое-время)
-5. [Categorical time via ∞-groupoid](#5-категорное-время-через-infty-группоид)
-6. [Equivalence theorem](#6-теорема-об-эквивалентности)
+5. [Invertible paths](#5-категорное-время-через-infty-группоид)
+6. [Comparing labels](#6-теорема-об-эквивалентности)
 7. [Arrow of time theorem](#7-теорема-о-стреле-времени)
    - [7.4 ∞-categorical resolution](#74-infty-категорное-разрешение)
 8. [Connection to critical purity](#8-связь-с-критической-чистотой)
@@ -59,8 +59,8 @@ The legacy programmatic slogan from [Axiom Ω⁷](/docs/core/foundations/axiom-o
 |---------|----------|---------|
 | **Kinematic** | What is a "moment of time"? | Page–Wootters conditioning on a supplied clock factor (§3.1a, `T-87` [C]) |
 | **Geometric** | How to measure "the flow of time"? | Bures arc length along a supplied state curve (§4, §6.1) |
-| **Categorical** | How to formalize directed evolution? | Directed functor $[N] \to \mathbf{Chan}_7$ (§7.4, `T-352` [T]); former $\mathbf{Exp}_\infty$ groupoid arrow withdrawn (§5 [✗]) |
-| **Irreversibility** | What is the arrow of time? | Relative-entropy monotonicity under unital CPTP steps (§7.1, §10.4, `T-53c` [T]); former nerve-stratum collapse withdrawn (§10.1–10.2 [✗]) |
+| **Categorical** | How are steps ordered? | A directed functor $[N]\to\mathbf{Chan}_7$ (§7.4, T-352) |
+| **Irreversibility** | Which records lose information? | Relative entropy under unital channels (§7.1, T-53c) |
 
 ---
 
@@ -187,7 +187,7 @@ Positivity and trace normalization follow directly. A compatible noninteracting 
 
 In the 7D UHM labelling, **[dimension O](/docs/core/structure/dimension-o) (Ground)** is designated as the clock-associated modelling register [D] (while, as noted in §3.1a and §3.3, a Page–Wootters tensor factor $\mathcal{H}_O \cong \mathbb{C}^7$ is a separately supplied composite Hilbert-space factor rather than the 1D basis line $|O\rangle \subset \mathbb{C}^7$).
 
-*(Note: the former categorical justification $\kappa_0 = \|\mathrm{Nat}(\mathcal{D}_\Omega, \mathcal{R})\|$ linking $O$ to regeneration is withdrawn [✗]; see [Axiom of Septicity](/docs/core/foundations/axiom-septicity#структурный-анзац-kappa0).)*
+The [regeneration rate](/docs/core/foundations/axiom-septicity#структурный-анзац-kappa0) requires independent calibration.
 
 ### 3.3 Formal construction {#33-формальная-конструкция}
 
@@ -564,8 +564,8 @@ $$
 
 ## 5. Categorical time: why an ∞-groupoid cannot carry an arrow {#5-категорное-время-через-infty-группоид}
 
-:::warning Obstruction to the ∞-groupoid construction [✗] — directed categories (§7.4, T-352(a))
-Modeling physical time and its arrow as oriented 1-morphisms in an experiential path $\infty$-groupoid $\mathbf{Exp}_\infty$ (or attempting to derive temporal modalities directly from $\mathbf{Sh}_\infty(\mathbf{Exp}_\infty)$) is **mathematically obstructed [✗]** for two exact reasons proved in [Theorem T-352(a)](#t-352):
+:::note Invertibility and monotone functions
+The [directed history theorem](#t-352) uses two distinctions.
 
 1. **Every morphism in an $\infty$-groupoid is invertible.** If a functional $f$ (such as relative entropy $D(\cdot\|I/7)$) is non-increasing along morphisms of an $\infty$-groupoid, then invertibility forces $f(x) \ge f(y) \ge f(x)$ — so $f$ is constant on every connected component. An $\infty$-groupoid cannot support a strictly monotone arrow of time.
 2. **A Grothendieck $\infty$-topos of sheaves on a space does not automatically produce a physical temporal modality or irreversible flow** without additional directed/dynamical data (cf. §2.6–2.7).
@@ -668,13 +668,13 @@ A non-unital channel can lower entropy. For example, $\Phi(\rho)=|0\rangle\langl
 
 Unital steps in fixed dimension cannot decrease entropy. External preparation, cooling and other non-unital operations require their own energy and entropy accounting.
 
-### 7.3 Connection to regeneration (open-system balance; former derivation of $g_V$ withdrawn [✗])
+### 7.3 Regeneration and entropy exchange
 
-When an open system's local von Neumann entropy decreases ($\Delta S_{vN}^{\text{local}} < 0$) under a non-unital or nonlinear effective regeneration term $\mathcal{R}[\Gamma, E]$, standard open-system thermodynamics requires compensating free-energy supply / entropy export to the environment so that total system-plus-environment entropy does not decrease ($\Delta S_{vN}^{\text{total}} = \Delta S_{vN}^{\text{sys}} + \Delta S_{vN}^{\text{env}} \ge 0$) **[I/H]** (depending on an explicit system–environment coupling model, not fixed by $\mathcal{D}(\mathbb{C}^7)$ alone).
-
-:::warning Withdrawn claim [✗]
-An earlier corollary claimed that the viability gate $g_V(P)$ in $\mathcal{R}$ is derived from CPTP structure and Landauer's principle. That claim is **withdrawn [✗]**: as proved in [§11.3](#113-носители-апериодического-параметра) (second Lemma) and [Viability](/docs/core/dynamics/viability#условие-смерти), no linear CPTP channel carries the nonlinear purity gate $g_V(P)$, and Landauer's principle does not force a cutoff at $P_{\mathrm{crit}} = 2/7$. The gate $g_V(P)$ is an explicit modelling choice **[D]**.
-:::
+A unitary on the system $S$ and environment $E$ preserves $S(SE)$. The identity $I(S:E)=S(S)+S(E)-S(SE)$ then gives
+$$
+\Delta S(S)+\Delta S(E)=\Delta I(S:E).
+$$
+For an initial product the right side is nonnegative. A decrease in local entropy must then be matched by at least that much increase in the environment. For initially correlated states the mutual information can fall. The [viability gate](/docs/core/dynamics/viability#условие-смерти) is a separate model choice. Its implementation is tested in [§11.3](#113-носители-апериодического-параметра).
 
 ### 7.4 ∞-categorical resolution {#74-infty-категорное-разрешение}
 
@@ -795,13 +795,13 @@ where:
 
 ### 9.3 Categorical architecture of directed histories
 
-Directed evolution is modelled as a functor from an ordered history index $[N]$ into the channel category $\mathbf{Chan}_7$ (or pointed channels $\mathbf{Chan}_7^{\mathrm{pointed}}$, §7.4 and `T-352(a)`), with Page–Wootters conditioning $G$ acting on a supplied constrained composite system (§3.1a, §11.4). The earlier diagram embedding histories into the path $\infty$-groupoid $\mathbf{Exp}_\infty$ and sheafifying to $\mathbf{Sh}_\infty(\mathbf{Exp})$ is retired (§5 [✗]).
+A functor from $[N]$ orders the channels. Conditioning on a register gives the states of that history when a compatible joint state is provided (§11.4).
 
 ### 9.4 Conditional predictions and modelling properties
 
 | Statement | Formula / Condition | Theoretical status | Notes |
 |--------------|---------|--------------|--------------|
-| Conditional fold slowdown | $\frac{d\tau_{\mathrm{int}}}{dt} = C\sqrt{\mu} + O(\mu)$ | **[C]** under `(Fold)+(ClockReadout)` (§8.2, `T-53d`) | Does **not** follow unconditionally as $(P - 2/7)^{1/2}$ (`[✗]` former `[T]` claim) |
+| Fold | $d\tau_{\rm int}/dt=C\sqrt\mu+O(\mu)$ | [C] T-53d | Requires the fold and readout calibration |
 | Discrete 7-tick clock readings | $\tau \in \mathbb{Z}_7$ | **[D/C]** property of chosen Salecker–Wigner–Peres clock (§3.5, §11.2) | Follows from choosing a 7-level clock register, not an independent test |
 | Frame-relative clock–system correlation | $\Gamma_{CS} \neq \Gamma_C \otimes \Gamma_S$ | **[C]** relative to assumed PW tensor factor & constraint (§3.1a, §11.1) | Frame-dependent; requires explicit tensor clock input |
 
@@ -809,16 +809,9 @@ Directed evolution is modelled as a functor from an ordered history index $[N]$ 
 
 ## 10. Stratificational time and unital monotonicity {#10-стратификационное-время}
 
-### 10.1–10.2 Nerve stratification $X = |N(\mathcal{C})|$ — withdrawn [✗]
+### 10.1–10.2 Contractibility of the nerve
 
-:::warning Withdrawn construction [✗]
-Earlier subsections 10.1 and 10.2 defined a base space $X := |N(\mathcal{C})|$ as the geometric realization of the nerve of a category with terminal object $T$, and claimed a manifold-like stratification $X = \bigsqcup_\alpha S_\alpha$ whose simplices collapse toward the attractor $\Gamma^* = T$. This is **withdrawn [✗]**:
-
-1. Every category with a terminal object has a **contractible** nerve $|N(\mathcal{C})| \simeq *$ (Quillen 1973; cf. [T-352(a)](#t-352) and [Spacetime](/docs/core/foundations/spacetime)).
-2. Simplices of a nerve are combinatorial cells, not smooth Riemannian strata, and a categorical terminal object does not specify a dynamical attractor $\Gamma^*$.
-
-The surviving rigorous content of §10 is the separation of cyclic vs. directed indices (§10.3) and relative-entropy monotonicity along a specified unital CPTP history (§10.4–10.5).
-:::
+For a terminal object $T$ the unique maps $X\to T$ give a natural transformation from the identity to the constant functor at $T$. Realization gives a contraction of the nerve. Both a point and the chain $[N]$ admit such contractions, regardless of the length of the history or the channels assigned to its steps. The homotopy does not determine an attractor. [T-352](#t-352) · [Spacetime](/docs/core/foundations/spacetime).
 
 ### 10.3 Temporal stratification: two indices, one arrow {#временная-стратификация}
 
@@ -851,11 +844,9 @@ For a nonlinear flow $\Phi_t$, monotonicity and attraction require separate proo
 | Full nonlinear flow | Needs a separate functional and environment model; T-53c supplies neither |
 | Terminal topos object | Determines no physical attractor or arrow |
 
-### 10.6 Stratified metric $d_{\mathrm{strat}}$ — withdrawn [✗]
+### 10.6 Distance along a record
 
-:::warning Withdrawn claim [✗]
-The former definition of a stratified Connes metric $d_{\mathrm{strat}}$ on nerve strata $S_\alpha$ and the claimed equivalence $d_{\mathrm{strat}} \asymp d_B$ (former Theorem 10.2) are **withdrawn [✗]** together with the nerve stratification of §10.1–10.2. The Bures metric $d_B$ is defined directly on $\mathcal{D}(\mathbb{C}^7)$ (§4.1) without any nerve stratification or Connes spectral triple.
-:::
+A chain of $m$ identity steps has zero Bures length and depth $m$. A positive lower comparison constant between these two quantities therefore requires additional restrictions on the steps.
 
 ---
 
@@ -890,16 +881,16 @@ A cyclic clock registers a phase within a period. Strict irreversible relaxation
 ### 11.3 Carriers of the aperiodic parameter: options {#113-носители-апериодического-параметра}
 
 :::info Status of this subsection
-**Proven [T]** (proofs below, witnesses in `website/scripts/check_core_numbers.py`): in a world with pure point spectrum no clock whose readings are the orbit of a unitary group — continuous or discrete, periodic or not — supports dissipation on its whole orbit, and every Page–Wootters conditional dynamics is linear in the global state up to normalisation. **Verdict:** the O-clock, the stratal depth without a register, and composite O-clocks with incommensurate frequencies do not carry the parameter $t$ of T-53b; an ideal clock register with an infinite environment carries it approximately (Davies limit); the **depth register** of §11.4 — a finite chain of readings, not an orbit — carries it exactly, and T-53b holds there as a theorem [T]. An intermediate version of this box, of the same day, stated as a verdict that only the ideal clock with an infinite environment makes T-53b true, as [C], and left the choice of carrier to the author [Pr]; that verdict is superseded by §11.4.
+Recurrence constrains a whole unitary orbit. The finite register in §11.4 instead encodes a prescribed finite interval and can represent strict losses on that interval.
 :::
 
 T-53b asks three things of its time parameter: **(R1)** the dynamics in it is not periodic; **(R2)** a Lyapunov functional decreases strictly along it (Theorem 10.1); **(R3)** the nonlinear regenerative term $\mathcal{R}$ acts in it.
 
-**[T] Lemma (almost periodicity).** Let the clock readings be the orbit of a unitary group — $|t\rangle = e^{-iH_C t}|0\rangle$, $t \in \mathbb{R}$, or $|n\rangle = V^n|0\rangle$, $n \in \mathbb{Z}$ — and let the joint generator of the clock and everything it is correlated with have pure point spectrum; in particular let the world be finite-dimensional, the clock periodic or not. Then every conditional expectation value is an almost periodic function of the reading, and a non-increasing almost periodic function is constant. Hence (R2) fails for every such clock on its whole orbit.
+**Almost periodicity [T].** Suppose the reading vector evolves on a pure-point unitary orbit, the global state is fixed and the observable bounded. The numerator and probability of a conditional reading are almost periodic. A common positive probability floor ensures that their ratio is almost periodic as well, since the reciprocal is uniformly approximable by polynomials there. At a zero probability the conditional record is undefined.
 
 *Proof.* An expectation value is $\sum_{j,k} c_{jk}\,e^{i(E_j - E_k)t}$ (or $\sum_{j,k} c_{jk}\,e^{i(\theta_j - \theta_k)n}$ for the eigenphases $\theta_j$ of $V$), a trigonometric polynomial, or a uniform limit of such sums in the pure-point case; both are almost periodic in the sense of Bohr, on $\mathbb{R}$ or on $\mathbb{Z}$. For an almost periodic $f$ and every $\varepsilon > 0$ the $\varepsilon$-almost periods are relatively dense. If $f(t_1) < f(t_0)$ for some $t_1 > t_0$, take $\varepsilon < f(t_0) - f(t_1)$ and an $\varepsilon$-almost period $T > t_1 - t_0$: then $t_0 + T > t_1$ and $f(t_0 + T) > f(t_1)$, so $f$ is not non-increasing. $\blacksquare$ This is the mechanism of the quantum recurrence theorem (P. Bocchieri, A. Loinger, *Phys. Rev.* **107**, 337 (1957)). Witness: a closed seven-level system with an eight-level environment and a random Hamiltonian, started in a pure product state: the relative entropy $D(\rho_S\,\|\,I/7)$ falls from $\log 7 = 1.946$ to $0.232$ for $t \le 200$ and afterwards rises again by up to $0.474$.
 
-**[T] Lemma (conditional dynamics is linear).** In the Page–Wootters construction the conditional state at the clock reading $t$ is $\rho_S(t) = \mathrm{Tr}_E[(\langle t| \otimes I)\,\Gamma_{\text{total}}\,(|t\rangle \otimes I)]/p(t)$ — a linear map of the global state followed by normalisation, and $p(t)$ is constant for an ideal clock that does not interact with the rest. For interacting clocks the equation becomes time-nonlocal (Smith–Ahmadi 2019, §11.1) and stays linear in the global state. Hence $\mathcal{R}$ is not the conditional dynamics of any single constraint for all initial states: the map from the initial state to the conditional history is linear, the regenerative flow is not. It can enter as a law postulated in $t$; each of its solutions separately is a conditional history of a constraint fitted to that solution (§11.4, Theorem 11.3); or it can enter as an effective equation — for example the mean-field limit of many exchangeable systems (H. Spohn, "Kinetic equations from Hamiltonian dynamics: Markovian limits", *Rev. Mod. Phys.* **52**, 569 (1980)). Where $p(t)$ varies, the conditional dynamics is normalised-linear, the Rembieliński–Caban class, which by [physics correspondence, §8.7](/docs/proofs/physics/physics-correspondence#87-прочтение-измерения) cannot carry the viability gate either.
+**Conditioning [T].** For a fixed affine encoding of inputs into global states and a fixed reading instrument, write the unnormalized output as $A(\rho)$ with probability $p(\rho)=\operatorname{Tr}A(\rho)$. Both are affine. For two inputs with positive probabilities the conditional output of their mixture has weights proportional to $\lambda p_1,(1-\lambda)p_2$. Input-independent probability gives ordinary affinity. Otherwise the weights change but the result still lies on the segment joining the two outputs. One cannot infer a common implementation from separate history constructions fitted to each input. [Conditioning and measurement](/docs/proofs/physics/physics-correspondence#87-прочтение-измерения).
 
 *Proof.* Conditioning, partial trace and the dynamics of the global state are linear; only the division by $p(t)$ is not. $\blacksquare$
 

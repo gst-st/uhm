@@ -35,6 +35,8 @@ $$
 $$
 Before the propagation front both settings are quiet. Together the settings recover its arrival tick for either probe, even when the uncontrolled trace stays dark. This requires repeatable preparation, coherent recombination, a controllable relative phase, and detection of the nonzero output modes. A change of description at B cannot replace the physical intervention. [Three-site transport](../networks/three-node-transport)
 
+Timing resolution matters even when the ideal front is shared. With a common origin and tick width $h$, two arrivals assigned to the same half-open time bin differ by less than $h$. Demonstrating exact equality by refinement requires this agreement for arbitrarily small $h$ with the same timing convention.
+
 ## What the readings select {#scope}
 
 The larger of the two registered intensities is at least $S=\|a\|^2+\|b\|^2$. This lower bound is sharp: for orthogonal unit amplitudes both intensities equal 2. If the absolute intensity error per setting is at most $e$ and $S>2e$, a threshold strictly between $e$ and $S-e$ separates the leading tick from the quiet ticks. Detector gain and noise must be calibrated in the same units.

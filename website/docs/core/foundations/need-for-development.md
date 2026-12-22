@@ -119,6 +119,8 @@ An action can create the need for its successor by spending the conditions that 
 
 Can the cycle arise before there is a switch? The [meeting criterion](./origin-of-need#formation) starts from two one-way actions. It identifies when the cycle recurs regardless of which carrier moves first.
 
+Measure the next available contact as well as the present gain. Two actions can tie on immediate output while only one restores the condition needed for a repeat. This establishes a requirement relative to the repeated task. The [origin of a reported need](/docs/core/foundations/origin-of-need) requires a separate comparison.
+
 ## A discriminating trial and verification {#experiment}
 
 [Protocol] Fix the allowed links, level range, intervention time, test cost and recording method in advance. Compare the two laws first on equal carriers and then on the three-site configuration at adjacent levels. Next restrict retention while leaving contact unchanged. With immediate activation a precise arrest time is predicted. With retries, measure attempts until recovery. Exceeding $M H$ calls for checking access to extra state, uncounted contacts or displacements exceeding one level. This tests a model. Claims about nature require independent physical data.

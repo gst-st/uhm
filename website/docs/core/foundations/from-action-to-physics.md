@@ -92,6 +92,8 @@ A squared norm cannot be negative. Lean checks this witness and the necessary co
 
 [H] Which physically allowed compositions of experiments force joint positivity? The [strong positivity argument](https://arxiv.org/abs/2011.06120) starts with a decoherence functional. Here such an object would have to emerge from the composition rules. A pair correction alone remains compatible with a classical device with memory. Actual experiments must also control for [changes to the paths themselves when switching](https://arxiv.org/abs/1308.2022).
 
+One way to test a proposed reconstruction is to keep single-device responses fixed and change the wiring. A prediction for the new composite tests the composition rule. Reconstructing a fresh set of parameters from each composite would lose precisely this test.
+
 ## When two readings suffice {#inverse}
 
 [P] Change the protocol. Actions can now be repeated and undone. They compose as an abelian group. The reading $Q$ is integer-valued with $Q(0)=0$ and $Q(x)\ge 0$. Require the third-difference law to cover repetitions and inverses as well. For any three actions it reads

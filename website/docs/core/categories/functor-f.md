@@ -6,7 +6,7 @@ description: "Definition of the functor F connecting the physical and experienti
 
 # Readout and the proposed functor F
 
-The proposed physical-to-experiential bridge requires a chosen state readout and an interpretation. It is not uniquely determined by the symmetry group of its codomain. The former universal T-42a/T-123 uniqueness claim is withdrawn [✗]; the [replacement theorem](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) establishes unitary/$G_2$ comparison only under explicit reversible-identification assumptions (RI).
+A physical readout may erase information that a later operation reveals. Descent tests whether a reported state suffices for the next step. The [RI comparison theorem](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) addresses a separate question of equivalence between complete encodings.
 
 ## What a functor specifies
 
@@ -34,7 +34,7 @@ $$
 
 Then $f_\Lambda(q(\rho))=q(\Lambda\rho)$ is well-defined and unique. These channels are closed under composition, and $f_{\Psi\Lambda}=f_\Psi f_\Lambda$, $f_{\mathrm{id}}=\mathrm{id}$. This defines a functor on the declared restricted category [T]. If $q$ is a quotient map, continuity of $q\Lambda$ also makes $f_\Lambda$ continuous. [Full proof](/docs/proofs/categorical/categorical-formalism#4-функтор-f-на-морфизмах).
 
-Reading only $\gamma_{EE}$ fails descent for general channels: swapping axes $A,E$ reveals different $A$ weights in states with the same $E$ weight. Even on a genuine tensor extension $\mathcal H_E \otimes \mathcal H_{\bar E}$ with the partial-trace readout $q(\Gamma) = \rho_E = \operatorname{Tr}_{\bar E}(\Gamma)$, fiber-descent **(DC)** is equivalent to **semi-causality** ($\bar E \not\to E$: no signalling or dynamical influence from the complement $\bar E$ to $E$ [T]), which forbids any $\bar E \to E$ interaction! Thus an arbitrary interacting channel has no automatic restricted map on experience. Unspecified natural transformations or higher associators do not repair this obstruction; instead, the **Observable Closure Theorem** ([operational closure](/docs/proofs/consciousness/operational-closure)) serves as the honest operational replacement, tracking induced observable statistics without falsely forcing $\bar E \to E$ decoupling.
+Reading only $\gamma_{EE}$ fails this test. Swapping $A,E$ reveals different $A$ weights in states with equal $E$ weight. For a genuine tensor factor, take $q=\operatorname{Tr}_{\bar E}$. Under descent choose a fixed auxiliary state $\tau$ and evaluate $f_\Lambda(\sigma)=q\Lambda(\sigma\otimes\tau)$. This is CPTP by composition and independent of $\tau$. Conversely $q\Lambda=f_\Lambda q$ makes the output marginal independent of every change that preserves the input marginal. If the marginal alone fails, the [observable closure theorem](/docs/proofs/consciousness/operational-closure) tests larger sets of statistics.
 
 ## Faithfulness and identification
 
@@ -56,11 +56,7 @@ A continuous readout between specified spaces induces a geometric morphism betwe
 
 ## Current status
 
-The descent criterion and restricted functoriality are [T]. The state readout, experimental calibration and phenomenal bridge are [D/H/I]. Universal $G_2$ uniqueness, unconditional faithfulness, automatic higher-category completion and closure of the explanatory gap are withdrawn [✗]. Canonical details: [categorical formalism](/docs/proofs/categorical/categorical-formalism), [representation/tomography](/docs/proofs/categorical/uniqueness-theorem), [mathematical kernel](/docs/reference/mathematical-kernel).
-
-## Historical section addresses
-
-The corrected scope of statements at these addresses is given above.
+The [descent proof](/docs/proofs/categorical/categorical-formalism) supplies a restricted functor [T]. Testing the readout requires [tomography](/docs/proofs/categorical/uniqueness-theorem) and explicit [bridge assumptions](/docs/reference/mathematical-kernel).
 
 <a id="analogy-a-translator-between-languages"></a>
 <a id="canonicity-of-f-why-this-particular-functor"></a>

@@ -15,6 +15,8 @@ Discrimination, response to reward, category transfer, planning and symbolic com
 
 Measure discrimination on novel trials, category transfer across new examples, and planning after an outcome changes while the initial cues stay fixed. To test communication, manipulate what the recipient can know and record whether the sender changes its message. In each case specify the simpler cue-following or memorization policy and a condition on which its prediction differs.
 
+A hierarchy requires an implication between tests. Suppose four equally likely cues lead to two categories, with two cues in each. Keeping the category through a delay suffices for perfect classification, yet any decoder of the original cue from that record succeeds at most half the time. Exact cue recall implies classification if the category map is known and the response is available. Reversing the implication would change which information has to survive the delay.
+
 <a id="таксономическое-соответствие"></a>
 
 ## From a task to a claim about a subject

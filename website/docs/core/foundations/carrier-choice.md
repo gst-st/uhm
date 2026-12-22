@@ -91,6 +91,8 @@ For separate finite components under the self-enabling rule, the [combined theor
 
 What microscopic contacts actually force a change? The [exchange model](./bond-genesis#sweep) gives a criterion for arbitrary ordered networks and derives the supply of idle modes from restrictions on the initial configurations.
 
+The lower bound counts distinguishable joint configurations. If a controller reads a separate clock with $k$ possible phases and has $m$ internal states, the composite has at most $km$ configurations. The same counting test constrains the product whenever the pair determines every future answer.
+
 ## Checks and background {#checks}
 
 The [independent tests](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_carrier_choice.py) cover all 2,220 ordered rules with a seed on one to three symbols, including the counterexamples, plus 6,561 schedules of eight deliveries. Lean proves the general statements. Verum checks [two parametric proof steps](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierChoice.vr) and [three finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierChoiceControls.vr) with [independent specifications and mutations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/work_contracts.py).

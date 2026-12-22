@@ -21,6 +21,8 @@ A task that requires a spoken answer cannot measure the same ability in a nonver
 
 Hampton offered two rhesus monkeys a delayed memory test, with an option to decline on selected trials. One met the study’s criteria in every condition, the other in all but one. The comparison uses chosen and compulsory tests, and manipulations of memory availability. An alternative policy that follows elapsed time or an observable difficulty cue makes its own predictions. Test these against held-out conditions before generalizing a result to a species. No fitted matrix or named capability level replaces those records. [Hampton, 2001](https://doi.org/10.1073/pnas.071600998)
 
+To see the selection effect, imagine equal numbers of easy and difficult trials with accuracy 0.9 and 0.5. A policy accepting only trials with a visible “easy” cue scores 0.9 on chosen tests and 0.7 on compulsory tests without consulting its memory strength. A useful control varies memory availability while holding that cue fixed. Report both acceptance and conditional accuracy within each condition.
+
 <a id="растения-и-грибы"></a><a id="социальные-системы"></a><a id="эволюция"></a><a id="что-мы-узнали"></a>
 
 ## What changes with the unit of observation?

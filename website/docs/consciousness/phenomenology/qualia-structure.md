@@ -73,13 +73,13 @@ For a nonzero entry, write $\gamma_{ij}=|\gamma_{ij}|e^{i\theta_{ij}}$. Modulus 
 
 “Intensity”, “perspective” and “opacity” are proposed readings [I], requiring a declared readout and empirical bridge. Gap is neither a percentage of information hidden from an observer nor a measure of algorithmic incompressibility. At zero amplitude the phase is missing; a stored Gap of zero there is a convention and must retain that status.
 
-#### Upper bound on intensity
+#### Upper bound on pair magnitude
 
 Positive semidefiniteness gives $|\gamma_{ij}|^2\le\gamma_{ii}\gamma_{jj}$ from the determinant of the corresponding $2\times2$ principal block. For populations $0.15$ and $0.18$ the pair magnitude cannot exceed $\sqrt{0.027}\approx0.164$.
 
 An estimate outside this bound indicates inconsistency of the estimate, uncertainty model or chosen representation; it does not establish a psychological defect. Satisfying every pair bound alone does not guarantee positivity of the full matrix. Validate the full state and retain uncertainty rather than silently projecting away a discrepancy.
 
-#### Three parameters: analogy
+#### What the sound analogy leaves out
 
 An amplitude/phase analogy with sound can help visualize coordinates, but it is not a sensory identification. In the valid two-axis carrier above, $a=0.05$ and $\theta=0.3$ give Gap $\approx0.296$. That value is **not** “30% of an experience hidden”. Replacing $\theta$ by $-\theta$ keeps the magnitude and Gap, while reversing oriented phase. The [identifiability counterexamples](/docs/applied/coherence-cybernetics/reconstruction-identifiability#phase-counterexamples) extend this ambiguity to triangle holonomy and spectrum.
 
@@ -149,11 +149,13 @@ This is true for every triangle, not a special law of Fano lines. A negative pro
 
 A valid counterexample uses diagonal $1/7$ and small real coherences on one triangle, with one negative edge. If their common magnitude is $a<1/14$, strict diagonal dominance guarantees positivity, although the product is negative. Distinguish PSD validity, parity under a coding assumption, and empirical interpretation.
 
-Seven successful line checks do not certify global factorization on $K_7$. Check a complete cycle basis on actual support. Likewise, a repetition code and a vertex-sign code are different encodings; their parity conventions do not establish a universal law of integrable cognition. $\Phi$ depends on squared moduli and cannot detect these sign distinctions.
+One can even pass all seven line checks and fail a different triangle. Take two matrices with diagonal $1/7$ and all off-diagonal magnitudes $a$, where $0<a<1/42$. In the first every entry is real positive. In the second reverse the signs on pairs $12$ and $23$ and their conjugates. Both matrices are positive definite by strict diagonal dominance. Both have the same populations, moduli, pairwise Gap values, $\Phi$ and line products. Line $123$ acquired two minus signs, and no other line uses either changed edge.
+
+But the product on triangle $124$ has changed from $a^3$ to $-a^3$. Vertex phases cancel in any triangle product, so these states belong to **different diagonal rephasing orbits**. This gives an explicit target for a measurement beyond the seven lines. It makes no prediction about the experience of an observer without a link to that measurement.
 
 ### Twenty-one channels, seven colours {#двадцать-один-и-семь}
 
-The historical phrase “twenty-one channels, seven colours” denotes a selected edge taxonomy and seven selected triangle projections. Neither count is a count of physical modalities or an exhaustive phenomenal dimension.
+The seven selected triangles give one way to group the 21 pairs. The incidence structure counts matrix coordinates. It supplies no count of sensory modalities or possible experiences.
 
 | Data | Count on full nonzero support | Meaning |
 |---|---|---|
@@ -178,15 +180,15 @@ $$
 $$
 has the same diagonal for every $t$, while $P=(1+6t^2)/7$ and $\Phi=6t^2$ vary. Populations alone therefore do not determine the capability gate, experiential differentiation or a phenomenal interpretation.
 
-## Total: 28 = 7 + 21 Parameters of Content {#итого-28}
+## From 28 matrix entries to 48 real coordinates {#итого-28}
 
-The historical “28” counts seven real diagonal slots plus 21 **complex** pair slots. The full-rank trace-one state space has real dimension $6+2\cdot21=48$. Positivity constrains the allowed combinations; polar phases are undefined at zero entries, and fixed-rank boundary strata have different dimensions.
+The upper triangle contains seven real populations and 21 complex coherences. Trace one removes a single real degree of freedom, leaving $6+2\cdot21=48$ on the positive definite interior. At the boundary, fixing rank $r$ gives dimension $2r(7-r)+r^2-1$. Indeed the support is a complex $r$-plane with $r(7-r)$ complex local coordinates. A positive definite trace-one operator on it contributes $r^2-1$ real coordinates. A pure ray therefore has 12.
 
 This is a dimension of a native mathematical state manifold. It is not a theorem that a moment of human experience has dimension 48. An experiential extension, history, external memory or composed system contributes additional declared data.
 
-## The Mechanism: the Phase-Carried Quality Channel {#механизм-качества}
+## Phase measurements and quality judgements {#механизм-качества}
 
-This section specifies measurable phase diagnostics and their failure modes. Interpreting them as qualities remains a bridge [I/H]. The historical T-300/T-301/T-302 anchors are retained below with their mathematical scope made explicit.
+A change in relative phase can matter to a calibrated apparatus even when every modulus stays fixed. To test this, specify which transformations move the preparation alone, which also move the instrument, and which leave the measured probabilities unchanged. Interpreting the result as a difference of felt quality adds a hypothesis [I/H].
 
 ### Spectral and frame dimensions (T-300, scoped) {#теорема-пространство-качества}
 
@@ -208,7 +210,7 @@ A spanning forest leaves $m-n+c$ chords. Their oriented fundamental cycles form 
 
 Store support, cycle vertex identities, wrapped phases and amplitude/log-amplitude evidence. A numerical product may underflow even while every stored edge is nonzero; a declared instrumental resolution is a separate layer. Neither invariant phase nor exact graph algebra establishes topological protection against physical noise.
 
-### Observation limits (T-302, corrected) {#теорема-разрыв}
+### Observation limits (T-302) {#теорема-разрыв}
 
 A covariance calculation requires a specified stochastic model and readout. Zero covariance can occur between dependent variables. For example, choose X uniformly from −1, 0 and 1 and set Y=X². Their covariance is zero, yet observing X determines Y.
 
@@ -226,7 +228,7 @@ At fixed diagonal and magnitudes, $P$ and $\Phi$ are independent of phases, whil
 
 A rank-one state has supported cycle products that are positive real, but this phase fact does not mean “nothing is experienced”. Conversely nonzero cycle phase does not establish Cap$_2$. Tests of a phase-aware predictor must retain the declared task, training/test separation, raw input identity, resources and controls where the assumed phase structure is absent. A synthetic sample-efficiency result would validate that task-specific prediction, not the phenomenal bridge.
 
-### How qualia die: the fading, precisely {#выцветание}
+### When a phase falls below the detection floor {#выцветание}
 
 For the specified isotropic Fano dephasing law, each coherence is multiplied by $e^{-\alpha\gamma t}$ with $\alpha=2/3$ and nonnegative constant $\gamma$; populations remain unchanged. Every supported cycle phase stays fixed, while an $r$-edge product magnitude decays as $e^{-r\alpha\gamma t}$. This corrects the older unqualified $5\gamma/21$ rate on this page; a differently normalized channel must state its own rate.
 
@@ -251,7 +253,7 @@ Here $A_1$ and $D$ depend on the declared proxy/extension mode. Reflection and i
 4. Check all four margins with their strict/inclusive boundaries. Missing extension data cannot be replaced by a pair gate or a scalar stress panel.
 5. For reconstructed states, report the range of each target over the retained uncertainty set. A robust pass requires every allowed state to satisfy the declared predicate; otherwise the evidence may remain unresolved.
 
-The scalar window follows from the definitions; it neither proves sustained trajectory viability nor physical/phenomenal access. In particular at $P=2/7$ the strict purity gate fails even when $\Phi=1$.
+In either specified mode the fourth cut implies $A_1$. For the proxy it requires $\mathrm{Coh}_E\ge1/6$. For the extension the bound $\exp S(\rho_E)\le\operatorname{rank}\rho_E$ gives rank at least two. The converse fails in both modes, for instance at $I/7$ in the native model or with extension spectrum $(0.99,0.01)$. Even a complete pass leaves open whether the subject can recall a given episode after a distracting question. That requires a time-dependent access test.
 
 ### Access levels
 
@@ -342,7 +344,7 @@ A language of these diagnostics can be tested without presuming phenomenal acces
 
 If two states induce the same allowed observations but different target labels, no learner can identify that label on both from this interface. Phase-sensitive labels require identifying phase evidence; magnitudes alone do not suffice. An unsupported phase is missing evidence, not a fabricated “colourless” word. A learned classifier must be tested on source-separated data and against this ambiguity control.
 
-### Verbs: the end remembers the path
+### Can the endpoint reveal the process?
 
 A final state does not generally identify the process that produced it: different controls and histories can share an endpoint. Declare the process family, initial conditions, observation times and noise model. A terminal-frame classifier is justified only on a domain where the target is identifiable from that frame. A common attractor often erases distinctions rather than certifying the path.
 

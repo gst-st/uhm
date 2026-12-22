@@ -12,7 +12,14 @@ A phase action and a GKSL generator each require a domain, coefficients and an o
 
 ## 1. Coordinates and constraints
 
-In a fixed frame, $\gamma_{ij}=r_{ij}e^{i\theta_{ij}}$ for $i<j$. A local phase chart needs $r_{ij}>0$; estimation stability needs an amplitude floor. Seven populations have six independent coordinates;21complex coherences have42real coordinates. Phases alone do not determine a state. Varying phases at fixed amplitudes can violate positivity, so the admissible domain must be checked.
+Fix a frame and write $\gamma_{ij}=r_{ij}e^{i\theta_{ij}}$ for $i<j$, with $\theta_{ji}=-\theta_{ij}$. There are six independent populations $p_i$ and 42 real off-diagonal coordinates. A local phase chart requires $r_{ij}>0$. Stable phase estimation needs an amplitude floor.
+
+Even with all two-axis minors positive, a phase trajectory can leave the state space. For each triple, positivity requires
+$$
+p_i p_j p_k+2r_{ij}r_{jk}r_{ki}\cos(\theta_{ij}+\theta_{jk}+\theta_{ki})
+\ge p_i r_{jk}^2+p_j r_{ki}^2+p_k r_{ij}^2.
+$$
+by expansion of its determinant. On three occupied axes with $p_i=1/3$ and $r_{ij}=1/4$, all positive off-diagonals give eigenvalues $5/6,1/12,1/12$. Reversing their signs produces eigenvalue $-1/6$ on the constant vector while every pair passes the same test. For the full matrix check all principal minors or the minimum eigenvalue.
 
 Diagonal rephasing sends $\theta_{ij}$ to $\theta_{ij}+\alpha_i-\alpha_j$. Triangle holonomy is invariant under this operation, but selected real-G2-frame observables need not share that gauge symmetry. G2 does not generally act on a fixed-amplitude phase torus as a closed state domain.
 
@@ -32,7 +39,7 @@ $$
 
 This follows exactly **from the stated action and forces**, not from arbitrary density evolution.
 
-Choose a kinetic term, potential and dissipative dynamics. A positive mass matrix $M$ and well-defined generator are independent requirements. Additional Lindblad channels are admissible.
+To couple these coordinates to a Lindblad generator, verify that its projected phase velocities agree with the proposed motion and track the changing amplitudes.
 
 ## 3. What a matrix ODE supplies
 

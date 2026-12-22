@@ -42,13 +42,15 @@ This is statistical identification, distinct from precision or finite-sample suc
 
 A setting may be an entire intervention sequence, with the joint record as output. Specify the sampling law. For example, two repeated binary readings may always agree or always disagree while both have fair marginals. Listing those marginals alone would discard the distinction.
 
-**When is the record sufficient for action? [T]** For a deterministic update $T_a$ and a retained reading $b(x)$, the next reading is a function of the current one and the command precisely if
+**When can the next reading be predicted? [T]** For a deterministic update $T_a$ and retained reading $b(x)$, the next reading is a function of the current one and the command precisely if
 
 $$
 b(x)=b(x')\quad\Longrightarrow\quad b(T_a x)=b(T_a x')\quad\text{for all }a.
 $$
 
 Apply ID-1 to $q=b\circ T_a$. The reduced update is well defined on attainable readings and hence composes by induction. A failed equality supplies a distinguishing experiment, as in [the intervention criterion](./model-theory#переводимость).
+
+[T] A safe command can exist without this predictive property. In the [switch experiment](./sensorimotor#safe-horizon) the charged states give one reading. The reserve command works on both. If the two spent positions have different lamps, the next reading is unpredictable, yet that very difference lets the controller keep working. Conversely a constant reading predicts itself forever even when two states require opposite commands.
 
 ### Two encoders for one experiment
 
@@ -118,7 +120,7 @@ The seven diagonal values, subject to one trace constraint, and the real and ima
 
 ## 4. Phase information cannot be inferred from magnitudes {#phase-counterexamples}
 
-Suppose the observation model depends only on $\gamma_{ii}$, $|\gamma_{ij}|$ and $\mathrm{Gap}_{ij}=|\sin\arg\gamma_{ij}|$ (zero for zero coherence). It is not informationally complete.
+Let the readout retain only $\gamma_{ii}$, $|\gamma_{ij}|$ and $\mathrm{Gap}_{ij}=|\sin\arg\gamma_{ij}|$ where the entry is nonzero. Mark a zero entry as having no phase. The following ambiguity survives any common display convention on the missing entries.
 
 Take uniform diagonal $1/7$, $a=1/28$, nonzero coherences on the oriented triangle $(1,2),(2,3),(3,1)$ only, with all three values $ae^{i\pi/6}$ and Hermitian conjugates on the reverse edges. Strict diagonal dominance ($1/7>2a$) guarantees positive definiteness. This matrix and its complex conjugate have the same diagonal, magnitudes and Gap but opposite triangle holonomy
 

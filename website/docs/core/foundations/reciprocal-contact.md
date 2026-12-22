@@ -91,6 +91,8 @@ $$
 
 In a [closed population](./causal-selection#selection) the carriers of these laws become the partners. Two same-signal trials identify differences that can sustain their own reproduction.
 
+Test each direction on a fresh preparation before alternating the two contacts. Two successful transfers from fresh starts can still compete for the same consumable. A full return to the joint starting conditions is a stronger test of mutual renewal.
+
 ## Two controls that can reverse the conclusion {#controls}
 
 [T] **Keep an earlier partner.** Set $m(i,0)=1$ and $m(i,j)=1+\max(i,j)$ for positive signals. Every participant advances. Distinct positive stages cannot reproduce each other exactly, yet stage zero works with all of them. Omitting the available stock from the definition of conflict gives an incorrect prediction.

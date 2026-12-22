@@ -510,90 +510,21 @@ This incidence structure is unique up to isomorphism because $\mathrm{PG}(2,2)$ 
 
 ## Two Levels of Formalization {#two-levels-of-formalization}
 
-:::warning Important Clarification: minimal vs. extended formalism
-UHM uses **two levels** of mathematical description. Misunderstanding this distinction leads to interpretation errors.
-:::
-
-### Minimal 7D Formalism (conceptual)
-
-According to [Theorem S](../../proofs/minimality/theorem-minimality-7), the **minimal** dimension for an autopoietic system is:
-
+The [dimension bounds](../../proofs/minimality/theorem-minimality-7) concern specified tasks. In the native model
 $$
-\mathcal{H}_{\min} = \mathbb{C}^7 = \mathrm{span}\{|A\rangle, |S\rangle, |D\rangle, |L\rangle, |E\rangle, |O\rangle, |U\rangle\}
+\mathcal H_7=\mathrm{span}\{|A\rangle,|S\rangle,|D\rangle,|L\rangle,|E\rangle,|O\rangle,|U\rangle\}.
 $$
+Seven is prime, so the space cannot have two nontrivial tensor factors. The $E$ projection yields $P_E\Gamma P_E=\gamma_{EE}P_E$. Conditioning on a positive weight always gives the same ray.
 
-This is a **simple** 7-dimensional space, **not** a tensor product (since 7 is prime).
-
-**Application:** Conceptual analysis, minimality proofs, structural theorems.
-
-### Extended Tensor Formalism (operational)
-
-To describe **real systems** and define partial trace, each dimension is given its own Hilbert space:
-
-$$
-\mathcal{H}_{\text{ext}} = \bigotimes_{i \in \{A,S,D,L,E,O,U\}} \mathcal{H}_i
-$$
-
-where $\dim(\mathcal{H}_i) \geq 1$ depends on the complexity of the system.
-
-**Connection of formalisms:** The minimal case $\dim(\mathcal{H}_i) = 1$ for all $i$ does **not** yield a tensor product ($1^7 = 1 \neq 7$). The extended formalism is a **generalization**, where:
-
-$$
-\dim(\mathcal{H}_{\text{ext}}) = \prod_i \dim(\mathcal{H}_i)
-$$
-
-**Application:** Partial trace $\rho_E = \mathrm{Tr}_{-E}(\Gamma)$, interiority hierarchy, operational definitions.
+An extension $\mathcal H_{\rm ext}=\bigotimes_i\mathcal H_i$ has dimension $\prod_i d_i$. Taking every $d_i=1$ gives dimension one. A register state $\rho_E$ requires a specified factor and a joint preparation.
 
 ### Reconciling the Formalisms {#согласование-формализмов}
 
-| Aspect | Minimal (7D) | Extended (tensor) |
-|---|---|---|
-| Space | $\mathbb{C}^7$ | $\bigotimes_i \mathcal{H}_i$ |
-| Tensor structure | No | Yes |
-| Partial trace | Not defined | Defined |
-| Application | Theorems, concepts | Operational measures |
-| $\rho_E$ | Scalar $\gamma_{EE}$ | Operator on $\mathcal{H}_E$ |
-
-:::info Mathematical Connection of Formalisms
-The two formalisms are connected through a **canonical projection** and **embedding**. This is not an arbitrary interpretation, but a rigorous mathematical construction.
-:::
-
-#### Theorem (Connection of Formalisms)
-
-**Embedding (minimal → extended):**
-
-Let $\dim(\mathcal{H}_i) = d_i \geq 1$. Define the embedding:
-
+Choose two orthonormal vectors $|0_i\rangle,|1_i\rangle$ in each factor, so every $d_i\ge2$. Map each axis $i$ to the product vector with just that factor excited. Orthogonality gives an isometry $V$ and hence
 $$
-\iota: \mathcal{L}(\mathbb{C}^7) \hookrightarrow \mathcal{L}\left(\bigotimes_i \mathcal{H}_i\right)
+\iota(\Gamma)=V\Gamma V^\dagger,\qquad \pi(X)=V^\dagger XV,\qquad \pi\iota=\mathrm{id}.
 $$
-
-$$
-\iota(\Gamma) := \sum_{i,j} \gamma_{ij} \cdot |e_i\rangle\langle e_j|
-$$
-
-where $|e_i\rangle := |0_1\rangle \otimes ... \otimes |1_i\rangle \otimes ... \otimes |0_7\rangle$ is the state with an "excitation" in the $i$-th subspace, $|0_k\rangle, |1_k\rangle \in \mathcal{H}_k$ — orthonormal basis states.
-
-**Projection (extended → minimal):**
-
-$$
-\pi: \mathcal{L}\left(\bigotimes_i \mathcal{H}_i\right) \to \mathcal{L}(\mathbb{C}^7)
-$$
-
-$$
-\pi(\Gamma_{ext})_{ij} := \langle e_i | \Gamma_{ext} | e_j \rangle
-$$
-
-where $|e_i\rangle$ are the basis states from the definition of the embedding $\iota$.
-
-**Properties:**
-
-| Property | Formula | Corollary |
-|---|---|---|
-| Consistency | $\pi \circ \iota = \mathrm{id}$ | Projection recovers the minimal 7D representation |
-| $P$ preservation | $P(\iota(\Gamma)) = P(\Gamma)$ | Exact equality (isometric embedding into the 7D single-excitation subspace) |
-| $\Phi$ preservation | $\Phi(\pi(\Gamma_{\text{ext}})) \approx \Phi_{\text{eff}}(\Gamma_{\text{ext}})$ | Consistent on the single-excitation sector |
-| **No-go for $D_{\text{diff}}$ under $\iota$ [T]** | $\rho_E = (1-\gamma_{EE})\lvert 0_E\rangle\langle 0_E\rvert + \gamma_{EE}\lvert 1_E\rangle\langle 1_E\rvert$ | Forces $D_{\text{diff}}(\iota(\Gamma)) \le 1.952 < 2$ on the entire conscious window! |
+The lift preserves purity and, in the indicated product frame, $\Phi$ because all extra matrix entries vanish. Compression has trace $\operatorname{Tr}(VV^\dagger X)$, which is zero on the vacuum. A trace-preserving readout on the entire space can add $\operatorname{Tr}((I-VV^\dagger)X)\sigma$ for any fixed seven-dimensional state $\sigma$. The choice on the complement is additional data.
 
 :::warning Exact upper bound on the single-excitation lift $\iota$ [T]
 Because $|e_E\rangle$ has $|0\dots 0\rangle_{-E}$ while every $|e_i\rangle$ ($i \neq E$) has an orthogonal single-excitation state on $-E$, tracing out $-E$ kills all off-diagonal coherences on $\mathcal{H}_E$ and produces a rank-$\le 2$ state $\rho_E = \mathrm{Tr}_{-E}(\iota(\Gamma)) = (1-\gamma_{EE})|0_E\rangle\langle 0_E| + \gamma_{EE}|1_E\rangle\langle 1_E|$.
@@ -604,112 +535,24 @@ $$
 D_{\mathrm{diff}}(\iota(\Gamma)) = \exp\!\bigl(H_2(\gamma_{EE})\bigr) \le \exp\!\left(H_2\!\left(\frac{1+\sqrt{3}}{7}\right)\right) \approx 1.9520 < 2.
 $$
 
-Therefore the single-excitation embedding $\iota$ can **never** satisfy $D_{\mathrm{diff}} \ge 2$ on the conscious window. Achieving $D_{\mathrm{diff}} \ge 2$ requires either an **independent multi-level $E$-register lift** ($\dim \mathcal{H}_E \ge 3$ with non-trivial population across $\ge 3$ levels) or using the **7D differentiation proxy** $D^{7D}(\Gamma) = 1 + 6\,\mathrm{Coh}_E(\Gamma)$.
-:::
-
-#### Domain of Operations
-
-| Operation | Minimal 7D | Extended | Transition Formula |
-|---|---|---|---|
-| $P = \mathrm{Tr}(\Gamma^2)$ | Yes | Yes | $P(\Gamma) = P(\iota(\Gamma))$ |
-| $\Phi = \sum_{i\neq j}\lVert\gamma_{ij}\rVert^2 / \sum_i \gamma_{ii}^2$ | Yes | Yes | Consistent on single-excitation sector |
-| $\rho_E = \mathrm{Tr}_{-E}(\Gamma)$ | No | Yes | Requires multi-level $\mathcal{H}_E$ (not single-excitation $\iota$ alone) |
-| $D_{\text{diff}} = \exp(S_{vN}(\rho_E))$ | Proxy $D^{7D} = 1+6\mathrm{Coh}_E$ | Yes | Requires multi-level $\mathcal{H}_E$ ($\dim \mathcal{H}_E \ge 3$) for $D_{\text{diff}} \ge 2$ |
-| $R = 1/(7P)$, where $P = \mathrm{Tr}(\Gamma^2)$; $\rho^*_{\mathrm{diss}} = I/7$ | Yes | Yes | Consistent |
-
-:::warning Rule for Using Formalisms
-1. **Minimality theorems** (Theorem S, $\dim \geq 7$) — proved in the minimal formalism
-2. **Operations with subsystems** ($\rho_E$, $D_{diff}$, partial trace) — only in the extended formalism
-3. **Consciousness measure C** — fully computable only in the extended formalism; in the minimal formalism the simplified formula $C_{min} = \Phi \times R$ is used
-
-**Practical corollary:** When analyzing specific systems, we always work in the extended formalism. The minimal formalism is a tool for structural proofs.
-:::
-
-:::warning Notation: ρ_E vs Γ_E
-- $\Gamma$ — the full $7 \times 7$ coherence matrix of the Holonom
-- $\rho_E = \mathrm{Tr}_{-E}(\Gamma)$ — reduced matrix on the E-sector
-- In the 7D formalism (where $\mathbb{C}^7$ is prime, not factorable), $\rho_E$ is computed via the **Hilbert–Schmidt projection**, not the partial trace
-- $\Gamma_E$ is sometimes used as shorthand for $\rho_E$, but strictly: $\Gamma$ = full matrix, $\rho_E$ = reduced
+Here $H_2$ uses natural logarithms. A different lift can reach $D_{\rm diff}=2$ even with a two-level register, by adjoining $I_2/2$ independently. The resulting number then contains no information about the input. A register of dimension at least three is necessary for **strictly** exceeding two.
 :::
 
 ### Tensor Extension for Page–Wootters {#тензорное-расширение-page-wootters}
 
-The Page–Wootters mechanism ([Property 3 of Ω⁷](../foundations/axiom-omega#свойство-3)) requires a special tensor decomposition:
-
+For a [Page–Wootters construction](../foundations/axiom-omega#свойство-3), choose $\mathcal H_C\otimes\mathcal H_S=\mathbb C^7\otimes\mathbb C^6$. The [clock](../structure/dimension-o) is a new register. In a [reading basis](../structure/dimension-o#оператор-сдвига-v_o) write the **42-dimensional** state as
 $$
-\mathcal{H}_{total} = \mathcal{H}_O \otimes \mathcal{H}_{6D}
+X=\sum_{m,n=0}^6|\tau_m\rangle\langle\tau_n|\otimes X_{mn}.
 $$
-
-where:
-- $\mathcal{H}_O \cong \mathbb{C}^7$ — the space of [dimension O](../structure/dimension-o) (internal clock). Dimension 7 is determined by the number of discrete "ticks" of the clock: each of the 7 dimensions $\{A,S,D,L,E,O,U\}$ corresponds to a moment of time $|\tau_n\rangle$, $n = 0,\ldots,6$, associated with the cyclic action $Z_7$ ([shift operator $V_O$](../structure/dimension-o#оператор-сдвига-v_o))
-- $\mathcal{H}_{6D} = \mathrm{span}\{|A\rangle, |S\rangle, |D\rangle, |L\rangle, |E\rangle, |U\rangle\} \cong \mathbb{C}^6$ — the remaining dimensions
-
-**Global coherence matrix:**
-
-$$
-\Gamma_{total} \in \mathcal{L}(\mathcal{H}_O \otimes \mathcal{H}_{6D})
-$$
-
-**Dimension:** $\dim(\mathcal{H}_{total}) = 7 \times 6 = 42$
-
-**Connection with the 7D matrix through conditional states:**
-
-Conditional state at a fixed moment of time $\tau$:
-
-$$
-\Gamma(\tau) = \frac{\mathrm{Tr}_O\left[ (|\tau\rangle\langle \tau|_O \otimes \mathbb{1}_{6D}) \cdot \Gamma_{total} \right]}{p(\tau)}
-$$
-
-where:
-- $|\tau\rangle_O$ — [clock basis](../structure/dimension-o#оператор-сдвига-v_o)
-- $p(\tau) = \mathrm{Tr}\left[ (|\tau\rangle\langle \tau|_O \otimes \mathbb{1}_{6D}) \cdot \Gamma_{total} \right]$ — probability of the moment of time
-
-**Properties of the conditional state:**
-- $\Gamma(\tau) \in \mathcal{L}(\mathcal{H}_{6D})$ — $6 \times 6$ matrix
-- $\Gamma(\tau)^\dagger = \Gamma(\tau)$, $\Gamma(\tau) \geq 0$, $\mathrm{Tr}(\Gamma(\tau)) = 1$
-- Dynamics: $i\frac{\partial}{\partial\tau}\Gamma(\tau) = [H_{eff}(\tau), \Gamma(\tau)]$
-
-:::warning Connection of Formalisms
-| Formalism | Space | $\Gamma$ | Application |
-|---|---|---|---|
-| Minimal 7D | $\mathbb{C}^7$ | $7 \times 7$ matrix | Theorems, concepts |
-| Tensor Page–Wootters | $\mathbb{C}^7 \otimes \mathbb{C}^6$ | $42 \times 42$ matrix | Emergent time |
-| Conditional states | $\mathbb{C}^6$ | $6 \times 6$ matrix | Dynamics at fixed τ |
-
-**Consistency:** The minimal 7D formalism is embedded in the tensor Page–Wootters formalism via the choice of **equidistant time** $p(\tau) = 1/7$:
-$$
-\Gamma_{7D} = \frac{1}{7} \sum_{n=0}^{6} |\tau_n\rangle\langle \tau_n| \otimes \Gamma(\tau_n) + \text{correlations}
-$$
-
-All three formalisms describe **the same physical object** at different levels of detail:
-- 7D: structural analysis (which dimensions exist)
-- 42D: temporal analysis (how dimensions correlate with the clock)
-- 6D: instantaneous analysis (state at moment τ)
-:::
+A reading with $p_n=\operatorname{Tr}X_{nn}>0$ gives the **six-dimensional** state $X_{nn}/p_n$. Even $p_n=1/7$ leaves the off-diagonal blocks undetermined. For example $I_7/7$ and the equal superposition on the clock, each tensored with the same system state, have identical conditional records. A dynamical law requires a further [constraint and compatible spectra](../operators/emergent-time#constraint).
 
 ### Section–Retraction Relation of 7D and 42D Formalisms {#морита-эквивалентность-7d-42d}
 
 #### Theorem (Section–Retraction 7D ↔ 42D, T-58′) [T] {#теорема-морита-эквивалентность}
 
-:::tip Theorem T-58′ (Section–Retraction, replacing the retracted Morita equivalence) [T]
-Define the clock-initialized embedding $\iota: \mathcal{D}(\mathbb{C}^7) \to \mathcal{D}(\mathbb{C}^{42})$, $\Gamma \mapsto \Gamma \otimes |\tau_0\rangle\langle\tau_0|_O$, and the partial trace $\pi: \mathcal{D}(\mathbb{C}^{42}) \to \mathcal{D}(\mathbb{C}^7)$, $\Gamma_{42} \mapsto \mathrm{Tr}_O(\Gamma_{42})$.
+Choose a fixed state $\sigma$ of the **six-dimensional** factor. Then $\iota(\Gamma)=\Gamma\otimes\sigma$ and $\pi(X)=\operatorname{Tr}_S X$ are CPTP, with $\pi\iota=\mathrm{id}$ by unit trace. Applying Bures contractivity in both directions proves equality of distances on the image. This construction recovers the **first** factor. Clock conditioning above reads the second.
 
-1. Both $\iota$ and $\pi$ are CPTP channels.
-2. They form an exact **section–retraction pair**: $\pi \circ \iota = \mathrm{id}_{\mathcal{D}(\mathbb{C}^7)}$, and $\iota$ preserves the Bures metric on its image.
-3. **No Morita equivalence:** $\mathcal{D}(\mathbb{C}^7)$ ($\dim = 48$) and $\mathcal{D}(\mathbb{C}^{42})$ (or its PW-constrained subspace, $\dim \le 35$) are **not** Morita equivalent — the former equivalence claim $\mathbf{Sh}_\infty(\mathcal{C}|_7) \simeq \mathbf{Sh}_\infty(\mathcal{C}|_{42})$ fails on dimension and has been withdrawn (see [dimension-e](/docs/core/structure/dimension-e#теорема-морита-эквивалентность)).
-:::
-
-**Corollary [T].** The dimensionless invariants ($P$, $R$, $\Phi$, $\mathrm{Coh}_E$) are **defined in 7D** and are exact there; they are not approximations of 42D quantities, and they do not depend on any lift. Quantities defined only in 42D are lift-dependent and are therefore not functions of the 7D state.
-
-### When to Use Which Formalism
-
-| Task | Formalism | Justification |
-|---|---|---|
-| Proof of $\dim \geq 7$ | Minimal | Sufficient for structural theorems |
-| Definition of $\rho_E$, $\mathrm{Tr}_{-E}$ | Extended | Tensor structure required |
-| Integration measure $\Phi$ | Both | $\Phi = \sum_{i \neq j} \lvert\gamma_{ij}\rvert^2 / \sum_i \gamma_{ii}^2$ does not require tensor structure |
-| Hierarchy L0→L1→L2→L3→L4 | Extended | Conditions L1–L4 require $\rho_E$ with $\mathrm{rank} > 1$ |
-| Phenomenology of a specific system | Extended | Structure of $\mathcal{H}_E$ needed |
+The reverse composite replaces the second factor and loses correlations. In particular $P(\iota\Gamma)=P(\Gamma)P(\sigma)$, so purity is preserved precisely for a pure auxiliary state. A statistic of the full state descends to the marginal exactly when it is constant on the fibers of $\pi$. The product lift need not satisfy the clock constraint. [Lift examples](/docs/core/structure/dimension-e#теорема-морита-эквивалентность).
 
 ---
 
@@ -718,9 +561,7 @@ Define the clock-initialized embedding $\iota: \mathcal{D}(\mathbb{C}^7) \to \ma
 :::info Octonionic Structure of Coherences [C]
 The matrix $\Gamma$ contains $\binom{7}{2} = 21$ coherences $\gamma_{ij}$. In the [octonionic interpretation](../structure/dimensions#октонионная-интерпретация), these 21 pairs correspond to the 21 edges of the complete graph $K_7$ on 7 vertices.
 
-The [Fano plane](../../proofs/minimality/theorem-octonionic-derivation#плоскость-фано) PG(2,2) singles out **7 triplets** — lines on which octonionic multiplication is closed. Each triplet $(e_i, e_j, e_k)$ defines an associative subalgebra isomorphic to Im($\mathbb{H}$).
-
-**Hypothesis [H]:** Coherences within Fano triplets may exhibit stronger correlations than those between triplets when dynamics is governed by Fano-structured channels.
+Each oriented line of the [Fano plane](../../proofs/minimality/theorem-octonionic-derivation#плоскость-фано) together with the real unit spans a quaternion subalgebra. Every pair belongs to exactly one line. An experiment comparing lines with noncollinear configurations must therefore compare triples or larger sets.
 
 [Structural derivation →](../../proofs/minimality/theorem-octonionic-derivation)
 :::
@@ -728,7 +569,7 @@ The [Fano plane](../../proofs/minimality/theorem-octonionic-derivation#плос�
 **Related documents:**
 - [Axiom Ω⁷](../foundations/axiom-omega) — ∞-topos $\mathrm{Sh}_\infty(\mathcal{C})$ as primitive
 - [Evolution](./evolution) — dynamics of Γ(τ) with internal time
-- [Emergent time](../../proofs/dynamics/emergent-time) — τ from the structure of Γ
+- [Emergent time](../../proofs/dynamics/emergent-time) and clock assumptions
 - [Viability](./viability) — measure P and conditions of existence
 - [Seven dimensions](../structure/dimensions) — basis of the state space
 - [Mathematical apparatus](../../reference/specification) — formal specification

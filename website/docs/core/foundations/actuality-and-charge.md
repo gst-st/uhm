@@ -92,6 +92,8 @@ Absorption of the mixed pair forces cancellation. For a nonzero unit the four re
 
 [T] Also allow neighbouring slots to exchange places and admit both output orders. On any finite chain, two records communicate exactly when they have the same length and the same difference in mark counts. From a blank string of that length precisely the strings with zero difference are reachable. The proof reduces each record to a residue of one kind by absorbing pairs, then reverses one path. [Proof for chains](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPairWord.lean).
 
+A useful control is to exchange the order of the two products. An additive charge has to survive this exchange. A signal that changes sign on reversal can detect the order of release even when both products have zero net charge.
+
 ## Did we produce a pair or release a reserve? {#experiment}
 
 [P] Before the experiment fix the system boundary, distinguishable inputs and outputs, permitted exchanges, observation interval and how refusals will be recorded. Test repeatability, injectivity and symmetry by independent calibration. If these are only assumed, the prediction is conditional. Three tests identify the rule within the chosen class. They do not establish membership in that class.

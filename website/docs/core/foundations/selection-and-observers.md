@@ -139,6 +139,8 @@ S(e^m)\le S(w^N).
 $$
 Agreement on all answers is necessary and sufficient. Squares of repeated programs grow quadratically in the repeat count. This grid separates distinct possible ratios of integer readings. The single and paired words then determine the entire form. If all single-command squares vanish on the first instrument, agreement requires the same of the second.
 
+Agreement on individual axis lengths leaves cross terms free. Even on a two-dimensional plane the squared length $x^2+y^2+2cxy$ is positive definite for $-1<c<1$ and gives the same unit lengths for both axes. A sum probe reads $2+2c$ and resolves the ambiguity.
+
 ## What remains to be tested in nature {#scope}
 
 A [source with cascades](./interaction-and-orientation#interaction) realizes deflection and supplies its laws. For a connected system obeying pulse cancellation and reciprocity, a [routing fork](./interaction-and-orientation#dimension) predicts a third direction. The [five-measurement protocol](../../reference/falsifiability#observer-test) remains available for other sources.

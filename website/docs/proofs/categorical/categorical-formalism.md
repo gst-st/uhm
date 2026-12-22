@@ -51,7 +51,7 @@ A topological space $Y$ of candidate qualities or experiential configurations is
 
 Ordinary parametrised paths on $[0,1]$, concatenated by halving the interval, are not strictly associative and do not have strict constant-path identities. Taking homotopy classes gives $\Pi_1(Y)$; using Moore paths gives a strict category. Neither construction is equivalent, without extra hypotheses, to componentwise continuous maps or to CPTP processes. A path inverse in $\Pi_1(Y)$ is topological, not a physical reversal of a dissipative process.
 
-The old assertion that these three definitions of $\mathbf{Exp}$ were equivalent is withdrawn [✗]. History is a supplied or constructed path object once $Y$ and its path rules exist; a symbol $\pi_1(\mathbf{Exp}_2)$ does not construct an unspecified bicategory or derive an arrow of time.
+For $Y$ a point the fundamental groupoid has just the identity. Moore paths still record any duration $t\ge0$, with composition by addition. No positive duration has an inverse, so even these two categories need not be equivalent.
 
 ## 3. Object readout and degeneracies {#3-функтор-f-на-объектах}
 
@@ -79,7 +79,7 @@ $$
 
 The channels satisfying (DC) form a monoid under composition. Define a category on points of $Y$ with arrows the actual descended maps sending one endpoint to another. The assignment $(\rho,\Lambda)\mapsto(q(\rho),f_\Lambda)$ is then a functor on the corresponding restricted process category. Descent for all channels is an additional assertion, not a consequence of a norm bound.
 
-For example, reading only $\gamma_{EE}$ fails (DC) for arbitrary channels: two states with the same $E$ weight and different $A$ weights acquire different $E$ weights after swapping $E$ and $A$. Even for a genuine tensor partial-trace readout $q(\Gamma)=\rho_E=\operatorname{Tr}_{\bar E}(\Gamma)$ on $\mathcal H_E\otimes\mathcal H_{\bar E}$, fiber-descent (DC) is equivalent to **semi-causality** (no $\bar E \to E$ signalling or dynamical influence [T]), ruling out any $\bar E \to E$ coupling. Thus arbitrary interacting channels have no well-defined restriction $\Lambda|_E$ as an endomorphism of the readout space; the **Observable Closure Theorem** ([operational closure](/docs/proofs/consciousness/operational-closure)) serves as the operational replacement.
+Swapping $A,E$ violates (DC) for the readout $\gamma_{EE}$ whenever two inputs have equal $E$ weights and different $A$ weights. For $q=\operatorname{Tr}_{\bar E}$, (DC) is exactly absence of signalling from $\bar E$ to $E$ in the output marginal. A channel can satisfy it and create correlations. Measure $E$ in a basis and write the result $i$ on both registers. The joint output $\sum_i(q\rho)_{ii}|ii\rangle\langle ii|$ has first marginal $\operatorname{diag}(q\rho)$ and generally fails to factor. For readouts that fail (DC), see [observable closure](/docs/proofs/consciousness/operational-closure).
 
 ## 5. Functoriality and higher coherence {#5-доказательство-функториальности}
 
@@ -89,9 +89,9 @@ For example, reading only $\gamma_{EE}$ fails (DC) for arbitrary channels: two s
 
 This theorem applies to the declared descent category. It does not prove existence of a phenomenal functor for unrestricted quantum processes. Defining $Y=X_N$ and copying the process category produces an isomorphic labelled category, but that formal relabelling does not prove a phenomenal interpretation.
 
-### The former 2-categorical completion {#2-категорный-функтор}
+### Higher structure {#2-категорный-функтор}
 
-The former Theorem 5.3/T-192 that repaired functoriality by unspecified natural transformations is withdrawn [✗]. A CP map between matrix algebras is a linear map, generally not a $*$-homomorphism or a functor between the algebras viewed as categories. One can always regard an ordinary process category as a locally discrete 2-category, with identity 2-cells only. A richer bicategory requires specified hom-categories, horizontal/vertical composition, associators and unitors, together with the pentagon and triangle identities. Naming these structures does not construct them or prove that $q$ lifts to a pseudofunctor.
+An ordinary category gives a locally discrete 2-category by adding identity 2-cells. This preserves the obstruction in (DC). To compare different choices of representatives one would need actual comparison cells, their composition laws and proofs of coherence. A CP map need not even preserve products. For diagonal pinching $D$, $D(E_{12})D(E_{21})=0$ while $D(E_{12}E_{21})=E_{11}$.
 
 ## 6. Topos structure and metric enrichment {#6-топосная-структура}
 
@@ -162,7 +162,7 @@ the poset category of Bures-open subsets, with a unique arrow $V\to U$ when $V\s
 
 A countable basis of balls, with centers in a countable dense set and positive rational radii, presents the same sheaf category with the induced covers. The objects of this basis site are **open balls**, not the dense points viewed as states. Restricting a CPTP process category to countably many density matrices does not establish an equivalent sheaf topos.
 
-**Withdrawn [✗]: the former process-category site proof.** CPTP contractivity does not imply that categorical pullbacks of channels exist, or that inverse images of balls are contained in bounded-radius balls. A constant reset has the whole state space as inverse image of any neighborhood of its output. The old local-image covering proof used both implications without justification. Its asserted equivalence to a dense-point skeleton also lacked a comparison theorem with a dense subsite. The construction above replaces that proof; it does not validate it retroactively.
+A reset channel takes every open ball to a single state. The inverse image of any neighborhood of that state is the entire input space. Contractivity gives neither a reverse radius estimate nor the existence of pullbacks in the process category.
 
 #### 6.3.2 Channels induce geometric morphisms
 
@@ -183,7 +183,7 @@ Here $\Lambda^*$ is left exact and $\Lambda_*F(U)=F(\Lambda^{-1}U)$. These are f
 
 #### 6.3.3 Experiential space and its site
 
-If a specific topological experiential space $Y$ is supplied, its open-cover site $\operatorname{Open}(Y)$ defines $\operatorname{Sh}_\infty(Y)$ by the same theorem [T at the specified space]. A continuous readout $q:X_N\to Y$ induces a geometric morphism using **inverse images** of opens. Continuity alone does not imply that direct images of open covers cover open neighborhoods, since a continuous map need not be open or surjective. The former Theorem 6.2 asserting forward preservation of covers from a Lipschitz bound is withdrawn [✗]. Neither the topology nor the physical/phenomenal validity of $q$ is thereby derived.
+For a supplied topological space $Y$, a continuous readout $q:X_N\to Y$ induces a geometric morphism of the corresponding sheaf topoi. Indeed $q^{-1}(\bigcup V_i)=\bigcup q^{-1}(V_i)$ and inverse images of opens are open. Direct images of opens can fail to be open, as the reset illustrates.
 
 Constructing a sheaf topos does not make a separately defined process category $\mathbf{Exp}$ itself a topos. If one instead wants sheaves on that process category, a Grothendieck topology must be specified and verified there; the open-space construction does not silently provide it. Giraud conditions are a characterization of a topos, not extra obligations after a verified small site has already been supplied.
 
@@ -204,7 +204,7 @@ The former formula using a supremum of radii with $B_B(\Gamma',r)\cap S\ne\varno
 
 A functor is **faithful** when each map on hom-sets is injective; injectivity of its object map is a different property. A descended process functor can identify distinct channels. If $q$ is bijective, the assignment $\Lambda\mapsto q\Lambda q^{-1}$ is faithful, since equality after conjugation implies equality on all states, which linearly span Hermitian matrices. This is a conditional theorem about a specified encoder. It does not follow from uniqueness of a forward flow, contraction or covariance.
 
-The former unconditional faithfulness claim based on T-42a/T-123 is withdrawn [✗]. See the [corrected representation theorem](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности): reversible CPTP comparison, coverage of the state space, and preservation of the specified octonionic form are explicit bridge assumptions. A constant map into a stationary state can intertwine dynamics without being injective.
+A constant map into a stationary state intertwines evolution. The [representation theorem](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) requires bijective encoders, reversible CPTP comparison and a lift preserving the chosen three-form.
 
 The Hilbert–Schmidt adjoint $\Lambda^*$ of a CPTP channel is CP and unital, but is generally not trace-preserving and need not reverse the distinguished endpoint state. Thus it does not define a dagger on this state-preserving category. Work with all CP maps between systems if a dagger structure is needed, and impose trace preservation separately. Tensor products of systems supply monoidal composition; they do not prove a tensor product of phenomenologies.
 
@@ -232,7 +232,7 @@ $$
 
 This is a state-prediction bound. Approximate functoriality on **channels**, e.g. a diamond-norm bound between $\Lambda_{fg}$ and $\Lambda_f\Lambda_g$, is stronger and requires probes spanning the operator space (including an ancilla for direct diamond-norm certification). It is not implied by one observed trajectory.
 
-### Corrected Taylor theorem 9.1 [T]
+### Taylor estimate 9.1 [T]
 
 Let $f,g$ be $C^2$ on the relevant neighbourhoods. Put $x=x_0+h$, $\|h\|\leq r$, $A=Dg(x_0)$, $B=Df(g(x_0))$. If the Hessian norms on the relevant segments are bounded by $M_g,M_f$, then, for the composition of the corresponding affine tangent maps,
 
@@ -244,7 +244,7 @@ $$
 
 *Proof.* The integral Taylor remainder gives $g(x)=g(x_0)+Ah+r_g$, with $\|r_g\|\leq M_gr^2/2$. Apply the same formula to $f$ with increment $u=Ah+r_g$. The difference is $Br_g+r_f$, bounded by the displayed expression. This proof uses no scalar intermediate-point formula for a vector-valued Hessian and no unjustified $O(r^3)$ remainder from merely $C^2$ regularity. $\square$
 
-**Withdrawn [✗]: automatic CPTP linearization.** The old formula $X\mapsto X+J_fXJ_f^T$ generally has trace $\operatorname{Tr}X+\operatorname{Tr}(J_f^TJ_fX)$ and is not trace-preserving. A fitted channel must separately satisfy positivity of its Choi matrix and the partial-trace condition. Ordinary input-state Jacobians or NTK linearization prove neither condition. The encoding and channel-fitting problem remains [Pr]; see the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol).
+For a square Jacobian $J$, the candidate channel $X\mapsto X+JXJ^\dagger$ sends a unit ray $v$ to an operator of trace $1+\|Jv\|^2$. Trace preservation on every ray forces $J=0$. A fitted channel requires both a positive Choi matrix and the partial-trace constraint. See the [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol).
 
 ## 10. Singular complexes and emergent time {#10-infty-группоид-и-infty-топос-для-эмерджентного-времени}
 
@@ -274,7 +274,11 @@ $$
 
 Identities satisfy both conditions (and state preservation). If $\Lambda:A\to B$ and $\Psi:B\to C$ satisfy them, then $\Psi\Lambda(V_A)\subseteq V_C$ and $\Psi\Lambda M_A=M_C\Psi\Lambda$. Thus $\mathbf{Hol}^{\mathrm{sys}}$ and pointed $\mathbf{Hol}$ form categories with faithful forgetful functors to $\mathbf{CPTP}$ and $\mathbf{DensityMat}$, respectively. If several structures occur on the same state, this is not an object-injective inclusion until a structure assignment is fixed.
 
-**Rigidity of strict intertwining [T].** For purity-dependent self-models ($M_{\mathrm{coh}}$, $M_s$, $M_J$), strict equivariance $\Lambda M = M \Lambda$ excludes non-trivial purity-contracting/dissipative CPTP channels; open dissipative UHM dynamics therefore lives in CPTP channels and nonlinear semiflows on $D_7$ rather than strict $\mathbf{Hol}$ morphisms.
+**Rigidity for $M_{\rm coh}$ [T].** Suppose the attenuation on off-diagonals in $L=\mathcal P_\alpha$ is positive and $\Lambda$ intertwines the same $M_{\rm coh}$ on all states. It fixes $\omega=I/7$, the unique fixed point of $M_{\rm coh}$. For traceless Hermitian $X$ evaluate at $\omega+sX$ for small positive $s$. Write $a=\|X\|_F^2$, $b=\|\Lambda X\|_F^2$. Cancelling $7s^3$ gives
+$$
+\frac{a\Lambda LX}{1+7s^2a}=\frac{bL\Lambda X}{1+7s^2b}.
+$$
+If $\Lambda X\ne0$, the right numerator is nonzero by invertibility of $L$. Comparing constant and quadratic coefficients after clearing denominators gives $a=b$. Unless $\Lambda$ resets every state to $\omega$, such $X$ are dense. Thus purity is preserved on all states by continuity. This proof uses the specific radial weight $1-1/(7P)$ and invertibility of $L$. A different anchor or zero attenuation needs its own test.
 
 ### Interiority assignment {#123-функтор-интериорности}
 
@@ -296,11 +300,11 @@ The terminal object $1_{\mathcal E}$ satisfies $\operatorname{Map}(A,1_{\mathcal
 
 ## 15. Logical structure and numerical realization {#l-унификация}
 
-### 15.1 Types and the former L-unification
+### 15.1 Decidable opens
 
 In $\mathcal E_N=\operatorname{Sh}_\infty(X_N)$, $\Omega$ is the sheaf of opens described in §6.3.4. A characteristic morphism $\chi_S:G\to\Omega$ is a logical predicate. A matrix state, a Hilbert-space projection and a GKSL operator have other types. An expression $L=\Omega\cap\Gamma$ or $\sqrt{\chi_S}$ does not bridge these types.
 
-**Withdrawn [✗]:** the former universal identification of $L$, internal logic, dissipator and self-model; $\operatorname{Dec}(\Omega)\cong2^7$; and the derivation of numerical operators or rates from this classifier alone. In fact $X_N$ is connected, so its global decidable opens (clopen subsets) are only $\varnothing$ and $X_N$. Internally there can be more local decidable propositions, but no seven-atom basis follows.
+Global decidable opens have open complements. Since $X_N$ is convex, it is connected and these opens are exactly $\varnothing$ and $X_N$. A seven-atom Boolean algebra requires an additional discrete frame.
 
 ### 15.2 A valid finite-frame construction {#l-ops-from-omega}
 
@@ -332,7 +336,7 @@ $$
 
 It takes the effective-image support of a map to $G$. The hom-space proof and unit are given in [formalization of φ](/docs/proofs/categorical/formalization-phi#категориальное-определение-φ). Its induced idempotent monad is logical support, not a dissipative state map or a numerical prediction model.
 
-The former $(\mathcal D_\Omega,\mathcal R)$ adjunction has no stated categories or hom-set bijection and is withdrawn [✗]. No regeneration rate $\kappa_0$, bootstrap scale or Hamiltonian follows from it. Rates require specified dynamics, units and couplings. Units/counits of a categorical adjunction cannot be identified with channel probabilities or amplitudes without a declared realization theorem.
+Scaling all rates by the same positive number leaves categorical identities unchanged while changing the time scale. A value of $\kappa_0$ requires a calibrated coupling.
 
 ## Nonassociativity and process composition {#неассоциативная-категориальная-структура}
 
@@ -368,7 +372,7 @@ Lawvere's fixed-point theorem requires a weakly point-surjective map $e:A\to Y^A
 
 ### Closure of declared constructions {#замкнутость-аксиоматики}
 
-Finite-dimensional states/channels, the open-cover site, its sheaf $\infty$-topos and the slice support reflector form a rigorous mathematical kernel after their inputs are fixed. Further chosen structures include dimension, frame, octonionic form, Hamiltonian/rates, numerical self-model, encoder, clock constraint and phenomenal bridge. Their being expressible in one internal language is not a derivation of their values or existence. The former zero-axiom or all-phenomena closure claim is withdrawn [✗].
+The open-cover site and its sheaf topos supply the logical constructions. On the same site one can vary the frame, Hamiltonian, self-model, clock and observation map independently.
 
 ### Relation to cohesive-topos programmes {#связь-с-лурье-шульманом}
 
@@ -376,7 +380,7 @@ A Grothendieck topology is not cohesion. Cohesion needs an adjoint quadruple $\P
 
 ### Homotopy truncations and the L hierarchy {#hott-l-иерархия}
 
-The mathematical truncation functors are [T]. The former universal theorem $L_n\cong\tau_{\leq n}\operatorname{Sing}(Y)$ is withdrawn [✗]: the functional criteria defining cognitive levels supply no comparison equivalences with these homotopy types. A proposed comparison must define both sides and prove it for a specified model. See the [interiority hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) for its own criteria and status.
+For a contractible $Y$, all nonnegative truncations of $\operatorname{Sing}(Y)$ are contractible. Distinguishing the [interiority levels](/docs/consciousness/hierarchy/interiority-hierarchy) by these truncations would require a space with additional homotopy data and a comparison with the functional criteria.
 
 ## Precedents and related programmes {#прецеденты-и-родственные-программы}
 
@@ -393,10 +397,6 @@ The context-topos programmes use commutative observable algebras as the base, no
 [Schreiber](https://arxiv.org/abs/1310.7930) develops differential cohomology under explicit cohesive hypotheses. The proposed pairing of that programme with UHM is [I/C] until those hypotheses and the physical bridge are supplied. No seven-dimensional choice follows from the general sheaf or cohesive construction.
 
 Related: [typed kernel](/docs/reference/mathematical-kernel), [self-model typing](/docs/proofs/categorical/formalization-phi), [representation and tomography](/docs/proofs/categorical/uniqueness-theorem), [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol), [premise ledger](/docs/reference/premises).
-
-## Legacy section links
-
-These anchors preserve existing links. The former assertions are replaced by the typed definitions, conditional results and withdrawals above.
 
 <a id="1451-completeness"></a>
 <a id="1451-полнота"></a>

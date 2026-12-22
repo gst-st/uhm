@@ -135,11 +135,12 @@ Representative stabilizer strata of $G_2$ acting on $\mathfrak{so}(7)$:
 |------------------------|----------------|-----------|---------------------|---------------|
 | Trivial ($\hat{\mathcal{G}}_* = 0$) | $G_2$ | 14 | 0 | $\{\mathrm{pt}\}$ |
 | Pure $G_7$-vector (1D Fano axis) | $\mathrm{SU}(3)$ | 8 | **6** | $G_2/\mathrm{SU}(3) \cong S^6$ |
-| Intermediate stratum | $\mathrm{SU}(2) \times \mathrm{U}(1)$ | 4 | **10** | 10-dimensional |
-| Degenerate stratum | $\mathrm{SU}(2)$ | 3 | **11** | 11-dimensional |
-| Generic $T^2$-stabilized orbit | $T^2$ | 2 | **12** | 12-dimensional flag manifold $G_2/T^2$ |
+| Oriented two-plane | $\mathrm{U}(2)$ | 4 | **10** | 10-dimensional |
+| Specified $\mathrm{SU}(2)$ stabilizer | $\mathrm{SU}(2)$ | 3 | **11** | 11-dimensional |
+| Regular adjoint element | $T^2$ | 2 | **12** | Flag manifold $G_2/T^2$ |
+| Mixed example below | $\{1\}$ | 0 | **14** | $G_2$ |
 
-The maximal orbit dimension — **12** — is attained on generic orbits with stabilizer $T^2$ (the maximal torus of $G_2$).
+These dimensions count tangents. A dynamical model and an observation map determine how many can be excited and resolved.
 
 <a id="какие-симметрии"></a>
 
@@ -151,9 +152,7 @@ To understand the table one must understand the *geometry* of $G_2$-orbits in $\
 
 **$S^6$ stratum ($H = \mathrm{SU}(3)$, 6 modes).** A nonzero vector purely in the 7-dimensional irreducible representation $G_7$ fixes a single imaginary octonion direction; its stabilizer in $G_2$ is $\mathrm{SU}(3)$ ($\dim = 8$), giving the 6-sphere $G_2/\mathrm{SU}(3) \cong S^6$ and **6 modes**.
 
-**Intermediate strata ($H = \mathrm{SU}(2)\times\mathrm{U}(1)$ or $\mathrm{SU}(2)$, 10 or 11 modes).** Combining $G_7$ and $G_{14}$ components further reduces the stabilizer to dimension 4 (**10 modes**) or dimension 3 (**11 modes**).
-
-**Generic orbit ($H = T^2$, 12 modes).** A generic configuration breaks $G_2$ down to its maximal torus $T^2$ ($\dim = 2$), leaving the 12-dimensional flag manifold $G_2/T^2$ and **12 modes** — the maximum.
+**Mixed example.** Take a regular adjoint component $X$ with centralizer $T^2$. Choose this torus diagonal in $\mathrm{SU}(3)\subset G_2$ fixing a unit vector. On its orthogonal complement $\mathbb C^3$ the torus acts by three phases of product one. A $G_7$ component $v$ with all three complex coordinates nonzero is fixed only if each phase is one. Because both summands are invariant, the stabilizer of $(X,v)$ is the intersection of the two stabilizers. It is trivial. The orbit has dimension 14, whereas $(X,0)$ gives 12. These directions are realizable in a state by taking $I/7+i\epsilon A$ for the corresponding real skew matrix $A$ with $\epsilon\|A\|_{\rm op}<1/7$, $\epsilon>0$.
 
 <a id="однородные-пространства"></a>
 
@@ -173,7 +172,7 @@ The dimension of $\mathfrak{m}$ equals $n_{\text{broken}}$, and each basis vecto
 
 ## 2. Effective Frequency, Damping, and Lifetime [C] {#mass}
 
-In open systems ($\Gamma_2 > 0$, $\kappa_0 > 0$), explicit symmetry breaking and dissipation turn massless orbit directions into damped **quasi-Goldstone** modes. Working in angular-frequency units ($\hbar = 1$, dimensionless inertia $I_0 = 1$) keeps every equation strictly dimensionally consistent: $[\Gamma_2] = [\kappa_0] = [\omega_0] = \mathrm{s}^{-1}$, $[|\gamma|^2] = 1$, and $[\tau_{\text{Gold}}] = \mathrm{s}$.
+Choose a second-order model with $\Gamma_2,\kappa_0>0$, $|\gamma|^2>0$ and unit inertia. In this section $\omega_0$ denotes the natural angular frequency of this oscillator. Its identification with a separately calibrated clock would be an extra assumption.
 
 :::tip Model 2.1 (Effective quasi-Goldstone oscillator) [C]
 Consider a reduced second-order effective equation along a broken orbit direction $\theta_a \in \mathfrak{m}$ (a phenomenological model `[C]`, since `T-74 [✗]` and `T-75 [✗]` withdrew universal spectral/Keldysh derivations):
@@ -218,9 +217,9 @@ $$
 
 <a id="почему-масса-не-ноль"></a>
 
-### 2.1 Why the Frequency Is Not Zero: Openness as Explicit Breaking {#why-mass-not-zero}
+### 2.1 What supplies the restoring force? {#why-mass-not-zero}
 
-In an isolated $G_2$-invariant Hamiltonian system, Goldstone's theorem guarantees strictly zero restoring frequency along the broken orbit $\mathfrak{m}$. In an open Holon, decoherence $\Gamma_2$ and regeneration $\kappa_0$ introduce both damping and explicit symmetry breaking. By loose structural analogy with the Gell-Mann–Oakes–Renner (GMOR) relation for pions in QCD ($m_\pi^2 f_\pi^2 = -m_q \langle \bar{q}q \rangle$), the combination $\Gamma_2 \kappa_0$ plays the role of explicit symmetry-breaking strength and $|\gamma|^2$ plays the role of the order-parameter stiffness, giving $\omega_0^2 = \Gamma_2 \kappa_0 / |\gamma|^2$ in $\mathrm{s}^{-2}$.
+If $V$ is invariant under an orthogonal action and $x_*$ is critical, then $\nabla V(gx_*)=g\nabla V(x_*)=0$. Differentiation gives $\nabla^2V(x_*)Xx_*=0$ along every orbit tangent. Adding friction alone leaves $\ddot\theta+\Gamma_2\dot\theta=0$ with a constant mode and a decaying one. A positive restoring coefficient such as $\Gamma_2\kappa_0/|\gamma|^2$ is an independent input. Even then at critical damping the solution is $(a+bt)e^{-\Gamma_2 t/2}$ and has no sustained oscillation.
 
 ### 2.2 Oscillation Regimes
 
@@ -293,13 +292,7 @@ $$
 
 ### 3.2 Example: Mode on $S^6$ ($G_2/\mathrm{SU}(3)$) {#mode-example}
 
-Consider the $G_7$-vector stratum with stabilizer $\mathrm{SU}(3)$ and six tangential modes on $G_2/\mathrm{SU}(3) \cong S^6$. Suppose the initial imaginary coherence is concentrated along the pair $(A, S)$ (Articulation–Structure). The six tangential $G_2$ rotations tilt this direction across $S^6$:
-
-- Mode 1: $(A, S) \to (A, D)$ — shifting from **Articulation–Structure** to **Articulation–Dynamics**
-- Mode 2: $(A, S) \to (S, L)$ — shifting from **Articulation–Structure** to **Structure–Logic**
-- ... and analogously across the remaining directions of $S^6$.
-
-Each rotation preserves $\|\hat{\mathcal{G}}\|_F^2$ identically while redistributing imaginary coherence across pairs of dimensions.
+Use $J_vx=v\times x$ and $v(t)=e_A\cos t+e_S\sin t$. The unit vector moves on $S^6$ and $J_v$ stays on the corresponding orbit. Since $J_v^2=vv^T-I$, $\|J_v\|_F^2=6$ throughout. The six choices of an orthogonal coordinate in place of $e_S$ span the tangent space at $e_A$. A matrix with only the $AS$ pair active has rank two as a linear map and belongs to a [different orbit](./gap-algebra#структура-рангов).
 
 <a id="кибернетическая-интерпретация"></a>
 
@@ -394,7 +387,7 @@ Infra-slow fluctuations (ISF) are a well-documented neurophysiological phenomeno
 | Representative $G_2$ stabilizer | $n_{\text{Gold}}$ | Hypothesis for ISF |
 |---------------------------------|-------------------|--------------------|
 | $\mathrm{SU}(3)$ | 6 | 6 independent ISF components |
-| $\mathrm{SU}(2) \times \mathrm{U}(1)$ | 10 | 10 ISF components |
+| $\mathrm{U}(2)$ | 10 | 10 ISF components |
 | $\mathrm{SU}(2)$ | 11 | 11 ISF components |
 | $T^2$ | 12 | 12 ISF components |
 
@@ -413,13 +406,13 @@ Typical ICA decompositions of resting-state fMRI yield $\sim 10$–$20$ componen
 
 ### 6.5 The Key Structural Test: Discrete Number of Modes {#structural-test}
 
-The strongest falsifiable hypothesis is *not* the numeric frequency band, but the *discreteness* of the orbit dimension across $G_2$-stabilizer strata (`T-25`):
+The experiment selects only the strata in §6.3 plus the zero orbit. The following set is a restricted empirical hypothesis, since the mixed example in §1 already exceeds it. For these selected strata
 
 $$
 n_{\text{broken}} \in \{0, 6, 10, 11, 12\}
 $$
 
-Testing this empirically requires controlling for non-neural confounds (vascular, respiratory, ICA dimensionality choice) before drawing conclusions for or against the $G_2$ hypothesis.
+If the measured fluctuation is $y=Cq$ with tangent coordinates $q$, its covariance rank is at most $\min(\operatorname{rank}C,\operatorname{rank}\Sigma_q)$. A single sensor can collapse twelve directions into one. To test the proposed counts, demonstrate excitation, sensor rank and recovery on held-out synthetic mixtures, then control for vascular, respiratory and model-order effects.
 
 ---
 

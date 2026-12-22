@@ -94,11 +94,15 @@ Suppose the **same defined observable** $q_j$ and cut $t_j$ are used at each of 
 
 **Proof.** An error smaller than the distance to the cut cannot change the sign of $q_j-t_j$. Apply this to each level. $\blacksquare$
 
-Without a margin, arbitrarily small error can cross a cut; spacing between cuts at **different** levels supplies no margin for any individual observable. Comparing a feature-space residual with state-space fidelity additionally requires a proved observation bridge. A diamond norm is applicable to linear channels on specified operator algebras, not to an arbitrary feature encoder. The former universal depth error “at most one” is withdrawn.
+There is no bound of one level without margins [✗]. For any integer $m>0$ fix a cut $t=1/2$ at all $m$ levels. Set all true scores to $t+\delta$ and all estimates to $t-\delta$ with $0<\delta<1/2$. The error at each level is $2\delta$, yet the longest passing prefix changes from $m$ to zero. The example concerns scalar tests. A separate argument would be needed to relate those errors to a feature encoder or a physical observation.
 
 ## §6. T-144: evaluating and optimizing a specified action model {#t-144}
 
-For a finite action set $A$ of size $K$, evaluating a declared cost $J(a)$ for each action finds a minimizer with exactly $K$ evaluations; if each evaluation has error at most $\eta$, the selected action has cost at most $\min J+2\eta$. The total computation is $K$ times the cost of simulation and readout, not automatically $O(KN^2)$.
+For a nonempty finite set of $K$ actions, exhaustive evaluation uses $K$ cost queries. If $|\widehat J(a)-J(a)|\le\eta$ for every action, let $\hat a$ minimize the estimates and $a_*$ minimize the true costs. Then
+$$
+J(\hat a)\le\widehat J(\hat a)+\eta\le\widehat J(a_*)+\eta\le J(a_*)+2\eta.
+$$
+The constant is sharp. True costs $0,2\eta$ can both be reported as $\eta$, leaving the worse action eligible. Each query includes its simulation and readout costs.
 
 For a convex cost on a closed convex action set of diameter $D_A$, with subgradient norms at most $L$ and computable projections, projected subgradient descent with the standard step size gives an averaged iterate with suboptimality at most $LD_A/\sqrt k$. Thus $k\ge(LD_A/\varepsilon)^2$ suffices **under these convexity assumptions**. General nonlinear trajectory costs and clamped maximum stress need not be convex. Lipschitz continuity and compactness alone do not imply efficient global optimization or exclude NP-hard instances.
 
@@ -111,18 +115,18 @@ A one-time second-moment bound implies neither an exponential tail nor survival 
 **Conditional theorem.** Specify a continuous, adapted, state-preserving Itô process, its drift $F$ and diffusion columns $G_j$, and a stationary reference $\Gamma_*$. Let $V=\|\Gamma-\Gamma_*\|_F^2$ and choose $r>0$ so that the state ball $V<r^2$ lies inside **all** declared capability/stress conditions. Define $\tau_r=\inf\{t\ge0:V(\Gamma_t)\ge r^2\}$. Suppose the process is well posed and, before exit,
 
 $$
-\mathscr L V=2\operatorname{Tr}(\Gamma-\Gamma_*)F(\Gamma)
+\mathscr L V=2\operatorname{Tr}\bigl[(\Gamma-\Gamma_*)F(\Gamma)\bigr]
 +\sum_j\|G_j(\Gamma)\|_F^2\le\nu^2.
 $$
 
-Then for each specified finite $T$ and $V(\Gamma_0)<r^2$,
+For deterministic initial data with $V(\Gamma_0)<r^2$ and each finite $T\ge0$,
 
 $$
 \mathbb P(\tau_r\le T)\le
 \min\!\left(1,\frac{V(\Gamma_0)+\nu^2T}{r^2}\right).
 $$
 
-**Proof.** The stopped Itô formula, localization and the stated moment bounds give $\mathbb E V(\Gamma_{T\wedge\tau_r})\le V(\Gamma_0)+\nu^2T$. Continuity gives $V(\Gamma_{\tau_r})=r^2$ on exit, so the left expectation is at least $r^2\mathbb P(\tau_r\le T)$. $\blacksquare$
+**Proof.** Stop at $T\wedge\tau_r$ and localize the stochastic integral. Its localized expectation vanishes. The drift contributes at most $\nu^2T$. Fatou's lemma applied to the nonnegative stopped $V$ removes localization, giving $\mathbb E V(\Gamma_{T\wedge\tau_r})\le V(\Gamma_0)+\nu^2T$. On exit, continuity gives $V(\Gamma_{\tau_r})=r^2$. For a random start in the ball use $\mathbb E V(\Gamma_0)$ in the numerator.
 
 A stronger premise $\mathscr LV\le-2cV+\nu^2$ implies the displayed generator bound, and can supply one-time moment control while the inequality holds. It still does not give an infinite-time no-exit probability. Exponential finite-horizon estimates require an **additional verified exponential supermartingale**: if $W=e^{\theta V}$ and $\mathscr LW\le\lambda W$ in the ball, with $\theta>0$, $\lambda\ge0$ and valid stopping/integrability hypotheses, then
 

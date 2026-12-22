@@ -90,6 +90,8 @@ Hence the accessible repertoire stays inside in every compatible finite extensio
 
 This condition excludes a fourth independent distinction in the accessible dynamics of seven. It applies at other scales too. [Autonomous updating of readings](./internal-selection#selection) provides a mechanism that allows the transition from three to seven and blocks the next one. Even a proven limit on access leaves the size of the inaccessible part open.
 
+The order of quantifiers is experimentally visible. If the command may depend on the tested input, many commands can jointly cover the table. To test admission of one new command, seal its identity before the input is drawn and reuse that same identity on each row. This is the [common reply requirement](/docs/core/foundations/operational-processes#compression) with several acceptable moves per row.
+
 ## How to test for a single command {#trace}
 
 Fix a transition $a\mapsto b$ on a nonempty panel. Each transition must move its input. Repeating an input must give the same reply. For every other $x\mapsto y$ require

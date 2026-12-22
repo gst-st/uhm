@@ -101,6 +101,8 @@ $$
 
 The mathematical relatives of this construction are [ancestral maps in finite populations](https://arxiv.org/abs/2207.02880) and [synchronizing sequences in random maps](https://arxiv.org/abs/1006.0534). Here the requirement is that the inherited signs fit an executable history of the actual encounters.
 
+Keep the number of aligned pairs fixed and reverse every sign. Pair agreement survives. An absolute orientation can be identified only by a measurement that changes under this reversal, such as comparison with a separately prepared reference.
+
 ## A test that separates the mechanisms {#test}
 
 [P] Fix the matching of occurrences, pool counts, contact rules and sampling protocol before reading the marks. First block transmission and vary the preparation pool. Then fix the initial field and compare the two schedules on the ring. Retain the raw records and trace the surviving ancestors independently of the sign count. Include an archive with an impossible event cycle as a negative control.

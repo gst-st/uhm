@@ -16,7 +16,7 @@ Articulation, structure, dynamics, logic, interiority, ground and unity are the 
 
 **Counterexample [T].** On $\mathbb C^2$ set $P=(I+Z)/2$, $H=X$ using Pauli matrices. Then $P^2=P$, $H=H^\dagger$, $U_t=e^{-itH}$ is nontrivial, $[P,H]=iY\ne0$, and the trace provides normalization. Thus the algebraic functions assigned to A,S,D,L,U coexist in dimension two. This does not establish autopoiesis or experience in a qubit; it refutes the proposed deduction from operator roles to Hilbert dimension.
 
-The former pairwise independence table used $[P_A,P_S]\ne0$ for orthogonal basis projectors; in fact both products vanish. Pairwise distinctions of functions would still not prove joint linear independence. Removing the *label* U does not remove the trace on $M_6(\mathbb C)$, and removing a label L does not remove matrix commutators.
+For orthogonal coordinate projectors $P_AP_S=P_SP_A=0$. More generally, distinct functions need not be linearly independent. In the refusal experiment independence follows from the actual table $I_7$ of responses. Writing it as a product of a question matrix and a preparation matrix through $d$ real coordinates forces $d\ge7$ by rank. With affine readout six coordinates suffice for this table. Encode the first six positions by the six unit vectors and the seventh by zero, then recover the last response as $1-\sum_{i=1}^6x_i$.
 
 ## Track Σ: perfect single-fault diagnosis {#теорема-строгая-необходимость-7}
 
@@ -38,7 +38,9 @@ These are exact coding assumptions [D]. Their application to **every** alternati
 
 <a id="t-349"></a>
 
-**T-349(c), strictness of the premise [T].** The length-15 Hamming code has dimension 11, distance three and $(1+15)2^{11}=2^{15}$, so it meets assumptions 1–3 while no real normed division algebra has dimension 16. Perfect diagnosis does not imply a normed division algebra for every allowed $N$. Conversely, **relaxing exact sphere-packing perfection (assumption 2) or the binary alphabet drops the lower bound below $7$**: single-fault binary coding with more than two codewords already works at $N=5$ (the binary $[5,2,3]_2$ code has $4$ codewords and $d_{\min}=3$, with $24$ of $32$ words covered by disjoint radius-$1$ balls), and over a ternary alphabet the Hamming $[4,2,3]_3$ code is already **perfect** at $N=4$ ($9$ codewords, $d_{\min}=3$, $(1+4\cdot 2)\cdot 9 = 3^4$). In the operational address-fusion construction ([operational processes](/docs/core/foundations/operational-processes#address)), the upper bound $k\le 3$ likewise rests on the explicit `NoDarkPairs` signed-XOR interference hypothesis. The former hosting argument likewise starts from Hurwitz's list and cannot replace its division-algebra premise.
+**T-349(c). Testing the premises [T].** The length-15 Hamming code has dimension 11, distance three and $(1+15)2^{11}=2^{15}$. It meets all three requirements although no real normed division algebra has dimension 16. The upper bound in the [address construction](/docs/core/foundations/operational-processes#address) uses a separate signed interference condition.
+
+Dropping perfect coverage allows the binary span of $11100,10011$. Its three nonzero weights are $3,3,4$, so its four disjoint balls cover $24$ of $32$ words. Changing the alphabet permits a perfect ternary code of length four. Take parity-check columns $(1,0),(0,1),(1,1),(1,2)$ over $\mathbb F_3$. Their two nonzero multiples exhaust the eight nonzero syndromes without repetition. The kernel has nine words and each ball has nine elements.
 
 ## Track A_int: faithful finite-dimensional representation {#representation-bound}
 
@@ -76,7 +78,7 @@ This strengthens the mathematical dimension statement without identifying operat
 
 The matrix space $D_7$, its semantic frame, the Fano channel and explicit self-models are mathematically realizable. For a fixed anchor, channel, rates and Hamiltonian, a viable stationary solution requires proof of its existence, its gate margins and the relevant stability. The [φ dynamics](/docs/core/operators/phi-operator) supplies examples for stated parameter regimes.
 
-The former proof initiated the system at $I/7$ and asserted autonomous regeneration through a gate that is zero there. That genesis argument is withdrawn [✗]. The canonical unital self-model does not sustain isolated life; a non-unital anchor or environment is additional data. A pure E-state can have nonzero variance for other observables, so rank one does not mean “all observables have zero variance.” Neither a fixed point nor a nonzero E-entry establishes experience.
+At $\rho=I/7$ the commutator and any unital dissipator vanish. If the regeneration gate is also zero, the constant state solves the equation. Local uniqueness prevents spontaneous departure even if the target differs from $I/7$. To leave this point one needs a different initial preparation or a term active there.
 
 ## Rosen correspondence {#часть-v-связь-с-mr-системами-розена}
 
@@ -109,4 +111,4 @@ Derive a validated physical requirement that forces $(\Sigma_6)$ or $A_{\mathrm{
 - John C. Baez, [The Octonions](https://arxiv.org/abs/math/0105155): the division-algebra classification and Fano multiplication.
 - [Typed mathematical kernel](/docs/reference/mathematical-kernel): distinction between states, processes, logic and physical bridges.
 
-The counterexamples and coding construction are checked in `website/scripts/check_mathematical_kernel.py`. Retired functional necessity/uniqueness claims T-40c–T-40f are not premises of the replacement bounds.
+The coding examples are checked in `website/scripts/check_mathematical_kernel.py`.

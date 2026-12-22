@@ -19,6 +19,8 @@ If a joint quantum preparation $\rho_{AB}$ is part of the model, its marginals a
 
 In the quantum representation the total correlation $I(A:B)=S(\rho_A)+S(\rho_B)-S(\rho_{AB})$ vanishes exactly on product states. A shared random cause can make it positive. A coupling can also leave a product state unchanged, for example if its Hamiltonian commutes with that state. To distinguish communication from common drive, randomize a local prompt, control access to the cue and record the other member's response. [Composite preparations](/docs/core/dynamics/composite-systems) · [Operational alternatives](/docs/core/foundations/operational-processes#alternative)
 
+Even the magnitude of the dependence misses a distinction relevant to action. In both bit protocols mutual information is one bit. A recipient who copies the first bit predicts the second perfectly in one protocol and always fails in the other. A comparison of the two bits retains the sign of the relation. It leaves the direction of transmission unresolved.
+
 <a id="коллективные-уровни"></a><a id="эмерджентные-уровни"></a><a id="коллективный-переход"></a><a id="масштабы"></a>
 
 ## Two controls on a group score

@@ -82,6 +82,8 @@ Calibrate the same reference group of eight. Consider two different extensions t
 
 In the last row, add the forward-minus-reverse responses **before** the second pass. Cascading the commands would be a different experiment. In one case the amplitude doubles and its square quadruples. In the other the contributions cancel. A single instruction is insufficient for this meter. Two suffice to distinguish any specified pair of different calibrations. The separating trial depends on the pair.
 
+A joint reading needs a common preparation. Combining the first switch measured on one subpopulation with the second on another leaves the joint frequency undetermined. Even two half-frequency marginals allow either perfect agreement or perfect opposition.
+
 ## Scope checks {#controls}
 
 Every ordered pair of commands was tested on five finite tables. The short test was compared with direct exploration of reachable states and return counts.

@@ -7,13 +7,7 @@ description: "M-theory, loop quantum gravity and causal sets relative to UHM: th
 
 # Algebraic Comparisons, Finite Data Encodings, and C*-Corepresentation
 
-:::info Scope
-This page separates four strictly mathematical statements from physical-theory equivalence:
-1. **`T-170(i)` `[T]`** establishes only the algebraic stabilizer identity $\mathrm{Stab}_{\mathrm{GL}(7,\mathbb{R})}(\varphi_0) = \mathrm{Aut}(\mathbb{O}) = G_2$ (not an M-theory compactification on a 7-manifold; perturbative equivalence **`T-170' [✗]`** is retracted).
-2. **`T-171` `[T]`** and **`T-172` `[T]`** construct faithful **finite data encodings** of finite spin networks and finite posets into convex mixtures of density matrices on $(\mathbb{C}^7)^{\otimes M}$ — **not** dynamical embeddings of Loop Quantum Gravity or Causal Set dynamics.
-3. **`T-173 [✗]`** (universal rigidity of the UHM primitive) is **retracted**.
-4. **`T-174` `[T]`** is an exact **finite-dimensional $C^*$-corepresentation theorem** for $u_0 = (\mathcal{S}, A_{\mathrm{int}}, \mathrm{id})$, whose own no-go clauses **(c)** and **(e)** rule out faithful morphisms into simple-spectrum/primitive dynamics and refute universal receiving morphisms $x \to \mathrm{UHM}$.
-:::
+A finite encoding is tested by decoding the original labels. A dynamical equivalence needs more. The two evolution laws must also give matching readouts after every allowed operation. T-170 compares symmetries, T-171 and T-172 encode labels, and T-174 classifies structure-preserving maps of algebras.
 
 ---
 
@@ -21,12 +15,7 @@ This page separates four strictly mathematical statements from physical-theory e
 
 ### 1.1 Mathematical Context
 
-M-theory compactified on a 7-dimensional manifold $M_7$ with holonomy $\mathrm{Hol}(M_7) = G_2$ gives $N=1$ supersymmetry in 4D (Acharya, 1998; Atiyah–Witten, 2001; Joyce, 2000). Key results:
-
-- **Acharya (1998, hep-th/9812011):** M-theory on a compact $G_2$-manifold → $N=1$ 4D, gauge groups from singularities.
-- **Atiyah–Witten (2001, hep-th/0107177):** M-theory on $G_2$-manifolds with conical singularities → chiral fermions.
-- **Halverson–Morrison (2015, 1507.05965):** Systematic extraction of gauge groups from $G_2$-compactifications. $SU(3) \times SU(2) \times U(1)$ from $A$-$D$-$E$ singularities on co-compact submanifolds.
-- **Acharya–Witten (2001, hep-th/0109152):** $G_2$-compactification as «M-theory on $G_2$» — a systematic review.
+A compactification needs a manifold and geometric data. A torsion-free $G_2$ structure gives holonomy **contained** in $G_2$. A flat torus with a constant positive three-form already shows why equality requires more.
 
 ### 1.2 UHM ↔ M-Theory Correspondence {#uhm-m-theory}
 
@@ -35,20 +24,20 @@ M-theory compactified on a 7-dimensional manifold $M_7$ with holonomy $\mathrm{H
 The automorphisms of the torus as a compact abelian group form the discrete group $GL(21,\mathbb Z)$. Every continuous action of connected $G_2$ by such automorphisms is trivial. In the density-matrix representation, general octonionic rotations also change the moduli of the entries. Thus neither argument supplies a nontrivial action on the fixed-modulus torus.
 
 :::tip T-170. Parts (i)–(iii) [T], partition-function correspondence [H]
-**(i) Group coincidence [T].** Let $\varphi_0(x, y, z) = \langle x, yz \rangle$ be the associative 3-form on $\mathrm{Im}\,\mathbb{O} = \mathbb{R}^7$ of the Fano multiplication. Its stabiliser in $GL(7, \mathbb{R})$ is $G_2 = \mathrm{Aut}(\mathbb{O})$; at the level of Lie algebras, $\{X \in \mathfrak{gl}(7, \mathbb{R}) : X \cdot \varphi_0 = 0\} = \mathrm{Der}(\mathbb{O})$, of dimension 14. This is the group whose holonomy defines a torsion-free $G_2$-structure on a 7-manifold, and $G_2 \subset \mathrm{Spin}(7)$ is the stabiliser of one unit spinor of the 8-dimensional spin representation — the single parallel spinor behind $N = 1$ in 4D.
+**(i) [T]** On $\mathrm{Im}\,\mathbb O$ let $\varphi_0(x,y,z)=\langle x,yz\rangle$. Its stabilizer in $GL(7,\mathbb R)$ is $\operatorname{Aut}(\mathbb O)=G_2$ with Lie algebra $\operatorname{Der}(\mathbb O)$ of dimension 14.
 
-**(ii) Finite-$M$ partition function [T].** For $M \in \mathbb{N}$ and $S_{\text{Gap}}$ continuous on the torus $(S^1)^{21M}$, the integral $Z^{(M)}_{\text{UHM}} = \int_{(S^1)^{21M}} e^{-S_{\text{Gap}}[\theta]}\, d\theta$ (normalised Haar measure) is finite and strictly positive.
+**(ii) Finite-$M$ partition function [T].** For $M \in \mathbb{N}$ and $S_{\text{Gap}}$ real and continuous on the torus $(S^1)^{21M}$, the integral $Z^{(M)}_{\text{UHM}} = \int_{(S^1)^{21M}} e^{-S_{\text{Gap}}[\theta]}\, d\theta$ (normalised Haar measure) is finite and strictly positive.
 
 **(iii) Thermodynamic-limit states [T].** Let $\mathfrak{A} = \bigotimes_{v \in \mathbb{N}} M_7(\mathbb{C})$ be the quasi-local (UHF) $C^*$-algebra, and $\omega_M$ the state that is $\mathrm{Tr}(\rho_M\,\cdot)$ on the first $M$ factors and a fixed product state on the rest. The sequence $(\omega_M)$ has a weak-$*$ convergent subsequence, and every limit is a state on $\mathfrak{A}$. Uniqueness of the limit is not claimed.
 
 **(iv) Correspondence [H].** Equality of partition functions requires compatible field domains, actions, measures and parameter matching on both sides. The group identity and compactness in (i)–(iii) do not establish those data.
 :::
 
-**Proof of (i).** A linear map preserving $\varphi_0$ preserves the metric, because the metric is determined by $\varphi_0$ through $6\,\langle x, y\rangle\,\mathrm{vol} = (x \lrcorner \varphi_0) \wedge (y \lrcorner \varphi_0) \wedge \varphi_0$ (Bryant 1987, "Metrics with exceptional holonomy", §2), and therefore it preserves the cross product $\langle x \times y, z\rangle = \varphi_0(x, y, z)$ and the octonion product $xy = -\langle x, y\rangle + x \times y$ on $\mathrm{Im}\,\mathbb{O}$; conversely an automorphism of $\mathbb{O}$ preserves $\varphi_0$. So $\mathrm{Stab}_{GL(7)}(\varphi_0) = \mathrm{Aut}(\mathbb{O}) = G_2$. That $G_2$ is the holonomy group of a torsion-free $G_2$-structure and fixes exactly one spinor of $\mathrm{Spin}(7)$ is standard (Bryant 1987; Harvey, *Spinors and Calibrations*, 1990; Joyce 2000). $\square$
+**Proof of (i).** A positive three-form determines its metric through $6\langle x,y\rangle\mathrm{vol}=(\iota_x\varphi_0)\wedge(\iota_y\varphi_0)\wedge\varphi_0$. Preserving both tensors preserves the cross product, hence $xy=-\langle x,y\rangle+x\times y$ for imaginary units. Conversely an automorphism preserves the metric and product. Differentiating the product identity gives the derivation rule.
 
-### T-170′. Perturbative matching — retracted `[✗]` {#т-170-prime}
+### T-170′. Testing perturbative matching {#т-170-prime}
 
-The earlier claim of a perturbative equivalence between UHM and M-theory on a 7D $G_2$-orbifold (**`T-170' [✗]`**) is **retracted**: the finite torus integral and algebraic stabilizer $G_2$ in `T-170(i)–(ii)` do not construct a 7-manifold compactification, a torsion-free $G_2$-structure, or matched perturbative expansions on both sides. Comparing two theories order by order requires defined, regularized expansions with matched field domains, measures, and coefficients.
+Even adding a constant $c$ to the real action leaves every normalized expectation unchanged but multiplies the finite partition function by $e^{-c}$. Comparing partition functions requires a common normalization, field domain, measure and coefficient matching at each order.
 
 ### T-170″. Finite partition functions and limit states {#т-170-double-prime}
 
@@ -117,7 +106,7 @@ where $\psi_j = \lvert\psi_j\rangle\langle\psi_j\rvert$ acts on the ordered pair
 $(v, w) \in E \iff \langle 01\rvert\rho_{vw}\lvert 12\rangle \neq 0$; then $2j_{(v,w)} + 1 = \langle 01\rvert\rho_{vw}\lvert 23\rangle / \langle 01\rvert\rho_{vw}\lvert 12\rangle$; and $k_v + 1 = \langle 3\rvert\rho_v\lvert 5\rangle / \langle 3\rvert\rho_v\lvert 4\rangle$.
 Hence $\mathcal{S} \mapsto \Gamma_{\mathcal{S}}$ is injective, and the decoding does not use $\eta$, $\kappa$.
 
-**(c) Restriction.** For $W \subset V$, the decoding of $\mathrm{Tr}_{V \setminus W}\,\Gamma_{\mathcal{S}}$ is the induced subnetwork $\mathcal{S}\vert_W$ (the edges with both ends in $W$, their spins, the labels on $W$). Encoding followed by decoding thus turns partial trace into restriction to induced subnetworks.
+**(c) Restriction of labels.** Partial trace outside $W$ preserves the decoded labels on $W$ and all edges internal to $W$. The original intertwiner indices refer to the original incidence data. Deleting an incident edge may destroy admissibility of that intertwiner.
 
 **(d) No state-preserving covariant functor.** For $M_1 < M_2$ and full-rank $\Gamma_{\mathcal{S}_2}$, no isometry $V: (\mathbb{C}^7)^{\otimes M_1} \to (\mathbb{C}^7)^{\otimes M_2}$ satisfies $V\,\Gamma_{\mathcal{S}_1} V^\dagger = \Gamma_{\mathcal{S}_2}$.
 
@@ -153,10 +142,10 @@ Numerical check: `check_core_numbers.py`, `test_t171_spin_networks_with_unbounde
 #### T-171′. Arbitrarily large spin labels [T]
 
 :::tip Theorem T-171'
-Every finite spin network with unbounded spins $j_e \in \tfrac12\mathbb{Z}_{\geq 0}$ is encoded injectively in a state of $M = \lvert V\rvert$ holons, with local decoding and restriction as in T-171 (a)–(c).
+On the simple graphs of T-171, $M=|V|$ registers suffice for arbitrarily large finite labels at exact readout precision.
 :::
 
-**Proof.** T-171 (a)–(c) put no bound on $j_e$. $\blacksquare$
+The denominator $\eta/(2+(2j+1)^2)$ is positive at every finite spin, but tends to zero. Thus the ratio formula gives no uniform tolerance to absolute measurement error.
 
 ### 2.3 Fano amplitudes: finite ansatz and invariant tensors {#fano-spin-foam}
 
@@ -209,7 +198,7 @@ A finite partial order generally contains incomparable elements. A single time r
 :::tip T-172. Encoding a finite partial order [T]
 Let $(C, \preceq)$ be a finite partially ordered set — any, no embedding into $M^4$ assumed; $M = \lvert C\rvert$, $N_\prec = \#\{(c, c') : c \prec c'\}$.
 
-**(a) Encoding.** For $\eta \in (0, 1/N_\prec]$ put
+**(a) Encoding.** Choose $\eta>0$ with $\eta N_\prec\le1$. For an antichain the sum is empty and the state is maximally mixed. In general
 
 $$
 \Gamma_C := (1 - \eta N_\prec)\,\frac{\mathbb{1}}{7^M} + \eta \sum_{c \prec c'} \psi^{(c,c')} \otimes \frac{\mathbb{1}}{7^{M-2}}, \qquad \lvert\psi\rangle = \tfrac{1}{\sqrt2}\big(\lvert 01\rangle + \lvert 12\rangle\big) \text{ on the ordered pair } (c, c').
@@ -250,7 +239,7 @@ If two space-like separated events have different time coordinates, chronologica
 
 Numerical check: `check_core_numbers.py`, `test_t172_every_finite_poset_is_encoded_and_realisation_forgets_order` — random posets on 2–4 elements: $\Gamma_C$ is a state, the order is decoded exactly, and the partial trace over one element decodes to the induced order; the old $W_{cc'}$ with random antisymmetric phases has a negative eigenvalue; the order complex of a chain of 1–4 elements has Euler characteristic 1, and a random poset and its opposite have the same chains.
 
-**Status:** [T]. Uses: nerves of categories (Mac Lane 1998); the global-sections geometric morphism $\pi: \mathcal{E} \to \mathcal{S}$ (HTT Prop. 6.3.4.1) and constant sheaves on a connected space; Szpilrajn's extension theorem; [composite clocks](/docs/proofs/dynamics/emergent-time#композитные-часы) (only for (d)). Removed: HTT 6.1.3.8 (misquoted), T-38b as a clock construction (only the reading count is used), T-117–T-120 (the continuum remark is not part of the theorem).
+Only part (d) uses the [composite clock](/docs/proofs/dynamics/emergent-time#композитные-часы), through the number of readings.
 
 ### 3.3 Embedding Assessment
 
@@ -289,11 +278,11 @@ A morphism $(E_1, \mathcal{A}_1, D_1) \to (E_2, \mathcal{A}_2, D_2)$ is a triple
 
 A morphism includes a geometric inverse-image functor and a map of algebras over the same base, together with compatibility with the specified dynamics.
 
-### 4.3 Withdrawal of universal primitive rigidity (`T-173 [✗]`) {#теорема-единственности-мета}
+### 4.3 What a site determines {#теорема-единственности-мета}
 
-#### T-173. Universal rigidity of the UHM primitive — retracted `[✗]` {#t-173}
+#### T-173. Testing rigidity {#t-173}
 
-**Retracted `[✗]`** ([Status Registry](/docs/reference/status-registry)): universal rigidity of the UHM primitive is withdrawn. While a fixed open-cover site on a chosen state space determines its associated sheaf topos up to equivalence, distinct monotone quantum metrics, frames, dynamics, clocks, and observation bridges can be specified on the same finite state space. Dimension seven requires the explicit premises of the [minimality theorem](/docs/proofs/minimality/theorem-minimality-7), and the codomain stabilizer $G_2$ of a positive octonionic 3-form does not identify physical encoders (`T-123 [✗]`).
+The identity evolution and complete pinching are both available on the same open-cover site. They disagree on superpositions. This refutes universal dynamical rigidity [✗] even at fixed dimension and fixed frame. [Registry](/docs/reference/status-registry) · [Dimension assumptions](/docs/proofs/minimality/theorem-minimality-7).
 
 ### 4.4 Universal Property: Receiving Map {#приёмное-отображение}
 
@@ -352,30 +341,7 @@ Numerical check: `check_core_numbers.py`, `test_t174_a_int_corepresents_structur
 
 ## 5. Summary Table {#сводная-таблица}
 
-| Topic | Map / object | Exact mathematical content | Status | Scope / limitations |
-|---|---|---|---|---|
-| **Algebraic $G_2$ stabilizer** | $\mathrm{Stab}_{\mathrm{GL}(7,\mathbb{R})}(\varphi_0) = \mathrm{Aut}(\mathbb{O}) = G_2$ | Algebraic group coincidence (`T-170(i)`), finite torus integral (`T-170(ii)`) | **[T]** | Not an M-theory compactification; perturbative equivalence **`T-170' [✗]`** retracted; $Z_{\mathrm{UHM}} = Z_M$ is `[H]` |
-| **Spin-network data encoding** | $\mathcal{S} \mapsto \Gamma_{\mathcal{S}}$, $M = \lvert V\rvert$ | Faithful finite data encoding into matrix mixtures (`T-171`, `T-171'`) | **[T]** | Data encoding only — not a dynamical LQG embedding; no isometric functor (`T-171(d)`) |
-| **Poset data encoding** | $C \mapsto \Gamma_C$; $C \mapsto \pi^*N_\bullet C$ | Faithful finite poset encoding into matrix mixtures / Segal objects (`T-172`) | **[T]** | Data encoding only — not Causal Set dynamics or 4D embedding; realization forgets order (`T-172(c)`) |
-| **Primitive rigidity** | Universal rigidity of UHM primitive | Fixed open-site sheaf construction valid; metric, frame, dynamics, clock, and bridges are external inputs | **[✗]** | **`T-173 [✗]`** retracted |
-| **$C^*$-corepresentation** | $u_0 = (\mathcal{S}, A_{\mathrm{int}}, \mathrm{id})$ | Exact finite-dimensional $C^*$-corepresentation theorem (`T-174`) | **[T]** | Includes no-go clauses `(c)` (no faithful morphism for simple-spectrum $H$ or primitive semigroups) and `(e)` (no universal receiving morphism $x \to \mathrm{UHM}$) |
-
-### 5.1 Honest Assessment
-
-What is **proven `[T]`**:
-1. Algebraic stabilizer identity $\mathrm{Stab}_{\mathrm{GL}(7,\mathbb{R})}(\varphi_0) = \mathrm{Aut}(\mathbb{O}) = G_2$ (`T-170(i)`) and compactness of the finite torus integral (`T-170(ii)–(iii)`);
-2. Representation branching $SU(2) \subset SU(3) \subset G_2$ with $\mathbf{7} \to \mathbf{1} \oplus \mathbf{3} \oplus \bar{\mathbf{3}}$ over $\mathbb{C}$ (`T-171(e)`);
-3. Faithful, locally decodable **finite data encodings** of finite spin networks and finite posets into matrix mixtures on $(\mathbb{C}^7)^{\otimes M}$ (`T-171`, `T-172`);
-4. Exact finite-dimensional $C^*$-corepresentation by $u_0 = (\mathcal{S}, A_{\mathrm{int}}, \mathrm{id})$, multiplicity-free iff $n = 7$, together with its own no-go theorems `(c)` and `(e)` (`T-174`).
-
-What is **retracted `[✗]` or unproved `[H]`/`[Pr]`**:
-1. Any M-theory 7-manifold compactification or perturbative equivalence (`T-170' [✗]`; $Z_{\mathrm{UHM}} = Z_M$ is `[H]`);
-2. Any dynamical embedding of LQG spin foams or Causal Set dynamics;
-3. Universal rigidity of the UHM primitive (`T-173 [✗]`);
-4. Any universal receiving morphism *into* UHM from arbitrary physical theories (refuted by `T-174(e)`).
-
----
-
+The spin-network record uses exact ratios. Poset decoding instead distinguishes zero from $\eta/2$ and tolerates errors strictly below $\eta/4$ with a midpoint threshold. Neither record alone specifies propagation.
 ## 6. Results Registration {#регистрация}
 
 | Theorem | Statement | Status | Conditions |
@@ -385,7 +351,7 @@ What is **retracted `[✗]` or unproved `[H]`/`[Pr]`**:
 | **T-171** | Finite data encoding of finite spin networks into matrix mixtures | `[T]` | Data encoding only; no LQG dynamics or isometric functor `(d)` |
 | **T-171′** | Unbounded spin labels in the data encoding | `[T]` | Local decoding of specified matrix mixture |
 | **T-172** | Finite data encoding of finite posets and constant-sheaf Segal objects | `[T]` | Data encoding only; no Causal Set dynamics; realization forgets order `(c)` |
-| **T-173** | Universal rigidity of the UHM primitive | **`[✗]`** | Retracted; fixed open-site sheaf valid, metric/frame/dynamics/clock/bridges remain inputs |
+| T-173 | Universal rigidity | [✗] | One site admits distinct dynamics |
 | **T-174** | Finite-dimensional $C^*$-corepresentation, conditional expectation, and no-go clauses `(c),(e)` | `[T]` | Relative to $\mathbf{PhysTheory}^{C^*}_{\mathrm{pt}}$; refutes universal receiving morphisms `(e)` |
 | **C27-M** | Continuous Gap limit | `[H]` | Part of unproved hypothesis `T-170(iv)` |
 | **C28-M** | Supersymmetric extension | `[H]` | Part of unproved hypothesis `T-170(iv)` |

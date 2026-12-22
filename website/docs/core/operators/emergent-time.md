@@ -62,7 +62,7 @@ $$
 \rho_S(n)=\frac{\operatorname{Tr}_C(\Pi_n\Gamma_{CS}\Pi_n)}{p_n}.
 $$
 
-This gives valid density matrices. A unitary conditional evolution further requires compatible clock and system spectra and the chosen constraint; the tensor product or stationarity alone is insufficient. An interacting or dissipative conditional law requires its own construction.
+With $H_{\rm int}=0$, write $|\Psi\rangle=\sum_k |E_k\rangle|s_k\rangle$ in the kernel, so $H_S|s_k\rangle=-E_k|s_k\rangle$. Projection gives $N^{-1/2}\sum_k e^{i E_k n\delta t}|s_k\rangle=N^{-1/2}e^{-iH_S n\delta t}\sum_k|s_k\rangle$. Distinct system energies make the components orthogonal, so every reading has probability $1/N$. Mixing kernel vectors preserves both this probability and the conditional unitary law. With just one matching energy sector all readings give the same state.
 
 <a id="chronon"></a>
 
@@ -84,7 +84,7 @@ $$
 
 is the unique equivariant bijection carrying $t_1$ to $t_2$ [T]. Freeness makes the formula well-defined modulo $N$, and transitivity proves bijectivity. Without the selected basepoint correspondence there are $N$ such bijections, so no canonical one is supplied.
 
-Assigning PW, geometric, or categorical descriptions to these labels is additional model data. The theorem does not identify their processes or prove equal clock rates. Bures arc length is a curve-dependent functional; it can vanish on a stationary curve and reparameterizes a regular curve only where its speed is positive. An invertible path groupoid does not by itself encode irreversible channel histories. A directed depth $n$ and cyclic label $n\bmod N$ are not bijective. The former universal equivalence of four temporal constructions is withdrawn [✗]; see [§6](/docs/proofs/dynamics/emergent-time#6-теорема-об-эквивалентности).
+A stationary conditional trajectory has zero Bures length over a full cycle. The register still advances through $N$ distinct labels, and its depth advances by $N$. Label equivalence therefore gives no equality of speeds. See [comparison of the constructions](/docs/proofs/dynamics/emergent-time#6-теорема-об-эквивалентности).
 
 <a id="t-53c"></a>
 
@@ -116,7 +116,7 @@ Forgetting is irreversible on a class of records if distinct inputs yield the sa
 
 Fixed GKSL generators give linear CPTP semigroups; specified numerical self-models and rates may instead give a nonlinear state-preserving flow $\Phi_t$. It cannot be called one CPTP semigroup, and the entropy theorem above does not automatically apply to it. Monotonicity and convergence for the full dynamics require separate proofs.
 
-The former derivations “terminality → collapse of strata → CPTP → universal cosmic arrow” and a general Lyapunov functional for the full nonlinear flow are withdrawn [✗]. The terminal process system is one-dimensional; $I/N$ is a state, not the terminal object or an automatically selected attractor. See the [kernel](/docs/reference/mathematical-kernel#terminal-time) and [direct proof](/docs/proofs/dynamics/emergent-time#7-теорема-о-стреле-времени).
+A reset from $I/N$ to a pure state is CPTP and decreases entropy by $\log N$. This shows exactly where unitality enters the [direct proof](/docs/proofs/dynamics/emergent-time#7-теорема-о-стреле-времени). The [terminal system](/docs/reference/mathematical-kernel#terminal-time) is one-dimensional and supplies no preferred reset state.
 
 ---
 
@@ -155,11 +155,11 @@ $$
 
 This is T-53d **[C under (Fold)+(ClockReadout)]**. A fold gives the square-root relaxation scale; identifying that scale with clock speed is the separate readout condition. The normal-form background is given in [Kuznetsov’s lecture notes](https://webspace.science.uu.nl/~kouzn101/INLDS/L2.pdf); [Kuehn (2009)](https://arxiv.org/abs/0807.1546) analyzes how degeneracy changes saddle-node scaling.
 
-Replacing $\mu$ by $P-P_0$ requires an additional positive linear calibration $\mu=c_P(P(\rho_*(\mu))-P_0)+O((P-P_0)^2)$, $c_P>0$. If instead $P-P_0\propto\sqrt\mu$, the rate is linear in that purity difference. No argument sets $P_0=2/7$ universally. The former universal freezing, viability equivalence, and infinite subjective-time conclusions are withdrawn [✗]. See the [direct proof](/docs/proofs/dynamics/emergent-time#8-связь-с-критической-чистотой).
+Replacing $\mu$ by $P-P_0$ requires a calibration $\mu=c_P(P-P_0)+O((P-P_0)^2)$ with $c_P>0$. A linear term in purity along the center coordinate instead gives $|P-P_0|\propto\sqrt\mu$. In that case the leading speed is linear in the purity difference. The equilibrium determines $P_0$. [Direct proof](/docs/proofs/dynamics/emergent-time#8-связь-с-критической-чистотой).
 
-## Connections and preserved addresses
+## Dynamics and clocks
 
-The [evolution model](/docs/core/dynamics/evolution) and its [density-preserving compiled step](/docs/core/dynamics/evolution#сохранение-положительности) must supply the dynamics. A target, an attractor, and logical support have different types; none selects the clock. The [full proof](/docs/proofs/dynamics/emergent-time) contains the independent finite history-register constructions. Historical addresses below now lead to the corrected scopes on this page.
+The [evolution model](/docs/core/dynamics/evolution) and its [density-preserving step](/docs/core/dynamics/evolution#сохранение-положительности) specify the processes. The [history register](/docs/proofs/dynamics/emergent-time) supplies their ordered labels.
 
 <a id="clock-basis-for-n7"></a>
 <a id="connections"></a>

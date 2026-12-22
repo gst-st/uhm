@@ -142,6 +142,8 @@ $$
 
 [T] At an overlap any correct extension needs at least two distinct memory values over that reading. [One additional bit](./waiting#record) suffices and leaves the allowed replies unchanged. The observation may even give the entire state. In the integer machine, at zero, requesting self-application and requesting the next address both yield one. Recovering the stage does not tell us which command occurred.
 
+Use two counts, the number of events and the number of different future responses still available. A two-state cycle supplies arbitrarily many events with at most two distinct predictive states. Continued activity alone gives no lower bound growing with the event count.
+
 ## Where the derivation ends {#boundary}
 
 [P] A persistent distinction can now be traced to a specific transfer law, and indefinite capacity to a closed resource balance. The strict interface permits erasure, a stationary diagonal and exhaustion. A claim about the first physical occurrence would still have to explain why the relevant activation is realized by the source, why its resources recur, and why a further execution takes place. Assuming an endless sequence of requests would put that conclusion in the premises.

@@ -114,6 +114,8 @@ $$
 
 The seven positions are minimal for this **specified interface**. They give no dimensional law for the universe. The fixed composition includes an internal order of contacts. It needs no changing external schedule, success detector, auxiliary reset or new carrier between steps. The Actica realization uses exchanges of neighbouring configurations of the resulting orbit. It gives the same closed trajectory. It does not identify each configuration exchange with an elementary four-position contact.
 
+One check for a proposed reduction is to exchange two configurations before reading the clock. If two representatives of the same reduced state now give different readings, the reduction predicts free motion but loses the effect of that intervention.
+
 ## What survives a change of scale? {#scale}
 
 [T] Let $q_i$ be a reading of a cycle of length $N$. Ask first whether agreeing readings always give agreeing next readings. If so, for some positive divisor $d$ of $N$,

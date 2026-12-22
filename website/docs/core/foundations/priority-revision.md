@@ -88,6 +88,8 @@ Thus **within $x-y$ completed recoveries the pair either ties or begins alternat
 
 This also exposes a limit. One directed contact from zero with the pair at zero puts the system straight into alternation. A long initial preference requires a different preparation. A preference that persists past the bound under the stated conditions falsifies the model.
 
+Separate retaining a rejected option from preferring it. First ask whether it can still be reconstructed. Then offer it again at the same cost and with the same alternatives. Only the second observation tests a reversal of revealed priority.
+
 ## Change one record {#test}
 
 [T] Start with choice A and $2\le a=g(m)<x\le m+1$. Change only $y$ across three copies. The pair takes the same action and follows the same recovery path in each trial. The table uses $m=3$, $a=2$, $x=3$.

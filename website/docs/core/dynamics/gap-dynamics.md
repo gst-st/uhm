@@ -74,14 +74,14 @@ $$
 *(Note: When $k = k(\Gamma)$ depends on the state $\Gamma$, the map is nonlinear and has no single Choi matrix; the expression above applies only to frozen-parameter linear CPTP channels.)*
 :::
 
-### 1.3 Necessity of coherence-preserving φ for integration
+### 1.3 Coherence in an integrated output
 
-:::tip Theorem 1.2 (Necessity of coherence-preserving φ for integrated states) [T]
+:::tip Theorem 1.2. Integration requires nonzero coherences [T]
 **(a)** Diagonal states can exceed $P_{\text{crit}} = 2/7$ (for instance $\mathrm{diag}(1,0,\dots,0)$ has $P=1$, or $\mathrm{diag}(0.5, 0.1, 0.1, 0.1, 0.1, 0.05, 0.05)$ has $P = 0.295 > 2/7$), so $P > 2/7$ alone does **not** force nonzero coherences.
 
 **(b)** However, **uniform-diagonal states** ($\gamma_{ii} = 1/7$) have $P = 1/7 + \sum_{i\neq j}|\gamma_{ij}|^2$, and the **integration threshold** $\Phi(\Gamma) = \frac{\sum_{i\neq j}|\gamma_{ij}|^2}{\sum_i \gamma_{ii}^2} \ge 1$ of the conscious window strictly requires $\sum_{i\neq j}|\gamma_{ij}|^2 \ge \sum_i \gamma_{ii}^2 \ge 1/7 > 0$, hence nonzero off-diagonal coherences.
 
-**(c)** Consequently, a self-model intended to support integrated states ($\Phi \ge 1$) cannot be purely diagonal-dephasing and must preserve coherences.
+**(c)** A diagonal output has $\Phi=0$. A channel can instead replace every input by $uu^\dagger$ for $u=(1,\ldots,1)/\sqrt7$. Its output has $\Phi=6$ even though it retains no input coherence.
 :::
 
 This motivates coherence-preserving self-models such as $\varphi_{\text{coh}}$ via the [Fano structure](/docs/physics/gauge-symmetry/fano-selection-rules) (together with non-unital anchors such as $\varphi_J$ for isolated attractors; see [dead isolation](/docs/core/dynamics/evolution#теорема-мёртвая-изоляция)).
@@ -99,10 +99,10 @@ $$
 [\varphi(\Gamma)]_{ij} = \sum_\alpha \sum_{m,n} (K_\alpha)_{im}\,\gamma_{mn}\,(K_\alpha)_{jn}^*, \qquad \theta_{ij}^{\text{target}} = \arg\bigl([\varphi(\Gamma)]_{ij}\bigr) \quad (\text{when } [\varphi(\Gamma)]_{ij} \neq 0).
 $$
 
-For a diagonal-preserving Fano pinching channel $\mathcal{P}_\alpha$, each off-diagonal entry is multiplied by a positive real contraction factor $c(\alpha) = (1-\alpha)/3 > 0$, leaving $\arg([\mathcal{P}_\alpha(\Gamma)]_{ij}) = \arg(\gamma_{ij})$ unchanged.
+The Fano–atomic filter multiplies off-diagonal entries by $(1-\alpha)/3$. For $\alpha<1$ it preserves the phases of nonzero entries. At $\alpha=1$ all those phases become undefined.
 :::
 
-### 1.5 Fixed points of φ versus dynamical stationary states
+### 1.5 Fixed points of φ versus dynamical stationary states {#fixed-point-domain}
 
 :::tip Theorem 1.4 (Fixed points of φ vs. stationary states of the flow) [T]
 **(a) Existence of fixed points of $\varphi$:** Any continuous map $\varphi: \mathcal{D}(\mathbb{C}^7) \to \mathcal{D}(\mathbb{C}^7)$ on the compact convex set $\mathcal{D}(\mathbb{C}^7)$ admits at least one fixed point $\varphi(\rho_*) = \rho_*$ (Brouwer fixed-point theorem).
@@ -123,7 +123,7 @@ Thus a nontrivial dynamical attractor $\Gamma^*$ is **not** a fixed point of $\v
 #### Theorem H(7,4) — combinatorial incidence correspondence [T] {#теорема-h74-формальная}
 
 :::tip Status [T]
-The 7 points and 7 lines of the Fano plane $\mathrm{PG}(2,2)$ correspond canonically to the binary Hamming code $H(7,4) = [7,4,3]_2$ **[T]**: the 7 nonzero vectors of $\mathbb{F}_2^3$ form the columns of the $3 \times 7$ parity-check matrix $H$ (whose 3 rows have weight 4 and generate the 7 weight-4 codewords of the dual simplex code), while the complements of the 7 hyperplanes in $\mathbb{F}_2^3 \setminus \{0\}$ are the 7 lines of $\mathrm{PG}(2,2)$ (forming a $7 \times 7$ incidence matrix of row weight 3 and column weight 3).
+Use the seven nonzero vectors of $\mathbb F_2^3$ as parity-check columns. Each nonzero linear form vanishes on three of them, a Fano line. Its four nonzero positions form the complementary support of a word of the dual simplex code. Each line itself supports a weight-three Hamming word since its three columns sum to zero.
 :::
 
 **Two selection criteria.** Perfect single-bit correction with more than two codewords gives $n\ge7$. [T-224](/docs/applied/coherence-cybernetics/syndrome-calculus#t-224) selects seven by additionally requiring code uniqueness up to coordinate permutation and translation. A different [operational proof](/docs/core/foundations/operational-processes#address) requires an interference test and a shared decoder.
@@ -154,7 +154,7 @@ $$
 ### 2.3 Scope: no Hamming lower bound on nonzero Gaps
 
 :::warning Scope clarification
-The combinatorial isomorphism $\mathrm{PG}(2,2) \leftrightarrow H(7,4)$ applies to the 7-point incidence structure and classical binary address syndromes. It does **not** prove automatic correction of off-diagonal quantum coherence phases by $\mathcal{R}$, and it does **not** impose a lower bound of 3 nonzero Gaps out of 21 coherences: real density matrices — including both Model 2 below ($\Gamma = |\psi\rangle\langle\psi|$ with uniform real amplitudes, $P=1$) and viable states in $\mathcal{V}_{\mathrm{full}}$ such as $\frac{1}{2}I_7/7 + \frac{1}{2}uu^\dagger$ ($P=5/14, R=0.40, \Phi=1.50$) — have $\mathrm{Gap}(i,j) = 0$ identically for all 21 pairs. Earlier claims of a "Quantum Hamming bound ($\ge 3$ nonzero Gaps)" and automatic coherence error correction have been withdrawn.
+A classical syndrome labels a faulty position. In contrast $\Gamma=I/14+uu^\dagger/2$ has $P=5/14$, $R=2/5$ and $\Phi=3/2$ with zero Gap on all 21 pairs. The number of check bits gives no lower bound on the number of imaginary entries.
 :::
 
 ---
@@ -166,7 +166,7 @@ The combinatorial isomorphism $\mathrm{PG}(2,2) \leftrightarrow H(7,4)$ applies 
 **Definition (Gap landscape):**
 
 $$
-\mathcal{G}: \mathcal{D}(\mathbb{C}^7) \to [0,1]^{21}
+\mathcal{G}: \{\Gamma\in\mathcal D(\mathbb C^7):\gamma_{ij}\ne0\ \forall i<j\}\to [0,1]^{21}
 $$
 
 maps the coherence matrix $\Gamma$ (where $\gamma_{ij} \neq 0$) to the vector of 21 Gap values $\mathrm{Gap}(i,j) = |\mathrm{Im}(\gamma_{ij})|/|\gamma_{ij}|$ for all pairs $(i,j)$ with $i < j$.
@@ -176,7 +176,7 @@ maps the coherence matrix $\Gamma$ (where $\gamma_{ij} \neq 0$) to the vector of
 In parameterized nonlinear UHM flows $\dot{\Gamma} = \mathcal{L}_0[\Gamma] + \kappa(\Gamma)g_V(P)(\varphi(\Gamma)-\Gamma)$, bifurcations must be established for each explicit choice of $(H, \mathcal{D}, \varphi, \kappa)$ rather than assumed generically:
 
 - **Proved saddle-node (fold) bifurcation [T]:** For the isolated holon with collineation anchor $\varphi_J$ at $H = 0$, there is a proved saddle-node threshold $\kappa_c(\alpha)$: no stationary state with $P > 2/7$ exists for $\kappa < \kappa_c(\alpha)$, while a hyperbolic sink in $\mathcal{V}_{\mathrm{full}}$ and a saddle appear for $\kappa > \kappa_c(\alpha)$ ([living attractor in the window](/docs/core/dynamics/evolution#теорема-живой-аттрактор-в-окне)).
-- **Other local bifurcations [H]:** Pitchfork, Hopf (limit cycle), and cusp bifurcations are standard possibilities in smooth parameterized families of ODEs, but are **not** proved as universal theorems of the UHM Gap landscape (earlier general "Theorem 4.1" and "Theorem 4.2" normal-form assertions and clinical mappings to psychiatric disorders have been withdrawn).
+- A Hopf bifurcation needs a conjugate eigenvalue pair crossing the imaginary axis. A single zero eigenvalue at the fold does not meet that test.
 
 ---
 
@@ -299,19 +299,18 @@ The canonical fully $G_2$-covariant dissipator is $\mathcal{D}_{G_2}$ (structure
 
 ### 6.3 Degree of $G_2$-violation
 
-:::tip Theorem 11.3 (Degree of $G_2$-violation is affine in the Fano weight $\alpha$) [T]
-**(a)** $\alpha = 0$ (pure Fano): covariance under the finite frame group $\Gamma_{\!\text{oct}}$ only — no $G_2$-covariance at any $\alpha$ ([Theorem 5.1b](/docs/proofs/gap/fano-channel#g2-ковариантность), [frame decision D-0910](/docs/proofs/categorical/uniqueness-theorem#g2-ригидность)).
-
-**(b)** $\alpha = 1$ (pure atomic): $G_2$ is **completely broken**.
-
-**(c)** Intermediate values: $\Delta_{G_2}(\alpha) = \tfrac{2+\alpha}{3} \cdot \Delta_{\max}$, from $\mathcal{D}_\alpha = \tfrac{2+\alpha}{3}\mathcal{D}_{\mathrm{atom}}$.
-
-The measure of violation is **affine** in $\alpha$ and strictly positive on $[0,1]$ — from the proportionality $\mathcal{D}_{\mathrm{Fano}} = \tfrac23\mathcal{D}_{\mathrm{atom}}$.
+:::tip Theorem 11.3. Covariance defect [T]
+Write $\Delta_{\max}=\max_{g\in G_2}\|[\mathcal D_{\rm atom},\operatorname{Ad}_g]\|$ in a fixed operator norm. The maximum exists by compactness and is positive since some rotations move a coordinate ray into a superposition. For atomic weight $\alpha$,
+$$
+\mathcal D_\alpha=\frac{2+\alpha}{3}\mathcal D_{\rm atom},\qquad
+\Delta_{G_2}(\alpha)=\frac{2+\alpha}{3}\Delta_{\max}.
+$$
+The second identity follows by homogeneity. The symmetry subgroup inside $G_2$ is unchanged at both endpoints. See the [frame theorem](/docs/proofs/gap/fano-channel#g2-ковариантность) and [frame convention](/docs/proofs/categorical/uniqueness-theorem#g2-ригидность).
 :::
 
 ### 6.4 Parameter space dimension at every α
 
-Because $\mathcal{D}_{\mathrm{Fano}} = \tfrac{2}{3}\mathcal{D}_{\mathrm{atom}}$ breaks continuous $G_2$ down to the finite frame group $\Gamma_{\!\text{oct}}$ at **every** $\alpha \in [0, 1]$ ([Theorem 5.1b](/docs/proofs/gap/fano-channel#g2-ковариантность)), the state parameter space remains the full 48-dimensional space $\mathcal{D}(\mathbb{C}^7)$ for all $\alpha$, and $\alpha$ is a free model weight (earlier `Theorem 11.4` and the variational formula $\alpha^* \approx 1 - 2/(7P)$ have been withdrawn).
+The affine dimension is $7^2-1=48$ by Hermiticity and unit trace. Quotienting by the finite [frame group](/docs/proofs/gap/fano-channel#g2-ковариантность) preserves this dimension.
 
 ---
 
@@ -322,7 +321,7 @@ The canonical formulation is also in the [φ operator](/docs/core/operators/phi-
 :::
 
 :::tip Theorem 12.1 (Fano-coherent self-modelling) [T]
-The canonical coherence-preserving linear observation channel $\mathcal{P}_\alpha$ and self-model $\varphi_{\mathrm{coh}}$ are parameterized by the compression parameter $k$ and free Fano weight $\alpha \in [0, 1]$:
+The canonical coherence-preserving linear observation channel $\mathcal{P}_\alpha$ and self-model $\varphi_{\mathrm{coh}}$ are parameterized by the compression parameter $k$ and free atomic weight $\alpha \in [0, 1]$:
 
 **(a) Algebraic structure:** The Fano plane $\mathrm{PG}(2,2)$ determines the seven line projectors $\Pi_p$, generating the Fano–Lindblad operators $L_p^{\text{Fano}} = \Pi_p/\sqrt{3}$.
 
@@ -330,14 +329,14 @@ The canonical coherence-preserving linear observation channel $\mathcal{P}_\alph
 
 **(c) Symmetry:** Continuous $G_2$ is broken at every $\alpha \in [0, 1]$ down to the finite frame group $\Gamma_{\!\text{oct}}$, with violation $\Delta_{G_2}(\alpha) = \tfrac{2+\alpha}{3}\Delta_{\max}$ (Theorem 11.3).
 
-*(Note: For a unital phase-preserving self-model $\varphi_{\mathrm{coh}}$, dead isolation ([evolution.md](/docs/core/dynamics/evolution#теорема-мёртвая-изоляция)) drives an isolated system to $\Gamma = I/7$, where off-diagonal coherences vanish; the earlier item (e) formula $\mathrm{Gap}^{(\infty)} = |\sin(\theta_{ij} - \arctan(\Delta\omega_{ij}/(\Gamma_2+\kappa)))|$ was withdrawn because it holds only as a linear fixed-anchor phase shift $\theta^a_{ij} - \arctan(\Delta\omega_{ij}/\Gamma_{\mathrm{eff}})$ toward an externally supplied coherent anchor $\rho_a$, not for phase-preserving $\varphi_{\mathrm{coh}}$.)*
+For an independent forcing $B$ the stable equation $\dot z=-(A+i\delta)z+B$ with $A>0$ gives $z_*=B/(A+i\delta)$. A phase offset requires $B\ne0$. The [uniform-anchor law](/docs/core/dynamics/evolution#теорема-мёртвая-изоляция) contributes damping and no such forcing.
 :::
 
 ---
 
 ## 8. Model systems with exact Gap profiles {#модельные-системы}
 
-Five analytically solvable configurations demonstrate the full spectrum of Gap profiles — from complete transparency to pathological opaqueness.
+The examples separate amplitude, phase and matrix rank.
 
 ### 8.1 Model 1: Uniform system ($\Gamma = I/7$)
 
@@ -351,7 +350,7 @@ $$
 | Gap | Undefined (division by $\lvert\gamma_{ij}\rvert = 0$) |
 | Purity | $P = 1/7$ (minimum) |
 
-**Interpretation:** Fully decohered system. No connections between dimensions — no Gap. Corresponds to level L0 (no self-modelling).
+The support mask is empty.
 
 ### 8.2 Model 2: Pure state (uniform superposition)
 
@@ -365,9 +364,9 @@ $$
 | Gap | $\text{Gap}(i,j) = \lvert\sin(\arg(1/7))\rvert = \lvert\sin(0)\rvert = \mathbf{0}$ for all pairs |
 | Purity | $P = 1$ (maximum) |
 
-**Interpretation:** Ideal transparency. External = internal for all channels. All coherences are real — opaqueness rank 0 ([section 5](#gap-оператор)).
+Every phase is defined and zero. The [operator](#gap-оператор) vanishes as in Model 1, even though the purity differs.
 
-### 8.3 Model 3: Pure state with Fano phases
+### 8.3 Model 3. Rephased pure state
 
 $$
 |\psi\rangle = \frac{1}{\sqrt{7}}\sum_{i=1}^{7} e^{i\phi_i} |i\rangle \quad \Rightarrow \quad \gamma_{ij} = \frac{1}{7}e^{i(\phi_i - \phi_j)}
@@ -377,7 +376,7 @@ $$
 - $\text{Gap}(i,j) = |\sin(\phi_i - \phi_j)|$
 - $P = 1$
 
-**Concrete example (phases from octonionic structure):**
+Choose equally spaced phases.
 
 Let $\phi_k = (k-1)\pi/7$, i.e. $\phi_1 = 0,\; \phi_2 = \pi/7,\; \phi_3 = 2\pi/7, \ldots, \phi_7 = 6\pi/7$.
 
@@ -395,12 +394,12 @@ Let $\phi_k = (k-1)\pi/7$, i.e. $\phi_1 = 0,\; \phi_2 = \pi/7,\; \phi_3 = 2\pi/7
 | S$\leftrightarrow$O | $4\pi/7$ | $0.975$ |
 
 :::info Observation
-Gap grows monotonically with the "distance" between dimensions (in the sense of cyclic order). Neighboring dimensions are more transparent, distant ones more opaque. The A$\leftrightarrow$S connection (articulation–structure) is closer and more transparent than A$\leftrightarrow$L (articulation–logic).
+The three values depend on cyclic separation. All triangle products are positive real since the three phase differences telescope. Thus pairwise phases can change under rephasing even when every cycle phase stays zero.
 :::
 
 ### 8.4 Model 4: Single-pair phase opacity ($\gamma_{SE} = |\gamma_{SE}| \cdot e^{i\pi/2}$)
 
-**Rank-1 Gap configuration** — maximal phase opacity on a single pair $(S, E)$:
+Set each diagonal entry to $1/7$ and all off-diagonal moduli to $0<r<1/42$. Strict diagonal dominance ensures positivity. Choose one imaginary pair and all others positive real.
 
 $$
 \gamma_{SE} = |\gamma_{SE}| \cdot e^{i\pi/2}, \quad \text{remaining coherences} \in \mathbb{R}
@@ -412,7 +411,7 @@ $$
 | $\text{Gap}(i,j)$ for $(i,j) \neq (S,E)$ | $0$ |
 | Opaqueness rank | 1 |
 
-**Interpretation:** The $(S,E)$ coherence has nonzero modulus ($|\gamma_{SE}| > 0$) with purely imaginary phase, giving a rank-1 Gap operator $\hat{\mathcal{G}}$ (one nonzero singular pair $\pm i|\gamma_{SE}|$). Note that positivity of $\Gamma$ constrains the allowed modulus $|\gamma_{SE}|$ given the remaining real coherences (for example, $S = J_7 - I_7$ with $(S,E)\mapsto i$ remains PSD up to $\eta \approx 0.474$).
+The only nonzero block is $\left(\begin{smallmatrix}0&r\\-r&0\end{smallmatrix}\right)$. Its ordinary rank is two and the number of nonzero rotation planes is one.
 
 ### 8.5 Model 5: Rational vs. incommensurable unitary frequency spectra
 
@@ -425,7 +424,7 @@ $$
 **Two contrasting spectral regimes:**
 
 - **Integer Fibonacci spectrum $\omega = (0, 1, 2, 3, 5, 8, 13)$:** Because all frequencies are **integers**, every difference $\Delta\omega_{ij} = \omega_i - \omega_j$ is an integer and every frequency ratio $\Delta\omega_{ij}/\Delta\omega_{kl} \in \mathbb{Q}$ is **rational**. Consequently, the unitary trajectory is strictly **$2\pi$-periodic** (not ergodic), and every pair repeatedly returns to its initial phase.
-- **Incommensurable spectrum (e.g., $\omega_k = \varphi_{\mathrm{gold}}^k$ or rationally independent $\sqrt{p_k}$):** Only when the frequency differences $\Delta\omega_{ij}$ are **rationally independent** (incommensurable over $\mathbb{Q}$) does the phase vector $(\theta_{ij}(\tau))$ wind quasi-periodically and densely on the invariant torus, avoiding simultaneous exact periodicity.
+- All 21 differences obey triangle relations. With full support the dimension of the orbit closure is the rational rank of the six differences from a reference frequency. For successive powers of the golden ratio $g$, $g^2=g+1$ gives rank at most two, and the differences $g^2-g=1$, $g^3-g^2=g$ give rank exactly two.
 
 :::info Scope [I]
 Whether any biological system exhibits Fibonacci or golden-ratio frequency spectra is an external empirical question not derived from UHM axioms.

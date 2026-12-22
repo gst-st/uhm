@@ -88,6 +88,8 @@ $$
 
 [T] **Is one refusal per generation enough?** Even two can fail. Keep two alternating partners and add $(t+1)(t+3)-1$ permissive ones. The [exact cumulative multiplier](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaCausalControls.lean) of an intact orientation against the merged reference over $n$ rounds is $2(n+1)/(n+2)$. It stays below two forever.
 
+Measure births per initial participant and per encounter separately. Doubling the number of contacts while halving the yield per contact preserves total births. Only a record of both factors reveals which intervention changed the result.
+
 ## Reproducible trial {#trial}
 
 [T] In the closed model start $m_\infty$ and the signal-only rule with equal stocks at stage zero. The first law's share is 50% at founding, 50% after one round, 53.85% after two and 70.58% after five. These are exact integer counts reported as rounded shares. They describe the model.

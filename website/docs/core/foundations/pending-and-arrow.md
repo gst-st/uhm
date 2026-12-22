@@ -89,6 +89,8 @@ With $C$ classes of mutual reachability in the graph of readings, one history ad
 
 An order of composition of actions is already given. The criterion determines when this order leaves a persistent distinction in the present. Integer decrement exists mathematically. Allow it as an undo action and both the graph and the conclusion about direction change. The onset of physical motion, the choice of initial preparation and the thermodynamic arrow of the universe remain open.
 
+Test a pending request by branching from the same state into service and cancellation. Observing only the service branch can conflate a stored request with a fixed future response. Which branches can actually be prepared is part of the evidence.
+
 ## What to test {#test}
 
 [P] Specify the device boundary, actions and state budget in advance. Prepare the same phase with an empty and an already occupied memory. Repeat the request without service, then cease input. Compare late readiness, full state returns and returns of readings alone. If a reversible device exceeds the bound, check for a changing law, fresh environment states or hidden resets. A finite successful run cannot certify indefinite storage.

@@ -1,43 +1,25 @@
 ---
 sidebar_position: 4
 title: Spacetime
-description: Representation-theoretic 3+1 bounds (Theorems 48c–48e), operational network geometry, and withdrawal of legacy nerve/Krein heuristics
+description: "Comparing clock records, signal fronts, state distances and the conditional 3+1 representation."
 ---
 
 # Spacetime Structure
 
-:::info Types of geometric constructions
-This chapter considers different objects: the nerve of a chosen process category, the density-matrix state space, geometry from specified spectral data and physical spacetime. Identifying them requires separate bridges recorded in the [mathematical kernel](/docs/reference/mathematical-kernel).
+A detector can report a new state, an elapsed interval and an incoming signal. These readings answer different questions. Preparing the same state at two distant stations sets the state distance to zero even when a pulse takes many ticks to travel between them. Conversely, a local reset can change the state distance without moving the station.
 
-Selected $\mathcal H=\mathbb C^7$ has complex dimension 7; $D_7$ has real dimension 48, its pure states form $\mathbb{CP}^6$ of real dimension 12, and diagonal states form a 6-simplex. None of these numbers determines the dimension of $|N(\mathcal C)|$ or physical space.
+## From composable actions to a space {#базовое-пространство}
 
-The terminal topos object $1_{\mathcal E}$ and the one-dimensional process system are distinct from $I/7$, a numerical target $M(\Gamma)$ and an equilibrium $\Gamma_*$. Terminality defines neither motion toward equilibrium nor an arrow of time. Clocks, dynamics, stratification and spectral triples are specified separately.
+The [operational quotient](./operational-processes) identifies preparations that no allowed experiment can separate. A second construction organizes sequences of actions. A third uses first arrivals between stations. Their dimensions and even the objects they compare can differ.
 
-The colour-singlet spin factor and its spinor representation are exact algebraic constructions. Their spacetime reading requires a physical locality premise. [Theorem 48c](#теорема-48c) · [Theorem 48e](#теорема-48e)
-:::
+### What does a connection measure? {#автопоэтичность}
 
-:::info Scope
-- $X=|N(\mathcal C)|$ is a definition [D] for a specified small category.
-- The Bures site consists of opens of $D_N$ with ordinary open covers, separately from $X$.
-- Stratification and metric require geometric/spectral data; terminality alone does not provide them.
-- Clocks and the nonlinear flow $\Phi_t$ require a specified dynamical law; convergence must be proved for that law.
-- Physical spacetime and gravity require the physical bridges listed on their respective pages.
-:::
-
-## Base space X = $|N(\mathcal{C})|$ — withdrawn stratified-manifold claim {#базовое-пространство}
-
-:::warning Withdrawn legacy construction [✗]
-The former claim that the geometric realization $X = |N(\mathcal{C})|$ of a primitive category $\mathcal C$ endogenously yields a stratified spacetime manifold with a derived metric $d_{\mathrm{strat}}$ and unique zero-dimensional stratum $\{T\}$ is **withdrawn [✗]**. A category with a terminal object has a **contractible** nerve; an arbitrary process category can contain nondegenerate morphism chains of unbounded length and supplies neither manifold strata nor a Dirac spectral triple. For the operational construction of limiting distances from calibrated probes on discrete networks, see [operational network geometry](/docs/geometry/common-limit) and [response metrics](/docs/geometry/response-metric).
-:::
-
-### Endogenous geometry versus operational limits {#автопоэтичность}
-
-| Aspect | Withdrawn nerve claim [✗] | Current operational / typed status |
-|--------|---------------------|---------|
-| Base space | Claimed $X = \|N(\mathcal{C})\|$ as stratified manifold | Operational limiting metric from calibrated probes on specified networks ([common limit](/docs/geometry/common-limit)) [T] |
-| Metric | Claimed derived $d_{\mathrm{strat}}$ from $\mathcal C$ | First-arrival / response metrics on networks, or Bures metric on state space $D_7$ [D]/[T] |
-| Lorentzian 3+1 | Claimed from nerve + Krein triple | Representation-theoretic obstructions & spin-factor construction ([Theorems 48c–48e](#теорема-48c)) [T] / [C at (L)] |
-
+| Data | Determined object | Independent check |
+|---|---|---|
+| Objects, arrows, composition | Nerve and its realization | Which points correspond to distinct physical events? |
+| States and a distinguishability rule | State-space distances | Do two probes agree on transport after calibration? |
+| Earliest arrivals on a network | Directed delays | Can signals be concatenated, reversed and detected? |
+| Quadratic form of signature $(1,3)$ in a representation | Algebraic cone | Do observed causal fronts and clocks realize that cone? |
 ### Nerve of the category $N(\mathcal{C})$ {#нерв-категории}
 
 For any small category $\mathcal C$, its nerve $N(\mathcal C)$ is the simplicial set of composable morphism chains, with geometric realization $|N(\mathcal C)|$. This is a standard homotopy construction [T], not a physical manifold or the density space $D_7$.
@@ -68,7 +50,7 @@ Terminality supplies neither a conical metric $ds^2 = dr^2 + r^2 ds_K^2$ nor a r
 
 ## Operational network geometry and state differences
 
-Rather than deriving spacetime from a contractible nerve, UHM separates two honest geometric layers:
+Two metrics have direct experimental interpretations in different protocols.
 1. **State-space geometry:** chordal Bures distance $d_B$ and Frobenius norm $\|\Gamma_A - \Gamma_B\|_F$ on $D_7$ compare quantum states, not spatial positions.
 2. **Operational network geometry:** on cyclic and product pulse networks with calibrated probes, [when probes measure the same limiting distance](/docs/geometry/common-limit) proves exact Cauchy, error-reserve, and coverage criteria yielding a common separated limiting metric [T]. Establishing physical 3+1 Lorentzian signature, smoothness, and gravitational dynamics remains a separate physical bridge.
 
@@ -82,19 +64,9 @@ The topology of $|N(\mathcal C)|$ depends on the chosen category; the topology o
 
 ## Emergent time
 
-### Conditional scope of emergent time
+### Which records can order events?
 
-:::info Conditional status (replacing the former "four equivalent derivations" claim)
-Time is **not** derived in four equivalent ways from $\mathcal C$ alone:
-| Construction | Mathematical status | Scope / Missing input |
-|---|---|---|
-| **Page–Wootters** | [C] conditional | Requires an extended clock tensor factor $\mathcal H_O \otimes \mathcal H_S$ and constraint $\operatorname{supp}\rho\subseteq\ker\hat C$ |
-| **Bures distance** | [T] state metric | Measures distinguishability on $D_7$; does not by itself define an external clock parameter |
-| **$\infty$-groupoid paths** | [T] homotopy model | All paths in $\operatorname{Sing}(Y)$ are invertible; does not derive irreversible arrow of time |
-| **Collapse of strata to $T$** | **[✗] withdrawn** | Terminality does not induce a flow or $\dim(X_n)\ge\dim(X_{n+1})$ |
-
-See [emergent time](/docs/proofs/dynamics/emergent-time) for the audited analysis.
-:::
+A consistent order of local [records](./local-arrows) can exist without a universal clock. Comparing durations requires a scale. A homotopy of paths supplies neither an elapsed duration nor a preferred time direction. The [clock model](../../proofs/dynamics/emergent-time) adds a subsystem and a readout. The comparison below only applies to readings with positive probability $p(\tau)>0$.
 
 ### Page–Wootters mechanism {#механизм-page-wootters}
 
@@ -135,7 +107,7 @@ $$
 \forall \Gamma:\quad \Gamma \xrightarrow{\ \text{unital CPTP}\ } I/7 \quad\text{iff}\quad I/7 \prec \Gamma \ (\text{always}),\qquad I/7 \not\to \sigma\ \text{for }\sigma\neq I/7.
 $$
 
-Thus $I/7$ is the least element of the unital reachability preorder. This characterizes allowed unital transitions, not convergence of every trajectory (identity and unitary flows do not approach $I/7$) and not categorical terminality (multiple channels fix $I/7$). Non-unital channels (such as a reset to $\rho'$) are not constrained by this preorder.
+With $\rho\succeq\sigma$ meaning that a unital channel sends $\rho$ to $\sigma$, the least element is $I/7$. A unitary orbit of a pure state never reaches it. The preorder describes which transformations exist. A specified dynamics determines which are realized.
 :::
 
 ## Relativity and operational geometry
@@ -144,19 +116,13 @@ Thus $I/7$ is the least element of the unital reachability preorder. This charac
 
 Different holons can carry different calibrated clock rates $\tau_{\mathbb H_1} \neq \tau_{\mathbb H_2}$ depending on their local Hamiltonians and couplings.
 
-### Relativistic effects — withdrawn Riemannian-on-Lorentzian derivation [✗] {#релятивистские-эффекты}
+### Relativistic effects {#релятивистские-эффекты}
 
-:::warning Withdrawn derivation [✗]
-The former "Theorem (Relativistic effects from spectral triple)" applied **Euclidean/Riemannian** formulas — Connes' supremum distance $d(p,q)=\sup\{|f(p)-f(q)|:\|[D,f]\|\le 1\}$ and the Seeley–DeWitt heat-kernel expansion $\mathrm{Tr}(f(D/\Lambda))$ — directly to a postulated indefinite Lorentzian Dirac operator with $g_{00}=1/|D_O|^2$, $g_{aa}=-1/|D_{3,a}|^2$, and invoked the unverified formula $d\tau/d\sigma = \omega_0\sqrt{\sum |\gamma_{Oi}|^2 \mathrm{Gap}(O,i)^2}$. Those steps are **mathematically invalid and withdrawn [✗]**. Gravitational and kinematic time dilation remain open physical bridges requiring a genuine Lorentzian/causal field dynamics rather than Riemannian spectral-action heuristics.
-:::
+Consider two clocks that separate and meet again. A spatial distance alone supplies no prediction of their relative accumulated readings. A physical proposal must specify the clock dynamics along each path, predict a comparison at reunion and retain that prediction under a change of frame.
 
 ## Emergence of geometry {#эмерджентность-геометрии}
 
-:::info Section status
-- **Nerve metric $d_{\mathrm{strat}}$ on $X=|N(\mathcal C)|$:** **[✗] withdrawn** as an endogenous derivation.
-- **Operational network geometry:** **[T]** verified limiting distances from calibrated first-arrival probes on discrete networks ([common limit](/docs/geometry/common-limit)).
-- **3+1 Lorentzian structure:** **[T]** representation-theoretic obstructions and spin-factor construction ([Theorems 48c–48e](#теорема-48c)); physical identification conditional on locality premise **(L)** [H].
-:::
+To transfer the [response metric](/docs/geometry/response-metric) to a continuum, one must control the error of each probe on the **same** set of pairs. Even uniform convergence of metrics can collapse points. For $d_n(x,y)=|x-y|/n$ on $[0,1]$ the limit is identically zero. A uniform positive lower bound for each fixed distinct pair excludes this collapse. [Scale tests](/docs/geometry/network-scales)
 
 ### Dimensionality of space {#размерность}
 
@@ -198,40 +164,13 @@ Off-diagonal coherences $\gamma_{ij}$ ($i \neq j$) inside a **single** $7\times 
 
 ### Entanglement in composite holons
 
-Genuine entanglement and Bell-inequality violation require a **composite multipartite tensor-product system** $\mathcal H_A \otimes \mathcal H_B$ (for two holons, $\mathbb C^7 \otimes \mathbb C^7 \cong \mathbb C^{49}$, with spatially separated local measurement settings):
+To test a Bell correlation specify two parties, their settings and their outcome records. In the tensor-product model of two selected holons $\mathbb C^7\otimes\mathbb C^7\cong\mathbb C^{49}$ one uses
 
 $$
 \Gamma_{AB} \in \mathcal D(\mathcal H_A \otimes \mathcal H_B), \qquad \Gamma_{AB} \notin \operatorname{conv}\{\rho_A \otimes \rho_B\},
 $$
 
-with reduced states $\Gamma_A = \mathrm{Tr}_B(\Gamma_{AB})$ and $\Gamma_B = \mathrm{Tr}_A(\Gamma_{AB})$ ([composite systems](../dynamics/composite-systems)). Only non-separable composite states under local tomography can violate Bell inequalities (see also the verified 3-node bilocal witness in [the reproducible calculation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/verify_foundational_bounds.py)).
-
-## Relation to physics
-
-| Physical concept | Honest UHM status | Status |
-|---|---|---|
-| **Operational distance** | Limiting first-arrival distance on calibrated discrete networks | **[T]** ([common limit](/docs/geometry/common-limit)) |
-| **Base space $X = \|N(\mathcal{C})\|$** | Former stratified-manifold derivation | **[✗] withdrawn** |
-| **Time** | Conditional Page–Wootters on extended clock register + constraint | **[C]** ([emergent time](../../proofs/dynamics/emergent-time)) |
-| **Arrow of time** | Unital majorization preorder ($I/7$ least); full open flow requires dynamics | **[T]** (unital) / **[C]** (open) |
-| **State-space dimensions** | $D_7$: 48; $\mathbb{CP}^6$: 12; diagonal states: 6 | **[T]** (not physical spacetime dim) |
-| **Quantum mechanics limit** | Standard linear GKSL/QM recovered when nonlinear feedback vanishes ($\kappa \to 0$) | **[T]** (note: $R=1/(7P)\ge 1/7$ never tends to $0$!) |
-| **3+1 Lorentzian spin factor** | $\mathfrak h_2(\mathbb C_O)\cong\mathbb R^{1,3}$ commutes with $\mathrm{SU}(3)_C$ | **[T]** math; **[C at (L)]** spacetime ([48c–48e](#теорема-48c)) |
-| **Gravity / GR** | Open physical bridge (Riemannian spectral action does not apply to Lorentzian $D$) | **[Pr/H]** |
-
-## What is formalized vs withdrawn or open
-
-| Statement | Status | Comment |
-|---|---|---|
-| **Operational network limiting distance** | **[T]** Verified | [Common limit](/docs/geometry/common-limit) (Lean-checked) |
-| **No-go & 3+1 spin factor (Theorems 48c–48e)** | **[T]** math / **[C at (L)]** | Colour-commuting $\mathfrak h_2(\mathbb C_O)\cong\mathbb R^{1,3}$; no unital spin factor in $\mathbb C^{7^M}$ |
-| **Real axis triplets under $\mathrm{SU}(3)_C$** | **[T]** No-go | No invariant 3D real split of $\mathbb R^6 = e_O^\perp$ |
-| **Base space $X=\|N(\mathcal C)\|$ as stratified manifold & $d_{\mathrm{strat}}$** | **[✗] Withdrawn** | Nerve of a category with terminal object is contractible |
-| **Arrow of time as collapse of strata** | **[✗] Withdrawn** | Terminality specifies no dynamics |
-| **Krein derivation of $(1,3)$ signature & Lorentzian Connes/FRW** | **[✗] Withdrawn** | Circular input of $(\gamma^0)^2=+1,(\gamma^a)^2=-1$; Connes/Seeley–DeWitt are Euclidean |
-| **Single-holon Bell non-locality & QM as $R\to 0$** | **[✗] Withdrawn** | Bell requires composite $\mathcal H_A\otimes\mathcal H_B$; $R\ge 1/7$ cannot tend to $0$ |
-| **Octonionic precedents** (Günaydın–Gürsey 1973; Manogue–Dray 1999; Boyle 2026) | Prior art | See [Precedents](#прецеденты-3-плюс-1) |
-
+with reduced states $\Gamma_A=\mathrm{Tr}_B(\Gamma_{AB})$ and $\Gamma_B=\mathrm{Tr}_A(\Gamma_{AB})$. For a separable state the mixture of product states supplies a local model for local measurements independent of the mixing variable. Entanglement alone does not fix a CHSH value. The [operational bound](./bell-limit) specifies a different starting point, the experimentally testable relations between records and their replay. [Composite systems](../dynamics/composite-systems)
 
 ## Sectoral decomposition of dimension 7 = 1 + 3 + 3̄ {#секторная-декомпозиция}
 
@@ -451,31 +390,21 @@ The real centre of $\mathbb C\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)$ is $\ma
 
 On $H_{\rm int}=\mathbb C^7$ a grading may have positive and negative eigenspaces of dimensions four and three. A real structure of KO-dimension six would exchange these eigenspaces bijectively. Their dimensions rule this out. The four-dimensional heat-kernel curvature term uses a supplied external Dirac geometry. [Spectral action](/docs/physics/gravity/quantum-gravity#теорема-полное-спектральное-действие)
 
-#### Krein–Lorentzian spectral triple — circularity of signature derivation [✗] {#теорема-крейнова-тройка}
+#### Signature and a Krein space {#теорема-крейнова-тройка}
 
-:::warning Withdrawn signature derivation [✗]
-Constructing a Krein space $(\mathcal H, \langle\cdot,\beta\cdot\rangle)$ using a Lorentzian Clifford generator $\beta = \gamma^0 \otimes 1$ with $(\gamma^0)^2 = +1$ and $(\gamma^a)^2 = -1$ is standard Lorentzian spinor algebra **once a $(1,3)$ Lorentzian metric is already given**, but calling $\operatorname{sig}(g) = (\#\{\mu:(\gamma^\mu)^2=+1\}, \#\{\mu:(\gamma^\mu)^2=-1\}) = (1,3)$ a derivation of Lorentzian signature is **circular [✗]** (the signature $(1,3)$ was assumed in the input Clifford relations). Likewise, a finite $\mathbb Z_7$ register and a bounded-below Hamiltonian do not automatically furnish Osterwalder–Schrader reflection-positive correlation functions or an unbounded continuous time line.
-:::
+A choice $\beta=\gamma^0\otimes 1$ imports a distinguished Clifford direction. Verifying the resulting indefinite form checks compatibility with this input. An independent signature test would reconstruct the form from measured propagation and determine its inertia without assigning a time axis first.
 
-#### Metric components, FRW, and $\sin^2\theta_W$ — withdrawn heuristics [✗] {#теорема-метрика-компоненты}
+#### Metric and field parameters {#теорема-метрика-компоненты}
 
-:::warning Withdrawn claims [✗]
-The former section claiming to derive:
-1. closed-FRW metric components $g_{00} = 1/|D_O|^2$, $g_{aa} = -1/(\omega_0\,\mathrm{Gap}_a)^2$ from $D_{3,a}$;
-2. Newton's constant $G_N = 3\pi/(7f_2\Lambda^2)$ via a **Riemannian** Seeley–DeWitt heat-kernel expansion $\mathrm{Tr}\,f(\mathcal D/\Lambda)$ applied to a **Lorentzian** operator $\mathcal D$;
-3. the weak mixing angle $\sin^2\theta_W = 3/8$ from Connes' trace relation; and
-4. a derivation of $V_{\mathrm{Gap}}$ from axioms via $\mathrm{Tr}(D_{\mathrm{int}}^2) = \omega_0^2 \mathcal G_{\mathrm{total}}$
-
-is **withdrawn [✗]**. Riemannian heat-kernel coefficients do not apply to indefinite Lorentzian Dirac operators; $\sin^2\theta_W = 3/8$ requires an $SU(5)/SO(10)$-type hypercharge normalization not derived from $A_{\mathrm{int}}$; and $V_{\mathrm{Gap}}$ is an effective model potential, not a theorem of axioms A1–A5. See [vacuum energy](/docs/physics/gravity/cosmological-constant) and [$\Lambda$-budget](/docs/proofs/gap/lambda-budget) for the open cosmological-constant problem.
-:::
+A local cone determines no absolute length scale. Multiplying a Lorentzian metric by a positive function preserves the null directions and changes proper intervals. A cosmological scale factor requires an independent clock or length calibration. A gravitational coupling and a mixing angle also require an action, normalizations and a specified regime of comparison.
 
 #### Time, spatial coordinates and signature (T-83) {#теорема-время-из-o}
 
 A chosen Page–Wootters clock provides a parameter for conditional evolution. The abstract product of its scaling limit with a specified charge spectrum has dimension four. Identifying that product with measured events and giving it a Lorentzian metric requires additional physical assumptions ([Theorems 48c–48e](#теорема-48c) and [operational network geometry](/docs/geometry/common-limit)).
 
-#### Withdrawn formula for $d\tau/d\sigma$ [✗] {#следствие-dtau}
+#### Calibrating a clock {#следствие-dtau}
 
-The former claim $d\tau/d\sigma = \|D_O \Gamma\|_{\mathrm{HS}} = \omega_0\sqrt{\sum_{i\neq O}|\gamma_{Oi}|^2\mathrm{Gap}(O,i)^2} \propto \sqrt{\sum_i|\gamma_{Di}|^2}$ [T] is **withdrawn [✗]**: the matrix norm $\|D_O\Gamma\|_{\mathrm{HS}}$ does not reduce to that Gap-weighted sum and is not proportional to the $D$-row norm $\sqrt{\sum_i|\gamma_{Di}|^2}$.
+For a monotone reparametrization $\sigma'=a\sigma$ with $a>0$, the rate $d\tau/d\sigma'$ is $1/a$ times the old rate. A scalar function of the instantaneous state alone takes the same value in both descriptions. Equating the two therefore requires a specified parameter and a clock law.
 
 ---
 

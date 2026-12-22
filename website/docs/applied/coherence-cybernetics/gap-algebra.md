@@ -176,7 +176,7 @@ $$
 
 **Proof.** (a) For a real antisymmetric matrix: $\hat{\mathcal{G}}^T = -\hat{\mathcal{G}}$, hence $\det(\hat{\mathcal{G}}) = \det(\hat{\mathcal{G}}^T) = \det(-\hat{\mathcal{G}}) = (-1)^7 \det(\hat{\mathcal{G}}) = -\det(\hat{\mathcal{G}})$, giving $\det(\hat{\mathcal{G}}) = 0$. (b) Standard property of antisymmetric matrices. (c) $\|\hat{\mathcal{G}}\|_F^2 = \mathrm{Tr}(\hat{\mathcal{G}}^T \hat{\mathcal{G}}) = -\mathrm{Tr}(\hat{\mathcal{G}}^2) = -\sum_k \mu_k^2$, where $\mu_k$ are the eigenvalues; for spectrum $\{0, \pm i\lambda_1, \pm i\lambda_2, \pm i\lambda_3\}$ we have $\sum \mu_k^2 = -2\sum \lambda_k^2$. $\square$
 
-**Three numbers — and nothing more.** The entire complexity of opacity in a 7-dimensional system compresses into three non-negative numbers $(\lambda_1, \lambda_2, \lambda_3)$. This is a colossal reduction: from 21 imaginary parts of coherences down to 3 essential parameters. Is it any wonder that this triple appears everywhere — in the spectrum, in Hamming, in Fano?
+**What the three numbers omit.** They classify real skew matrices up to orthogonal conjugacy. They leave the orientation of each plane in the semantic frame undetermined. Write $J_{ij}=e_ie_j^T-e_je_i^T$. Both $\Gamma_1=I/7+itJ_{AS}$ and $\Gamma_2=I/7+itJ_{SE}$ are states for $0<t\le1/7$ since the affected eigenvalues are $1/7\pm t$. Both have skew spectrum $(t,0,0)$ and purity $1/7+2t^2$. Their E shares differ by $2t^2/P$. Even the same rank and the same full spectrum give different control inputs under an E-dependent rate law.
 
 ### 2.3 Opacity Rank and $G_2$-Orbit Geometry (`T-25`, `T-69`)
 
@@ -188,12 +188,12 @@ For a specified element $\hat{\mathcal{G}} \in \mathfrak{so}(7)$ with $G_2$-stab
 | Representative stratum | Stabilizer $H$ | $\dim(H)$ | Orbit $G_2/H$ | $\pi_1(G_2/H)$ | $\pi_2(G_2/H)$ |
 |------------------------|:--------------:|:---------:|:-------------:|:--------------:|:--------------:|
 | Trivial ($\hat{\mathcal{G}} = 0$, $r = 0$) | $G_2$ | 14 | $\{\text{pt}\}$ | 0 | 0 |
-| Pure $G_7$-vector ($r = 1$ in $G_7$) | $\mathrm{SU}(3)$ | 8 | $S^6$ | 0 | 0 |
-| Intermediate stratum | $\mathrm{SU}(2) \times \mathrm{U}(1)$ | 4 | 10-dim. | 0 | $\mathbb{Z}$ |
+| Pure $G_7$ element $x\mapsto v\times x$, $v\ne0$, $r=3$ | $\mathrm{SU}(3)$ | 8 | $S^6$ | 0 | 0 |
+| Oriented two-plane | $\mathrm{U}(2)$ | 4 | 10-dimensional | 0 | $\mathbb{Z}$ |
 | Degenerate stratum | $\mathrm{SU}(2)$ | 3 | 11-dim. | 0 | 0 |
-| Generic $T^2$-orbit (generic $r = 3$) | $T^2$ | 2 | 12-dim. flag manifold | 0 | $\mathbb{Z}^2$ |
+| Regular adjoint element in $G_{14}$ | $T^2$ | 2 | 12-dimensional flag manifold | 0 | $\mathbb{Z}^2$ |
 
-*Scope note (`T-25`):* While $\dim(G_2/H) = 14 - \dim(H)$, $\pi_1(G_2/T^2) = 0$, and $\pi_2(G_2/T^2) \cong \mathbb{Z}^2$ are exact `[T]` for a specified orbit, the former claim that the stabilizer $H$ is uniquely determined by opacity rank $r$ alone is **withdrawn** (see the retraction note in `T-25 [T]`) — it depends on the full $G_7 + G_{14}$ decomposition of $\hat{\mathcal{G}}$.
+To check the $S^6$ row, $J_vx=v\times x$ obeys $J_v^2=vv^T-\|v\|^2 I$, so all three skew frequencies equal $\|v\|$. For an oriented orthonormal pair $a,b$, its plane stabilizer fixes $v=a\times b$. Within the resulting $\mathrm{SU}(3)$ on $v^\perp$, the plane is a complex line and its stabilizer is $S(U(1)\times U(2))\cong U(2)$. The full mixed representation also permits [larger orbits](./goldstone-modes#g2-breaking).
 :::
 
 **Exact homotopy vs. false topological barriers (`T-69 [T]`):** Because $G_2$ is simply connected ($\pi_1(G_2) = 0$) and every listed stabilizer $H$ is connected ($\pi_0(H) = 0$), **every one of these orbits is simply connected ($\pi_1(G_2/H) = 0$)** — there are **no** non-contractible 1D loops! For the generic flag manifold $G_2/T^2$, the second homotopy group is $\pi_2(G_2/T^2) \cong \pi_1(T^2) \cong \mathbb{Z}^2$, classifying continuous maps from a **2-sphere** $S^2 \to G_2/T^2$. Crucially, by **`T-69 [T]`**, **topological classes of maps into $G_2/T^2$ supply NO physical energy barrier**!
@@ -371,28 +371,11 @@ Nevertheless, the underlying algebraic coincidence $\mathrm{PG}(2,2) \leftrighta
 
 ### 4.1 Opacity Rank as an Interpretive Clinical Marker [I]
 
-The spectral rank $r \in \{0, 1, 2, 3\}$ of $\hat{\mathcal{G}} = \operatorname{Im}\Gamma$ counts the number of independent skew-eigenvalue planes of imaginary coherence. As an interpretive classification `[I]` (without invoking nonexistent topological barriers):
-
-| Rank | Clinical analogy [I] | Subjective description [I] | Dynamical character |
-|:----:|----------------------|----------------------------|---------------------|
-| 0 | Complete phase alignment / flatness | Minimal imaginary phase offset | All $\gamma_{ij} \in \mathbb{R}$; no skew-planes active |
-| 1 | Local single-plane disruption (e.g., alexithymia model) | Disruption localized to one plane | One nonzero $\lambda_1$; single-axis intervention focus |
-| 2 | Multi-domain dissociation | Two independent skew-planes active | Two nonzero $(\lambda_1, \lambda_2)$; coupled multi-axis dynamics |
-| 3 (generic) | Global multi-plane crisis | All three skew-planes active with distinct weights | Full spectral rank $(\lambda_1, \lambda_2, \lambda_3)$; no topological barrier (`T-69`), resistance arises dynamically if trapped in a nonlinear attractor |
-| 3 (degenerate) | Isotropic multi-plane crisis | Three equal skew-eigenvalues $(\lambda, \lambda, \lambda)$ | Full rank with enhanced symmetry; requires differentiating channels |
-
-**Rank 0 — zero imaginary coherence.** All coherences are real ($r = 0$, $\hat{\mathcal{G}} = 0$). In clinical interpretation `[I]`, lack of phase structure may correspond to flat, undifferentiated states rather than dynamic engagement.
-
-**Rank 1 — single skew-plane.** One nonzero $\lambda_1$: a localized phase offset (e.g. along $S \leftrightarrow E$ in the alexithymia toy model).
-
-**Rank 2 — two skew-planes.** Two independent nonzero $(\lambda_1, \lambda_2)$: addressing one plane leaves the orthogonal skew-plane active.
-
-**Rank 3 — full spectral rank.** All three skew-eigenvalue pairs $(\lambda_1, \lambda_2, \lambda_3)$ are nonzero. Crucially, by **`T-69 [T]`**, there is **no topological energy barrier** forbidding smooth reduction of rank inside $\mathcal{D}(\mathbb{C}^7)$; clinical difficulty in resolving global crises reflects multi-channel coupling and potential attractor hysteresis (see [Bifurcations](./bifurcation)), not $\pi_1/\pi_2$ topology.
+Rank counts orthogonal skew planes, with kernel dimension $7-2r$. A rank-one profile can have nonzero entries on every pair. For example, take $A=uv^T-vu^T$ with $u_i=1$ and $v_i=i$ for $1\le i\le7$. Every $A_{ij}=j-i$ off the diagonal is nonzero, yet the image is exactly $\mathrm{span}(u,v)$. For sufficiently small $t$ the matrix $I/7+itA$ gives a positive state. Consequently a proposed localization must be checked in the frame itself. No rank determines a clinical condition. For a dynamical account of resistance to change see [Bifurcations](./bifurcation).
 
 ### 4.2 Generic vs. Degenerate Rank 3 [I]
 
-- **Generic $r = 3$** ($\lambda_1 > \lambda_2 > \lambda_3 > 0$): one dominant skew-plane sets a clear priority ordering for targeted intervention.
-- **Degenerate $r = 3$** ($\lambda_1 = \lambda_2 = \lambda_3 > 0$): all three skew-planes carry equal weight, suggesting an initial structuring step `[I]` to differentiate which dimensions dominate.
+For $\lambda_1>\lambda_2>\lambda_3>0$ the three planes are eigenspaces of $-\hat{\mathcal G}^2$. At equality the eigenspace merges and the individual planes lose uniqueness. Selecting an intervention additionally requires the response to the available inputs.
 
 ---
 

@@ -64,6 +64,8 @@ This gives **minimality at first appearance**. In every history processed one ar
 
 In the single-agreement experiment the original objects $p,q,y$ generate at most seven positions. Their closure contains the observed agreement and the derived disagreement, so it has [at least seven](./action-origin#atom). The generated part consists precisely of the values of all finite expressions in these objects. It retains the original action in both slots. At onset there are already [eight classes of simultaneous change](./why-seven) with realizable composition.
 
+**Counting check.** For three independent binary generators the completed span has $2^3$ words. Removing its zero leaves seven occupied labels. Adding a fourth independent generator creates a disjoint translate of the entire span, including a new representative for its zero. That adds eight positions in one step. The distinction between generated and accessible labels can be tested by [a single fixed command](/docs/core/foundations/independent-distinctions#demand).
+
 ## Why growth need not stop {#limits}
 
 Growth can be tested by a [joint request](./independent-distinctions#demand). The same command must change every old position. Success requires an independent input. Starting from seven, a [further test](./independent-distinctions#layers) after that arrival can establish a lower bound of 31 positions.

@@ -99,6 +99,8 @@ The thirteen actic axioms and a certified update preserving external stock admit
 
 When can two actions run together, and when do they first activate a third? A [four-preparation experiment](./joint-actions#activation) separates the effects.
 
+Record both the maximum stock held during each exchange and the stock left at its end. Two orders can have identical final balances but different peaks. A supply between the peaks admits only one order even when neither order consumes anything over a full cycle.
+
 ## A distinguishing experiment {#checks}
 
 [P] Prepare both single-owner states. Vary the spare stock independently. Measure each refusal and every returned unit, including reverse operations. The exclusive model predicts a one-unit surcharge for simultaneous occupancy. A pure deposit predicts full refund even when the order is forced. A shared service predicts that the second activation draws nothing after the first paid one unit. Then compare empty states reached after different owners. In the deterministic protocol a change of successor falsifies a description by visible occupancy alone. An external clock or a controller would also store information, so include their state in the test.

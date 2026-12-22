@@ -73,6 +73,8 @@ For exchanges that execute whenever admissible this first increase requires an e
 
 The same protocol copies both values exactly when both lists reduce to the same single place. With parent zero the transfer succeeds. With parent one the occupied place blocks the transfer and leaves the receiver at one. If two distinct places can be assigned, the protocol always writes zero. A test on zero alone would certify birth even there. This is a criterion for [this device](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlBirth.lean). The balance counts marks, including the one supplied. It says nothing about the work required to supply them.
 
+An order-dependent endpoint can still be unreadable. If every admissible continuation gives the same report after both orders, the endpoints represent one [operational state](/docs/core/foundations/operational-processes). A control bit requires a continuation that uses the difference.
+
 ## An experiment fixed before seeing the constraint {#checks}
 
 [T] Under the rule that performs every admissible exchange, a [single finite sequence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlSurvey.lean) chosen from the connected graph alone works for **all** admissibility sets and **all** legal starts. It restores the starting state and encounters a refused transfer exactly when some forbidden arrangement has the starting count. This test for a refusal needs neither the removal assumption nor isolated-mark calibration. Those assumptions enter the deduction of a control bit.

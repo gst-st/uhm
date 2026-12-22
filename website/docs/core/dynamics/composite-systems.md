@@ -34,7 +34,7 @@ The direct sum $\mathcal H_A\oplus\mathcal H_B$ represents two alternative secto
 
 Choose ground vectors $|0_A\rangle,|0_B\rangle$ **inside** the seven-dimensional factors. The subspaces $\mathcal H_A\otimes|0_B\rangle$ and $|0_A\rangle\otimes\mathcal H_B$ intersect in the vacuum line. Their sum has dimension $7+7-1=13$; removing the vacuum leaves a 12-dimensional single-excitation space. It is not a 14-dimensional direct sum.
 
-For a projector $\Pi$ onto a selected sector, $\Gamma\mapsto\Pi\Gamma\Pi$ is positive but generally trace-decreasing. The normalised postselected state $\Pi\Gamma\Pi/\operatorname{Tr}(\Pi\Gamma)$ is conditional and nonlinear, and changes generic marginals. For example, $|1_A1_B\rangle\langle1_A1_B|$ has nonzero marginals and zero compression to the ground/single-excitation sector. A 14-dimensional single-excitation space requires seven excitations **plus an extra ground state in each factor**, giving $8\otimes8$ before compression. The former claim that a 14-dimensional projection of the 49-dimensional state preserves its marginals is **retracted [✗]**.
+Compression $\Pi\Gamma\Pi$ has trace $p=\operatorname{Tr}(\Pi\Gamma)$. Conditional normalization requires $p>0$. A doubly excited product gives $p=0$ for the vacuum plus single-excitation sector. To retain seven excitations per site in that construction requires two eight-dimensional factors, each with a separate ground state.
 
 ### Product, separable and entangled states
 
@@ -50,7 +50,7 @@ $$
 \Gamma_{AB}=\tfrac12|00\rangle\langle00|+\tfrac12|11\rangle\langle11|
 $$
 
-is separable but not the product of its marginals. Thus “no entanglement iff product” is **retracted [✗]**.
+gives probability $1/2$ for the joint outcome $00$, while the product of its marginals gives $1/4$.
 
 ### Complete correlation certificate [T]
 
@@ -102,7 +102,7 @@ The bound does not prohibit tomography using many identically prepared systems, 
 
 ## 4. Correlation measure and entanglement {#gap-запутанность}
 
-The former quantity $\mathcal E_{\mathrm{Gap}}$ is exactly **quantum mutual information**:
+Quantum mutual information measures total correlation.
 
 $$
 I(A:B)=S(\Gamma_A)+S(\Gamma_B)-S(\Gamma_{AB})
@@ -115,21 +115,15 @@ $$
 I(A:B)\le2\min\{S(\Gamma_A),S(\Gamma_B)\},
 $$
 
-by the Araki–Lieb inequality. The old normalisation $\min(S_A,S_B)$ is not a general maximum. Zero marginal entropy also makes ratio-based normalisations singular and needs a declared convention.
+by the Araki–Lieb inequality. A ratio normalized by the right hand side is defined only for positive marginal entropies.
 
-A phase Gap and mutual information are distinct statistics. Real product states and real entangled states can both have zero pairwise phase. The former “mutual understanding” inequalities relating nonzero lower Gap to small $I$, without a stated operator/encoding bridge, are **retracted [✗]**. A genuine relation needs declared observables, an ensemble/noise model and a proof, not a change of terminology.
+On the separable example take $F^A=F^B=|0\rangle\langle0|$. The connected entry is $1/4$. Multiplying $F^A$ by $i$ changes it to $i/4$, moving its phase Gap from zero to one with unchanged mutual information. Comparing phases across experiments requires a common probe convention.
 
 ## 5. Collective transitions {#коллективный-переход}
 
 A collective state of $N$ holons lives on $(\mathbb C^7)^{\otimes N}$. Correlation and collective viability require a joint model and an aggregation map. Passing individual gates does not by itself produce a new subject; see [Collective consciousness](/docs/consciousness/subjects/collective-consciousness).
 
-The former universal formula
-
-$$
-T_c^{\mathrm{coll}}=T_c^{\mathrm{indiv}}\left(1+(N-1)\bar\sigma^2/\mu^2\right)
-$$
-
-is **retracted [✗]** as a theorem about arbitrary interacting holons. It needs a specified statistical Hamiltonian, coupling sign, ensemble, order parameter and approximation. Also $\operatorname{Tr}(K^2)$ is not a nonnegative strength for an arbitrary real array; a positive strength is $\|K\|_F^2=\operatorname{Tr}(K^TK)$. Interaction can stabilise or destabilise an ordered phase depending on the model.
+For a coupling array $K$, the squared strength $\operatorname{Tr}(K^\dagger K)$ is nonnegative and unchanged by $K\mapsto-K$. A term linear in the coupling reverses sign under the same change, so the strength alone cannot rank configurations by energy. Predicting collective transitions requires a Hamiltonian, an ensemble and an order parameter.
 
 ## 6. Empathy as an operational proposal {#эмпатия}
 
@@ -141,17 +135,17 @@ $$
 
 Calling this empathy requires a separate behavioural/phenomenal bridge **[H]/[I]**. Nonzero mutual information does not mean “the systems cannot be separable”. Classical communication and correlated learning can support prediction of another agent without quantum entanglement.
 
-A stronger measurable proposal tests an agent's predictions of a partner's independently observed responses across held-out interventions, compares to a marginal-only baseline, and controls shared inputs. Tolerances, readouts and the resource model are declared. The former universal four-condition necessity theorem for empathy is **retracted [✗]**; its phase and viability conditions may be tested as hypotheses, not assumed to follow from quantum information.
+Test predictions of a partner’s responses on held-out interventions, controlling common inputs. Compare against a predictor using only marginal frequencies at the same resource budget.
 
 ## 7. Holonomy and the arrow of time {#мост-голономия}
 
-A nonmaximally mixed state does not determine a connection or imply nontrivial holonomy. A nontrivial holonomy need not differ from its inverse (an element of order two is a counterexample), and reversible parallel transport alone does not establish an entropy-production arrow. Cubic terms, associators and PT breaking need a specified action and transformation law. The former unconditional four-step phenomenology → holonomy → time arrow → octonions chain is **retracted [✗]** in this formulation. Its proposed bridges are tracked in [Octonionic derivation](/docs/proofs/minimality/theorem-octonionic-derivation) and [Lindblad operators](/docs/core/operators/lindblad-operators#замыкание-моста).
+A loop transport of order two equals its inverse despite being nontrivial. Detecting holonomy alone therefore cannot orient a history. The [octonionic frame](/docs/proofs/minimality/theorem-octonionic-derivation) and the [generator](/docs/core/operators/lindblad-operators#замыкание-моста) need separate specifications.
 
 ## 8. RG flow: an action and scheme are required {#рг-поток}
 
 A beta function belongs to a specified field theory: fields, kinetic term, dimension, renormalisation scheme and dimensionless coupling definitions must be supplied. Seven labels or 21 matrix pairs do not specify one-loop combinatorial coefficients.
 
-The former displayed beta functions and Wilson–Fisher conclusion are **retracted [✗]** as established UHM results. They are internally inconsistent: setting $\lambda_3=0$ in the displayed $\beta_{\lambda_4}=63\lambda_4^2/(4\pi^2)$ leaves only $\lambda_4=0$ as a zero, while the proposed $\lambda_4^*=4\pi^2/63$ gives a nonzero beta function. A Wilson–Fisher calculation in an epsilon expansion would require a dimension term and a declared action. No microscopic/macroscopic time-arrow conclusion follows from these unverified coefficients.
+For example $\beta(g)=63g^2/(4\pi^2)$ has only the zero fixed point. At $g=4\pi^2/63$ it gives $\beta(g)=g$. Obtaining a nonzero fixed point by adding a linear term requires an independent scaling argument.
 
 ## 9. Algebraic decomposition and spacetime {#геометрия-3+1}
 
@@ -163,7 +157,7 @@ $$
 
 its complexification restricts as $7_\mathbb C=1\oplus3\oplus\bar3$. The complex three-space has **six real dimensions**. The metric $d\tau^2-\sum_{a=1}^3|dz_a|^2$ therefore has signature $(1,6)$, not $(1,3)$; a Kähler structure does not halve the real dimension.
 
-A real spatial three-plane and a Lorentzian metric require extra data and covariance conditions. Current physical bridges, including the tangent-spinor hypothesis (P), are stated in [Physics correspondence](/docs/proofs/physics/physics-correspondence). The former unconditional 3+1 derivation from the $SU(3)$ split is **retracted [✗]**.
+A real spatial three-plane and a Lorentzian metric require additional data. See [physical correspondence](/docs/proofs/physics/physics-correspondence).
 
 A torsion-free $G_2$ structure on an actual seven-dimensional manifold is geometric data, not supplied by a finite density matrix. Holonomy contained in $G_2$ needs the appropriate differential conditions; equality to $G_2$ is stronger. Identifying the internal axes with compact extra dimensions is a proposed physical bridge **[Pr]**. The former entrywise metric ansatz $g_{ij}\propto|\gamma_{ij}|^2+\mathrm{Gap}(i,j)^2$ need not even be positive definite: for a state with diagonal $1/7$ and a small purely imaginary $\gamma_{12}$, that ansatz gives an off-diagonal entry near one with diagonal entries $1/49$, yielding a negative principal determinant.
 
@@ -173,7 +167,7 @@ No measured cosmological constant is derived here from O-channel opacity. A quan
 
 Riemann curvature belongs to a metric connection on a manifold. A scalar phase array is not such a connection. A proposed projection to spacetime must specify the base manifold, bundle, connection, metric, pullback/projection maps, tensor symmetries and dimensional factors. Summing internal labels alone is not a covariant tensor construction.
 
-The former curvature equalities and unconditional Einstein-equation derivation from Gap are **retracted [✗]** in this form. Zero scalar curvature does not imply a flat Riemann tensor. A spectral-action or variational derivation needs the declared geometric/spectral data and its approximations. See [Einstein equations](/docs/physics/gravity/einstein-equations) and [Physical correspondence](/docs/proofs/physics/physics-correspondence).
+Even scalar curvature can vanish on a curved product of two surfaces of opposite constant curvatures. The scalar contributions cancel while the sectional curvatures on the factors persist. [Einstein equations](/docs/physics/gravity/einstein-equations) · [Physical correspondence](/docs/proofs/physics/physics-correspondence).
 
 ## 11. Topology and an actual energy barrier {#топологическая-защита-вакуума}
 

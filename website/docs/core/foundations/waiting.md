@@ -118,6 +118,8 @@ $$
 
 [T] In exact rational arithmetic every charge is positive. Give each wait one unit of time and waiting can last forever. Give each wait duration $p_i$ and infinitely many waits fit below time one. This second history says nothing about what happens at the limit. To bound elapsed waiting time it suffices that proposed durations accumulate without bound and that cumulative payment covers elapsed time in the chosen units. The reserve then bounds the elapsed waits before the event.
 
+Adding a silent self-loop at a waiting state need not add any reachable endpoint. It can nevertheless destroy every finite deadline and allow an infinite silent run. To infer actual execution, specify whether that run is admissible and which record rules it out.
+
 ## The physical boundary {#boundary}
 
 [P] The inference from availability to inevitability concerns every complete history of a specified source. The existence of these mathematical histories cannot supply the physical occurrence of an opportunity. A claim about the first event in the universe must independently account for the preparation, the availability of a next opportunity, the treatment of pauses and what counts as a record. A timer already ticking in silence is an instance of motion.

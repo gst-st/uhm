@@ -107,6 +107,8 @@ For elementary commands this rule runs both as diagonal self-application in Acti
 
 How does a third site gain control over the exchange? The [first control bit criterion](./first-bit#condition) derives its role from restrictions on which marks can coexist.
 
+For a numerical readout $f$, the contrast $f_{11}-f_{10}-f_{01}+f_{00}$ vanishes for any sum of separate contributions. Its sign depends on the readout scale. The appearance of a previously inaccessible outcome survives any one-to-one relabelling.
+
 ## How to test the distinction {#checks}
 
 [P] Choose the probes, command, sites to read and goal before testing the pair. Prepare four independent copies. Verify that the four inputs form the rectangle, check both orders of the probes and keep the command fixed. Predict the fourth output from the first three at every site. A discrepancy rules out the stated class of fixed programs on these observed states. Hidden memory, an incomplete readout or a changing protocol can produce it too. Agreement on one rectangle cannot establish the universal law.

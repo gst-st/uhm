@@ -17,40 +17,15 @@ In a fixed native frame, $P=\mathrm{Tr}\Gamma^2$, $Q=\sum_i\gamma_{ii}^2$, $\Phi
 Neither Gap, purity, self-model score nor capability labels diagnose a disorder, determine its severity, or prescribe an intervention. The programme below requires independent clinical labels, a validated observation model, uncertainty estimates and held-out outcomes. It withdraws the previous diagnostic equivalences, universal three-opaque-channel rule and score-derived therapeutic times or targets.
 :::
 
-### Chapter roadmap
+## 1. What is being predicted? {#история}
 
-Historical frameworks; candidate feature mappings; statistical identifiability; joint phenomena; intervention study design; conditional dynamics and coding theory.
+A classification by course, as in Kraepelin's historical programme, asks how an observation changes over time. A DSM category and a score on a task suggested by a research domain such as reward learning or attention answer other questions. For a prospective study, select one target and specify its time of assessment. Inferring a future course requires a later observation. Reconstructing the category used to train an encoder can succeed even if the encoder predicts no future change.
 
-## 1. Historical perspective {#история}
-
-### 1.1 Emil Kraepelin (1883): classification by course
-
-Kraepelin — the father of nosological psychiatry. His key idea: mental diseases should be classified by *course* (outcome), rather than by *symptoms* (current picture). He distinguished two main forms:
-- **Dementia praecox** (schizophrenia) — progressive deterioration
-- **Manic-depressive psychosis** (bipolar disorder) — cyclical course
-
-The proposed relation between longitudinal clinical course and matrix dynamics is a hypothesis [H]; neither monotone channel loss nor a Hopf model follows from the classification.
-
-### 1.2 DSM: categorical approach (1952–2013)
-
-The Diagnostic and Statistical Manual (DSM) — a categorical classification: each disorder is defined by a list of symptoms and inclusion/exclusion criteria. DSM has gone through 5 editions (I–5), gradually moving from psychodynamic concepts toward a descriptive approach.
-
-**Problem with DSM:** categoricality. A patient 'has' or 'does not have' a disorder; the boundaries between categories are arbitrary; comorbidity (overlapping diagnoses) is the rule, not the exception. More than 50% of patients with depression have a comorbid anxiety disorder.
-
-### 1.3 RDoC: dimensional approach (2010–present)
-
-Research Domain Criteria (RDoC) — an initiative of the NIMH (National Institute of Mental Health, USA), proposing a *dimensional* approach: mental disorders are described not by categories but by *dimensions* (domains):
-- Negative valence (fear, anxiety)
-- Positive valence (reward, motivation)
-- Cognitive systems (attention, memory)
-- Social processes
-- Arousal/regulatory systems
-
-### 1.4 From RDoC to UHM
+### From research domains to matrix observations
 
 A dimensional observation model can compare clinical descriptions with estimated features of $\Gamma$ **[H]**. RDoC domains do not canonically equal matrix axes or pairwise phases; DSM labels do not supply a matrix reconstruction. Course is modeled by longitudinal data, not by an assumed universal bifurcation. The useful research question is whether a fixed encoder and its uncertainty-aware features add predictive value beyond independently measured baselines on held-out data.
 
-## 2. Pathological Gap-patterns {#паттерны}
+## 2. Candidate associations with phase patterns {#паттерны}
 
 The following are proposed feature associations **[H]**, not definitions of the named conditions. They can overlap, fail to replicate or depend on the encoder. Each needs an independent target and a comparison model. The entries of a density matrix must jointly satisfy positivity; an arbitrary list of Gap values is not a certified state.
 
@@ -58,7 +33,7 @@ The following are proposed feature associations **[H]**, not definitions of the 
 
 **Candidate [H].** Test whether independently assessed difficulty identifying or verbalising emotions covaries with selected features such as $G_{AE}$ or $G_{LE}$. High phase Gap does not mathematically imply inability to notice, name or experience an emotion, and does not establish a two-channel clinical definition. Include amplitudes, task responses and uncertainty rather than assigning an illustrative patient a fabricated full profile. See [Gap-diagnostics](/docs/applied/coherence-cybernetics/engineering-insights#карта-прозрачности).
 
-### 2.2 Split neurosis (dissociation) {#невроз}
+### 2.2 Dissociation {#невроз}
 
 **Candidate [H].** A proposed dissociation model compares independently assessed discontinuities of access or report with features of a declared experiential extension. In minimal $\mathbb C^7$, the basis axis $E$ is one-dimensional: writing $E=E_1\oplus E_2$ does not create two nonzero subspaces. A richer $\mathcal H_E$, its normalized state and its readout must be supplied first. Contrasting $G_{SE}$ and $G_{DE}$ can be a proxy hypothesis; it is not equivalent to internal decomposition or a diagnosis.
 
@@ -97,11 +72,11 @@ The table supplies research questions, not a classifier. Capability levels are r
 
 Clinical categories must be assigned independently of the candidate Gap features. A correspondence to DSM terminology is a proposed crosswalk **[H]**, not an equivalence, causal account or diagnostic conversion table. One label may include diverse feature profiles, and one profile may occur under several labels. The former numerical mappings and “bipolar disorder = Hopf oscillations of $P$” are not validated consequences of UHM. Evaluation should compare a preregistered feature model with clinical and task baselines on an independent cohort.
 
-## 5. Diagnostic protocol {#протокол}
+## 5. Testing a proposed association {#протокол}
 
 This is a research protocol **[Pr]**, not a diagnostic procedure validated for patients. The linked [measurement programme](/docs/applied/coherence-cybernetics/measurement-protocol) must supply an identifiable observation model.
 
-### 5.1 Steps of pathological diagnosis
+### 5.1 Study design
 
 1. Specify independently assessed labels and task outcomes before fitting the encoder.
 2. Declare the frame, observation law, identifiable features and reconstruction uncertainty; test full matrix positivity.
@@ -109,11 +84,11 @@ This is a research protocol **[Pr]**, not a diagnostic procedure validated for p
 4. Evaluate calibration and error rates on held-out participants or tasks, including controls and competing models.
 5. Assess longitudinal dynamics from repeated observations. Report unmeasured capability or clinical variables as unknown.
 
-### 5.2 Differential diagnosis
+### 5.2 Which labels can the observations distinguish?
 
 **Corrected identifiability statement [T].** For an observation map $s:Z\to S$, a target label $\ell:Z\to C$ can be recovered exactly from $s$ if and only if $\ell$ is constant on each fibre of $s$. Proof: if $\ell=h\circ s$, equal observations give equal labels; conversely define $h(s(z))=\ell(z)$, which is well-defined precisely under fibre constancy.
 
-The former criterion “diagnoses differ iff some Gap differs by $\delta$” assumed this identifiability without proving it. **Counterexample.** The family $\Gamma(t)=(1-t)I_7/7+tuu^\dagger$, $u=(1,\ldots,1)/\sqrt7$, has all 21 phase Gaps zero for every $t>0$, while $P=(1+6t^2)/7$ and $\Phi=6t^2$ vary. A target depending on these features is not identifiable from Gap alone. This is a statement about statistics, not a clinical classification of these matrices.
+Consider $\Gamma(t)=(1-t)I_7/7+tuu^\dagger$, $u=(1,\ldots,1)/\sqrt7$, $0<t\le1$. All 21 phase Gaps vanish while $P=(1+6t^2)/7$ and $\Phi=6t^2$ vary. A target that changes along this family cannot be recovered from the phase profile. This example assigns no clinical label to a matrix.
 
 With noisy observations, distinguishability concerns distributions $\mathbb P_A$ and $\mathbb P_B$, not a coordinate cutoff. For equal prior probabilities, the optimal single-observation binary error is $(1-\mathrm{TV}(\mathbb P_A,\mathbb P_B))/2$ **[T]**, where total variation uses the actual observation laws. Identical laws yield error $1/2$ regardless of assumed latent Gap differences. No universal $\delta=0.3$ ensures reliable differential diagnosis. See [Watrous, *The Theory of Quantum Information*, state discrimination](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf) and [reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 
@@ -163,7 +138,7 @@ A temporal change of a feature or a clinical label need not be a bifurcation. Bi
 
 **Conditional models [C/H].** A saddle-node requires a zero eigenvalue and appropriate quadratic and parameter transversality conditions. A Hopf model requires a conjugate eigenvalue pair crossing the imaginary axis, with the remaining spectrum and nonlinear coefficient satisfying the relevant hypotheses. A pitchfork additionally requires the stated symmetry and degeneracy structure. Their clinical identification is an extra hypothesis; normal-form names do not determine a diagnosis or timescale. See [Ghrist, bifurcation theory](https://www2.math.upenn.edu/~ghrist/preprints/ADS-DRAFT.pdf).
 
-**Counterexample to “oscillatory purity proves Hopf”.** A fixed qubit Hamiltonian and a pure initial state can give oscillating populations while purity stays $1$. Alternatively prescribing $P(\tau)=P_0+A\sin\omega\tau$ supplies a readout curve without any parameterized flow, stability loss or Hopf crossing. For this curve $\dot P=A\omega\cos\omega\tau$ is zero at its maxima and minima; the former table had these derivatives reversed. A fitted periodic signal therefore needs a separately validated dynamical explanation.
+**Periodic purity without a Hopf bifurcation.** In a fixed basis use a time-dependent replacement channel with diagonal target $(p(t),1-p(t),0,\ldots,0)$, where $p(t)=1/2+a\sin\omega t$ and $0<a<1/2$. Every input gives $P(t)=1/2+2a^2\sin^2\omega t$. The oscillation comes entirely from the imposed drive. To infer loss of stability, measure the response to small perturbations while controlling that drive.
 
 ### 8.2 Exit from pathology
 
@@ -171,7 +146,7 @@ Recovery of an independently measured outcome can be studied longitudinally **[P
 
 #### Operational noise threshold [D/H] {#определение-epsilon-noise}
 
-The former “first principles” derivation is withdrawn. In a declared estimator model $\widehat\gamma_{ij}=\gamma_{ij}+\eta_{ij}$ with $\mathbb E\eta_{ij}=0$ and $\mathbb E|\eta_{ij}|^2=\sigma_{ij}^2$, one may define $\mathrm{SNR}_{ij}=|\gamma_{ij}|^2/\sigma_{ij}^2$ **[D]**. A detection threshold must then be calibrated to the noise law, sample size, chosen error criterion and readout.
+Suppose $\widehat\gamma_{ij}=\gamma_{ij}+\eta_{ij}$ with $\mathbb E\eta_{ij}=0$ and $\mathbb E|\eta_{ij}|^2=\sigma_{ij}^2>0$. Define $\mathrm{SNR}_{ij}=|\gamma_{ij}|^2/\sigma_{ij}^2$ **[D]**. Under the null $\gamma_{ij}=0$, Markov's inequality applied to $|\eta_{ij}|^2$ bounds the probability of $|\widehat\gamma_{ij}|\ge a$ by $\sigma_{ij}^2/a^2$ for $a>0$. Summing the bounds over a panel controls false detections without assuming independence. The bound can be loose and requires a justified variance for each estimate.
 
 **Counterexample.** Entries $r e^{i\theta}$ and $r'e^{i\theta}$ have the same phase Gap but different SNR at fixed noise variance. Thus $G<\varepsilon_{\mathrm{noise}}$ does not imply SNR $<1$, and SNR $=1$ does not universally mean $50\%$ error. Neither a sector-vacuum scale nor a binary-code bound supplies a universal clinical detectability threshold.
 
@@ -179,7 +154,7 @@ The former “first principles” derivation is withdrawn. In a declared estimat
 
 **Correct coding statement [T].** For a binary code of length $n$ correcting $t$ errors, disjoint Hamming balls give $M\sum_{j=0}^{t}\binom nj\le2^n$. The binary Hamming $(7,4,3)$ code has $M=16$, $t=1$ and saturates $16(1+7)=128$. Its three parity coordinates are not three nonzero pairwise phase Gaps. Applying it requires an encoder into binary words, a noise channel and a decoder; none is supplied by the density matrix definition. See [Hamming (1950)](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x).
 
-**Explicit counterexample to the previous T-90 [✗] application.** For the family in §5.2 at $t=0.45$,
+**Counterexample to the T-90 inference [✗].** At $t=0.45$ the family in §5.2 gives, to the indicated precision,
 
 $$
 P=0.3164285714,\quad R=0.4514672686,\quad\Phi=1.215,
@@ -193,7 +168,7 @@ $$
 D^{7D}=1+6\mathrm{Coh}_E\approx2.327314.
 $$
 
-The complete proxy gate $\mathrm{Cap}_2$ is satisfied although no pair is opaque. Hence neither the canonical gate nor Hamming's coding theorem forces three nonzero phase Gaps. This certifies a mathematical counterexample, not a physical or clinical conscious state. The universal pathology/coding identification is **withdrawn [✗]**; a specified code implementation could be studied conditionally **[H/Pr]**.
+The complete proxy gate $\mathrm{Cap}_2$ holds with zero opaque pairs. A testable coding hypothesis **[H/Pr]** would have to identify the message, perturbation, decoder and independently scored recovery event. These numbers give no clinical classification.
 
 ## 9. Pathology space: visualisation {#пространство-патологий}
 
@@ -221,4 +196,4 @@ The [Gap phase diagram](/docs/core/dynamics/gap-phase-diagram) is a conditional 
 - **Altered states:** [ASC](/docs/consciousness/states/altered-states) — typed matrix statistics and independent outcome protocols for ASC
 - **Viability:** [Viability measure](/docs/core/dynamics/viability) — purity cut $P_{\text{crit}} = 2/7$
 - **Measurement protocol:** [Measurement of Γ](/docs/applied/coherence-cybernetics/measurement-protocol) — prospective measurement programme
-- **CC Theorems:** [Coherence Cybernetics](/docs/applied/coherence-cybernetics/theorems) — withdrawn T-90 [✗] clinical bridge; conditional coding and research designs
+- [Coherence Cybernetics](/docs/applied/coherence-cybernetics/theorems) and the scope of T-90 [✗]

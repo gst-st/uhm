@@ -34,7 +34,7 @@ The intended engineering design is described in [architecture](/docs/applied/con
 - **Minimisation:** collect only evidence needed for a declared purpose; diagnostics have their own privacy review.
 - **Aggregation:** any differential-privacy claim must specify the neighbouring-dataset relation, mechanism, parameters and cumulative privacy budget. It is not an unconditional guarantee that re-identification is impossible.
 
-These are implementation and audit obligations, not properties proved merely by writing them in the architecture.
+**Withdrawal test.** Suppose two sessions have identical displayed estimates. In one the person withdrew research consent after an export was queued. A policy using only the current estimate must make the same decision in both sessions. To honour withdrawal, store the purpose and current version of consent separately, check them again on dispatch and reject stale permissions. Test a queued export, a retry after restart and a restored backup. Record outstanding copies already transferred and the limits of recall. These are proposed audit tests. The [distinction between a signal and a future response](/docs/core/foundations/continuation-goal#signal) explains why changing an icon alone cannot pass them.
 
 ## §4. Clinical scope {#регуляторика}
 

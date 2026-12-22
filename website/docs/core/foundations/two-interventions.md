@@ -108,6 +108,8 @@ Only the 22-change row hides ambiguity. Its single partition represents eight ke
 
 The program [intervention_experiment.py](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/intervention_experiment.py) also searches all 11,440 seven-element subsets of the four-bit alphabet using the equality test to find permitted permutations. In 240 panels all seven settings exist. Holding out five settings for each calibration pair gives $240\cdot21\cdot30=151200$ exact comparisons. These synthetic checks share data across splits. They are separate from the Lean proof of the gap and from measurements.
 
+If the new question is chosen after seeing the answers, its success on those same answers measures separation of the sample. Freeze the question and its predicted transition before preparing the next source to test whether the separation transfers.
+
 ## Testing a new question {#experiment}
 
 Choose coordinates on the resulting eight addresses. For an extra binary question $p$ on the same seven nonzero addresses compute

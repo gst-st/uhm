@@ -105,6 +105,8 @@ The last mark cannot be extracted. At full occupancy all contacts are blocked. I
 
 Below full occupancy there is a gain exactly when both rows are nonempty or one row is full. The largest increase is five. Each withdrawal reduces the original count by the exact amount delivered. If the contacts are available from the start, the joint reserve already includes this possibility. Coupling explains the **availability of work**. The original marks still need a source.
 
+Repeat the work measurement with the link disabled and with the same initial joint state. The difference measures the effect of opening that channel under the permitted controls. Include the cost of switching and restoring it before claiming a repeatable gain.
+
 ## A falsification test {#test}
 
 [P] Fix the wiring in advance. Label sites in order using lower case in the first row and capitals in the second. Cross-contacts operate on `aceA`, `aceC`, `abBD`, `ABbd`. Test all 1,024 configurations with empty outlets. Count only marks retained by the receiver at each tick. A returned pulse pays zero. Exceeding the bound, a change of total charge, or failure of the specified plan to deliver its predicted amount falsifies the device's correspondence with the table. Preparation, reading, actuation and empty receiver cells require separate calibration in joules.

@@ -137,6 +137,8 @@ With symmetric initial memory and reflection-equivariant command selection and w
 
 For one initial mark the exact criterion is that the mark be 1 or 3. Four shifts by that mark restore the state. The position of the flash among the four readings taken before the shifts determines the start. This positive construction starts with an empty transcript. A related question about the asymmetry available in observations arises in [leader election on anonymous networks](https://doi.org/10.1109/71.481599).
 
+A route found with one background setting can borrow a neighbouring cell as a temporary control. Repeat the route with that cell changed, and read every affected cell at the end. A route that works only from one prepared background consumes that preparation as a resource.
+
 ## Scope {#boundary}
 
 [T] Link discovery, calibration and operation are realized by the evaluation operation of Actica in a model satisfying all thirteen conditions and injectivity of representation. An auxiliary numeric coordinate is never read. The inert label remains inactive.

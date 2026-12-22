@@ -4,8 +4,7 @@ description: Which state space follows from physical preparations, wiring and ob
 ---
 
 ## Before choosing a state space {#process}
-
-We first specify the available experiments and ask which states they distinguish. The [formal proof in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OperationalProcess.lean) defines how to compare processes. Adopting **(QG)** — $\mathcal H=\mathbb C^7$, density matrices $\mathcal D(\mathbb C^7)$, the Born rule, and linear CPTP channels — is an explicit modelling postulate [P]/[D], and the topological sheaf $\infty$-topos $\operatorname{Sh}_\infty(\operatorname{Open}_B(D_7), J_{\mathrm{open}}) \simeq \operatorname{Sh}_\infty(B^{48})$ is a locally contractible envelope blind to $\mathbb C$, convexity, and metric rather than a load-bearing dynamical primitive.
+First specify the experiments and ask which states they distinguish. The [Lean proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OperationalProcess.lean) defines how to compare processes. The quantum model QG and the choice of seven labelled axes A3 are [separate assumptions](../../reference/premises).
 
 Specify which preparations and devices can be built, their input and output ports, how they may be connected in sequence or side by side, and what record an experiment with all ports connected yields. A record can be an entire distribution of instrument histories. A single use of an unknown device occupies one hole in a circuit. Later devices may themselves implement adaptive policies if the laboratory supplies them. Extra copies of a preparation, joint effects and interventions with feedback each require an available device.
 
@@ -18,6 +17,42 @@ Two processes with the same ports are equivalent if replacing one by the other g
 The premises supply the ports and the permitted wiring. Identities, associativity, interchange or causal independence in a physical realization must hold for its records. A law on representatives passes to the quotient; writing a pair of port labels does not establish the law. The quotient also retains joint preparations when the laboratory supplies them. Independent local preparations alone need not exhaust the joint state space.
 
 For a joint preparation, the remote record is invariant under two local choices when both choices agree after discarding the local output and independent wiring obeys interchange. The proof allows correlations in the joint preparation and an arbitrary remaining test. Selecting the successful local outcomes changes the discard. A limit of physical networks requires its own control of signal propagation.
+
+## What a record lets us decide {#decision-margin}
+
+A sensor reports a hidden bit. One of its readings may be false. After one reading both bits remain possible. The next two readings will suffice if the first one is kept. If we keep only the set of possible bits, two more readings can leave us unable to decide. The distinction that matters is **which possibility has already spent its error allowance**.
+
+### A common cost for the whole experiment {#residual}
+
+[P] Fix a finite nonempty menu of terminal actions, a finite menu of probes $Q$, an initial list $H$ of possible pairs $(x,k)$ of hidden state and cost already incurred, and a depth $n$. An action can be acceptable in several states, and several actions can be acceptable in one state. Put any past information that affects the future or the verdict into $x$. At probe $q$ the report $b$ is binary. A given row specifies the successor $T_{qb}x$ and a nonnegative integer cost $c_{qb}(x)$. After the report use
+
+$$
+H_{qb}=[(T_{qb}x,k+c_{qb}(x)):(x,k)\in H].
+$$
+
+For ordinary substitutions, the correct reading costs zero and the other costs one. A probe can also disturb the source. These costs describe allowed deviations, not probabilities. Each physically continuing trial needs at least one feasible report at every reachable step. Encode a possible refusal explicitly. An empty branch carries no evidence that the probe can actually be run.
+
+[T] Choose a reporting ceiling $C$. For terminal action $a$ write $L(a,H)$ for the minimum of $C$ and all $k$ in $H$ for which $a$ fails at $x$. Define
+
+$$
+V_0(H)=\max_a L(a,H),\qquad
+V_{n+1}(H)=\max\left(\{V_0(H)\}\cup
+\{\min_{b\in\{0,1\}} V_n(H_{qb}):q\in Q\}\right).
+$$
+
+A policy that stops within $n$ probes can guarantee an acceptable answer on every path costing at most $e<C$ **exactly when** $V_n(H)>e$. A value at the ceiling certifies all budgets below it. It does not locate the first failure above that range.
+
+**Proof.** At a leaf a cheaper failure is exactly a listed counterexample. At a probe, a failing path uses one of the two reports. The cheaper branch fixes the margin. The two continuation plans may differ because the report is available before the next choice. Selecting the best continuation on each branch therefore achieves that minimum. Comparing these probes with stopping now exhausts the permitted first decisions. Induction gives an executable maximizing tree. In the reverse direction a score at most $e$ gives a failing start and path for every such tree, possibly a different path for each tree.
+
+### What memory can discard {#compression}
+
+[T] If two histories reach the same sufficient state, keep the cheaper one. Every future branch adds the same costs to both and ends in the same verdict. Each deletion preserves the score of **every** policy, even before optimization. This argument fails if the goal refers to an initial condition that has been erased from the state.
+
+For the bit experiment take $C=2$. After reading one the alternatives are $(0,1),(1,0)$. Two further readings permit a majority decision. Replacing both costs by zero restores the original ambiguity. The suffix $01$ can then be explained by either bit. At the start $V_2=1$ and $V_3=2$. A separate error allowance at each branch would change the experiment.
+
+The result also applies when the goal is coarser than identification. Three possible states may respectively allow only $\{a,b\},\{b,c\},\{c,a\}$. Every pair shares a reply, yet no action works across the record. A pairwise discrimination test alone misses this obstruction.
+
+[Constructive optimizer and proof in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/DecisionMargin.lean) · [Finite controls in Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/DecisionMargin.vr) · [Experiment](../../reference/falsifiability#shared-budget)
 
 ## A model that tests the strength of the premises {#alternative}
 

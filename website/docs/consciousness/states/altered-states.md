@@ -21,17 +21,9 @@ The chosen gate $\mathrm{Cap}_2$ requires $P>2/7$, $R\ge1/3$, $\Phi\ge1$ and $D_
 $D^{\mathrm{ext}}=\exp S_{vN}(\rho_E)$ needs a normalized state on a declared experiential space. A tensor factor permits a partial trace. A direct-sum E-sector instead uses its positive-weight compressed block divided by its trace. The 7D basis axis E is one-dimensional and cannot supply a multidimensional entropy by taking a partial trace over the other axes. The hierarchy's $D^{7D}=1+6\mathrm{Coh}_E$ is a separate stipulated proxy, not an approximation theorem for the extension spectrum. A 7D marginal does not uniquely determine an extension: $\Gamma\otimes\rho_E$ has the same marginal $\Gamma$ for every $\rho_E$, with different experiential entropies. See [7D/42D typing](/docs/core/structure/dimension-e#rho-e-7d-42d).
 :::
 
-### Chapter roadmap
+## 1. Comparing configurations {#история}
 
-Historical context; declared trajectories and observation models; research hypotheses for sleep and meditation; intervention outcomes; anaesthesia, hypnosis and dreaming; conditional transition dynamics.
-
-## 1. Historical Perspective {#история}
-
-### 1.1 Charles Tart and the cartography of states
-
-In 1969, American psychologist Charles Tart published *"Altered States of Consciousness"*, proposing the first systematic classification of altered states of consciousness (ASC). Tart viewed consciousness as a **system** possessing stable configurations — "discrete states of consciousness" (DSC). Each DSC is characterised by a set of "subsystems": input (perception), processing (thinking), output (behaviour), energy (attention), etc. Transition between DSCs is a destabilisation of one configuration and a transition to another.
-
-**Tart's key idea:** Normal wakefulness is merely *one* of the possible configurations, not privileged from the standpoint of "truth". Sleep, meditation, the psychedelic state — these are equally legitimate configurations with their own regularities.
+Charles Tart's *Altered States of Consciousness* motivates comparing configurations of perception, attention and behaviour. A baseline in such a comparison identifies the reference condition. Choosing ordinary wakefulness as the baseline gives no general criterion for deciding which reports are true.
 
 ### 1.2 From Tart to UHM
 
@@ -59,17 +51,17 @@ A $(P,R_M)$ plot is a projection, not a complete classification. For a fixed $M$
 
 Sleep labels and reports must be obtained independently of the matrix score **[Pr]**. The following are candidate feature associations; they do not assign a universal capability level or infer absent experience from absent report.
 
-### 3.1 NREM sleep (deep dreamless sleep) {#nrem}
+### 3.1 Reports after NREM sleep {#nrem}
 
-**Candidate [H].** Compare independently identified NREM periods with self-model prediction accuracy, differentiation in a declared experiential model and task/report accessibility. The former assignments $R_M<1/3\Rightarrow\mathrm{L1}$ and “integration necessarily preserved above $\Phi=1$” are not derived. A measured $D<2$ would fail that chosen clause of $\mathrm{Cap}_2$, without proving the presence or absence of physical experience.
+**[H]** Compare independently identified NREM intervals with subsequent reports, self-model predictions and a stated differentiation measure. A useful distinction is whether the participant gives an account, reports having forgotten the details, reports no experience or gives no response. Pooling these outcomes as zero content would build the conclusion into the labels.
 
 Vanishing $\gamma_{AE}$ does not imply $G_{AE}=1$: its phase is undefined at zero. Failure to remember or report content cannot distinguish absent content from failed encoding or access without additional tests. No universal purity value for NREM is asserted.
 
-### 3.2 REM sleep (dreaming) {#rem}
+### 3.2 REM intervals and dream reports {#rem}
 
 **Candidate [H].** Relate independently identified REM periods and dream reports to features of a fixed encoding. Neither a sum of selected coherence moduli nor a low phase Gap is a sufficient condition for dreaming. Oriented phases and amplitudes may be investigated as predictors, but phase alone does not determine dream content. The relation between neural observations and entries named $(S,E)$ or $(D,E)$ requires an explicit observation model; matrix labels do not derive it.
 
-A lucid or non-lucid report and a formal L-label are different outcomes. Report higher capabilities only after their full task certificates, and leave missing certificates unknown **[Pr]**.
+Even a perfect count of detailed reports cannot identify all stages of recall. In a simplified model with no invented reports, the probability of a detailed account is the product of the probability of an episode and the conditional probability of retaining and reporting it. A rate of one half fits both $(1,1/2)$ and $(1/2,1)$. Varying the report delay can test loss of access if comparable episodes are sampled and the reporting channel is held fixed.
 
 ## 4. Meditation {#медитация}
 
@@ -91,9 +83,7 @@ Complete phase transparency is possible: the positive family in §4.1 has all 21
 
 A report of deep absorption does not certify L3 or L4 **[H/I]**. Self-model agreement and access to nontrivial higher-order predictions are distinct.
 
-**Counterexample to the former fixed-point proof [T].** For $M=\mathrm{Id}$, every state is a fixed point and $R_M=1$. At $\Gamma=I_7/7$, $P=1/7$ and $\Phi=0$, so $\mathrm{Cap}_2$ fails. Thus perfect self-agreement does not establish even the chosen base capability, much less a compatible metamodel tower or complete self-knowledge. The identity is a valid frozen CPTP map, so imposing CPTP does not fix the implication.
-
-**Feasibility check [T].** Since $Q\ge1/7$, $\Phi\le7P-1$. Within $\mathrm{Cap}_2$, $P\le3/7$ gives $\Phi\le2$. The old sample $P=0.40$, $\Phi=3.5$ cannot be a density-matrix certificate: its bound is $1.8$. Maximizing $\Phi$ over all states yields $6$ at a uniform pure state, whose $R=1/7$ fails the access cut. Consequently “maximal integration” cannot replace the gate or the higher-order tests.
+**[T]** The identity channel has $R_M=1$ at every input, including $\Gamma=I_7/7$ where $\mathrm{Cap}_2$ fails. The largest possible integration score also fails to certify L2. A pure state with uniform diagonal has $\Phi=6$ and $R=1/7$. Within the gate $P\le3/7$ forces $\Phi\le7P-1\le2$. The [phase-profile example](../hierarchy/gap-characterization#сравнение-gap-профилей) attains two with the native differentiation proxy.
 
 A study of absorption can test independent reports, tasks and metamodel predictions, including perturbations and held-out targets **[Pr]**. A stable state requires stability of a specified flow; a fixed point of $M$ alone supplies neither attraction nor a retention time.
 
@@ -117,7 +107,7 @@ Changes in $D$, $R_M$, $P$ or phase features can be studied under a fixed encode
 
 ### 5.2 Therapeutic window
 
-The former theorem of maximal therapeutic efficacy at $1/6<R_M<1/3$ is **withdrawn [✗]**. Neither bound follows from the definition of $R_M$, and purity alone does not certify the full gate or clinical safety.
+The score interval $1/6<R_M<1/3$ cannot identify maximal benefit [✗]. The score measures a discrepancy between two matrices. Its definition contains no outcome variable.
 
 **Counterexample to the score implication.** For a pure $\Gamma=|0\rangle\langle0|$, choose the valid replacement-channel output $M\Gamma=(1-a)|0\rangle\langle0|+a|1\rangle\langle1|$. Then $R_M=1-2a^2$; $a=\sqrt{0.4}$ gives $R_M=0.2$ inside the proposed window, while $P=1$ gives canonical $R=1/7$ outside $\mathrm{Cap}_2$. The window thus certifies neither base capability nor a clinical outcome. An independent outcome variable can differ while the same $(\Gamma,M)$ and score are retained; no outcome function is supplied by the score definition.
 
@@ -171,7 +161,7 @@ These labels can motivate distinct protocols; they do not supply a unique Γ-pro
 | Hypnosis | Independently measured response/task outcomes | Not determined by phase Gap |
 | Lucid dreaming | Verified report and task-specific access | Not determined by $R_M\ge1/3$ |
 
-The former universal numerical profiles and L-assignments are withdrawn. Missing gate clauses or certificates remain unknown rather than imputed from the condition name.
+A blank certificate means the corresponding test has yet to be made. A failed test requires an actual observation.
 
 ## 9. Geometry of Transitions {#геометрия}
 
@@ -181,7 +171,7 @@ A trajectory may cross a feature threshold without any change in the stability o
 
 **Conditional saddle-node result [C].** For a declared one-dimensional smooth flow $\dot x=f(x,\mu)$, a saddle-node at $(x_0,\mu_0)$ requires $f=0$, $f_x=0$, $f_{xx}\ne0$ and $f_\mu\ne0$, with the usual local hypotheses. In higher dimensions a simple zero eigenvalue and the corresponding center-manifold nondegeneracy/transversality conditions are needed. A scalar readout $R_M=1/3$ supplies none of these derivatives. See [Ghrist, bifurcation theory](https://www2.math.upenn.edu/~ghrist/preprints/ADS-DRAFT.pdf).
 
-**Counterexample to the former threshold proof [T].** The family $\dot x=-x+\mu$ has a unique globally stable equilibrium $x^*=\mu$ and eigenvalue $-1$ for every $\mu$. Its readout crosses $1/3$ at $\mu=1/3$ without a saddle-node. Likewise a fixed point $M\Gamma=\Gamma$ is not proof of a transition, attractor or cognitive level.
+**[T]** For $\dot x=-x+\mu$, the unique attracting equilibrium $x^*=\mu$ crosses the readout threshold $1/3$ at $\mu=1/3$, with eigenvalue $-1$ throughout. A [seven-dimensional replacement flow](../hierarchy/swallowtail-transitions) even enters and leaves L2 with no change in its vector field.
 
 Falling asleep, entering a practice or changes in report may motivate a fitted model **[H]**. A Hopf, saddle-node or phase-transition interpretation requires the declared dynamics and independently estimated controls. No universal sequence, abruptness or clinical timescale is assigned here.
 
@@ -205,7 +195,7 @@ This diagram describes a research workflow **[Pr]**, not a universal transition 
 2. The purity strip is only part of $\mathrm{Cap}_2$; a self-model score or phase Gap does not replace the remaining gate or higher-order prediction tests.
 3. An identity self-model has perfect agreement even at $I_7/7$, which fails the gate. A fixed point does not certify complete self-knowledge or L4.
 4. Full phase transparency is possible, while zero coherence has undefined phase. Hamming coding supplies no three-opaque-pair requirement.
-5. The proposed therapeutic score window and clinical numerical assignments are withdrawn; benefit, safety and recovery require independent outcome evidence.
+5. Benefit, safety and recovery require independent outcome evidence.
 6. Crossing a scalar threshold is not a bifurcation. Conditional transition claims need a specified flow and verified nondegeneracy/transversality.
 
 The [Unconscious](/docs/consciousness/states/unconscious) continues this distinction between phase, stored content and access; it does not identify every Gap $=1$ with a physically unconscious channel.

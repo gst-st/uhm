@@ -10,7 +10,7 @@ A diagnostic verdict depends on the observation family, thresholds and reconstru
 
 ## Input checks
 
-The record includes the frame, density state, dynamical and control families, preparation, time calibration, experiential extension, and readout. Observations carry a law $p_\rho(y\mid u)$ and a confidence set $K$ of all admissible records. Check matrix Hermiticity, positivity, and trace. Data that do not identify a state on observation-law fibres do not establish a unique verdict.
+Specify the frame, preparation, dynamics, time calibration, available controls, experiential extension and readout. Check Hermiticity, positivity and trace. Use the observation law $p_\rho(y\mid u)$ to construct the set $K$ of compatible records. If $K$ is empty, the data and the model disagree at the chosen tolerance. A failed search alone leaves feasibility open. With several compatible states the [requested verdict may still be unique](./reconstruction-identifiability#fiber-theorem).
 
 ## Four gate margins
 
@@ -18,7 +18,9 @@ $$
 m(\rho)=(P-2/7,\ R-1/3,\ \Phi-1,\ D_{\rm diff}-2).
 $$
 
-The first margin must be strictly positive; the others nonnegative. Certifying Cap2 requires all four inequalities for every record in $K$. If records in $K$ have different verdicts, the outcome is **unresolved**. If every record fails at least one condition, Cap2 is rejected within the model. That does not mean biological death or absence of experience without a separate bridge.
+For nonempty $K$, a record passes when the first margin is positive and the others nonnegative. Report acceptance if all pass, rejection if all fail, and **unresolved** if they disagree. The failed condition can differ from record to record.
+
+[T] For example, suppose calibration restricts $K$ to $I/7$ and a uniform pure superposition, with the seven-dimensional proxy. The mixture fails the purity cut. The pure state fails reflection but passes purity, integration and differentiation, since $\mathrm{Coh}_E=13/49$. Every condition passes somewhere, yet no record passes them together. Combining the best margins independently would fabricate a positive verdict.
 
 Name the proxy $D^{7D}=1+6\mathrm{Coh}_E$ explicitly. It does not replace an experiential entropy readout. $C=\Phi R\ge1/3$ is necessary but insufficient for the two scalar access gates. Phase Gap, purity alone, and maximal stress alone do not determine the complete verdict.
 

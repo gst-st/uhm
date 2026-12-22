@@ -228,35 +228,27 @@ $$
 \kappa(\Gamma) = \kappa_{\text{bootstrap}} + \kappa_0 \cdot \mathrm{Coh}_E(\Gamma), \qquad \kappa_{\text{bootstrap}} = \frac{\omega_0}{7}, \qquad \kappa_0 = \omega_0\,\frac{|\Gamma_{OE}|\,|\Gamma_{OU}|}{\Gamma_{OO}} \quad (\Gamma_{OO} > 0)
 $$
 
-where:
-- $\kappa_{\text{bootstrap}} = \omega_0 / 7 > 0$ is a **chosen baseline rate convention `[D]`** (the former categorical derivation $\kappa_{\text{bootstrap}} = \|\mathrm{unit}(\mathcal{D}_\Omega \dashv \mathcal{R})\|$ and $\kappa_0 = \|\mathrm{Nat}(\mathcal{D}_\Omega, \mathcal{R})\|$ is **withdrawn `[✗]`** per `T-39f [✗]`, `T-39g [✗]`, `T-39h [✗]` and [Holon Requirements](/docs/core/foundations/axiom-septicity#структурный-анзац-kappa0): a categorical adjunction does not define a norm on a hom-set of natural transformations).
-- $\mathrm{Coh}_E(\Gamma) \in [0, 1]$ is the Hilbert–Schmidt share of the $E$ row and column ([definitions](./definitions#e-когерентность)). Note per **`T-38a [✗]`** that the former universal floor $\mathrm{Coh}_E(\Gamma) > 1/7$ on all viable states (universal No-Zombie necessity) is **withdrawn**: stationary externally supported counterexamples exist, and an interiority lower bound holds only under explicitly restricted purity-flux hypotheses.
+The baseline $\omega_0/7$ is a [rate convention](/docs/core/foundations/axiom-septicity#структурный-анзац-kappa0). An adjunction supplies no calibrated norm [✗ for uniqueness, T-39f–h]. At $\Gamma_{OO}=0$, positivity forces both numerator factors to vanish. The quotient has no unique continuous extension. Take $w_O=\epsilon$ and $w_E=w_U=(1-\epsilon)/2$. A diagonal state has $\kappa_0=0$, while a pure state with the same populations gives $\kappa_0=\omega_0(1-\epsilon)/2$. Even for the **same limiting state**, adding an incoherent $O$ population to a fixed coherent pure $E,U$ block gives zero, whereas adding the $O$ amplitude coherently gives the latter limit. The [share](./definitions#e-когерентность) also has no universal viability floor [✗ for a universal floor, T-38a].
 
 ### When can the process start?
 
 At $\Gamma=I/7$ the commutator and any unital dissipator vanish. If a gate makes the replacement rate zero there, or the target equals this state, it is stationary even with a positive baseline coefficient. To infer departure one must check the full field. To infer crossing a boundary one must also follow the trajectory. See [purity flux](./stability).
 
-## E-Accentuation: Audit of the Former Diagonal-Only Claim {#e-акцентуация}
+## Population and coherence of E {#e-акцентуация}
 
-### Why the Former "Theorem 2.2" ($w_E > 1/7$ from L2) Is Invalid
+On a diagonal state, $P=\sum_i w_i^2\le\max_i w_i$ and $\Phi=0$. No distinguished index follows. With coherences the entire purity interval is available at fixed uniform populations. Take $u=(1,\ldots,1)^T/\sqrt7$, $\Gamma(t)=(1-t)I/7+tuu^\dagger$, $0\le t\le1$. Direct substitution gives (T-334 [T])
+$$
+w_i=\frac17,\quad P=\frac{1+6t^2}{7},\quad \Phi=6t^2,\quad
+R=\frac1{1+6t^2},\quad \mathrm{Coh}_E=\frac{1+12t^2}{7(1+6t^2)}.
+$$
+For $1/\sqrt6<t\le1/\sqrt3$ this gives $2/7<P\le3/7$, $R\ge1/3$, $\Phi>1$ and $\mathrm{Coh}_E>3/14$. Thus even the fourth test $D^{7D}=1+6\mathrm{Coh}_E\ge2$ passes with $w_E=1/7$. A test on a separate experience factor requires its own data.
 
-Earlier versions of this chapter stated a "Theorem 2.2 (E-Accentuation from the Definition of L2)" claiming that $w_E := \Gamma_{EE} > 1/7$ is a proved theorem `[T]` deduced from the definition of L2-consciousness ($P \in (2/7, 3/7]$, $R = 1/(7P) \ge 1/3$, $\Phi \ge 1$, $D_{\text{diff}} \ge D_{\min}$, with the scalar product $C = \Phi \times R \ge 1/3$ from **`T-140 [D]`**). That diagonal-only proof is **mathematically broken and withdrawn** for two exact reasons:
-
-:::warning Refutation of the former diagonal-only "Theorem 2.2" (`T-334 [T]`)
-1. **Diagonal states cannot be L2-conscious, and non-diagonal L2 states need NOT have $w_E > 1/7$!**
-   - The former proof evaluated purity via $P = \sum_{i=1}^7 w_i^2$, which holds **only for diagonal states** ($\gamma_{ij} = 0$ for all $i \neq j$). Yet every diagonal state has $\Phi(\Gamma) = 0 < 1$, violating the L2 integration criterion!
-   - Conversely, for **coherent** (non-diagonal) states, **uniform diagonal populations $w_i = 1/7$ for ALL seven axes — including $w_E = 1/7$ — are fully compatible with $P \in (2/7, 3/7]$, $R \ge 1/3$, and $\Phi \ge 1$!** Specifically, consider the collineation-covariant family $\Gamma(t) = (1 - t)\,I/7 + t\,uu^\dagger$ ($u = \frac{1}{\sqrt{7}}(1,\ldots,1)^T$, **`T-334 [T]`**):
-     $$
-     w_i = \Gamma_{ii}(t) = \frac{1}{7} \;\; \forall i, \qquad P(t) = \frac{1 + 6t^2}{7}, \qquad \Phi(t) = 6t^2.
-     $$
-     For any $t \in \left(\frac{1}{\sqrt{6}}, \frac{1}{\sqrt{3}}\right]$, we obtain $P(t) \in (2/7, 3/7]$, $R(t) = 1/(7P(t)) \in [1/3, 1/2)$, and $\Phi(t) \in (1, 2]$ — all with **$w_E = 1/7$ identically**!
-2. **Non-uniformity does not select the $E$-axis.** Even restricted to diagonal states, $\sum_i w_i^2 > 2/7 \implies \max_i w_i > 1/7$ only yields *some* index $i$, never specifically $i = E$, without an additional semantic postulate.
-:::
-
-### What Actually Holds
-
-- **Exact algebraic fact `[T]`:** On a *purely diagonal* density matrix, $P > 2/7$ implies $\max_i w_i > 1/7$ (and $\Phi = 0$). On general coherent density matrices in $\mathcal{D}(\mathbb{C}^7)$, uniform diagonal $w_i = 1/7$ is compatible with every purity $P \in [1/7, 1]$ and with the entire Goldilocks window $P \in (2/7, 3/7], \Phi \ge 1$ (`T-334 [T]`).
-- **Role of $E$-accentuation `[D]/[I]`:** Requiring an excess population $w_E > 1/7$ (or a specific floor on $\mathrm{Coh}_E$) is therefore a **model-specific or interpretive choice `[D]/[I]`**, NOT a theorem derived from $P > 2/7$ or the definition of L2.
+**What can the share certify?** Positivity gives $|\Gamma_{Ej}|^2\le w_Ew_j$. Summing these inequalities yields
+$$
+P\,\mathrm{Coh}_E\le2w_E-w_E^2,\qquad
+w_E\ge1-\sqrt{1-P\,\mathrm{Coh}_E}.
+$$
+The bound is attained on pure states. In particular $P\,\mathrm{Coh}_E>13/49$ certifies $w_E>1/7$. This sufficient condition uses a measured row and cannot be inferred from the purity window alone.
 
 ---
 
@@ -350,7 +342,7 @@ Let us summarize accurately what is a **theorem `[T]`**, what is a **definitiona
 | $R_{\text{th}} = 1/3$ | Selected access cut on $R = 1/(7P)$ | **[D]** | [Reflection measure](/docs/consciousness/foundations/self-observation#мера-рефлексии-r) |
 | $\Phi_{\text{th}} = 1$ | Selected coherent-majority gate | **[D]** (`T-129 [D]`) | [Integration measure](/docs/core/structure/dimension-u#мера-интеграции-φ) |
 | $C = \Phi \times R \ge 1/3$ | Selected scalar product (necessary, not sufficient for $R\ge 1/3 \land \Phi\ge 1$) | **[D]** (`T-140 [D]`) | [Self-observation](/docs/consciousness/foundations/self-observation#мера-сознательности-c) |
-| $w_E > 1/7$ from L2 (former Theorem 2.2) | Counterexample: uniform-diagonal coherent L2 states (`T-334`) | **[✗]** as `[T]` (optional model input `[D]/[I]`) | [E-Accentuation Audit](#e-акцентуация) |
+| $w_E>1/7$ | Additional population cut. Uniform populations can pass all four proxy tests (T-334) | [D]/[I] | [E population](#e-акцентуация) |
 | $\kappa_{\text{bootstrap}} = \omega_0 / 7$, $\kappa = \kappa_b + \kappa_0\mathrm{Coh}_E$ | Constitutive rate convention | **[D]** (adjunction-norm derivation withdrawn: `T-39f–h [✗]`) | [Bootstrap Rate Convention](#bootstrap-парадокс) |
 | Universal $E$-floor / No-Zombie necessity | Stationary externally supported counterexamples exist | **[✗]** (`T-38a [✗]`) | [CC Theorems](./theorems) |
 | $N = 7$ | Frame postulate `A3` `[P]`; conditional diagnosability rigidity `T-224 [T]` | **[P]** / **`T-224 [T]`** (unconditional `T-40f [✗]`, `T-181 [✗]`, `T-190 [✗]` withdrawn) | [Axiom Ω⁷](/docs/core/foundations/axiom-omega) |

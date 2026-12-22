@@ -107,6 +107,8 @@ $$
 
 [T] The bracket is nonnegative because $2\lvert h\rvert\le b+c$. Use the plus sign in the first row and minus in the second. The overlap cancels, the sum of squares is at most four, and $S^2\le8$. When $b+c=0$ all correlations vanish. The proof clears denominators by integer repetitions and erasers. It requires neither faithful replay nor equal marginals. The constant is sharp even with faithful replay. A planar counter listing the ordered pairs of marks on each axis realizes [integer triangles](./bell-limit#controls) with $8-S^2=4/t^2$ and unbounded $t$.
 
+Compare replay on the same input with replay after an intervening probe. Agreement only in the first case is compatible with a cached last answer. The second test needs a reference for the effect of the intervening probe itself.
+
 ## What the tests decide {#checks}
 
 [T] [Three local tests](./source-and-sampling#local) characterize the possibility of switching. The installed switch and the sampling law have separate tests. With limited capacity the [deadline for a defect](./source-and-sampling#capacity) can be set before the experiment.

@@ -7,7 +7,7 @@ description: "Scope of G₂-symmetry in Coherence Cybernetics: exact dissipator 
 # Symmetries and Noether Charges: A Cybernetic Analysis
 
 :::info Scope and Revision
-This chapter analyses the exact symmetry structure of open holon dynamics in Coherence Cybernetics (CC). It distinguishes what is **strictly proved** for the Fano dissipator — the exact diagonal kernel and unitary covariance group $U(1)^7 \rtimes \mathrm{Aut}(r)$ (`T-2`, `T-3`, `T-260`) — from the **withdrawn** claim of 14 universally conserved continuous $G_2$ Noether charges (`T-75 [✗]`, `T-85 [✗]`), clarifies the true freedom of $G_2$-invariant covariances, and defines a pre-registered falsification protocol (`[Pr]`).
+This chapter treats dephasing with **separating rates** $r_{ij}>0$ for every $i\ne j$, unless explicitly stated otherwise. Under T-260 the diagonal kernel gives seven conserved projectors and covariance $U(1)^7\rtimes\mathrm{Aut}(r)$. Equal positive line rates give the maximal permutation symmetry. We study which charges survive a Hamiltonian and what a covariance test can identify.
 :::
 
 In the [previous chapter](./goldstone-modes) we examined how symmetry breaking generates soft modes in effective models. Here we address the dual question: **which symmetries are actually respected by the coherence dynamics, which quantities are conserved, and which putative $G_2$ Noether laws fail to hold universally?**
@@ -83,7 +83,7 @@ Earlier drafts of Coherence Cybernetics assumed that UHM's open-system dynamics 
 
 1. **No universal Keldysh action (`T-75 [✗]`):** The derivation of a universal six-term phase Lagrangian $L_{\mathrm{Gap}}$ from GKSL evolution is **withdrawn** (`T-75 [✗]`). A second-order phase Lagrangian $S[\theta] = \int (\frac{1}{2}\dot\theta^T M \dot\theta - V(\theta))\,dt$ is a **chosen model ansatz**, whereas matrix ODE evolution $\dot{\Gamma} = F(\Gamma)$ directly yields only the first-order phase identity $\dot{\theta}_{ij} = \mathrm{Im}(F_{ij}/\gamma_{ij})$ for $\gamma_{ij}\neq 0$ (see [Gap Lagrangian models](./lagrangian)).
 2. **No universal Berry/topological term (`T-85 [✗]`):** The derivation of a universal topological term $\mathcal{L}_{\mathrm{top}}$ from Hermitian Keldysh traces is **withdrawn** (`T-85 [✗]`). The trace of a product of Hermitian matrices is real; a Berry term requires a separately specified eigenbundle and microscopic derivation.
-3. **The bare dissipator breaks continuous $G_2$ (`T-2 [T]`, `T-3 [T]`, `T-260 [T]`):** In the chosen coordinate frame, uniform Fano dephasing equals $\frac{2}{3}$ of atomic coordinate dephasing (`T-2 [T]`), and the atomic/Fano dissipator is **not** $G_2$-covariant (`T-3 [T]`). Instead, its exact unitary covariance group is the diagonal-preserving group $U(1)^7 \rtimes \mathrm{Aut}(r)$ (`T-260 [T]`), whose intersection with $G_2$ is the **finite** monomial frame group $\Gamma_{\mathrm{oct}}$ (order $1344$), **not** continuous $G_2$.
+3. **Bare dissipator.** Uniform positive Fano dephasing equals $2/3$ of atomic dephasing (T-2), breaking continuous $G_2$ covariance (T-3). Its unitary covariance group intersects $G_2$ in the octonionic frame group $\Gamma_{\rm oct}$ of order 1344. With unequal separating rates only those signed permutations preserving the rate table survive (T-260).
 
 Consequently, the 14 continuous $G_2$ charges are **withdrawn as universal laws of UHM open-system dynamics**. They survive solely as a **conditional reference construction** for a specifically postulated $G_2$-invariant conservative phase action (`[C]`), useful as an idealized symmetry benchmark against which actual symmetry breaking is measured.
 
@@ -247,7 +247,7 @@ Under uniform Fano dephasing with rate $\gamma$, every off-diagonal element deca
 While continuous $G_2$ is **broken** by the Fano dissipator (`T-2 [T]`, `T-3 [T]`), the bare dissipator $\mathcal{D}_{\mathrm{Fano}}$ (at $H = 0$, $\kappa = 0$) does possess an **exact** symmetry and conservation structure (`T-260 [T]`):
 
 :::tip Theorem (`T-260`) — Exact Kernel and Covariance of the Bare Dissipator `[T]`
-1. **Exact 7-dimensional diagonal kernel:** For every choice of nonnegative line rates $\gamma_p \ge 0$ (with at least one line incident to each pair), the kernel of the bare Fano dissipator is the 7-dimensional commutative algebra of diagonal matrices:
+1. **Diagonal kernel.** Assume $\gamma_p\ge0$ and that for each pair some line of positive rate contains exactly one endpoint. Then every off-diagonal matrix unit has strictly negative eigenvalue $-r_{ij}$ and
    $$
    \ker(\mathcal{D}_{\mathrm{Fano}}) = \mathrm{span}\{\Pi_k = |k\rangle\langle k| : k \in \{A,S,D,L,E,O,U\}\}.
    $$
@@ -261,9 +261,9 @@ While continuous $G_2$ is **broken** by the Fano dissipator (`T-2 [T]`, `T-3 [T]
 4. **Effect of a connected Hamiltonian $H$:** Turning on a connected Hamiltonian $H$ (with nonvanishing couplings linking all 7 axes) breaks the conservation of individual diagonal projectors $\Pi_k$ and **removes all non-scalar diagonal conserved charges**, leaving only the scalar identity $I$ (trace conservation $\mathrm{Tr}\,\Gamma = 1$).
 :::
 
-:::warning Correction on Compactness vs. Integrality (`T-260`)
-The compactness of $U(1)^7$ follows strictly from the $\{0,1\}$ eigenvalue spectrum of the chosen coordinate projectors $\Pi_k$ generating diagonal phase rotations $e^{i\alpha_k \Pi_k}$. It does **not** mean that diagonal populations $\gamma_{kk}$ are integer-quantized: $\gamma_{kk} \in [0, 1]$ are continuous real probabilities satisfying $\sum_k \gamma_{kk} = 1$, and compactness of a symmetry group is **not** equivalent to arbitrary charge-generator integrality. Earlier text asserting discrete integer population steps $\Delta N \in \mathbb{Z}$ was erroneous and has been removed.
-:::
+**When lines switch off.** Group axes by identical incidence vectors on the active lines. Since $6r_{ij}$ is the sum of rates where the two vectors differ, the kernel is exactly $\bigoplus_C M_{|C|}(\mathbb C)$ over the resulting classes. A single active line gives blocks of sizes 3 and 4, hence dimension $9+16=25$. Rotations in $U(3)\times U(4)$ commute with that dephasing. Measuring a surviving off-diagonal entry can therefore expose a missing separation assumption.
+
+The $2\pi$ period of each projector rotation places no integer constraint on $\gamma_{kk}\in[0,1]$. Their sum is fixed, so only six populations vary independently.
 
 ---
 
@@ -482,7 +482,7 @@ The defined capability thresholds $P_{\mathrm{crit}} = 2/7$, $R_{\mathrm{th}} = 
 ### What We Learned {#что-мы-узнали}
 
 1. **Noether's theorem is conditional on actual symmetry of the dynamics:** Because UHM's universal Keldysh Lagrangian (`T-75 [✗]`) and Berry term (`T-85 [✗]`) are withdrawn and the bare Fano dissipator breaks continuous $G_2$ (`T-2`, `T-3`), there are **no** 14 universally conserved continuous $G_2$ Noether charges in open holon evolution.
-2. **Exact bare-dissipator symmetry is $U(1)^7 \rtimes \mathrm{Aut}(r)$ (`T-260 [T]`):** The bare Fano dissipator preserves the 7 continuous diagonal populations $\gamma_{kk}$ and is covariant under the compact rephasing torus $U(1)^7$ (from the $\{0,1\}$ spectrum of coordinate projectors, not integer population quantization) extended by rate-preserving permutations; its overlap with $G_2$ is the finite group $\Gamma_{\mathrm{oct}}$ (order $1344$). A connected Hamiltonian $H$ removes all non-scalar diagonal conserved charges.
+2. **T-260.** Separating line rates give covariance $U(1)^7\rtimes\mathrm{Aut}(r)$. The intersection with $G_2$ is contained in $\Gamma_{\rm oct}$, with equality for equal positive rates. A connected Hamiltonian removes all nonscalar diagonal conserved charges.
 3. **Invariant covariances have two parameters, not one:** On $\Lambda^2 \mathbb{R}^7 = \mathbf{7} \oplus \mathbf{14}$, a $G_2$-invariant symmetric covariance has two independent parameters $(a, b)$; on the 21 Fano edges, the block-Fano algebra $\mathrm{span}\{\Pi_7, \Pi_{14}\}$ is likewise two-dimensional.
 4. **Honest empirical testing requires pre-registration:** Channel-to-axis mappings must be fixed independently or cross-validated on separate splits with permutation nulls and multiple-testing correction — never selected by minimizing the symmetry residual on the test data.
 

@@ -9,12 +9,12 @@ description: "Typed numerical self-models, frozen quantum channels, and their ca
 In the evolution equation, $\varphi$ denotes a specified numerical self-model: a map taking a current state $\Gamma$ to a target state. A fixed point $\varphi(\Gamma_*)=\Gamma_*$ expresses consistency of this map. Reading that equality as accurate self-knowledge requires an independent representation/error model [I]. The fixed point is not automatically a stationary state of the full dynamics or a conscious state.
 
 :::info Objects and maps
-The rigorous definitions and proofs are in [Formalization of φ](/docs/proofs/categorical/formalization-phi). A **logical support reflector** $L_G$ in a topos slice, a **numerical map** $M=\varphi$ on density matrices, a **frozen CPTP realization** $\mathcal C_\lambda$, and an **asymptotic basin retraction** $r$ are different constructions. Their former unconditional equivalence is withdrawn [✗].
+[Formalization of φ](/docs/proofs/categorical/formalization-phi) distinguishes logical support $L_G$, a numerical target $M=\varphi$, a channel with frozen parameters $\mathcal C_\lambda$ and a limiting map $r$ on an attraction basin. Here the input and output of $M$ are states.
 :::
 
-## Intuition and historical motivation {#интуиция-зеркало}
+## Predicting a state and regulating it {#интуиция-зеркало}
 
-An internal model is a chosen representation of the system's state. Loss of coherence, a predictive filter, a learned target, and a stabilizing feedback target describe different tasks. Their identification requires a modeling hypothesis. Hofstadter's strange loops, Rosen's closure under efficient causation, and predictive-processing models motivate questions of self-reference; they do not prove a particular anchor or channel. The former claim that the UHM free-energy functional derives $\varphi$ is withdrawn: that functional is cross-entropy and generally has a different minimizer.
+A prediction is scored against a later observation. A feedback target is tested by its effect on the trajectory. Even an exact predictor of a stationary input supplies no restoring force there. To study stability one must also perturb that input.
 
 ## Definition and construction order {#определение}
 
@@ -93,7 +93,7 @@ $$
 \Phi(\mathcal P_{\mathrm{Fano}}\Gamma)=\Phi(\Gamma)/9\leq2/3<1.
 $$
 
-At a uniform diagonal its output purity is at most $5/21<2/7$. Thus the former assertion that the Fano channel itself preserves life or the integrated predicate is withdrawn [✗]. For $\mathcal P_\alpha$, the bound is even smaller when $\alpha>0$.
+For uniform diagonal, output purity is bounded by $1/7+(1/3)^2(1-1/7)=5/21<2/7$. Increasing the atomic weight decreases the bound further.
 
 **Theorem (Uniform-anchor self-model is never an integrated target) [T].** For every state and $0\leq\alpha\leq1$,
 
@@ -167,7 +167,7 @@ where:
 - $\mathcal{P}_{\text{base}}(\Gamma) = \sum_m P_m\,\Gamma\,P_m = \mathrm{diag}(\Gamma)$ — atomic channel (from [φ formalisation](/docs/proofs/categorical/formalization-phi))
 - $\mathcal{P}_{\text{Fano}}(\Gamma) = \frac{1}{3}\sum_p \Pi_p\,\Gamma\,\Pi_p$ — Fano channel
 - $\alpha \in [0, 1]$ — **decoherence depth parameter** (balance between atomic and Fano observation)
-- $k = 1 - R$ — compression parameter determined by the [reflexion measure](/docs/consciousness/foundations/self-observation#теорема-k-из-r) $R=1/(7P)=1-\|\Gamma-I/7\|_F^2/P$ **[T]**. Not a free parameter
+- $k=1-R$ is the chosen weight [D] for the filter, using the [reflection measure](/docs/consciousness/foundations/self-observation#теорема-k-из-r) $R=1/(7P)=1-\|\Gamma-I/7\|_F^2/P$.
 - $\Gamma_{\text{anchor}} = \rho^*_{\mathrm{diss}} = I/7$ — **anchor state**, coinciding with the attractor of the dissipative part $\mathcal{L}_0$. This is an explicit dissipative-reference anchor [D]. A specified primitive unital linear generator has stationary state $I/7$; that fact does not force the feedback anchor. As an independently varied constant weight $k$ tends to one, the formula tends to $\mathcal P_\alpha(\Gamma)$, not $I/7$; in the adaptive law $k\leq6/7$.
 
 $\mathcal{P}_\alpha = \alpha\,\mathcal{P}_{\text{base}} + (1-\alpha)\,\mathcal{P}_{\text{Fano}}$ — a convex combination of CPTP channels, hence CPTP.
@@ -204,11 +204,11 @@ $$
 c_{mn} = \begin{cases} k & m = n \text{ (the atomic and the Fano channel both keep the diagonal)} \\ (1-\alpha) k / 3 & m \neq n \end{cases}
 $$
 
-and the anchor adds $(1-k)\,[\Gamma_{\text{anchor}}]_{mn}$. Every pair $(m,n)$ lies on exactly one Fano line, so a third case "$0$ for $(m,n)$ not on a common Fano line" is empty. *Corrected 2026-09-25:* the box printed $c_{mm} = \alpha^* k$ and that empty third case; the diagonal coefficient is $\alpha k + (1-\alpha)k = k$ (as in [$G_2$-structure, Theorem 10.5](/docs/physics/gauge-symmetry/g2-structure)), and $\alpha^*$ is retracted.
+and the anchor adds $(1-k)[\Gamma_{\rm anchor}]_{mn}$. Each diagonal receives both contributions $\alpha k+(1-\alpha)k=k$. Each distinct pair occurs on just one line in the [$G_2$ frame](/docs/physics/gauge-symmetry/g2-structure).
 
 The coefficients are determined through:
 - The [Fano structure](/docs/physics/gauge-symmetry/fano-selection-rules) $PG(2,2)$ (algebraic geometry)
-- The Fano weight $\alpha$ — a free parameter; its variational value $\alpha^* \approx 1 - 2/(7P)$ is retracted (see below)
+- The chosen atomic weight $\alpha$ and Fano weight $1-\alpha$
 - The compression parameter $k$ (from [φ formalisation](/docs/proofs/categorical/formalization-phi))
 
 [Proof →](/docs/proofs/gap/fano-channel#phi-coh) | Status: **[T]**
@@ -220,18 +220,19 @@ Atomic operators (7): $K_m^{(\text{atom})} = \sqrt{\alpha k} \cdot |m\rangle\lan
 :::
 
 ---
-## Free Fano weight and retracted variational formula {#эскиз-вывода-alpha}
+## Can cross-entropy select the mixture? {#эскиз-вывода-alpha}
 
-The weight $\alpha\in[0,1]$ remains a model parameter. For full-rank $\Gamma$, the former functional equals $-\mathrm{Tr}(\mathcal P_\alpha(\Gamma)\log\Gamma)$ and is affine in $\alpha$ with nonnegative slope
+For full-rank $\Gamma$, $-\mathrm{Tr}(\mathcal P_\alpha(\Gamma)\log\Gamma)$ is affine in $\alpha$. Since $\mathrm{Tr}((\Gamma-\Delta\Gamma)\log\Delta\Gamma)=0$, its slope equals
 $\tfrac13[D(\Gamma\Vert\Delta\Gamma)+D(\Delta\Gamma\Vert\Gamma)]$.
-Its minimum is at $\alpha=0$ whenever there are coherences; it has no derived interior optimum $1-2/(7P)$. That formula and the associated prediction-accuracy ranking are withdrawn [✗]. A filter's predictive accuracy requires a specified prediction task, data and loss.
+Both terms are nonnegative and vanish exactly when $\Gamma=\Delta\Gamma$. The minimum occurs at $\alpha=0$ for coherent inputs. All weights tie on diagonal inputs. Predictive accuracy requires a separate task and loss.
 
 ### Example with a chosen parameter {#числовой-пример-phi}
 
 At $P=0.4$, $R=5/14$, $k=9/14$. Choosing $\alpha=2/7$ gives off-diagonal attenuation $kc=15/98\approx0.1531$ for the uniform-anchor model. This is a calculation conditional on the chosen $\alpha$, not an optimum derived from purity. Its iterated limit remains $I/7$.
-## Why an isolated holon needs a non-unital self-model: the self-registering form φ_s {#phi-s}
 
-The canonical $\varphi_{\mathrm{coh}}$ preserves coherences, which is insufficient for an integrated viable target. Coherences are necessary for the integrated predicate $\Phi\geq1$, not for purity alone. Its anchor $I/7$ makes it unital, and a unital self-model cannot raise purity: an isolated holon regenerating toward $\varphi_{\mathrm{coh}}(\Gamma)$ dies whatever $\kappa$ is ([dead isolation](/docs/core/dynamics/evolution#теорема-мёртвая-изоляция) [T]).
+## Self-registration with a spectral anchor {#phi-s}
+
+Each frozen uniform-anchor channel is unital and cannot increase purity. Under the [isolation theorem](/docs/core/dynamics/evolution#теорема-мёртвая-изоляция) the strict purity balance excludes a viable equilibrium. Merely fixing $I/7$ as a nonlinear state map gives no such bound. For example $\Gamma\mapsto\Gamma^2/P$ fixes $I/7$ and sharpens unequal positive eigenvalues.
 
 :::tip Theorem (Symmetric linear self-models are unital) [T]
 A linear CPTP self-model covariant under $G_2$, or under the frame group $\Gamma_{\mathrm{oct}}$, is unital. So is $\varphi_{\mathrm{coh}}$ for every $\alpha$ and $k$.
@@ -249,7 +250,7 @@ Let $\sigma$ send states to states with $\sigma(U\Gamma U^\dagger) = U\sigma(\Ga
 
 *Proof.* The unitaries $U = \sum_i e^{i\theta_i}|i\rangle\langle i|$ fix $\Gamma$, so $U\sigma(\Gamma)U^\dagger = \sigma(\Gamma)$ for all phases $\theta_i$, which forces $\sigma(\Gamma)$ to be diagonal in $\{|i\rangle\}$. The overlap is then $\sum_i\lambda_i s_i$. For $s_i \propto \lambda_i^2$ the inequality $\sum_i\lambda_i^3 \geq (\sum_i\lambda_i^2)^2$ is Chebyshev's sum inequality with the weights $\lambda_i$. $\blacksquare$
 
-The weights $s \propto \lambda^q$ order the intrinsic anchors: $q=0$ is defined separately as $I/7$ (including at rank-deficient states), $q = 1$ is the state itself, and both are dead by the theorem of dead isolation; $q = 2$ is the lowest integer exponent greater than one; all real $q>1$ sharpen a nonflat spectrum. At $q \to \infty$ the anchor becomes the normalized projector onto the top eigenspace of $\Gamma$ (rank one only for a nondegenerate largest eigenvalue) — the minimiser, over CPTP channels, of the cross-entropy $-\mathrm{Tr}(\psi(\Gamma)\log\Gamma)$ of the [retracted variational principle](/docs/proofs/dynamics/fep-derivation) — which is discontinuous where the top eigenvalue is degenerate.
+For $q>1$ the weights $s_i\propto\lambda_i^q$ amplify ratios of unequal positive eigenvalues. The limit as $q\to\infty$ is the normalized projector on the top eigenspace, one of the [cross-entropy minimizers](/docs/proofs/dynamics/fep-derivation). It is discontinuous at a tie. At $q=1$ the anchor reproduces the state, while the separate convention $q=0$ uses $I/7$ even at deficient rank. Neither increases purity.
 
 **Definition [D] (self-registering self-model).**
 
@@ -261,7 +262,7 @@ The anchor $\Gamma^2/\mathrm{Tr}\,\Gamma^2 = \sqrt{\Gamma}\,\Gamma\,\sqrt{\Gamma
 
 ## What the axioms fix about the anchor, and the collineation anchor φ_J {#phi-j}
 
-The attractors of $\varphi_s$ lie above the conscious window, and they are localised. The reason is not the choice $q = 2$: a self-model covariant under the diagonal unitaries — every intrinsic anchor, every anchor built from the Fano projectors — holds no hyperbolic attractor in $\mathcal{V}_{\mathrm{full}}$ near $H = 0$ ([phase-reference obstruction](/docs/core/dynamics/evolution#теорема-фазовое-препятствие) [T]). Such a self-model can reach the window by purity — the Fano-line registration of the same theorem holds $P = 1/3$ for every $\kappa$ — but not $\Phi \geq 1$.
+At $H=0$ a self-model covariant under diagonal rephasings carries each coherent equilibrium along a nonconstant orbit of equilibria. Differentiating in an orbit direction yields a zero eigenvalue of the Jacobian wherever it exists. Thus a coherent equilibrium cannot be a hyperbolic sink in this regime. Breaking that symmetry changes the test. See the [phase-reference obstruction](/docs/core/dynamics/evolution#теорема-фазовое-препятствие).
 
 :::tip Theorem (Symmetric anchors) [T]
 Let a self-model have the replacement form $\varphi(\Gamma) = k\,\mathcal{P}_\alpha(\Gamma) + R\,\rho_a$ with an anchor $\rho_a$ independent of $\Gamma$.
@@ -270,7 +271,9 @@ Let a self-model have the replacement form $\varphi(\Gamma) = k\,\mathcal{P}_\al
 2. If $\varphi$ is covariant under the 168 collineations of the Fano plane acting as permutations of the basis, then $\rho_a = (1 - t)\,I/7 + t\,uu^\dagger$ with $u = (1, \dots, 1)/\sqrt7$ and $t \in [-1/6, 1]$; it is unital only for $t = 0$ and pure only for $t = 1$.
 :::
 
-*Proof.* $\mathcal{P}_\alpha$ is covariant under each of these groups (they map Fano lines to lines, and $\mathcal{P}_{\mathrm{base}}$ commutes with monomial unitaries), so covariance of $\varphi$ is $M\rho_aM^\dagger = \rho_a$ for every $M$ of the group, i.e. $\rho_a$ lies in the commutant. For $G_2$ and $\Gamma_{\mathrm{oct}}$ the commutant is $\mathbb{C}I$ ([dead isolation, item 3](/docs/core/dynamics/evolution#теорема-мёртвая-изоляция)); for the monomial group the diagonal phases force $\rho_a$ diagonal and the 2-transitive permutations force its diagonal constant. The 168 collineations act 2-transitively on the points, so the permutation representation has two orbits on pairs of indices — equal and distinct — and its commutant is spanned by $I$ and $J$ ($J/7 = uu^\dagger$). The eigenvalues of $(1 - t)I/7 + t\,uu^\dagger$ are $(1 + 6t)/7$ and $(1 - t)/7$, which gives $t \in [-1/6, 1]$. $\blacksquare$
+*Proof.* Test covariance at $\omega=I/7$. Since $k(\omega)=0$, $\varphi(\omega)=\rho_a$ must commute with the group. For $G_2$ and $\Gamma_{\rm oct}$ this forces $\rho_a=\omega$ by [irreducibility](/docs/core/dynamics/evolution#теорема-мёртвая-изоляция). Diagonal phases and transitive permutations give the same conclusion. For unsigned collineations, double transitivity leaves just two types of entries, equal and distinct indices. Hence $\rho_a=(1-t)I/7+tuu^\dagger$. Its eigenvalues $(1+6t)/7,(1-t)/7$ give the stated interval.
+
+For monomial groups invariance of the anchor also suffices, since diagonal pinching commutes with their action. For full $G_2$ it does **not** suffice. Rotate a coordinate ray to a real superposition of two axes by transitivity on the unit sphere. Pinching fixes the first projector and attenuates the coherence of the second. Since $k=6/7$ on both rays, the discrepancy survives mixing with the same invariant anchor. $\square$
 
 **What categorical structure leaves open.** The support adjunction lives in a topos slice and derives no numerical anchor, CPTP feedback law or rate. In the category of quantum channels the terminal system is one-dimensional; the unique discard map does not pick a unique preparation of a seven-dimensional state. The reference $I/7$ follows instead from maximum entropy or irreducible covariance, if imposed. Lawvere's fixed-point theorem requires its own point-surjectivity hypothesis; Brouwer supplies existence for continuous state maps, not a preferred anchor. The numerical law and its frozen channel compilation are specified separately. See [typed formalization](/docs/proofs/categorical/formalization-phi#категориальное-определение-φ).
 
@@ -291,11 +294,11 @@ Let the self-model have the replacement form $\varphi(\Gamma) = k\,\mathcal{P}_\
 
 *Proof.* (1) Covariance of $\varphi$ puts $\rho_a$ in the commutant $\mathbb{C}I$ (theorem above). $\mathcal{P}_\alpha \circ \varphi = k\,\mathcal{P}_\alpha^2 + R\,\mathcal{P}_\alpha(\rho_a)$ is covariant iff $\mathcal{P}_\alpha(\rho_a)$ is $\Gamma_{\mathrm{oct}}$-invariant, i.e. $\mathcal{P}_\alpha(\rho_a) = I/7$; $\mathcal{P}_\alpha$ keeps the diagonal and multiplies coherences by $c \neq 0$, so $\rho_a = I/7$. $\mathcal{P}_{\mathrm{base}} \circ \varphi = k\,\mathcal{P}_{\mathrm{base}} + R\,\mathrm{diag}\,\rho_a$: signs act trivially on diagonals and the permutation part is transitive on the axes, so covariance is $\mathrm{diag}\,\rho_a = I/7$. The diagonal of the stationarity equation is $\kappa g_V R\,(\mathrm{diag}\,\rho_a - \mathrm{diag}\,\Gamma) = 0$ ([T-335](/docs/core/dynamics/evolution#t-335)). (2) By T-335 the stationary states with $P > 2/7$ are $(1 - \eta)I/7 + \eta\rho_a$ with $P = 1/7 + \eta^2 s$, and every coherence obeys the same scalar equation; with $\xi = \eta t$ it is the equation $\kappa Q_t(\xi) = 2/3$ of the family, $Q_t(\xi) = (6\xi^2 - 1)\bigl[(t - c\xi)/(\xi(1 + 6\xi^2)) - (1 - c)\bigr]$. $Q_t$ grows strictly with $t$ at each $\xi > 1/\sqrt6$, so $\max Q_t$ grows and $\kappa_c = 2/(3\max Q_t)$ falls; the threshold $t > (2 - c)/\sqrt6$ is the one of the [living attractor theorem](/docs/core/dynamics/evolution#теорема-живой-аттрактор-в-окне), i.e. $s > (2-c)^2/7$. The upper edge $P \le 3/7$ and $\Phi = 7P - 1 \ge 1$ hold as there. (3) $s \le 6/7$ with equality iff $\rho_a$ is pure; a pure state $\psi\psi^\dagger$ with $|\psi_k|^2 = 1/7$ is $D\,uu^\dagger D^\dagger$. (4) Direct. (5) $u$ is fixed by every permutation matrix. The rest is a finite check (`test_frame_covariance_modulo_gauge_fixes_the_collineation_anchor`) plus the following argument. A Hermitian matrix with all off-diagonal moduli nonzero is fixed up to diagonal gauge by its diagonal, the moduli $|\rho_{ij}|$ and the triangle fluxes $\arg(\rho_{ij}\rho_{jk}\rho_{ki})$, and signs in $\Gamma_{\mathrm{oct}}$ do not change these. $\mathrm{GL}(3,2)$ is 2-transitive on points, so the diagonal and the moduli are constant; it is transitive on lines and on ordered non-collinear triples, and contains elements reversing the orientation of a triangle of each kind, so each kind carries one flux $f_L$ or $f_N$ in $\{0, \pi\}$. Four points containing a line bound a tetrahedron with one collinear and three non-collinear faces, so $f_L = f_N$ (enumeration of all $2^{15}$ gauge classes of signings of $K_7$ gives exactly the two patterns). Flux $0$ is $t > 0$, flux $\pi$ is $t \lt 0$; if some modulus vanishes all do, $t = 0$. (6) (Eq-V) $\Leftrightarrow$ $\rho_a = D\,uu^\dagger D^\dagger$ is items 1–3: uniform diagonal is (Eq), and among such anchors $\kappa_c(s)$ decreases strictly in $s \leq 6/7$, with equality only for a pure anchor. $\Phi = s/P_{\mathrm{diag}}$ with $s = P - P_{\mathrm{diag}} \leq 1 - P_{\mathrm{diag}}$ and $P_{\mathrm{diag}} \geq 1/7$, so $\Phi \leq 6$, with equality iff $P = 1$ and $P_{\mathrm{diag}} = 1/7$; $S(\mathrm{diag}\,\rho) \leq \log 7$ with equality iff the diagonal is uniform, and $S(\rho) \geq 0$ with equality iff $\rho$ is pure (T. Baumgratz, M. Cramer, M. B. Plenio, "Quantifying coherence", *Phys. Rev. Lett.* **113**, 140401 (2014)). Anchors with uniform diagonal need $\kappa > \kappa_c(\alpha)$ by items 2–3, so those approaching the floor have non-uniform diagonal; the ratios are $16.63/13.11$, $29.25/23.21$, $59.34/47.35$ at $\alpha = 0, 1/2, 1$ (`test_one_clause_principle_for_the_anchor_is_maximal_integration`). $\blacksquare$
 
-**The remaining principle.** What the axioms, the frame decision and the theorems above leave is one principle [Pr], weaker than the two it replaces:
+**Anchor selection [Pr].** Compare constant anchors at fixed $\alpha$, $H=0$ and the stated gate.
 
 - **(Eq-V)** the self-model privileges no axis of the frame — its atomic reading is $\Gamma_{\mathrm{oct}}$-covariant — and among such self-models it is the most viable.
 
-(Eq-V) gives $\varphi_J$ up to gauge by T-334; the former **(Col)** (covariance under the 168 collineations) now follows [T], with $S_7$ in place of the 168, and the former **(Pure)** (a pure anchor) is equivalent [T] to maximal viability once the first half of the principle — call it (Eq) — holds. The strict form of frame covariance — of $\varphi$ itself — is excluded by life (item 1), which is why the atomic reading is the strongest reading at which the frame decision [D-0910](/docs/proofs/categorical/uniqueness-theorem#g2-ригидность) can hold for an isolated living holon. With the gauge fixed,
+By T-334 this criterion selects a pure uniform-diagonal anchor up to rephasing. With a [fixed frame](/docs/proofs/categorical/uniqueness-theorem#g2-ригидность) and a chosen phase convention the model is
 
 $$
 \varphi_J(\Gamma) = k\,\mathcal{P}_\alpha(\Gamma) + R\,uu^\dagger ,
@@ -314,11 +317,11 @@ It mentions neither viability nor the frame group and yields both: an anchor of 
 
 For a **chosen** $\alpha$ and anchor law, the Fano/atomic formula defines a continuous state-preserving $M$ [D]; the frozen realization is CPTP [T]. The uniform-anchor version attenuates off-diagonal entries by $kc$ and retains their phase only when the output is nonzero. Its only fixed point is $I/7$. The distinct $M_s$ and $M_J$ laws have the separate dynamical results stated above. The (MaxΦ) premise selecting $M_J$ remains [Pr]. No derivation of $\alpha$ or the physical anchor follows from categorical support.
 
-A stationary phase-offset formula for a coherence driven by a **fixed external target** cannot be reused after setting that target phase equal to the evolving input phase. That substitution changes the differential equation into phase-aligned damping. For uniform-anchor $M_{\mathrm{coh}}$, the regenerative contribution to an off-diagonal element is a real negative scalar times that element; it introduces no independent phase drive. The former universal stationary-Gap formula after this substitution is withdrawn [✗]. Stationary coherences for nonunital anchors must be solved from their actual feedback equation.
+For $M_{\rm coh}$ a regenerative term $a(M_{\rm coh}-\Gamma)$ contributes $-a(1-kc)\gamma_{ij}$ off the diagonal. This term alone changes no phase. A fixed coherent anchor supplies an independent source $aR(\rho_a)_{ij}$, so the phase equation changes.
 
-## Distinct constructions and the withdrawn links {#три-определения}
+## Checking the weight convention {#три-определения}
 
-The categorical support reflector $L_G$, finite-step numerical $M$, and fixed-parameter replacement channel remain well-defined on their respective domains. Their unconditional equivalence and the variational links through $S+D$ are withdrawn. For full-rank input the latter functional is cross-entropy; its minimizing output is supported on the top eigenspace, generally different from the feedback targets above. The three-map table also distinguishes opposite conventions for the symbol $k$; every formula must declare which weight multiplies the current state and which multiplies the anchor.
+At a pure diagonal input the filter above carries weight $6/7$. In the alternative map $R\Gamma+(1-R)I/7$ the state carries only $1/7$. Comparing formulas therefore requires the coefficient of the state itself.
 
 ## Connections
 
@@ -327,4 +330,4 @@ The categorical support reflector $L_G$, finite-step numerical $M$, and fixed-pa
 - [Evolution](/docs/core/dynamics/evolution): full vector field and actual equilibrium stability.
 - [Self-observation](/docs/consciousness/foundations/self-observation): canonical $R$ versus self-model mismatch $R_\varphi$.
 - [Fano channel](/docs/proofs/gap/fano-channel): filter geometry and its symmetry restrictions.
-- [FEP derivation](/docs/proofs/dynamics/fep-derivation): withdrawn variational identification.
+- [Cross-entropy and feedback](/docs/proofs/dynamics/fep-derivation).

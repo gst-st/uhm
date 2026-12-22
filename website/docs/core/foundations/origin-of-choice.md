@@ -102,6 +102,8 @@ Reassigning roles preserves feasibility. The first complete report refers to the
 
 [T] A concrete experiment connects the ring to three cells, six triangle pulses and eight square symmetry commands. Each cell sensor reports the image of vertex zero. For all initial cell contents and every layout, entry is equivalent to four simultaneous checks. The marker starts away from zero, positions within each type are distinct, the two distinct nonidentity signal involutions do not commute, and packets of length four are allowed. Positions of different types may coincide. The number 11 is an example. The general criteria are independent of it.
 
+If a symmetry exchanges two choices and fixes all initial data, a deterministic rule respecting it must return a fixed output. It can return the pair as a set. Selecting one member requires data or a convention that breaks the symmetry.
+
 ## What the experiment takes as given {#boundary}
 
 [P] The system needs persistent line identity, equality tests, a common recording start, input types, storage for the record, a way to execute the rule, a known law of local commands and a retention objective. Watching the marker leaves the cells undisturbed. The construction proves realizability in Actica. Freedom of the projected transition rules out necessity for every source. [Recovering a common starting event](./common-start#epoch) gives the condition for replacing the shared start. The [probe experiment](./common-start#contact) implements the comparisons on suitable inputs.

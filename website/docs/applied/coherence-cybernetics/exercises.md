@@ -123,9 +123,9 @@ $$
 
 **(b)** Is the system viable? Compare with $P_{\text{crit}} = 2/7$.
 
-**(c)** Compute all 7 components of the stress tensor $\sigma_k = 1 - 7\gamma_{kk}$.
+**(c)** Compute the seven signed diagonal deficits $\sigma_k=1-7\gamma_{kk}$, using this local notation only in this problem.
 
-**(d)** Which dimension is in a critical state?
+**(d)** Which is largest? Compare with the U component of the seven-function panel.
 
 :::tip Hint
 For a diagonal matrix $P = \sum_k \gamma_{kk}^2$. **See:** [Purity](/docs/core/dynamics/viability#определение-чистоты), [Stress Tensor](./definitions#тензор-напряжений).
@@ -140,7 +140,7 @@ For a diagonal matrix $P = \sum_k \gamma_{kk}^2$. **See:** [Purity](/docs/core/d
 
 **(c)** $\sigma_A = 1 - 7 \times 0.20 = -0.40$, $\sigma_S = 1 - 7 \times 0.18 = -0.26$, $\sigma_D = 1 - 7 \times 0.15 = -0.05$, $\sigma_L = 1 - 7 \times 0.14 = 0.02$, $\sigma_E = 1 - 7 \times 0.13 = 0.09$, $\sigma_O = 1 - 7 \times 0.12 = 0.16$, $\sigma_U = 1 - 7 \times 0.08 = 0.44$.
 
-**(d)** $\sigma_U = 0.44$ — maximum stress. The Unity (U) dimension is the weakest. But none exceeds 1, so by $\sigma$ the system is still "inside," although by $P$ it is already non-viable. This is because $P < 2/7$ can arise with moderate but *uniformly distributed* stresses.
+**(d)** The largest diagonal deficit is $\sigma_U=0.44$. All seven are below one simply because every population is positive. In the actual panel $\tilde\sigma_U=2/(1+\Phi)=2$ since the matrix is diagonal. Thus the panel detects failure of integration.
 
 </details>
 
@@ -241,22 +241,22 @@ $P = \sum_k \gamma_{kk}^2 + \sum_{i \neq j} |\gamma_{ij}|^2 = 7 \times (1/7)^2 +
 
 ### Problem 2.1 ★★ Lindblad Dissipation
 
-Consider a one-dimensional (toy) model: $\Gamma = \begin{pmatrix} p & c \\ c^* & 1-p \end{pmatrix}$ with dissipator $\mathcal{D}[\Gamma] = -\gamma(p - 1/2, c, c^*, 1/2 - p)$.
+Consider a two-level state $\Gamma=\begin{pmatrix}p&c\\c^*&1-p\end{pmatrix}$ with depolarization $\mathcal D[\Gamma]=-\gamma(\Gamma-I/2)$, $\gamma>0$.
 
 **(a)** To what state does $\Gamma$ tend as $\tau \to \infty$?
 
 **(b)** Compute the purity $P(\tau)$ and show that it decreases monotonically.
 
-**(c)** Connect this with the CC thesis: "without regeneration the system dies."
+**(c)** Does setting regeneration to zero force the same limit under pure dephasing?
 
 <details>
 <summary>Solution</summary>
 
 **(a)** $\dot{p} = -\gamma(p - 1/2)$, $\dot{c} = -\gamma c$. Solutions: $p(\tau) = 1/2 + (p_0 - 1/2)e^{-\gamma\tau}$, $c(\tau) = c_0 e^{-\gamma\tau}$. As $\tau \to \infty$: $\Gamma \to I/2$ — maximally mixed state.
 
-**(b)** $P = p^2 + (1-p)^2 + 2|c|^2 = 2(p - 1/2)^2 + 1/2 + 2|c|^2$. Substituting: $P(\tau) = 2(p_0 - 1/2)^2 e^{-2\gamma\tau} + 1/2 + 2|c_0|^2 e^{-2\gamma\tau}$. $dP/d\tau = -4\gamma[(p_0 - 1/2)^2 + |c_0|^2]e^{-2\gamma\tau} < 0$. Purity **decreases monotonically**.
+**(b)** Substitution gives $P(\tau)=1/2+2[(p_0-1/2)^2+|c_0|^2]e^{-2\gamma\tau}$. Its derivative is $-2\gamma(P-1/2)\le0$, with equality at $I/2$.
 
-**(c)** Without regeneration ($\mathcal{R} = 0$) purity always falls. For $N=2$: $P \to 1/2$. For $N=7$: $P \to 1/7$. The system degrades to maximum chaos. Regeneration $\mathcal{R}$ is the only thing that can oppose this degradation.
+**(c)** Pure dephasing leaves $p_0$ fixed and sends $c$ to zero. Thus $P_\infty=p_0^2+(1-p_0)^2$. Starting at a basis state keeps $P=1$ forever. The limit depends on the generator.
 
 </details>
 
@@ -367,39 +367,45 @@ $$
 
 ### Problem 3.1 ★ Interpreting a Stress Profile
 
-Two organizations have the following stress profiles:
+Two organizations report the following seven survey scores, with larger numbers denoting greater concern.
 
 **Organization X:** $\sigma = [0.2, 0.3, 0.1, 0.2, 0.8, 0.3, 0.4]$
 
 **Organization Y:** $\sigma = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]$
 
-**(a)** Which organization is in a more dangerous position? Why?
+**(a)** Rank the profiles by maximum and then by sum.
 
-**(b)** What type of intervention does each need?
+**(b)** For which weights does the preferred ranking change?
 
-**(c)** What failure pattern threatens Organization X? **See:** [Diagnostics](./diagnostics#паттерны-отказов)
+**(c)** Can the profile establish a [failure pattern](./diagnostics#паттерны-отказов)?
 
 <details>
 <summary>Solution</summary>
 
-**(a)** Organization X: $\|\sigma\|_\infty = 0.8$ (E: Interiority). Organization Y: $\|\sigma\|_\infty = 0.5$ (all equal). By $\|\sigma\|_\infty$ — X is more dangerous (0.8 > 0.5). But Y has a *total* stress $\sum \sigma_k = 3.5$ > X: $\sum = 2.3$. X — an acute problem in one place (E peak). Y — a chronically weakened system "on all fronts."
+**(a)** The maxima are $0.8$ and $0.5$, but the sums are $2.3$ and $3.5$. The order reverses.
 
-**(b)** X: **targeted intervention** — strengthen reflection and feedback ($\sigma_E = 0.8$ — almost critical). Y: **systemic intervention** — general reorganization, because no dimension is normal.
+**(b)** Give E weight $w\in[0,1]$ and share the rest equally. X scores $0.8w+0.25(1-w)$ and Y scores $0.5$. X ranks higher precisely when $w>5/11$.
 
-**(c)** X risks entering the **death spiral**: $\sigma_E = 0.8 \to \mathrm{Coh}_E \downarrow \to \kappa \downarrow \to P \downarrow \to$ all $\sigma_k$ rise. A single deficit launches a cascade.
+**(c)** A single survey supplies neither temporal order nor a response law. To test a cascade, record subsequent changes at a specified lag under matched inputs.
 
 </details>
 
 ---
 
-### Problem 3.2 ★★ Death Spiral
+### Problem 3.2 ★★ Test a proposed cascade
 
-Show that the cascade $\sigma_E \uparrow \to \sigma_O \uparrow \to \sigma_U \uparrow$ (death spiral) follows from CC formulas:
+Does $\sigma_E\uparrow\Rightarrow\mathrm{Coh}_E\downarrow\Rightarrow\kappa\downarrow\Rightarrow\dot P\downarrow$ follow from the definitions? Use the raw E score, $D^{7D}$ and frozen-target replacement.
 
-1. $\sigma_E \uparrow$ → $\mathrm{Coh}_E \downarrow$
-2. $\mathrm{Coh}_E \downarrow$ → $\kappa \downarrow$ (through the formula $\kappa = \kappa_{\text{bootstrap}} + \kappa_0 \cdot \mathrm{Coh}_E$)
-3. $\kappa \downarrow$ → $P \downarrow$
-4. $P \downarrow$ → $\sigma_O \uparrow$, $\sigma_U \uparrow$
+<details>
+<summary>Solution</summary>
+
+The first implication follows from $\tilde\sigma_E=6(1-\mathrm{Coh}_E)/5$ under this proxy. The second holds for fixed $\kappa_b$ and $\kappa_0>0$ in the affine rate model. At fixed state the response to changing $\kappa$ is
+$$
+\partial_\kappa\dot P=2(\operatorname{Tr}(\Gamma M)-P).
+$$
+For a pure initial state and orthogonal target $M$ this is $-2$. Lowering the rate slows purity loss. For target $M=\Gamma$ the derivative vanishes. Additional terms and state changes must be included to predict the trajectory.
+
+</details>
 
 **See:** [Stability](./stability#спираль-смерти), [Connection of Regeneration and E-Coherence](./axiomatics#связь-регенерации-и-e-когерентности)
 
@@ -432,19 +438,19 @@ Suppose someone hands you an all-positive score vector $\sigma = [0.3, 0.1, 0.4,
 
 Draw the σ-profile (radar / spider chart) for the following systems:
 
-**(a)** Healthy person: $\sigma = [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]$
+**(a)** $\sigma = [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]$
 
-**(b)** Patient with depression: $\sigma = [0.2, 0.2, 0.7, 0.3, 0.6, 0.5, 0.4]$
+**(b)** $\sigma = [0.2, 0.2, 0.7, 0.3, 0.6, 0.5, 0.4]$
 
-**(c)** Startup on the brink of bankruptcy: $\sigma = [0.3, 0.6, 0.2, 0.4, 0.3, 0.9, 0.7]$
+**(c)** $\sigma = [0.3, 0.6, 0.2, 0.4, 0.3, 0.9, 0.7]$
 
 ```mermaid
 radar-beta
     title "σ-profiles of three systems"
     axis a["A"], s["S"], d["D"], l["L"], e["E"], o["O"], u["U"]
-    curve h["Healthy"]{0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1}
-    curve dep["Depression"]{0.2, 0.2, 0.7, 0.3, 0.6, 0.5, 0.4}
-    curve st["Startup"]{0.3, 0.6, 0.2, 0.4, 0.3, 0.9, 0.7}
+    curve h["(a)"]{0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1}
+    curve dep["(b)"]{0.2, 0.2, 0.7, 0.3, 0.6, 0.5, 0.4}
+    curve st["(c)"]{0.3, 0.6, 0.2, 0.4, 0.3, 0.9, 0.7}
     max 1
     min 0
 ```
@@ -454,7 +460,7 @@ radar-beta
 <details>
 <summary>Solution</summary>
 
-**(d)** Startup — most "peaked" (peak O = 0.9: financial deficit). Healthy — most "round" (all at 0.1). Depression — intermediate, with two pronounced peaks (D = 0.7 and E = 0.6).
+**(d)** By range the scores are $0$, $0.5$ and $0.7$. Profile (c) has the widest range and peaks on O. Profile (a) is uniform.
 
 </details>
 
@@ -769,9 +775,9 @@ Consider a proposed conversion $P=0.461\,\mathrm{PCI}+0.143$ between measurement
 
 **(a)** The line is $P = \tfrac17\,(1 + \mathrm{PCI}/c)$; at $\mathrm{PCI} = c$ it gives $2/7$ whatever $c$ is. For $c = 0.31$: slope $1/(7 \cdot 0.31) = 0.461$, intercept $1/7 = 0.143$. The "coincidence" with 0.31 was put in by the choice of anchor; it would coincide with 0.25 or 0.40 just as well.
 
-**(b)** $P = \tfrac17\,(1 + 0.70/0.31) = 0.465 > 3/7 = 0.429$; the line leaves the window at $\mathrm{PCI} = 2 \cdot 0.31 = 0.62$. It would put the most complex awake brains outside the window ($P > 3/7$, hence $R < 1/3$ and $\neg\mathrm{Cons}$) although every one of them reports. A conversion with no derivation contradicts the very data it was fitted to read; PCI is a normalised Lempel–Ziv complexity of a binarised response, $P$ a function of $\Gamma$, and no number converts one into the other.
+**(b)** $P=(1+0.70/0.31)/7\approx0.465>3/7$. This line exits the allowed window when $\mathrm{PCI}>0.62$. The anchor at $0.31$ supplies no calibration across the range.
 
-**(c)** $p_o = 44/50 = 0.88$. Marginals: $\mathrm{Cons}$ says "conscious" in $26/50 = 0.52$, PCI in $28/50 = 0.56$; $p_e = 0.52 \cdot 0.56 + 0.48 \cdot 0.44 = 0.502$. $\kappa = (0.88 - 0.502)/(1 - 0.502) = 0.76$ — between 0.4 and 0.8: inconclusive, neither corroborated nor falsified, although raw agreement is 88 %.
+**(c)** $p_o=44/50=0.88$, $p_e=0.52\cdot0.56+0.48\cdot0.44=0.5024$ and $\kappa=(p_o-p_e)/(1-p_e)\approx0.759$. This is inconclusive even before accounting for sampling uncertainty.
 
 </details>
 
@@ -793,18 +799,18 @@ A company of 100 people underwent a seven-dimensional audit. Results (normalized
 
 **(a)** Convert to a σ-profile using $\sigma_k = 1 - x_k$ (where $x_k$ is the normalized value).
 
-**(b)** Find $\|\sigma\|_\infty$ and determine the intervention priority.
+**(b)** Find $\|\sigma\|_\infty$. Which axis attains it?
 
-**(c)** The company plans to invest \$1M in one project. CC recommends directing it toward... what?
+**(c)** At equal cost one project reduces only E by $0.2$, another only D by $0.4$. Compare them under maximum and total residual stress.
 
 <details>
 <summary>Solution</summary>
 
 **(a)** $\sigma = [0.3, 0.2, 0.6, 0.4, 0.7, 0.3, 0.5]$.
 
-**(b)** $\|\sigma\|_\infty = 0.7$ (E: reflection culture — the weakest). Priority: strengthening reflection.
+**(b)** $\|\sigma\|_\infty=0.7$ on E.
 
-**(c)** CC recommends: \$1M on a reflection culture development program (retrospectives, coaching, psychological safety, 360-review). This will reduce $\sigma_E$, which through the chain $\mathrm{Coh}_E \uparrow \to \kappa \uparrow \to P \uparrow$ will improve *all* indicators. Investment in E — an investment with a multiplicative effect.
+**(c)** Reducing E gives maximum $0.6$ and sum $2.8$. Reducing D gives maximum $0.7$ and sum $2.6$. The two objectives select different projects under the stipulated responses. The survey alone does not predict these responses.
 
 </details>
 
@@ -850,24 +856,24 @@ Using the protocol from [Measurement Methodology](./measurement#измерени
 
 ### Problem 8.1 ★★ Information Bound
 
-Quantum Chernoff bound (T-109): $n \geq \frac{\ln(1/(2\delta))}{\xi_{\text{QCB}}}$, where $n$ is the number of observations, $\delta$ is the error probability, $\xi_{\text{QCB}}$ is the quantum Chernoff divergence.
+Under T-109, for equiprobable known states and $n$ independent copies with unrestricted collective measurement, $p_e^*(n)\le e^{-n\xi}/2$. Take $\xi=0.1$.
 
-**(a)** For $\delta = 0.05$, $\xi_{\text{QCB}} = 0.1$: how many observations are needed?
+**(a)** How many copies certify error at most $0.05$ using this inequality?
 
-**(b)** For $\delta = 0.01$: how many?
+**(b)** Repeat for $0.01$.
 
-**(c)** Interpret: why does the required number of observations grow as the allowable error decreases?
+**(c)** Does this prove smaller counts impossible?
 
 **See:** [Learning Bounds](./learning-bounds)
 
 <details>
 <summary>Solution</summary>
 
-**(a)** $n \geq \ln(1/0.1) / 0.1 = \ln(10)/0.1 = 2.303/0.1 = 23.03$. **24** observations needed.
+**(a)** $\lceil\ln(10)/0.1\rceil=24$ suffice.
 
-**(b)** $n \geq \ln(1/0.02)/0.1 = \ln(50)/0.1 = 3.912/0.1 = 39.12$. **40** observations needed.
+**(b)** $\lceil\ln(50)/0.1\rceil=40$ suffice.
 
-**(c)** The more precise the result required (smaller $\delta$), the more data is needed — this is a fundamental information limit. Even an ideal system cannot "guess" the correct answer from one observation — because observations are noisy, and one must *statistically* separate signal from noise.
+**(c)** No. For two pure states with squared overlap $e^{-0.1}$ the same exponent gives exact error $(1-\sqrt{1-e^{-0.1n}})/2$. Its two minimum counts are $\lceil-10\ln(0.19)\rceil=17$ and $\lceil-10\ln(0.0396)\rceil=33$.
 
 </details>
 

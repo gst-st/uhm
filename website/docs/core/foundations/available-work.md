@@ -84,6 +84,8 @@ $$
 
 Every step advances the cell. The entire stock spent stays below one. This model assumes indefinitely fine division, sensitivity to arbitrarily small grants, unbounded state resolution and continued execution. Nothing here establishes a physical device with those properties. The contact law determines neither the first endowment nor the occurrence of the first tick.
 
+For a repeating protocol, draw the boundary around the controller as well as the working cell. If the complete configuration returns exactly, the change of any single-valued potential on it sums to zero. A positive net delivery per cycle then requires an exchange across the boundary or a change omitted from the record.
+
 ## A discriminating experiment {#test}
 
 [P] Fix the switch, receiver and cost boundary in advance. Prepare all 64 states in concealed order. Compare full observation, outlet alone and one initial reading of the fourth site. Count retained marks separately from pulses. For each diversion try the exact inverse with the recorded and the opposite bit on separate copies. An excess over the six-step bound, restoration with the wrong bit or a systematic loss under the one-bit rule falsifies the implementation. An energy experiment must additionally meter the drive, preparation, sensing, switching and reset.

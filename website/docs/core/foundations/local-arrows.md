@@ -91,6 +91,8 @@ Every received sign has a finite chain of deliveries leading back to an actual m
 
 A record of a past encounter supplies no channel for a new transmission by itself. Once a connection is lost, an outside investigator may still assemble the archive even though the sources can no longer share their conclusions.
 
+On a tree each choice of sign at the root extends uniquely along known relative signs. Closing one extra edge gives the first independent consistency check. A failed check locates a conflicting circuit, but any one of its edges could be responsible.
+
 ## How to test the account and where it stops {#test}
 
 [P] Fix the matching, cell preparation and mark sampling rules before the experiment. Withhold timestamps from the sources. Reverse selected archives independently, vary delivery delays, test both columns above and repeat with an equal mixture of branches. Separately cut off deliveries and check whether the archive still suffices to reconstruct the history.

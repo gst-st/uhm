@@ -96,6 +96,8 @@ $$
 
 Divisibility is necessary. Each fibre must also have the same size. A reversible register attains the bound. After a lap the next symbol is known. A frozen register with the same uniform preparation can give a uniform reading at every time, entirely predictable after the first. [Criterion and both constructions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRecordBudget.lean). Starting instances count multiplicities. This bound concerns exact conditional uniformity and does not extend to arbitrary entropy growth.
 
+Run the reversal both with and without the cell that recorded the contact. Restoring the source while leaving the record intact and reversing the joint state test different maps. Only the second protocol tests reversibility of the complete interaction.
+
 ## How to test the explanation {#test}
 
 [P] Fix the contact rule, ring size, weights and sampling protocol before measuring. Compare the double-delay return frequency, the difference between the two endpoint readings and the full microscopic table independently. Repeat with an equal mixture of branches. Then compare the ensembles with identical proper marginals. Replacing the environment at each step removes the guaranteed echo.

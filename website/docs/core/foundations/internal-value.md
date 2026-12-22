@@ -93,6 +93,8 @@ Engagement preserves every future length of joint activity. At the same time it 
 
 One primary operation gives **two strict, opposite orders**. Even a principle of keeping options open has to specify whose options and which interactions count. Choosing between them takes further premises. [UHM ethics](/docs/consciousness/ethics-meaning/value-consciousness) examines the grounds for that choice. [Felt valence](./origin-of-need#order) requires independent first-person comparisons.
 
+Vary the timing of the consequence while leaving the scheduled signal unchanged. A sign change tied to that consequence and a sign change tied to the clock can coincide on the original schedule. Delay separates them only if the delay itself does not alter the comparison.
+
 ## An experiment to separate the explanations {#test}
 
 1. Hide levels, cycle number and external time from the controller. Test full retention, then leave the partner one step further back at the same query index. The appropriate command must change between the matched trials.

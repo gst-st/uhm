@@ -34,11 +34,13 @@ This is a detector **[D]** of supported high phase and poor channel reproduction
 
 **Independence counterexamples [T].** A state $I/7$ with only $\gamma_{12}=i\epsilon$ and its conjugate is positive for $0<\epsilon<1/7$; it has $g_{12}=1$ but an identity self-model gives $r_{12}=1$. Conversely, positive real $\Gamma(t)=(1-t)I/7+tuu^\dagger$, $u=(1,\ldots,1)/\sqrt7$, has all $g=0$ while the replacement model $M=I/7$ gives $r_{ij}=0$ on every off-diagonal pair. High phase does not force model error; zero phase does not prove access.
 
-An **operational nonconscious-content test [Pr]** separately declares a task, independent report/access criterion, evidence of content-dependent processing and controls for guessing, response demands and measurement noise. Connecting this record to $\mathcal U_{\mathrm{score}}$ is an empirical hypothesis, to be tested on held-out data.
+An **access test [Pr]** requires evidence of content-dependent processing, a specified report task and controls for guessing and response limitations. Suppose two preparations give a blank answer now. A later recognition cue may still separate them, so the blank report establishes only immediate inaccessibility through this channel. To exclude every adaptive interview in a deterministic model one must show equality of readings after every finite sequence of allowed probes. Changing the probes or retaining an additional memory changes that test. [Adaptive access](../foundations/phenomenal-distinction#adaptive)
+
+A claim about the original experience requires another step. A cue can write a fresh trace as well as retrieve one. Compare a recognition question with a matched interruption and a delayed test with no preceding cue, and preserve the original account. The association of these outcomes with $\mathcal U_{\mathrm{score}}$ remains an empirical hypothesis.
 
 ## 3. No theorem of compulsory opaque channels {#теорема-неполная-прозрачность}
 
-The former claim “at least three of 21 channels must have nonzero Gap” is **withdrawn [✗]**, including when presented as conditional solely on a Hamming analogy. For a binary length-$n$ code correcting one bit error, disjoint radius-one balls give
+A lower bound of three nonzero Gaps among 21 pairs [✗] does not follow from coding theory. For a binary length-$n$ code correcting one bit error, disjoint radius-one balls give
 
 $$
 |C|(n+1)\le2^n.
@@ -60,7 +62,7 @@ Mapping lack of attention to aspects of experience onto $(A,E)$ is an interpreta
 
 ### Archetypes {#архетипы}
 
-A recurrent joint-state or response pattern can be specified statistically **[D]**. The old assertion that an archetype raises purity for every L2 observer is not established. Universality is an empirical quantifier over a defined population and protocol, not a consequence of calling a pattern collective.
+A recurring joint response pattern can be defined statistically **[D]**. To test whether exposure to that pattern changes purity, compare it with matched alternatives in a specified population. A purely unitary exposure would leave purity unchanged for every participant, even if responses changed.
 
 ## 5. Dynamics and possible phase reduction {#динамика}
 
@@ -78,7 +80,7 @@ $$
 
 These identities **[T]** require the actual complex-coherence dynamics. Near zero amplitude an error floor is essential. An arbitrary scalar drift-plus-noise equation for $g$ does not automatically lift to positive density-matrix dynamics or stay in $[0,1]$.
 
-The old three conditions “reflection above $1/6$, enough amplitude, and a bridge channel” are not a sufficient or necessary theorem of awareness. A diagonal unitary can rotate a supported phase without any intermediate bridge; it preserves $P$ and moduli. A model can also know an unchanged high phase. Specify the actual intervention and independently test changes in report/access. Memory kernels do not universally give a clinical integration time proportional to initial Gap.
+For a diagonal unitary with relative phase $\omega t$, a real positive entry evolves as $z(t)=ae^{i\omega t}$. The detector reads $|\sin\omega t|$ at constant purity and amplitude. With an identity self-model $r_{ij}=1$ throughout. Thus even repeated crossings of a phase threshold can occur without any change in reconstruction quality. A claim about regained access requires an independent test.
 
 ## 6. Manifestations and causal interpretation {#проявления}
 

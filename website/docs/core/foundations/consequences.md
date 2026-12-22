@@ -178,7 +178,7 @@ $$
 
 The first bound is trace-norm contractivity of measurement; the second integrates state speed. If $v(s)\le2C\eta_0\|\sigma(s)\|_\infty$ is independently established, the selected stress-dependent estimate follows with an integral on the right. Under a constant upper bound it is $C\eta_0h\sup_s\|\sigma(s)\|_\infty$.
 
-The former deduction from EWC and a Bures-adaptive step alone is withdrawn [✗]: channel contractivity compares two outputs, not an output with its unchanged input. The claimed upper bound of relative entropy by Bures distance is also false: distinct pure states can have infinite relative entropy. EWC alone supplies neither the required speed nor the readout law.
+**Boundary test.** A unitary exchange of two orthogonal pure states preserves pairwise distances while moving the input to an orthogonal output. Contractivity thus supplies no small bound on the displacement of one input. The relative entropy of this pair is infinite at finite Bures distance. The estimate needs a readout law and independent control of speed.
 
 ### 13.2 C25: identifiable reconstruction {#sigma-probe}
 

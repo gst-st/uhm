@@ -95,6 +95,8 @@ A visible command exchanges sides on its second pass. Its inverse reaches the op
 
 With both tests satisfied, detectable order dependence implies [shared cubic growth](./interaction-and-orientation#dimension) for positively calibrated double-pass instruments. Within this class the converse holds as well. The dimension counts distinguishable action histories.
 
+Test a candidate inverse in both orders on the claimed domain. On the natural numbers, increment followed by decrement floored at zero is the identity. Reversing the order fails at zero. A return observed in one order need not certify reciprocal access.
+
 ## Two independent ways to fail {#controls}
 
 | Table | Maximal resolution of all binary questions | Shared loss | Observable consequence |

@@ -9,9 +9,11 @@ slug: /consciousness/hierarchy/swallowtail-transitions
 
 A change of an operational label can occur along a smooth trajectory without a dynamical bifurcation. A bifurcation changes the local dynamics; a statistical phase transition needs a specified ensemble and limit. The [typed kernel](/docs/reference/mathematical-kernel) separates these notions. Phase-only Gap does not determine $\mathsf{Cap}_2$ or higher-order prediction certificates.
 
-:::warning Conditions for a transition
-The universal L0→L1 fold, L1→L2 cusp, L2→L3 swallowtail ([T-28](/docs/core/dynamics/gap-phase-diagram) **[✗]**), compulsory hysteresis and complete Gap-signature cascade ([T-28b](/docs/consciousness/hierarchy/gap-characterization#gap-инъекция) **[✗]**) are **withdrawn [✗]**. Three controls do not force an $A_4$ singularity. The conditional mathematical models below retain exact normal forms, discriminants and scaling calculations with their prerequisites.
-:::
+Take the [uniform-diagonal family](./gap-characterization#сравнение-gap-профилей) $\Gamma(s)=(1-s)I/7+suu^\dagger$ and the replacement flow $\dot\rho=I/7-\rho$. Starting at $s=1$, the solution has $s(t)=e^{-t}$. With the native differentiation proxy it passes L2 exactly for
+$$
+\tfrac12\log 3\le t<\tfrac12\log 6.
+$$
+At entry the reflection cut becomes true. At exit the strict purity cut fails. The vector field has derivative $-\mathrm{Id}$ throughout, its only equilibrium is $I/7$, and every phase gap stays zero. This rules out a universal catastrophe sequence [T-28](/docs/core/dynamics/gap-phase-diagram) **[✗]** and a mandatory phase signature [T-28b](/docs/consciousness/hierarchy/gap-characterization#gap-инъекция) **[✗]**.
 
 ## 1. A declared effective model {#потенциал}
 
@@ -173,7 +175,7 @@ where:
 - $h := \operatorname{Tr}(\rho\tau) - P$ is the Hilbert–Schmidt target–state excess;
 - $J_P := 2\operatorname{Tr}(\rho\,B(\rho))$ is the purity flux contributed by $B(\rho)$ ($J_P = 0$ in isolation).
 
-The sign of $h$ depends on the target and sources. Both the coherent dephasing-anchor self-model $\tau = \varphi_{\mathrm{coh}}(\rho) = (1-R(\rho))\,\mathcal{P}_\alpha(\rho) + R(\rho)\,I/7$ and the linear anchor-mixing map $\tau = \varphi_{\mathrm{lin}}(\rho) = R(\rho)\,\rho + (1-R(\rho))\,I/7$ ([T-249](/docs/proofs/categorical/formalization-phi#дф-производная) **[T]**) satisfy $h \le 0$ (strictly negative for $\rho \ne I/7$); a larger regeneration rate does not ignite purity under either map. Only an alternative target such as the collineation-anchored self-model $\tau = \varphi_J(\rho) = (1-R(\rho))\,\mathcal{P}_\alpha(\rho) + R(\rho)\,|\psi\rangle\langle\psi|$ ([T-334](/docs/core/operators/phi-operator#phi-j) **[T]**) can achieve $h > 0$. Nor does $\mathrm{Coh}_E$ necessarily vanish or grow linearly at $P=2/7$. Increasing $P$ decreases canonical $R$. The old automatic positive feedback proof is **[✗]**.
+At a given state $h$ depends on the target. For $\varphi_{\mathrm{lin}}$ we obtain $h=-(1-R)(P-1/7)$ ([T-249](/docs/proofs/categorical/formalization-phi#дф-производная) **[T]**). For $\varphi_{\mathrm{coh}}$ we obtain $h=-R(P-1/7)-(1-R)(1-c)W$ with $c=(1-\alpha)/3$. Both are negative away from $I/7$. The pure anchor of $\varphi_J$ ([T-334](/docs/core/operators/phi-operator#phi-j) **[T]**) adds $R(\langle\psi|\rho|\psi\rangle-1/7)$ to the second expression, allowing either sign. Even for $h>0$ purity increases only if the positive term and $J_P$ together exceed $4\gamma W/3$. No automatic positive feedback follows at $P=2/7$ [✗].
 
 If an independently derived scalar reduction is $\dot y=ay+by^2$ with $a,b>0$, then passage from $0<y_0<y_f$ takes
 
@@ -181,7 +183,7 @@ $$
 T=\frac1a\log\frac{y_f(a+by_0)}{y_0(a+by_f)}.
 $$
 
-As $y_0\to0$ with $a>0$ fixed, it grows logarithmically. Only the separately tuned case $a=0$ gives $T=(1/b)(1/y_0-1/y_f)$. This corrects the former inference of an inverse-deviation law from a nonzero linear bootstrap term.
+At fixed $a>0$ the leading divergence as $y_0\to0$ is $(1/a)\log(1/y_0)$. With $a=0$ direct integration gives $T=(1/b)(1/y_0-1/y_f)$. The crossover occurs where the two rates agree, at $y=a/b$. Measurements confined to $y\gg a/b$ can miss the linear regime.
 
 ## 11. Experimental programme {#предсказания}
 

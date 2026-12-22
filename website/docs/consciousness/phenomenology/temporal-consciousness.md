@@ -120,6 +120,13 @@ the ratio is already approximately $9.95$. At $a=0$, positivity forces $b=0$, an
 
 If a normalized coherence is wanted, one can instead define $q_{OE}=|b|/\sqrt{ac}\in[0,1]$ when $ac>0$. This is a different statistic, also without a derived phenomenological interpretation. Declaring either statistic does not identify it from data: an observation procedure must distinguish states with different proposed rates, or report the remaining ambiguity.
 
+The ratio is also sensitive to state reconstruction. If $a,\widehat a\ge\delta>0$ and $|a-\widehat a|,|b-\widehat b|\le\epsilon$ for two valid states, separate the numerator and denominator errors to obtain
+$$
+|\mathcal T-\widehat{\mathcal T}|
+\le \frac{\epsilon}{\delta}\left(1+\sqrt{\frac{1-\delta}{\delta}}\right).
+$$
+Indeed the numerator contributes at most $\epsilon/a$, while the denominator contributes at most $\widehat{\mathcal T}\epsilon/a$. If the uncertainty set includes $a=0$, this method cannot assign a finite ratio across the set.
+
 ## Temporal Dilation (C.1) {#дилатация}
 
 ### A calibrated rate model
@@ -217,13 +224,15 @@ In finite dimension the denominator is positive, $0\le k_E\le1$ by Hilbert–Sch
 
 Normalization avoids confusing low purity with immediate decorrelation. Nevertheless, the overlap is a state-similarity statistic, not automatically a centered stochastic autocorrelation or a measure of retained information. A constant maximally mixed readout has $k_E=1$ at every delay even if it carries no information about past inputs. Recurrences can also restore overlap after a first crossing.
 
-To measure memory, independently vary an encoded past input and test what can be recovered at each later delay, with a declared decoder, intervening inputs and error criterion. That experiment can ground a history-dependent model of retention. It gives substantive content to the connection with [attention and memory](/docs/consciousness/states/attention-memory#память) and the History component of [interiority theory](/docs/consciousness/foundations/interiority-theory), without identifying Husserlian retention with one overlap threshold.
+The reverse failure is equally instructive. Encode a bit in one of two orthogonal basis states and apply a known swap. Each state now has zero overlap with its own starting point. A reader who knows the swap recovers the bit perfectly by reversing it. Thus overlap within one trajectory can vanish while the distinction between two preparations survives exactly.
+
+To measure memory, vary an encoded past input and test what is recoverable at each delay under the same intervening operations. Pass the elapsed time to the decoder only if it is available to the reader. If the number of swaps is secretly even or odd with equal probabilities, the final state averaged over that uncertainty is the same for either input. Without a timing record or further correlated cue, the best accuracy on a balanced bit falls to one half. [Distinctions stored in joint records](../foundations/phenomenal-distinction#trace) · [Models of memory](/docs/consciousness/states/attention-memory#память)
 
 A numerical “present window” in milliseconds also needs a calibrated time scale and an integration task. Dimensionless populations cannot derive a universal 300 ms interval. In particular, $\gamma_{OO}=1$ forces all other populations and O-E coherence to vanish; combining it with $|\gamma_{OE}|=0.3$ violates positivity and unit trace.
 
 ## Connection to Physical Time {#связь-с-физическим}
 
-The canonical [emergent-time chapter](/docs/core/operators/emergent-time) no longer identifies four temporal constructions without further assumptions:
+The [chapter on emergent time](/docs/core/operators/emergent-time) distinguishes four constructions by the information each requires.
 
 | Construction | Supplied structure and scope |
 |---|---|

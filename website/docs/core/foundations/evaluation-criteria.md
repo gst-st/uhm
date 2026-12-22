@@ -116,6 +116,8 @@ Level, current record, total recovery time and **every current comparison** matc
 
 [T] For this device two entire streams of comparisons agree exactly when their present standards and one bit of repair direction agree. The standard identifies the latest record. The bit determines the next record uniquely. The argument then repeats. Different directions at a common latest record give different new extreme points. The example shows why extra information is necessary in the worst case. One bit suffices **in addition to the full present standard**.
 
+If probes can corrupt the record, two histories with the same possible standards can differ in the cost already needed to imitate them. Retain the least such cost for each state that determines future revisions. The [decision margin](/docs/core/foundations/operational-processes#compression) proves exactly when discarding the more expensive histories preserves the test.
+
 ## How to test the result and how to be fooled {#experiment}
 
 1. Reproduce the two histories on identical pairs. Check the full feasible region before the next encounter. Exchange only the direction signal between the two copies, holding the other inputs to the switch fixed. Test which signal the update follows. If the device recomputes the bit, intervene at readout.

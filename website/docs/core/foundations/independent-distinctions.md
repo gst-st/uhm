@@ -90,6 +90,8 @@ A positive witness gives a lower bound without a census of answers. An exact siz
 
 **Finite controls.** The same three starting objects generated seven classes in sectors of size 7, 15 and 31. Respectively 0, 8 and 24 commands passed the full test. Only the third sector supplied two distinct answers whose product also passed. Choosing one of its 24 answers opens eight new positions. Reaching the remaining positions requires another independent input. These are model calculations checked by the Lean kernel.
 
+A practical certificate for the next layer consists of the new position and one comparison against **each** old class. A single comparison with the previous generator cannot exclude a sum of older generators. For example, a third word can differ from each of the first two yet equal their sum.
+
 ## When observation changes {#probes}
 
 Another kind of novelty occurs when two formerly indistinguishable preparations separate after the experiment is extended. Suppose each old pair can be resolved by establishing equivalence or producing a distinguishing continuation. Every split then has a first observable cause [T]. Either a new probe directly separates an old equivalent pair or a new command sends it to a pair already distinguishable by the old tools. The pair at the point of failure can differ from the initial pair.

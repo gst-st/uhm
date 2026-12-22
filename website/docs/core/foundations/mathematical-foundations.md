@@ -1,7 +1,7 @@
 ---
 sidebar_position: 0
 title: "Mathematical foundations"
-description: "A comprehensive overview of the mathematical foundation of the UHM: from Grothendieck through Lurie and Connes to the axioms of the theory"
+description: "Which mathematical structures model actions, which require a chosen state space and which predictions need a physical test."
 ---
 
 # Mathematical Foundations of the UHM
@@ -10,11 +10,17 @@ This chapter introduces standard mathematical tools used by UHM and distinguishe
 
 **Reading rule.** Standard results below have their stated hypotheses **[T]**. The selected open Bures site, semantic frame and numerical architecture are **[P/D]**; physical and phenomenal identifications remain **[H/I]** unless an explicit bridge is proved. The canonical interface is the [typed mathematical kernel](/docs/reference/mathematical-kernel). A proved mathematical ingredient does not turn every application of it into a theorem.
 
-## The great chain of ideas: from Cayley to Lurie {#великая-цепь}
+## How the constructions depend on one another {#великая-цепь}
 
-The historical strands are algebra (quaternions and octonions, normed division algebras, Lie groups), geometry and logic (categories, sites, sheaves and higher toposes), and state dynamics (density matrices, quantum channels and conditional clock models). They supply different kinds of structure. Hurwitz classifies normed division algebras; GKSL characterizes fixed linear CPTP semigroup generators; Petz classifies a family of monotone quantum metrics. None of these statements says that mathematics leaves only one physical consciousness theory.
+Start with a preparation, an operation and a test. If two preparations pass every available test together, quotienting by that equivalence preserves predictions only for interventions included in the test contexts. Enlarging the contexts may split a class. [Operational processes](./operational-processes)
 
-Octonionic imaginary space has dimension seven after selecting that algebra. A clock requires a supplied subsystem and observables. Gelfand duality reconstructs a topological spectrum from a specified commutative algebra, not its spacetime dimension without further data. These distinctions govern the applications below.
+Three choices then lead to different questions.
+
+* A site specifies how local observations can be combined. Its classifier describes propositions relative to that site.
+* A signed binary grading specifies how products reach other grades. [The rectangle obstruction](./hypermathematics#линейная-несовместность) tests whether this multiplication can avoid a particular cancellation.
+* A density model specifies convex mixing, instruments and distances. A law for the channels and a clock are further inputs.
+
+Seven grades in the second construction do not identify seven propositions in the first or seven measurable axes in the third. A transfer must specify a map and show which tests and compositions it preserves.
 
 ## 1. Dependency tree {#дерево}
 
@@ -42,13 +48,9 @@ The first pillar of the foundation is the **language** in which the theory is wr
 
 ### 2.1 Eilenberg and Mac Lane (1942–1945) {#эйленберг-маклейн}
 
-**Who.** Samuel Eilenberg (1913–1998)—Polish–American mathematician who fled Poland in 1939, shortly before the German invasion. Saunders Mac Lane (1909–2005)—American mathematician who studied in Göttingen under Bernays and Weyl.
-
 **What they did.** Eilenberg and Mac Lane faced a concrete problem: in algebraic topology the same constructions (homology, cohomology, homotopy groups) kept reappearing in different contexts, and each time the same properties had to be proved anew. They needed a **single language** in which all these constructions are special cases of one general pattern. Thus **category theory** was born: a description of mathematical structures through **objects** and **arrows** (morphisms) between them.
 
 At first colleagues greeted the new formalism skeptically. Category theory was called “abstract nonsense”—and the nickname stuck, though over time it turned from mockery into a term of respect.
-
-**Analogy.** Composition joins a route $A\to B$ and a route $B\to C$ into one $A\to C$. The Yoneda lemma makes the mathematical claim precise: an object is determined up to isomorphism by its representable functor, including all morphisms and their naturality relations. This does not prove that a chosen physical readout captures every physical or phenomenal property.
 
 **Formally.** A category $\mathcal{C}$ consists of:
 - A class of objects $\mathrm{Ob}(\mathcal{C})$
@@ -62,15 +64,11 @@ The tensor unit $M_1(\mathbb C)$ is terminal, with unique discarding $X\mapsto\o
 
 ### 2.2 Grothendieck (1957–1972) {#гротендик}
 
-**Who.** Alexander Grothendieck (1928–2014)—one of the greatest mathematicians of the 20th century. Son of anarchists: his father Alexander Shapiro, from the Russian Empire, died in Auschwitz in 1942; his mother Hanka Grothendieck was a German journalist. Alexander’s childhood was spent in internment camps in Vichy France. After the war—stateless, penniless, without connections—he entered mathematics and in 15 years rebuilt it from the foundations.
-
 Grothendieck worked with inhuman intensity. Over 12 years (1957–1969) he published thousands of pages, rewrote the foundations of algebraic geometry, and founded a school that shaped mathematics for decades. In 1966 he received the Fields Medal. In 1970 he left the Institut des Hautes Études Scientifiques (IHES) in protest at military funding. In later years he wrote *Récoltes et Semailles* (1985–1987)—over 1,000 pages of mathematical and human reflection analyzing not only his discoveries but the nature of mathematical creativity, relations with students, and his estrangement from the academic world. He also wrote *Esquisse d’un Programme* (1984)—a visionary text proposing the Teichmüller tower, *dessins d’enfants*, and other ideas decades ahead of their time. He spent the last two decades of his life as a recluse in the village of Lasserre at the foot of the Pyrenees, refusing contact with the mathematical world. He died in 2014, leaving tens of thousands of pages of unpublished manuscripts.
 
 **What he did.** Grothendieck sought to prove the **Weil conjectures**—a series of statements about algebraic varieties over finite fields linking topology and arithmetic. For this he had to generalize the very notion of **space**. Ordinary topology (open sets) proved too weak for algebraic objects in characteristic $p$. Grothendieck took a radical step: instead of studying **points** of a space he studied **categories of covers**—which “families of observers” can jointly describe an object. Thus were born **sites** (categories with a topology), **sheaves** (coherent local data), and **toposes** (categories of sheaves). The monumental SGA (*Séminaire de Géométrie Algébrique*, 1960–1967)—12 seminar volumes the community took decades to absorb.
 
 A sheaf packages declared local data and their compatibility. Applying that language to a quantum model requires specifying the site and observation assignment; the existence of quantum measurements does not make ordinary topology invalid.
-
-**Analogy.** Compatible observations on overlapping regions can glue to a unique section when the sheaf condition holds. This formal gluing condition applies to the declared data; it does not prove a unique physical state for an incomplete collection of measurements or force a quantum interpretation of every sheaf.
 
 **Formally.** A Grothendieck topology assigns covering sieves to objects, satisfying maximality, pullback stability and local character. On a category with pullbacks one can specify a generating pretopology using covering families; its standard axioms are given below. For the chosen open site, pullbacks are intersections.
 
@@ -84,7 +82,7 @@ A **topos** is the category of all sheaves: $\mathbf{Sh}(\mathcal{C}, J)$. It is
 
 **Chosen UHM site [P/D].** Set $\mathcal O_N=\operatorname{Open}(D_N,d_B)$, with inclusion arrows and covers $\bigcup_iU_i=U$. Pullback is intersection, so open covers satisfy the Grothendieck axioms **[T]**. This gives $\operatorname{Sh}_\infty(\mathcal O_N,J_{\mathrm{open}})$. A CPTP map is Bures-continuous; inverse images of opens relate process maps to sheaf semantics. Channels are not inclusion arrows or covers by definition.
 
-The former ball-image cover proof on a channel category is withdrawn: contractivity does not establish inverse lifts, pullbacks or sieve stability. The choice of Bures supplies topology; it does not prove every metric-dependent prediction invariant. Smooth monotone tensors are comparable on compact full-rank subsets with a positive eigenvalue floor, not automatically globally bi-Lipschitz through all boundary states. Matrix expectation values are continuous; a projective instrument does not require abandoning ordinary topology. See [Axiom Ω⁷](./axiom-omega) and the [kernel](../../reference/mathematical-kernel#bures-site).
+A constant channel is contractive and sends every nonempty ball to a singleton. Contractivity alone therefore cannot supply lifts of neighbouring points or prove a covering rule for images. On the open Bures site, inverse images of open covers under continuous maps cover the preimage. This topological statement supplies no uniform comparison of metric errors at rank changes. [Axiom Ω⁷](./axiom-omega) · [Site](../../reference/mathematical-kernel#bures-site)
 
 ### 2.3 Lawvere and the subobject classifier (1964–1969) {#лавёр-классификатор}
 
@@ -100,11 +98,7 @@ The canonical logical support reflector is $\operatorname{im}_G:\mathcal E_{/G}\
 
 ### 2.5 Lurie (2006/2009) {#лурье}
 
-**Who.** Jacob Lurie (b. 1977)—American mathematician, among the most influential of his generation. A prodigy: in 2000 he received his PhD from MIT at age 23 (advisor Michael Hopkins). In 2007 he became a professor at Harvard, and in 2009 one of the youngest professors in its history. The monograph *Higher Topos Theory* (925 pages) was largely written during graduate school; an early version appeared on arXiv in 2006 (math/0608040), and the book was published by Princeton University Press in 2009. In 2019 Lurie left Harvard for the Institute for Advanced Study (IAS) in Princeton—the same institute where Gödel and Einstein worked.
-
 **What he did.** Lurie completed the program begun by Grothendieck, pushing it to a logical extreme. Grothendieck’s toposes work with ordinary categories: each pair of objects has a set of morphisms. But in modern mathematics and physics **relations between relations** are fundamental: two arrows may be “equivalent” up to homotopy, which is itself defined up to higher homotopy, and so on. Lurie created the theory of **$\infty$-toposes**—a generalization of Grothendieck toposes in which ordinary categories are replaced by $(\infty,1)$-categories and **sets** of morphisms by **spaces** of morphisms (with nontrivial homotopy structure).
-
-**Analogy.** An ordinary category is a “city with roads.” An $\infty$-category is a “city with roads, alleys between roads, passages between alleys, and so on to infinity.” Each level records how the connections of the previous level are related. Why does this matter? In quantum theory two states can be “physically the same” (gauge equivalent) yet admit several ways of identifying them, and the choice among those ways is itself physical information. An ordinary topos loses that information; an $\infty$-topos retains it.
 
 **Formally.** An $\infty$-topos is an $(\infty,1)$-category equivalent to a left exact localization of $\mathbf{PSh}_\infty(\mathcal{C})$—the category of presheaves of $\infty$-groupoids on a small $(\infty,1)$-category $\mathcal{C}$. In particular, $\mathbf{Sh}_\infty(\mathcal{C}, J)$ is the $\infty$-category of sheaves on the site $(\mathcal{C}, J)$.
 
@@ -122,17 +116,11 @@ On 16 October 1843 William Rowan Hamilton walked with his wife along the Royal C
 
 Hamilton’s friend John Graves, learning of quaternions, asked: what if one goes further? Already in December 1843 he wrote to Hamilton about **octonions**—eight-dimensional numbers losing not only commutativity but also **associativity**: $(ab)c \neq a(bc)$. Graves did not publish, and two years later Arthur Cayley independently rediscovered and published them.
 
-**Who.** Arthur Cayley (1821–1895)—British mathematician, a founder of matrix theory. Cayley was among the most prolific mathematicians in history: he published over 900 papers. Notably, for the first 14 years after Cambridge he practised law—mathematics was his hobby. Only in 1863, at age 42, did he take a chair in mathematics. During those 14 “legal” years he published over 300 mathematical papers—a pace full professors might envy.
-
 **What he did.** He first published a full description of **octonions**—an 8-dimensional algebra over the reals. Historical fairness requires noting: octonions were independently discovered by John Graves in 1843, two years before Cayley, but Graves communicated them only in a letter to Hamilton and did not publish. Cayley published first in 1845.
-
-**Analogy.** Everyone knows the real numbers (a line). Complex numbers are “numbers in the plane” (two directions). Hamilton’s quaternions are “numbers in 4D” (at the price of losing commutativity: $ij \neq ji$). Octonions are the next step: “numbers in 8D” that lose associativity as well: $(ab)c \neq a(bc)$ in general. Yet they are **last** in this chain: further doubling yields algebras without division. Each doubling step is like climbing a floor: the view widens but the floor grows less stable. After octonions the floor gives way—division becomes impossible.
 
 Why did octonions remain exotic for over a century? Physics made do with quaternions (for spin) and complex numbers (for quantum mechanics). Octonions were seen as a “mathematical curiosity without physical applications.” Not everyone agreed: in his famous survey *The Octonions* (2002) John Baez wrote that octonions are the most exotic number system and seem tied to string theory, supersymmetry, and exceptional groups. The UHM claims the link runs deeper: octonions are not exoticism but the **foundation**.
 
 ### 3.2 Dickson and Cayley–Dickson doubling (1919) {#диксон}
-
-**Who.** Leonard Eugene Dickson (1874–1954)—American mathematician, a leader of the American algebraic school in the early 20th century. Author of the three-volume *History of the Theory of Numbers* (1919–1923), systematizing number theory from the ancient Greeks to the early 20th century.
 
 **What he did.** Cayley and Graves built octonions “by hand.” Dickson showed there is a **general mechanism** behind this—the Cayley–Dickson doubling construction. The idea is simple and elegant: from an algebra $\mathcal{A}$ of dimension $n$ one builds a new algebra $\mathcal{A}'$ of dimension $2n$. Elements of $\mathcal{A}'$ are pairs $(a,b)$ with $a, b \in \mathcal{A}$, and multiplication is given by:
 
@@ -169,8 +157,6 @@ The pattern of losses is no accident. Each doubling adds a new “imaginary dire
 
 ### 3.3 Hurwitz (1898) {#гурвиц}
 
-**Who.** Adolf Hurwitz (1859–1919)—German-Swiss mathematician, professor at the Swiss Federal Institute of Technology (ETH Zurich). Teacher of Hilbert, colleague of Minkowski. Hurwitz had unusual mathematical intuition: he did not merely prove theorems but sensed **the limits of the possible**—and knew how to turn that sense into rigorous proof.
-
 **What he did.** Picture the moment: end of the 19th century, Hamilton and Graves found quaternions and octonions, Dickson showed how to build algebras of ever larger dimensions. Mathematicians worldwide hunt for a division algebra in dimensions 16, 32, 64… Then Hurwitz proves: **the search is futile**. Normed division algebras over $\mathbb{R}$ exist **only** in dimensions 1, 2, 4, and 8. Not “we have not found them in other dimensions” but “they **do not exist**.” Full stop. No construction—Cayley–Dickson doubling or any other—can produce a normed division algebra beyond this list.
 
 For a finite-dimensional unital real algebra with a positive-definite multiplicative norm, Hurwitz's classification gives
@@ -181,8 +167,6 @@ $$
 $$
 
 Why is this stunning? Because four numbers—1, 2, 4, 8—are **all there is**. Among the infinite natural numbers only four admit such a normed division algebra. This is not an empirical fact (“we looked and found nothing”) but **mathematical necessity** (“we proved there are no others”). Such results are rare. They speak not merely to what we know but to what mathematics itself knows about its bounds.
-
-**Analogy.** It is like proving there are exactly five regular solids (tetrahedron, cube, octahedron, dodecahedron, icosahedron)—no engineering, pure mathematics forbids a sixth. And as Platonic solids show up in unexpected places (crystallography, virology, graph theory), so 1, 2, 4, 8 recur everywhere: dimensions of division algebras, parallelizable spheres, Hopf bundles, supersymmetric theories in certain dimensions. Each appearance is not coincidence but the same algebraic necessity surfacing again.
 
 **Exercise for the curious reader.** Try to build a division algebra in dimension 3. Define multiplication on three basis elements $\{1, e_1, e_2\}$ with norm $|a + be_1 + ce_2|^2 = a^2 + b^2 + c^2$ and require $|xy| = |x||y|$. You will find multiplicativity of the norm leads to a **system of equations with no solution**. This is a “hands-on” proof of why 3 is not in Hurwitz’s list. The full proof is harder (it uses quadratic-form identities), but the idea is the same: multiplicativity of the norm is a very strong constraint.
 
@@ -202,11 +186,7 @@ Adams's Hopf-invariant-one result restricts the dimensions relevant to sphere mu
 
 ### 3.5 Fano (1892) {#фано}
 
-**Who.** Gino Fano (1871–1952)—Italian mathematician of the brilliant Italian school of algebraic geometry. In 1938, after fascist racial laws were enacted, he was removed from teaching at the University of Turin. He emigrated to Switzerland and continued his work. His contribution to finite geometry is a small part of a large legacy, yet that part proved surprisingly relevant to physics.
-
 **What he did.** The Fano plane $\mathrm{PG}(2,2)$ has seven points and seven lines, with three points on each line and three lines through each point. Its finite automorphism group acts transitively on points and lines. This incidence symmetry does not prove a dynamically symmetric Hamiltonian, equal semantic roles or a unique physical frame; those require specified representations and couplings.
-
-**Analogy.** Imagine 7 people in a room. Split them into “committees” of 3 so that any two people sit together in exactly one committee. Try it! You will find it is possible in exactly one way—the Fano plane. (Hint: start with any triple, then try to add the rest while obeying “every pair lies in exactly one committee.” You will be struck by how rigidly the constraints fix the whole structure.)
 
 **Formally.** Points: $\{1, 2, 3, 4, 5, 6, 7\}$. Lines: $\{1,2,4\}$, $\{2,3,5\}$, $\{3,4,6\}$, $\{4,5,7\}$, $\{5,6,1\}$, $\{6,7,2\}$, $\{7,1,3\}$.
 
@@ -301,13 +281,9 @@ The results **differ by sign**: $(e_1 e_2) e_3 = -e_1 (e_2 e_3)$. But for elemen
 
 ### 3.6 Killing and Cartan (1888–1894) {#киллинг-картан}
 
-**Who.** Wilhelm Killing (1847–1923)—German mathematician who spent his career as a schoolteacher and lecturer in small institutions far from the great centers. Despite isolation he single-handedly carried out one of the greatest classifications in the history of mathematics. His work had gaps filled by Élie Cartan (1869–1951)—French mathematician later recognized as one of the foremost geometers of the 20th century. The irony: Killing made the discovery, Cartan the correct proof; together they created a pillar of modern mathematics.
-
 **What is a Lie algebra?** Before classification one must know what is being classified. A **Lie group** is a continuous symmetry group: rotations in space ($SO(3)$), unitary maps ($U(n)$), Lorentz transformations. A **Lie algebra** is the “infinitesimal version” of the group: instead of finite turns—infinitesimal ones. For example, the Lie algebra of a rotation group records infinitesimal rotations.
 
 Formally, a Lie algebra is a vector space with a bilinear antisymmetric bracket satisfying the Jacobi identity $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$. For a matrix Lie algebra the bracket is $[X,Y]=XY-YX$. An abstract Lie bracket need not be defined by a pre-existing associative product.
-
-**Analogy.** The Lie algebra records infinitesimal directions at the identity. It determines local group structure and, in finite dimension, its simply connected integration, but does not determine every global quotient group. The exponential map is local data and is not always globally surjective.
 
 **What they did.** Killing and Cartan asked: which finite-dimensional simple complex Lie algebras exist? “Simple” means indecomposable into smaller pieces (an analogue of prime numbers for groups). The answer is one of the most beautiful results in mathematics: besides four infinite families ($A_n, B_n, C_n, D_n$) corresponding to “ordinary” symmetries (unitary, orthogonal, symplectic maps), there are exactly **five exceptional** simple Lie algebras:
 
@@ -329,8 +305,6 @@ A Noether application requires an invariant variational action, not only covaria
 
 Octonions are non-associative—$(ab)c \neq a(bc)$ in general. That poses a serious problem: how to define physical operations (evolution, interactions) in an algebra where bracketing matters? Artin’s answer: one need not work with all three elements at once—it suffices to work with pairs.
 
-**Who.** Emil Artin (1898–1962)—Austrian-American mathematician, one of the great algebraists of the 20th century. Born in Vienna, worked in Hamburg. In 1937 he emigrated to the United States (his wife was partly Jewish), taught at Princeton and Indiana, returned to Hamburg in 1958. His style—elegance and minimalism: each theorem says exactly what is needed, not a word more.
-
 **What he did.** He proved **Artin’s theorem**: in an **alternative** algebra (satisfying the two alternative identities below) every subalgebra generated by two elements is associative. Octonions are alternative—and one checks:
 
 **Alternativity** means two identities for all $a, b$:
@@ -345,15 +319,11 @@ But **associativity** in general **fails** (we already saw $(e_1 e_2) e_3 \neq e
 
 The point of Artin’s theorem: although three arbitrary octonions need not obey $(ab)c = a(bc)$, any **pair** of octonions behaves like ordinary associative numbers. All expressions involving only **two** distinct octonions (in any combination) evaluate unambiguously—bracketing does not matter. Trouble begins only with three or more distinct elements.
 
-**Analogy.** Think of a dance pair: any two dancers can move in sync (associatively). Add a third and the order of interaction starts to matter. A trio can “tangle” if brackets are wrong. Artin proved: as long as we work with pairs, all is well.
-
 **Role [T/C].** Artin's theorem controls products in an alternative algebra; chosen Fano quaternionic subalgebras are associative. Standard $7\times7$ complex matrix multiplication and CPTP composition are associative independently of this theorem. Their Lindblad well-posedness does not rely on octonionic alternativity. Applying octonionic multiplication to a coupling model requires a separately defined representation; coherence entries are not themselves octonions by definition.
 
 ## 4. Quantum theory: from von Neumann to Lindblad {#квантовая-теория}
 
 ### 4.1 von Neumann (1932) {#фон-нейман}
-
-**Who.** John von Neumann (1903–1957)—Hungarian-American mathematician and physicist, often called the “last of the great mathematical universalists.” His scientific breadth is striking: mathematical foundations of quantum mechanics (1932), game theory (1944, with Morgenstern), computer architecture (von Neumann architecture, 1945), theory of self-reproducing automata, ergodic theory, functional analysis (von Neumann algebras), and participation in the Manhattan Project. Colleagues recalled his ability to switch instantly between unrelated fields and find unexpected links.
 
 **What he did.** In 1932, at age 28, he published *Mathematische Grundlagen der Quantenmechanik*, which put quantum mechanics once and for all on a rigorous mathematical foundation. The key innovation is the **density matrix** $\rho$ for mixed states (when the system is in a statistical mixture of pure states) and the equation of motion for a closed system:
 
@@ -365,8 +335,6 @@ A density matrix describes pure and mixed states. Off-diagonal coherences depend
 
 ### 4.2 Lindblad (1976) {#линдблад}
 
-**Who.** Göran Lindblad (1940–2008)—Swedish mathematical physicist at the Royal Institute of Technology (KTH) in Stockholm. His 1976 paper “On the generators of quantum dynamical semigroups” is among the most cited in mathematical physics (over 10,000 citations), though Lindblad himself remained relatively little known outside a narrow circle. Unlike von Neumann, whose name every physicist knows, Lindblad is known chiefly through his equation—yet that equation is used in quantum optics, condensed matter, quantum computing, and open-systems theory.
-
 **GKSL scope [T].** A fixed finite-dimensional linear generator of a norm-continuous CPTP semigroup has the form
 
 $$
@@ -375,7 +343,7 @@ $$
 
 This characterizes a class of generators; it does not select $H$, channels or rates. The commutator derivative is Hermitian, not necessarily entrywise real. Seven chosen projectors provide one dephasing model, not a consequence of $\Omega$.
 
-**Counterexample to the old mixing claim.** For $L_k=\sqrt\gamma|k\rangle\langle k|$, all diagonal populations are constant and off-diagonals decay at rate $\gamma$. The limit is the initial diagonal, not necessarily $I_7/7$. An amplitude-damping channel can increase purity and approach a pure state. Entropy increase and purity decrease require the relevant unital assumptions; convergence to $I_7/7$ additionally requires mixing/primitivity.
+**Dephasing versus mixing.** With zero Hamiltonian and $L_k=\sqrt\gamma|k\rangle\langle k|$, $\gamma>0$, the diagonal stays fixed and each off-diagonal decays at rate $\gamma$. Thus every diagonal state is stationary. Unitality alone does not imply convergence to $I_7/7$. Conversely a nonunital amplitude-damping channel can increase purity.
 
 The numerical feedback flow
 
@@ -389,13 +357,9 @@ is generally nonlinear. For locally Lipschitz state-preserving $M,a$, it remains
 
 A remarkable coincidence: in the same year 1976, independently of Lindblad, an Italian–Polish–Indian group reached the same result by another route.
 
-**Who.** Vittorio Gorini, Andrzej Kossakowski, George Sudarshan. The paper appeared alongside Lindblad’s (1976). Sudarshan (1931–2018)—outstanding Indian-American physicist, also known for quantum optics and tachyons.
-
 Gorini, Kossakowski and Sudarshan independently obtained the finite-dimensional quantum dynamical semigroup characterization. Its assumptions include linearity, complete positivity and the semigroup law. Finite dimension and coupling to an environment alone do not imply Markovian semigroup dynamics: memory, time-dependent control and state-dependent feedback require separate analysis. The generator form also has representation freedoms; it is not a unique physical evolution law.
 
 ### 4.4 Page and Wootters (1983) {#пейдж-вуттерс}
-
-**Who.** Don Page (b. 1948)—Canadian physicist, also known as one of the few students of Stephen Hawking who became leading researchers in their own right. William Wootters (b. 1951)—American physicist, co-author of the no-cloning theorem (1982).
 
 Page and Wootters proposed conditional dynamics relative to a **supplied clock subsystem** and a global constraint. The equation $\hat C|\Psi\rangle=0$ constrains a state; it does not say the Hamiltonian operator is zero. See [the original paper](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885).
 
@@ -411,8 +375,6 @@ when the denominator is positive. A covariant ideal clock and a suitable constra
 **T-53a scope.** A declared seven-element label set can be bijectively relabelled as $\mathbb Z_7$ or a chosen seven-point register **[T]**. This label-set equivalence does not prove that phase, dissipation or stratification generate the same clock, ordering, units or dynamics. Positional depth registers and scaling limits likewise require supplied order, embeddings and clock/constraint data; no aperiodic time or physical energy law is derived merely from O labels. Finite clock readouts, ideal conditional dynamics and the parameter of a dissipative flow must remain distinct. See [emergent time](../../proofs/dynamics/emergent-time).
 
 ### 4.5 Čencov and Petz {#ченцов-петц}
-
-**Who.** Nikolai Čencov (1930–1992)—Soviet mathematician, co-founder of information geometry, at the Steklov Mathematical Institute. His monograph *Statistical Decision Rules and Optimal Inference* (1972) laid foundations for the geometric approach to statistics, although outside the USSR these ideas became widely known only after translation into English. Dénes Petz (1953–2018)—Hungarian mathematician at the Budapest University of Technology and Economics, specialist in quantum information theory.
 
 Classical monotone metric uniqueness and quantum metric classification are different theorems. Petz's quantum metrics form an infinite family; Bures is the selected minimal SLD member under a fixed normalization, not the only monotone metric and not a unique MaxEnt inference rule. See [Petz (1996)](https://www.sciencedirect.com/science/article/pii/0024379594002118).
 
@@ -432,7 +394,7 @@ $$
 
 Thus it is **one quarter of SLD Fisher information**, not the unscaled tensor. A metric distance extends to boundary states; this formula's full-rank denominators must not be treated as a globally smooth boundary tensor. CPTP maps contract $d_B$ **[T]**. Smooth monotone metrics are comparable on compact full-rank subsets, with constants depending on the eigenvalue floor; this is not a universal boundary bi-Lipschitz or physical-prediction equivalence.
 
-**Corrected numerical example.** For $\rho=\operatorname{diag}(3/7,1/7,1/7,1/7,1/7,0,0)$ and $\sigma=I_7/7$,
+**Example.** For $\rho=\operatorname{diag}(3/7,1/7,1/7,1/7,1/7,0,0)$ and $\sigma=I_7/7$,
 
 $$
 P(\rho)=13/49,\quad f=(\sqrt3+4)/7\approx0.8188644,\quad d_B\approx0.6018897.
@@ -444,15 +406,11 @@ These are state-space numbers, not a clinical distance from “chaos”. The cho
 
 Everything above in this section describes **local** dynamics: what happens at each instant. But some effects appear only under **cyclic** evolution—when the system returns to its initial state yet “remembers” that it completed a loop.
 
-**Who.** Michael Berry (b. 1941)—British physicist, professor at the University of Bristol, knighted in 1996. He is known for extracting deep physics from everyday phenomena, from rainbows to coffee stains.
-
 **What he did.** He discovered the **geometric phase** (1984): under adiabatic cyclic variation of Hamiltonian parameters the quantum state picks up an extra phase determined by the geometry (curvature) of parameter space, not by dynamical phase evolution. Similar effects were noticed earlier (Pancharatnam in optics, 1956), but Berry grasped their **universality**.
 
 $$
 \gamma_n = i \oint \langle n(\mathbf{R}) | \nabla_{\mathbf{R}} | n(\mathbf{R}) \rangle \cdot d\mathbf{R}
 $$
-
-**Analogy.** Carry a compass needle along a closed path on a sphere (parallel transport). Back at the start, the needle has rotated—even though you never twisted it locally. That “angle deficit” is a geometric phase fixed by the sphere’s curvature and the area enclosed by the path.
 
 **Role [C/H].** A Berry phase records the geometry of a supplied adiabatic cyclic eigenstate bundle. It is not automatically a quantized topological invariant, an energy barrier or protection against decoherence. Protection requires a specified encoding, spectral gap, perturbation model and error estimate. Temperature alone does not fix a coherence lifetime as $\hbar/(k_BT)$. Relating a geometric phase to the phase Gap statistic or biological memory remains an explicit bridge hypothesis; see [Gap dynamics](../dynamics/gap-dynamics).
 
@@ -460,21 +418,15 @@ $$
 
 ### 5.1 Gelfand and Naimark (1943) {#гельфанд-наймарк}
 
-**Who.** Israel Gelfand (1913–2009)—one of the major mathematicians of the 20th century, based in Moscow. His famous seminar at Moscow State University (1943–1989) was a world intellectual hub. Mark Naimark (1909–1978)—Soviet mathematician in functional analysis and representation theory.
-
 **What they proved.** A result Connes later called the “basic duality of algebraic geometry”—the **Gelfand theorem**: every commutative $C^*$-algebra $\mathcal{A}$ is isomorphic to the algebra $C_0(X)$ of continuous functions vanishing at infinity on some locally compact Hausdorff space $X$, and conversely:
 
 $$
 \mathcal{A} \cong C_0(X) \quad \Leftrightarrow \quad X = \mathrm{Spec}(\mathcal{A})
 $$
 
-**Analogy.** A commutative $C^*$-algebra recovers its locally compact Hausdorff spectrum and topology. Distances and smooth structure are additional data; they do not follow from the topological algebra alone. A spectral triple adds a representation and Dirac operator to address metric geometry.
-
 **Role [C/H].** A supplied commutative $C^*$-algebra has a locally compact Hausdorff spectrum **[T]**. For example $\mathbb C^3$ has a three-point spectrum. The theorem reconstructs topology, not a metric or four-dimensional spacetime from commutativity alone. Macroscopic means and quantum central-limit fluctuations are different scalings; fluctuations need not be commutative. A UHM spacetime interpretation requires the actual limiting algebra, embeddings and geometric data. See [emergent manifold](../../proofs/physics/emergent-manifold).
 
 ### 5.2 Connes (1990–1996) {#конн}
-
-**Who.** Alain Connes (b. 1947)—French mathematician, Fields medalist (1982), professor at the Collège de France and IHES—the institute Grothendieck left. Connes is among the few mathematicians whose programme explicitly aims to unify quantum mechanics and gravity. His approach differs radically from string theory and loop quantum gravity: instead of quantizing spacetime he proposes to **replace** spacetime with an algebra.
 
 **What he built.** Connes asked whether geometry can survive without space. His answer—**noncommutative geometry**—matured over two decades. Landmarks:
 
@@ -526,8 +478,6 @@ Time-register limits, spatial-charge interpretations and a product $\mathbb R\ti
 
 ### 6.1 Shannon (1948) {#шеннон}
 
-**Who.** Claude Shannon (1916–2001)—American mathematician and engineer, “father of information theory.” He worked at Bell Telephone Laboratories. His 1937 master’s thesis applying Boolean algebra to switching circuits is often ranked among the most influential master’s theses ever. Shannon was known for eccentricity as well as depth: juggling, unicycling the Bell Labs corridors, building “useless” machines.
-
 **What he did.** In 1948 he published “A Mathematical Theory of Communication”—one of the most influential scientific papers of the 20th century. He founded **information theory**: entropy as uncertainty, the communication channel as an abstraction, channel capacity as a fundamental limit. He proved two coding theorems—source coding (compression) and channel coding (reliable transmission over noise). Before Shannon “information” was vague; after him it became a precise measurable quantity.
 
 **Formally.** Shannon entropy:
@@ -542,11 +492,7 @@ Channel capacity $C = \max_{p(x)} I(X; Y)$, where $I(X;Y)$ is mutual information
 
 ### 6.2 Hamming (1950) {#хэмминг}
 
-**Who.** Richard Hamming (1915–1998)—American mathematician at Bell Labs alongside Shannon. The story of his code shows how irritation begets mathematics. In the late 1940s Bell Labs used relay computers. When a punch-card error occurred the machine halted for an operator. On weekends there were no operators, so jobs Hamming started Friday were still broken Monday. “If the machine can detect an error,” he reasoned, “why can’t it correct it itself?” Practical annoyance spawned error-correcting-code theory.
-
 **What he did.** He invented the **Hamming code** $H(7,4)$: a linear single-error-correcting code. Four message bits are encoded into a 7-bit word using three parity bits. It is the **perfect single-error-correcting** code: each of the $2^7 = 128$ binary 7-tuples is either a codeword or lies at Hamming distance exactly 1 from a **unique** codeword.
-
-**Analogy.** You send a message over a noisy channel. Instead of four symbols you send seven, adding three “check” symbols. If one symbol flips you can locate and correct it. The consciousness analogy: four “informational” dimensions ($A, S, D, L$) carry content and three “structural” ones ($E, O, U$) provide stability. Limits matter: unlike Hamming codes, “errors” in consciousness are not random bit flips but dissipative loss of coherence, and “correction” is not a deterministic algorithm but regeneration $\mathcal{R}$.
 
 **Formally.** Parity-check matrix:
 
@@ -570,11 +516,7 @@ The finite Fano automorphism group and an appropriate signed frame subgroup of $
 
 ### 7.1 Noether (1918) {#нётер}
 
-**Who.** Emmy Noether (1882–1935)—German mathematician, co-founder of abstract algebra. Her path in science was a fight against institutional barriers. In 1915 David Hilbert invited Noether to Göttingen, but the philosophy faculty denied her the right to lecture—because she was a woman. Hilbert, indignant, told the faculty: “I do not see that the sex of the candidate is an argument against her admission as Privatdozent. After all, we are a university, not a bath house.” For four years Noether lectured formally under Hilbert’s name. She habilitated only in 1919. In 1933, after the Nazis took power, she was dismissed as Jewish and emigrated to Bryn Mawr College in the US. She died in 1935 at 53 from post-operative complications. Einstein’s *New York Times* obituary called her “the most significant creative mathematical genius thus far produced since the higher education of women began.”
-
 **What she proved.** Noether's first theorem associates an on-shell conserved current with a differentiable one-parameter variational symmetry of a supplied action. A conserved integrated charge also requires suitable boundary conditions. This conditional statement does not apply to every symmetry of an arbitrary dissipative physical system.
-
-**Analogy.** Time translation, spatial translation and rotation symmetries of an appropriate action lead to energy, momentum and angular-momentum currents. Applying this reasoning to $G_2$ requires an actual $G_2$ action on fields and a variational model, rather than the automorphism group alone.
 
 **Formally.** If the action $S[\phi]$ is invariant under a continuous transformation $\phi \to \phi + \epsilon \delta\phi$, there exists a current $J^\mu$ with $\partial_\mu J^\mu = 0$ (conservation) and a charge $Q = \int J^0 d^3x$ with $dQ/dt = 0$ (time-independent).
 
@@ -584,19 +526,13 @@ The finite Fano automorphism group and an appropriate signed frame subgroup of $
 
 ### 7.2 Picard–Lindelöf {#пикар-линделёф}
 
-**Who.** Émile Picard (1856–1941)—French mathematician, perpetual secretary of the French Academy of Sciences. Ernst Lindelöf (1870–1946)—Finnish mathematician, also known for complex analysis.
-
 **What they proved.** **Existence and uniqueness** for ordinary differential equations: if the right-hand side $\dot{x} = f(t, x)$ is Lipschitz in $x$, a solution exists and is unique in some neighborhood of the initial data. This is a cornerstone of analysis; without it one cannot speak of a theory’s “predictivity”: non-unique solutions yield no predictions.
 
 **Typed application [T].** Local Lipschitz coefficients give local uniqueness. For the kernel's numerical flow, positivity/trace tangent conditions make compact $D_N$ forward invariant, giving global forward continuation. Finite dimension or a bounded linear part alone does not prove this for arbitrary nonlinear feedback or negative times. Uniqueness of trajectories is not uniqueness of an attractor, capability, experience or physical interpretation.
 
 ### 7.3 Perron–Frobenius {#перрон-фробениус}
 
-**Who.** Oskar Perron (1880–1975)—German mathematician, among the long-lived of the field (died at 95). Georg Frobenius (1849–1917)—German mathematician at the University of Berlin, co-creator of representation theory.
-
 **What they proved.** A primitive nonnegative matrix has a positive simple Perron eigenvalue strictly greater in modulus than every other eigenvalue, and a positive eigenvector unique after normalization. To interpret normalized powers as probability evolution, one additionally supplies a stochastic normalization.
-
-**Analogy.** A primitive stochastic transition matrix on a finite graph forgets its initial probability distribution and approaches its unique stationary distribution. Irreducibility and aperiodicity are the relevant hypotheses. A quantum generator acts on matrices and is not the seven-point nonnegative transition matrix of this analogy.
 
 **Conditional channel analogue.** A primitive finite-dimensional quantum channel has a unique faithful stationary state and mixing behavior; that state is $I_N/N$ only with the corresponding unital assumptions. For a generator, primitivity concerns the resulting positive evolution maps, not calling the generator matrix nonnegative.
 
@@ -626,8 +562,6 @@ The three strands provide compatible tools after their data and bridges are supp
 | Shannon and discrimination | Bounds for specified statistical models | Ensemble, channel, priors and finite-sample scope |
 | Noether | Conserved currents for invariant variational systems | Action and currents, not dissipative covariance alone |
 | ODE/Perron–Frobenius | Conditional well-posedness and primitive mixing | Domain invariance; nonlinear attraction separately |
-
-The legacy heading enumerates the historical catalogue. The table now separates mathematical results from model choices; it does not label every UHM bridge [T].
 
 ## 10. Two tracks to $N = 7$ {#два-трека}
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 19
 title: "Stability: Margins and Controlled Dynamics"
-description: "Exact Hilbert–Schmidt distance to purity boundaries, Bures lower bound (T-104), Grönwall trajectory perturbation bounds, local exponential stability, and purity-flux balance"
+description: Exact purity margins, a family with an exact Bures radius, and the conditions for stable recovery.
 ---
 
 # Stability: geometric margins and controlled dynamics
@@ -50,13 +50,30 @@ $$
 
 For traceless Hermitian $X=X_+-X_-$, let $T=\mathrm{Tr}X_+=\mathrm{Tr}X_-$. Then $\|X\|_2^2\le2T^2$. Fuchs–van de Graaf gives $T\le\sqrt{1-F}\le d_B$, proving the estimate without spectral assumptions.
 
-In the family $\rho_a=\mathrm{diag}(a,(1-a)/6,\ldots,(1-a)/6)$, $a\ge1/7$, a radial boundary candidate has $a_c=(1+\sqrt6)/7$. Distance to **this candidate** is
+### An exact Bures radius for a family of spectra {#bures-family}
+
+[T] Fix $p_c=2/7$. For $\rho_a=\operatorname{diag}(a,(1-a)/6,\ldots,(1-a)/6)$ with $a\ge a_c=(1+\sqrt6)/7$, the nearest boundary includes $\rho_{a_c}$. In particular
 
 $$
-d_B(\rho_a,\rho_{a_c})=\sqrt{2(1-\sqrt{aa_c}-\sqrt{(1-a)(1-a_c)})}.
+r_B(\rho_a)^2=2(1-\sqrt{aa_c}-\sqrt{(1-a)(1-a_c)}).
 $$
 
-This is an upper bound on $r_B$ unless global optimality of the candidate is separately proved. Agreement with numerical optimization on a finite grid is not that proof. For $a_c<a<1$, the candidate’s expansion starts with $r^2=(49\sqrt6/80)(P-2/7)^2$; general $r_B$ is not determined by purity alone.
+Here is a proof that also tests whether purity alone fixes the radius. Let $Q$ be an orthogonal projector of rank $k$ with $1\le k<7$, $a=\operatorname{Tr}(Q\rho)$ and $b=\operatorname{Tr}(Q\sigma)$. At the boundary,
+
+$$
+\frac{b^2}{k}+\frac{(1-b)^2}{7-k}\le P(\sigma)=2/7,\qquad
+b\le b_k=\frac{k+\sqrt{k(7-k)}}7 .
+$$
+
+Indeed, dropping the off-diagonal blocks only decreases squared norm, and the trace bounds each remaining block by Cauchy–Schwarz. Insert $Q+(I-Q)$ between the square roots, use the triangle inequality and $\|AB\|_1\le\|A\|_2\|B\|_2$ for trace and Hilbert–Schmidt norms. This gives
+
+$$
+\|\sqrt\rho\sqrt\sigma\|_1\le\sqrt{ab}+\sqrt{(1-a)(1-b)}.
+$$
+
+The right side increases up to $b=a$. For $k=1$ and $Q$ on the first coordinate, $b_1=a_c$. The candidate is uniform within both blocks and attains both bounds. The argument includes noncommuting competitors. Expanding at $a_c$ gives $r_B^2=(49\sqrt6/80)(P-2/7)^2+O((P-2/7)^3)$ from above.
+
+Now take $\rho=Q/2$ for $k=2$. The same bounds are attained at $\sigma=b_2 Q/2+(1-b_2)(I-Q)/5$, giving $r_B^2=2(1-\sqrt{b_2})$. This state and $\rho_{(1+\sqrt{15})/7}$ both have purity $1/2$. Their radii differ despite identical Hilbert–Schmidt margins.
 
 ## 4. Trajectory stability under field perturbations
 
@@ -90,7 +107,7 @@ $$
 \dot P=2\mathrm{Tr}(\rho\mathcal D\rho)+2a\bigl(\mathrm{Tr}(\rho\sigma)-P\bigr).
 $$
 
-The Hamiltonian contribution vanishes. Injection may increase, decrease or preserve purity. Normalized Fano dephasing $\mathcal D\rho=-(2\gamma/3)\rho_{\mathrm{off}}$ contributes $-(4\gamma/3)\|\rho_{\mathrm{off}}\|_2^2$. An arbitrary non-unital GKSL term has a different sign.
+The Hamiltonian contribution vanishes. Injection may increase, decrease or preserve purity. Normalized Fano dephasing $\mathcal D\rho=-(2\gamma/3)\rho_{\mathrm{off}}$ contributes $-(4\gamma/3)\|\rho_{\mathrm{off}}\|_2^2$. A non-unital GKSL term can have either sign, depending on the input.
 
 In the selected $a=\kappa g_V(P)$ model with $g_V=0$ below the cut, the closed baseline generator keeps $I/7$ fixed. A positive constant $\kappa_b=\omega_0/7$ [D] does not automatically produce viability: a closed gate or coinciding target makes injection vanish. Crossing needs a specified external drive or different gate model. Medical necessity does not follow from this scheme.
 

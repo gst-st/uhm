@@ -116,9 +116,18 @@ compares to a chosen model and may even be negative; they must not be interchang
 
 $\Phi\ge1$ is an explicit choice of HS weight balance. The inequality $\Phi\le7P-1$ does not force a universal conscious threshold: at $P=2/7$ it gives $\Phi\le1$, with equality only for uniform diagonal. For extension mode, $D\ge2\iff S_{vN}\ge\log2$ is exact; choosing one bit as a phenomenal threshold remains a bridge. Calibration and biological universality of all gates are **[H]**.
 
-### Proposition: impossible Boolean profiles [T]
+### Which gate profiles occur? [T] {#gate-profiles}
 
-The formal product of three purity bins with two integration and two differentiation outcomes has twelve labels. If $P<2/7$, however, $\Phi<1$ necessarily. At $P=2/7$, $\Phi\ge1$ forces $\Phi=1$ and uniform diagonal, while the strict viability gate still fails. Thus the twelve labels are not twelve independent nonempty state regions. The old below-threshold “flooded/white-out” regions are **retracted [✗]**.
+Use the three bins $P\le2/7$, $2/7<P\le3/7$ and $P>3/7$, and record the truth values of $\Phi\ge1$ and $D\ge2$. **All twelve labels occur** for the native proxy. Two occur only at the boundary. Indeed $\Phi\le7P-1$ implies that the first bin can pass integration only at $P=2/7$ with a uniform diagonal. Its strict purity test still fails.
+
+Here is a construction. In each bin prescribe respectively $P=2/7,5/14,4/7$.
+
+* **Integration fails.** Use a diagonal with one entry $t$ and six entries $(1-t)/6$. As $t$ increases from $1/7$ to $1$, purity $t^2+(1-t)^2/6$ covers the three values. Putting the large entry at E gives $\mathrm{Coh}_E\ge4/7$ at all three values, since the six small squares sum to at most $6/49$ and $P\ge2/7$. Putting a small entry there gives $\mathrm{Coh}_E\le1/14$.
+* **Integration passes.** Set $z=7P-1$, so $z=1,3/2,3$. Keep the diagonal uniform. On a block of $m$ axes put every off-diagonal entry equal to $s/7$, with $s=\sqrt{7z/(m(m-1))}$, and leave the other off-diagonals zero. For $m=6,7$ one has $0<s<1$. The block is $((1-s)I_m+sJ_m)/7$ with $J_m$ all ones, hence positive definite. Direct summation gives $\Phi=z$ and the prescribed purity. With six axes excluding E, $\mathrm{Coh}_E=1/(49P)\le1/14$. With all seven, $\mathrm{Coh}_E=(1+2z)/(7(1+z))\ge3/14$.
+
+Thus the proxy cut $\mathrm{Coh}_E\ge1/6$ takes both values even with positive populations and L1. For unrestricted product extensions pair each native example with $I_2/2$ or $\operatorname{diag}(0.99,0.01)$, giving $D=2$ or $D<2$ at rank two. A fixed physical lift may restrict these choices.
+
+In the proxy model ten labels have nonempty interior. For the two diagonal examples at $2/7$ decrease $t$ slightly to obtain strict inequalities. All other off-boundary examples already have strict margins and full rank. The two boundary labels cannot have interior because arbitrarily small mixing with $I/7$ reduces their purity below $2/7$.
 
 ### Proposition: conservative gate stability [T] {#устойчивость-ворот}
 
@@ -132,7 +141,7 @@ For the canonical E-projection, $|\mathrm{Coh}_E-\widehat{\mathrm{Coh}}_E|\le28\
 
 **Proof.** $|P-\widehat P|=|\langle\Gamma-\widehat\Gamma,\Gamma+\widehat\Gamma\rangle_{HS}|\le2\delta$ since state HS norms are at most one. The diagonal projection is an HS contraction, giving the same bound for $Q$. Use $P,Q\ge1/7$ in the reciprocal and quotient differences. For $\Phi=P/Q-1$, the two terms are bounded by $14\delta$ and $98\delta$. For the E numerator $B=\|\pi_E\Gamma\|_{HS}^2\le P$, $|B-\widehat B|\le2\delta$ and the two terms in $B/P$ sum to at most $28\delta$.
 
-A gate is certified robustly only if its uncertainty interval stays on the required side of every boundary. A partial record reports unknown tests rather than guessing them. Literal extension entropy is not covered by the proxy bound.
+**Testing the signs directly.** In the fixed frame let $\Pi$ project onto the diagonal. Then $\Phi\ge1$ iff $P-2Q\ge0$. This last expression is the quadratic form of the HS reflection $I-2\Pi$. Its error is at most $2\delta$ by the same argument as for purity. Similarly $D^{7D}\ge2$ iff $6B-P\ge0$. The operator $6\pi_E-I$ has norm 5, giving an error at most $10\delta$. These smaller margins test signs without estimating ratios. An extension's entropy still needs separate data.
 
 ## 3. Experience and the scope of No-Zombie claims
 
@@ -192,11 +201,11 @@ $$
 f(\rho,\sigma)=\operatorname{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho},\qquad F=f^2,\qquad d_B^2=2-2f.
 $$
 
-The square convention is recorded to prevent threshold ambiguity. These are standard state metrics, not the canonical $R$.
+Here $d_B$ is a metric. The overlap $f$ and fidelity $F$ are similarities, both equal to one at coincident states.
 
-### Corrected convergence statement [T] {#теорема-4-3}
+### Convergence and successive fidelity [T] {#теорема-4-3}
 
-If a state map $T$ has an orbit $\rho_n=T^n\rho_0$ converging to a state $\rho_*$, then $f(\rho_{n-1},\rho_n)\to1$ by continuity. A sufficient condition is a uniform contraction $d(T\rho,T\sigma)\le qd(\rho,\sigma)$ with $q<1$ on a complete invariant metric state space; Banach's theorem then yields convergence. CPTP gives nonexpansiveness in appropriate metrics, not strict contraction or a unique fixed point.
+For an orbit $\rho_n=T^n\rho_0$ converging in matrix norm, $f(\rho_{n-1},\rho_n)\to1$ by continuity. A uniform contraction on a complete invariant state space suffices if convergence in its metric implies matrix convergence. A CPTP map need not be strictly contractive.
 
 For the **coherent dephasing-anchor** self-model
 
@@ -318,7 +327,7 @@ Squared norms are used consistently. State validation, extension entropy and met
 | T-86: universal L4 unreachability from Postnikov + incompleteness | **[✗]**; inverse tower and conditional resource bound |
 | $P>6/7$ defines nested L4 | **[✗]**; incompatible with inherited L2 window |
 | CPTP alone forces strict contraction and positive consecutive fidelity | **[✗]**; stated contraction/convergence assumptions |
-| Twelve Boolean gate labels are twelve nonempty regions | **[✗]**; feasibility bound $\Phi\le7P-1$ **[T]** |
+| Integration can pass at $P<2/7$ | [✗] The two low-purity passes are confined to [the equality surface](#gate-profiles) [T] |
 | Three controls force an $A_4$ transition | **[✗]**; see the [normal-form conditions](#бифуркационные-критерии) |
 | Adaptive generalisation universally forces canonical $R\ge1/3$ | **[✗]**; explicit task/resource bridge needed |
 

@@ -23,6 +23,8 @@ Give each configuration two link variables and a particle carrying a colour at o
 
 For a finite group the permutations extend linearly to unitaries. Averaging the site actions projects onto invariant states. Both moves and their sum preserve that space. With the eight unit quaternions as colours and link variables, each site has a nonempty invariant state obtained by uniformly superposing the configurations with the particle there. Transport exchanges these states. This is a finite gauge-compatible matter dynamics; the choice of gauge group and link degrees of freedom is input.
 
+A change of coordinates at the middle site alone inserts $g_B^{-1}g_B$ into the product. If the apparatus changes only the first link, the product becomes $Vg_BU$. With invertible links this equals $VU$ only for $g_B=I$, although a single input fixed by the inserted operation can miss the difference.
+
 ## Closing the loop {#loop}
 
 Add a controlled direct arm from A to C with transporter $D$. Compare it with the two-link route, matched in arrival time and with a common coherent source and detector. The relative operator $W=D^\dagger VU$ transforms by conjugation at A. For unitary arms and normalized input $x$, the four intensities $I_s=\|Dx+sVUx\|^2$ give

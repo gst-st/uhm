@@ -6,7 +6,7 @@ description: "Experiential space as a category"
 
 # Experiential space: declared geometry and categories
 
-A space of qualities and its interpretation must be supplied [D/I/H]. The symmetry group of a numerical state model does not uniquely determine a category of experience. The old universal T-42a uniqueness claim is withdrawn [✗]; [conditional RI rigidity](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) concerns comparison of specified complete encoders.
+Take two preparations with identical reported qualities. To predict future reports from the present one, every allowed intervention must keep such preparations indistinguishable. This test depends on a specified space of qualities and a readout [D/I/H]. The [RI rigidity theorem](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) compares complete encoders.
 
 ## Objects and spectral data
 
@@ -18,7 +18,9 @@ In the native model an $E$ basis axis has dimension one, so $\mathbb P(\mathbb C
 
 One may choose the fundamental groupoid $\Pi_1(Y)$ of paths modulo endpoint homotopy; all its arrows are invertible. Alternatively Moore paths with duration give strictly associative concatenation. Directed histories require a separately stated direction and allowable transitions. These categories are not automatically equivalent to continuous transformations or CPTP processes.
 
-For an object readout $q:X_N\twoheadrightarrow Y$, a quantum channel descends to a process on $Y$ exactly when it preserves the fibers of $q$ (condition **DC**). On the collection of such channels the descended maps preserve identity and composition [T]. Without that condition, $F(\Lambda)$ is undefined, even if $q$ is Lipschitz. Critically, for the partial-trace readout $q(\Gamma)=\rho_E=\operatorname{Tr}_{\bar E}(\Gamma)$ on an extended bipartite register $\mathcal H_E\otimes\mathcal H_{\bar E}$, fiber-descent (DC) **forces semi-causality** (no $\bar E \to E$ signalling or interaction [T]). Therefore open interacting processes cannot descend as standalone maps on $\rho_E$; the **Observable Closure Theorem** ([operational closure](/docs/proofs/consciousness/operational-closure)) provides the operational replacement. [Descent criterion and proof](/docs/proofs/categorical/categorical-formalism#4-функтор-f-на-морфизмах).
+For $q:X_N\twoheadrightarrow Y$ one can ask for a map of **points** $f_\Lambda$ with $f_\Lambda q=q\Lambda$. It exists exactly when the channel preserves the fibers of $q$ [T]. A continuous $f_\Lambda$ acts on paths by postcomposition and respects endpoint homotopy. Giving the image of a point still leaves the choice of a path to that image open.
+
+For a tensor register with $q=\operatorname{Tr}_{\bar E}$ the same test forbids signalling from $\bar E$ to $E$ in the output marginal. Interactions can still affect joint statistics. If the test fails, one may retain enough [observable statistics](/docs/proofs/consciousness/operational-closure) to predict the allowed records. [Descent criterion](/docs/proofs/categorical/categorical-formalism#4-функтор-f-на-морфизмах).
 
 ## Metrics and quotient constructions
 
@@ -42,11 +44,7 @@ A continuous $q:X_N\to Y$ induces a geometric morphism of open-cover sheaf topoi
 
 ## Status
 
-Ray geometry, sheaf construction and valid path categories are [T at supplied data]. The quality space, encoder, context and interpretation are [D/I/H]. Universal canonicity, a unique factor metric, automatic phenotype from $E$ occupancy, and unrestricted process functoriality are withdrawn [✗]. See [categorical formalism](/docs/proofs/categorical/categorical-formalism) and [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol).
-
-## Historical section addresses
-
-The corrected scope of statements at these addresses is given above.
+The [categorical formalism](/docs/proofs/categorical/categorical-formalism) separates the geometry of $Y$ from its interpretation. A [measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol) must specify how to compare predictions for preparations assigned to one fiber.
 
 <a id="-extension"></a>
 <a id="chapter-summary"></a>

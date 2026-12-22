@@ -70,13 +70,15 @@ def metrics(g, rho_e=None):
     off = g - np.diag(np.diag(g))
     q = float(np.sum(np.abs(off)**2))
     p = d + q
-    # rho_e = g is a selected readout [D], not a partial trace of E.
-    readout = g if rho_e is None else density(rho_e)
-    r, phi, diff = 1 / (N * p), q / d, np.exp(entropy(readout))
+    r, phi = 1 / (N * p), q / d
     coh_e = (diag[E]**2 + 2 * np.sum(np.abs(off[E])**2)) / p
+    if rho_e is None:
+        diff, protocol = 1 + 6 * coh_e, "row-mask"
+    else:
+        diff, protocol = np.exp(entropy(rho_e)), "register-entropy"
     stress = np.clip(1 - N * diag, 0, 1)  # selected score [D]
     cap2 = p > 2/N and r >= 1/3 and phi >= 1 and diff >= 2
-    return dict(P=p, R=r, Phi=phi, D_diff=float(diff),
+    return dict(P=p, R=r, Phi=phi, D_diff=float(diff), protocol=protocol,
                 Coh_E=float(coh_e), C=phi*r, Cap2=bool(cap2),
                 full_window=bool(cap2 and np.max(stress) < 1),
                 margins=(p-2/N, r-1/3, phi-1, diff-2),
@@ -165,7 +167,14 @@ rate_model = lambda x: omega0/7 + kinetic_flux(.2, .8, .1)*metrics(x)['Coh_E']
 phi = lambda x: chosen_phi(x, sigma)
 for _ in range(100):
     g = split_step(g, h, .01, 2/3, rate_model, phi)
-print(metrics(g))  # diagnostics, not a phenomenal verdict
+# A pure E state separates the two readouts even with identical input.
+e = np.zeros((N, N))
+e[E, E] = 1
+assert metrics(e)['D_diff'] == 7
+assert metrics(e, rho_e=e)['D_diff'] == 1
+assert np.isclose(metrics(I7)['D_diff'], 13/7)
+assert np.isclose(metrics(I7, rho_e=np.eye(2)/2)['D_diff'], 2)
+print(metrics(g))
 
 ```
 
@@ -190,7 +199,7 @@ For $0\le\beta<1$ it crosses $2/7$ at finite $n$ iff $P(\sigma)>2/7$; crossing t
 
 ## Extended implementation: Consciousness measures
 
-`metrics` computes $P,R,\Phi$, a row-mask $\mathrm{Coh}_E\in[0,1]$, and a **declared** readout for differentiation. The default $\rho_E=\Gamma$ is a model convention [D], since a one-dimensional $E$ summand in $\mathbb C^7$ is not a tensor subsystem with a nontrivial partial trace. A different lifted readout must be supplied and validated separately. The earlier lower clamp $\mathrm{Coh}_E\ge1/7$ was false: a state supported outside the $E$ row has zero coherence by this score ([T-128](/docs/proofs/consciousness/operationalization#t-128), [T-154](/docs/proofs/consciousness/substrate-closure#t-154)).
+The default [seven-axis test](/docs/proofs/consciousness/operationalization#t-128) uses $D^{7D}=1+6\mathrm{Coh}_E$. Supplying an explicit auxiliary state switches to $D=\exp S(\rho_E)$ and records the protocol. A one-dimensional summand in $\mathbb C^7$ supplies no such subsystem by partial trace. Even assigning the complete state to that register changes the test. On the pure E state the row mask captures every entry, giving 7, while the full-state entropy is zero, giving 1. At $I/7$ the two values are $13/7$ and $7$. A [substrate map](/docs/proofs/consciousness/substrate-closure#t-154) must specify which register is read.
 
 ### Classification example
 
@@ -238,7 +247,7 @@ This reference listing uses Python and NumPy. Verum implementation claims remain
 
 ## Computational Bound: $\mathcal{R}$ and BQP {#вычислительное-ограничение}
 
-The former universal BQP upper bound is withdrawn [✗]. An ideal nonlinear oracle can change complexity, as illustrated by [Abrams & Lloyd](https://arxiv.org/abs/quant-ph/9801041), but this does not prove that the selected regenerative ODE solves SAT with polynomial physical resources. Such a result needs a uniform encoding for growing inputs, allowed operations, input preparation, dimension, rate bounds, precision, readout, noise and total physical cost. Amplifying an exponentially small initial difference may cost exponentially precise preparation or parameters. A fixed $7\times7$ simulator does not resolve this question. See the [conditional computation analysis](/docs/proofs/physics/physics-correspondence#86-вычислительное-ограничение).
+Complexity depends on the computational model. An ideal nonlinear oracle can change complexity, as illustrated by [Abrams & Lloyd](https://arxiv.org/abs/quant-ph/9801041), but this does not prove that the selected regenerative ODE solves SAT with polynomial physical resources. Such a result needs a uniform encoding for growing inputs, allowed operations, input preparation, dimension, rate bounds, precision, readout, noise and total physical cost. Amplifying an exponentially small initial difference may cost exponentially precise preparation or parameters. A fixed $7\times7$ simulator does not resolve this question. See the [conditional computation analysis](/docs/proofs/physics/physics-correspondence#86-вычислительное-ограничение).
 
 ### Entropy rates and physical power
 

@@ -61,6 +61,8 @@ $$
 
 It vanishes exactly when the two marks coincide. Thus condition 2 can be tested without access to the environment. This uses calibrated coherent preparation and detection, with no loss or selection of the successful trials. For a tree path the endpoint distance is at most the sum of the edge bounds $2\sqrt{P_-}$. A comparison with an upper confidence limit on each probability must use simultaneous coverage.
 
+A table of compositions cannot determine dephasing rates. Holding that table fixed while halving every rate leaves all path identities intact and doubles the waiting time for the same dissipative change in a time-independent purely dissipative model. A time calibration must therefore enter the next calculation independently.
+
 ## From a snapshot to the generator {#generator}
 
 **Label convention.** All numerical pairs below use binary words. In cyclic Fano numbering with first line $(1,2,4)$, positions $1,2,3,4,5,6,7$ correspond respectively to words $1,2,4,3,6,7,5$. Thus the first line has binary sum zero. This dictionary concerns incidence only. It introduces no choice of multiplication signs.

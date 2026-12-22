@@ -71,6 +71,8 @@ In the second test the common point may depend on the other pair. To see what th
 
 **A device with fifteen positions.** In the control model, name positions and commands by nonzero four-bit words. A command adds its word bitwise modulo two. If this would produce zero the position stays unchanged. Commands 1 and 2 disagree on $\{1,2,3\}$. Agreement at position 4 adds the square $\{4,5,6,7\}$. Choosing agreement at position 8 instead adds $\{8,9,10,11\}$. Both minimal blocks occur in the same device. Commands 4 and 8 disagree on $\{4,8,12\}$, disjoint from the first triple.
 
+The closure experiment has a one-sided interpretation. Discovering an eighth distinguishable position refutes closure of the tested seven under the enlarged commands. Failing to reach it certifies a bound only after checking **every** transition of the proposed closed set. A larger source may contain that very set as a [proper subsystem](/docs/core/foundations/independent-distinctions#layers).
+
 ## Separating hypotheses from conclusions {#limits}
 
 | Control | What survives | Where the inference breaks |

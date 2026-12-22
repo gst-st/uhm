@@ -11,6 +11,8 @@ Here *stable* means that all future answers to the declared questions agree for 
 
 The [derivation from action and observation](./action-origin) explains when these controls can be obtained from a larger repertoire. It recovers reversibility, unique refusals and the square law. It also tells us when the seven positions exhaust the sector.
 
+In the [shared-register problem](/docs/reference/premises#shared-register) seven counts possible error locations. Here it counts distinguishable instrument positions. To identify the two counts in one experiment, match each error location to an instrument position and test how commands transport those labels.
+
 ## What has to be measured {#rules}
 
 Take a set of preparations with decidable equality, of unspecified size. Fix three controls $F,G,T$. These are explicit requirements [P].
@@ -141,6 +143,8 @@ Here sign bits add modulo two. A signal means that some measured triple, includi
 **Prospective test.** Freeze the preparations, questions, intervention tables and list of trials. Record the prediction from the moves before acquiring any signs. Check sign repeatability, address support, amplitudes and visibility on fresh trials. A failed control rejects the joint model for that system. Missing cells leave the result undecided. Keep failures in the record. The exact theorem supplies no tolerance for noisy data.
 
 The signed algebra has precedents in [Albuquerque and Majid](https://arxiv.org/abs/math/9802116) and [Lenzhen, Morier-Genoud and Ovsienko](https://ovsienko.perso.math.cnrs.fr/Publis/Jpaa.pdf). The argument here starts with accessible rectangles and connects them to the action test. It needs no assumed octonion table.
+
+The count concerns the classes that the comparison protocol distinguishes. Duplicating each position with a hidden tag, carrying the tag unchanged and letting every instrument ignore it doubles the number of microscopic preparations while leaving every admitted answer intact. The reconstruction therefore counts the quotient. Revealing the tag changes the experiment.
 
 ## Scope and verification {#scope}
 

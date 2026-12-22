@@ -48,6 +48,8 @@ Consider all positions outside $T$. A command from the exterior would leave one 
 
 At fifteen positions, one independent new name extends the line to seven. The resulting membership bit cannot distinguish two commands on the line. A [supplied transportable reading](./private-observation#signal) that separates two of them already enables safe learning. Computing such a reading by comparisons alone requires names generating the whole sector. Routing a raw expression value to the actuator also changes the device. For instance, command $u=p\star x$ sends an outsider to $p$, and reading its label reveals $x=p\star u$.
 
+A refusal that leaves the lamp unchanged need not be a free observation. Register three possible costs separately. The detector can miss the event, the next command can fail to launch, and the preparation can become unavailable. Counting affected inputs below prices only the last risk when each exposure carries a specified weight. If the trial simply hangs, assigning the refusal a bit would add an instrument.
+
 ## How many refusals are necessary? {#risk}
 
 Now every attempt triggers a response. The device sees only the pair reading. Require exact prediction and restoration on **every** input. Protect a designated set $B\subseteq X\setminus L$ from any refusal.

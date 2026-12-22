@@ -7,11 +7,7 @@ slug: /consciousness/hierarchy/gap-characterization
 
 # Gap Characterisation and Identifiability
 
-The 21 pairwise Gap values describe a frame-referenced phase statistic. They do not reconstruct the matrix, its canonical capability gate or its calibrated self-model. This page replaces the former level-signature and Hamming-opacity claims with explicit identifiability and stability results.
-
-:::info Status of the revision
-The former unconditional Gap-injection theorem and “at least three opaque channels” conclusion are **retracted [✗]**. The algebra, counterexamples and conditional error bounds below are **[T]**. Proposed associations between phase patterns and biological L-levels are **[H]** and need independently labelled data.
-:::
+Two matrices can have a zero phase profile on every pair and lie on opposite sides of the reflection threshold. Conversely, rephasing a state can alter nearly every entry of the profile without changing a scalar gate. These two tests distinguish the information in a chosen phase reference from the information in populations and amplitudes. A reproducible association between phases and independently measured abilities would be an empirical finding **[H]**.
 
 ## 1. Gap profile: definition {#gap-профиль}
 
@@ -59,7 +55,7 @@ This identity is exact **[T]**. Unweighted phase averages omit amplitudes and ca
 
 ## 2. Level signatures: hypothesis, not consequence {#сигнатуры}
 
-Scalar predicates constrain squared moduli and populations. They do not force phase alignment on $(A,E)$, $(L,E)$ or any other named channel. The previous Theorem 1.1 deriving specific phase signatures from L0–L4 is **retracted [✗]**.
+The scalar predicates constrain populations and squared moduli. Rephasing E changes the phases on $(A,E)$ and $(L,E)$ whenever those entries are nonzero. This already rules out a mandatory alignment of those pairs at any level defined only by the scalars [✗].
 
 A possible empirical programme **[H]** asks whether independently classified systems have reproducible distributions of $\mathbf G$, triangle phases or weighted imaginary power. It must fix the measurement frame, detection floor, probe protocol and labels; reserve independent test data; and compare phase-free amplitude baselines. Any useful signature may be probabilistic. It is not a necessary property of a level without a separate bridge theorem.
 
@@ -107,7 +103,7 @@ $$
 \max_{(i,j)\ \mathrm{observed}}|g(\gamma_{ij})-g(\widehat\gamma_{ij})|\le\frac{2\delta}{m}.
 $$
 
-Consequently the Euclidean error on $k$ observed pairs is at most $2\sqrt{k}\delta/m$; the bound can be clipped to the range of the statistic.
+The simultaneous Euclidean error is at most $\sqrt{2}\delta/m$, independent of how many pairs are read.
 
 **Proof.** For $z\ne0,w\ne0$,
 
@@ -117,7 +113,7 @@ $$
 \le\frac{2|z-w|}{|z|}.
 $$
 
-The matrix error bounds every entry error, while $|w|\ge m-\delta>0$. Substitute $|z|\ge m$.
+Every entry error is at most $\delta$, so $|w|\ge m-\delta>0$. For the Euclidean bound square the last estimate and sum over the measured pairs. Hermiticity counts each off-diagonal error twice in the full Frobenius norm, hence $\sum_{i<j}|z_{ij}-w_{ij}|^2\le\delta^2/2$. This proves the claim for a fixed list. If the list itself is selected by the cutoff $\eta$, membership is guaranteed stable only with a margin, for instance $\big||z_{ij}|-\eta\big|>\delta$ on every candidate pair.
 
 **Why the floor is necessary.** Let $\Gamma_\epsilon$ have diagonal $1/7$ and only the coherence $\gamma_{12}=\epsilon$ and its conjugate. Let $\widehat\Gamma_\epsilon$ replace this coherence by $i\epsilon$. For $0<\epsilon<1/7$ both matrices are positive, their Frobenius distance is $2\epsilon\to0$, but the selected Gap changes from $0$ to $1$. There is no global continuity at a missing coherence.
 
@@ -134,7 +130,7 @@ $$
 
 The number of nonzero two-dimensional blocks is at most three; this number is **half the rank**, not the rank itself. The singular values occur in equal pairs.
 
-The former rank-by-level table is **retracted [✗]**. The matrices $\Gamma(t)$ below all have imaginary rank zero but cross the reflection gate. Conversely, $\Gamma=I/7+i\epsilon A$ is positive for real skew $A$ and sufficiently small $\epsilon$, and has the rank of $A$ while staying near minimal purity. Imaginary rank is neither a consciousness classifier nor a measure of self-model recursion.
+The matrices $\Gamma(t)$ below all have imaginary rank zero but cross the reflection gate. Conversely, fix a nonzero real skew matrix $A$ and take $\Gamma=I/7+i\epsilon A$ with $0<|\epsilon|\,\|A\|_{\rm op}<1/7$. The state has rank seven, while its **imaginary part** has the rank of $A$. Its purity $1/7+\epsilon^2\|A\|_F^2$ can be arbitrarily close to the minimum for any of the three nonzero imaginary ranks. Ranking capabilities by this rank fails [✗].
 
 ## 7. What the Hamming bound actually says {#граница-хэмминга-подробно}
 
@@ -148,7 +144,7 @@ For a linear code with $r=n-k$ check bits this becomes $n+1\le2^r$. Thus a seven
 
 It does **not** establish three nonzero Gaps among 21 matrix pairs. Check bits, syndrome coordinates, physical communication channels and pairwise phases have different types. A bridge needs an explicit encoding, error model, phase observable and recovery operation. Even in the code, a valid uncorrupted word has zero syndrome while the code remains error-correcting. Redundancy is not the same as a permanently nonzero error signal.
 
-For $\Gamma(t)$ below every Gap is zero, but the canonical $\varphi_{\mathrm{coh}}$ generally changes the state. Hence “zero Gap makes $\varphi$ the identity and prevents correction” is also false. The former Theorem 5.1 on mandatory opacity is **retracted [✗]**; a proposed coding bridge has status **[Pr]** until defined and proved.
+The family $\Gamma(t)$ below has zero Gap on every pair, yet $\varphi_{\mathrm{coh}}$ multiplies its nonzero off-diagonal entries by $(1-R)(1-\alpha)/3<1$ for $0\le\alpha\le1$. A zero profile does not prevent a correction. The claim that three opaque pairs are necessary [✗] would require a separately specified code and noise model **[Pr]**.
 
 ## 8. Summary of what can be inferred {#сводная-таблица}
 
@@ -156,7 +152,7 @@ For $\Gamma(t)$ below every Gap is zero, but the canonical $\varphi_{\mathrm{coh
 |---|---|---|
 | Pairwise $g$ | Absolute relative imaginary phase in the fixed frame | Amplitude, diagonal, sign, model certificate |
 | $\mathcal G$ | Weighted imaginary power and even rank | Capability/phenomenal bridge |
-| $P,R,\Phi,D,A_1$ | Canonical L2 predicate | L3 metamodel probes; phenomenal validation |
+| $P,R,\Phi,D_{\mathrm{diff}}$ with specified realisation | Canonical L2 gate | Independent L3 metamodel probes and phenomenal interpretation |
 | Matrix model error and amplitude floor | Explicit Gap-readout error bound | Calibrated relation to awareness |
 | Binary $[7,4,3]$ code | Three check coordinates | A code-to-phase bridge |
 
@@ -175,7 +171,7 @@ $$
 | $0.45$ | $0.316429$ | $0.451467$ | $1.215$ | Passed |
 | $0.65$ | $0.505000$ | $0.282885$ | $2.535$ | Reflection fails |
 
-The differentiation mode and operational certificate are stated separately; these examples alone do not assign empirical phenomenal levels. They are sufficient to refute phase-only identification of the scalar gate. At $t=0$, the zero-coherence convention gives the same vector while all phases are absent, illustrating why a support mask is essential.
+For the native proxy, $\mathrm{Coh}_E=(1+12t^2)/(7(1+6t^2))$ exceeds $1/6$ at both tabulated points. Thus the first passes **all four** cuts and the second fails exactly one. In fact the entire passing interval on this path is $1/\sqrt6<t\le1/\sqrt3$. At $t=0$ the recorded zeros instead come from absent coherences. A support mask distinguishes that endpoint but cannot separate the two positive values in the table. [All gate profiles](/docs/proofs/consciousness/interiority-hierarchy#gate-profiles)
 
 ## 9. Exact replacement for Gap injection {#gap-инъекция}
 
@@ -189,7 +185,7 @@ The proof is the universal property of the quotient by equal-statistic fibres: d
 
 A richer statistic can determine the **defined** hierarchy if it carries the canonical scalar gates, the typed L1/differentiation data and the required higher-order certificates. That sufficiency follows from the definition and must not be presented as an independent proof of consciousness. General $G_2$ quotienting cannot manufacture the amplitudes lost by a phase-only statistic.
 
-The old statement that Gap is a finer invariant than the L-level is **retracted [✗]**. A useful empirical phase predictor remains possible **[H]**, but its accuracy, domain and uncertainty must be measured.
+Consequently a phase profile cannot classify every L-level [✗]. A predictor trained on a restricted population could still be useful **[H]**. Its error should be reported on new preparations, including cases near the amplitude floor.
 
 ## Related documents
 

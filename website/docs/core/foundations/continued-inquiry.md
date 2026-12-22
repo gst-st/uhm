@@ -71,6 +71,8 @@ $$
 
 The actual start $x$ has the same report, so $u\sim x$. Substitution of equivalent states preserves answers, hence $z(u)\sim z(x)$. The command that restores the representative to $u$ restores the source to the class of $x$. It uses only the record and the model. When all sector names are distinguishable, the name itself is restored. The converse follows by using this experiment for each pair.
 
+For a fixed depth and a binary lamp, one can implement the two demands as terminal actions naming the inferred original class. An action is acceptable at $(x,z)$ precisely if it names the class of $x$ and $z\sim x$. Charge a mismatched reading one unit and include any final reading as a probe that leaves $z$ fixed. The [decision margin](/docs/core/foundations/operational-processes#decision-margin) then measures robustness to substitutions. Preserving an answer after discarding the transcript still requires a specified memory carrier.
+
 ## Which next actions leave a way forward? {#choice}
 
 [T] In this sector it suffices to retain a set $P$ of pairs of current states whose **origins** still need to be distinguished. Initially take every pair $x\not\sim y$. Different readings settle a comparison. For a common reading $b$, move both endpoints by the same command.

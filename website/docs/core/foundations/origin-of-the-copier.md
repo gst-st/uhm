@@ -165,6 +165,8 @@ With two independent fair supply bits, one out of the four equally weighted inpu
 
 [T] Repeat this construction at every potential link of a finite matrix. For **arbitrary** supply patterns the installed links are exactly their intersection. Feed all the resulting wires, including unused supply positions, into the first scan. The receiving wires alone suffice for every later generation to implement this same matrix on new messages. The claim is deterministic given the two patterns. It makes no independence assumption between links, and offers no reason for a particular matrix to solve a given task.
 
+Remove the parent and every channel that could still issue its commands. A descendant that acts once may have inherited a queued command. Asking it to produce a further active descendant tests transfer of the mechanism itself.
+
 ## What the construction requires {#scope}
 
 In the Actica realization a carrier can be an operand or the address of an action. The contact address applies the four-site law. A board address runs the physical scan on the supplied receiver. Only the resulting receiver becomes the next actor. Satisfaction of all thirteen conditions is checked for this realization and for a source with no branching.

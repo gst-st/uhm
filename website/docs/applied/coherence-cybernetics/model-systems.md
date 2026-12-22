@@ -393,7 +393,17 @@ if __name__ == "__main__":
 [D] Begin with diagonal $1/7$ and all off-diagonal entries $c>0$. Replace $\gamma_{SE}$ by $ic$ and $\gamma_{ES}$ by $-ic$. Hermiticity is preserved. This makes $\mathrm{Gap}(S,E)=1$ while leaving the modulus unchanged. A detector for the real part now receives zero. A detector for the imaginary part receives $c$. Which instrument is available matters. A psychological interpretation such as alexithymia would require an independent observation law and data.
 
 :::warning Positivity check [T]
-[T] The minimum eigenvalue is about $0.0162$ at $c=0.06$ and $-0.0260$ at $c=0.08$. Only the first of these two matrices is an admissible preparation.
+Write $d=1/7$ and $t=c/d$. Among the five remaining coordinates, four directions orthogonal to their sum have eigenvalue $d-c$. On the $S,E$ coordinates and the normalized sum of the other five the matrix divided by $d$ is
+$$
+\begin{pmatrix}
+1&it&\sqrt5t\\
+-it&1&\sqrt5t\\
+\sqrt5t&\sqrt5t&1+4t
+\end{pmatrix}.
+$$
+For $0\le t<1$ its leading two-dimensional block is positive definite. The Schur complement test thus reduces to the determinant $1+4t-11t^2-4t^3\ge0$. The polynomial first increases then decreases on the positive axis and has one positive root. At $t=1$ its determinant is negative, and for $t>1$ even the pair fails. Hence $c_{\max}\approx0.06769202$. The minimum eigenvalue is about $0.0162$ at $c=0.06$ and $-0.0260$ at $c=0.08$.
+
+Since $P=d+42c^2$, the imaginary-pair family crosses the lower purity cut precisely at $c=1/\sqrt{294}$ and reaches only $P\approx0.33531$ at its positivity boundary. Raising $c$ cannot reach the upper cut $3/7$ along this path.
 :::
 
 ### 4.1 E-coherence
@@ -646,9 +656,7 @@ The [four tests](./definitions) include $R\ge1/3$, so neither pure state passes.
 
 [T] All four tests can pass together with the seven-dimensional proxy. Take the [Fourier preparation](./introduction#что-такое-кибернетика-когерентности). It gives $P=5/14$, $R=2/5$, $\Phi=3/2$ and $D^{7D}=83/35$. The result concerns a preparation. Keeping it in that region under intervention requires a separate policy.
 
-:::note Status of higher reflective levels (L3 and withdrawn SAD)
-Earlier drafts mapped $D_{\mathrm{diff}}$ onto a numerical "SAD depth" scale. Universal SAD-level equivalence (`T-136 [✗]`) and the universal depth ceiling $\mathrm{SAD}_{\max} = 3$ (`T-217 [✗]`) have been **withdrawn**. Higher reflective capability (L3) is formally certified instead via a predictive self-model accuracy certificate (`[D]`) — see the [interiority hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy).
-:::
+Higher reflection requires a predictive self-model certificate. The [interiority hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) specifies the extra test.
 
 ---
 
@@ -660,11 +668,11 @@ Earlier drafts mapped $D_{\mathrm{diff}}$ onto a numerical "SAD depth" scale. Un
 
 ## Open Models: What Remains to Be Solved {#открытые-модели}
 
-The five models of this chapter are only a beginning. Here are model systems that would be extremely useful but have not yet been constructed:
+These extensions isolate additional model choices.
 
-### 1. Full CC Model (priority: high)
+### 1. Nonlinear self-modelling
 
-A model $\Gamma(\tau)$ with *complete* dynamics: $\mathcal{L}_0$ (Lindblad) + $\mathcal{R}$ (regeneration) + $\varphi$ (self-modelling). Analogue: the hydrogen atom in full QED (including radiative corrections). Current difficulty: self-modelling $\varphi$ is a nonlinear operator, rendering the equation analytically unsolvable.
+Choose $\varphi(\Gamma)=(1-P)\Gamma+P I/7$ and evolve $\dot\Gamma=\varphi(\Gamma)-\Gamma$. This nonlinear model is solvable. Its direction from $I/7$ stays fixed and $y=P-1/7$ satisfies $\dot y=-2y(y+1/7)$. Thus $y/(y+1/7)$ decays by a factor $e^{-2\tau/7}$. Use this identity to check a numerical integrator before adding further channels.
 
 ### 2. Model of Two Interacting Holons (priority: high)
 
@@ -689,7 +697,7 @@ A composite system $N = 7^2 = 49$ with hierarchical structure. The first step to
 ---
 
 :::warning Computational complexity
-Scaling computations for composite systems ($N = 7^k$, $k > 1$) **has not been analysed**. For a single holon ($N = 7$) all models are computable in $O(N^3) \approx O(343)$ operations, but for meta-holons (`CC-5 [T]`, Theorem 9.1) complexity may grow exponentially with the number of composition levels.
+For $k$ factors the joint matrix has $N^2=49^k$ entries. One conventional dense multiplication costs $O(N^3)=O(343^k)$. Computing purity from the entries takes $O(N^2)$, while a full simulation also depends on the number of steps, channels and the evaluation of the feedback law.
 :::
 
 ---

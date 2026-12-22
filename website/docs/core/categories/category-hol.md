@@ -6,7 +6,7 @@ description: "The category of Holons and DensityMat"
 
 # Structured holon processes
 
-A category specifies objects, arrows, identities and associative composition. In UHM this language distinguishes numerical states, processes preserving chosen structure, and sheaves on a state-space site. It does not prove the unique phenomenal interpretation formerly claimed from T-42a [✗]. The [canonical formalism](/docs/proofs/categorical/categorical-formalism#категория-голономов-hol) gives the complete typed construction.
+Which channels respect a self-model while taking a viable state to another viable state? The [structured category](/docs/proofs/categorical/categorical-formalism#категория-голономов-hol) makes both requirements explicit.
 
 ## Category DensityMat
 
@@ -33,7 +33,11 @@ Physical autonomy and the phenomenal interpretation are additional validated bri
 
 Identities satisfy these conditions, and their preservation under composition follows by substitution [T]. Thus $\mathbf{Hol}$ is a category with a faithful forgetful functor to $\mathbf{DensityMat}$ (and $\mathbf{Hol}^{\mathrm{sys}}$ to $\mathbf{CPTP}$). Multiple structures on one state mean that this need not be an object-injective subcategory until a structure assignment is fixed. A nonlinear $M$ can enter the intertwining equation as a state map; it is not thereby a CPTP arrow.
 
-**Rigidity of strict intertwining [T].** Requiring exact equivariance $\Lambda \circ M = M \circ \Lambda$ severely constrains the arrows of $\mathbf{Hol}$ whenever $M$ is a purity-dependent self-model such as $M_{\mathrm{coh}}$, $M_s$, or $M_J$: because a non-trivial contracting or dissipative CPTP channel strictly reduces purity $P(\Lambda(\rho)) < P(\rho)$ on generic viable states, it cannot commute with a self-model whose mixing weight or anchor response depends on $P(\rho)$ (excluding non-trivial dissipative channels and leaving mainly unitary symmetries or trivial resets). Consequently, **open dissipative UHM dynamics lives in CPTP channels and nonlinear semiflows on $D_7$, not in strict $\mathbf{Hol}$ morphisms**.
+**Test on dephasing.** Put $\omega=I/7$ and write $M_{\rm coh}(\rho)=\omega+k(P)(\mathcal P_\alpha\rho-\omega)$ with $k(P)=1-1/(7P)$. Complete dephasing $D$ gives
+$$
+(DM_{\rm coh}-M_{\rm coh}D)(\rho)=[k(P(\rho))-k(P(D\rho))](D\rho-\omega).
+$$
+For an equal superposition of two coordinate rays the purities are $1$ and $1/2$. Both pass the cut below, but the difference is $(D\rho-\omega)/7$. The channel already fails intertwining on that pair. For a different self-model $M=D$ and region $V=\{\rho:P(D\rho)>2/7\}$, dephasing itself preserves $V$ and intertwines $M$ by idempotence. The [rigidity proof](/docs/proofs/categorical/categorical-formalism#категория-голономов-hol) specifies where the purity dependence matters.
 
 ## Viability and composition
 
@@ -46,10 +50,6 @@ For product states $P(\rho_A\otimes\rho_B)=P(\rho_A)P(\rho_B)$ [T]. The composit
 If an actual process functor $F$ has been supplied, its restriction along the forgetful functor gives $\mathcal I=F\circ U$ [T at supplied $F$]. Existence and empirical/phenomenal validity of $F$ remain separate bridge problems. Dynamic covariance does not prove uniqueness: see [reversible identification](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности).
 
 The sheaf $\infty$-topos $\operatorname{Sh}_\infty(\operatorname{Open}_B(X_N))$ is constructed from open subsets and covers. It is a different category from $\mathbf{Hol}$ or the process category. Logical support reflection lives in a slice of this topos; numerical self-modelling has the types described in [formalization of φ](/docs/proofs/categorical/formalization-phi).
-
-## Historical section addresses
-
-The corrected scope of statements at these addresses is given above.
 
 <a id="category-axioms"></a>
 <a id="category-of-holons"></a>

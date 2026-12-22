@@ -74,6 +74,10 @@ where $J$ has every entry one. The inverse follows because each point lies on th
 
 If each sum has error at most $\eta$ within the additive model, each recovered loss has error at most $5\eta/6$ by the inverse row norm. Threshold only with a larger margin. Encode the changes from a known reference in seven bits. For zero or one changed bit the table gives the node and a nonzero syndrome flags a fault. More generally, for any allowed family of error patterns $E$, decoding is exact iff $(E+E)\cap\ker H=\{0\}$ for nonempty $E$. This follows by comparing two syndromes. A time average requires separate evidence of persistence, calibration and concentration around the correct value.
 
+### When one check is missing {#lost-check}
+
+[T] A known erasure of the last syndrome bit leaves four possible pairs of explanations. The prefix 00 means either no change or A. The other prefixes pair S with L, D with O and E with U. The table proves this by deletion. With zero or one fault allowed, a downstream controller can still guarantee a response exactly when the two possibilities in each pair have a [common safe command](./introduction#feedback). If even one pair requires opposite commands, a policy that always names a node cannot repair the lost bit.
+
 [Measurement protocol](./measurement-protocol) · [Phase and control](./engineering-insights)
 
 ## Changing the fault space {#голей-федерация}

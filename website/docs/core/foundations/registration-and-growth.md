@@ -53,6 +53,8 @@ For a sufficiently large power $2^d$ choose the parity of $d$ to match $b$. At t
 
 The alphabet has only two symbols. The number of distinguishable futures has no finite ceiling. This refutes unconditional preservation even with arbitrarily long finite replay.
 
+A report may preserve the set of possible answers and still change the cost of forcing an error. If errors share a budget across reports, retaining only the support loses this information. The [three-reading experiment](/docs/reference/falsifiability#shared-budget) gives a finite witness.
+
 ## Why pairs appear {#support}
 
 [P] A second question concerns the number of distinct messages available after a program. Assume the [local return, exchange and repetition tests](./source-and-sampling#local). Give each occurrence of a block a separate name. Delete any selection of occurrences and execute the remaining ones in order. Ask whether one fixed inventory can account for **all** those experiments. Each message may require any set of names. It survives exactly when all its required occurrences remain. Each group of messages has a nonnegative integer multiplicity. Deletion under this hypothesis cannot create, change or merge messages.

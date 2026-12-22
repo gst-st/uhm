@@ -128,7 +128,9 @@ For a declared 7-dimensional state space $\mathcal{D}(\mathbb{C}^7)$:
 
 ### Prediction 7: Stability radius (T-104) {#предсказание-7}
 
-For the selected purity boundary $P_c=2/7$, the exact HS distance is $r_{HS}=\sqrt{P-1/7}-\sqrt{P_c-1/7}$ [T]. It grows with purity and is attained by a positive radial projection. Bures obeys $r_B\ge r_{HS}/\sqrt2$; distance to a one-dominant-family candidate is an upper bound until global optimality is proved.
+[T] Above the purity cut $P_c=2/7$, radial projection gives the exact HS distance $r_{HS}=\sqrt{P-1/7}-\sqrt{P_c-1/7}$. The Bures radius obeys $r_B\ge r_{HS}/\sqrt2$. For one large eigenvalue and six equal smaller ones the [block estimate](./stability#bures-family) gives an exact radius.
+
+A reproducible check uses two states at $P=1/2$. The first has eigenvalue $(1+\sqrt{15})/7$ and the other six equal. The second is uniform on a two-dimensional subspace. The respective Bures radii are about $0.20839$ and $0.53149$. Any implementation predicting the same Bures margin from their common purity misses this distinction.
 
 Geometric distance is not a permitted disturbance magnitude. Trajectory-margin transfer requires field, horizon and perturbation bounds; exponential recovery additionally requires dissipativity. Identification with physical consciousness robustness is a hypothesis [H]. See the [stability proofs and conditions](/docs/applied/coherence-cybernetics/stability).
 
@@ -411,6 +413,8 @@ The final group addresses empirical testing on biological systems, where observa
 
 [T] A mode $e^{(-a+i b)t}$ decays at rate $a$ and oscillates at $|b|/(2\pi)$. A purely real negative eigenvalue gives decay with no oscillation. A positive relaxation gap therefore supplies no nonzero frequency by itself.
 
+For a direct control, use $\dot\rho=-i[H,\rho]+a(I/7-\rho)$ on trace-one states with diagonal $H$ and $a>0$. All traceless modes decay at rate $a$, while each pair rotates at angular frequency $H_{ii}-H_{jj}$. Changing $H$ leaves the gap fixed and moves the peaks of coherences with nonzero preparation and readout. A test of proportionality must specify which controls are held fixed.
+
 **Prediction `[H]`:** Once physical units are independently calibrated, the characteristic frequency scale of fast coherent dynamics tracks the linear Liouvillian spectral scale:
 
 $$
@@ -428,7 +432,7 @@ Note that `T-39a` guarantees $\lambda_{\mathrm{gap}} > 0$ (linear primitivity) b
 
 ### Prediction 23: The rank-7 decoherence-anisotropy law `[T structure / C mapping]` {#предсказание-23}
 
-**Intuition.** Under the diagonal Fano-jump dissipator family (`T-262`, [Effective Temperature §8](./effective-temperature#линейные-температуры)), the seven Fano lines carry seven nonnegative line **rates** $\gamma_p \ge 0$. Consequently, the 21 pairwise off-diagonal decoherence rates cannot be arbitrary: each is the weighted sum of the four lines incident to exactly one endpoint of the pair, while the pair's shared line cancels. *(Note: this is a law about **rates**, not automatically seven measured temperatures; inferring line temperatures additionally requires line noise amplitudes, response mobility, and energy calibration.)*
+For the line dissipator of T-226, the shared line of a pair cancels and four separating lines remain. The resulting slopes have inverse-time units. Inferring thermal scales additionally requires noise amplitudes, response mobility and energy calibration as in [Effective Temperature §8](./effective-temperature#линейные-температуры).
 
 **Prediction:** Pairwise off-diagonal decoherence rates obey the exact linear incidence law
 
@@ -477,7 +481,7 @@ $$
 | 20 | [Analytical $\varepsilon_{\mathrm{eff}}$](#предсказание-20) | $\varepsilon_{\mathrm{eff}} = 4\lvert\bar{\gamma}\rvert_{\mathrm{sect}}/(9(1+\Sigma_0/4))$ (`T-216`) | **[C at (SV)]** / **[H]** |
 | 21 | [$\pi_{\mathrm{bio}}$: neural data → $\Gamma$](#предсказание-21) | Pre-registered PSD readout $\pi_{\mathrm{bio}}: \mathrm{EEG/fMRI/HRV} \to \mathcal{D}(\mathbb{C}^7)$ (universal $G_2$-uniqueness `T-42a [✗]` withdrawn) | **[H]** |
 | 22 | [Spectral gap → neural oscillations](#предсказание-22) | $\nu_{\mathrm{conscious}} \sim \lambda_{\mathrm{gap}}(\mathcal{L}_0)/(2\pi)$ (`T-39a`, `T-131`) | **[H]** |
-| 23 | [Rank-7 decoherence-anisotropy law](#предсказание-23) | $r_{ij} = \tfrac{1}{6}\sum_{p:\,\lvert\ell_p\cap\{i,j\}\rvert=1}\gamma_p$ (14 exact linear rate relations; `T-258`/`T-262`) | **[T]** rate law / **[C]** mapping |
+| 23 | [Rank-7 rate law](#предсказание-23) | $r_{ij} = \tfrac{1}{6}\sum_{p:\,\lvert\ell_p\cap\{i,j\}\rvert=1}\gamma_p$, 14 equalities and seven nonnegativity checks (T-226) | **[T]** rate law / **[C]** mapping |
 
 ---
 

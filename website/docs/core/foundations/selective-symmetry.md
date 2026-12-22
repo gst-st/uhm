@@ -90,6 +90,8 @@ $$
 
 [T] Take a bit $u$ encoding organization and a mark that is blank, left or right. Reflection fixes the blank and swaps the sides and the two resources. If production writes the side of its resource, both successors preserve $u$. Neither is fixed at a blank input. **Every deterministic choice breaks reflection.** If both resources erase the mark instead, the same reflection is respected even by a policy that always takes the left resource. Both examples are typed Autogeny objects.
 
+Check self-application after relabelling both the instruction and its argument by the same permutation. Relabelling only the argument changes which instruction is being applied to itself and can manufacture an apparent asymmetry.
+
 ## From experience to action {#control}
 
 [T] For a [recorded episode](../../consciousness/overview#episode), the input to a controller is the available reading. Intersect the safe commands over all preparations that can give it. An empty intersection rules out reliable control from that reading. A nonempty intersection can still lack an output fixed by all symmetries of the reading. The [two obstructions](../../applied/coherence-cybernetics/sensorimotor#selection) call for different experiments. A finer observation can separate preparations. A reference can distinguish otherwise interchangeable commands.

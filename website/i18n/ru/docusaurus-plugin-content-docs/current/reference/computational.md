@@ -70,13 +70,15 @@ def metrics(g, rho_e=None):
     off = g - np.diag(np.diag(g))
     q = float(np.sum(np.abs(off)**2))
     p = d + q
-    # rho_e = g is a selected readout [D], not a partial trace of E.
-    readout = g if rho_e is None else density(rho_e)
-    r, phi, diff = 1 / (N * p), q / d, np.exp(entropy(readout))
+    r, phi = 1 / (N * p), q / d
     coh_e = (diag[E]**2 + 2 * np.sum(np.abs(off[E])**2)) / p
+    if rho_e is None:
+        diff, protocol = 1 + 6 * coh_e, "row-mask"
+    else:
+        diff, protocol = np.exp(entropy(rho_e)), "register-entropy"
     stress = np.clip(1 - N * diag, 0, 1)  # selected score [D]
     cap2 = p > 2/N and r >= 1/3 and phi >= 1 and diff >= 2
-    return dict(P=p, R=r, Phi=phi, D_diff=float(diff),
+    return dict(P=p, R=r, Phi=phi, D_diff=float(diff), protocol=protocol,
                 Coh_E=float(coh_e), C=phi*r, Cap2=bool(cap2),
                 full_window=bool(cap2 and np.max(stress) < 1),
                 margins=(p-2/N, r-1/3, phi-1, diff-2),
@@ -165,7 +167,14 @@ rate_model = lambda x: omega0/7 + kinetic_flux(.2, .8, .1)*metrics(x)['Coh_E']
 phi = lambda x: chosen_phi(x, sigma)
 for _ in range(100):
     g = split_step(g, h, .01, 2/3, rate_model, phi)
-print(metrics(g))  # diagnostics, not a phenomenal verdict
+# A pure E state separates the two readouts even with identical input.
+e = np.zeros((N, N))
+e[E, E] = 1
+assert metrics(e)['D_diff'] == 7
+assert metrics(e, rho_e=e)['D_diff'] == 1
+assert np.isclose(metrics(I7)['D_diff'], 13/7)
+assert np.isclose(metrics(I7, rho_e=np.eye(2)/2)['D_diff'], 2)
+print(metrics(g))
 
 ```
 
@@ -190,7 +199,7 @@ $$
 
 ## Расширенная реализация: Меры сознательности
 
-`metrics` вычисляет $P,R,\Phi$, когерентность маски строки $\mathrm{Coh}_E\in[0,1]$ и **объявленное** считывание дифференциации. Выбор по умолчанию $\rho_E=\Gamma$ — соглашение модели [О]: одномерное слагаемое $E$ в $\mathbb C^7$ не является тензорной подсистемой с нетривиальным частичным следом. Иное поднятое считывание передаётся и проверяется отдельно. Прежний нижний clamp $\mathrm{Coh}_E\ge1/7$ был неверен: состояние вне строки $E$ имеет нулевую оценку ([T-128](/docs/proofs/consciousness/operationalization#t-128), [T-154](/docs/proofs/consciousness/substrate-closure#t-154)).
+По умолчанию [семимерная проверка](/docs/proofs/consciousness/operationalization#t-128) использует $D^{7D}=1+6\mathrm{Coh}_E$. Явная передача дополнительного состояния переключает расчёт на $D=\exp S(\rho_E)$ с записью протокола. Одномерное слагаемое в $\mathbb C^7$ не даёт такой подсистемы частичным следом. Даже если присвоить регистру полное состояние, проверка меняется. На чистом состоянии E маска захватывает все элементы, давая 7, а энтропия всего состояния равна нулю, давая 1. На $I/7$ два значения равны $13/7$ и $7$. [Отображение субстрата](/docs/proofs/consciousness/substrate-closure#t-154) должно задавать считываемый регистр.
 
 ### Пример классификации
 
@@ -238,7 +247,7 @@ $$
 
 ## Вычислительное ограничение: $\mathcal{R}$ и BQP {#вычислительное-ограничение}
 
-Прежняя универсальная верхняя граница BQP отозвана [✗]. Идеальный нелинейный оракул может менять сложность, как показывает [Abrams–Lloyd](https://arxiv.org/abs/quant-ph/9801041), но из этого не следует решение SAT выбранным регенеративным ОДУ с полиномиальными физическими ресурсами. Нужны единообразная кодировка растущих входов, разрешённые операции, подготовка, размерность, границы темпов, точность, считывание, шум и полный физический расход. Усиление экспоненциально малого различия может требовать экспоненциальной точности подготовки или параметров. Фиксированная симуляция $7\times7$ вопроса не решает. См. [условный анализ вычислений](/docs/proofs/physics/physics-correspondence#86-вычислительное-ограничение).
+Оценка сложности зависит от вычислительной модели. Идеальный нелинейный оракул может менять сложность, как показывает [Abrams–Lloyd](https://arxiv.org/abs/quant-ph/9801041), но из этого не следует решение SAT выбранным регенеративным ОДУ с полиномиальными физическими ресурсами. Нужны единообразная кодировка растущих входов, разрешённые операции, подготовка, размерность, границы темпов, точность, считывание, шум и полный физический расход. Усиление экспоненциально малого различия может требовать экспоненциальной точности подготовки или параметров. Фиксированная симуляция $7\times7$ вопроса не решает. См. [условный анализ вычислений](/docs/proofs/physics/physics-correspondence#86-вычислительное-ограничение).
 
 ### Темпы энтропии и физическая мощность
 

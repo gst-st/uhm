@@ -120,7 +120,9 @@ $$
 
 **Sufficient condition [T].** If $\rho(M)<1$, then $T$ is a contraction in a suitable weighted maximum metric and has a unique attracting fixed point. To see this, choose $q$ with $\rho(M)<q<1$ and $w=(I-M/q)^{-1}\mathbf1>0$. Then $Mw=q(w-\mathbf1)<qw$, so $d_w(x,y)=\max_i d_i(x_i,y_i)/w_i$ contracts by a factor at most $q$. Completeness permits Banach's theorem. See [Autogeny, coupled dynamics](https://github.com/old8man/math-foundations/blob/main/docs/18-autogeny/12-coupled-dynamics.md).
 
-Independent stability is insufficient: $T(x,y)=(2y,2x)$ has zero sensitivity to each component's own input, but its gain matrix has spectral radius $2$. Repeated interaction can amplify errors.
+A small example shows both the use and the limit of this criterion. On $\mathbb R^2$ let $T(x,y)=(ay,bx)$ with $a,b>0$. The gain matrix has spectral radius $\sqrt{ab}$, and two updates give $T^2(x,y)=ab(x,y)$. If $ab<1$ all trajectories tend to zero. At $ab=1$ every point returns after two updates, and at $ab>1$ nonzero departures grow. The absence of direct feedback from either component to itself gives no guarantee about the coupled system.
+
+Even a contracting pair can violate a commitment during the approach to equilibrium. For $a=2$ and $b=1/4$, the input $(0,1)$ moves to $(2,0)$. If the protected region is $[-1,1]^2$, the first update has left it even though the limiting point lies inside. Protecting both parties throughout the interaction requires checking intermediate states as well as the limit.
 
 The theorem establishes dynamical stability; the fixed point's desirability and the protection of each participant remain additional conditions. **Interpretation [I]:** sustainable cooperation requires compatible feedback and preserved boundaries, not maximal fusion. Similarly, the exact pinching identity T-77 is an identity about one matrix and its block projection, not a theorem that every social connection increases well-being.
 
@@ -132,7 +134,7 @@ The Gītā's warning against both attachment to fruits and attachment to inactio
 
 For a controlled system $x_{t+1}=F(x_t,u_t,w_t)$, a policy chooses $u_t$ from available observations; it does not choose the disturbance $w_t$. A robust commitment concerns all $w$ in a specified class. An expected outcome requires a probability model. Neither licenses indifference to consequences.
 
-Sometimes a low-intervention policy preserves a valuable invariant. Sometimes inaction violates it. The model and evidence must decide; no theorem identifies wisdom with minimum control effort in every environment.
+Information can change which commitments are feasible. Suppose two indistinguishable situations require opposite actions to protect a participant. In each situation a safe action exists. Yet a policy that sees only the common reading must choose the same action in both. Even randomization cannot guarantee protection. A timely question that separates the situations can change the answer, provided it is itself safe and its reply reaches the actor before the deadline. [Access and adaptive questioning](../foundations/phenomenal-distinction#adaptive)
 
 Autogeny gives self-transformation an additional obligation: changing a representation must be connected to an executable revision preserving the properties one promises to preserve. A guarded recursive equation can define a delayed process under the semantics of its delay operator; it does not establish unrestricted self-knowledge. A proposed transformation also needs resource, time and observation contracts. See [formal corridor](https://github.com/old8man/math-foundations/blob/main/docs/18-autogeny/10-formal-corridor.md) and [agency](/docs/consciousness/ethics-meaning/freedom).
 
@@ -166,7 +168,7 @@ With coordinate projections, this is the limit of $\mathcal M$ in $\mathbf{Set}$
 
 **Local agreement does not guarantee a global interpretation [T].** Let $a,b,c\in\{0,1\}$. Three local constraints are $a=b$, $b=c$ and $a\ne c$. Each has solutions, and each projects to both values on every one-variable overlap. Nevertheless, their conjunction has no solution: the first two imply $a=c$. Pairwise agreement of available restrictions is weaker than a global compatible choice.
 
-For spiritual sources, the work preceding this construction is substantial: specify a common language, scope each translation, and state which claims it preserves or omits. A translated fragment is not the whole tradition. Declaring a diagram or a sheaf without these data does not accomplish synthesis.
+There is a complementary case with many global interpretations. Suppose two descriptions each distinguish two motives for a helpful act and both project to the observation “help was given”. All four pairs of motives fit that observation. Even a nonempty limit need not determine a shared interpretation. A comparison of sources must therefore say which distinctions the translation preserves, which it drops and which further evidence could resolve the alternatives.
 
 ### Unresolved differences must remain visible
 

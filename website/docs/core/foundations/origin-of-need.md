@@ -73,6 +73,8 @@ The proof works for any recovery with a finite number of steps to first arrival.
 
 [T] If the only inputs are readiness readings at times 0 through $H$ inclusive, the exact accessible class is $\min(d,H+1)$. On depths 0 through $D$, the full depth order can be read from these inputs **if and only if $D\le H+1$**. Beyond the bound, depths $H+1$ and $H+2$ give identical silence. Within it even silence leaves at most one possible value.
 
+Record three outcomes separately after relief of a deficit. Did access return, did the next choice change, and did the report change? Agreement on the first two with disagreement on the third rules out identifying the report with that pair of measurements alone.
+
 ## A discriminating experiment {#test}
 
 Fix the recovery law, number of probes, anchor pair, tolerance for repeated judgements and isolation checks for the input channel before presentation. Test the three properties on a separate subset of pairs. Conceal levels, counterbalance order and ask for comparisons before revealing outcomes. Holding readiness and running episodes in parallel require a physical implementation or independent repeats.

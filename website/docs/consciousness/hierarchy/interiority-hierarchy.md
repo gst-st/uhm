@@ -168,9 +168,9 @@ L-levels are operational predicates; $n$-truncations are categorical constructio
 ## Feasible gate profiles {#профиль-ворот}
 
 <a id="двенадцать-режимов"></a>
-The four gate tests reduce to three scalar quantities $P,\Phi,D$, since $R$ is determined by $P$. Their formal Boolean enumeration has twelve labels. They are **not twelve guaranteed nonempty physical regions**.
+The two purity tests partition states into three bins. Within each bin we can ask whether integration and differentiation pass separately. Counting the boundary makes a difference. With the adopted strict test $P>2/7$, equality belongs to the first bin.
 
-**Theorem (feasibility restriction) [T].** $\Phi\le7P-1$. Thus:
+[T] For the native proxy [all twelve combinations occur](/docs/proofs/consciousness/interiority-hierarchy#gate-profiles). Ten have nonempty interior. Two sit entirely at $P=2/7$. The constraint is $\Phi\le7P-1$.
 
 | Purity range | Allowed integration |
 |---|---|
@@ -179,7 +179,7 @@ The four gate tests reduce to three scalar quantities $P,\Phi,D$, since $R$ is d
 | $2/7<P\le3/7$ | Both sides of $\Phi=1$ can occur; the L2 scalar window |
 | $P>3/7$ | Reflection gate fails; integration alone does not certify L2 |
 
-The former “flooded” and “white-out” examples combining $P<2/7$ with $\Phi\ge1$ are **retracted [✗]**. Naming gate failures does not measure a clinical or psychedelic state.
+At that boundary distribute the off-diagonal weight uniformly over all pairs or only over the pairs avoiding E. Both states have $\Phi=1$. The first passes proxy differentiation and the second fails it. Neither passes L2. No clinical interpretation follows from either outcome.
 
 <a id="две-грани"></a>
 At the lower boundary $R\to1/2$, and at the upper boundary $R\to1/3$. These are algebraic facts. Their subjective interpretation requires empirical calibration.

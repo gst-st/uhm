@@ -55,6 +55,8 @@ This table even admits a different dephasing model. Split the seven standard bas
 
 [T] For the full 21-row map $M:\gamma\mapsto r$, two distinct lines miss two common points. Each pole occurs three times. Hence $M^\top M=(I+J)/6$, where $I,J$ are the identity and all-ones matrices. The condition number is $2\sqrt2$. In Euclidean norm, least-squares inversion amplifies additive errors by at most $\sqrt6$ with all pairs, or $\sqrt{18}$ with one per pole.
 
+[T] There is also a sharp test with bounded errors. If each polar estimate has error at most $\varepsilon$, the error in any recovered intensity is at most $21\varepsilon/2$. The inverse has three coefficients $-3/2$ and four $+3/2$. Choosing the error signs to match a row attains the bound on that row. An estimate below $-21\varepsilon/2$ rules out the model at this tolerance. Passing seven separate interval tests still requires checking that **one** vector of rates satisfies all constraints.
+
 Increasing a single intensity leaves every rate with a pole on that line unchanged. Transferring intensity $\delta$ from a line missing $k$ to one through $k$ decreases $\rho_k$ by $\delta/6$. The slowest off-diagonal rate $\min_k\rho_k$ can vanish. Even when positive, it leaves all populations fixed and gives no relaxation bound for the whole state.
 
 **Verification.** The [Lean proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/FanoResponse.lean) proves the scaled rational criterion (`realizable_iff`), the counterexample (`control_excluded`, `control_squared`) and the intersection with the independent-site family (`site_fit_iff`). The selector and the conditioning calculation above have direct proofs. See also [the measurement protocol](./measurement-protocol).

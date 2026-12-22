@@ -78,6 +78,14 @@ Necessity follows by substitution. Conversely define the reading and each update
 
 The [Fourier display](./introduction#что-такое-кибернетика-когерентности) predicts its own constant future perfectly while losing membership of the two-state region. Since the two live states require incompatible commands, that display cannot support safe control. Conversely, a single command safe throughout the region allows control even if the display cannot predict its own next value.
 
+### A stochastic reduction {#stochastic}
+
+[T] For a finite transition kernel $P_u(x,z)$, exact prediction of the next compressed state from $q(x)$ alone requires and suffices that
+$$
+\sum_{z:q(z)=r}P_u(x,z)=\sum_{z:q(z)=r}P_u(y,z)
+$$
+for every $u,r$ whenever $q(x)=q(y)$. Necessity follows by starting at either state. The common sums define a stochastic kernel on records, proving sufficiency even for commands chosen from the record history. For example, two states can reach the same two records with probabilities $(0.9,0.1)$ and $(0.1,0.9)$. Their possible outcomes agree, so a worst-case safety check can merge this step. A probability forecast cannot.
+
 ### A category of experiments {#зачем-нужны-категории}
 
 Fix the command and reading alphabets. Use only states, readings and updates for this construction. Take experiments as objects and maps satisfying the two equations above as arrows. Identity maps satisfy both equations. Composing two maps preserves each equation by substitution. This gives a category. Requiring surjectivity selects its quotient maps for these experiments.

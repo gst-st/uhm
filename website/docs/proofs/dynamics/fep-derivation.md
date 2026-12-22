@@ -12,7 +12,9 @@ $$
 S(\rho)+D(\rho\Vert\Gamma)=-\mathrm{Tr}(\rho\log\Gamma).
 $$
 
-The right side is linear in the output. Diagonalizing $\Gamma$ shows that its minimum is $-\log\lambda_{\max}(\Gamma)$. Equality holds precisely when the output is supported on the maximal eigenspace. The bound is attainable over all CPTP maps: discard the input and prepare any state on that space. This optimization cannot single out a feedback channel; even fixing the output for one input generally leaves its action on others undetermined. To select a channel one needs a task with independently specified observations, allowed resources and a rule for scoring different channels. [Resource cost of feedback](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/feedback.md)
+In an eigenbasis the functional averages $-\log\lambda_i$ with weights $\rho_{ii}$. Its minimum is $-\log\lambda_{\max}(\Gamma)$. Equality forces zero weight outside the top eigenspace. Positivity eliminates the corresponding rows and columns since $|\rho_{ij}|^2\le\rho_{ii}\rho_{jj}$. Any state on that eigenspace attains the bound via a replacement channel.
+
+**When is the optimal channel unique?** If $\Gamma$ has full rank and its largest eigenvalue is simple, each Kraus operator $K$ has range in that one ray. Indeed $K\Gamma K^\dagger\le\Lambda(\Gamma)$ and $\Gamma$ is invertible. Trace preservation forces the channel to prepare that ray on every input. If the top eigenvalue is multiple, different replacements minimize. If the input has a kernel in dimension at least two, one may measure support membership and prepare an arbitrary state on the unused branch. This optimization presumes a known input. [Resource cost of feedback](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/feedback.md)
 
 ## Two different optimization problems {#4-классический-предел-вывод-fep}
 

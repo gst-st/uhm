@@ -74,7 +74,7 @@ At $I/7$, $R=1$ and $k=0$; at a pure state, $R=1/7$ and $k=6/7$. These are mathe
 |---|---|---|---|---|
 | **Linear anchor-mixing** $\varphi_{\mathrm{lin}}$ ([T-249](/docs/proofs/categorical/formalization-phi#дф-производная) **[T]**) | $\varphi_{\mathrm{lin}}(\rho) := R(\rho)\,\rho + (1 - R(\rho))\,I/7 = (1-k)\,\rho + k\,I/7$ | $R = 1-k$ on $\rho$ | $1-R = k$ on $I/7$ | $I/7$ |
 | **Coherent dephasing-anchor** $\varphi_{\mathrm{coh}}$ **[D]** | $\varphi_{\mathrm{coh}}(\rho) := (1 - R(\rho))\,\mathcal{P}_\alpha(\rho) + R(\rho)\,I/7 = k\,\mathcal{P}_\alpha(\rho) + (1-k)\,I/7$ | $1-R = k$ on $\mathcal{P}_\alpha(\rho)$ | $R = 1-k$ on $I/7$ | $I/7$ |
-| **Collineation-anchored** $\varphi_J$ ([T-334](/docs/core/operators/phi-operator#phi-j) **[T]**) | $\varphi_J(\rho) := (1 - R(\rho))\,\mathcal{P}_\alpha(\rho) + R(\rho)\,\lvert\psi\rangle\langle\psi\rvert$ | $1-R = k$ on $\mathcal{P}_\alpha(\rho)$ | $R = 1-k$ on $\lvert\psi\rangle\langle\psi\rvert$ | Nontrivial living state |
+| **Collineation-anchored** $\varphi_J$ ([T-334](/docs/core/operators/phi-operator#phi-j) **[T]**) | $\varphi_J(\rho) := (1 - R(\rho))\,\mathcal{P}_\alpha(\rho) + R(\rho)\,\lvert\psi\rangle\langle\psi\rvert$ | $1-R = k$ on $\mathcal{P}_\alpha(\rho)$ | $R = 1-k$ on $\lvert\psi\rangle\langle\psi\rvert$ | Fixed state determined by the chosen filter |
 
 Here $\mathcal{P}_\alpha := \alpha\,\mathcal{P}_{\mathrm{base}} + (1-\alpha)\,\mathcal{P}_{\mathrm{Fano}}$ ($\alpha \in [0,1]$) preserves the diagonal and multiplies off-diagonals by $c = (1-\alpha)/3$, and $|\psi\rangle = \frac{1}{\sqrt 7}\sum_{m=0}^6 |m\rangle$ is unique up to diagonal phase gauge under $\Gamma_{\mathrm{oct}}$-covariance of atomic readings and maximal viability ([T-334](/docs/core/operators/phi-operator#phi-j)). The frozen-parameter instance of $\varphi_{\mathrm{lin}}$ is $T_{k,I/7}$ above; by contrast, $\varphi_{\mathrm{coh}}$ and $\varphi_J$ swap the coefficients $R$ and $1-R$ and compose the retained state with $\mathcal{P}_\alpha$.
 
@@ -89,9 +89,15 @@ $$
 
 in any norm on the trace-one affine hull **[T]**. The state space is complete, so contraction gives the unique fixed point and convergence. A CPTP map need not be a strict contraction: identity and unitary channels are counterexamples. State-dependent parameters invalidate this constant-factor calculation unless separately controlled.
 
+Suppose now that two preparations follow the **same prescribed sequence** of couplings $k_j$ and targets $\sigma_j$. Subtracting the two recursions gives
+$$
+\rho_n-\eta_n=\left(\prod_{j=0}^{n-1}(1-k_j)\right)(\rho_0-\eta_0).
+$$
+Thus the preparations lose their initial separation precisely when this product tends to zero, provided they started apart. A positive coupling at every step need not suffice. For $k_j=1/(j+2)^2$ the product is $(n+2)/(2n+2)$ and half the separation survives in the limit. Conversely, alternating between two different targets at $k_j=1$ erases the initial state immediately but yields no stationary limit. If a controller picks its next target from its own past, the two sequences may differ and the subtraction must retain that difference.
+
 ### Closure and phenomenality {#самореферентная-замкнутость}
 
-A fixed-point equation expresses stability of a specified model. The identity fixes every state, including a pure basis state with $\Phi=0$. The replacement channel anchored at $I/7$ converges to a state failing $\mathsf{Cap}_2$. Hence a fixed point, convergence or “self-reference” cannot by themselves certify L2, higher-order knowledge or experience. Lawvere's fixed-point theorem also requires its actual categorical hypotheses, not merely the existence of a self-map.
+A fixed point states that the model reproduces its input. Stability asks how nearby states evolve. For example, the identity fixes every state, including a pure basis state with $\Phi=0$, and attracts no neighbourhood. The fixed replacement channel at $I/7$ with $k>0$ attracts every state and fails $\mathsf{Cap}_2$ at its limit. Neither example supplies a prediction of a new observation or evidence of experience.
 
 ## Canonical Reflection Coordinate R {#мера-рефлексии-r}
 
@@ -163,7 +169,7 @@ The root fidelity is $f=\sqrt F$, and $d_B^2=2(1-f)$. $F_n$ is a similarity of c
 
 **Conditional convergence [T].** If $\rho_n\to\rho_*$, continuity of fidelity gives $F_n\to1$. At a fixed point, $F_n=1$ from the start; the identity channel gives this for every state. Both $\varphi_{\mathrm{lin}}$ and $\varphi_{\mathrm{coh}}$ (anchored at $I/7$) converge to $I/7$, whose capability gate fails. Thus convergence to high similarity cannot certify cognitive depth or phenomenal access.
 
-The former universal inequality connecting $F_1$ to canonical $R$ via Fuchs–van de Graaf is **withdrawn [✗]**: the measures compare different pairs. A pure state with $M=\mathrm{id}$ has $F_1=1$ and $R=1/7$, directly refuting the displayed lower bound on $\sqrt R$. The valid inequalities for the **same** pair are
+At a fixed pure input, replacing it by itself gives $F_1=1$ and replacing it by an orthogonal state gives $F_1=0$. Both channels have the same input value $R=1/7$. More generally, replacing it by a mixture of the two outputs realizes every $F_1\in[0,1]$. Substitution of $R$ for a fidelity in the following inequalities is invalid [✗]. Both sides require the **same** pair of states.
 
 $$
 1-\sqrt F\le\tfrac12\|\rho-\sigma\|_1\le\sqrt{1-F}.
@@ -197,7 +203,7 @@ The cumulative predicates follow the [canonical typed definition](/docs/consciou
 
 A named basis axis is not a tensor subsystem. Extension entropy needs a specified lift/factorisation or conditioned block. The 7D proxy $D^{7D}=1+6\mathrm{Coh}_E$ is separately stipulated, not equal to every extension entropy. Unknown data are reported as unknown rather than supplied by a self-map iteration.
 
-The old $K=3+1$ derivation of the universal fidelity threshold $1/4$, fixed-point criterion for L4, L3 retention-time formula and stable L4 clause $P>6/7$ are **withdrawn [✗]**. The last clause contradicts L2's inherited $P\le3/7$. Stability needs the specified flow, basin, Jacobian and noise/escape conditions; a level label alone does not give it.
+In particular, L4 inherits $P\le3/7$, which excludes $P>6/7$ even for a stationary trajectory. A fidelity threshold of $1/4$ or a fixed-point test supplies none of the required certificates [✗]. A retention time for L3 would require a law of motion and a first exit test for the full set of conditions.
 
 A [depth-tower score](/docs/consciousness/hierarchy/depth-tower) may have a ceiling of three under its own arithmetic definition. It is not equivalent to L3 or a universal bound on self-awareness. Predictions and biological assignments require independent calibration **[Pr/H]**. Passing the definitions does not mathematically prove consciousness; the phenomenal bridge is **[I/H]**.
 
@@ -209,7 +215,7 @@ $$
 L(w')\le L(w)-\eta(1-L_g\eta/2)\|\nabla L(w)\|^2
 $$
 
-for $0<\eta<2/L_g$ **[T]**. Thus $G$ is nondecreasing, strictly increasing only when the gradient is nonzero. A positive loss can have zero gradient, and sensorimotor input may change the loss between steps. CPTP structure alone guarantees neither smoothness in weights, nonzero gradients nor monotone learning. Identifying $G$ with semantic grounding requires an independent behavioural test **[H]**. The former unconditional C23 statement is restricted to these hypotheses.
+for $L_g>0$ and $0<\eta<2/L_g$ **[T, C23]**. With the loss held fixed, $G$ increases exactly when the gradient is nonzero. Changing the goal can reverse the comparison. One step with $\eta=1/2$ takes $w=1$ to $0$ for $L(w)=w^2$. If the next target is $2$, the new loss $(w-2)^2$ equals four there. Report progress on each target separately. Interpreting $G$ as semantic grounding needs independent behavioural evidence **[H]**.
 
 ## Integration–Reflection Summary C {#мера-сознательности-c}
 
@@ -227,7 +233,7 @@ $$
 \mathsf{Cap}_2=(P>2/7)\land(R\ge1/3)\land(\Phi\ge1)\land(D_{\mathrm{diff}}\ge2).
 $$
 
-The entropy-derived $D_{\mathrm{diff}}=\exp S_{vN}(\rho_E)$ requires a specified normalised experiential state $\rho_E$ on an extended register $\mathcal{H}_E$ (never $\exp S_{vN}(\Gamma)$ on the full $7\times 7$ matrix $\Gamma$). The 7D native proxy $D^{7D}=1+6\,\mathrm{Coh}_E(\Gamma)$ is separately defined, not an entropy identity. Clinical or diary values cannot be substituted for either without a validated measurement bridge. The old waking example $\Phi=3,R=0.4$ violates $\Phi\le7P-1=1.5$, and the old sleeping $R=0.1$ violates $R\ge1/7$; both are withdrawn.
+The entropy formula $D_{\mathrm{diff}}=\exp S_{vN}(\rho_E)$ uses a normalised state on an explicitly realised extension. The native proxy $D^{7D}=1+6\,\mathrm{Coh}_E(\Gamma)$ uses a different record. Before interpreting any measured values, check their joint feasibility. For example, $R=0.4$ forces $\Phi\le1/R-1=1.5$ in either model. Labelling an inconsistent pair of numbers “awake” cannot make it a state.
 
 ## Operational use
 

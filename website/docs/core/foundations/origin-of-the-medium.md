@@ -126,6 +126,8 @@ $$
 
 [T] Individual periods are 1, 2, 3 or 4. The full period divides 12, with equality already on two links. For emptiness, six phases suffice. A link of period four never clears, and the other vacancy patterns repeat after two or three steps or stay constant. Intersect the times of vacancy of the first side across **all** links modulo six. This intersection is nonempty exactly when a whole board can be freed. The second side repeats the first one tick later. The simpler shared-reference scan agrees with this device on installed matrices. It does not implement the same fault dynamics.
 
+A blank at a known site and an unknown blank somewhere on the board have different uses. A permutation fixed in advance cannot send either of two alternative single blank positions to one target. A locator, a record of the position or a restriction on preparation changes that problem.
+
 ## How rare is a new blank? {#scarcity}
 
 [T] Count ordered settings of the two boards on $n$ links. Each link has four switches across both boards. Count all $16^n$ settings, keeping the rail coding and workspace fixed. Write $B_n$ for the count that ever has a blank, including the initial instant, and $J_n$ for the count starting with **both boards occupied** and later freeing one.

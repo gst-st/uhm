@@ -33,6 +33,8 @@ c+(m-1)D.
 $$
 Fixing the start can add one more internal transfer. This bound is sharp **at arbitrarily large scales**. In a strip of two-port cells of diameter 1, local reciprocal links spanning up to three ticks contain cycles. Between cells 0 and $m$ the coarse minimum is $m$, while even the best choice of fine endpoints costs $2m-1$. A bound on cell diameter alone therefore gives no scale-independent bound on accumulated error. [Sharpness proof for every route length](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleObstruction.lean)
 
+The error per hidden transfer must be compared with the number of transfers. A path with $n$ hidden delays of size $1/n$ retains unit delay even as each individual delay vanishes. Bounding the sum along competing routes protects the comparison of arrival times.
+
 ## Comparing clocks and macroscopic limits {#limits}
 
 For the same named ports, calibrate positive rational clock factors using one nonzero reference pair. Call the two raw time tables $F,C$ and their readings on that pair $F_0,C_0$. One global factor works exactly when every measured ordered pair satisfies

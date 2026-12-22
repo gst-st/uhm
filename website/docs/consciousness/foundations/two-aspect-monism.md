@@ -47,17 +47,17 @@ The philosophical identity is not novel merely because it is written categorical
 
 Use the Bures open site $\operatorname{Open}(D_7)$ and its sheaf $\infty$-topos. A numerical state is a point of $D_7$; a chosen sheaf/object $G$ is different data. The support reflector $\operatorname{im}_G\dashv j$ is unique up to the usual equivalence for its **fixed slice and inclusion**. It does not select a unique numerical map $D_7\to D_7$ or a unique phenomenal interpretation.
 
-### The former splitting theorem {#теорема-расщепление}
+### What a projection does to predicates {#теорема-расщепление}
 
-The universal claim that $\operatorname{Map}(G,\Omega)$ canonically splits into physical and experiential predicates is **withdrawn [✗]**. Subobjects form a truth-valued structure, not automatically orthogonal vector subspaces. A projection $p:G\to B$ induces
+A subobject classifier supplies predicates. Their canonical splitting into two orthogonal spaces of physical and experiential properties [✗] would require extra structure. A projection $p:G\to B$ acts by pullback
 
 $$
 p^*:\operatorname{Map}(B,\Omega)\longrightarrow\operatorname{Map}(G,\Omega),
 $$
 
-with the opposite variance to the earlier alleged projection onto external predicates. It supplies no canonical retraction, product splitting or Serre fibration with an E-sector fibre.
+which sends predicates on observations to predicates on preparations. In sets, take $G=\{a,b,c\}$ and let $p$ identify $a,b$ while distinguishing $c$. The predicate “is $a$” cannot be pulled back from the two observed values. The fibres have different sizes, so there is no single set $F$ with $G\simeq B\times F$ over $B$, even though the projection is onto.
 
-A **conditional** replacement is valid: after specifying an observation map $o:X\to Y$ and a datum $y$, the homotopy fibre $X\times_Y\{y\}$ describes the compatible latent states **[T]**. Labelling this fibre experiential is additional data/interpretation; existence of a fibre does not prove a mental/physical decomposition.
+For an observation $o:X\to Y$ the homotopy fibre $X\times_Y\{y\}$ describes what is compatible with the datum $y$ **[T]**. A fibre can contain unresolved physical differences as well as differences one proposes to call experiential. What qualifies a difference for the second description needs an independent account.
 
 ### Different meanings of gap {#определение-зазора}
 
@@ -69,7 +69,7 @@ Identifiability has a precise alternative: a quantity descends through an observ
 
 $P>2/7$ does not force positive E population or E coherence: a pure basis state outside E has $P=1$ and both zero. A literal E basis block has dimension one and cannot have mixed-state rank greater than one. A higher-dimensional experiential state requires a specified extension or conditioning construction.
 
-Two complementary predicates do not imply that a natural-transformation space has positive dimension. Nor does Lawvere force nonzero self-model error for every state: $M=\mathrm{id}$ has zero error everywhere. The old universal gap theorem and its proposed proof are **withdrawn [✗]**.
+The universal claim of a nonzero gap [✗] also fails for model error. The identity $M=\mathrm{id}$ has zero reconstruction error everywhere. It can copy a state without predicting anything about its future.
 
 ### Two-aspectness is an interpretation {#теорема-двухаспектность}
 
@@ -77,9 +77,7 @@ A decomposition $G\simeq(G_{\mathrm{ext}},G_{\mathrm{int}},\phi)$ must specify a
 
 ### Consequence for the hard problem {#следствие-трудная-проблема}
 
-The interpretive stance reformulates the question; it does not equate “why experience?” with “why does a subobject classifier exist?” as a theorem. T-214's former universal prohibition of an internal experiential bridge is **withdrawn [✗]**. Lawvere concerns a weakly point-surjective evaluator $A\to B^A$, whose presence forces fixed points for every endomorphism of $B$. An arbitrary internal map $W:X\to Y$ satisfies neither premise automatically; $W=\mathrm{id}_X$ is an elementary counterexample to the alleged universal prohibition.
-
-The phenomenal meaning of an internal label remains an extra identification **[I/H]** because it has not been established by these mathematical constructions. This is not a theorem that a future formal or empirical bridge is impossible. See [corrected T-214](/docs/proofs/categorical/fundamental-closures#t-214).
+The existence of a subobject classifier leaves open why experience occurs. The converse prohibition on an internal representation (T-214) [✗] is equally unsupported. Lawvere's theorem shows that a weakly point-surjective evaluator $A\to B^A$ would give a fixed point to every endomorphism of $B$. For binary $B$, negation excludes such a universal evaluator. It does not exclude an ordinary binary self-report. Identifying that report with what is felt remains **[I/H]**. [Scope of the diagonal argument](/docs/proofs/categorical/fundamental-closures#t-214)
 
 ## What can be unique {#структурная-необходимость}
 
@@ -95,7 +93,7 @@ Nondegeneracy of the trace pairing proves uniqueness; the resulting partial trac
 
 For a specified $\rho_E$, the spectral theorem uniquely determines its eigenvalues and orthogonal **spectral projectors**. Eigenvectors within a degenerate eigenspace are not individually unique. A selected projective quality model may use $d_{FS}([\psi],[\chi])=\arccos|\langle\psi,\chi\rangle|$; monotone metrics on mixed states form a family and do not force a unique experiential functor.
 
-The former universal FV uniqueness theorem is **withdrawn [✗]**. Identity and replacement channels are both CPTP and metric-contracting, yet yield different state records. A spectral decomposition is determined after choosing a state; the choice of experiential lift, retained context/history, morphisms, metric and semantic meaning is not forced by those facts. A map on objects becomes a functor only after arrows and composition are supplied.
+Universal uniqueness of the experiential functor [✗] fails even at the stage of selecting a channel. The identity and a constant replacement both preserve states and are nonexpansive in trace distance. One retains every distinction and the other retains none. Choosing a functor also requires its action on arrows, with identity and composition laws.
 
 ### Full-state information and content records {#fv-после-эрратума}
 
@@ -119,7 +117,7 @@ In a metric space, the profile $z\mapsto d(z,x)$ identifies $x$: evaluate equal 
 
 ## Self-reference and operational closure {#самореферентная-замкнутость}
 
-### The corrected closure claim {#теорема-самореферентная-замкнутость}
+### Iterating a self-model {#теорема-самореферентная-замкнутость}
 
 A specified numerical self-map $M:D_7\to D_7$ has a well-defined iterate $M^n$ **[T]**. That typing alone proves neither that the system stores the output, nor that it predicts its own responses accurately, nor that an external observer is unnecessary. Canonical $R=1/(7P)$ measures proximity to $I/7$, not $\rho-M\rho$; a fixed point of arbitrary $M$ need not have $R=1$.
 
@@ -142,7 +140,7 @@ With state and semantic frame fixed, canonical $\Phi=(P-Q)/Q$ is independent of 
 $P$ and canonical $R$ are invariant under unitary conjugation. Frame-indexed $\Phi$, E-coherence and phase arrays generally are not invariant under arbitrary $G_2$ transformations. A uniform real state $(1-t)I/7+tuu^\dagger$ and its rotation to $(1-t)I/7+te_1e_1^\dagger$ have equal purity but respectively $\Phi=6t^2$ and $\Phi=0$. Thus semantic calibration is not simply an undetectable $G_2$ frame choice.
 
 <a id="faithful-g2-box"></a>
-A proposed record is faithful/injective up to a group only if it separates the corresponding orbits. Observed marginals, eigenvalues, magnitudes or gaps usually have larger fibres; no finite-frame faithfulness theorem follows from uniqueness of the support reflector. The earlier claim that phenomenal equality reconstructs every physical state up to a finite frame group is withdrawn. See [corrected uniqueness scope](/docs/proofs/categorical/uniqueness-theorem).
+For a record $h$ to classify orbits of a chosen group $K$, two implications must hold. First, $h(kx)=h(x)$ for every $k\in K$. Second, $h(x)=h(y)$ must imply $y\in Kx$. The rotation above tests the first implication with axes held fixed. For the second, eigenvalues alone fail for any finite frame group. The orbit of a pure state under a finite group is finite, whereas all rays have the same spectrum. Moving the measuring frame together with the state changes which action is being tested. [Uniqueness and frame groups](/docs/proofs/categorical/uniqueness-theorem)
 
 ### Physical versus effective coherences {#квантовая-природа-gamma}
 

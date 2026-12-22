@@ -157,6 +157,8 @@ Until the first delivery, $z$ stays fixed. Thus availability can be tested again
 
 For example, let one channel serve preparation and probing, the other only read-back. Neither alone suffices. Alternation gives $r=2$. Misses are harmless by hypothesis here. [A mistake that changes the state](#intervention) requires a different argument.
 
+Allow recovery to fail on one probe. If both outcomes lead to the same displayed bit but only one restores the cell, the display alone cannot certify another round. Include readiness for the next round in the terminal test of the [decision problem](/docs/core/foundations/operational-processes#decision-margin).
+
 ## What follows from Actica {#boundary}
 
 [T] In an explicit model of Actica, the action of one component on another takes only the control position from the first. Sensor and operands belong to the second. Feeding the same object to both inputs makes the original evaluation implement these steps exactly. All thirteen conditions and the injectivity of the representation hold. The channel-switching variant is also realized in Actica. Both models have an extra numerical coordinate which doubles and is never read by the controller. The idle label outside the active part is preserved. The startup guarantee covers all active positions.

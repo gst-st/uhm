@@ -91,6 +91,8 @@ $$
 
 The [return time](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRenewalTape.lean) is guaranteed and need not be the shortest. Counting every contact, the [frequency of agreement](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRenewalFrequency.lean) is exactly $z/(k+1)$. It exceeds half precisely when the circulating values already contain more zeros than ones. This identifies a conserved resource behind repeated agreement. The first pass may hide it from an observer who sees only the record.
 
+As a control, mix equal amounts of the uniform even-parity and odd-parity laws on three bits. Every pair keeps its distribution, but the third bit ceases to be predictable from the first two. A renewal test based only on pair counts would miss the entire loss.
+
 ## A discriminating experiment {#test}
 
 [P] Freeze the update law and readout convention before sampling. In the first experiment compare the even-only and odd-only preparations with a uniform control. Withhold the third bit, predict from every two-bit marginal, then disclose the triple. Count all three phases. In the second experiment compare independent pairs, exact duplicates of a pair and immediate reuse of the same physical pair. Preserve the initial stock and count every contact through the guaranteed return.

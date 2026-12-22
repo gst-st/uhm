@@ -2,6 +2,14 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Decisions and signed addresses
+
+* [DecisionMargin](DecisionMargin.lean) optimizes a legal finite tree of binary probes, allowing early stopping. `decision` compares a strict cost limit to the cheapest path to an unacceptable terminal action. The state must retain all future-relevant information. `compress` preserves every plan's score under mutual domination at equal states. [Finite controls](DecisionMargin.vr) separate a shared corruption budget from a budget reset at each step.
+* [SignRigidity](SignRigidity.lean) proves that a unital three-bit table satisfying the rectangle law is a basis rephasing of one checked example. `encode_valid`, `decode_encode` and `encode_decode` give an exact four-bit parameterization. Four signs identify a table within the class. A separate product can challenge membership.
+* [SignObstruction](SignObstruction.lean) excludes four bits even without a unit, by two closed triangles and independently by fifteen explicit rectangles. `sharedRegister` adds a bound on distinct addresses and the perfect-cover counting identity. Neither premise follows from the sign law. [Verum](SignObstruction.vr) tests the Boolean identities used for exchange, odd cycles, rephasing and decoding. Lean proves the statements about arbitrary tables and register sizes.
+* [ReportCode](ReportCode.lean) computes all seven relative readings directly from those tables. `reconstruction` gives the unique table and the position of at most one flipped reading for **every** report. The seven readings therefore cannot validate class membership. Reserve fresh products for that purpose. `selectWidth` uses a bound of one reading per line and a requirement that two candidates remain distinguishable. [Verum](ReportCode.vr) checks both the corruption and arbitrary-report directions.
+* [ReportBound](ReportBound.lean) derives the disjoint transcript bound for adaptive binary questions. `seven_required_on` applies to sixteen distinct objects in any type. The bound assumes a fixed object and worst-case recovery, with at most one flipped answer.
+
 | Question | Construction and scope | Discriminating control |
 |---|---|---|
 | Can the same shared-mode generators commute on a faithful larger space? | Intertwining through an injection pulls commutativity back to the source. | The two hopping generators act differently in opposite orders on the source endpoint. |

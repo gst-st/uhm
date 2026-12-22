@@ -84,6 +84,8 @@ With fifteen classes, two bits suffice for the memory of one pair under unrestri
 
 If the update must predict every attempt including refusal, with no separate success signal, any nonconstant report requires distinguishing all $N$ positions [T]. A success flag changes the problem.
 
+To test the autonomy assumption, pair histories with the same current comparison but different earlier answers. Apply a common command that succeeds in both. A split in the next comparison refutes autonomy at this resolution. If there is no common successful command, the pair supplies no such test. Refusals require [a separate timing protocol](/docs/core/foundations/access-and-risk#signal).
+
 ## What sharing readings makes possible {#sharing}
 
 Once any two distinct commands have agreed somewhere, autonomous updating for one pair is equivalent to autonomous updating for every pair and to a sector of exactly seven classes [T].

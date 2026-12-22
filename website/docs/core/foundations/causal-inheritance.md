@@ -100,6 +100,8 @@ $$
 
 [Resource return and the source’s own development](./renewed-development) can be tested in one circuit. It shows when a single pulse implies repeated supply and how to check whether a new command escapes the old vocabulary.
 
+To test inheritance, exchange the environments of two descendants while holding their transmitted records fixed. A difference that follows the environment alone can recur in every generation without crossing a single parent–offspring link.
+
 ## A test that can fail {#test}
 
 [P] Fix the visits, wiring, delivery and census times before recording the descendants. Measure the three counts on single pairs. Withhold later generations. Compare both whole populations with the prediction. Reverse the active signal, remove one visit round and block one resource delivery separately. Recovery after complete merger would reveal another causal channel or an incorrect claim of merger.

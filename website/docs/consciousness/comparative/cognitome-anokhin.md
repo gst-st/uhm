@@ -20,6 +20,8 @@ A fixed-point equation has no unique phenomenal interpretation. The identity cha
 
 Specify how a group is identified in the recording, what behaviour it predicts, and how it is tracked across trials. Compare a model retaining higher-order interactions with one retaining the same individual activity and pairwise statistics. A held-out change of context or stimulus can discriminate them. If they predict the same full records under every available intervention, those records cannot decide between the proposed implementations.
 
+Consider three groups whose activity in a time bin is binary. Let $X,Y$ be independent fair bits. Compare an independent fair $Z$ with $Z=(X+Y)\bmod 2$. In both cases every pair takes all four values equally often in the population. Yet $X+Y+Z$ is even with probability $1/2$ in the first model and one in the second. Joint recording can expose the constraint. To establish its role in a decision, one must also predict what happens to that decision when the constraint is disrupted.
+
 <a id="сравнение"></a><a id="преимущества-когнитома"></a><a id="преимущества-кк"></a><a id="mathematisation"></a><a id="математизация"></a><a id="knowledge-communication"></a><a id="знаниевая-коммуникация"></a><a id="criticism"></a><a id="критика"></a><a id="функтор-когнитом"></a><a id="conclusion"></a><a id="заключение"></a>
 
 ## What a map between the models would have to preserve

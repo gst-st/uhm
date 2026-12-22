@@ -42,6 +42,13 @@ $$
 
 Indeed $NN^\top=10I+5\mathbf1\mathbf1^\top$. The allowed differences span 28 dimensions. The unit sphere there is compact. A null direction gives two different strictly positive covers by perturbing the centre $w^0_B=1/15$ in opposite directions. In particular, a uniform input paired with any one other input fails, however many times the two are repeated.
 
+**An invisible direction for the uniform pair.** First suppose the other preparation $p$ has distinct entries. Put $a_i=1/\prod_{j\ne i}(p_i-p_j)$ and define
+$$
+y_{ijk}=a_i a_j a_k(p_i-p_j)^2(p_i-p_k)^2(p_j-p_k)^2,\qquad
+z_{ijk}=(p_i+p_j+p_k)y_{ijk}.
+$$
+Lagrange interpolation at the seven nodes gives $\sum_k a_k f(p_k)=0$ for every polynomial of degree at most five, by comparing the coefficient of degree six. For fixed $i,j$ the factor multiplying $a_k$ in $y_{ijk}$ is quartic in $p_k$ and vanishes at $i,j$. Hence both $\sum_k y_{ijk}$ and $\sum_k z_{ijk}$ vanish. The first sum kills $A(p)z$, the second kills the uniform response. Summing the second over $j$ gives $2(Nz)_i=0$. This nonzero witness can be normalized. When populations tie, approach by distinct positive entries and take a convergent subsequence of unit witnesses. Both response matrices are continuous at the limit.
+
 Minimize $L$ over covers. A minimizer $\widehat w$ exists by compactness. Along the feasible segment from the minimizer to the truth, the one-sided derivative at the minimum is nonnegative. Expanding the quadratic gives
 
 $$

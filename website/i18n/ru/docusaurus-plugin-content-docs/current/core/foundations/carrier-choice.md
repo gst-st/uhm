@@ -91,6 +91,8 @@ $$
 
 Какие микроскопические контакты вынуждают изменение? [Модель обменов](./bond-genesis#sweep) даёт критерий для произвольных сетей с заданным порядком действий и выводит запас свободных режимов из ограничений начальных конфигураций.
 
+Нижняя оценка считает различимые совместные конфигурации. Если у контроллера $m$ внутренних состояний и есть доступ к отдельным часам с $k$ фазами, вместе они имеют не более $km$ конфигураций. Когда эта пара определяет все дальнейшие ответы, оценка ограничивает произведение.
+
 ## Проверки и контекст {#checks}
 
 [Независимые тесты](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/test_carrier_choice.py) охватывают все 2 220 упорядоченных правил с начальным сигналом на алфавитах из одного, двух и трёх символов, включая контрпримеры, и 6 561 расписание из восьми поставок. Общие утверждения доказаны в Lean. Verum проверяет [два параметрических шага доказательств](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierChoice.vr) и [три конечных контроля](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierChoiceControls.vr) с [независимыми спецификациями и искажёнными вариантами](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/work_contracts.py).

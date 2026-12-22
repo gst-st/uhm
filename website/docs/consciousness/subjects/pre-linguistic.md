@@ -15,6 +15,8 @@ Which abilities can be tested without asking a participant to describe an experi
 
 Goupil and colleagues asked infants to indicate the location of a hidden toy. In one condition the infant could request help nonverbally. Help-seeking varied with the availability of information. The record consists of a choice or request and whether the indicated location was correct. A model of monitoring uncertainty can be compared with one following an external cue, prior reward or the adult’s behaviour. This tests an ability to use information about task difficulty. The result by itself does not quantify the infant’s subjective experience. [Task and results](https://doi.org/10.1073/pnas.1515129113)
 
+A comparison of accuracy among attempts alone can reverse the apparent effect of help. In a hypothetical block with six correct and four incorrect reaches, replacing the four mistakes by requests raises unaided accuracy among reaches from 60% to 100%. The number of correct unaided choices per ten opportunities stays at six. Record the first action, any later assisted choice and trials with no response separately.
+
 <a id="глухонемые-и-изолированные"></a><a id="кейс-вегетативные-состояния"></a><a id="животные-без-языка"></a><a id="язык-усилитель"></a><a id="утверждение-усилитель"></a>
 
 ## Available response channels

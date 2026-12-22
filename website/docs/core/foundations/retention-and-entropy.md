@@ -101,6 +101,8 @@ For any table replace weights within each cell by their mean. At any threshold a
 
 The [majorization theorem](https://arxiv.org/pdf/2104.11605#page=1) relates this order to convex functions. For unequal cells entropy of cell labels alone loses volume information. See [classical observational entropy](https://arxiv.org/abs/1905.03841).
 
+For a finite reversible update the probabilities of complete microstates are permuted. Their Shannon entropy stays fixed. A growing marginal entropy can therefore coexist with full reversibility. State the partition and the correlations discarded by the instrument before comparing entropies.
+
 ## How to distinguish the mechanisms {#experiment}
 
 [P] Measure the continuation and reception graphs independently. Then exhaust the unready starts and vary the delay before the last offer. Record the first loss of readiness for each start. Test the sum of durations and, at saturation, predict the first return before measuring it. Separately compare reversal of the reached states with a fresh uniform preparation in the same observed region.

@@ -79,6 +79,8 @@ Can neighbouring patches actually do it? Put three in a line. One gate tests a s
 
 [P] An exhaustive search over this specific set of 36 gates establishes ten as the minimum. Search proceeds from the eight inputs together and backwards from every possible set of eight outputs with an idle first patch. A shorter path would have to meet within the two searched balls of radius five. This is a finite computation, separate from the Lean proof that the circuit works.
 
+A freed cell can conceal a debt. Compare two runs that differ only in its initial contents. If the final local patch is identical and the full evolution is injective, the outputs outside that patch must differ. Record where this difference goes before counting the patch as reusable.
+
 ## What the source can actually sustain {#checks}
 
 [T] Feed the released patches to the [address chain](./carrier-choice#supply). The [microscopic realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBondMachine.lean) advances by site exchanges and returns the same readings as the self-acting queue through capacity. With $K$ blocks of three prepared patches it yields exactly $2^{K+1}-1$ readings before refusal. For example, eight blocks use 96 sites and yield 511 readings. This counts the address medium and its residuals only. The source, control, readout, energy supply and workspace are additional resources.

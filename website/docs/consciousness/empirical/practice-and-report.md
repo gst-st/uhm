@@ -19,6 +19,8 @@ T(s,m)+T(r,c)=T(s,c)+T(r,m)
 $$
 for every tested cell. The mixed contrast tests whether a change of reporting mode has the same effect across practice conditions. Even if it vanishes, adding a constant to all $a$ and subtracting it from all $b$ produces the same records. Absolute inner onset needs an independent anchor and a validated observation model.
 
+For sufficiency take $a(s)=T(s,c)$ and $b(m)=T(r,m)-T(r,c)$. This construction requires comparable cells. If retrospective reports omit long delays more often, the mean among reported episodes can shift even at unchanged individual latencies. Record the number of eligible intervals, the fraction with a mark and the time distribution given a mark. An interval without a mark cannot distinguish an unnoticed lapse from continuous attention.
+
 In the finite positive control the rows are $(1,5)$ and $(2,6)$. A competitor produces $(1,5)$ and $(2,7)$, changing the contrast by one tick. These are mathematical witnesses. In a human study predefine precision, repeats and a held-out replication, and estimate the interaction with uncertainty. Agreement would support transfer of the specified report statistic. A claim about a shared experience also requires the original accounts and a separate discriminating intervention. [Lean proof and witnesses](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/Reports.lean)
 
 [Breath counting and following: prediction and experiment](./breath-observers)

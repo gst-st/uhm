@@ -29,6 +29,8 @@ Take sources with nonzero contrasts as vertices and reproducible signed comparis
 
 For strength as well as sign, independently produced sources in this model predict $C_{ij}=t_i t_j$. Then $C_{12}C_{34}=C_{13}C_{24}$, including zeros. Three pairings constrain the fourth before it is observed. Sign consistency alone does not imply this stronger identity. Dependence of the two emissions, setting-dependent detector response or drift can break the factorization.
 
+Blind the reference label during scoring. Interchanging both labels together preserves every relative comparison. Interchanging only the reference should change the predicted relative sign. This separates a calibration check from a claim to have measured an absolute sign.
+
 ## An experiment that could fail {#trial}
 
 Freeze four source settings, a sign-reversed and a zero reference, detector labels, timing and pairing before collecting data. Draw two emissions independently, even in self comparisons; do not split or clone one emission. Use disjoint calibration and validation trials. Randomly interleave all settings with a committed schedule, blind the observers, and seal the fourth-pair outcomes until the prediction is fixed. Keep one row per scheduled trial, including missing outcomes on either side. Qualify the coherent gate and the source independence separately; pooled counts cannot certify either.

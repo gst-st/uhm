@@ -1,0 +1,36 @@
+// The three syndrome bits name the column of the parity-check matrix
+// in little-endian order. Compare against a directly corrupted report.
+fn fault_position(a:Bool,b:Bool,c:Bool,d:Bool,i:Bool,j:Bool,k:Bool)->Bool
+    ensures result
+{
+    let y1 = c!=(i&&!j&&!k);
+    let y2 = b!=(!i&&j&&!k);
+    let y3 = (a!=d)!=(i&&j&&!k);
+    let y4 = a!=(!i&&!j&&k);
+    let y5 = (b!=d)!=(i&&!j&&k);
+    let y6 = (c!=d)!=(!i&&j&&k);
+    let y7 = ((a!=b)!=c)!=(i&&j&&k);
+    let x = (y1!=y3)!=(y5!=y7);
+    let y = (y2!=y3)!=(y6!=y7);
+    let z = (y4!=y5)!=(y6!=y7);
+    (x==i)&&(y==j)&&(z==k)
+}
+
+// Start from an arbitrary report rather than a chosen table.
+// Repair it, decode four independent signs and check all the others.
+fn arbitrary_report(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool,g:Bool)->Bool
+    ensures result
+{
+    let i = (a!=c)!=(e!=g);
+    let j = (b!=c)!=(f!=g);
+    let k = (d!=e)!=(f!=g);
+    let z1 = a!=(i&&!j&&!k);
+    let z2 = b!=(!i&&j&&!k);
+    let z3 = c!=(i&&j&&!k);
+    let z4 = d!=(!i&&!j&&k);
+    let z5 = e!=(i&&!j&&k);
+    let z6 = f!=(!i&&j&&k);
+    let z7 = g!=(i&&j&&k);
+    let fourth = z6!=z1;
+    (z3==(z4!=fourth))&&(z5==(z2!=fourth))&&(z7==((z4!=z2)!=z1))
+}

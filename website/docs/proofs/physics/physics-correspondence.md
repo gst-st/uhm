@@ -41,6 +41,8 @@ A local choice cannot change the remaining record if it acts on an independent w
 
 For an ensemble with probabilities $p_k$ and states $\rho_k$, evolving the selected branches gives $\sum_k p_k F(\rho_k)$. Evolving the marginal gives $F(\sum_k p_k\rho_k)$. Equality for every finite ensemble is precisely affinity. If the partner can steer a purification into every decomposition and local measurements separate states, selective evolution that is nonaffine can distinguish the remote preparation. Marginal invariance of a local channel by itself does not settle this question.
 
+For a direct test take a qubit and $F(\rho)=\operatorname{diag}(p^2,1-p^2)$ with $p=\rho_{00}$. Measuring the partner of a Bell pair in the computational basis gives an equal ensemble with $p=0,1$. Measuring it in the conjugate basis gives $p=1/2$ in both branches. The marginal is always $I/2$. Branchwise evolution gives first-outcome probabilities $1/2$ and $1/4$, while marginal evolution gives $1/4$ for either choice.
+
 ## Amplification, time and precision {#86-вычислительное-ограничение}
 
 For the ideal self-registering feedback model on the diagonal line $p=(1/2+x,1/2-x,0,\ldots)$ with constant positive rate, diagonal Hamiltonian and the specified dephasing, $\dot x=(2\kappa/7)x(1-4x^2)/(1+4x^2)^2$. The derivative at zero is $2\kappa/7$. Integrating to a fixed threshold strictly below $1/2$ takes time logarithmic in the inverse initial positive bias. This says nothing about the cost of preparing that bias, keeping the saddle fixed to that accuracy, bounded measurement error or implementing the nonlinear feedback on an unknown preparation. [Feedback resource bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/feedback.md)

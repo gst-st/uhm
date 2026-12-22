@@ -64,6 +64,8 @@ On $2p+q\le m$ the necessary and sufficient condition is to represent every pric
 
 However far the source has progressed, another real withdrawal still lies ahead. By the time it approves further action after $n$ encounters, at least $n-1$ revisions have occurred. These counts refer to records and model transitions. They give no lower bound in bits for arbitrary programs or in units of physical energy.
 
+Keep one future comparison out of the review. Two principles can explain every past rejection by assigning different authority to the same tests. An unseen substitution on which they disagree turns that ambiguity into a prediction.
+
 ## Distinguishing two rules that agree today {#experiment}
 
 [T] Prepare two copies with the same history $(0,0),(1,0),(0,2)$. Each row below uses the minimum number of tests. Both lists represent prices $0,1,2$, so **all** current comparisons agree. Both copies admit the next encounter and obtain $(2,1)$.

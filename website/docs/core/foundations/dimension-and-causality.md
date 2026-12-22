@@ -97,6 +97,8 @@ Without intermediate writes two branches may cancel. With three labels, even wit
 
 [Repetition and deflection tests](./selection-and-observers) give independent counterexamples for each property, a derivation of the shared three-dimensional case and an exact comparison for two instruments.
 
+A propagation bound excludes influence outside a cone. To locate its front, exhibit two preparations differing only at the origin and a reading that separates them at the proposed arrival time. Cancellation along two shortest routes can delay that reading without changing the graph distance.
+
 ## What could refute the model {#test}
 
 The [held-out history protocol](../../reference/falsifiability#dimension-test) separates a broken response law, a lost observable direction and excess propagation speed. The [proofs and reproducible experiments](https://github.com/gst-st/uhm/tree/main/verification/operational-reconstruction/network#response-laws-dimension-and-causality) treat these outcomes separately.

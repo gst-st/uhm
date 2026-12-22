@@ -15,7 +15,8 @@ description: "Symbols for preparations, records, density-model readouts and Fano
 | $p\sim q$ | All allowed closed tests have equal records for the two processes. A new intervention can refine this relation. |
 | $C(y)$ | States and calibration parameters compatible with the observation $y$. |
 | $U_{ji}$ | Transport from site $i$ to site $j$. Under local frame changes, $U_{ji}\mapsto g_j U_{ji}g_i^{-1}$. |
-| $d(i,j)$ | Minimum cost of an admissible transfer when a complete search or a proof establishes that minimum. Directional costs can be asymmetric. |
+| $H$, $V_n(H)$ | Possible hidden states with costs already incurred, and the largest attainable minimum cost of a bad path with at most $n$ further probes, clipped at a declared cap. [Decision margin](/docs/core/foundations/operational-processes#decision-margin) |
+
 
 [Network observables](./network-results) · [Measurement and uncertainty](./falsifiability).
 

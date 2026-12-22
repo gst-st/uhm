@@ -6,9 +6,11 @@ sidebar_position: 8
 
 # Articulation Hygiene
 
-## Purpose
+## Who can change the rule?
 
-This document fixes the **operator-factorization protocol** for all "self-X" / "auto-X" / "само-X" constructions in the UHM corpus. The protocol is not a stylistic preference but a **structural invariant**, aligned with theorem **NO-19 (Articulation Hygiene)** in Noesis ([diakrisis.gst.st/11-noesis/07-theorems](http://diakrisis.gst.st/11-noesis/07-theorems)) and enforced as a writing discipline across the UHM interface and prose layer.
+When a source revises a goal, identify the record, the operation that reads it, the possible updates and the observation that could refute the proposed mechanism. A fixed external schedule and an internal response to failure may produce the same trace. Repeat the test with the schedule held fixed and the failure record changed. A difference identifies a dependence on that record. Establishing which part of the source can alter the rule requires a further intervention.
+
+This is an application of [Noesis NO-19](https://diakrisis.gst.st/11-noesis/07-theorems) to [revision of a principle](/docs/core/foundations/principle-revision).
 
 ## Principle
 

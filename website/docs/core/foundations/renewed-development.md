@@ -73,6 +73,8 @@ Use five sites $a,b,c,d,e$ and an outlet $q$. The [four-site contact](https://gi
 
 [T] There is also a separate size bound. On paired inputs $(x,\neg x,y,\neg y,0)$ any fixed five-site word of these contacts and permutations produces an affine bit at each wire, by the [balanced lift](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/InquiryLift.lean). No single wire can report $x\land y$ on all four inputs. One extra empty outlet does it in one contact. This bound concerns that encoding and a raw single-wire answer.
 
+A recurrence of the stock count alone does not imply recurrence of delivery. Keep the count fixed and alter which sites can reach the port. Delivery depends on the reachable stock together with the state of the routing mechanism.
+
 ## What the loop pays for {#test}
 
 [T] Count the pulses in the first four ticks as $Q$. At the end of block $n$ the [coupled execution](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPoweredGrowth.lean) is exactly $(d_{nQ},s_0)$, where $s_0$ is the original six-site configuration. If a sink keeps each delivered mark, the total taken over any horizon is bounded by the initial stock. Access renews through return. Sustained net expenditure requires another supply.

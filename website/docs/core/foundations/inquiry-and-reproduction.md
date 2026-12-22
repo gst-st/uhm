@@ -109,6 +109,8 @@ For periodic environments and two fixed inherited types, multiply the births acr
 
 The same eight steps give opposite preferences. In the first schedule each generation multiplies the two lines by 3 and 2. In the second schedule the linked line gets only one descendant through the first deadline. That descendant can fill only three places at the second deadline. A single change of socket can also reverse the sign. Keep four steps and supplies 0, 1, 2. Change the last required stroke from 2 to 1. The linked source now makes two copies and its competitor makes three. Its extra distinction persists. Its installed rule uses it poorly.
 
+Distinguish the first lead from a permanent lead. Relative multipliers $2$ and $1/2$ in successive generations restore the starting ratio after every pair of generations, despite a recurrent advantage at the odd generations.
+
 ## When the contacts keep changing {#stream}
 
 [T] Periodicity can be dropped. Start one founder of each type. At generation $j$ let their actual inherited responses yield $b_j>0$ and $b_j+d_j$ copies per parent with $d_j\ge0$. Both counts may change without bound. This comparison excludes generations where the second type sacrifices births. Delays that cause losses, as in the uneven schedule, need a separate accounting.

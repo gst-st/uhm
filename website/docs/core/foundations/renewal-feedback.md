@@ -77,6 +77,8 @@ $$
 
 [Two observed products](./reciprocal-contact#route) can determine the feedback wiring. [Reciprocal production](./reciprocal-contact#contact) explains when the opposed demands in this experiment arise.
 
+Use the same sequence of disturbances in two trials. Feed the second trial the first trial's corrective actions in their original order, then perturb its initial state. Compare this replay with live feedback from the same changed starting state. A discrepancy can reveal dependence on current feedback even when the action frequencies agree.
+
 ## A discriminating experiment {#experiment}
 
 [P] Fix the mode bound independently, hold back starting ages and widths, and record both input roles separately. Compare a recurring loss with one isolated loss. For the same renewal supply cross two controls, opposite versus parallel ports and raw versus clock-matched readings. Count every founder and every failure. Test the predicted loss of contrast at the deadline. A disagreement challenges the whole protocol. A finite trace by itself cannot certify that a future last loss is impossible.

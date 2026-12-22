@@ -135,7 +135,7 @@ $$
 M_{n+1}=qM_n+\frac{1-q}{\omega}C\Gamma_n,\qquad q=e^{-\omega h}.
 $$
 
-For a chosen rectangle discrete convolution $M_n=h\sum_{j=0}^nCq^{n-j}\Gamma_j$, the different recurrence is $M_{n+1}=qM_n+hC\Gamma_{n+1}$. Both identities are [T] for their respective conventions; neither is an exact discretization of an unspecified coupled nonlinear dynamics.
+[T] A right-endpoint rectangle rule with an initial sample $M_n=h\sum_{j=0}^n Cq^{n-j}\Gamma_j$ instead has $M_0=hC\Gamma_0$ and $M_{n+1}=qM_n+hC\Gamma_{n+1}$. On a constant input $C\Gamma=b$ its limit is $hb/(1-q)$, whereas the exact integral tends to $b/\omega$. For $h>0$ these differ whenever $b\ne0$. The limiting ratio of coefficients is $\omega h/(1-e^{-\omega h})$, tending to one as $h\to0$.
 
 A fixed number of exponential terms needs a fixed number of auxiliaries, independent of history length. For $m$ stored state coordinates, memory costs $O(m)$ per term and applying a dense $C$ costs $O(m^2)$; “$O(1)$” refers only to the number of past steps at fixed dimension/operator cost. General kernels need approximation with an error bound. A negative exponential kernel and Euler state update do not automatically preserve PSD, trace or a non-Markovian CPTP family; a physical embedding or separate validity proof is required.
 
@@ -159,7 +159,9 @@ Fix the frame, proxy variant, rate parameters and boundary conventions first. Th
 | $\sigma_O$ | $1-\kappa_0/\kappa_{\mathrm{bootstrap}}$ | Declared rate model/parameters, positive denominator and singular-boundary treatment |
 | $\sigma_U$ | $2/(1+\Phi)$ | State in fixed frame; range $[2/7,2]$ |
 
-From a fully known state and those extra declared inputs, these expressions can be evaluated; clamping a raw score defines a different function. This conditional evaluation statement [T] does not select the scores, prove continuity of rank or their empirical/clinical meaning. In particular, T-137's full-state formulas do not supply seven observed neural targets. A function is identified from data iff it is constant on the [observation fiber](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem), with noise requiring a confidence range. $\kappa_0$ is not fixed by state data without the kinetic calibration. A real matrix may have nonzero E population or coherence magnitude, so complex arithmetic is not required for every one of these scalar evaluations.
+[T] These functions are defined on exact inputs with the indicated parameters. Evaluating rank requires exact zero tests or certified separation from zero. For example, the ASD blocks $\operatorname{diag}(1/2,0,0)$ and $\operatorname{diag}(1/2,\epsilon,0)$ give stress scores $2/3$ and $1/3$ for any $0<\epsilon<1/2$. Put the remaining weight on E. The state distance is only $\sqrt2\epsilon$. Thus an arbitrarily precise finite observation need not settle the rank score near a singular block.
+
+The [seven population deficits](/docs/core/dynamics/viability#panel) are a different observation. Each vanishes above $1/7$. Their identical values need not determine even diagonal purity, let alone a rate parameter. Check the [observation fibres](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem) of the actual instrument.
 
 ## §11. T-138: product representation and correlation error {#t-138}
 

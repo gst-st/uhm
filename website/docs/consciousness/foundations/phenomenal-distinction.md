@@ -30,6 +30,8 @@ The empty word gives equal current readings. Both runs therefore finish together
 
 **Where inaccessibility transfers.** If two preparations need disjoint sets of correct decisions about the *original episode*, no such tree can always decide correctly (`Access.adaptive_block`). This covers a delayed interviewer, a written summary of the interview and any deterministic interpretation of that summary. A cue stored outside the agreed record, or a new intervention, changes the premise. Pairwise distinguishability also leaves open whether one interview can identify **every** preparation. An early question can erase another distinction. [A four-state example](/docs/core/foundations/feedback-and-identification) makes that difference explicit.
 
+Pairwise distinguishability alone gives no procedure guaranteed to stop on every preparation. Imagine one probe that advances a clock. A display either stays dark forever or flashes once at an unknown integer time $n>0$. Every two distinct histories are separated by a finite wait. Yet any rule that announces “never” after $k$ dark steps is wrong on the history that flashes at $k+1$. A known upper bound on $n$ would change the answer.
+
 ### One preparation or several? {#panel}
 
 Imagine an interview in which the first cue can change what will be recalled after the next cue. Testing each question on a fresh preparation gives a list of answers. Can one obtain that same list in **one** interview?

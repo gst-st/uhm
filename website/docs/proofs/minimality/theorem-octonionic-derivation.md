@@ -7,7 +7,7 @@ description: "Exact channel and orientation theorems, with explicit dimension an
 
 # Octonionic structure: conditional derivations
 
-AP+PH+QG+V ⇒ octonions [✗] lacks a selection argument. The canonical orientation theorem starts with **a given Fano plane**. Selecting the plane and identifying seven physical coordinates are separate problems.
+The code and the instrument below each produce a Fano incidence structure under different hypotheses. Multiplication needs a further choice of cyclic orders. Requiring the **class** of orders to respect every collineation singles out the octonionic class.
 
 ## §1. Pure Mathematics [T] {#чистая-математика}
 
@@ -29,11 +29,11 @@ No others exist.
 
 **Related statement:** Parallelizable spheres are only $S^0, S^1, S^3, S^7$ (Bott–Milnor and Kervaire 1958; also a consequence of Adams's work). These are the unit spheres $S^{n-1}$ of the four normed division algebras, $n \in \{1, 2, 4, 8\}$.
 
-**Corollary — corrected (2026-09-25).** The unit sphere of $\mathcal{A}$ itself, $S^{n-1}$, is parallelizable exactly for $n \in \{1, 2, 4, 8\}$. The unit sphere of $\text{Im}(\mathcal{A})$, $S^{n-2}$, is **not**: for $n=4$ and $n=8$ it is $S^2$ and $S^6$, and neither is parallelizable (only $S^0, S^1, S^3, S^7$ are; $S^6$ carries an almost complex structure from $\mathbb{O}$, not a trivialisation of its tangent bundle). The former corollary — "the imaginary unit sphere $S^{n-2}$ is parallelizable only for $n \in \{1,2,4,8\}$" — is retracted [✗].
+For an $n$-dimensional normed division algebra with unit, the unit sphere of the algebra is $S^{n-1}$. Left multiplication by a unit $x$ sends an orthonormal imaginary basis to a frame perpendicular to $x=x1$, providing a parallelization. The sphere of imaginary units is instead $S^{n-2}$ for $n>1$. For quaternions and octonions these are $S^2$ and $S^6$, neither parallelizable.
 
 ### 1.3 Cayley–Dickson Construction [T] {#кэли-диксон}
 
-Division algebras form a chain of doublings:
+The first four Cayley–Dickson doublings give
 
 $$
 \mathbb{R} \xrightarrow{\text{CD}} \mathbb{C} \xrightarrow{\text{CD}} \mathbb{H} \xrightarrow{\text{CD}} \mathbb{O} \xrightarrow{\text{CD}} \mathbb{S}
@@ -47,7 +47,7 @@ $$
 | $\mathbb{O}$ | 8 | — | — | + | + |
 | $\mathbb{S}$ | 16 | — | — | — | — |
 
-**Cayley–Dickson boundary [T]:** At each step an algebraic property is lost. $\mathbb{O}$ is the last division algebra. Sedenions $\mathbb{S}$ and all further doublings contain zero divisors.
+Sedenions contain zero divisors. Each subsequent doubling contains the previous algebra, so the same zero divisors persist.
 
 ### 1.4 Octonions $\mathbb{O}$ [T] {#октонионы}
 
@@ -76,17 +76,11 @@ where $\varepsilon_{ijk}$ is the fully antisymmetric tensor, nonzero on the 7 Fa
 
 **Definition.** The Fano plane is the minimal finite projective plane with 7 points and 7 lines.
 
-```
-        e₁
-       / \
-      /   \
-    e₃—--e₂
-    / \ ○ / \
-   /   \ /   \
-  e₅—e₆—e₄
-       |
-       e₇
-```
+A cyclic labelling of the seven lines is
+$$
+124,\quad235,\quad346,\quad457,\quad561,\quad672,\quad713.
+$$
+Translate the first triple modulo seven. Its six ordered differences exhaust the nonzero residues, so each ordered pair occurs exactly once among the translated triples. Taking the indicated cycles fixes the signs for one multiplication table.
 
 **Properties [T]:**
 - 7 points, 7 lines
@@ -112,7 +106,7 @@ $G_2$ is the minimal exceptional Lie group, 14-dimensional, of rank 2.
 - $\text{rank}(G_2) = 2$
 - $G_2 \subset SO(7)$ — subgroup of rotations in $\text{Im}(\mathbb{O}) \cong \mathbb{R}^7$
 - $G_2$ preserves the continuous octonion multiplication structure (and $7$-dimensional cross product), while generically rotating and mixing the seven coordinate axes; the discrete Fano plane incidence structure of a fixed basis is preserved by the finite collineation group $\mathrm{PSL}(2,7) \cong \mathrm{GL}(3, \mathbb{F}_2)$ of order $168$ (lifting to signed permutations of order $1344$ inside $G_2$)
-- $G_2$-manifolds admit a metric with $G_2$ holonomy (the unique exceptional holonomy by Berger's classification)
+- A torsion-free $G_2$-structure has metric holonomy contained in $G_2$. Equality needs more hypotheses. A constant positive form on flat $\mathbb R^7$ has trivial holonomy.
 
 ### 1.7 Hamming Code H(7,4) [T] {#код-хэмминга}
 
@@ -147,11 +141,11 @@ $$
 P=1/N+\|\rho-I/N\|_F^2,\qquad\Phi\le NP-1.
 $$
 
-The chosen structural-majority rule gives $P>2/N$. It does not imply $\Phi\ge1$: a diagonal pure state is a counterexample. A small coherent perturbation of that state gives $P>2/N$ and $0<\Phi<1$, so even adding nonzero coherences does not repair the old T5.
+For $N\ge3$ take the pure state with amplitudes $\sqrt{3}/2,1/2$ on two axes. It has $P=1>2/N$, $d=5/8$ and $\Phi=3/5$. Nonzero coherence and structural majority can coexist below the integration cut.
 
 Rank-one states do not have zero variance for every observable: $|0\rangle$ has variance one for a Pauli $X$ observable. In $\mathbb C^7$ a named $E$ basis vector is not a nontrivial tensor subsystem. Experiential reduction must use a declared extension, as in the [hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy).
 
-A fixed point of a continuous self-model follows from compact convexity and Brouwer, rather than from the word AP. A nonunital coherent anchor can restore off-diagonal entries even with atomic dephasing ($c=0$). Consequently the old universal necessity of $c>0$ is withdrawn. Particular dissipative/regenerative balances require their actual anchor and rate regime.
+In finite dimensions $D_N$ is nonempty, convex and compact. Hence [Brouwer’s fixed-point theorem](/docs/core/dynamics/gap-dynamics#fixed-point-domain) applies to a continuous self-map of $D_N$. The identity map shows that uniqueness needs more. Even at $c=0$ the target $(1-r)\operatorname{diag}\rho+r\sigma$ has off-diagonal entries $r\sigma_{ij}$. A coherent anchor can therefore supply coherence when the pinching channel retains none.
 
 ## Designs and their channels {#шаг-t10}
 
@@ -192,7 +186,7 @@ Choosing seven physical coordinates, this attenuation, sharpness and minimality 
 
 ## Coding route {#шаг-t8}
 
-For a chosen binary length-seven code with minimum distance three and perfect radius-one decoding, the parity-check columns are the seven nonzero elements of $\mathbb F_2^3$. Its weight-three codewords are the triples $\{x,y,x+y\}$, the Fano lines. The perfect-decoding premise is not a consequence of an arbitrary quantum self-model or matrix purity. Generic CPTP processes are not binary single-fault codes.
+Translate a perfect binary length-seven code of minimum distance three so it contains zero. Each weight-two word lies in a unique ball around a weight-three codeword. Its two occupied positions therefore determine a unique triple. This gives the Fano plane even without assuming linearity. In the linear case a full-rank parity-check matrix has the seven distinct nonzero columns of $\mathbb F_2^3$, so those triples are $\{x,y,x+y\}$.
 
 ## Canonical orientation {#шаг-t15}
 
@@ -224,17 +218,11 @@ Given the Fano plane and the premise that its orientation **class** is selected 
 
 *Item 4.* A rule that uses nothing but the plane is equivariant under isomorphisms of planes; applied to an automorphism $g$ of $D$, it gives $\mathrm{rule}(D) = g_*\,\mathrm{rule}(D)$ up to gauge, so the class it attaches is fixed by $\mathrm{Aut}(D)$, and by item 1 it is the octonionic class. $\blacksquare$
 
-**Scope.** The theorem applies to a given Fano plane. The other seven gauge classes require a distinguished line. Selecting the collineation-invariant class is additional canonicity data; it does not restore the withdrawn upstream AP→Fano proof.
-
 ## Research tasks {#открытые-проблемы}
 
 Physical selection of the algebra, dimension, instrument and observation model remains to be justified independently. A derivation of matter or spacetime must also retain its explicit (Mod)/(Cl₀)/(P) bridges. Group-theoretic compatibility is evidence of compatibility, not an observation law.
 
 Primary source: John Baez, [The Octonions](https://arxiv.org/abs/math/0105155). The channel identities and finite orientation classifications have reproducible checks; those checks do not prove the physical bridges.
-
-## Historical addresses
-
-The former unconditional implications are withdrawn; the replacement scopes are stated above.
 
 <a id="g2-симметрия"></a>
 <a id="альтернативные-структуры"></a>

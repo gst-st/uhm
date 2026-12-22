@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "The Empirical Programme: Four Tasks"
-description: "What decides each of the four questions about qualia and coherences: calibration and structure are settled by data, the mechanism by engineering, and the hard problem by none of them"
+description: "How to test the state estimate, the geometry of reports and a proposed mechanism, and what each test leaves open about experience."
 slug: /consciousness/empirical/overview
 ---
 
@@ -13,9 +13,9 @@ The programme separates proofs within the declared matrix/category model from ob
 
 Two-aspect monism is the interpretation **[I]** that physical and experiential descriptions refer to one underlying structure. It is not derived by existence of a topos, a density matrix or an adjunction.
 
-The surviving mathematics includes HS purity identities, specified channels, partial-trace uniqueness **after a tensor factorisation is supplied**, spectral projectors of a normalised state, and Yoneda within a declared category. It does not establish a universal $\mathrm{Coh}_E>1/7$ floor, a unique numerical/phenomenal functor, forced experiential content, or an impossibility of internal semantic maps. The former T-38a floor and T-214 universal no-go are withdrawn; [T-213](/docs/proofs/categorical/fundamental-closures#t-213) also does not identify a channel output with a representable sheaf or give a universal 138-bit description bound.
+For example, a density matrix specifies its purity and spectral projectors. To extract a subsystem by partial trace we must also specify a tensor factorisation. To predict an answer we need a measurement. Even the state $I/7$ has $\mathrm{Coh}_E=1/7$, so a strict lower bound above that value cannot follow from positivity and normalisation [✗, T-38a].
 
-The remaining work is to identify the observation map, test independently labelled tasks and evaluate the experiential interpretation. Logical support-reflector uniqueness applies to its fixed slice and inclusion; it selects no unique numerical state model.
+The same issue arises for a categorical description. The uniqueness of a reflector is relative to an inclusion. Yoneda determines an object from its full functor of relations in the chosen category. Neither result selects a numerical encoding of an episode or supplies a universal bit budget for recording it. A universal 138-bit bound [✗] does not follow. [Scope of T-213](/docs/proofs/categorical/fundamental-closures#t-213)
 
 ## Four tasks {#four-tasks}
 
@@ -46,7 +46,7 @@ Specify channels or the nonlinear vector field, numerical model $M$, rates, gate
 
 A successful functional or geometric test corroborates its model at its tested scope. Calling the represented structure phenomenal is an additional interpretation **[I/H]**. This programme does not offer a mathematical solution to why structure is felt; it also proves no general impossibility of studying or internally representing that correspondence.
 
-Lawvere's theorem concerns a weakly point-surjective evaluator $A\to B^A$ and fixed points of endomorphisms of $B$. Its assumptions do not hold for every internal map from states to reports or experience. The alleged T-214 prohibition is therefore withdrawn. A chosen noise channel may erase particular phase information; this does not make all physical observations insensitive to phases or decide a philosophical no-go.
+Lawvere's fixed-point theorem requires a weakly point-surjective evaluator $A\to B^A$. An internal map from states to reports need not enumerate even the available reporting rules. The universal prohibition on internal representation (T-214) [✗] lacks this premise. For a given instrument we can ask a narrower question. Which changes of state does its noise channel erase, and which can still change a report?
 
 ## Does a question retrieve a trace or write one? {#order-test}
 
@@ -60,6 +60,8 @@ Lawvere's theorem concerns a weakly point-surjective evaluator $A\to B^A$ and fi
 | [Constant L2 proxy](../hierarchy/interiority-hierarchy#constant-encoder) | $1/2$ | $1/2$ |
 
 [T] Each omitted bit is independent of the record, query and key assignment. A perfect decoder of the available bits attains the stated maxima. A fallible decoder can score lower. Above-chance performance on both questions rules out either pure one-source model under the stated information restrictions. It need not imply perfect storage of two bits. A device that switches which bit it stores across trials can also outperform chance on both.
+
+A stronger prediction follows if the entire record is **one classical bit**. Each bit value determines a pair of guesses, one per possible query. At most two of the four equiprobable target pairs can match both guesses. Each other pair causes at least one mistake, so the sum of the two accuracies is at most $2-2/4=1.5$. Randomization independent of the targets merely averages deterministic bounds. Storing the signal alone attains equality. A sum above 1.5 would exclude this whole class of binary records given independent late queries and no other access.
 
 The [checked exchange](/docs/core/foundations/first-bit#order) realizes the second row. Prepare $x$ with $x,Ax,Bx$ allowed and $ABx=BAx$ forbidden. Execute an attempt exactly when it preserves admissibility. The first command writes its own identity into the final state. Repeat the losing command to test persistence. Remove the restriction to recover the common endpoint. Verify the preparation separately and keep all intermediate readings outside the decision path.
 

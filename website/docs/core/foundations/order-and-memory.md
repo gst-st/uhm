@@ -83,6 +83,8 @@ For the converse, in $Q_8$ the cycle of every nonidentity command contains $j$. 
 
 A complete list permits the same decision from doubles. Find $a$ with $a^2=j\ne e$. Require every square to be $e$ or $j$, with only $e,j$ returning to the start. Check that there are at least two distinct commands outside $e,a,j$. This rules out a commutative four-cycle even when names repeat. The test is linear in the list length for constant-cost label comparisons. Acquiring the list, deciding observational equality and checking the sector laws are separate costs.
 
+When two pasts are merged, repeat the memory test after **each** legal next command. Agreement on today's peak can coexist with different successor records. A reusable reduction has to predict the next reduced state as well as the current answer.
+
 ## Control systems {#controls}
 
 Every incomplete stable partition was independently enumerated for each table. The last column counts ordered pairs whose difference vanishes under every compression, out of all pairs with detectable order.

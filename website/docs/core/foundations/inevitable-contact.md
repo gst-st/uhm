@@ -96,6 +96,8 @@ Together these conditions say exactly that an admissible infinite execution exis
 
 It suffices to test $N$ successive nonempty blocks, each covering all required ports, where $N$ is the number of states. Some state must repeat at the block boundaries. This bounds the witness search. It sets no deadline in seconds. A related method appears in [Büchi automaton checking](https://www.cs.cmu.edu/~15414/lectures/19-buchi.pdf#page=9). Lean verifies an [executable decision procedure](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaFairContact.lean) for complete tables of actions and effects.
 
+A bound on each participant's waiting time between activations need not bound the wait for contact. On alternating slots both gaps are two, yet the active sets are disjoint. A persistent mark changes the criterion by allowing the second participant to arrive after the first has left.
+
 ## A distinguishing experiment {#trial}
 
 [P] First test whether changing the partner can change a reading at all. Prepare each local state with different partner states and follow every pair without intermediate resets. Then check whether the sensitive states are visited during free evolution. Finally repeat with request retention, recording supply, refusals, register state and the first measurable effect separately.

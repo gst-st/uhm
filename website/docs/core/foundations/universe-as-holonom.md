@@ -36,6 +36,8 @@ The selected four-gate certificate uses purity, reflection, integration and a di
 
 **H1.2 [H].** A cosmic $D_7$ encoding and today's purity have not been measured or uniquely derived. The assignment $P=3/7$, microscopic relaxation rate and extremely small residual are a selected cosmological scenario. Every functional need not inherit one exponential envelope. T-254's response law needs its explicit fluid and readout assumptions; it does not determine the absolute purity. See [cosmological scope](/docs/physics/gravity/cosmological-constant#теорема-стадия-вселенной).
 
+A reduced state need not determine even the next reduced state. Consider two binary sites with the first site fixed at zero and the second prepared at zero or one. Exchanging them gives different first-site readings from the same initial first-site record. A proposed cosmic readout needs a test of this kind before its autonomous evolution can be inferred.
+
 ## §5. Transfer between mathematical and physical levels {#двусторонний-поток}
 
 Finite algebra, code bounds, state preservation and conditional resource geometry constrain a specified realization. Observational evidence can test its encoding, rates and predictions. Transfer requires a typed map in each direction and a fixed comparison protocol; an interpretation alone does not discharge a mathematical or empirical obligation.

@@ -8,9 +8,7 @@ description: "Typed representation towers, independent predictive certificates a
 
 A representation tower and a self-model iteration are different constructions. Neither gives a biological depth merely by counting layers or iterations. This page follows the [typed mathematical kernel](/docs/reference/mathematical-kernel) and the [canonical hierarchy](./interiority-hierarchy): L2 requires $\mathsf{Cap}_2$; L3 additionally requires independent nonconstant metamodel predictions; L4 is a compatible all-order ideal.
 
-:::warning Score and cognitive depth
-The former universal equivalence between SAD and L-levels ([T-136](/docs/proofs/consciousness/operationalization#t-136) **[✗]**), cognitive ceiling $\mathrm{SAD}_{\max} = 3$, and identification of every depth increase with an $A_4$ catastrophe are **withdrawn [✗]**. An optional score still has a ceiling of three by its definition; this is not a theorem limiting cognition. The corrected algebraic statement for [T-142](/docs/proofs/consciousness/operational-closure#t-142) retains only the off-diagonal attenuation identity and the arithmetic of the stipulated score.
-:::
+Consider a device that copies its own last prediction three times. Comparing each copy with the preceding one gives perfect agreement, even if the first prediction was wrong. The [SAD score](/docs/proofs/consciousness/operationalization#t-136) cannot in general identify L-levels **[✗]**. The factor of three in [T-142](/docs/proofs/consciousness/operational-closure#t-142) measures attenuation in a specified filter.
 
 ## 1. The problem {#проблема}
 
@@ -48,7 +46,13 @@ $$
 
 is a compatibility condition **[D]**, to be imposed or tested. It is not forced by state preservation or by CPTP contractivity.
 
-### Correct spectral formula {#спектральная-формула-sad}
+One can also bound how incompatibility accumulates. Suppose the one-step diagram error is at most $\delta$ uniformly on an invariant test domain and $M_k$ is $L$-Lipschitz there in the lower metric $d$. Then
+$$
+d(\pi_k M_{k+1}^n x,M_k^n\pi_k x)\le\delta\sum_{j=0}^{n-1}L^j.
+$$
+Insert $M_k\pi_k M_{k+1}^{n-1}x$ between the two terms. The triangle inequality gives the recurrence $e_n\le\delta+Le_{n-1}$ starting at zero. For $L<1$ the error stays below or at $\delta/(1-L)$. For $L=1$ the guarantee grows linearly. Small discrepancies measured only on sampled states give no such uniform guarantee.
+
+### Spectrum of a fixed channel {#спектральная-формула-sad}
 
 For a **fixed linear diagonalizable channel** $K$ with spectral projectors $\Pi_j$,
 
@@ -74,7 +78,7 @@ reducing at $\alpha = 0$ ($\mathcal{P}_0 = \mathcal{P}_{\mathrm{Fano}}$) to $S_n
 
 Neither attenuation ratio is fidelity or reflective competence. The detection rule $S_n\ge\varepsilon$ gives the bare-channel bound $n\le\lfloor\log(1/\varepsilon)/\log3\rfloor$ **[T]**. It depends on a chosen detection threshold and is not universally three. If the initial off-diagonal norm is zero the ratio is undefined, rather than a depth certificate.
 
-### What the former critical-purity arithmetic proves {#критическая-чистота-sad}
+### Purity cutoffs for an iteration score {#критическая-чистота-sad}
 
 Explicitly **stipulate** the score
 

@@ -18,4 +18,8 @@ For an open system specify the input, update and return channel. For two connect
 
 ## A counterexample to a fixed universal dimension
 
-Take a classical register with eight perfectly distinguishable states and a simultaneous readout that names the state without error. To preserve that experiment with a single quantum register, states with different labels must have orthogonal supports. A seven-dimensional Hilbert space has at most seven nonzero mutually orthogonal supports. A seven-level readout can represent some tasks by identifying states; the eight-label experiment prevents that identification. A composition-preserving map must state what its domain retains. [Operational process model](/docs/core/foundations/operational-processes) · [Network comparisons](/docs/reference/network-results)
+Take eight equally likely classical labels, each encoded in a state $\rho_i$ of a single seven-dimensional register. A decoder with no side information has effects $M_i\ge0$ summing to the identity. Since $\rho_i\le I$, its probability of naming the label satisfies
+$$
+p_{\rm correct}=\frac18\sum_i\operatorname{Tr}(M_i\rho_i)\le\frac18\sum_i\operatorname{Tr}M_i=\frac78.
+$$
+This bound is sharp. Represent seven labels by distinct basis states, reuse the first for the eighth, and always decode that state as the first. The loss matters if the task asks for the full label. A task that treats the first and eighth labels as equivalent can be preserved exactly. This is why the admissible questions belong in the definition of the correspondence. [Delayed readout experiment](../empirical/practice-models#capacity) · [Operational process model](/docs/core/foundations/operational-processes) · [Network comparisons](/docs/reference/network-results)

@@ -1,0 +1,46 @@
+// One hidden bit, three binary reports. Enumerate the two candidate
+// sources separately, then compare the compatible set to the vote.
+fn split_cover(a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let zero = (!a&&!b)||(!a&&!c)||(!b&&!c);
+    let one = (a&&b)||(a&&c)||(b&&c);
+    let vote = if a==b { a } else { c };
+    (zero!=one)&&(vote==one)
+}
+
+// Equal initial support. After the first report the resource left to an
+// alternative source depends on whether that source paid for this report.
+// Checking only the final two reports loses a necessary distinction.
+fn remaining_cost(x:Bool,a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let paid = x!=a;
+    let late = !(x!=b && x!=c);
+    let feasible = if paid { (x==b)&&(x==c) } else { late };
+    let majority = (a&&b)||(a&&c)||(b&&c);
+    let missed = late && !feasible;
+    (feasible==(x==majority))&&(missed==(paid&&(b!=c)))
+}
+
+// At depth two an adversary can deliver the same mixed report to either
+// source. No deterministic reply to that report can be correct in both.
+fn mixed_pair(a:Bool,b:Bool,reply:Bool)->Bool
+    ensures result
+{
+    let possibleZero = !(a&&b);
+    let possibleOne = a||b;
+    let safe = (!possibleZero||!reply)&&(!possibleOne||reply);
+    safe == ((a==b)&&(reply==a))
+}
+
+// Three actions. Each state rules out a different action.
+// Pairwise overlaps alone miss the full obstruction.
+fn common_reply(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let a = (!x||false)&&(!y||true)&&(!z||true);
+    let b = (!x||true)&&(!y||false)&&(!z||true);
+    let c = (!x||true)&&(!y||true)&&(!z||false);
+    (a||b||c)==!(x&&y&&z)
+}

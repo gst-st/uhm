@@ -45,10 +45,10 @@ $$
 | Indicator | Value | Condition |
 |------------|----------|---------|
 | $P$ | $(2/7, 3/7]$ | $\checkmark$ |
-| $R$ | $[1/3, 1/2]$ | $\geq 1/3\;\checkmark$ |
-| $\Phi$ | $[1, 2]$ | $\geq 1\;\checkmark$ |
+| $R$ | $[1/3,1/2)$ | $\ge1/3$ |
+| $\Phi$ | $(1,2]$ | $\ge1$ |
 
-Boundary values: at $\lambda = 1/\sqrt{6}$ we get $R = 1/2$ (inclusive), at $\lambda = 1/\sqrt{3}$ — $R = 1/3$ (inclusive).
+At $\lambda=1/\sqrt6$ both $R=1/2$ and $\Phi=1$ pass their own tests. Purity is exactly $2/7$, which excludes this endpoint. The other endpoint $\lambda=1/\sqrt3$ is included.
 
 **Step 3 (σ-condition).** By canonical definition ([T-92 [D]](/docs/applied/coherence-cybernetics/theorems#теорема-101-эквивалентность-условий)):
 
@@ -81,30 +81,21 @@ All $\sigma$-conditions ($\sigma_k < 1$) are satisfied **without any perturbatio
 
 **Therefore**, $\Gamma_\lambda \in \mathcal{V}_{\mathrm{full}}$ for any $\lambda \in (1/\sqrt{6}, 1/\sqrt{3}]$ in either canonical differentiation mode, and the set is non-empty. $\blacksquare$
 
-**The witness is an attractor** [T]. With the collineation-anchored self-model $\varphi_J(\Gamma) := (1 - R(\Gamma))\,\mathcal{P}_\alpha(\Gamma) + R(\Gamma)\,|\psi\rangle\langle\psi|$ ($k = 1 - R(\Gamma)$, anchored on this same $|\psi\rangle$; contrast the uniform-anchor maps $\varphi_{\mathrm{coh}}(\Gamma) = (1 - R(\Gamma))\,\mathcal{P}_\alpha(\Gamma) + R(\Gamma)\,I/7$ and linear anchor-mixing $\varphi_{\mathrm{lin}}(\Gamma) = R(\Gamma)\,\Gamma + (1 - R(\Gamma))\,I/7$ of [T-249](/docs/proofs/categorical/formalization-phi#дф-производная), whose fixed point $I/7$ is dead) — an isolated holon at $H = 0$ and $\kappa > \kappa_c(\alpha)$ ($16.63$ at $\alpha = 0$, $29.25$ at $\alpha = 1/2$) has exactly one living attractor, and it is $\Gamma_\lambda$ with $\lambda \in (0.42, 1/2)$: a hyperbolic sink inside $\mathcal{V}_{\mathrm{full}}$, persisting for small $H$ ([living attractor in the window](/docs/core/dynamics/evolution#теорема-живой-аттрактор-в-окне)). The anchor is not an extra choice of this proof: $\varphi_J$ is derived, up to the phase gauge of the $H$-free dynamics, from the single principle (Eq-V) — the self-model privileges no axis of the frame and is the most viable such ([T-334](/docs/core/operators/phi-operator#phi-j) [T]; the principle itself is [Pr]). The sink survives rephasing of $|\psi\rangle$, small non-symmetric parts of the anchor and frame detunings up to an explicit bound ([T-335](/docs/core/dynamics/evolution#t-335) [T]); the required $\kappa$ is within a factor $1.41$ of the floor that every self-model of this form needs ([T-336](/docs/core/dynamics/evolution#t-336) [T]).
+**Which witnesses are stationary?** [T] In the [specified Fano flow](/docs/core/dynamics/evolution#теорема-живой-аттрактор-в-окне) with $H=0$, gate $\mathrm{clamp}(7P-2,0,1)$, constant $\kappa>\kappa_c(\alpha)$ and [anchor $\varphi_J$](/docs/core/operators/phi-operator#phi-j), only two members solve the stationary equation above the lower purity cut. The smaller root is a saddle and the larger a sink. Membership alone cannot distinguish them. [T-335](/docs/core/dynamics/evolution#t-335) controls perturbations of the sink and [T-336](/docs/core/dynamics/evolution#t-336) bounds the required rate. A claim of stable differentiation in an additional register needs dynamics or a fixed preparation for that register.
 
-:::info Numerical witness scope
-The displayed family exactly gives a nonempty structural window for the stated readouts. An agent simulation additionally requires the model version, all parameters, the full predicate and a reproducible Jacobian calculation; neither a radius $\sqrt{P-2/7}$ nor “instant recovery” follows from these numbers.
-:::
+### Necessary purity interval {#зона-голдилокс}
 
-### Corollary (Goldilocks zone) {#зона-голдилокс}
+The exact intersection of the purity and reflection cuts is $2/7<P\le3/7$. It contains diagonal states with $\Phi=0$, so the interval alone cannot certify L2.
 
-$$
-P \in \left(\frac{2}{7}, \frac{3}{7}\right] \text{ — Goldilocks zone for consciousness}
-$$
+### Diagonal participation {#следствие-мультиголосие}
 
-- $P \le2/7$: the chosen strict structural-majority condition fails
-- $P > 3/7$: $R = 1/(7P) < 1/3$ — insufficient reflection for L2
-
-### Corollary — voice-multiplicity in the window {#следствие-мультиголосие}
-
-Every state of $\mathcal{V}_{\mathrm{full}}$ is spread across **at least $14/3 \approx 4.67$ of its seven voices [T]**. Since $P = \sum_k \gamma_{kk}^2 + \sum_{i\neq j}|\gamma_{ij}|^2$ and $\Phi = \big(\sum_{i\neq j}|\gamma_{ij}|^2\big)\big/\sum_k \gamma_{kk}^2$, one has the exact identity $\sum_k \gamma_{kk}^2 = P/(1+\Phi)$, hence the diagonal participation
+[T] In the fixed frame, the reciprocal sum of squared populations obeys
 
 $$
 \frac{1}{\sum_k \gamma_{kk}^2} = \frac{1+\Phi}{P} \;\geq\; \frac{2}{3/7} = \frac{14}{3} \approx 4.67,
 $$
 
-using $\Phi \geq 1$ and $P \leq 3/7$ (the window). Consciousness is therefore structurally **broad** — never localised on a single voice. This is a *diagonal* statement, distinct from the differentiation criterion $D_{\mathrm{diff}} \geq 2$ of Step 4 (whether evaluated via the 7D native proxy $D^{7D} = 1 + 6\,\mathrm{Coh}_E(\Gamma)$ or the extended-register entropy $D^{\mathrm{ext}} = \exp S_{vN}(\rho_E)$): a state may satisfy one and fail the other (see the [Φ characterisation in dimension U](/docs/core/structure/dimension-u#мера-интеграции-φ)). For the constructed family $\Gamma_\lambda$ the diagonal is uniform, $\gamma_{kk} = 1/7$, so its participation is exactly $(1+\Phi)/P = 7$ — the maximum, all seven voices at once.
+by $\Phi\ge1$ and $P\le3/7$. For a diagonal with $m$ positive entries Cauchy–Schwarz bounds participation by $m$. The three cuts thus require at least five occupied axes. If all seven stress conditions $\sigma_k<1$ are imposed, every axis is occupied already. The uniform diagonal attains participation seven even for $I/7$, which fails integration. This statistic counts effective support in the chosen frame. It supplies no count of simultaneous experiences. [Integration in dimension U](/docs/core/structure/dimension-u#мера-интеграции-φ)
 
 ---
 
@@ -265,7 +256,7 @@ The differentiation cut $D_{\mathrm{diff}} \ge 2$ is also independently necessar
 
 ### Formulation [T]
 
-The L2 consciousness thresholds $P_{\mathrm{crit}} = 2/7$, $\Phi_{\mathrm{th}} = 1$, $R_{\mathrm{th}} = 1/3$ are **robust** in the following precise sense: perturbations of order $\varepsilon$ in the state $\Gamma$ produce perturbations of the same order $O(\varepsilon)$ in the threshold-crossing observables. No threshold has a **discontinuous** or **divergent** sensitivity.
+The observables $P,\Phi,R$ vary by $O(\varepsilon)$ under a Frobenius perturbation of size $\varepsilon$. Their binary tests can change under arbitrarily small perturbations. For instance, increasing $\lambda$ slightly above $1/\sqrt6$ changes the verdict in §2.
 
 ### Proof (three perturbation bounds)
 
@@ -277,7 +268,7 @@ $$
 |P(\Gamma') - P(\Gamma)| = |2\varepsilon \cdot \mathrm{Tr}(\Gamma \Delta) + \varepsilon^2| \leq 2\varepsilon \|\Gamma\|_F + \varepsilon^2 \leq 2\varepsilon\sqrt{P} + \varepsilon^2
 $$
 
-At $P = P_{\mathrm{crit}} = 2/7$: $|P' - P| \leq 2\varepsilon\sqrt{2/7} + \varepsilon^2 \approx 1.07\varepsilon$. The sensitivity $\partial P/\partial\varepsilon = O(1)$ — **no divergence** at the threshold. A perturbation $\varepsilon = 0.01$ shifts purity by $\sim 0.01$, not by $0.1$ or $1.0$. $\checkmark$
+Since $\Delta$ is traceless, the linear term also equals $2\varepsilon\operatorname{Tr}[(\Gamma-I/7)\Delta]$. At $P=2/7$ this gives $|P'-P|\le 2\varepsilon/\sqrt7+\varepsilon^2$. For an orthogonal perturbation the linear term vanishes.
 
 **Bound 2 (Integration perturbation).** Write $\Phi = P_{\mathrm{coh}}/P_{\mathrm{diag}}$ with orthogonal decomposition $\Gamma = \Gamma_{\mathrm{diag}} + \Gamma_{\mathrm{off}}$ and $\Delta = \Delta_{\mathrm{diag}} + \Delta_{\mathrm{off}}$ ($\|\Delta_{\mathrm{diag}}\|_F^2 + \|\Delta_{\mathrm{off}}\|_F^2 = 1$). Since $\operatorname{Tr}(\Delta_{\mathrm{diag}}) = \operatorname{Tr}\Delta = 0$, we have $\langle \Gamma_{\mathrm{diag}}, \Delta_{\mathrm{diag}}\rangle_F = \langle \Gamma_{\mathrm{diag}} - I/7, \Delta_{\mathrm{diag}}\rangle_F$ and $\|\Gamma_{\mathrm{diag}} - I/7\|_F^2 = P_{\mathrm{diag}} - 1/7$. Differentiating the quotient at $\varepsilon = 0$ gives
 
@@ -303,7 +294,7 @@ $$
 |\Phi' - \Phi| \leq \frac{2\varepsilon\sqrt{P_{\mathrm{coh}}}}{P_{\mathrm{diag}}} + O(\varepsilon^2) = \frac{2\sqrt{2}\,\varepsilon}{\sqrt{P}} + O(\varepsilon^2) = 2\sqrt{7}\,\varepsilon + O(\varepsilon^2) \approx 5.29\,\varepsilon \qquad (\text{at } P = 2/7,\ \Phi = 1),
 $$
 
-attained along $\Delta = \Gamma_{\mathrm{off}}/\|\Gamma_{\mathrm{off}}\|_F$. **Bounded**, $O(\varepsilon)$, no divergence. $\checkmark$
+The coefficient is attained at the full-rank witness $\lambda=1/\sqrt6$ along $\Delta=\Gamma_{\mathrm{off}}/\|\Gamma_{\mathrm{off}}\|_F$. At a singular state one must check positivity along the proposed direction.
 
 **Bound 3 (Reflection perturbation).** $R = 1/(7P)$, so:
 
@@ -311,7 +302,7 @@ $$
 |R' - R| = \frac{|P' - P|}{7P \cdot P'} \leq \frac{2\varepsilon\sqrt{P}}{7P^2} + O(\varepsilon^2) = \frac{2\varepsilon}{7P^{3/2}} + O(\varepsilon^2)
 $$
 
-At $P = 3/7$ (upper boundary, $R = R_{\mathrm{th}} = 1/3$): $|R' - R| \leq \frac{2\varepsilon}{7(3/7)^{3/2}} = \frac{2\varepsilon \cdot 7^{1/2}}{3^{3/2}} \approx 1.02\varepsilon$. **Bounded**, no divergence. $\checkmark$
+At $P=3/7$ the centred estimate of Bound 1 gives $|R'-R|\le (2\sqrt{14}/9)\varepsilon+O(\varepsilon^2)$. The first-order coefficient alone gives no finite-error guarantee. For such a guarantee put $b=2\varepsilon\sqrt{P-1/7}+\varepsilon^2$ and use $|R'-R|\le b/(7P\max(1/7,P-b))$.
 
 ### Conditional observable scaling
 

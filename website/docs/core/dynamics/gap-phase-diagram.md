@@ -7,13 +7,13 @@ description: "Measured phase profiles, weighted observables, conditional bifurca
 
 # Gap Regimes and Conditional Phase Models
 
-A distribution of matrix phases is an observable in a fixed semantic frame. It is not, by itself, a thermodynamic phase, cognitive level or clinical state. This page uses the [typed kernel](/docs/reference/mathematical-kernel) and corrects the old universal three-phase/swallowtail claims **[✗]**. A proposed phase model must specify dynamics, ensemble, controls and a measurement bridge.
+In a fixed frame the distribution of matrix phases is an observable. To build a phase diagram one must choose controls, prepare a family of states and distinguish a change in the readout from a change in stability. The [mathematical kernel](/docs/reference/mathematical-kernel) specifies the state domain.
 
 ## 1. Controls and dimensions {#параметры}
 
-A rate ratio $r=\kappa/\Gamma_2$ is dimensionless if both are rates in the same units and $\Gamma_2>0$. A reduced temperature $t=T_{\mathrm{eff}}/T_c$ needs independently specified positive quantities with the same units. The former formulas for $T_c$, $r_c$, and a unique boundary are not consequences of $P,R,\Phi$ or the number 21. Nonlinear targets, bootstrap terms and environmental sources change the stationary equation. Their full parameter dependence must be retained.
+Use $r=\kappa/\Gamma_2$ for rates in the same units with $\Gamma_2>0$. The scale called $T_{\rm eff}$ in [Gap thermodynamics](./gap-thermodynamics#эффективная-температура) is an energy. A reduced control relative to a temperature $T_c>0$ in kelvin would be $T_{\rm eff}/(k_BT_c)$. Its critical value requires a model.
 
-## 2. Descriptive regimes, not three universal phases {#три-фазы}
+## 2. Descriptive regimes {#три-фазы}
 
 For detected coherences $S_\eta=\{(i,j):i<j,|\gamma_{ij}|\ge\eta\}$, define
 
@@ -50,11 +50,13 @@ mean $2/\pi$ and variance $1/2-4/\pi^2$. Uniform phase does not give uniform Gap
 
 ## 3. Clinical correspondence is an empirical bridge {#клиническое-соответствие}
 
-The former assignments of regimes to coma, dementia, psychosis, dissociation and clinical death are hypotheses **[H]**, not diagnoses from a static scalar. A test requires independent clinical labels, longitudinal measurements, an identifiable reconstruction model, relevant confounders and held-out validation. The physical-to-phenomenal bridge remains separate **[I]**. No patient measurements or treatment outcomes are established by this page.
+A clinical interpretation [H] requires independent labels, longitudinal measurements, an identifiable reconstruction model and held-out validation. The phase statistics alone have no diagnostic calibration here.
 
 ## 4. Verified dynamical bifurcations {#бифуркации}
 
 Find equilibria of the specified flow on the trace-one tangent space and compute its Jacobian. A saddle-node needs a simple zero eigenvalue, nonzero quadratic centre coefficient and transverse parameter variation. A Hopf bifurcation needs a simple imaginary eigenvalue pair, transverse crossing and a Lyapunov-coefficient calculation. A pitchfork requires the appropriate exact symmetry and nondegeneracy. None follows from a crossing of $P=2/7$ or a phase-variance threshold.
+
+**Threshold without a bifurcation.** Under bare Fano damping, $\gamma_{ij}(t)=e^{-2t/3}\gamma_{ij}(0)$. A supported pair drops below the reporting threshold just after $t_*=\tfrac32\log(|\gamma_{ij}(0)|/\eta)$ for $0<\eta<|\gamma_{ij}(0)|$. Its phase is constant and the generator has never changed. In contrast, varying $\kappa$ at fixed collineation anchor and $H=0$ changes the number of active stationary states at the [fold](./evolution#теорема-живой-аттрактор-в-окне).
 
 ## 5. Catastrophes and level labels {#катастрофы-уитни}
 
@@ -70,7 +72,7 @@ $$
 \dot x(t)=-\int_0^tK(t-s)x(s)\,ds+f(t)+\xi(t).
 $$
 
-This linear equation is a model **[D]**, not an equation for a bounded absolute phase globally. With Fourier convention $e^{i\omega t}$, a stationary causal response has
+For a stationary linear response use a stable filter with the full past, or take the limit after transients decay. With Fourier convention $e^{i\omega t}$ and deterministic forcing removed,
 
 $$
 \chi(\omega)=\frac1{-i\omega+\widetilde K(\omega)},\qquad S_x(\omega)=|\chi(\omega)|^2S_\xi(\omega).
@@ -87,7 +89,7 @@ $$
 
 Its eigenvalues are $[-1\pm\sqrt{1-4a\tau}]/(2\tau)$ **[T]**. Oscillation requires $4a\tau>1$; the other cases are critical/overdamped. This makes no therapeutic frequency recommendation or universal neuronal prediction.
 
-**Frequency correction.** For diagonal unitary dynamics $\gamma_{ij}(t)=e^{-i(\omega_i-\omega_j)t}\gamma_{ij}(0)$, the supported Gap follows the corresponding absolute sine **[T]**. The tuple $(0,1,2,3,5,8,13)$ has integer differences: all nonzero frequency ratios are rational and all profiles share a period. The limit of Fibonacci-number ratios does not make this finite tuple irrational. Arbitrary phases need not simultaneously become zero, but fully real stationary states show that total phase transparency is possible. Quasiperiodic laws require genuinely incommensurate frequencies and retain the nonlinear Gap distribution above.
+For diagonal unitary dynamics with integer frequencies $(0,1,2,3,5,8,13)$, all supported phase Gaps have common period $\pi$ because $|\sin|$ has this period. A single nonzero detuning already gives the random-phase density above under uniform sampling over its period. Equal one-pair histograms therefore cannot distinguish periodic from quasiperiodic motion.
 
 ## 7. Conditional critical phenomena {#критические-явления}
 

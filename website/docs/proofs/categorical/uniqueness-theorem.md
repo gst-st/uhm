@@ -8,7 +8,7 @@ description: "Conditional octonionic symmetry rigidity, finite-time flow injecti
 # Representation Rigidity and Operational Identifiability
 
 :::info Scope of uniqueness
-A symmetry theorem classifies transformations that preserve a **specified** structure. It does not establish that two empirical encoders are related by such a transformation. The former unconditional representation-uniqueness theorem (registry rows 42a and T-123), including its Stone–von Neumann analogy, is withdrawn [✗]. This page replaces it with precise conditional rigidity and identification results.
+A symmetry preserves a specified structure. To compare two encoders on that structure we need a well-defined map between their outputs. The first test is equality of fibers.
 :::
 
 ## Three different questions {#проблема}
@@ -79,11 +79,11 @@ Scalar phases act trivially on density matrices, so its conjugation action is th
 
 *Proof.* Its Lie algebra consists of $X=A+iS\in\mathfrak u(7)$ with $A$ real skew and $S$ real symmetric. Since the form is real, $X\cdot\varphi_3=0$ implies that both real components stabilize it. Its real stabilizer Lie algebra is $\mathfrak g_2\subset\mathfrak{so}(7)$; thus $S=0$ and the identity component is $G_2$. Every other element normalizes this component. Compact $G_2$ has only inner automorphisms, so after multiplication by an element of $G_2$ the normalizing element commutes with its irreducible complex seven-dimensional representation. Schur's lemma makes it a scalar $\lambda I$. Preservation of the three-form imposes $\lambda^3=1$. Conversely all these elements preserve the form. $\square$
 
-### Frame decision D-0910, with its precise scope {#g2-ригидность}
+### Physical frame and labels {#g2-ригидность}
 
 The form stabilizer above is a kinematic structure group. Preserving the coordinate pinching introduces a frame. Inside $G_2$ its stabilizer is the finite signed-frame group $\Gamma_{\mathrm{oct}}$ of order $1344$. Further fixed Hamiltonian, clock, E/O/U labels and a nonunital anchor can reduce the group again. Their actual common stabilizer must be computed; pinching alone does not prove that the full model has exactly $1344$ physical identifications.
 
-Treating a frame as physical is model data [D]. A finite change of axes with transported labels is a relabelling; a rotation with frame labels held fixed may change observables. This distinction is retained independently of the withdrawn encoder-uniqueness theorem.
+A frame is model data [D]. Transporting both states and labels preserves the reported coordinate weights. Rotating the states alone may change those weights.
 
 ### Frame rigidity, real versus complex symmetries {#жёсткость-репера}
 
@@ -95,13 +95,13 @@ Treating a frame as physical is model data [D]. A finite change of axes with tra
 
 *Proof.* A pure coordinate state has $\Phi=0$. Its image under $U$ also has $\Phi=0$ iff the corresponding column of $U$ has precisely one nonzero entry: $\sum_i|v_i|^4=1$ for a unit vector iff it is a coordinate vector up to phase. Therefore every symmetry is monomial. Conversely monomial conjugation permutes diagonal entries and preserves all off-diagonal moduli. In the real case the phases are signs. Preserving $\varphi_3$ restricts the permutation to a Fano collineation with eight compatible signed lifts. The kernel of the permutation action has the eight simplex-code signings, yielding $8\cdot168=1344$. $\square$
 
-The earlier statement that $\Phi$ has **no continuous symmetry at all** is withdrawn [✗]: diagonal complex rephasings are continuous symmetries. It has no positive-dimensional symmetry **inside $G_2$**. This theorem classifies a specified observable's symmetries, not all encoders.
+Independent diagonal phases give six effective continuous parameters after quotienting by scalar phase. Inside the real group $G_2$ only a finite group remains.
 
 $\mathrm{Coh}_E$ is preserved by the $192=1344/7$ elements of $\Gamma_{\mathrm{oct}}$ preserving the E-axis, when that label is fixed. If labels are transported, it is read on the transported axis. $\kappa_0$ with fixed O/E/U labels generally has a smaller stabilizer. Equal-weight Fano and atomic pinching are covariant under all monomial unitaries, while neither is covariant under all of $G_2$.
 
 <a id="теорема-единственности"></a>
 
-## Replacement for universal representation uniqueness {#теорема}
+## Comparing complete encoders {#теорема}
 
 ### Conditional operational rigidity [T at (RI)]
 
@@ -119,9 +119,9 @@ Both maps preserve fidelity monotonically; applying each followed by its CPTP in
 
 A primary precise statement of Wigner's required **pairwise transition-probability preservation** is Géher, [*An elementary proof for the non-bijective version of Wigner's theorem*](https://arxiv.org/abs/1407.0527). Merely preserving the spectrum of each individual matrix is insufficient: all pure states have the same spectrum, yet an arbitrary state-dependent rotation need not preserve their mutual transition probabilities.
 
-### Why the former proof fails {#аналогия}
+### Comparing incomplete images {#аналогия}
 
-The previous proof assumed $G_1^{-1}$ without injectivity, assumed spectrum preservation without an observational calibration, and then invoked Wigner without pairwise probability preservation or an affine state-space automorphism. Neither visiting a trajectory near an attractor nor primitivity ensures that an encoder image contains a 48-dimensional open set: one orbit is one-dimensional, and a constant equilibrium encoder is dynamics-compatible. Tietze's extension theorem does not give a unique affine, spectrum-preserving extension of an arbitrary map. Continuity also does not exclude an antiunitary component without a specified homotopy through admissible symmetries.
+For arbitrary encoders on the same preparations, the formula $T(G_1x)=G_2x$ gives a bijection of images iff $G_1x=G_1y\Leftrightarrow G_2x=G_2y$. The forward implication makes the rule well-defined. The reverse gives injectivity and the image definition gives surjectivity. Even a bijection of images may admit many channel extensions. On diagonal preparations the identity and dephasing coincide, but only the identity is reversible on the full state space.
 
 **Concrete compatibility counterexample [T].** At $H=0$ with pinching dissipation and $M_s$, every diagonal flat-on-support density matrix $\rho=P_V/\mathrm{rank}(P_V)$ is an equilibrium. Both $|e_1\rangle\langle e_1|$ and $(|e_1\rangle\langle e_1|+|e_2\rangle\langle e_2|)/2$ have $P>2/7$. The two constant encoders to these matrices satisfy the same dynamical compatibility equation, but have different spectra and cannot be related by any unitary. Thus compatibility and the numerical purity criterion do not imply the former uniqueness claim. Extra faithful representation requirements are indispensable.
 
@@ -149,7 +149,7 @@ These are separately calibrated two-outcome measurements, not one normalized 49-
 
 ### Functor faithfulness versus object separation {#верность-функтора}
 
-A faithful functor is injective on **each hom-set/mapping space** in the relevant categorical sense. It need not be injective on objects up to isomorphism. Conversely object separation alone does not prove faithfulness. The former inference $F(\Gamma_1)\cong F(\Gamma_2)\Rightarrow\Gamma_2=g\Gamma_1g^\dagger$ was an additional object-identification claim and is withdrawn with universal encoder rigidity [✗]. A readout of an E-sector need not retain the rest of $\Gamma$; a contractive readout can collapse distinct states to one output. A concrete realization must prove its own object separation and morphism action.
+Faithfulness tests injectivity on each hom-set. A discrete category with two objects maps faithfully to the terminal category, although the objects merge. Conversely the one-object category of a nontrivial group maps to the terminal category injectively on objects while all its arrows merge. A reconstruction theorem must say which of these tests it supplies.
 
 ### Invariants and predictive scope {#инварианты}
 
@@ -161,7 +161,7 @@ $P$, $R=1/(7P)$ and the spectrum are unitarily invariant. $\Phi$ and $\mathrm{Co
 
 The operational question of $G$ remains open [Pr]: specify the physical state/feature domain, calibrated observation law, admissible model class, accessible probes, and noise model; prove injectivity or characterize indistinguishable fibers; then assess prediction on independent data. Conditional rigidity and exact tomography provide usable tools for this programme.
 
-## Status ledger {#резюме}
+## What to test {#резюме}
 
 - Rows 42a/T-123: unconditional encoder uniqueness withdrawn [✗]; conditional (RI) theorem retained [T at (RI)].
 - Row 42b: generic orbit dimensions retained with the principal-stratum qualification.
@@ -169,6 +169,8 @@ The operational question of $G$ remains open [Pr]: specify the physical state/fe
 - Row 42d: finite-time nonlinear flow injectivity retained at explicit Lipschitz/invariance hypotheses; sensor inverse well-posedness is separate.
 - Row 42e: stabilizer of a specified octonionic three-form retained [T]; no deduction of arbitrary encoder equivalence.
 - Object-faithfulness and maximal predictivity corollaries withdrawn [✗].
+
+Compare fibers on preparations, then test the calibrated effects on their images. A failure of fiber equality rules out reversible comparison before any group calculation. A successful comparison on observed states still requires the two CPTP extensions and three-form condition of (RI) to identify a unique $G_2$ element.
 
 [Mathematical kernel](/docs/reference/mathematical-kernel) · [Measurement protocol](/docs/applied/coherence-cybernetics/measurement-protocol) · [Typed self-model formalization](/docs/proofs/categorical/formalization-phi)
 

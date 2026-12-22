@@ -79,6 +79,8 @@ Prepare successive triples independently with the weights above, starting from a
 
 Allow an arbitrary infinite input fixed at the start. The same reversible contact now realizes exactly the paths with the prescribed initial display and $P(v_{n+1})=v_n$. One can prescribe both the reference and the environmental tracks freely. The second input supplies the required disagreement. Every finite prefix agrees with the finite scan for every continuation. [Proof of both directions and the diagonal construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRecordStream.lean). This is a statement about allowable paths. No probability law on infinite inputs or physical source of fresh randomness is inferred.
 
+Count distinct joint records, including correlations. Writing the same bit into $m$ cells leaves only two possible joint words, although each cell separately takes two values. The extra cells can improve survival of a record without increasing the number of independent distinctions.
+
 ## How to test the mechanism {#test}
 
 [P] Fix the cut, the port, the contact count and all preparation weights before the run. Compare uniform triples, triples with a biased third bit, and repetitions of one and the same randomly drawn triple across the tracks. In the first two groups all eight output counts distinguish the preparations where pair tests fail. Independent sites give $n$ bits after $n$ contacts. Repetition gives just one bit for any positive length despite having the same one-site statistics. Finally run the inverse and compare **all** tracks with their initial values.

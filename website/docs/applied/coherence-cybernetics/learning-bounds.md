@@ -74,11 +74,17 @@ symmetry gives $Q=f=\sqrt{1-4u^2}$ and $\xi=-\tfrac12\log(1-4u^2)=2u^2+O(u^4)$. 
 
 For that pair and $\delta=0.05$:
 
-| $u$ | $\xi$ | Sufficient copy count $\lceil\log10/\xi\rceil$ |
-|---|---|---|
-| 0.25 | 0.143841 | 17 |
-| 0.10 | 0.020411 | 113 |
-| 0.05 | 0.005025 | 459 |
+| $u$ | $\xi$ | Sufficient $\lceil\log10/\xi\rceil$ | Minimum $n_*$ | Error at $n_*-1$ | Error at $n_*$ |
+|---|---|---|---|---|---|
+| 0.25 | 0.143841 | 17 | 9 | 0.070557 | 0.048927 |
+| 0.10 | 0.020411 | 113 | 67 | 0.051000 | 0.048456 |
+| 0.05 | 0.005025 | 459 | 269 | 0.050538 | 0.049905 |
+
+The last columns use the finite sum in §7.3, rounded only for display. With $p_0=a/b<p_1=1-p_0$, the exact cutoff test at $5\%$ is
+$$
+10\sum_{k=0}^n\binom nk\min\{a^k(b-a)^{n-k},(b-a)^ka^{n-k}\}\le b^n.
+$$
+The optimum cannot worsen when a copy is added, since a test can ignore it. The two neighbouring counts therefore certify minimality.
 
 These are certificates for an allowed optimal test, not guaranteed training durations or necessary lower counts. There is no dimensional ceiling $\xi\le\log7$: for pure states with overlap $c$, $Q=c^2$, so $\xi=-2\log c$ becomes arbitrarily large as $c\to0$. The Holevo bound $\chi\le\log_2N$ concerns average accessible information for an ensemble in one $N$-level system, a different quantity.
 
@@ -238,7 +244,7 @@ Finite-precision output is a numerical check, not an interval certificate; criti
 
 ### 7.3a Separate signal and safety checks {#числовой-пример-nopt}
 
-With $u=0.1$, $\delta=0.05$, the Chernoff sufficient count is $113$, while the exact sum can determine the smaller actual discrimination count. For a separately chosen accumulator $q=e^{-2/3}$, $b=0.1$, $d=0.15$, the exact dynamical count is $2$. These numbers are not interchangeable training lower bounds.
+At $u=0.1$ and $\delta=0.05$, 67 independent observations suffice and 66 fail. If a recorder instead repeats its first observation 67 times, the optimal error stays at $0.4$. For a separately chosen accumulator $q=e^{-2/3}$, $b=0.1$, $d=0.15$, the dynamical count is $2$. Counting updates without tracing the observations can conflate these experiments.
 
 At $P=0.39$, the purity-only HS margin is $\sqrt{0.39-1/7}-1/\sqrt7\approx0.11917$, not $0.323$. No safety verdict follows without the direction, state validity and other gate margins. A chosen attenuation policy changes the observation law if it discards distinguishability; recompute that law rather than assuming every exponent changes as an arbitrary squared matrix amplitude.
 

@@ -91,6 +91,8 @@ Both bounds can be met at once. The proof follows the actual blocks even when a 
 
 This distinguishes sustained copying from unbounded accumulation. Each additional live copy still occupies a carrier. The time to return a block and competing uses of the template must be included in a physical schedule.
 
+Count simultaneous copies at the same cut through the history. A single token passed successively through all sites gives a positive reading at each site at some time. At no cut does this establish two independently accessible copies.
+
 ## Scope {#scope}
 
 The construction belongs to the setting of [conservative logic](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/fredkin_toffoli82.pdf) and [reversible computation](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html). The results concern distinguishable binary states. The conserved count is a model invariant. Identifying it with mass, energy or a thermodynamic cost would require a separate derivation and evidence.

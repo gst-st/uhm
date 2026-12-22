@@ -40,6 +40,8 @@ $$
 
 [T] In the second layout three readings are optimal. In two readings only repetition and change can be distinguished. On the transition from 2 to 4 both occur on different lines. Agreement forces both decisions to coincide. Once the recorders settle, the next mark starts a fresh log despite different joining times and old records. The five samples beginning with that mark restore the [order of probes](./origin-of-choice#order) $[2,1,0]$. This reconstructs a recurring common origin within a shared sequence of transitions. Extensions to continuous time or to missed samples remain open.
 
+Agreement on an epoch leaves a rate ambiguity. Two counters can both read zero at contact and advance by one and two units per joint cycle. A second matched event fixes their relative rate only under a constant-rate assumption. A third can test that assumption.
+
 ## What forces a distinction to survive? {#memory}
 
 [P] Let a hidden preparation $x$ leave a record $W(x)$. The memory evolves by $L$ for an unknown delay. With no fresh access to $x$, choose one command $a$ and keep it fixed. In the coupled sector the next state of the probe is $x(az)$. Here continued activity means avoiding a stationary tail for every initial probe. Even a short repeating cycle qualifies.

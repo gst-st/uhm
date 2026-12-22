@@ -17,7 +17,7 @@ In this chapter we:
 1. **Meet the three types of bifurcations** of the Gap landscape — pitchfork, saddle-node, and Hopf — and understand what life events lie behind them (section 1)
 2. **Study Whitney catastrophes** — a universal language for describing discontinuous restructurings, from fold to swallowtail (section 2)
 3. **Introduce the concepts of crisis, hysteresis, and resilience** — and see how bifurcation theory formalizes "points of no return" and "safety margins" (section 3)
-4. **Apply the bifurcation approach to the clinic** — from depression as a saddle-node bifurcation to post-traumatic growth as a direct jump through the swallowtail (section 4)
+4. **Test the limits of clinical analogies** by comparing alternative mechanisms for the same observation (section 4)
 
 ---
 
@@ -64,7 +64,7 @@ Before turning to mathematics, it is worth realizing: bifurcations are not exoti
 
 **Physics.** Phase transitions are the canonical example. Water freezes. Iron magnetizes. A superconductor loses resistance. Each of these transitions is a bifurcation: with a smooth change in temperature, the system's symmetry is suddenly broken, and a new order arises.
 
-**Biology.** A progenitor cell "chooses" a specialization — becoming a neuron or a glial cell. This choice is irreversible and is described by a pitchfork bifurcation (Waddington's model). Cardiac arrhythmia is a Hopf bifurcation: normal rhythm transitions to chaotic oscillations. An epileptic seizure is a saddle-node bifurcation: the brain suddenly "falls" into a pathological state.
+**Biology.** A branch diagram can represent a change of cell fate. Identifying a pitchfork requires evidence of symmetry and two emerging branches. A sudden transition alone leaves the mechanism open.
 
 **Ecology.** A lake can absorb pollution for decades while maintaining clarity. But one day — after yet another seemingly negligible portion of phosphates — it blooms. The stable state of clear water **ceases to exist**. This is a classic saddle-node bifurcation, and restoring clarity is far more difficult than losing it — the phosphate content must be reduced far below the level at which the collapse occurred (hysteresis).
 
@@ -170,15 +170,16 @@ The geometry is transparent: the parabola $\mathrm{Gap}^2$ intersects the horizo
 - In a schematic phase diagram, $\mu$ is written $r - r_c$ for deviation from the fold locus; **quantitatively**, in the gated isotropic fixed-target flow of `T-259 [T]` (section 1.2a below), the fold control parameter is $u - u^*$ (with $u^* \approx 21.5$ at $c = 2$), **not** the obsolete shorthand $r_c = P_{\text{crit}}/(7P) \approx 0.116$.
 - Below the fold ($u < u^*$, schematically $r < r_c$): the viable stationary branch and its unstable twin merge and annihilate, sending trajectories toward the dead-zone branch (Phase III).
 
-**Discontinuity of the transition.** Gap **suddenly** switches to a qualitatively different level. There are no intermediate states — the system instantly "falls" from one basin of attraction into another. This is a fundamental difference from gradual degradation: the system appears stable right up to the moment of catastrophe.
+**Passage time.** A disappearing equilibrium need not produce an instantaneous jump. In the normal form $\dot x=-\delta-x^2$ just past the fold, $\delta>0$, the time from $a$ to $-a$ for fixed $a>0$ is
+$$
+\int_{-a}^a\frac{dx}{\delta+x^2}
+=\frac{2}{\sqrt\delta}\arctan\frac{a}{\sqrt\delta}
+\sim\frac{\pi}{\sqrt\delta}.
+$$
+The passage can take arbitrarily long. A second attracting branch, its basin and a return threshold all require information beyond this local equation.
 
-**Hysteresis in recovery.** To return to the former regime requires $\mu > \mu_{sn} + \Delta\mu_{\text{hyst}}$, where $\Delta\mu_{\text{hyst}} > 0$ is the hysteresis width. A system that has survived a crisis cannot return to its former state by simply "rolling back" the parameters. To understand why, recall the lake: it could be polluted for years, but to restore clarity the pollution level must be reduced **much** lower than the level at which the transition occurred. The old equilibrium has already been destroyed.
-
-:::info Cybernetic Interpretation [I]
-Saddle-node bifurcation is the formalization of an **acute crisis**. Clinically: the former stable Gap profile ceases to exist. The system is forced to reorganize. Examples:
-- Acute decompensation with resource exhaustion ($r < r_c$)
-- Sudden loss of stability in an organization under critical attrition
-- "Point of no return" in ecological systems
+:::info Cybernetic interpretation [I]
+An observed delay after a change in resources might reflect this slow passage. To test the explanation, vary $\delta$ and measure the time between fixed sections.
 :::
 
 **What CC adds.** Standard theory says: "the stable state disappeared." CC says *more*: a specific **ratio of transparencies** between the seven dimensions disappeared. The system did not merely "destabilize" — it lost a certain *coherence pattern*. Which pattern will emerge after the crisis depends on which basin of attraction the system "falls into." This can be either a higher level of organization (post-traumatic growth) or a lower one (chronic decompensation).
@@ -209,60 +210,32 @@ The window carries a *radical* floor ($1+\sqrt2$) and a *non-radical* fold (a de
 
 ### 1.3 Hopf Bifurcation: Birth of Rhythm {#hopf}
 
-A clock pendulum hangs motionless — stable equilibrium. But connect a spring mechanism to it, and the pendulum begins to *swing* — a stable limit cycle arises. This is the Hopf bifurcation: a stationary state loses stability and gives birth to **oscillations**.
+A periodic trace may come from external forcing, a long transient or an autonomous cycle. A Hopf calculation concerns a family of autonomous vector fields near an equilibrium.
 
-The Hopf bifurcation is perhaps the most fundamental of the three, because it explains the **origin of rhythms**. Why does the heart beat? Why do sleep and wakefulness alternate? Why does mood oscillate? Why does the economy go through cycles of boom and bust? In all these cases, a stationary state becomes unstable, and the system transitions to **self-sustaining oscillations**.
-
-The key difference from simple damped oscillations: the Hopf limit cycle is an **attractor**. The system does not merely oscillate — it is *attracted* to a specific amplitude and frequency. Perturb it — and it will return to the same cycle. This is a stable rhythm, not a random vibration.
-
-:::tip Theorem (Hopf Bifurcation for Gap) [T]
-At $\mu = \mu_H$ a pair of complex-conjugate eigenvalues of the linearized dynamics crosses the imaginary axis. The stationary Gap profile loses stability and gives birth to a **limit cycle**:
-
+:::tip Nondegenerate Hopf bifurcation [T]
+Suppose a smooth reduced model has a smooth equilibrium branch. At $\mu_H$ let a simple pair $\lambda,\bar\lambda$ satisfy $\lambda=i\omega_H$, $\omega_H>0$, with all other eigenvalues strictly in the left half-plane. Assume $\beta'(\mu_H)>0$ for $\beta=\Re\lambda$ and a nonzero first Lyapunov coefficient in the radial convention below. The local branch of small periodic solutions has radius
 $$
-\mathrm{Gap}(i,j;\, \tau) = \mathrm{Gap}_0 + A(\mu)\sin(\omega_H\tau + \phi)
+r=\sqrt{-\beta/\ell_1}+o(\sqrt{|\beta|})
 $$
-
-where:
-- $A(\mu) \propto \sqrt{\mu - \mu_H}$ — the amplitude of the limit cycle (supercritical case)
-- $\omega_H$ — the Hopf frequency, determined by the imaginary part of the eigenvalues
-
-**Proof:** See [Gap dynamics, Theorem 4.1(c)](/docs/core/dynamics/gap-dynamics#бифуркации).
+on the side $\beta\ell_1<0$. It attracts for $\ell_1<0$ and repels radially for $\ell_1>0$. See [Gap dynamics](/docs/core/dynamics/gap-dynamics#бифуркации).
 :::
 
-**The normal form** of the Hopf bifurcation is written in complex coordinates $z = \mathrm{Gap}_1 + i\,\mathrm{Gap}_2$:
-
+To see the role of the cubic coefficient, compare three exact planar systems in a complex centre coordinate $z$,
 $$
-\frac{dz}{d\tau} = (\mu + i\omega_H)z - |z|^2 z
+\dot z=(\beta+i\omega_H)z+\ell_1|z|^2z,\qquad
+\dot r=\beta r+\ell_1r^3.
 $$
+All three cross the axis at the same speed. For $\ell_1=-1$ the cycle at $\sqrt{\beta}$ has radial derivative $-2\beta<0$. For $\ell_1=1$ the cycle at $\sqrt{-\beta}$ has radial derivative $-2\beta>0$. Both radii shrink to zero at the crossing. A jump to a distant stable cycle requires additional nonlinear structure. For $\ell_1=0$ this linear example has a centre at $\beta=0$ and no isolated periodic orbit on either side.
 
-The linear part $(\mu + i\omega_H)z$ describes rotation at frequency $\omega_H$ and growth/decay at rate $\mu$. At $\mu < 0$ — decay: oscillations die out, the system returns to the stationary state. At $\mu > 0$ — growth: the amplitude builds up until the nonlinear term $-|z|^2 z$ stops growth at the value $A = \sqrt{\mu}$.
+**What reaches the sensor?** A closed 21-coordinate Jacobian is available only if the projected dynamics close. For a differentiable observation $g$ and critical eigenvector $v$, the leading oscillatory term is $2r\Re(Dg\,v\,e^{i\omega t})$ in the convention $x-x_* = zv+\bar z\bar v+O(r^2)$. If $Dg\,v=0$ the fundamental can disappear. In the circular example $g=|z|^2$ is constant throughout a cycle. For an exact sinusoidal Gap readout in $[0,1]$, the amplitude is bounded by $\min(\mathrm{Gap}_0,1-\mathrm{Gap}_0)$.
 
-**Gap-specific parameters:**
-- $\omega_H$ is determined by the frequency detuning $\Delta\omega_{ij}$ and the decoherence rate $\Gamma_2$
-- The amplitude $A(\mu)$ is limited by nonlinear terms: $A_{\max} \leq 1 - \mathrm{Gap}_0$ (Gap cannot exceed 1)
-
-**Eigenvalue dynamics.** Linearizing the Gap equation around the stationary point gives the Jacobian matrix $J \in \mathbb{R}^{21 \times 21}$. At the Hopf bifurcation:
-
-$$
-\mathrm{spec}(J)\big|_{\mu = \mu_H} \ni \{\pm i\omega_H\}, \quad \frac{d\,\mathrm{Re}(\lambda)}{d\mu}\bigg|_{\mu_H} > 0
-$$
-
-— a pair of eigenvalues crosses the imaginary axis with nonzero speed. This transversality condition guarantees that the bifurcation is not a degenerate case but a structurally stable phenomenon.
-
-**Supercritical vs subcritical Hopf.** The case described above is the supercritical case: the limit cycle is born with zero amplitude and grows smoothly. There is also a subcritical variant, where the limit cycle arises *as a jump* — with finite amplitude. Subcritical Hopf is more dangerous: the system can suddenly transition from rest to large-amplitude oscillations without intermediate stages.
-
-:::info Cybernetic Interpretation [I]
-Hopf bifurcation formalizes **cyclic oscillations** of Gap. Clinically this corresponds to:
-- Bipolar disorder (alternation of manic and depressive episodes)
-- Oscillations of engagement in organizations
-- Seasonal cycles of ecosystems
+:::info Cybernetic interpretation [I]
+To test a proposed rhythm, select observables with nonzero projection on the critical plane and measure the response to perturbations at fixed control.
 
 A periodic orbit near a Hopf bifurcation can persist indefinitely. In the [linear exponential kernel example](./non-markovian#осцилляторная-когеренция), amplitude oscillations decay and the phase Gap can remain constant. The distinction concerns these specific models.
 :::
 
-**What CC adds [I].** In phenomenological psychiatry, bipolar cycling is often described descriptively without a low-dimensional bifurcation model. In CC's interpretive framework `[I]`, a Hopf bifurcation in reduced Gap dynamics provides a candidate mechanism: the stationary Gap profile loses stability and pairs of canonical dimensions periodically exchange coherence — for example, elevated **Dynamics–Interiority ($D \leftrightarrow E$)** coupling in an activated/manic phase alternating with heightened **Structure–Ground ($S \leftrightarrow O$)** rigidity or decoupling in a depressive phase. The frequency $\omega_H$ and amplitude $A$ are empirically measurable observables once a readout map is calibrated.
-
-Circadian rhythms offer another interpretive example `[I]`: sleep and wakefulness form a limit cycle in which coherence across dimension pairs (such as Articulation–Structure $A \leftrightarrow S$ and Logic–Unity $L \leftrightarrow U$) oscillates periodically with $\omega_H \approx 2\pi/(24\,\text{h})$.
+A daily spectral peak near $2\pi/(24\,\mathrm h)$ also occurs under periodic forcing of a stable linear system. A frequency match alone cannot identify a bifurcation.
 
 ### 1.4 Summary Table of Bifurcations
 
@@ -270,15 +243,11 @@ Circadian rhythms offer another interpretive example `[I]`: sleep and wakefulnes
 |------------|-----------------|----------|--------------|-------------------|
 | Pitchfork | $\dot{G} = \mu G - G^3$ | $\mu = \mu_c$ | $T_{\text{eff}} / T_c$ (specified symmetric reduction) | Existential choice |
 | Saddle-node | $\dot{G} = \mu - G^2$ | $\mu = \mu_{sn}$ | $u - u^*$ (`T-259` fold; schematic $r - r_c$) | Acute crisis |
-| Hopf | $\dot{z} = (\mu + i\omega)z - \lvert z\rvert^2 z$ | $\mathrm{Re}(\lambda) = 0$ | $\Delta\omega_{ij}, \Gamma_2$ | Bipolar oscillations |
+| Hopf | $\dot{z} = (\mu + i\omega)z - \lvert z\rvert^2 z$ | simple transverse pair, $\ell_1\ne0$ | fitted growth and rotation rates | cyclic variation |
 
 ### 1.5 Interaction of Bifurcations {#взаимодействие-бифуркаций}
 
-In real systems, bifurcations rarely occur in isolation. **Cascades** and **interactions** are more commonly observed:
-
-- **Saddle-node + Hopf.** The system undergoes a crisis (saddle-node bifurcation), and instead of a new stable state enters a limit cycle (Hopf bifurcation). Clinically: an acute psychotic episode, after which the patient enters cyclic dynamics.
-
-- **Pitchfork + saddle-node.** The system chooses one of two branches (pitchfork), and then the chosen branch disappears (saddle-node). Clinically: a specialization that turns out to be a dead end.
+A fold can direct the trajectory into the basin of a pre-existing periodic orbit. Its onset in the observed trace need not mark a local Hopf bifurcation. Similarly, a branch born at a pitchfork can disappear later at a fold. Track the equilibrium branch as well as the trajectory.
 
 - **Cascade of pitchforks.** Each branch of the pitchfork bifurcation itself bifurcates, then each of the four — again, and so on. This is the famous **Feigenbaum route to chaos**. In Gap space, such a cascade can describe a gradual transition from ordered behavior to chaotic.
 
@@ -464,21 +433,7 @@ $$
 *Scope note (`T-160 [✗]`):* By **`T-160 [✗]`**, the algebraic purity cut $P_{\text{crit}} = 2/7$ does **not** universally generate a catastrophe or hysteresis loop; hysteresis holds conditionally `[C]` inside a declared bistable reduced family with verified fold boundaries (such as `T-259` or a cusp unfolding `T-29`).
 :::
 
-Hysteresis is not a system defect but a fundamental consequence of nonlinearity. It explains many clinical and organizational observations that otherwise seem paradoxical.
-
-**Practical consequences of hysteresis:**
-
-| Context | Collapse | Recovery | $\Delta\mu_{\text{hyst}}$ |
-|----------|---------|----------------|---------------------------|
-| Individual | Decompensation at $\sigma_{\max} > 1$ | Stabilization requires $\sigma_{\max} < 1 - \delta$ | $\delta > 0$ |
-| Organization | Loss of coherence | Reorganization stronger than original | Proportional to crisis depth |
-| Ecosystem | Population collapse | Recovery requires better conditions | Can be very large |
-
-**Asymmetry of "breaking vs. building."** Hysteresis mathematically explains the intuitively obvious observation: it is easier to destroy than to restore. To knock over a glass, a light push suffices. To glue it back together — effort many times exceeding the force of impact is required. In terms of the Gap landscape: "sliding" from minimum $G_{\text{low}}$ to $G_{\text{high}}$ is easy (any perturbation exceeding the barrier). Returning is difficult, because the return barrier is *higher* than the fall barrier.
-
-:::warning Consequence for Therapy [I]
-Recovery after a crisis **is not** a simple "rollback" to the former state. A therapeutic intervention must provide parameters that **exceed** the pre-crisis ones. This explains the clinical observation: a patient who has returned to their former way of life after a crisis often relapses — the former conditions lie in the hysteresis zone.
-:::
+**A control experiment.** In $\dot x=h+x-x^3$, folds solve $1-3x^2=0$ and $h=x^3-x$, giving thresholds $\pm2/(3\sqrt3)$. Following stable equilibria in opposite directions in the quasistatic limit gives width $4/(3\sqrt3)$. If we change the sign of the linear term, $\dot x=h-x-x^3$ is strictly decreasing in $x$ for every $h$, so there is exactly one attracting equilibrium. Both systems are nonlinear. Compare sweep speeds to separate a static branch difference from finite response delay.
 
 ### 3.3 Resilience as Distance to Bifurcation {#резильентность}
 
@@ -508,11 +463,7 @@ $$
 
 ### 3.4 Bifurcation Precursors: Early Warning {#раннее-предупреждение}
 
-Bifurcation arrives suddenly — but its precursors appear *long before* the transition itself. This is one of the deepest consequences of the theory: **catastrophe can be predicted**.
-
-The idea goes back to the theory of critical phenomena in physics: near a phase transition, fluctuations grow and the relaxation time increases (the so-called **critical slowing down**). The same patterns have been found in ecology (precursors of ecosystem collapse), medicine (precursors of epileptic seizure), finance (precursors of stock market crash), and psychology (precursors of psychotic episode).
-
-CC provides a precise formalism for these precursors in terms of Gap dynamics.
+A slow return to equilibrium can be an observable precursor if the parameter drifts slowly, the system stays near a stable branch and the measurement resolves the slow mode.
 
 :::tip Proposition (Early Warning Indicators in a Linearized Langevin Model) [C]
 Near a local codimension-1 bifurcation of a specified 1D reduced coordinate $x$ perturbed by additive white noise $\dot{\delta x} = -|\lambda_{\min}(\mu)|\,\delta x + \sqrt{2D}\,\xi(\tau)$ (constant noise intensity $D > 0$), linear Ornstein–Uhlenbeck theory gives:
@@ -531,43 +482,22 @@ C(\Delta\tau) = \langle\delta x(\tau)\,\delta x(\tau + \Delta\tau)\rangle = \fra
 $$
 so the lag-$\Delta\tau$ autocorrelation coefficient $\rho(\Delta\tau) = e^{-\Delta\tau/\tau_{\text{relax}}} \to 1$ as $\tau_{\text{relax}} \to \infty$.
 
-**Proof & clarification on `T-105`.** Follows directly from the stationary Ornstein–Uhlenbeck variance $\mathrm{Var}(\delta x) = D / |\lambda_{\min}|$ and autocorrelation $\rho(\Delta\tau) = e^{-|\lambda_{\min}|\Delta\tau}$ (Strogatz 2015, §8) for the supplied reduced Jacobian eigenvalue $|\lambda_{\min}(\mu)|$ and noise intensity $D$. *(Clarification: earlier editions mistakenly cited `T-105` as a fluctuation–dissipation theorem for Gap variance; in the registry, **`T-105`** is the conditional **Landauer bound** for thermal erasure under measured bath temperature and entropy flow — a completely different result! Likewise, universal UHM critical exponents are withdrawn per `T-161`.)* $\blacksquare$
+**Proof.** Write $a=|\lambda_{\min}|>0$. The stationary second moment solves $0=-2a\,\mathrm{Var}+2D$. Conditional expectation over lag $t$ multiplies the initial deviation by $e^{-at}$, giving the covariance above. These are linear noise results. T-105 concerns thermal erasure.
 :::
 
-**Physical intuition.** Critical slowing down is the most reliable precursor. It can be understood through an analogy: imagine a ball in a shallow cup. If the ball is pushed, it quickly returns to the bottom. Now imagine the cup gradually flattening — the bottom becoming ever more flat. The ball still returns, but *ever more slowly*. At the moment when the cup becomes completely flat, the return time becomes infinite — the ball "forgets" where its equilibrium is.
+**Where the approximation fails.** For $0\le G\le1$, $G^2\le G$ gives $\operatorname{Var}G\le\mathbb E G(1-\mathbb E G)\le1/4$. The linear variance $D/a$ cannot describe an actual Gap once $a<4D$. Conversely, doubling $D$ at fixed $a$ doubles the model variance with no movement toward a bifurcation. Estimate the return rate separately and include a changing-noise control.
 
-The same happens with the Gap landscape: as a bifurcation approaches, the potential minimum becomes shallower, and the system returns ever more slowly to equilibrium after perturbations. This can be *measured* — hence the practical value of the theory.
+## 4. Limits of clinical analogies [I] {#клинические-приложения}
 
-**Practical early warning protocol:**
+The examples below compare candidate mechanisms. None identifies the dynamics of an individual or supports a treatment decision.
 
-1. Track $\tau_{\text{relax}}$ — the Gap return time after small perturbations
-2. If $\tau_{\text{relax}}$ grows by $> 50\%$ over the observed period — the system is approaching a bifurcation
-3. Growth of $\mathrm{Var}(\mathrm{Gap})$ confirms the diagnosis
-4. Intervention: increase $\kappa$ (regeneration) or decrease $\Gamma_2$ (dissipation)
+### 4.1 Depression and the fold hypothesis {#депрессия}
 
-**Flickering.** Another precursor is flickering: the system begins to briefly "jump" between two states before making the final transition. In the cusp region, near the bistability boundary, noise can throw the system over the decreasing barrier — and an observer sees chaotic switching between $G_{\text{low}}$ and $G_{\text{high}}$. This resembles the flickering of a light bulb before it burns out — or mood fluctuations before a psychotic episode.
+A candidate fold model with $\mu=\kappa_{\rm eff}/\Gamma_2$ requires an independently calibrated parameter and a branch of equilibria. The gated fold of T-259 belongs to its specified generator. A change in a symptom score does not measure either rate.
 
----
+### 4.2 Bipolar cycling and the Hopf hypothesis {#биполярное}
 
-## 4. Clinical Applications {#клинические-приложения}
-
-The bifurcation approach to psychiatry is not a metaphor but a research program, and CC gives it rigorous mathematical content. Here is how the three types of bifurcations manifest in clinical practice.
-
-### 4.1 Depression as a Saddle-Node Bifurcation {#депрессия}
-
-Standard model: when neurotransmitter activity (serotonin, dopamine) falls below a critical level, the stable "normal" state disappears and the system "falls" into the depressive attractor.
-
-In CC's interpretive model `[I]`, the dimensionless regeneration-to-decoherence ratio $\mu = \kappa_{\text{eff}} / \Gamma_2$ drops below the fold threshold $\mu_{sn}$ (such as the gated fold $u^*$ of `T-259`, `[C]` under physical rate matching). The higher-coherence stationary attractor annihilates, and trajectories fall into a lower-coherence, reduced-reflection attractor.
-
-**Hysteresis in treatment.** Antidepressants increase $\kappa$ (strengthen coherence regeneration). But to exit depression, $\kappa > \kappa_{\text{recovery}} > \kappa_{\text{collapse}}$ is necessary — simply returning to "normal" is insufficient. This explains why antidepressants are recommended to be continued *after* symptoms disappear: the parameters must exit the hysteresis zone before the former equilibrium becomes stable again.
-
-### 4.2 Bipolar Disorder as a Hopf Bifurcation {#биполярное}
-
-Bipolar disorder type I is characterized by alternating manic and depressive episodes. In CC this is a Hopf bifurcation: the stationary Gap profile loses stability and is replaced by a limit cycle.
-
-**Frequency $\omega_H$.** For typical bipolar disorder, the cycle period is months — this determines $\omega_H$. For rapid cycling — weeks. Mood stabilizers (lithium, valproate) act by increasing dissipation $\Gamma_2$ — moving the system back into the region $\mu < \mu_H$, where the stationary state is stable.
-
-**Amplitude.** The severity of episodes is determined by $A(\mu) = \sqrt{\mu - \mu_H}$: the farther the parameters from the bifurcation point (in the direction of instability), the greater the oscillation range.
+Compare an autonomous cycle to a driven stable oscillator on held-out intervals. Test whether the fitted return of the amplitude persists when known periodic inputs change. The square-root law concerns a local centre coordinate. Neither episode severity nor medication effects follow without a separately validated observation and intervention model.
 
 ### 4.3 Post-Traumatic Growth as a Direct Jump {#посттравматический-рост}
 
@@ -575,16 +505,9 @@ One of the most striking clinical observations: after severe trauma, some people
 
 In a tristable reduced potential (requiring at least a sextic / butterfly $A_5$ potential with 3 coexisting local minima, rather than the at-most-bistable $A_4$ swallowtail), an acute shock that destabilizes an intermediate metastable basin can expel the trajectory either toward a lower-coherence basin (regression) or — if regeneration and control parameters are favourably configured `[I]` — into a deeper, higher-coherence basin (post-traumatic growth). This is an interpretive dynamical model `[I]`, not a universal swallowtail-to-L-level theorem (`T-28 [✗]`, `T-28b [✗]`).
 
-### 4.4 Epilepsy: Subcritical Hopf and Critical Slowing Down {#эпилепсия}
+### 4.4 Epilepsy and abrupt transitions {#эпилепсия}
 
-An epileptic seizure is an example of a subcritical Hopf bifurcation: the brain suddenly, by a jump, transitions from normal activity to high-amplitude synchronous oscillations. Unlike the supercritical case (smooth amplitude buildup), the transition here is instantaneous.
-
-Seizure precursors are the classical early warning indicators:
-- Critical slowing down (increase of $\tau_{\text{relax}}$) in EEG: the brain returns ever more slowly to background activity after stimulation
-- Growth of EEG signal variance ($\mathrm{Var}(\mathrm{Gap}) \to \infty$)
-- Increase of autocorrelation
-
-These indicators are already used in experimental seizure prediction systems — and CC provides them with a theoretical foundation.
+Sudden onset in a signal can result from thresholding a smooth trajectory. Testing for a subcritical Hopf mechanism requires evidence about the unstable small cycle and the origin of a second attracting regime. Any forecasting study needs a fixed horizon and prospective estimates of misses and false alarms per unit time.
 
 ---
 
@@ -654,7 +577,7 @@ graph TD
 
 ### What We Have Learned {#что-мы-узнали}
 
-1. **Three types of bifurcations** exhaust the grammar of qualitative changes in the Gap landscape: pitchfork (choice), saddle-node (catastrophe), and Hopf (birth of rhythm). Each is described by a normal form — the simplest equation preserving the essence of the transition.
+1. The pitchfork, fold and Hopf bifurcation describe three local mechanisms. Each requires its own nondegeneracy conditions.
 
 2. **Exact cuspoid calculus & retractions.** $A_2$ (fold) has $\le 1$ minimum, $A_3$ (cusp) and $A_4$ (swallowtail, quartic derivative) each have at most **2** local minima, whereas **3** coexisting minima (tristability) require at least the sextic butterfly $A_5$ (`T-29`, `T-161`). The universal swallowtail/L-level map (`T-28 [✗]`), phase-Gap injection (`T-28b [✗]`), and universal purity-cut catastrophe (`T-160 [✗]`) are withdrawn.
 

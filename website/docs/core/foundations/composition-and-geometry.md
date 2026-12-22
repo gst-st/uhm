@@ -120,6 +120,8 @@ Agreement extends by additivity to arbitrary words. Even if one instrument needs
 
 Singles are insufficient. With $Q(t)=t(t-1)$ start at 2 and measure change from that baseline. Both instruments implement the large step by adding 2. For a small step one adds 1, the other subtracts 1. The individual squared lengths agree. The joint trial gives 18 and 2. The squared distance from one large step to two small steps is 0 and 32 respectively.
 
+An overlap consisting of one probe fixes a relative unit only if its reading is nonzero. To test transfer, reserve a second probe. For positive readings the same conversion works for both precisely when $a_1 b_2=a_2 b_1$. This test precedes the check around loops.
+
 ## When no probe is shared by everyone {#cycles}
 
 [T] On each overlap two observers measure the same named probe in their own units. Positive integer readings determine a unit ratio. If the comparison network is connected and the declared probes are covered, a common calibration exists precisely when the ratios multiply to one around every closed path. It is unique up to a global factor. Choose a route from the start to every observer and one reference record per probe. One closed-path check per record then suffices.

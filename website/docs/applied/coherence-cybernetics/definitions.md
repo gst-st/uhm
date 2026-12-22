@@ -10,7 +10,7 @@ description: Typed model records, exact statistic ranges, and a selected diagnos
 
 A holon in the seven-axis model specifies $(\rho,H,\mathcal L,M,a,\mathcal E,q_E,p_\rho,\mathcal U)$: state, Hamiltonian, linear dissipator, numerical self-model, feedback rate, experiential extension and readout, observation law, and admissible controls. Frame and physical calibration are explicit. Self-sufficiency requires a concrete dynamic viability condition; static purity alone does not imply it.
 
-$\rho\in\mathcal D_7$ is a selected subsystem space. Two joint factors have dimension 49. A lift into a selected 42-dimensional space and its readout are separate data; they are not a universal Morita equivalence or a tensor E-factorisation of $\mathbb C^7$.
+The state $\rho$ lies in the density domain $\mathcal D_7$ on $\mathbb C^7$. Two such factors give a 49-dimensional Hilbert space. A chosen lift to dimension 42 requires its own readout. It supplies neither a universal Morita equivalence nor a tensor decomposition of $\mathbb C^7$ into nontrivial factors.
 
 ## Statistics
 
@@ -20,11 +20,13 @@ $\rho\in\mathcal D_7$ is a selected subsystem space. Two joint factors have dime
 | $S$ | $-\operatorname{Tr}\rho\log\rho$ | $[0,\log7]$ |
 | $\Phi$ | $P/d-1$, $d=\sum_i\rho_{ii}^2$ | $[0,6]$ |
 | Canonical $R$ | $1/(7P)$, a selected scalar | $[1/7,1]$ |
-| $R_M$ | $1-\|\rho-M(\rho)\|_F^2/P$ | Not necessarily nonnegative; distinct from $R$ |
+| $R_M$ | $1-\|\rho-M(\rho)\|_F^2/P$ | $[-6,1]$ over all pairs of seven-dimensional states |
 | $C$ | $\Phi R$, a selected product | $[0,6/7]$ |
 | $D_{\rm diff}$ | $\exp S(q_E\mathcal E(\rho))$ for a specified lift | Depends on output-state dimension |
 
 From $d\ge1/7$, $\Phi\le7P-1$ and $C=1/(7d)-1/(7P)\le6/7$. Purity is not a universal detection criterion against $I/7$: states below $2/7$ can have Helstrom advantage. Entropy is not determined by purity; it depends on the full spectrum. A pure state can have a large E-proxy, so $P=1$ does not imply zero experiential differentiation without a particular readout.
+
+**Why can $R_M$ be so negative? [T]** Write $t=\lambda_{\min}(\rho)$ and $B=M(\rho)\in\mathcal D_7$. Then $R_M=(2\operatorname{Tr}\rho B-\operatorname{Tr}B^2)/P\ge(2t-1)/P$. The other six eigenvalues contribute at least $(1-t)^2/6$ to purity, so $6P\ge 1-2t+7t^2$. This proves the lower bound. A uniform state on six axes and a pure target on the missing axis attain $-6$. Choosing $B=\rho$ gives one. Varying the target continuously between them fills the interval.
 
 ## E-Coherence {#e-когерентность}
 
@@ -80,7 +82,7 @@ Use [identifiability](/docs/applied/coherence-cybernetics/reconstruction-identif
 
 ## Attractor and target {#иерархия-аттракторов}
 
-A target $B(\rho)$, a self-model fixed point, and a stationary point of the full vector field are different objects. Frozen-target replacement converges to its target. With Hamiltonian and dissipation, stationarity requires full balance and does not imply $\rho=B(\rho)$. Nonlinear gates permit multiple basins. Psychological identification of a basin or critical point requires an empirical bridge.
+For pure replacement $\dot\rho=a(t)(B-\rho)$ with fixed $B$ and locally integrable $a\ge0$, the displacement $\rho(t)-B$ equals its initial value times $\exp(-\int_0^t a(s)\,ds)$. Convergence from every input requires and suffices that the integrated rate diverge. Even a strictly positive rate such as $e^{-t}$ leaves a residual. With other generator terms, stationarity requires full balance. A stationary state can differ from both the target and a self-model fixed point.
 
 ## Observation and interfaces {#функтор-enc}
 

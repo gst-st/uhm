@@ -104,6 +104,8 @@ On the square, 48 sensors go from four distinct response profiles to eight. In $
 
 [The continuation criterion](./continued-inquiry) asks whether a source can preserve all future test results and store what it learned. It allows any finite number of self-applications and choices based on the record.
 
+A successful calibration on fresh copies can overstate what a single source can learn. Compare two protocols with the same first readout. In one, start the second probe from the original preparation. In the other, start from the actual successor. Any gain confined to the first protocol spends a reset resource. [A criterion that tracks both states](/docs/core/foundations/continued-inquiry#raw) makes that resource explicit.
+
 ## Where the reduction fails {#boundary}
 
 Take idle and two reset commands. The last reset determines the result. The sensor reports whether the command resets to 1. Idle and reset-to-0 agree under all ordinary moves and self-applications. Yet as commands acting on reset-to-1 they give distinct answers. This table occurs in a source satisfying all 13 Actica conditions with injective representation and homogeneity. No common later command can undo a reset.

@@ -82,6 +82,8 @@ This is the quaternion group $Q_8$. We count actions on signals. Labels can repe
 
 [T] An instrument prepared with $v$ and read at $i$ reports $-(D_x^2v)_i=v_i q(x)$. For $v_i>0$ all such instruments agree on distinguishability under every continuation. Squared distances differ by a single factor. Reversing every command preserves all $q$ and $K$ but flips the sign of $K(T(x,y),z)$ when the input trials are relabelled consistently. Order defines a relative orientation. Lengths alone cannot select an absolute handedness.
 
+Count distinct endpoints as well as paths. Three independent reversible unit shifts on an infinite integer lattice give cubic growth in the radius. Identifying one coordinate modulo a fixed period leaves all three local moves available but eventually gives quadratic growth.
+
 ## Where the argument stops {#scope}
 
 * Drop sign changes in transmission. Keep the commands, cascades, reciprocity, destinations and squared amplitudes at every output for every input. The network stays connected and has the same fork. Cancellation fails. The order test now gives 0 instead of 64 and this readout identifies all histories.

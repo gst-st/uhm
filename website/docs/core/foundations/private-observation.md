@@ -66,6 +66,8 @@ Every separating family of transportable questions contains a question distingui
 
 What lets a device continue after a refusal? For a [device triggered by change](./access-and-risk#criterion), one criterion covers both what the device can distinguish and which commands produce events even at a fixed point.
 
+A risk guarantee must be checked before each probe. The permissible menu is the intersection of commands that move every state still compatible with the record. A run without refusals does not establish that this intersection contained the command chosen. Replay the same decision against each compatible preparation.
+
 ## What changes with the protocol? {#protocols}
 
 - **Attempts allowed.** For every ordered pair of commands $a,b$ execute $a,b,b,a$. Each block restores the position. Words of length at most two distinguish every two positions using any nonconstant question. A single schedule of $4N^2$ attempts collects all these witnesses without resets or a refusal flag. Each pair keeps its own record. For fifteen positions this gives an upper bound of 900 attempts [T].

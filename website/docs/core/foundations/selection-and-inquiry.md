@@ -92,6 +92,8 @@ $$
 
 Both preserve every previous distinction. The second separates zero from one sooner. Only the first can distinguish one from two. For any **fixed** finite supply even the first reading eventually stops changing. Growth concerns resolution across preparations, not endless surprise within one trajectory.
 
+Quantifiers matter here. An arbitrarily long legal route may depend on the initial hidden state. A controller without that knowledge needs one strategy whose next command depends only on the reports received. For a fixed depth and a finite binary menu this is the [decision problem](/docs/core/foundations/operational-processes#decision-margin).
+
 ## What actually persists {#actual}
 
 [T] With a prescribed trajectory there is no freedom to replace the controller. Suppose each mode either recurs arbitrarily late or disappears after a finite time. Suppose also that every enabled edge from each recurring mode occurs arbitrarily late. Then the recurring modes form a closed communicating class. Continued inquiry along this trajectory is equivalent to three conditions together.

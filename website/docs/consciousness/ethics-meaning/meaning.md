@@ -58,13 +58,19 @@ $$
 
 **An optimal policy need not exist.** For example, $\Pi=(0,1)$ and $J(\pi)=\pi$ have supremum $1$ and no maximiser. A nonempty compact policy space and continuous objective suffice for attainment **[T]**. An empty admissible set signals an infeasible specification, not a meaningless human being.
 
-This repairs the former “meaning vector” defined by unconstrained optimisation over unit matrix perturbations. A tangent must respect trace, Hermiticity and positivity, and the intervention must actually be available. A unit-norm maximiser cannot become a zero vector; an empty or nonunique argmax cannot be treated as a unique existential direction.
+Even a direction that preserves trace and Hermiticity may describe no executable change. At the pure state $\Gamma=|0\rangle\langle0|$, take $V=(|0\rangle\langle1|+|1\rangle\langle0|)/\sqrt2$. Its Frobenius norm is one, but the corresponding principal minor of $\Gamma+\epsilon V$ has determinant $-\epsilon^2/2$. No nonzero straight step is allowed. A curved path of pure states can have that same tangent. To take it one needs an available control and the resources to realise the path.
 
 ### Maintenance and development
 
 Preserving a valuable possibility is already an accomplishment: keeping a promise, maintaining a habitat or accompanying another person need not increase any instantaneous score. Development may enlarge the set of supported actions or improve the fidelity of a model. Neither needs to be monotone at every moment. Learning can temporarily increase uncertainty; recuperation can reduce activity while restoring future capacity.
 
 A useful distinction is between **enlarging the repertoire** and **choosing well within it**. More power makes more good and more harm possible. Meaning requires the ethical commitments governing its exercise.
+
+### Who can continue after a change of goal? {#continuation}
+
+The [memory exchange](/docs/core/foundations/continuation-goal#experiment) makes this distinction concrete. At the same decision point, a stored count of five breaks contact, while a count of three keeps contact. In one case the receiver can continue immediately. In the other the original pair continues. Exchanging just the records exchanges these outcomes. If we wait and record only that *some* pair is ready at level five, the distinction disappears.
+
+This matters for the meaning of a commitment. “Someone will be able to continue the work” and “the original participant will keep the opportunity to act” have different success conditions. The device provides an example of how earlier events can redirect action without an external change of instruction. It provides no moral preference between the two outcomes. To evaluate a change of goal, keep the earlier commitment, the affected parties and the time of assessment visible in the record.
 
 ## 3. Why there is no canonical scalar of meaning {#пиковый-потенциал}
 
@@ -90,7 +96,9 @@ $$
 
 Both are monotone on $[0,1]^m$ and vanish whenever one factor vanishes. Infinitely many such functions exist **[T]**. Requiring smoothness in the positive interior does not distinguish the products from one another. Nor does vanishing of a chosen index establish absence of experience, meaning or dignity.
 
-For positive features,
+The ambiguity can reverse the ranking of two options. Compare $z=(1,1/4)$ with $z'=(0.4,0.4)$. The ordinary product prefers $z$ since $0.25>0.16$. The minimum prefers $z'$ since $0.4>0.25$. Both options are Pareto undominated in this two-option set. Deciding whether strength in the first criterion should compensate for weakness in the second is an ethical choice.
+
+For positive differentiable features,
 
 $$
 \frac{d}{dt}\log F_{\boldsymbol\alpha}(z(t))

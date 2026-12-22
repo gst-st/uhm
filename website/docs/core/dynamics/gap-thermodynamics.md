@@ -47,7 +47,7 @@ Under regularity, identifiability, independent sampling and local unbiasedness, 
 
 ## 3. No universal Gap lower bound from the associator {#нижняя-оценка-gap}
 
-The former Theorem 3.2 is withdrawn [✗]. For the chosen octonion algebra, off-line associators have norm two, but a real strictly positive state with nonzero off-diagonal entries has phase Gap zero everywhere. For example
+An off-line basis associator has norm two independently of the state. Yet every supported pair has zero phase Gap in the positive real family
 
 $$
 \Gamma_t=(1-t)I/7+t\,uu^\dagger,\qquad u=(1,\ldots,1)/\sqrt7,\quad0<t<1.
@@ -58,7 +58,7 @@ Its off-line products have nonzero amplitudes and its phases all vanish. Thus al
 ## 4. Variational principle: scope and obstruction {#вариационный-принцип}
 
 :::warning Obstruction to a conservative Euler–Lagrange derivation
-The master equation $\dot{\Gamma} = -i[H,\Gamma] + \mathcal{D}[\Gamma] + \mathcal{R}[\Gamma,E]$ is a **first-order** open-system ODE on $\mathcal{D}(\mathbb{C}^7)$. Varying a time-independent conservative action $S = \int (\frac{1}{2}\sum_{i<j} m_{ij}\dot{\theta}_{ij}^2 - V_{\mathrm{Gap}}(\theta))\,d\tau$ yields only conservative second-order equations $\frac{d}{d\tau}(m_{ij}\dot{\theta}_{ij}) = -\partial V_{\mathrm{Gap}}/\partial\theta_{ij}$; it cannot derive viscous friction $-\Gamma_2\dot{\theta}_{ij}$ or discontinuous $\mathrm{sgn}(\theta^{\mathrm{target}} - \theta_{ij})$ regeneration terms. Earlier `Theorem 4.1` and `Theorem 4.2` claiming to derive friction and regeneration from $\delta S_{\mathrm{Gap}} = 0$ have been withdrawn. Any effective open-system action requires doubled Keldysh fields and explicit microscopic noise/bath data (see [§10](#полный-лагранжиан)).
+For constant masses the conservative phase action with kinetic term $\sum m_{ij}\dot\theta_{ij}^2/2$ gives $m_{ij}\ddot\theta_{ij}=-\partial_{ij}V$. Multiplying by each velocity and summing proves conservation of kinetic plus potential energy. Adding friction $-\Gamma_2\dot\theta_{ij}$ changes that derivative to $-\Gamma_2\sum\dot\theta_{ij}^2$. A [model of the environment](#полный-лагранжиан) must account for this exchange. [Bundle geometry](#геометрия-расслоения-серра) · [Linear response](#фдт).
 :::
 
 ---
@@ -73,9 +73,7 @@ Near a reference state, one may write a phenomenological energy–entropy trade-
 
 ## 6. Linear response and failure of equilibrium FDT {#фдт}
 
-:::warning Retraction of equilibrium FDT (former Theorem 6.1 and Corollary 6.2)
-Living stationary attractors of UHM are **driven non-equilibrium steady states** sustained by opposing dissipative and regenerative fluxes ([turnover](/docs/core/dynamics/evolution#стационарность-оборот)), violating detailed balance; equilibrium fluctuation–dissipation theorems do not hold generically. Moreover, the earlier written relation $\chi_{ij}(\omega) = \frac{1}{T_{\mathrm{eff}}}[\tilde{C}_{ij}(\omega) - \tilde{C}_{ij}(0)]$ was mathematically inconsistent: it equated a complex causal susceptibility to a real symmetric difference that vanishes identically at $\omega = 0$, contradicting the static formula $\chi_{ij}(0) = \langle(\delta\mathrm{Gap})^2\rangle/T_{\mathrm{eff}} > 0$ (in classical equilibrium FDT, the **imaginary** part satisfies $\chi''(\omega) = \frac{\omega}{2k_B T}\tilde{C}(\omega)$). Former `Theorem 6.1` and `Corollary 6.2` have been withdrawn.
-:::
+[Stationary turnover](/docs/core/dynamics/evolution#стационарность-оборот) balances opposing contributions. To test a fluctuation–dissipation relation one must also specify noise. In $\dot x=-a x+f+\xi$ with $a>0$ the susceptibility is $(a-i\omega)^{-1}$ for Fourier convention $e^{i\omega t}$. Scaling the noise by two quadruples the stationary fluctuation spectrum and leaves the susceptibility unchanged.
 
 ---
 
@@ -100,9 +98,9 @@ $$
 Because $S_{vN}(\Gamma) \le \ln 7$, the maximum entropy reduction achievable in a single 7D holon is at most $\ln 7$ nats ($\approx 2.81$ bits), yielding an upper bound on the minimum Landauer heat for complete purification of a single holon of $k_B T_{\mathrm{phys}} \ln 7$. Furthermore, diagonal unitary phase rotations $\Gamma \mapsto U\Gamma U^\dagger$ can change $\mathrm{Gap}(i,j)$ at zero entropy change ($\Delta S_{vN} = 0$, zero Landauer heat).
 
 :::warning Retraction of the 21-bit "Price of enlightenment" bound
-The 21 off-diagonal entries $\gamma_{ij}$ are coupled by positivity $\Gamma \succeq 0$ and do **not** constitute 21 independent classical bits of entropy. Consequently, earlier claims (`Theorems 7.1–7.3` and the "Price of enlightenment" $W \ge 21\,k_B T_{\mathrm{eff}}\ln 2$) overcount the entropy capacity of $\mathbb{C}^7$ by a factor of $21/\log_2 7 \approx 7.5$ and have been withdrawn. (For pure Fano dephasing $\mathcal{D}_\Omega[\Gamma] = -\tfrac{2}{3}\mathrm{offdiag}(\Gamma)$ with $H = 0, \mathcal{R} = 0$, the matrix identity $\frac{d}{d\tau}\mathcal{G}_{\mathrm{total}} = -\tfrac{4}{3}\mathcal{G}_{\mathrm{total}} \le 0$ holds as a norm-decay identity, not as a physical thermodynamic work rate.)
+The 21 off-diagonal entries belong to one seven-level register. Under Fano damping alone each decays at rate $2/3$, so the squared norm obeys $\dot{\mathcal G}_{\rm total}=-4\mathcal G_{\rm total}/3$. Converting this rate into dissipated work requires an energy model.
 :::
-
+ [Stationary balance](/docs/proofs/consciousness/substrate-closure#t-149) · [History register](/docs/proofs/dynamics/emergent-time#114-регистр-глубины).
 ---
 
 ## 8. Commutator algebra and absence of non-Fano-pair DFS {#коммутаторная-алгебра}
@@ -115,7 +113,7 @@ The algebraic properties of $\hat{\mathcal{G}} = \mathrm{Im}(\Gamma) \in \mathfr
 
 In the Fano plane $\mathrm{PG}(2,2)$ (a Steiner triple system $S(2,3,7)$ with $\lambda = 1$), **every** pair of distinct basis axes $\{i,j\}$ lies on a **unique** Fano line: all $\binom{7}{2} = 21$ pairs are Fano pairs, and **no "non-Fano pairs" exist**. (Non-Fano configurations occur only for *triples*, of which 7 are Fano lines and 28 are non-Fano triangles.)
 
-Moreover, since $\mathcal{D}_{\mathrm{Fano}}[\Gamma] = \tfrac{2}{3}\mathcal{D}_{\mathrm{atom}}[\Gamma] = \tfrac{2}{3}(\mathrm{diag}\,\Gamma - \Gamma)$ ([Fano channel](/docs/proofs/gap/fano-channel)), all 21 off-diagonal coherences decay at the **exact same rate** $2/3$. The decoherence-free algebra of $\mathcal{D}_{\mathrm{Fano}}$ consists solely of the 7-dimensional diagonal subalgebra; there are no protected off-diagonal pair subspaces. Earlier `Theorem 8.1` claiming $\dim(\mathrm{DFS}) \ge 1$ for "non-Fano pairs" was vacuous and has been withdrawn.
+The [Fano dissipator](/docs/proofs/gap/fano-channel) equals $\tfrac23(\operatorname{diag}-\mathrm{id})$. Its kernel is the diagonal algebra. Every distinct pair appears in exactly one line and experiences the same decay.
 
 ---
 
@@ -173,7 +171,6 @@ the hierarchy converges to $\hat{\mathcal G}^* = 0$ at a rate of at most $2/7$ p
 
 **Numerical check** (`test_fixed_points_of_self_models_and_the_gap_reflection_hierarchy`). $\eta_\infty = 0.5000$, $0.4725$, $0.4507$ at $\alpha = 0, 1/2, 1$, residual $\|\varphi_J(\Gamma_{\eta_\infty}) - \Gamma_{\eta_\infty}\|_F < 10^{-15}$; $\|\mathrm{Im}\,\varphi_J(\Gamma)\|_F = kc\,\|\mathrm{Im}\,\Gamma\|_F$ to $10^{-13}$ at every step; from 20 random starts per $\alpha$, 3000 iterations of $\varphi_J$ reach $\Gamma_{\eta_\infty}$ to $10^{-14}$ at $\alpha = 0$, $0.25$, $0.5$, $0.75$ and end on a 2-cycle at $\alpha = 0.8$, $0.9$, $1$ (distance $0.056$, $0.21$, $0.31$ from the fixed point).
 
-*Retracted 2026-09-26 [✗]: the table of $k$ by level ($k \to 1$ at L1, $k \approx 0.7$ at L2, $k \approx 0.3$ at L3, $k = 0$ at L4) and the interpretation "Ladder of self-knowledge" [I] built on it. The values were not derived, and the per-reflection factor of the Gap operator is $kc \leq 2/7$ at every level (item 1); the phase Gap of $\varphi_{\mathrm{coh}}$ does not move at all (item 2).*
 
 ---
 
@@ -224,7 +221,7 @@ Detailed structure $V_{\text{Gap}} = V_2 + V_3 + V_4$ — see [section 11](#по
 ### (c) Topological term (from Im($S_{\text{Keldysh}}$)) {#топологический-член-лагранжиана}
 
 :::note Chosen Berry coefficient [H/Pr]
-The equality $\beta=\lambda_3/(2\pi)$ is an ansatz, not an exact consequence of the written master equation or T-75 (withdrawn [✗]). A microscopic Keldysh derivation, a well-defined parameter bundle and globally consistent Berry connection are required to determine a coefficient. See the [audited Berry proposal](/docs/physics/cosmology-phys/berry-phase#теорема-l-top-кельдыш).
+The proposed coefficient $\beta=\lambda_3/(2\pi)$ requires a [Berry connection](/docs/physics/cosmology-phys/berry-phase#теорема-l-top-кельдыш) and microscopic input [H].
 :::
 
 $$
@@ -236,7 +233,7 @@ where:
 - summation over 7 Fano lines
 - $\beta = \lambda_3/(2\pi)$ — chosen coefficient [H]
 
-**Scope [H/Pr].** This local first-order phase expression is a proposed Berry term. The displayed form alone supplies neither a globally defined line bundle on the phase torus nor integral curvature, quantized coefficient or metric-independent topological observable. The CS argument is retracted; establishing a Berry term needs a specified parameter-dependent eigenbundle and microscopic dynamics.
+A local expression needs transition functions between phase charts before its integral can define a global phase.
 
 ### (d) Dissipative term (Rayleigh dissipation function — external to $\mathcal{L}$)
 
@@ -281,9 +278,7 @@ is an exact matrix identity [T]. It gives no curvature, unique physical geometry
 
 The spectral action $\operatorname{Tr}f(D_A/\Lambda)$ is a **selected** functional with supplied spectral data, cutoff $f$, scale $\Lambda$ and fluctuation. For a suitable compact Riemannian product geometry, heat-kernel asymptotics can expand it in Seeley–DeWitt coefficients under their standard hypotheses [T/C]. For a finite matrix one can instead diagonalize and evaluate the trace exactly. The [Chamseddine–Connes principle](https://arxiv.org/abs/hep-th/9606001) proposes this action; it does not prove that it is the only $G_2$-invariant function or fix UHM's spectral triple. Invariants such as purity and independent polynomials already give different functions.
 
-The previous T-74 claim of uniquely deriving $V_2+V_3+V_4$ from primitive dynamics is withdrawn [✗]. Even powers $\operatorname{Tr}D^4$ and $(\operatorname{Tr}D^2)^2$ are independent before additional restrictions. The proposed old triangle $V_3$ is not $G_2$ invariant; the precise obstruction and a chosen invariant associator functional are proved below in T-331. Neither that coupling nor its numerical coefficient follows from the trace-square identity.
-
-A replacement construction must state independent spectral data and its actual expansion, and then prove that a specified density-state flow has the claimed relation to this effective action [Pr/H]. The three displayed terms below describe the old chosen polynomial model [D]; its corrected invariance/no-go statements remain valid. Minimization results for a chosen potential do not establish its derivation from dynamics or physical interpretation.
+Two zero-diagonal two-site blocks with off-diagonal entries $x,y$ contribute $2(x^4+y^4)$ to $\operatorname{Tr}D^4$ and $4(x^2+y^2)^2$ to $(\operatorname{Tr}D^2)^2$. Their ratio varies with $x/y$. Even at quartic order the trace-square identity cannot select the polynomial. T-331 tests the cubic separately.
 
 ### (a) Quadratic term (mass)
 
@@ -419,11 +414,7 @@ Checks: `test_line_instrument_divergences_fix_no_coupling_and_no_gap_phase` — 
 
 ### PT-symmetry breaking
 
-:::tip Corollary (PT-breaking from $V_3$) — [T] for the formula $V_3$; retracted [✗] for the vacuum potential
-The cubic term $V_3$ **breaks** the discrete symmetry $\mathbb{Z}_2(\mathrm{PT}): \theta_{ij} \to -\theta_{ij}$. This means that "time" in the Gap sector has a preferred direction — octonionic non-associativity generates an **arrow of time** for interiority.
-:::
-
-*(Scope, 2026-09-25, [T-331](#g2-инвариантный-кубик): the first sentence is a property of the formula $V_3$, which is neither $G_2$- nor $\Gamma_{\!\text{oct}}$-invariant and averages to zero over $\Gamma_{\!\text{oct}}$. Every $G_2$-invariant cubic is PT-even, so the corrected potential is PT-even and its cubic term gives no arrow of time; the second sentence is retracted [✗]. The arrow of time of the corpus is the dissipative one of the depth register ([T-53b](/docs/proofs/dynamics/emergent-time#114-регистр-глубины)).)*
+The sine cubic $V_3$ changes sign under phase reversal. It also averages to zero over the frame group. The [invariant cubic](#g2-инвариантный-кубик) is even under phase reversal and supplies no preferred direction of time.
 
 ### Constants from UHM parameters {#константы-из-параметров-угм}
 
@@ -433,11 +424,7 @@ Expanding the quantum relative entropy near $I/7$ gives a positive quadratic mas
 
 ### Potential minimum and spontaneous Gap {#минимум-потенциала-и-спонтанный-gap}
 
-:::warning Exact global minimization (replacing withdrawn Theorem 13.6)
-An earlier `Theorem 13.6` wrote $\mathcal{G}_{\mathrm{total}}^{(\min)} = (-\mu^2 + \sqrt{\mu^4 + 4\lambda_4\lambda_3\bar{A}})/(2\lambda_4)$ — which solves the zero-crossing equation $V = 0$ rather than the stationarity condition $dV/d\mathcal{G}_{\mathrm{total}} = 0$ (whose minimum on $\mathcal{G}_{\mathrm{total}} \ge 0$ for constant $\bar{A}$ and $\mu^2, \lambda_4 > 0$ is $\mathcal{G}_{\mathrm{total}} = 0$!), and moreover used the non-$G_2$-invariant cubic $V_3$.
-
-The exact global minimization of the $G_2$-invariant potential $V_{\mathrm{Gap}} = \mu^2\mathcal{G}_{\mathrm{total}} + \lambda_4\mathcal{G}_{\mathrm{total}}^2 - \kappa\mathcal{A}(\Gamma)$ is proved in [T-64](#теорема-глобальная-минимизация): spontaneous Gap ($\mathcal{G}_{\mathrm{total}} > 0$) occurs **if and only if** the free cubic coupling exceeds the threshold $\kappa > \kappa_c$ ($\kappa_c = \kappa_1$ for $\lambda_4 < \lambda_*$, $\kappa_c = 7\mu^2/48$ for $\lambda_4 \ge \lambda_*$), and never for $\kappa \le \mu^2/48$.
-:::
+Shift the potential by a constant. Its zero set can change while its minimizers remain fixed. [T-64](#теорема-глобальная-минимизация) compares values on competing stationary branches, including coexistence at equal energy.
 
 ---
 
@@ -451,7 +438,6 @@ Parameter perturbations of the open-system dynamics can be grouped into three ph
 - **Dissipative channel:** $\delta\Gamma_2$ (modulation of decoherence rate).
 - **Regenerative channel:** $\delta\kappa$ or target perturbation $\delta\varphi$ (modulation of feedback strength or target).
 
-*(Earlier `Theorem 12.2` mapping these three channels onto a retracted Serre fibration and `Theorem 12.4` asserting an equilibrium FDT susceptibility formula have been withdrawn to match [§1](#геометрия-расслоения-серра) and [§6](#фдт). Any operational linear-response relation in a driven non-equilibrium steady state must be calibrated directly from the perturbed flow $\dot{\Gamma} = \mathcal{L}_\Omega[\Gamma] + \delta\mathcal{L}[\Gamma]$.)*
 
 ---
 
@@ -469,27 +455,15 @@ $$
 where $\Gamma_2 > 0$ is the decoherence rate, $\kappa > 0$ is the regeneration rate, and $k_B T_{\text{phys}}$ is the ambient thermal energy. This is a phenomenological definition **[D/H]**, not a thermodynamic equilibrium temperature derived from an FDT or a categorical adjunction.
 :::
 
-### Mandatory reconciliation with T-336 (retraction of Theorem 15.3 and Theorem 15.5)
+### Rate bounds in the specified window
 
-:::warning Direct contradiction with T-336 resolved
-1. **Isolated living regime (`T-336 [T]`):** By [Theorem T-336](/docs/core/dynamics/evolution#t-336), maintaining a stationary state of an isolated holon inside the conscious window $\mathcal{V}_{\mathrm{full}}$ under Fano dephasing ($\Gamma_2 = 2/3$) with *any* replacement-form self-model requires:
-
-$$
-\frac{\kappa}{\Gamma_2} \ge 17.8 \text{ to } 64.0 \quad (\text{and } 25 \text{ to } 89 \text{ for } \varphi_J),
-$$
-
-which implies **$\Gamma_2/\kappa \le 0.011\text{–}0.056 \ll 1$** — i.e., $T_{\mathrm{eff}} \ll k_B T_{\mathrm{phys}}$, **opposite** to the claim $\Gamma_2/\kappa_0 \sim 10^2\text{–}10^4 \gg 1$ ($T_{\mathrm{eff}} > T_{\mathrm{phys}}$) of former `Theorem 15.3`! Former `Theorem 15.3` (and its neurophysiological table asserting $\Gamma_2/\kappa_0 \sim 10^2\text{–}10^4$ and 21-bit enlightenment work) is therefore **retracted**. (If an embodied system is driven instead by an external backbone $\mu$, its effective rate balance is governed by [T-149](/docs/proofs/consciousness/substrate-closure#t-149) rather than $\Gamma_2/\kappa_0 \gg 1$.)
-2. **Retraction of `Theorem 15.1` and `Theorem 15.4`:** Former `Theorem 15.1` relied on the withdrawn equilibrium FDT (`Theorem 6.1`), and former `Theorem 15.4` relied on the withdrawn cubic $V_3$ and an unproved mean-field formula $T_c = \mu^2/(k_B \ln 21)$.
-3. **Retraction of `Theorem 15.5` (adjunction norm):** A categorical adjunction $D_\Omega \dashv R$ carries no canonical operator norm $\|\varepsilon\| = \|\mathrm{Nat}(D_\Omega, R)\|$ fixing a physical temperature ratio; former `Theorem 15.5` is withdrawn.
-:::
+For the gate and self-model family of [T-336](/docs/core/dynamics/evolution#t-336), the necessary floors on $\kappa$ at $\alpha=0,1/2,1$ are approximately $11.83,20.91,42.64$ in units with $\Gamma_2=2/3$. Thus the respective upper bounds on $\Gamma_2/\kappa$ are about $0.0564,0.0319,0.0156$. They concern the bare rate before multiplication by the gate. The symbol $\kappa$ in the potential below denotes a separate cubic coupling.
 
 ---
 
 ## 14. Global vacuum minimization of $V_{\mathrm{Gap}}$ {#самосогласованное-вакуумное-уравнение}
 
-### Note on the retired homogeneous-vacuum proof {#теорема-самосогласованное-вакуумное-уравнение}
-
-*(Former `Theorem 14.1` rested on the withdrawn non-$G_2$-invariant cubic $V_3$ and the invalid formula of `Theorem 13.6`. The complete, rigorous global minimization of the $G_2$-invariant potential $V_{\mathrm{Gap}} = \mu^2\mathcal{G}_{\mathrm{total}} + \lambda_4\mathcal{G}_{\mathrm{total}}^2 - \kappa\mathcal{A}(\Gamma)$ is given by [T-64](#теорема-глобальная-минимизация) below.)*
+### Comparing stationary branches {#теорема-самосогласованное-вакуумное-уравнение}
 
 #### Dependence of the vacuum on the potential {#теорема-единственный-вакуум}
 
@@ -505,9 +479,9 @@ The potential is the $G_2$-invariant one of [§11](#g2-инвариантный-
 
 **(c) [T]** $I/7$ is a critical point for every $\kappa$. Its Hessian has the eigenvalues $96\kappa/7$ on $\mathbf{27}$, $2\mu^2 - 96\kappa/7$ on $\mathbf 7$ and $2\mu^2 + 192\kappa/7$ on $\mathbf{14}$. For $\kappa > 0$ it is a strict local minimum exactly when $\kappa < 7\mu^2/48$; above that value $V$ descends from $I/7$ along $X \propto L_v$, a direction whose stabiliser is $\mathrm{SU}(3)_v$.
 
-**(d) [T]** If $\kappa > \min(7\mu^2/48,\ \kappa_1)$, every global minimiser has $\mathcal{G}_{\text{total}} > 0$: the Gap is spontaneous. Here $\kappa_1(\lambda_4/\mu^2)$ is the smallest $\kappa$ at which some colour-invariant state has $V < -672\kappa/343$: $\kappa_1 = 0.0787\mu^2$, $0.0842\mu^2$, $0.1054\mu^2$ at $\lambda_4/\mu^2 = 0, 1, 5$, and $\kappa_1 = 7\mu^2/48$ for $\lambda_4 \ge \lambda_* = 12.93\mu^2$.
+**(d) [T]** If $\kappa > \min(7\mu^2/48,\ \kappa_1)$, every global minimiser has $\mathcal{G}_{\text{total}} > 0$: the Gap is spontaneous. Here $\kappa_1(\lambda_4/\mu^2)$ is the infimum of the values $\kappa$ at which some colour-invariant state has $V < -672\kappa/343$: $\kappa_1 = 0.0787\mu^2$, $0.0842\mu^2$, $0.1054\mu^2$ at $\lambda_4/\mu^2 = 0, 1, 5$, and $\kappa_1 = 7\mu^2/48$ for $\lambda_4 \ge \lambda_* = 12.93\mu^2$.
 
-**(e) [T]** On the colour-invariant sector $\mathcal A = 48(b+c)^3 + 144a(b^2+c^2)$ and $\mathcal{G}_{\text{total}} = \tfrac32(b-c)^2$. The minimum of $V$ over the sector is $I/7$ for $\kappa \le \kappa_1$; for $\kappa > \kappa_1$ it has $b \neq c$: rank 4 with $c = 0$ (the branch $b = s$, $V = \tfrac32\mu^2 s^2 + \tfrac94\lambda_4 s^4 - \kappa(144s^2 - 384s^3)$) when $\lambda_4 < \lambda_*$ or $\kappa > \kappa_2(\lambda_4)$, and rank 7 ($bc > 0$) when $\lambda_4 > \lambda_*$ and $7\mu^2/48 < \kappa < \kappa_2(\lambda_4)$. At $\kappa_2$ the minimiser jumps from the rank-7 to the rank-4 branch: $\kappa_2 = 0.1514$, $0.1854$, $0.2458$, $0.3696$, $0.6818$, $1.934$, $6.319$ (in units of $\mu^2$) at $\lambda_4/\mu^2 = 14, 20, 30, 50, 100, 300, 1000$. Such a state $\Gamma_v$ has stabiliser exactly $\mathrm{SU}(3)_v$ in $G_2$ (when $a \notin \{b, c\}$), its orbit is $G_2/\mathrm{SU}(3) \cong S^6$, and $\mathrm{PT}$ maps $\Gamma_v$ to $\Gamma_{-v}$ in the same orbit.
+**(e) [T]** On the colour-invariant sector $\mathcal A = 48(b+c)^3 + 144a(b^2+c^2)$ and $\mathcal{G}_{\text{total}} = \tfrac32(b-c)^2$. The minimum of $V$ over the sector is $I/7$ for $0<\kappa \le \kappa_1$; for $\kappa > \kappa_1$ it has $b \neq c$: rank 4 with $c = 0$ (the branch $b = s$, $V = \tfrac32\mu^2 s^2 + \tfrac94\lambda_4 s^4 - \kappa(144s^2 - 384s^3)$) when $\lambda_4 < \lambda_*$ or $\kappa > \kappa_2(\lambda_4)$, and rank 7 ($bc > 0$) when $\lambda_4 > \lambda_*$ and $7\mu^2/48 < \kappa < \kappa_2(\lambda_4)$. At $\kappa_2$ the minimiser jumps from the rank-7 to the rank-4 branch: $\kappa_2 = 0.1514$, $0.1854$, $0.2458$, $0.3696$, $0.6818$, $1.934$, $6.319$ (in units of $\mu^2$) at $\lambda_4/\mu^2 = 14, 20, 30, 50, 100, 300, 1000$. Such a state $\Gamma_v$ has stabiliser exactly $\mathrm{SU}(3)_v$ in $G_2$ (when $a \notin \{b, c\}$), its orbit is $G_2/\mathrm{SU}(3) \cong S^6$, and $\mathrm{PT}$ maps $\Gamma_v$ to $\Gamma_{-v}$ in the same orbit.
 
 **(f) [T]** Reduction. Let $\Gamma = R + iX$ with $X_7 = L_w$, $w = \rho\hat w$ (any unit $\hat w$ if $w = 0$), and $\kappa > 0$. Then $V(\Gamma) \ge V(\mathcal T_{\hat w}\Gamma)$, where $\mathcal T_{\hat w}$ averages over $\mathrm{SU}(3)_{\hat w}$ and lands in the colour-invariant sector of $\hat w$, with equality only if $\Gamma = \mathcal T_{\hat w}\Gamma$. The key step is the real twirl inequality (RT), Lemma 3 below.
 
@@ -548,7 +522,7 @@ This is an exact computation: in the basis of $W$ made of coordinate matrices ad
 
 Checks in `website/scripts/check_core_numbers.py`: `test_real_states_obey_the_associator_identity_and_peak_at_i_over_7`, `test_symmetric_vacuum_hessian_and_the_associator_coupling`, `test_colour_invariant_sector_is_solved_in_closed_form`, `test_g2_invariant_vacuum_is_symmetric_or_colour_invariant_with_gap`, `test_real_twirl_inequality_holds_in_its_proven_cases_and_on_samples`, `test_real_twirl_inequality_is_a_sum_of_positive_forms`, `test_colour_sector_transitions_and_the_bound_on_mean_coherence`. Beyond them: the global minimisation over all of $\mathcal D(\mathbb C^7)$ at 36 parameter points ($\lambda_4/\mu^2 \in \{0, 1, 30\}$, twelve values of $\kappa/\mu^2$ from $0.01$ to $2$, 16 starts each, analytic gradient) reaches the sector minimum at every point, to $10^{-15}$, with stabiliser 14 ($I/7$) or 8 ($\mathrm{SU}(3)_v$) and never below it. At four points in the Gap phase the Hessian in the 98 real coordinates of $A$, $\Gamma = AA^\dagger/\mathrm{Tr}$, has no negative eigenvalue; its zero modes are exactly the gauge directions of $A$ plus the six directions of the orbit $S^6$ (47 zero and 51 positive at rank 4, 56 and 42 at rank 7).
 
-**Consequences.** (i) The vacuum of the $G_2$-invariant potential has none of the (SV) values. At $I/7$ all coherences vanish; in the Gap phase $\Gamma_v$ written in the axis basis with $v = e_O$ is $a|O\rangle\langle O| + \tfrac{b+c}{2}(I - |O\rangle\langle O|) + i\tfrac{b-c}{2}L_{e_O}$: its only coherences sit on $(A,D)$, $(S,U)$, $(L,E)$, of modulus $|b-c|/2$, and the $O$-coherences are zero, not $\sim 1$. (ii) Its non-$O$ root-mean-square coherence is $\bar\varepsilon = |b-c|/(2\sqrt5)$: zero in the symmetric phase and, for every $\kappa > 0$ and $\lambda_4 \ge 0$, $\bar\varepsilon \le \tfrac{1}{2\sqrt5}\big(\tfrac14 - \tfrac{\mu^2}{384\kappa}\big) < \tfrac{\sqrt5}{40} \approx 0.0559$, the supremum being approached as $\kappa/\mu^2 \to \infty$. Proof: the feasible set $0 \le d^2 \le s^2 \le 1/9$ of (e) does not depend on $\lambda_4$ and the sector potential grows with $\lambda_4$ by $\tfrac94\lambda_4d^4$, so comparing $V$ at minimisers for $\lambda_4' > \lambda_4$ gives $\tfrac94(\lambda_4' - \lambda_4)(d'^4 - d^4) \le 0$: $d^2$ at a minimiser does not increase with $\lambda_4$. At $\lambda_4 = 0$ the minimiser is $I/7$ or the rank-4 branch with $b = s = \tfrac14 - \tfrac{\mu^2}{384\kappa}$. (iii) $V$ is $\mathrm{PT}$-even and its vacuum set is $\mathrm{PT}$-invariant; $I/7$ is $\mathrm{PT}$-invariant, and $\Gamma_v$ is invariant under the antiunitary $\Theta_v = g_v\circ\mathrm{PT}$ for any $g_v \in G_2$ with $g_vv = -v$. (iv) The vacuum manifold is $S^6$, with $\pi_1 = \pi_2 = 0$ — not the $G_2/T^2$ of T-69.
+**Frame dependence.** In the representative aligned with $v=e_O$ the only possible coherences are on $(A,D),(S,U),(L,E)$, of modulus $|b-c|/2$. The root mean square over the 15 pairs excluding $O$ is $|b-c|/(2\sqrt5)$. Rotating $v$ while retaining the detector frame can change the individual entries. PT sends $v$ to $-v$ on the same orbit. Each nonsymmetric orbit is $S^6$ with $\pi_1=\pi_2=0$.
 
 ##### Dependence on the chosen frame {#t64-осевая-запись}
 
@@ -556,55 +530,22 @@ An axis-labelled candidate potential must be tested for invariance under each pr
 #### Hypothesis (SV): the sector vacuum [H] {#гипотеза-секторного-вакуума}
 
 :::note Hypothesis (SV) [H]
-The vacuum coherences have the hierarchy of the table in the next subsection: $O$-pairs $\varepsilon_O \sim 1$; within the triplet $\varepsilon_{33} \sim 10^{-2}$; within the antitriplet $\varepsilon_{\bar 3\bar 3} \sim 10^{-17}$; between them $\varepsilon_{3\bar 3} \to 0$ — with a unique vacuum and a positive-definite fluctuation spectrum (eigenvalues $18\mu^2$, $6\mu^2$, $12\mu^2$).
-
-It is not derived. Neither potential of this page gives it: the retracted cubic $V_3$ gives a vacuum on two Fano lines (the axis-frame record of T-64), and the $G_2$-invariant potential gives $I/7$ or a colour-invariant state with zero $O$-coherences (T-64, corrected, [T] for every $\kappa > 0$; for $\kappa \le 0$ its vacuum is not unique); and (SV) is in tension with unbroken colour: a state with a nonzero coherence anywhere except on the pairs $(A,D)$, $(S,U)$, $(L,E)$ is not $SU(3)_C$-invariant (`test_su3_invariant_states_are_coherent_only_on_o_line_pairs`), so the $O$-coherences $\varepsilon_O \sim 1$ of (SV) already break $SU(3)_C$. Results that took these values from T-64 are conditional on (SV).
-
-**Decision (2026-09-25, with T-64 [T]).** No value of $\kappa$ makes (SV) the vacuum of the $G_2$-invariant $V_{\text{Gap}}$: for $\kappa \le 0$ the minimum is not unique (T-64 (a)); for $\kappa > 0$ every vacuum has $O$-coherences $0$ and $\bar\varepsilon < \sqrt5/40$ (T-64, consequences (i)–(ii)); and $\kappa$ itself is fixed by no derived source (T-331(e)–(f)). As a consequence of $V_{\text{Gap}}$, (SV) is refuted [✗]; it remains only an independent hypothesis [H].
+(SV) assigns scales to labelled pairs and postulates a unique vacuum with fluctuation eigenvalues $18\mu^2,6\mu^2,12\mu^2$. A nonzero $O$ coherence breaks the $SU(3)_O$ symmetry of the aligned representative. Moreover $|\gamma_{ij}|\le\sqrt{p_i p_j}\le1/2$. A value near unity therefore requires a separately normalized observable, such as phase Gap on nonzero support.
 :::
 
 ### Sector hierarchy of $\varepsilon$ [C at (SV)] {#теорема-секторная-иерархия-ε}
 
-:::note Theorem 14.2 (Sector hierarchy of coherences) — corrected from [T] to [C at (SV)]: the table is hypothesis (SV), and the mean is taken over the non-O pairs (erratum below)
-The vacuum coherence $\varepsilon$ has a sector structure determined by the decomposition $7 = 1_O \oplus 3 \oplus \bar{3}$:
-
-| Sector | Coherence | Scale |
-|--------|:------------:|:-------:|
-| $O$-to-all | $\varepsilon_O \sim 1$ | Planck |
-| $\mathbf{3}$-to-$\bar{\mathbf{3}}$ | $\varepsilon_{3\bar{3}} \to 0$ | $\Lambda_{\text{QCD}}$ |
-| $\mathbf{3}$-to-$\mathbf{3}$ | $\varepsilon_{33} \sim \varepsilon_{\text{space}}$ | Intermediate |
-| $\bar{\mathbf{3}}$-to-$\bar{\mathbf{3}}$ | $\varepsilon_{\bar{3}\bar{3}} \sim \varepsilon_{\text{EW}}$ | $v_{\text{EW}}$ |
-
-The mean coherence $\bar{\varepsilon} \sim 10^{-2}$ arises as the **weighted mean** of sector coherences:
+The two labelled triples specify groups of pairs. Their counts give the all-pair root mean square for a common observable.
 
 $$
 \bar{\varepsilon}^2 = \frac{6\varepsilon_O^2 + 9\varepsilon_{3\bar{3}}^2 + 3\varepsilon_{33}^2 + 3\varepsilon_{\bar{3}\bar{3}}^2}{21}
 $$
 
-With $\varepsilon_O \sim 0.04$, $\varepsilon_{3\bar{3}} \to 0$, $\varepsilon_{33} \sim 0.02$, $\varepsilon_{\bar{3}\bar{3}} \sim 10^{-17}$:
-
-$$
-\bar{\varepsilon}^2 \approx \frac{6 \times 0.0016 + 0 + 3 \times 0.0004 + 0}{21} \approx 5.1 \times 10^{-4}
-$$
-
-$$
-\bar{\varepsilon} \approx 0.023 \sim 10^{-1.6}
-$$
-
-*Earlier conclusion (retracted): "The order $10^{-2}$ follows from the sector structure of the Gap vacuum."*
-:::
-
-*(Erratum 2026-09-25, audit A-83: the computation substitutes $\varepsilon_O \sim 0.04$, while the table above — and T-80, $\mathrm{Gap}(O,i) \approx 1$ — give $\varepsilon_O \sim 1$; the table of T-61 also had $\varepsilon_{33} \approx 0.06$, not $0.02$. With the table's own values the 21-pair formula gives $\bar\varepsilon^2 = (6 \cdot 1 + 3 \cdot 0.02^2)/21$, so $\bar\varepsilon = \sqrt{6/21} \approx 0.53$; the value $0.023$ is reached only at $\varepsilon_O \approx 0.04$, which contradicts the table (`test_mean_coherence_with_the_tables_own_eps_o`). The six $O$-pairs dominate any mean over all 21 pairs. **Repair.** The quantity used downstream — the bound on non-O Gap in T-80 and the mean of [Berry phase](/docs/physics/cosmology-phys/berry-phase) — is the mean over the 15 non-O pairs, so $\bar\varepsilon$ is redefined as their root mean square: $\bar\varepsilon^2 = (9\varepsilon_{3\bar 3}^2 + 3\varepsilon_{33}^2 + 3\varepsilon_{\bar 3\bar 3}^2)/15$, which under (SV) is $\varepsilon_{33}/\sqrt 5$: $0.027$ at $\varepsilon_{33} = 0.06$ and $0.009$ at $\varepsilon_{33} = 0.02$. The order $10^{-2}$ therefore holds, conditional on (SV) — [C at (SV)]; the earlier $0.023$ lies inside this range but was obtained from a wrong substitution. Note that the self-consistent vacuum of the retracted cubic $V_3$ (axis-frame record of T-64) gives a non-O root mean square of $0.097$, and the $G_2$-invariant potential (T-64, corrected) gives $|b-c|/(2\sqrt5)$: zero in the symmetric phase and below $\sqrt5/40 \approx 0.056$ in the Gap phase for every $\kappa$ [T] — so $10^{-2}$ is a property of (SV), not of $V_{\text{Gap}}$. Retracted [✗]: "the order $10^{-2}$ follows from the sector structure of the Gap vacuum".)*
+With $\varepsilon_O=1$ this is at least $\sqrt{6/21}$ after taking the square root. For the [Berry comparison](/docs/physics/cosmology-phys/berry-phase) exclude the six $O$ pairs and divide the remaining sum by 15. When the cross and second-triple terms are negligible this gives $\varepsilon_{33}/\sqrt5$, about $0.027$ at $0.06$ and $0.009$ at $0.02$.
 
 ### Sector hierarchy cascade {#каскад-секторной-иерархии}
 
-Under hypothesis (SV) [H] the sector structure has the consequences below, each conditional on (SV). Items 1 and 2 were stated as derived; that is retracted [✗] (2026-09-25): the minimisation does not produce the sector values (T-64 restated), and with the non-O mean of the erratum to Theorem 14.2, $\bar\varepsilon \approx 0.027$ and $\bar\varepsilon^6 \approx 4 \times 10^{-10}$ (not $1.5 \times 10^{-10}$) — the same order.
-
-1. **Retracted:** **$\varepsilon$ is not a free parameter.** The value of $\varepsilon$ follows from the sector vacuum structure determined by the decomposition $7 = 1_O \oplus 3 \oplus \bar{3}$ and minimization of $V_{\text{Gap}}$ by sectors.
-
-2. **Retracted:** **$\Lambda$ budget.** The key formula $\varepsilon^6 \sim 10^{-12}$ in the cosmological constant budget is now structurally justified: $\bar{\varepsilon} \approx 0.023$ gives $\bar{\varepsilon}^6 \approx 1.5 \times 10^{-10}$, consistent in order of magnitude with the required suppression.
-
-3. **Physical scales from sector $\varepsilon$:**
+The following scale assignments are additional hypotheses [H]. A dimensionless mean alone cannot determine an absolute vacuum energy.
 
 | Scale | Sector $\varepsilon$ | Formula |
 |---------|:----------------------:|:-------:|

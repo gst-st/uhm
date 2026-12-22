@@ -30,6 +30,20 @@ A laboratory supplies typed preparations and processes, sequential and parallel 
 
 The coding premise (Σ₆) requires perfect single-error diagnosis for a binary code with more than two words. A radius-one Hamming ball has $N+1$ elements. Perfect coverage implies $M(N+1)=2^N$ with $M>2$. Lengths $N=1,3$ have at most two words and the next candidate is $N=7$, realized by the Hamming code. A separate bound follows from a faithful complex representation of the **specified** algebra $\mathbb C\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)$, which needs at least $1+3+3=7$ dimensions. The coding problem and the algebra are inputs to different theorems. [Dimension bounds](./mathematical-kernel).
 
+### When the same register must do both jobs {#shared-register}
+
+Let a perfect binary radius-one code have $M>2$ words of length $N$. Suppose its $N$ possible error locations and the no-error case must receive different addresses in **one** $k$-bit register. On all addresses require the [signed rectangle law](/docs/core/foundations/hypermathematics#линейная-несовместность). Then
+$$
+M(N+1)=2^N,\qquad N+1\le 2^k,\qquad k\le3.
+$$
+The first equality counts a partition. The second inequality counts addresses. The last is a consequence of the sign tests. The only possibility is $k=3$, $N=7$, $M=16$. No linearity or premise of choosing the largest admissible register enters the bound. [Lean, sharedRegister](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SignObstruction.lean)
+
+**Attainment.** Label the seven coordinates by the nonzero three-bit columns. The words with column sum zero form the kernel of a rank-three map. Its sixteen words cover every input at distance at most one, since each nonzero syndrome names exactly one coordinate to flip. Use the octonion signs on those same addresses.
+
+**Controls.** Without perfect coverage the four words $00000,11100,10011,01111$ correct a single error at length five. With only two words, $000,111$ cover length three perfectly. With separate address spaces, the same column construction gives a length-fifteen code on four syndrome bits alongside a three-bit multiplication. A source must demonstrate the shared addressing and the two tasks independently.
+
+Perfect coverage can be replaced by a different testable condition. Given one reading per line of a fixed table and two calibrations that must remain distinguishable despite one flip, the [code derived directly from signs](/docs/core/foundations/hypermathematics#sign-code) selects three bits and supplies all seven checks.
+
 ## Physical identifications {#гипотезы-отождествления}
 
 <a id="мостовые-посылки"></a>

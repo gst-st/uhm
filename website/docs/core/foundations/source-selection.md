@@ -107,6 +107,8 @@ $$
 
 The [last loss theorem](./renewal-feedback#last-loss) asks how feedback can produce scale consistency and when seeing it helps a lineage reproduce.
 
+Exchange instruments between two prepared sources. A difference that follows the instrument is consistent with a readout effect. If the ordering of sources reverses on exchange, a ranking independent of the instrument requires additional restrictions.
+
 ## A test that can fail {#test}
 
 [P] Fix the ray, resource tests, admissible restarts, command preparation, scale and port before measuring outcomes. Check diagonal motion, retention, one slowdown and shifted blocks. Keep a different width and off-diagonal pairs for prediction. For a three-report device apply command two to stage zero. A report of one predicts a single-step limit. A report of two leaves every limit of two or more possible. Refine the sensor before claiming a unique law. A mismatch on a reserved pair rejects the joint model. No finite series establishes the universal premises.

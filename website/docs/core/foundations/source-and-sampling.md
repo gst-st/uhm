@@ -96,6 +96,8 @@ Indeed, equal readings remain equal, so undos transfer. If $F_q(x,y)=0$, appendi
 
 [T] Consequently the normalized signed correlations agree whenever both totals are positive. Individual branch weights need not be specified by this conclusion. In the opposite direction, a single source satisfying all thirteen Actica conditions and the injectivity test admits two menus. Counting ordered pairs of its reports squares every reading while preserving every ordering. Along one command the readings change from $0,1,4,9$ to $0,1,16,81$. The second differences of the latter rise from $14$ to $50$. The paired menu cannot have a returning switch for all programs.
 
+A clock sampling every second event can see a constant output on a strictly alternating orbit. Change the sampling phase by one event before inferring a source bias. The two phases give opposite constants while the full orbit has equal frequencies.
+
 ## Same actions, different observations {#experiment}
 
 [T] Keep the original menu. The board adds integer pairs and reports all ordered pairs of marks separately on each axis. Use left steps $(1,0),(0,1)$ and right steps $(1,1),(1,-1)$, with negation for undo. The four branch counts are $5,1,1,5$ except for the last setting pair, where agreement and disagreement exchange places. Display each distinct message in a branch containing $c$ messages for $c^k$ ticks. This rule never reads a setting label. In one full tour, starting at **any** phase, that branch occupies $c^{k+1}$ ticks.

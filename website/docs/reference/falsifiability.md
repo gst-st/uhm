@@ -9,6 +9,18 @@ title: "Falsifiability and predictions"
 
 An experimental claim needs a preparation, allowed interventions, recorded outcomes and a predicted distribution or interval. For a latent state $x$ and calibrated observation law $O$, let $C(y)$ contain every state compatible with the record $y$ and the calibration uncertainty. A predicted quantity $F$ is identified at $y$ exactly when $F$ is constant on $C(y)$. If a measured contrast lies outside the entire compatible prediction range after allowing for noise, it challenges the joint model. An interval overlapping competing predictions leaves the comparison unresolved. [Identifiability](../applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem).
 
+## When successful correction is guaranteed even for the wrong model {#sign-control}
+
+Freeze the reference signs, labels and order of the seven [line readings](/docs/core/foundations/hypermathematics#sign-code) before seeing the outputs. There are $16\cdot8=128$ combinations of a valid table and a possible fault, exactly as many as binary reports. Every report has a unique explanation within the model, even if a different mechanism produced the data. Two flipped positions with labels $i,j$ imitate one at $i+j$ and lead to a different table.
+
+For a separate test, freeze the decoded table and predict a second ordered pair on each line. For example, predict $(4,2)$ after using $(2,4)$ on the first line. The **relative** signs agree while the raw signs reverse. With a stable source and a separately certified error-free check, one mismatch refutes the joint model of multiplication, frame stability and first-round errors. With up to one fresh error in the second round it takes two mismatches to reject that prediction. Record all mismatches before any recalibration.
+
+## Does the controller retain the cost of an explanation? {#shared-budget}
+
+Fix a hidden bit on an independent source. Present all eight three-bit records in random order, under a guarantee of at most one substitution per complete record. Use fresh preparations and conceal the bit from the controller. There are six records with one error and two clean records. The [optimal rule](../core/foundations/operational-processes#decision-margin) is correct on all eight. Two readings cannot suffice, because either bit permits the same mixed record.
+
+Compare $001$ and $101$. The suffix and the possible bits after the first reading coincide. The required final answers are opposite. In a second trial erase only the information about the first reading, including any proxy in the control state. If performance remains perfect, look for another input or a failure of the erasure. A poor score on its own cannot establish that this particular memory was absent.
+
 ## One record, three independent decisions {#three-tests}
 
 Use the [four-phase experiment](../core/foundations/common-history#trial). Freeze the masks and the error allowance before looking at a result.

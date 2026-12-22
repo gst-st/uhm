@@ -36,13 +36,15 @@ $$
 \dot E=-\dot\theta^TB\dot\theta+\dot\theta^Tu.
 $$
 
-With $u=0$ it is nonincreasing. If $B\succ0$, the potential has a strict isolated minimum and an appropriate level domain is compact and invariant, LaSalle gives local asymptotic stability of that equilibrium. If $B\succeq0$, analyze the largest invariant set in $\dot E=0$; universal convergence does not follow.
+For $u=0$ energy is nonincreasing. Take a strict minimum isolated among **all critical points** of $V$, with a compact invariant sublevel neighbourhood containing no other critical point. If $B\succ0$, staying in $\dot E=0$ requires zero velocity for all time, hence zero force. LaSalle then gives local asymptotic stability. For $B\succeq0$ the invariant set may contain entire oscillations.
 
 Linearizing at a minimum with $K=\nabla^2V\succ0$ gives
 
 $$
 M\ddot x+B\dot x+Kx=0.
 $$
+
+Consider $M=I_2$, $B=\operatorname{diag}(1,0)$. With $K=\operatorname{diag}(1,2)$ the second coordinate oscillates freely. For $K=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, zero dissipation along a trajectory forces $x_1$ constant and $2x_1+x_2=0$. Now both coordinates are constant, so $Kx=0$ implies $x=0$. Compact quadratic sublevels give convergence from every initial condition with exactly the same damping matrix.
 
 The Hamiltonian, potential and boundary conditions determine frequencies and damping. Component count does not select universal neural rhythms.
 

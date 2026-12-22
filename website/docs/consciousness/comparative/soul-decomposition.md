@@ -7,27 +7,14 @@ slug: /consciousness/comparative/soul-decomposition
 
 # The Soul: A Decomposition
 
-:::info Scope of the comparison
-This is a comparative interpretation [I], with hypotheses attached to the physical/phenomenal map. “Confirmed/refuted” below must be read at the declared model scope; the revised kernel does not establish universal soul, survival or clinical verdicts. Numerical gates, observer sections and state-transfer theorems have distinct types.
-:::
+A song can outlive the singer. Someone else may learn the tune, a recording may preserve the voice, and a listener may remember what it was like to hear it. Each of these continuities can be investigated. To ask whether the singer still experiences anything is to ask a further question.
 
 > *"If the eye were an animal, sight would be its soul."*
 > — Aristotle, *De Anima* II.1, 412b18
 
-:::info Bridge from the previous chapter
-[Panpsychism](/docs/consciousness/comparative/panpsychism-analysis) ended with UHM's own position — **pan-interiority**: every configuration has an inner side, but consciousness is a thresholded regime, not a universal property. This chapter turns to a longstanding name used for several aspects of living and personhood — the **soul** — and asks the question at full rigour. Which proposed functions admit a precise model? What would connect that model to a historical claim? Which questions require different kinds of evidence? Pan-interiority and the phenomenal reading of the numerical gates remain interpretations [I/H].
-:::
+The [discussion of panpsychism](/docs/consciousness/comparative/panpsychism-analysis) introduces pan-interiority **[I]**, the proposal that every admitted configuration has an inner aspect. The operational hierarchy asks which capabilities a particular system can demonstrate. The two claims carry different burdens of evidence. Neither the attribution of an inner aspect nor a passing score tells us whose history continues after a change of carrier.
 
-## Chapter roadmap
-
-1. **A question that must be dismantled** — the five jobs of one word; the rules of the method
-2. **The instrument panel** — the selected definitions and conditional results
-3. **The decomposition** — six components of "soul", each with its formal object and its fate
-4. **The register of assessments** — distinctions, supported results and open bridges
-5. **The traditions under the panel** — Egypt, Greece, Aristotle, the Stoa, Buddhism, Vedānta, Kabbalah, Christianity, Sufism, Daoism, Gnosis, Jung
-6. **Structural convergences** — the layer architecture; body–soul–spirit, typed
-7. **The direct questions** — when a soul begins; pre-existence; māyā; whether new mathematics is needed
-8. **Where the theory is silent** — the honest boundary of jurisdiction
+The comparison below asks what each use of “soul” is meant to explain. Historical examples concern selected texts and schools. The proposed mathematical analogues are interpretations **[I]**. A prediction about a physical carrier or a felt quality requires a further test **[H]**.
 
 :::note On notation
 In this document:
@@ -36,7 +23,7 @@ In this document:
 - $R=1/(7P)$ — the canonical purity diagnostic; the selected $R\ge1/3$ criterion is equivalent to $P\le3/7$ **[T]** (under **[D]**), not a universal metacognition threshold.
 - $\Phi=P/Q-1$, $Q=\sum_i\gamma_{ii}^2$ — integration in a specified frame; $\Phi\ge1$ is a declared gate **[D]**.
 - $D_{\text{diff}} = \exp(S_{vN}(\rho_E))$ — differentiation measure on an extended experiential register $\mathcal{H}_E$ (native 7D proxy $D^{7D} = 1 + 6\,\mathrm{Coh}_E(\Gamma)$); threshold $D_{\min} = 2$ **[D]** (T-151, an independent L2 threshold)
-- $C = \Phi \times R$ — [consciousness measure](/docs/consciousness/foundations/self-observation#мера-сознательности-c) **[D]** (T-140)
+- $C=\Phi R$ — [integration–reflection score](/docs/consciousness/foundations/self-observation#мера-сознательности-c) **[D]** (T-140)
 - $\varphi$ — [self-modelling operator](/docs/consciousness/foundations/self-observation#теорема-о-неподвижной-точке); $\Gamma^* = \varphi(\Gamma^*)$ — its fixed point
 - $\mathcal{L}_\Omega = \mathcal{L}_0 + \mathcal{R}$ — [evolution equation](/docs/core/dynamics/evolution); $\mathcal{R}$ — the regenerative term
 - $K(\tau)$ — [memory kernel](/docs/consciousness/states/attention-memory#память); $\mathrm{Gap}(i,j)$ — [opacity of a channel](/docs/core/dynamics/gap-operator)
@@ -45,31 +32,20 @@ In this document:
 - Statuses: **[T]** theorem · **[C]** conditional theorem · **[H]** hypothesis · **[P]** postulate · **[Pr]** research programme · **[D]** definition · **[I]** interpretation · **[✗]** retracted — see [Status Registry](/docs/reference/status-registry)
 :::
 
-:::warning Document status
-This chapter proposes comparisons [I], not proofs of religious doctrines. Definitions of model quantities, conditional mathematical results and empirical hypotheses [H] must remain distinct. A historical summary names selected texts or schools; it does not establish a uniform doctrine across every period. Unverified historical generalizations are not premises of the mathematics.
-:::
 
----
+## 1. Which question does the word “soul” answer? {#вопрос-который-надо-разобрать}
 
-## 1. A question that must be dismantled {#вопрос-который-надо-разобрать}
+### 1.1 Five functions and one relation {#пять-работ-одного-слова}
 
-### 1.1 The five jobs of one word {#пять-работ-одного-слова}
+Consider five questions about a living being.
 
-Ask a Vedāntin, a Rabbi, an Egyptian priest, a Platonist, and a Stoic what the soul *is*, and you will receive five different job descriptions:
+1. **F1. Who feels?** What would count as evidence of experience?
+2. **F2. Who persists?** What makes someone the same person after sleep or profound change?
+3. **F3. What is inherited?** Which earlier conditions influence the beginning of a new life?
+4. **F4. What sustains form?** How does a living organisation develop and maintain itself?
+5. **F5. What remains recorded?** Which traces can be recovered, by whom and for how long?
 
-1. **F1 — the experiencer.** The soul is *that which feels*: remove it and the body becomes a machine in the dark.
-2. **F2 — the bearer of identity.** The soul is *that which makes me the same person* across sleep, decades, and change.
-3. **F3 — the subtle baggage.** The soul is *that which carries the past into new life*: karma, saṃskāras, inherited temperament — the answer to "why was I born this and not other?"
-4. **F4 — the field of forms.** The soul is *that which shapes the living body*: the entelechy, the vegetative soul, the formative principle.
-5. **F5 — the eternal record.** The soul is *that which is not erased*: what survives when the body is dust.
-
-And behind all five, a sixth intuition that is not a function but a relation:
-
-6. **F6 — the spark.** The soul is *the point where the individual touches the absolute*: ātman, the scintilla animae, the image of God.
-
-In everyday language and in most philosophy, one word does all six jobs. In software terms: "soul" is a **God object** — a single class that accumulated every responsibility the system could not otherwise place: rendering, persistence, networking, authentication. The question "does the God object exist?" has no useful answer. The useful act is **refactoring**: split the responsibilities into interfaces, find which component actually implements each, and discover — this is the crucial point — that the components have **different lifecycles**. Some die with the process. Some are serialized. Some were never instance members at all, but static properties of the class.
-
-That refactoring is what this chapter performs. The result, stated in advance:
+A sixth question, **F6**, concerns a relation to the absolute. The image of a spark is one way of expressing it. Whether a tradition understands this relation as identity, dependence, participation or something else matters to the comparison.
 
 | Function | Formal analogue | Scope of continuation |
 |---|---|---|
@@ -82,9 +58,7 @@ That refactoring is what this chapter performs. The result, stated in advance:
 
 ### 1.2 Why the intended meaning matters {#почему-да-и-нет-оба-неверны}
 
-A six-part question makes the proposed meanings and evidence explicit. The revised formalism supplies conditional state/capability results; it does not by itself refute personal transmigration or prove that a complete personal record survives. Those questions require a physical channel and identity/phenomenal bridge (§3.3–§3.5).
-
-This is not evasion. It is the same move mathematics made with the question "do infinitesimals exist?" — unanswerable as posed, resolved by decomposition into limits, differentials, and nonstandard extensions, each with its own precise existence claim.
+A recording can satisfy a recovery criterion for F5 even after the original performance has ended. If another singer learns the tune, the pattern also persists through a new performance in the sense of F4. To infer F2 one would have to explain why transmission of that pattern preserves personal identity. To infer F1 one would also need evidence about the proposed subject of experience.
 
 ### 1.3 Rules of the method {#правила-метода}
 
@@ -94,9 +68,9 @@ This is not evasion. It is the same move mathematics made with the question "do 
 - **M4. Keep conditional premises visible.** Fixed points, decay, cloning and recovery retain their own assumptions. A philosophical conclusion cannot acquire stronger status by citing them together.
 - **M5. Identify sources and uncertainty.** Attribute claims to texts or schools. Where a historical interpretation remains disputed or has not been checked against a specified passage, label it as a provisional summary rather than the tradition's definitive position.
 
-## 2. The instrument panel {#приборная-панель}
+## 2. States, capacities and continuity {#приборная-панель}
 
-Before weighing any tradition, we lay out every instrument the formalism provides. A reader who knows the corpus may skim; the section exists so that §3–§7 need no external references.
+A state describes one preparation. Persistence concerns the dynamics, and recovery additionally depends on who can read the resulting state.
 
 ### 2.1 The holon and the seven dimensions {#голоном-и-семь-измерений}
 
@@ -124,11 +98,11 @@ For a specified model map $M$, $R_M=1-\|\Gamma-M\Gamma\|_F^2/P$ differs from can
 
 | Level | Declared mathematical/operational content | Phenomenal reading |
 |---|---|---|
-| L0 | Interior aspect assigned to an admitted state [D] | Pan-interiority [I] |
-| L1 | Specified nontrivial experiential sector/model [D/H] | Content geometry [I/H] |
-| L2 | Full $\mathrm{Cap}_2$ certificate in a fixed readout | Experience bridge [I/H] |
-| L3 | L2 plus an independent held-out metamodel prediction test [D/Pr] | Metacognition [H] |
-| L4 | Explicit stronger higher-order certificate; no universal biological ceiling | Unitary-consciousness interpretation [I/H] |
+| L0 | An admitted state [D] | An inner aspect attributed by pan-interiority [I] |
+| L1 | Positive E weight in proxy mode or extension state of rank above one [D] | Proposed content geometry [I/H] |
+| L2 | L1 and all four $\mathrm{Cap}_2$ conditions | Experience bridge [I/H] |
+| L3 | L2 and a nonconstant metamodel prediction checked against independent targets [D/Pr] | Metacognition [H] |
+| L4 | Compatible nontrivial certificates at every higher order | Interpretation as unity of experience [I/H] |
 
 The same phase Gap profile can accompany different purity/integration gates; zero phase Gap is not complete self-knowledge. A chosen Fano SAD score has a maximum index of three **by its definition**, not a theorem limiting cognitive recursion. No diagnoses or infant developmental dates follow from these static scalars.
 
@@ -144,7 +118,7 @@ The chosen dissipative term $\mathcal D_\Omega$ and self-model map $\varphi$ req
 
 The displayed regeneration term is an intramodel update, not an inter-holon state-transfer channel by definition. Its gating does not prove universal irreversibility, absence of other physical couplings, or a metaphysical prohibition on transfer; these require the actual full dynamics.
 
-Revised [No-Zombie](/docs/applied/coherence-cybernetics/theorems#теорема-81-условная-необходимость-интериорности-no-zombie) retains only model-specific conditional balance results. The universal E-coherence floor and inference from viability to an experiencer are withdrawn; independent input or bootstrap invalidates the closed-loss premise. A phenomenal bridge remains [I/H].
+The [conditional purity balance](/docs/applied/coherence-cybernetics/theorems#теорема-81-условная-необходимость-интериорности-no-zombie) can require regeneration when a specified loss must be offset and no other source contributes. Independent inputs or a baseline rate change that inference. A bound on E weight would still leave its phenomenal meaning open [I/H].
 
 ### 2.4 Death, irreversibility, and the state I/7 {#смерть-и-необратимость}
 
@@ -156,17 +130,17 @@ $$
 P(t)=\frac17+\left(P(0)-\frac17\right)e^{-2\lambda t}.
 $$
 
-It is the **excess purity**, not purity itself, that decays exponentially. Its equilibrium has $\Phi=0$ and chosen $C=0$, but zero coherences have undefined phase Gap; they are not twenty-one phase-opaque channels.
+For $P(0)>2/7$ the strict purity cut fails for the first time at $t_*=\log(7P(0)-1)/(2\lambda)$. Yet for any two initial states their difference at time $t$ is $e^{-\lambda t}$ times their initial difference. At every finite time distinct inputs remain distinct as exact matrices. An instrument of finite precision may cease to separate them much earlier. The time of threshold crossing, the time of loss of experimental resolution and equality of states are therefore three different criteria. At the limit $I/7$, the integration score and $C$ vanish and the phases are undefined.
 
 A clinical sequence of loss/recovery of metacognition, integration or memory is **[H/Pr]** and requires independent temporal evidence. Static purity cuts do not force that order or imply disappearance of a mathematical fixed point. Phenomenal extinction and personal identity are separate bridge/convention claims.
 
 ### 2.5 Identity, fixed points and transfer {#тождество-и-запреты}
 
-A fixed point of a declared self-model map exists/varies continuously only under its actual hypotheses. A strict contraction on a complete metric state space has a unique fixed point; parameter continuity bounds require a uniform contraction constant and parameter regularity. A purity cut alone neither destroys fixed points nor forces distinct identity after a gap. Defining identity by continuity of a maintained trajectory is a convention **[D/I]**, not a quantum no-go theorem.
+A contraction with a uniform factor $q<1$ on a nonempty complete metric space has a unique fixed point. If two such maps differ pointwise by at most $\epsilon$, the distance $d$ between their fixed points satisfies $d\le qd+\epsilon$, hence $d\le\epsilon/(1-q)$. This is a stability guarantee for the selected model. Whether a maintained trajectory defines personal identity is an additional convention **[D/I]**.
 
 **Exact no-cloning [T at scope].** No one channel can clone an arbitrary unknown nonorthogonal pure-state family. In an isometric dilation, input overlap $z$ would equal $z^2$ times an environment overlap of modulus at most one, requiring $|z|\le|z|^2$, impossible for $0<|z|<1$. Exact broadcasting of a declared family of density states is possible only for a commuting family. These results concern a *single state-independent process for a family*, not the presence of off-diagonal entries in one known state. See the primary [no-broadcasting theorem](https://arxiv.org/abs/quant-ph/9511010).
 
-A known state can be independently prepared as many times as a physical preparation process permits. SWAP gives $\rho\otimes\sigma\mapsto\sigma\otimes\rho$ and transfers the arbitrary input intact to another register; it does not erase that input. Standard teleportation consumes source-register entanglement/measurement resources while transferring the state, rather than proving destruction of an experiencing subject. Whether transfer, reconstruction or two identical preparations preserve a person requires a separately specified identity bridge **[I/H]**. See [corrected death/continuity scope](/docs/consciousness/ethics-meaning/death-continuity#no-cloning).
+One may prepare a known state repeatedly given the resources. A SWAP operation sends $\rho\otimes\sigma$ to $\sigma\otimes\rho$, leaving the input in the recipient register and the previous recipient state in the source. Teleportation requires shared entanglement, a measurement, classical communication and a correction. None of these protocols answers whether the recipient is the original person **[I/H]**. [State transfer and continuity](/docs/consciousness/ethics-meaning/death-continuity#no-cloning)
 
 ### 2.6 Memory, loss and retrieval {#память-и-ядра}
 
@@ -185,11 +159,11 @@ A single marginal generally does not determine the joint state. This limited obs
 The cosmological realisation is a model proposal **[P/H]**; none of the following choices alone proves an inevitable universe or subject.
 
 1. **Initial state.** The equal-amplitude pure anchor $|\psi_\odot\rangle\langle\psi_\odot|$ and the mixed matrix $I/7$ are different states. Symmetry does not identify them or prove absence of individuating physical information without a declared encoding.
-2. **Stability.** A frozen unital generator fixes $I/7$; it need not be unstable. A pure anchor under a specified nonunital/input dynamics has different stability. Cosmogenesis requires the actual generator, Jacobian modes, constraints and control parameters. The former universal instability/inevitable individuation deduction is withdrawn; see [revised Origin](/docs/physics/cosmology-phys/origin#доказательство-нестабильности).
+2. **Stability.** A unital semigroup fixes $I/7$. The depolarising example in §2.4 attracts every initial state to that point. Instability of a proposed cosmological state therefore needs a separate [analysis of its generator and perturbations](/docs/physics/cosmology-phys/origin#доказательство-нестабильности).
 3. **Relational clock.** A Page–Wootters clock/system construction requires a chosen factorisation, constraint and conditioning rule. A seven-dimensional matrix alone does not impose a vanishing cosmological constraint or encode every entire trajectory.
 4. **Observers.** Modelling an observer by an internal section is a declared categorical construction/readout **[D/I]**. It does not prove the physical or phenomenal identity of that section with a subject.
 5. **Sector and frame.** Exact recovery holds on a declared isometric code; arbitrary substrate compression is not faithful. Canonical $P,R$ are unitary invariants, but $\Phi$ depends on the native frame and the experiential variable on its chosen sector. A compatible relabelling preserves the corresponding data; arbitrary $G_2$ quotienting does not preserve the full gate.
-6. **Higher-order depth.** The optional Fano SAD index has a definitional maximum of three, whereas operational recursion requires independent predictive certificates. The universal ceiling and the purported $P_{\rm crit}^{(4)}=54/35$ cognitive deduction are withdrawn; [Depth Tower](/docs/consciousness/hierarchy/depth-tower#критическая-чистота-sad) imposes no universal cosmic depth.
+6. **Higher orders.** The [chosen SAD score](/docs/consciousness/hierarchy/depth-tower#критическая-чистота-sad) cannot reach order four because its inequality would require $P>54/35$. Independent prediction tasks do not obey that score definition by necessity.
 7. **Transparency and bridge.** Hamming bounds require an actual coding model; they force no three opaque phase channels. Phase Gap cannot identify the full capability certificate. Lawvere applies to an evaluator meeting its hypotheses and supplies no universal T-214 [✗] prohibition of an internal phenomenal bridge. That bridge remains **[I]**/**[H]**, to be specified and supported independently.
 
 ## 3. The decomposition {#декомпозиция}
@@ -217,17 +191,15 @@ graph TD
     F6 --> D6["interpretive analogy"]
 ```
 
-### 3.1 F1 — the experiencer: a regime, not a resident {#ф1-субъектность}
+### 3.1 F1 — who experiences the event? {#ф1-субъектность}
 
-A candidate operational regime is the calibrated $\mathrm{Cap}_2$ certificate (§2.2). Its identification with the experiencer is **[I]**/**[H]**, not a mathematical identity theorem. The former universal No-Zombie proof is withdrawn: a dynamics can receive independent purity input or bootstrap, and a numerical E-coherence variable does not automatically denote experience.
+Take a preparation that passes $\mathrm{Cap}_2$. A report about an event also requires a record of that event and a way to read it. A channel can replace every input by the same passing preparation, in which case the preparation carries no information about which event occurred. This puts a limit on the use of a gate as evidence of access. Whether there was an experience before replacement is a separate question **[I/H]**.
 
-A specified realisation needs a carrier, physical readout and differentiation model. Conditional loss of that regime under a declared mixing/no-repair dynamics is not universal phenomenal extinction. These requirements make the proposed comparison with “soul as a mode of living” explicit **[I]**; they neither prove nor refute every separable-soul doctrine.
+### 3.2 F2 — whose history continues? {#ф2-тождество}
 
-### 3.2 F2 — the bearer of identity: a thread, not a token {#ф2-тождество}
+In the [memory exchange experiment](/docs/core/foundations/continuation-goal#experiment) two histories can end with a ready pair at the same level. In one, the original pair continues. In the other, it has stopped and a receiver continues. Keeping the identities of the participants and the time of contact distinguishes the cases. A record of the final level alone discards exactly the information the question needs.
 
-The proposed formal analogue is continuity of a specified maintained state/model trajectory **[D]**/**[I]**. Its existence and stability require the conditions in §2.5; no scalar threshold proves a break of personal identity.
-
-SWAP, teleportation, preparation of a known state and approximate classical reconstruction are different operations. No-cloning forbids an exact uniform copier for the relevant unknown family, not all reconstruction or transfer. Whether a successor, transferred register or duplicate is “the same person” is a declared identity criterion **[I]**/**[H]**, not a consequence of cloning impossibility. The former universal verdict that all these procedures destroy a subject is withdrawn.
+For persons the difficulty goes further. Even perfect transfer of a state leaves a choice of criterion. Do we require a continuous physical process, preservation of selected memories or continuity of a first-person perspective? The first two can motivate different tests. Neither gives the third without a further account of experience **[I/H]**.
 
 ### 3.3 F3 — inherited conditions {#ф3-багаж}
 
@@ -255,11 +227,13 @@ Transmission of selected conditions is distinct from continuation of a person. T
 
 ### 3.5 F5 — the eternal record: retention and recovery {#ф5-вечность}
 
-**What the traditions meant.** "Nothing is lost": the Book of Life, durable cosmic memory, Spinoza's eternity of the mind.
+A record may be stored entirely in a relation. Prepare either of the orthogonal joint states
+$$
+|\psi_\pm\rangle=(|00\rangle\pm|11\rangle)/\sqrt2.
+$$
+Each register separately has state $I_2/2$ in both cases. A joint measurement in a basis containing these vectors reads the sign without error. Neither separate marginal carries it. Global unitary evolution preserves distinguishability when the entire output and a suitable measurement are available. Loss of one register can make recovery impossible.
 
-:::note Information retention and recovery: distinct scopes [T]/[C]/[I]
-Trace preservation means normalisation, not conservation of every coherence or a readable environmental archive. A specified global unitary dilation retains joint distinguishability, but reduced system/environment states separately can lose it. Recovery from an actual channel requires an injective/reversible restriction, a correctable code or additional accessible data; a generic erasure channel has no full inverse. Neither this nor no-cloning forbids all records, known preparations or code recovery. A Page–Wootters static-state construction is conditional and does not prove an eternal archive of every life. Any identification of physical information retention with an accessible universal archive remains an unproved hypothesis **[H]** / interpretation **[I]**, not a consequence of trace preservation.
-:::
+Trace preservation alone says even less. A channel that replaces every input by a fixed state preserves trace and erases all input distinctions from its output. Claims about a lasting archive need a specified encoding, retention process and accessible decoder. A static Page–Wootters construction alone supplies no such archive **[H/I]**.
 **Spinoza: a philosophical comparison.** *Ethics* V.23 distinguishes eternity from bodily duration. Comparing this with a static mathematical representation may clarify that a timeless proposition is different from an ongoing process. It does not translate Spinoza’s argument into Page–Wootters, establish an eternal record, or decide the contested meaning of the mind’s eternity. The proposed correspondence is [I], not a mathematical endorsement of his doctrine.
 
 ### 3.6 F6 — the spark as an interpretive question {#ф6-искра}
@@ -489,11 +463,11 @@ The existing mathematics supplies several candidate models, not a complete inven
 
 ## 8. Where the theory is silent {#границы-юрисдикции}
 
-Three boundaries, stated without decoration, so that this chapter closes no gap by rhetoric (the discipline of the [epistemic vertical](/docs/reference/epistemic-vertical)):
+The [distinction between types of evidence](/docs/reference/epistemic-vertical) matters especially for three claims.
 
-1. **Process, legacy and personal continuation.** The [revised continuity chapter](/docs/consciousness/ethics-meaning/death-continuity#после-смерти) separates these three claims. A process can end while some records and effects remain. Survival or non-survival of the same experiencing subject additionally requires an identity and phenomenal bridge; no universal conclusion follows from trace preservation or no-cloning.
-2. **The phenomenal bridge.** The state/report/experience relation requires its own declared map and evidence [I]/[H]. T-214's [✗] universal internal-map prohibition is withdrawn: Lawvere's evaluator hypotheses do not apply to every predicate. Unresolved identity does not make every operational criterion a theorem or every historical verdict immune to new evidence.
-3. **The Universe's own stage.** Whether the whole is itself inside a viability window (hole H1.2, [floor register](/docs/core/foundations/universe-as-holonom#регистр-дыр-этажа)) is neither derived nor measured. Cosmic-soul questions inherit this openness.
+1. [A continuing process, a legacy and a continuing person](/docs/consciousness/ethics-meaning/death-continuity#после-смерти) require different evidence. A record can outlast the process that created it.
+2. The relation between a state, a report and an experience requires a specified interpretation and a way of testing it [I/H]. Lawvere's hypotheses concern a special evaluator. The universal ban on internal maps [✗, T-214] does not follow.
+3. Whether [the whole universe](/docs/core/foundations/universe-as-holonom#регистр-дыр-этажа) satisfies a proposed viability condition remains open. Even a positive answer would leave the attribution of a single perspective to the whole to be justified.
 
 The decomposition makes six different questions explicit. Some have conditional mathematical answers; others remain historical, empirical, normative or metaphysical questions. This separation supports concrete tests without presenting the remaining questions as already settled.
 
@@ -520,10 +494,7 @@ The decomposition makes six different questions explicit. Some have conditional 
 6. Historical traditions disagree on important points. Their differences guide inquiry rather than being erased by a shared matrix vocabulary.
 7. The resulting programme is constructive: specify a capacity, realization, channel, resource budget and observable outcome, then test the proposed bridge.
 
-:::tip Closing the comparative section
-This chapter connects [theories of consciousness](/docs/consciousness/comparative/consciousness-theories), [panpsychism](/docs/consciousness/comparative/panpsychism-analysis) and historical accounts of the soul. The revised [death and continuity](/docs/consciousness/ethics-meaning/death-continuity) chapter supplies conditional mathematical results and explicit identity distinctions. The [spiritual synthesis](/docs/consciousness/ethics-meaning/spiritual-synthesis) develops the comparison without treating selected structural analogies as a complete explanation or refutation of the traditions.
-
-:::
+[Theories of consciousness](/docs/consciousness/comparative/consciousness-theories) compare candidate explanations of experience. [Spiritual synthesis](/docs/consciousness/ethics-meaning/spiritual-synthesis) asks which commitments can be shared when the explanations differ.
 
 ---
 

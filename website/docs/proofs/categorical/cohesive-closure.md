@@ -1,14 +1,12 @@
 ---
 sidebar_position: 4
-title: "Cohesive Closure Theorem"
+title: "Cohesion and the Bures metric"
 description: "Scope of cohesive modalities, SLD/Bures metric selection, and explicit physical/phenomenal bridge assumptions"
 ---
 
 # Cohesive constructions and metric-selection scope
 
-:::warning Structural assumptions
-Cohesion, differential cohesion, metric selection and phenomenal identification are separate inputs. Universal axiomatic equivalence T-190 is withdrawn [✗]. Neither terminal object nor classifier selects a seven-dimensional quantum register or unique dynamics.
-:::
+Which features of a quantum model can be read from the topology of its states? Fixed rank gives a geometric invariant, while distinguishability requires a family of probes or a metric selector.
 
 ## 1. T-185: modalities in a supplied environment
 
@@ -20,9 +18,9 @@ $$
 2Nk-k^2-1.
 $$
 
-The support map has base $\mathrm{Gr}_k(\mathbb C^N)$ and contractible fiber of normalized positive definite k-matrices. With the standard local trivialization its homotopy type is that Grassmannian. These facts do not select experiential depth or physical spatial dimension.
+The support projection $P_\rho$ varies continuously on the rank-$k$ stratum because the nonzero spectrum is locally separated from zero. The homotopy $(1-s)\rho+sP_\rho/k$ preserves the support and fixes every normalized projector. It retracts the stratum onto $\mathrm{Gr}_k(\mathbb C^N)$. The base contributes $2k(N-k)$ real dimensions and the positive trace-one fiber contributes $k^2-1$.
 
-Vanishing characteristic classes over the contractible density domain do not mean every connection is flat. Curvature needs a connection and differential geometry. Universal Gap/curvature identification T-73 is withdrawn [✗]. Differentially cohesive diagrams for stable coefficients cannot be applied to nonabelian BG2 without further construction.
+On a contractible coordinate patch a connection on the trivial complex line bundle can have form $A=i x\,dy$. Its curvature $dA=i\,dx\wedge dy$ is nonzero even though its cohomology class vanishes. Relating curvature to Gap needs a specified connection and an observable.
 
 ## 2. T-186/T-188: phenomenal and time bridges
 
@@ -58,11 +56,11 @@ This is exact under the selected normalization. **Postulating** the right side a
 
 Cramér–Rao bounds need a statistical model and local-unbiasedness hypotheses. Joint multiparameter quantum attainability does not follow from the SLD identity: different parameters’ optimal measurements may be incompatible.
 
-## 5. The surviving operational lemma
+## 5. Pulling back a measurement
 
 Suppose distinguishability is defined as a supremum over all POVMs of a classical distinguishability decreasing under admissible processing. For linear CPTP $\Lambda$ and POVM $\{E_i\}$, $\Lambda^*(E_i)$ is a POVM: the adjoint channel is positive and unital. Output statistics equal input statistics of that POVM. Therefore the output supremum is no larger than the input supremum [T].
 
-This proves monotonicity of the **specified** operational distinguishability. It reconstructs neither site, dimension, clocks, dynamics, modalities nor experience from four semantic principles. Universal T-190 is withdrawn [✗].
+For a restricted menu the proof requires each pulled-back measurement to be available. Measuring only the computational basis gives identical statistics on $|+\rangle,|-\rangle$. A Hadamard gate before the same detector distinguishes them perfectly. The missing input measurement is the conjugate basis.
 
 See [categorical formalization](./categorical-formalism), [mathematical kernel](/docs/reference/mathematical-kernel) and [reconstruction](/docs/applied/coherence-cybernetics/reconstruction-identifiability).
 

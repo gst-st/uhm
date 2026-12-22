@@ -36,6 +36,8 @@ The following comparisons start with observables of the source. To claim a physi
 | [What is transported?](../core/foundations/from-action-to-physics#matter) | A conserved additive reading constrains the total before and after local replacements. | An unbalanced registered event calls for a boundary flux check. Conservation alone leaves masses, charges and particle species undetermined. |
 | [What does a field calculation test?](../physics/overview) | With representations, action, scale and state supplied one can compare spectra and responses. | Fix those inputs without using the target. A failed spectral test rules out that assignment within its errors. A successful fit leaves rival assignments open. |
 
+**A common source of ambiguity.** Suppose one observable fixes only a product $gL$. Replacing $(g,L)$ by $(ag,L/a)$ for $a>0$ preserves every repetition of that measurement. A second observable proportional to $g^2L$ with independently known proportionality separates the alternatives when $gL\ne0$. A measurement of $(gL)^2$ adds no such information. Apply this check before counting two successful fits as independent predictions.
+
 ## How the assumptions depend on each other {#stratified-ontology}
 
 **Operational source.** Actions, records, admissible preparations and wiring determine what can be distinguished. The [command counterexample](../core/foundations/common-history#outcome) prevents identifying a mathematical operation with an available physical intervention.

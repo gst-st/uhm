@@ -40,6 +40,8 @@ For a binary check, flip the signs on all $2^{21}$ subsets of edges in the first
 
 A tree on seven vertices with six observed pairs predicts the remaining fifteen under this law, yet it cannot test the law. A triangle with one negative edge already refutes it. Hold out a cycle-closing edge, record the prediction before revealing its sign, then test on new connected and disconnected pairs separately. Other composition laws can predict data that defeat sign factorization.
 
+**How many wrong readings can a prediction tolerate? [T]** Allow at most $e$ erroneous observed signs and require the missing pair $ij$ to be predicted on every admissible record. This is possible exactly when every cut separating $i$ from $j$ contains more than $2e$ observed edges. Two node assignments disagree on precisely the edges crossing the set of nodes whose signs changed. If they predict opposite signs for $ij$, this cut separates the endpoints. Above the bound no record lies within $e$ errors of both. Conversely flip one side of a smaller cut and divide the differing edges as evenly as possible between the two assignments to obtain a shared record. A tree therefore loses its guarantee with even one possible error.
+
 ### What a wrong command costs {#уверенная-ошибка-хуже-молчания}
 
 A controller can need less than a unique prediction. For each compatible state list the commands that keep every allowed outcome inside the target. The [intersection of those lists](./introduction#feedback) determines whether immediate control is possible. If it is empty, include the cost and transition caused by an extra probe or by waiting. Silence is safe only if the transition law makes it so.

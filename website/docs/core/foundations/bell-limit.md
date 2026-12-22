@@ -65,6 +65,8 @@ $$
 
 [T] For this sign convention $S=3$ forces $g/D\ge 1/2$. A positive gap alone does not imply a violation. The input-dependent weights eliminate a variable in the proof. A [finite test](../../reference/falsifiability#bell) can use fixed weights before collecting data.
 
+A quick check of the normalization uses the four correlations $(1,1,1,-1)$. For unit vectors on one common real inner-product space the first three entries force all four vectors to coincide. The fourth entry then has to be $1$. The experimental burden is to justify the **common** response form across settings. Four separate pairwise fits pass this check one pair at a time.
+
 ## Three physically different requirements {#controls}
 
 | What the experiment requires | Consequence |

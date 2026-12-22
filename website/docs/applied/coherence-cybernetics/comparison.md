@@ -70,14 +70,9 @@ Full analysis of 42 theories of consciousness (including the 8 below) with histo
 
 ### 2.1 IIT (Tononi) {#iit}
 
-**Bridge `[I]`:** $\Phi_{\text{CC}} = P/d - 1$ (`[D]`) is a basis-dependent spectral ratio that plays an integration role qualitatively analogous to $\Phi_{\text{IIT}}$ in high-coherence regimes, though the two quantities are mathematically distinct (not an identity). PCI in the laboratory is not a proxy for $P$: $P$ is read from the reconstruction $\widehat\Gamma$ ([Measurement Methodology](./measurement#измерение-чистоты)), and PCI supplies an independent verdict compared with $\mathrm{Cons}(\widehat\Gamma)$ by Cohen's $\kappa$ ([P8.4](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position)).
+In the CC frame $d=\sum_i\Gamma_{ii}^2$ and $\Phi_{\rm CC}=P/d-1$ [D]. A pure basis state has $P=d=1$ and $\Phi_{\rm CC}=0$. Conjugating it by a discrete Fourier matrix gives the same spectrum and $d=1/7$, hence $\Phi_{\rm CC}=6$. Both fail $R\ge1/3$. A comparison with $\Phi_{\rm IIT}$ therefore needs an explicit bridge from the causal model to a specified frame. A spectral match cannot supply one.
 
-| Aspect | IIT | CC |
-|---|---|---|
-| **Measure** | $\Phi_{\text{IIT}}$ (NP-hard) | $\Phi_{\text{CC}}$ ($O(N^2)$) `[D]` |
-| **Threshold** | $\Phi > 0$ | $P > 2/7 \land R \geq 1/3 \land \Phi \geq 1 \land D_{\text{diff}} \geq 2$ `[D]` |
-| **Dynamics** | None | Open + nonlinear ($\mathcal{L}_\Omega + \mathcal{R}$) |
-| **IIT advantage** | Experimental base (PCI) | — |
+Estimate $P$ from [reconstructed data](./measurement#измерение-чистоты) and compute PCI separately. [P8.4](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position) compares binary verdicts by Cohen's $\kappa$. A monotone transformation of either score together with its decision threshold leaves that table unchanged. Even perfect concordance would leave the numerical conversion between scores undetermined.
 
 ---
 
@@ -142,7 +137,7 @@ HOT (1986) is a conceptual precursor to reflection $R$ and recursive self-observ
 
 ### 2.7 RPT (Lamme) {#rpt}
 
-RPT (Lamme, 2003) identifies consciousness with recurrent processing. In CC recurrence corresponds interpretively (`[I]`) to off-diagonal coherences $\gamma_{ij}$ entering $P$ and $\Phi$, with the explicit structural-majority cut $P > 2/7$ (`T-5` `[D]`). RPT surpasses CC in temporal predictions (feedforward ~100 ms, recurrence ~200+ ms) and neural concreteness (V1→V4→IT→PFC→V1).
+A recurrence hypothesis concerns dependence on prior activity. Consider a balanced binary stream $B_t$. In one model $B_{t+1}=B_t$ and in another each value is drawn independently. Both have the same one-time matrix $\operatorname{diag}(1/2,1/2,0,\ldots,0)$. Yet their probabilities of a repeat are 1 and $1/2$. A lagged statistic separates these models despite identical off-diagonals. Testing a causal feedback loop additionally requires perturbing the proposed return path.
 
 :::info Detailed Comparison
 [Theories of Consciousness — RPT](/docs/consciousness/comparative/consciousness-theories#rpt).
@@ -174,9 +169,7 @@ AST (2013) proposes that consciousness is a model of one's own attention. This r
 
 ## 4. Honest Assessment of CC's Limitations {#ограничения}
 
-No theory is perfect. Here is what CC currently **cannot** do:
-
-1. **Empirical verification.** The main weakness is the absence of experimental confirmation. CC formulates testable hypotheses, but none of them have yet been confirmed in the laboratory. IIT, FEP, GWT, and RPT are significantly ahead of CC in experimental data.
+1. **Empirical scope.** Each bridge requires measurements on a named population, a comparison protocol and uncertainty bounds. The examples above do not establish a ranking of frameworks.
 
 2. **Calibration and uncertainty remain conditional.** The monitoring bands have a **`[D]`** structure and **`[C]`** calibrated thresholds depending on the declared system ([T-106](./diagnostics#вывод-порогов)). A fixed channel embedding and observation contract admit consistent moment reconstruction; bounded i.i.d. observations admit the explicit finite-sample bounds in [section 6.4](./measurement#оценка-gamma). Same-sample centering changes the target and dependence; energy-based effective sample size does not automatically transfer those bounds. The normalized pair ratio is not generally unbiased. Embedding semantics, temporal dependence, statistical coverage and cross-substrate transfer require separate validation. The [reference module](pathname:///code/gamma_tomography.py) makes these contracts explicit.
 
@@ -190,9 +183,6 @@ No theory is perfect. Here is what CC currently **cannot** do:
 
 These limitations are not hidden flaws, but **open problems** defining the research program (see [Research Programs](./research-programs)).
 
-:::note Honesty as a Principle
-This section is written with deliberate honesty. CC is a young framework, and it would be misleading to overstate proved theorems or hide empirical gaps. Every competing theory faces serious trade-offs: IIT struggles with computability, FEP with empirical specificity of generative models, GWT and autopoiesis with mathematical formalization, Orch-OR with biological decoherence. A complete, experimentally validated theory of consciousness does not yet exist; CC trades neural concreteness and existing laboratory validation for finite-dimensional tractability ($N=7$) and explicit separation between formal theorems `[T]`, definitions `[D]`, hypotheses `[H]`, and interpretations `[I]`.
-:::
 
 ---
 
@@ -209,7 +199,7 @@ CC proposes a **common modeling vocabulary `[I]`** in which ideas from other fra
 | GWT | Global integration ($\Phi \geq 1$) |
 | Autopoiesis | $\varphi(\Gamma^*) = \Gamma^*$ (fixed-point self-maintenance) |
 | HOT | $R$ and higher-order predictive certificates |
-| RPT | Formation of off-diagonal $\gamma_{ij}$ (coherences) |
+| RPT | Lagged dependence under perturbation of a proposed recurrent path |
 | AST | $\varphi(\Gamma)$ (self-model) |
 
 Whether CC succeeds as a unifying language depends on constructing explicit formal bridges (such as generative models for FEP and calibrated observation laws for neural data) and subjecting its hypotheses to experimental tests (`[Pr]`).
@@ -218,8 +208,7 @@ Whether CC succeeds as a unifying language depends on constructing explicit form
 
 1. We compared CC with **8 alternative theories** — from IIT to AST.
 2. CC **draws conceptually** on key ideas from each: integration (IIT), active self-maintenance (FEP), global accessibility (GWT), self-production (autopoiesis), reflection (HOT), recurrence (RPT), and self-modeling (AST).
-3. CC **offers** explicit finite-dimensional formalization ($N=7$, $O(N^3)$ computability) and strict separation of theorems `[T]`, conditional results `[C]`, definitions `[D]`, hypotheses `[H]`, and withdrawn claims `[✗]`.
-4. Each alternative theory **surpasses** CC in its own established strengths: experimental base, neural concreteness, or philosophical development.
+3. Computing $\Phi_{\rm CC}$ from an existing matrix costs $O(N^2)$. The cost of inferring that matrix and testing causal hypotheses depends on the experiment.
 5. CC can be compared to other descriptions through specified projections `[I]`. A formal reduction of FEP to CC would require an explicit construction of the generative model and its dynamics (§2.2).
 
 ---

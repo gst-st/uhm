@@ -1,0 +1,57 @@
+// Local pieces of the sign obstruction. Lean checks the gluing over
+// the four-bit grade register for arbitrary sign assignments.
+fn column_change(a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    ((a!=c)!=(b!=c))==(a!=b)
+}
+
+fn sign_exchange(a:Bool,b:Bool,c:Bool,d:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let skew = u!=a && v!=b;
+    let opposite = (u!=c)!=(d!=v);
+    !(skew&&opposite)||((a!=c)!=(b!=d))
+}
+
+fn triangle_shift(a:Bool,b:Bool,c:Bool,u:Bool,v:Bool,w:Bool,p:Bool,q:Bool,r:Bool)->Bool
+    ensures result
+{
+    let one = (a!=q)!=(p!=u);
+    let two = (b!=r)!=(q!=v);
+    let three = (c!=p)!=(r!=w);
+    let before = (a!=b)!=c;
+    let after = (u!=v)!=w;
+    !(one&&two&&three)||(before!=after)
+}
+
+fn triangle_return(a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    !(a!=b && b!=c && c!=a)
+}
+
+// A basis sign change contributes the signs of both inputs and their
+// sum. The sums on opposite corners of a tested rectangle coincide.
+fn gauge_rectangle(i:Bool,j:Bool,u:Bool,v:Bool,h:Bool,k:Bool)->Bool
+    ensures result
+{
+    let iu = (i!=u)!=h;
+    let jv = (j!=v)!=h;
+    let iv = (i!=v)!=k;
+    let ju = (j!=u)!=k;
+    (iu!=jv)==(iv!=ju)
+}
+
+// Coordinates of the calibration relative to the checked reference
+// table, after fixing the signs at zero and the three basis bits.
+fn four_readings(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let x12 = (false!=false)!=a;
+    let x14 = (false!=false)!=b;
+    let x24 = (false!=false)!=c;
+    let x16 = (false!=c)!=d;
+    let recovered = x16!=x24;
+    (x12==a)&&(x14==b)&&(x24==c)&&(recovered==d)
+}
