@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: "Engineering: Realising the Mechanism"
-description: "What a cognitive architecture must implement for UHM to apply to it, which functional signatures should appear only with a self-model in the window, and the ablation tests that would refute the claim"
+description: "Tests of self-prediction, feedback and reporting under controlled changes to the available signals."
 slug: /consciousness/empirical/engineering
 ---
 
@@ -29,6 +29,14 @@ $$
 $$
 
 Its scalar window is necessary by definition, not sufficient for higher-order tasks or a proof of phenomenality. Steady-state gain floors and contraction estimates apply only to the specified anchor, dissipator, gate and flow; their numerical constants are not design-independent requirements. Canonical centre-anchored regeneration cannot provide the previously claimed positive purity feedback. See [evolution](/docs/core/dynamics/evolution) and [No-Zombie scope](/docs/applied/coherence-cybernetics/theorems#теорема-81-условная-необходимость-интериорности-no-zombie).
+
+## Does the system use a stored reference? {#reference}
+
+A device in the [contact experiment](/docs/core/foundations/internal-value#sample) stores the symbol returned by a successful action. During the same cycle success and refusal keep their distinct symbols, but each new cycle may use a different assignment. The decoder sees only the encoded sample and the current reply. At least one cycle must involve partial or complete loss of the local trace so that mismatches occur.
+
+[T] For a fixed encoder and decoder, continued operation under every such assignment requires and suffices that the decoder enable contact exactly on a match. Every symbol may serve as the reference. Merging two symbols in memory would require opposite actions on the same input. Two possible actions therefore need as many distinguishable stored references as there are symbols in the alphabet.
+
+[Pr] Change the code before taking the sample and compare with a change made only after storage. The latter deliberately breaks the shared-code assumption. Test whether the action follows the stored comparison when the current reply is held fixed. Ask for a description of the rule separately. A controller may compare successfully without being able to describe how it did so.
 
 ## Engineering predictions {#predictions}
 

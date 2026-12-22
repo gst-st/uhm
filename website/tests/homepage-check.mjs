@@ -89,7 +89,11 @@ try {
       const headlineSize = await page.locator('main h1').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
       assert(headlineSize >= (scenario.width >= 1000 ? 48 : 32), `Global CSS collapsed the hero typography: ${headlineSize}px`);
       assert.equal(await page.locator('html').getAttribute('data-theme'), scenario.theme);
-      assert.equal(await page.getByTestId('corpus-card').count(), 12);
+      const cards = page.getByTestId('corpus-card');
+      const cardLinks = () => cards.evaluateAll(nodes => nodes.map(n => n.href));
+      const initialLinks = await cardLinks();
+      assert.equal(initialLinks.length, 14);
+      assert.equal(new Set(initialLinks).size, initialLinks.length);
       assert.equal(await page.getByTestId('ontology-stage').getAttribute('data-animating'), 'false');
       assert.equal(await page.getByTestId('ontology-motion').isDisabled(), true);
       const metrics = async () => Promise.all(['purity', 'integration', 'reflection'].map(async key => Number((await page.getByTestId(`ontology-${key}`).innerText()).replace(',', '.'))));
@@ -222,10 +226,14 @@ try {
       assert.equal(await semantics.evaluate(el => el.contains(document.activeElement)), false);
       await page.getByTestId('filter-physics').click();
       assert.equal(await page.getByTestId('corpus-card').count(), 2);
+      await page.getByTestId('filter-dynamics').click();
+      assert.equal(await cards.count(), 3);
+      assert((await cardLinks()).includes(docs + 'core/foundations/continuation-goal#experiment'));
       await page.getByTestId('filter-methods').click();
-      assert.equal(await page.getByTestId('corpus-card').count(), 3);
+      assert.equal(await cards.count(), 4);
+      assert((await cardLinks()).includes(docs + 'core/dynamics/viability#panel'));
       await page.getByTestId('filter-all').click();
-      assert.equal(await page.getByTestId('corpus-card').count(), 12);
+      assert.deepEqual(await cardLinks(), initialLinks);
       // A changed OS preference starts/stops motion; explicit pause survives it.
       await page.getByTestId('ontology-view-relations').click();
       await hero.scrollIntoViewIfNeeded();

@@ -22,7 +22,7 @@ Deutsch’s decision-theoretic argument considers preferences in quantum games. 
 
 In a Page–Wootters model, conditioning a joint state on a clock reading gives a relative state of the other subsystem. A seven-position clock yields at most seven labelled conditionals with positive-probability readings. The clock factor, measurement and Hamiltonian constraint are assumptions. A count of clock readings cannot count alternative outcomes of an unrelated measurement. [Clock constraint](/docs/core/foundations/axiom-omega#pw-constraint) · [Emergent time](/docs/proofs/dynamics/emergent-time)
 
-Shor’s algorithm specifies gates, interfering amplitudes and a final measurement on a register whose dimension grows with the input. A seven-level readout has no demonstrated lossless encoding of arbitrary such circuits. The number of null directions in a specified Hessian concerns that potential. It does not count computational branches. [Freedom](/docs/consciousness/ethics-meaning/freedom)
+To compare two records, measure the apparatus as well as the system. Prepare either a coherent Bell state $(|00\rangle+|11\rangle)/\sqrt2$ or the equal mixture of $|00\rangle$ and $|11\rangle$. The $Z$ outcomes agree in every trial for both preparations. In the $X$ basis the coherent pair always agrees and the mixture agrees half the time. Discard either register and this test becomes impossible. [Loss of records](./measurement#quantum-darwinism-fiber)
 
 ## What an interference experiment could test
 

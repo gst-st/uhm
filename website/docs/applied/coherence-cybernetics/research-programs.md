@@ -26,6 +26,19 @@ A controller gives the right answer on every recorded trial. Which new trial wou
 
 [Pr] Start with $b+1$ leaves from zero through $b$. With $b=4$ the final values at depth four are 16 and 20. Reading positions as $\lfloor(x+s)/b\rfloor$ with any common integer origin $s$ leaves exactly one cell of disagreement. Vary origin, width and depth independently. Keep the number of executed updates in the cost. For more general thresholds, testing only even widths can miss a failure at every odd width. [Depth proof](/docs/core/foundations/law-selection#depth) · [Width dependence](/docs/core/foundations/law-selection#resonance)
 
+## Which part of the decision changed? {#feedback-tests}
+
+[Pr] Separate three explanations for a reversal. The available commands may have changed, a new reply may have changed their ranking, or a new test may have ruled out the previous choice. Record the offered commands, the result of each comparison and the obligations in force before deciding.
+
+| Intervention | Prediction in the specified model | Control |
+|---|---|---|
+| Hold the query index fixed and change the previous remainder | A [feedback controller](/docs/core/foundations/internal-value#test) must change its command in the matched trial | A blind deterministic machine with no external clock can [replay seven full-erasure cycles with 22 states](/docs/core/foundations/internal-value#clock). An unperturbed match leaves this explanation open. |
+| Give each of two recoveries one attempt at a time | The [first ready signal](/docs/core/foundations/origin-of-need#race) compares recovery lengths | Log service per side. Unequal service can reverse the order. Under the [one-write rule](/docs/core/foundations/priority-revision#limit), each repeat consumes at least one unit of the lead. |
+| Preserve both signals from each encounter and add a new contact | A [comparison](/docs/core/foundations/evaluation-criteria#experiment) can change despite agreement on earlier tests | Compare with a summary keeping each maximum separately. It can combine capabilities that never occurred together. |
+| Add binding tests while fixing capabilities and offers | Under the [authorization rule](/docs/core/foundations/principle-revision#promise) the permitted set can only shrink | If the sole permitted action switches, some other input changed. Test [hidden memory](./measurement-protocol#memory-swap). |
+
+The task definition matters too. A [probe that fails today](/docs/core/foundations/acquired-observation#goal) can identify a useful command for the next level. On [two hidden loads](/docs/core/foundations/acquired-observation#choice), a rule requiring progress on *each* move and preserving reverse action faces incompatible first moves. A test for eventual growth alone can miss that difference. In a network, check [neighbouring levels for cycles](/docs/core/foundations/need-for-development#cycle) as well as self-contact.
+
 ## Physical assumptions and limits
 
 [P] P1–P4 describe possible restrictions on implementations. F1–F10 below specify properties one can ask of a model. A proposed implication needs shared variables, units and a proof. A model meeting all premises and violating the conclusion refutes it.

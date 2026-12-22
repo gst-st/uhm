@@ -236,8 +236,7 @@ Define $M^{(n)}$ by ordinary composition, $M^{(0)}=\mathrm{id}$, and if useful d
 ## Fixed-point theorems {#3-теорема-о-существовании-неподвижной-точки}
 
 **Theorem 3.1 [T].** A self-map of $\mathcal D(\mathcal H)$ contracting with factor $q<1$ in a specified complete norm has a unique fixed point and convergent iterates with error at most $q^n\|\rho-\rho_*\|$. This is Banach's theorem. Lemma 2.1 verifies the hypothesis in trace norm for fixed parameters. It does not verify it for adaptive $M_{\mathrm{coh}},M_s,M_J$.
-
-**Theorem 3.2 (strengthened) [T].** Every continuous $M:\mathcal D(\mathcal H)\to\mathcal D(\mathcal H)$ has an **exact** fixed point by Brouwer's theorem. Continuity gives neither uniqueness nor convergence of iterations. No approximate fixed-point regularization is necessary in finite dimension.
+**Theorem 3.2 [T].** Let $0<\dim\mathcal H<\infty$. The density matrices form a nonempty compact convex subset of the real affine space of Hermitian matrices of trace one. Brouwer's fixed-point theorem for continuous self-maps of compact convex sets in finite dimension therefore gives a fixed point for every continuous $M:\mathcal D(\mathcal H)\to\mathcal D(\mathcal H)$. On a qubit, conjugating by the bit flip fixes every mixture of its eigenprojectors but alternates the two coordinate projectors forever. Existence, uniqueness and convergence are distinct.
 
 **Correct contraction criterion (Theorem 3.3).** For a linear channel, one-step Frobenius contraction on states is equivalent to an operator norm $<1$ on the Hermitian traceless subspace (the largest singular value there), not merely eigenvalue moduli $<1$. Spectral radius $<1$ on that subspace ensures decay of powers, and eventually a power contracts; a nonnormal map can expand a distance in one step. This distinction also applies to stability Jacobians.
 

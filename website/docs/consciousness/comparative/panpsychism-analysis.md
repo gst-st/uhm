@@ -7,35 +7,11 @@ slug: /consciousness/comparative/panpsychism-analysis
 
 # Panpsychism: Comparative Analysis
 
-:::info Who this chapter is for
-You will learn how UHM's position (pan-interiority) differs from classical panpsychism, Russellian monism, cosmopsychism, and Hoffman's Conscious Realism, and what UHM's finite-dimensional formalism does and does not answer regarding the combination and boundary problems.
-:::
+## Where does consciousness come from? {#страсбургская-проблема}
 
-:::note About notation
-In this document:
-- $\Gamma$ — [coherence matrix](/docs/core/dynamics/coherence-matrix)
-- $\varphi$ — [self-modelling operator](/docs/proofs/categorical/formalization-phi)
-- $C$ — [consciousness measure](/docs/consciousness/foundations/self-observation#мера-сознательности-c)
-- $\Phi$ — [integration measure](/docs/core/structure/dimension-u#мера-интеграции-φ)
-- $R$ — [reflection measure](/docs/consciousness/foundations/self-observation#мера-рефлексии-r)
-- $\rho_E$ — reduced density matrix of an extended experiential register $\mathcal{H}_E$ ([Interiority dimension](/docs/core/structure/dimension-e))
-- L0, L1, L2 — [interiority hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) (universal L0 [D], operational gate $\mathrm{Cap}_2$ [D], higher-order certificates [Pr])
-- $\mathbf{Hol}$ — [category of Holons](/docs/proofs/categorical/categorical-formalism)
-:::
+Suppose every fundamental constituent of a body has an experiential aspect. Why should there be one subject who sees an apple, rather than many separate points of view? This **combination problem** remains even if we take experience as fundamental. The related **boundary problem** asks why the proposed subject includes these parts and stops here.
 
-## The Strasbourg problem: where does consciousness come from? {#страсбургская-проблема}
-
-In 1994 in Strasbourg, at the conference *Toward a Science of Consciousness*, David Chalmers posed a question that split the science of consciousness into two camps: **why do physical processes accompany subjective experience?** Why can a "zombie" not exist — a being physically identical to a human but devoid of inner experience?
-
-This question — the hard problem of consciousness — generated three response strategies:
-
-1. **Eliminativism** (Dennett): there is no problem, subjective experience is an illusion
-2. **Emergentism** (IIT, GWT): consciousness emerges from complexity
-3. **Panpsychism**: consciousness is fundamental — it **always existed**
-
-Panpsychism is the most radical and most ancient of these strategies. Its idea is maximally simple: if consciousness cannot arise from non-conscious matter (since the mechanism is unclear), then consciousness is a **fundamental property**, inherent in all matter from the very beginning. An electron possesses mass, charge, spin — and, possibly, some elementary "inner experience".
-
-The appeal of this position lies in bypassing the hard problem. If consciousness is fundamental, there is no need to explain how it "emerges" from physics. The problem, however, shifts: if an electron possesses experience, how does the electron's experience **combine** with the experience of other electrons into a unified human experience? This is the **combination problem** — the main difficulty of panpsychism.
+The [two-aspect interpretation](../foundations/two-aspect-monism) gives UHM a reason to take these questions seriously. Its [hierarchy](../hierarchy/interiority-hierarchy) classifies records in a model. To compare it with a metaphysical position, we must distinguish the interpretation of a record from the conditions under which it passes a numerical test.
 
 ---
 
@@ -53,23 +29,13 @@ In ordinary language, panpsychism is often caricatured as the claim that "every 
 
 **Galen Strawson** (b. 1952, son of philosopher P.F. Strawson) in *Realistic Monism: Why Physicalism Entails Panpsychism* (*Journal of Consciousness Studies* 13(10–11): 3–31, 2006) argued that a physicalist who takes experience to be real must accept *micropsychism*: "at least some ultimates are intrinsically experience-involving", and — rejecting radical heterogeneity at the fundamental level — that all ultimates are. Strawson rejects radical emergentism as unintelligible: in his view, experientiality cannot arise wholly ex nihilo from purely non-experiential constituents.
 
-**What Strawson actually holds (and does not hold):** Strawson explicitly rejects the claim that every composite physical object possesses full-fledged reflective consciousness (L2): *"Panpsychism certainly does not require one to hold the view that things like stones and tables are subjects of experience — I don't believe this for a moment."* He attributes no reasoning or reflective self-modelling to fundamental particles, and explicitly recognizes William James's combination problem as the central challenge for his view. (Earlier editions of this page mislabelled Strawson's position "eliminative panpsychism", attributed to him the thesis "everything is L2", and claimed a formal `[T]` refutation via $\Gamma = I/7$; both the attribution and the claimed refutation are removed.)
-
-**Relation to UHM:** For the maximally mixed reference state $\Gamma = I/7$, exact arithmetic gives $P = 1/7$, canonical $R = 1$, $\Phi = 0$, and the selected scalar $C = \Phi R = 0$ **[T]**/**[D]**, so $I/7$ fails the operational gate $\mathrm{Cap}_2$ **[D]** (failing both $P > 2/7$ and $\Phi \ge 1$). That arithmetic excludes only the definitional strawman "every state satisfies $\mathrm{Cap}_2$"; it does not prove physical absence of experience without an empirical phenomenal bridge **[I]**/**[H]**, and it is **not** a refutation of panpsychism. Against Strawson's actual thesis — universal intrinsic experientiality at the base without claiming that stones and tables are macro-subjects — UHM's universal L0 **[D]** paired with a sharp operational threshold for L2 **[D]** is a structural neighbour rather than a refutation **[I]**.
+Strawson distinguishes the intrinsic nature of fundamental constituents from the question of whether stones and tables are subjects. His claim about the constituents does not require attributing reflective self-modelling to them. The [combination problem](#проблема-комбинации-точно) concerns the further step to a subject at the level of the whole.
 
 ### 2. Constitutive panpsychism (as analysed by Chalmers and Goff) {#конститутивный}
 
-**Philip Goff** (b. 1977, Durham University) and **David Chalmers** (b. 1966, NYU) worked out a more refined position — micro-subjects (elementary bearers of proto-experience) **combine** into macro-consciousness — without either of them holding it as his own view: Chalmers analyses constitutive panpsychism without endorsing it, and Goff, who proposed the phenomenal-bonding solution for it (2016), defends cosmopsychism in *Consciousness and Fundamental Reality* (2017); see [the combination problem, stated precisely](#проблема-комбинации-точно). Goff's popular book *Galileo's Error: Foundations for a New Science of Consciousness* (2019) argues for panpsychism in general. (Earlier editions presented both authors as defenders of this position; that attribution is retracted.)
+The view under discussion holds that the combination of micro-subjects constitutes a larger subject. Chalmers analyses this possibility. Goff's proposal of phenomenal bonding (2016) addresses the relation that might unite them. His *Consciousness and Fundamental Reality* (2017) also considers the reverse direction of explanation in [cosmopsychism](#космопсихизм).
 
-**Claim:** Micro-subjects exist, and their combination constitutes macro-consciousness.
-
-**Combination problem:**
-
-The central difficulty of constitutive panpsychism is that there is no agreed structural law explaining how micro-level experiences combine into a unified macro-experience: experience of a whole is **not reducible** to a simple function $f(C(X_1), C(X_2))$ of isolated component scores. You see a red apple — but your experience of the "red apple" is not a mere aggregate of separate micro-experiences. Between individual proto-experiences and unified macro-experience lies an explanatory **gap** that remains open.
-
-**UHM's approach to composite states:**
-
-UHM models composite holons via the **tensor product** of state spaces:
+In the matrix model, two systems have a joint description on a tensor product of Hilbert spaces
 
 $$
 \mathbb{H}_{1 \otimes 2} := (\Gamma_{12} \in \mathcal{D}(\mathbb{C}^7 \otimes \mathbb{C}^7), \varphi_{12})
@@ -77,43 +43,25 @@ $$
 
 with uncorrelated composites represented by product states $\Gamma_1 \otimes \Gamma_2$.
 
-
-:::warning Status: a criterion of when, not an account of how
-Even with correlation in place of $\Phi_{12}$, UHM offers at most a **criterion** — whether a correlated composite, once represented on $\mathcal{D}(\mathbb{C}^7)$, passes the four-condition window — and does not explain the **constitution**: *how exactly* micro-experiences unite into a single experience. This is a reformulation of the problem, not its solution in the philosophical sense; what the machinery does and does not answer is assessed [below](#что-отвечает-аппарат-угм).
-:::
+To test L2 for the whole we would first need a [specified reduction](#что-отвечает-аппарат-угм) to seven dimensions and a choice of differentiation test. Even a successful reduction leaves the question of how many subjects there are open.
 
 #### Does a composite score detect correlations? {#теорема-нередуцируемость}
-**Why it fails.** For a product the spectrum does factorise: the eigenvalues of $A \otimes B$ are the products $\lambda_i \mu_j$, the partial traces return $\Gamma_1$ and $\Gamma_2$ exactly, and the mutual information is zero — step (c) is false, and in step (d) there is no correlation to lose. On a product the data of steps (a) and (b) coincide (the spectrum is the product of the spectra and, for non-degenerate spectra, the eigenvectors are the products of the eigenvectors), so $\mu$ loses nothing there. Nor is $\Phi_{12} > 1$ a mark of correlation. Taking $\Phi_{12}$ as the integration measure of the joint $49 \times 49$ matrix (the page defines no other), purity and diagonal purity are both multiplicative on products, and the identity $P = P_{\text{diag}}(1 + \Phi)$ gives
+
+[T] A product state has zero mutual information. Yet its score $\Phi_{12}$ can exceed both individual scores. In the product basis, purity $P$ and diagonal purity $Q$ both multiply. Since $1+\Phi=P/Q$,
 
 $$
 1 + \Phi(\Gamma_1 \otimes \Gamma_2) = (1 + \Phi_1)(1 + \Phi_2).
 $$
 
-A worked pair: the state $\Gamma_w = \tfrac12 \lvert u\rangle\langle u\rvert + \tfrac12 \cdot I/7$ with $u = (1, \ldots, 1)/\sqrt7$ passes the purity, reflection and integration thresholds ($P = 5/14$, $R = 2/5$, $\Phi = 3/2$), and two uncoupled copies have $\Phi(\Gamma_w \otimes \Gamma_w) = 21/4$ at $I(1{:}2) = 0$; two holons at $\Phi_1 = \Phi_2 = 1$ give exactly $\Phi_{12} = 3$. (Checked numerically on 200 random pairs of $7 \times 7$ states: the identity holds to a relative error below $10^{-15}$ and $\lvert I(1{:}2)\rvert \leq 2 \cdot 10^{-15}$; regression test `test_phi_of_a_product_factorises` in `website/scripts/check_core_numbers.py`.)
+For $\Gamma_w=(I+J)/14$ with $J$ the matrix of ones, $\Phi=3/2$. Two independent copies give $\Phi_{12}=21/4$. More generally, two independent states satisfying L2 each have $\Phi_i\ge1$, so their joint score is at least 3. The proposed emergence threshold $\Phi_{12}=1$ and identification of emergence with irreversibility of a coherence map are withdrawn [✗].
 
-**What replaces it.**
+[T] A correlated state and the product of its marginals give identical local states. The correlated state has $I(1{:}2)=S(\rho_1)+S(\rho_2)-S(\rho_{12})>0$. This also holds for classical correlations. Under the specified product dynamics and Hamiltonian coupling, [CC-7](/docs/applied/coherence-cybernetics/theorems#теорема-93-эмерджентность) says that a product of stationary single-site states stays stationary exactly when it commutes with the coupling.
 
-- **Stands [T]:** for a correlated joint state $\rho_{12} \neq \rho_1 \otimes \rho_2$ the marginals do not determine the joint state; the information the partial traces discard is $I(1{:}2) = S(\rho_1) + S(\rho_2) - S(\rho_{12}) = D(\rho_{12} \,\|\, \rho_1 \otimes \rho_2) > 0$ (a standard identity of quantum information theory). Under the specified product dynamics and Hamiltonian coupling, [CC-7](/docs/applied/coherence-cybernetics/theorems#теорема-93-эмерджентность) **[T]** establishes the exact stationarity criterion: a product of stationary single-site states stays stationary if and only if it commutes with the coupling; any identification of non-commuting or correlated composites with collective experience remains an empirical hypothesis **[H]** requiring independent evidence. Correlation holds for classically correlated pairs as well and does not by itself single out integrated experience.
-- **Hypothesis [H]:** the phenomenal functor, extended to composite states, is colax-monoidal but not monoidal exactly on correlated joint states. It is not proved: $F$ is defined on $\mathcal{D}(\mathbb{C}^7)$, and applying it to a state on $\mathbb{C}^{7^N}$ first requires the aggregation channel that the theory does not fix (assumption 1 [below](#что-отвечает-аппарат-угм)). Research programme [Pr]: fix that channel, then prove or refute the colax property.
-
-A phenomenal interpretation requires a map on the composite together with a physical and experimental criterion for when two reports describe one subject.
-
-:::info What has been resolved and what remains
-- **Retracted [✗]:** "Resolved [T]: emergence as irreversibility of the coherence map $\mu$" and "Resolved [T]: emergence threshold $\Phi_{12} = 1$ (T-129a)". Both rested on the theorem retracted above: a product of two L2 holons already has $\Phi_{12} \geq 3$ at $I(1{:}2) = 0$, and T-129a concerns single states on $\mathcal{D}(\mathbb{C}^7)$, not composites.
-- **Stands [T]:** a correlated composite has a joint state that its parts do not fix; the discarded information is $I(1{:}2) > 0$ (a standard identity). Under the specified product dynamics and Hamiltonian coupling, CC-7 **[T]** states that a product of stationary single-site states stays stationary iff it commutes with the coupling; collective experiential identification remains **[H]**.
-- **Open [H]:** the colax-monoidal restatement on correlated states, pending the aggregation channel.
-- **Open [Pr]:** the constitutive mechanism — *how exactly* a correlated composite is **experienced** as unified experience. This is an analogue of the hard problem: UHM can at most state a *condition*, not the *content* of the unified experience.
-:::
+[H/Pr] Testing a colax monoidal extension of the proposed phenomenal functor requires a specified aggregation channel and coherent comparison maps. Even if those maps capture correlations, identifying a single experiencing subject would require a further criterion.
 
 ### 3. Panprotopsychism (Chalmers)
 
-**Chalmers** (2010, *The Character of Consciousness*) proposed a softened version: everything possesses not "experience" but "proto-mental" properties — something that is not itself consciousness, but under the right combination generates it.
-
-**Analogy:** H₂O. Neither hydrogen nor oxygen is wet by itself. But their combination is wet. The "proto-wetness" of hydrogen + the "proto-wetness" of oxygen → the wetness of water. Analogously: the "proto-experience" of an electron + the "proto-experience" of another electron + the right combination → human experience.
-
-**Correspondence in UHM — level L0:**
-
-By the [canonical definition](/docs/consciousness/hierarchy/interiority-hierarchy#уровень-0-интериорность-interiority) **[D]**, L0 is universal — every system with $\Gamma \in \mathcal{D}(\mathcal{H})$ is assigned an interiority aspect. What panprotopsychism tracks corresponds conceptually to the **structured** (non-reference) subclass of states that do not pass the operational gate $\mathrm{Cap}_2$ **[I]**:
+Panprotopsychism asks whether properties that are not themselves experiences can together constitute experience. A possible comparison [I] in UHM starts from the [L0 definition](../hierarchy/interiority-hierarchy#уровень-0-интериорность-interiority). It applies to every valid native state. A narrower class excludes the reference state.
 
 $$
 \mathrm{L0}^{+}(\Gamma) := (\Gamma \neq I/7) \quad \text{(structured interiority [D])}
@@ -138,87 +86,20 @@ This table is a philosophical correspondence **[I]**, not a mathematical functor
 
 ## UHM's position: Pan-interiority {#панинтериоризм}
 
-### Definition
+[I] Pan-interiority assigns an inner aspect to every system represented by a valid state. The question whether this aspect is felt remains distinct from that universal assignment. The [canonical hierarchy](../hierarchy/interiority-hierarchy) makes this distinction visible.
 
-UHM does not accept any form of panpsychism. Instead it proposes **pan-interiority** — a position according to which **every** system possesses interiority (L0 is universal by the [canonical definition](/docs/consciousness/hierarchy/interiority-hierarchy#уровень-0-интериорность-interiority)), every system with $\Gamma \neq I/7$ possesses structured interiority (L0⁺), but **not all** possess consciousness (L2).
+[D] L0 requires a valid state. L1 adds the chosen test $A_1$ on that state or a specified extension. L2 requires L1 together with $P>2/7$, $R\ge1/3$, $\Phi\ge1$ and $D_{\mathrm{diff}}\ge2$. The first inequality is strict. [T-129a](/docs/proofs/consciousness/operationalization#t-129a-универсальность) gives only $P\ge2/7$ from $\Phi\ge1$.
 
-:::warning Key distinction
-UHM asserts **pan-interiority**, not panpsychism:
+[T] Compare two valid records in the same basis using the seven-dimensional proxy. Let $J$ have every entry equal to one.
 
-$$
-\forall \Gamma \neq I/7 : \mathrm{L0}^{+}(\Gamma) = \mathrm{true}
-$$
+| State | $P$ | $R$ | $\Phi$ | L2 |
+|---|---|---|---|---|
+| $I/7$ | $1/7$ | $1$ | $0$ | Fails purity and integration |
+| $(I+J)/14$ | $5/14$ | $2/5$ | $3/2$ | Passes, with $D^{7D}=83/35$ and $A_1$ true |
 
-But **not**:
+Thus L2 is a proper subset of L0 in this model. The second record can be prepared by a [channel that forgets every input](../hierarchy/interiority-hierarchy#constant-encoder). The first fails L2 even though $R$ is maximal. These calculations have no premise assigning a state to an electron, a cell or a human. They cannot decide Strawson's thesis about the intrinsic nature of matter.
 
-$$
-\forall \Gamma : \mathrm{L2}(\Gamma) = \mathrm{true}
-$$
-
-:::
-
-```mermaid
-graph LR
-    subgraph "Caricatured panpsychism"
-        direction TB
-        ALL_CONS["Everything satisfies L2<br/>(no threshold)"]
-    end
-
-    subgraph "Pan-interiority (UHM)"
-        direction TB
-        ALL_L0["Universal L0 [D]; structured L0⁺<br/>(Γ ≠ I/7)"]
-        SOME_L2["Operational gate Cap₂ (L2) [D]<br/>(P>2/7, R≥1/3, Φ≥1, D_diff≥2)"]
-        ALL_L0 --> SOME_L2
-    end
-
-    subgraph "Illustrative examples [I]"
-        ELEC["Electron: L0 ✓, Cap₂ ✗"]
-        CELL["Cell: L0⁺ ✓, Cap₂ ✗"]
-        HUMAN["Human: L0 ✓, Cap₂ ✓"]
-    end
-
-    ALL_L0 -.-> ELEC
-    ALL_L0 -.-> CELL
-    SOME_L2 -.-> HUMAN
-
-    style ALL_CONS fill:#e74c3c,color:#fff
-    style ALL_L0 fill:#3498db,color:#fff
-    style SOME_L2 fill:#27ae60,color:#fff
-```
-
-### Strict inclusion $\mathrm{L2} \subsetneq \mathrm{L0}$ under the operational gate
-
-$$
-\mathrm{L0}(\Gamma) \not\Rightarrow \mathrm{L2}(\Gamma)
-$$
-
-**Verification:**
-
-By the canonical operational gate $\mathrm{Cap}_2$ **[D]**, L2 requires $P > 2/7$ **[D]**, $R \geq R_{\text{th}} = 1/3$ **[D]**, $\Phi \geq \Phi_{\text{th}} = 1$ **[D]** (T-129; [T-129a [T]](/docs/proofs/consciousness/operationalization#t-129a-универсальность) proves the one-way algebraic implication $\Phi \ge 1 \Rightarrow P \ge 2/7$), and $D_{\text{diff}} \geq 2$ **[D]** (T-151) ([canonical hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy)).
-
-For a near-reference mode $\Gamma_e \approx I/7$ (e.g., an isolated elementary mode):
-
-$$
-\Phi(\Gamma_e) \ll 1 \quad (\text{while } R(\Gamma_e) = 1/(7P) \approx 1 \text{ is a formal artefact at } P \approx 1/7)
-$$
-
-Consequently, $\mathrm{L0}(\Gamma_e) = \mathrm{true}$, but $\mathrm{L2}(\Gamma_e) = \mathrm{false}$: the purity and integration cuts fail. The score $R=1/(7P)$ is at least $1/7$ and approaches $1$ near $I/7$. This evaluates the [specified operational gate](/docs/consciousness/hierarchy/interiority-hierarchy#уровень-0-интериорность-interiority) **[D]**, not an electron's first-person experience. $\blacksquare$
-
-### Canonical interiority levels (revised)
-
-In the revised [Interiority Hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy), UHM distinguishes universal L0 **[D]**, non-degenerate phenomenal structure L1 **[D]**, and the four-condition operational gate $\mathrm{Cap}_2 = (P > 2/7) \land (R \ge 1/3) \land (\Phi \ge 1) \land (D_{\mathrm{diff}} \ge 2)$ for L2 **[D]**. Earlier fixed scalar cutoffs for L3 and L4 are **withdrawn [✗]** (see [T-67 [✗]](/docs/consciousness/hierarchy/interiority-hierarchy), [T-86 [✗]](/docs/consciousness/hierarchy/swallowtail-transitions#l3-l4), [T-136 [✗]](/docs/consciousness/hierarchy/depth-tower#спектральная-формула-sad), and [T-217 [✗]](/docs/consciousness/hierarchy/interiority-hierarchy)); higher-order cognitive certificates remain an open research programme **[Pr]** based on independent calibrated metamodel probes rather than fixed scalar inequalities.
-
-```mermaid
-graph TD
-    L0["L0: Universal interiority [D]<br/>Γ ∈ D(C⁷)"]
-    L1["L1: Structured interiority [D]<br/>non-reference state / relational structure"]
-    L2["L2: Operational gate Cap₂ [D]<br/>P > 2/7, R ≥ 1/3, Φ ≥ 1, D_diff ≥ 2"]
-    L3P["Higher-order certificates [Pr]<br/>independent calibrated metamodel probes"]
-
-    L0 --> L1
-    L1 --> L2
-    L2 -.-> L3P
-```
+L3 and L4 require independent higher-order evidence [Pr]. The fixed scalar criteria T-67, [T-86](../hierarchy/swallowtail-transitions#l3-l4), [T-136](../hierarchy/depth-tower#спектральная-формула-sad) and T-217 are withdrawn [✗].
 
 ---
 
@@ -226,70 +107,23 @@ graph TD
 
 ## Hoffman's Conscious Realism {#хоффман}
 
-### Biography and intellectual trajectory
-
-**Donald D. Hoffman** (b. 1955) is a professor of cognitive science, philosophy, and logic at the University of California, Irvine (UC Irvine). He began his career with classical psychophysics of visual perception: his early works (1980s–2000s) are devoted to computational modelling of the perception of shape, colour, and objects.
-
-The turning point was the recognition of a paradox: if evolution shapes perception, why should perception be **true**? Together with Chetan Prakash and Manish Singh, Hoffman formalised this question in the **"Fitness Beats Truth" theorem** (2009–2015), showing through evolutionary game models that organisms perceiving an "interface" (a compressed adaptive representation) systematically outcompete organisms with "true" perception.
-
-From this result Hoffman arrived at a radical ontological position: space-time is not objective reality but a **user interface** of conscious agents.
-
-:::warning Important classification
-Hoffman **himself** rejects the label "panpsychist". His position is **objective idealism** (Conscious Realism): conscious agents are the only fundamental reality, and the physical world is a derivative of their interactions. This is closer to Leibniz (monadology) or Berkeley than to Strawson or Goff.
-:::
+Hoffman's Conscious Realism takes conscious agents as fundamental and treats physical space-time as an interface arising from their interactions. This ontological position is separate from the question of how much information an agent needs to act successfully.
 
 ### The "Fitness Beats Truth" Theorem (FBT) {#fbt}
 
-**Claim** (Hoffman, Singh, Prakash 2015; formal combinatorial proof in Prakash et al. 2021): In finite evolutionary games under a **uniform prior over all payoff functions** on a finite world state space $W$, organisms with payoff-tuned ("interface") perceptual strategies (many-to-one compression aligned with payoffs) asymptotically outcompete strictly veridical ("truth") strategies (injective/homomorphic maps $W \to X$) as the state space grows.
+Hoffman, Singh and Prakash (2015) and Prakash et al. (2021) compare strategies for representing the world in relation to fitness. The comparison depends on the task, the payoff distribution and the available strategies. To infer a speed advantage for a compressed representation one also needs a model of costs.
 
-**In plain terms.** Imagine two organisms in a forest. The first sees the world "as it is" — distinguishes 1000 shades of green in the foliage. The second compresses: all edible things are green, all poisonous are red. Under a fixed single-task payoff function drawn without structural correlation to physical geometry, the second makes decisions faster and spends fewer resources on computation. Hoffman extrapolates from this that perception of space-time is an adaptive interface rather than a map of reality — a philosophical leap whose validity depends on assumptions far stronger than the combinatorial theorem itself (see [scope below](#преимущества-хоффмана)).
+Consider a single choice. Two hidden states admit a common successful command. Merging them suffices for that decision. Now change the goal after encoding, so the two states demand incompatible actions. A reader of that same compressed record cannot guarantee success. The [delayed transfer test](/docs/core/foundations/acquired-observation#transfer) makes this dependence on the family of future questions explicit.
 
-:::note Connection to CC
-CC admits a similar interpretation [I]: the agent $\mathbb{H}$'s perception of its environment $E$ is mediated by [functor $F$](/docs/proofs/categorical/categorical-formalism#3-функтор-f-на-объектах), which need not be accurate — functional adequacy is sufficient. But CC does not postulate the illusoriness of space-time: it is [emergent](/docs/core/foundations/spacetime), not interfacial.
-:::
-
-### Full formalism: conscious agent
-
-**Definition (Hoffman, Prakash 2014).** A conscious agent (CA) is a sextuple:
-
-$$
-C = (X, G, A, W, D, N)
-$$
-
-| Component | Description | Example |
-|-----------|-------------|---------|
-| $X$ (experience) | All possible experiences of the agent | Colours, sounds, emotions |
-| $G$ (actions) | All available actions | Movements, decisions |
-| $A: G \times W \to W$ | Action $g$ in world $w$ → new world state | Pressing a button changes the screen |
-| $W$ (world) | World states (can be another agent!) | Surrounding environment |
-| $D: X \times G \to G$ | Experience → decision (choice of action) | You see danger → you run |
-| $N: W \times X \to X$ | World state → experience | Photons → "red" |
-
-Key idea: $W$ need not be the "physical world". For two agents $C_1$ and $C_2$, the world of each is **the other agent**. Physical space-time is the **emergent interface** of a network of interacting agents.
+For comparison with UHM, denote the agent’s experiences by $X$, available actions by $G$ and world states by $W$. Write $N,D,A$ for perception, decision and action respectively in the analogy below.
 
 ### Composition of conscious agents {#композиция-ca}
 
-**Closure theorem** (Hoffman, Prakash 2014): For any two CAs $C_1$ and $C_2$, their interaction forms a new CA: $C_1 \otimes C_2 = C_{12}$.
+In the construction of Hoffman and Prakash (2014), the specified join of agents again satisfies the definition of an agent. Closure under an operation alone leaves the morphisms, unit, associativity and coherence laws of a monoidal category to be supplied. It also leaves the question of a common point of view open.
 
-This means that **ConsAgents** is a monoidal category. Hoffman interprets this as the principle "conscious agents are all there is".
+### Pan-interiority and idealism {#панинтериоризм-vs-идеализм}
 
-:::note Parallel with CC
-The revised [CC composition theorem](/docs/applied/coherence-cybernetics/theorems#теорема-91-фрактальное-замыкание) gives conditional persistence for specified stable systems and compatible readouts. It does not derive a universally viable/unique aggregate or phenomenal combination. The product-score identity below holds even for uncoupled states and cannot supply that bridge.
-:::
-
-### CC's position: pan-interiority vs objective idealism {#панинтериоризм-vs-идеализм}
-
-Hoffman and CC diverge on a key ontological question:
-
-| | Hoffman (Conscious Realism) | CC (Pan-interiority) |
-|---|---|---|
-| **What is fundamental?** | Only conscious agents | Holons $\mathbb{H}$ (universal L0 [D], operational L2 gate [D], higher-order certificates [Pr]) |
-| **Is there a non-conscious reality?** | No — everything reduces to CA | Yes — L0 (interiority) without passing $\mathrm{Cap}_2$ (L2) |
-| **Relation of L0 and L2** | L0 = L2 (everything is conscious) | $\mathrm{L0} \supsetneq \mathrm{L2}$ under the operational gate [D] |
-| **Physical world** | Interface (idealism) | Emergent (real, structurally modelled) |
-| **Consciousness threshold** | No threshold (everything is CA) | $\mathrm{Cap}_2$: $P > 2/7 \wedge R \geq 1/3 \wedge \Phi \geq 1 \wedge D_{\mathrm{diff}} \geq 2$ [D] |
-| **Dynamics** | Cycle $N \to D \to A$ (discrete) | $\dot\Gamma = \mathcal{L}_\Omega[\Gamma]$ (continuous) |
-| **Falsifiability** | Low (no quantitative predictions) | Prospective testable predictions [Pr]/[H] |
+In Conscious Realism the agent already has an experiential interpretation. In UHM the [composition result](/docs/applied/coherence-cybernetics/theorems#теорема-91-фрактальное-замыкание) concerns persistence near a stable state under specified conditions. It takes an additional interpretation to call a composite a subject. Hoffman's agents have no intrinsic L0 or L2 classification.
 
 <a id="теорема-об-эквивалентности-гипотеза"></a>
 
@@ -310,15 +144,9 @@ An informal component-wise correspondence between Hoffman's conscious agents (CA
 This table is an **informal interpretational analogy [I]**, not a constructed functor: no morphism mapping, functoriality laws, or monoidal compatibility between explicitly defined categories have been established. Formalizing a functor between $\mathbf{Hol}$ and $\mathbf{ConsAgents}$ remains an unproved open research programme **[Pr]**.
 :::
 
-### What Hoffman does better than CC {#преимущества-хоффмана}
+### What a comparison can test {#преимущества-хоффмана}
 
-1. **Evolutionary epistemology (scoped).** The FBT theorem (Hoffman, Singh & Prakash 2015; formal proof in Prakash et al. 2021) is a valid combinatorial-probability theorem **under its explicit hypotheses** — chiefly a uniform distribution over all payoff functions on finite state spaces and a fixed single-task payoff. Its empirical scope for biological perception is widely contested (ecological payoffs are physically structured and smooth rather than uniformly random, and multi-task generalization across changing goals favours recovering latent world structure), and it does not entail ontological idealism or the illusoriness of space-time. Even with that scope restriction, Hoffman's programme explicitly formalizes the trade-off between selection and perceptual compression, whereas CC has no analogous evolutionary-game result.
-
-2. **Accessibility of exposition.** *The Case Against Reality* (2019) is a bestseller; TED talk with 3M+ views. CC is currently accessible only to specialists.
-
-3. **Radicality of the question.** Hoffman poses the question "what if space-time is not reality?" with maximum sharpness.
-
-4. **Mathematical elegance.** The six-component CA is minimal and convenient for combinatorics.
+An evolutionary game can compare the success of two perceptual strategies over many encounters. An access test asks whether the record of one strategy still separates the cases required for a new decision. A strategy can win the first comparison and fail the second. Neither test determines the ontology of space-time.
 
 ---
 
@@ -330,11 +158,9 @@ This section sets UHM's pan-interiority against the literature the page has not 
 
 The field now works with definitions due to David Chalmers ("The combination problem for panpsychism", in G. Brüntrup & L. Jaskolla (eds.), *Panpsychism: Contemporary Perspectives*, Oxford University Press, 2016, pp. 179–214). *Panpsychism*: some fundamental physical entities have conscious experiences. *Panprotopsychism*: fundamental physical entities have protophenomenal properties — "special properties that are not themselves phenomenal (there is nothing it is like to have them) but that can collectively constitute phenomenal properties". *Constitutive* views ground macro-experience in the micro-level; *emergent* views let it arise as something new under contingent laws.
 
-By the interiority hierarchy's own definition, [L0](/docs/consciousness/hierarchy/interiority-hierarchy#уровень-0-интериорность-interiority) "is not 'consciousness' or 'experience' in the ordinary sense" but "a mathematical property of the object", and the structure at [L1](/docs/consciousness/hierarchy/interiority-hierarchy#уровень-1-феноменальная-геометрия-phenomenal-geometry) "is not yet perceived"; awareness appears at L2 through reflection and integration. In Chalmers' vocabulary this is a constitutive panprotopsychism with a structural-functional account of awareness [I] — the shape of Sam Coleman's panqualityism (qualities without subjects at the base, awareness constituted functionally), which Chalmers discusses among the combinatorial options. Three consequences follow.
+[I] A panprotopsychist reading of UHM takes the organization represented at [L0 and L1](../hierarchy/interiority-hierarchy#уровень-1-феноменальная-геометрия-phenomenal-geometry) as a candidate basis for experience. Interpreting L2 as awareness adds a substantive premise. The operational hierarchy itself leaves open whether any particular level is accompanied by feeling.
 
-1. The contrast drawn above — "panpsychism = L2 for all" — is not the contrast with the field: no contemporary panpsychist ascribes reflection to electrons (see the [correction in §1](#элиминативный)). The contrast that stands is UHM's sharp threshold.
-2. The combination problem that reaches UHM is the panprotopsychist one: how non-phenomenal structure constitutes experience. Chalmers argues that this faces a gap of its own, between the non-phenomenal and the phenomenal, on top of the familiar ones.
-3. Earlier editions of another page called the same position "emergentism with an exact threshold" and said that "the combination problem does not arise" ([Philosophical foundations of CC](/docs/applied/coherence-cybernetics/philosophy#онтология)). The two readings face different problems: panprotopsychism faces the gap just named; emergentism avoids the combination problem but, on Chalmers' analysis, must treat its threshold as a contingent psychophysical law and faces the problem of mental causation. The corpus asserted both readings; since 2026-09-25 it takes one throughout — the panprotopsychist reading of this section, on which the thresholds say *when* a system is an L2 subject, not *how* its structure becomes experience [I] — and the emergentist wording is retracted on that page and in the exercises, as is the claim of a solution in [Theories of Consciousness §24](/docs/consciousness/comparative/consciousness-theories#russellian), the section overview and the [proofs of the interiority hierarchy](/docs/proofs/consciousness/interiority-hierarchy) (§5.1).
+A constitutive reading must explain how the proposed structure constitutes experience. An emergent reading needs a law linking that structure to the onset of experience. The numerical inequalities alone provide neither explanation. See [the philosophical foundations of coherence cybernetics](/docs/applied/coherence-cybernetics/philosophy#онтология) and the [comparison of theories](./consciousness-theories#russellian).
 
 ### The combination problem, stated precisely {#проблема-комбинации-точно}
 
@@ -433,14 +259,14 @@ Analytic idealism, Bernardo Kastrup's view, holds that there is only cosmic cons
 | Obj. idealism | Hoffman | 2014 | Only CA, physics is interface | Component-wise analogy [I] | No thresholds, low falsifiability |
 | Cosmopsychism | Shani; Nagasawa & Wager; Goff | 2015–2017 | The cosmos is the one fundamental subject | Terminal object $T$ — not a subject [I] | The decomposition ("constitution") problem |
 | Analytic idealism | Kastrup | 2018 | Only cosmic consciousness; we are its dissociated alters | Partial trace as restriction [I] | Massively revisionary about introspection (Chalmers 2020) |
-| **Pan-interiority (UHM)** | — | — | All have L0 [D], not all pass $\mathrm{Cap}_2$ (L2) [D] | $\mathrm{L0} \supsetneq \mathrm{L2}$ | Interiority is a primitive; does not explain *why* it exists |
+| **Pan-interiority (UHM)** | — | — | Universal L0 [D], inner aspect [I] | $\mathrm{L0}\supsetneq\mathrm{L2}$ | Which systems have experience and what sets their boundaries? |
 
 ---
 
 **Related documents:**
 - [Anokhin's Cognitome](./cognitome-anokhin) — neural hypernetwork and the "Who" problem
-- [Theories of Consciousness](./consciousness-theories) — IIT, FEP, autopoiesis and 30+ theories
-- [Cognitive Hierarchy](./cognitive-hierarchy) — K1-K5 levels
+- [Theories of Consciousness](./consciousness-theories) — comparisons using common interventions
+- [Cognitive Hierarchy](./cognitive-hierarchy) — tests of discrimination, transfer and planning
 - [General Systems Theory](./general-systems-theory) — from Bertalanffy to CC
 - [Interiority Hierarchy](/docs/consciousness/hierarchy/interiority-hierarchy) — L0→L4 levels
 - [Two-Aspect Monism](/docs/consciousness/foundations/two-aspect-monism) — UHM ontology
@@ -448,5 +274,5 @@ Analytic idealism, Bernardo Kastrup's view, holds that there is only cosmic cons
 - [Categorical Formalism](/docs/proofs/categorical/categorical-formalism) — category $\mathbf{Hol}$, functor $F$
 - [Formalisation of φ](/docs/proofs/categorical/formalization-phi) — CPTP channels
 - [Glossary](/docs/reference/glossary#связанные-теории) — Conscious Realism
-- [The Soul: A Decomposition](/docs/consciousness/comparative/soul-decomposition) — the oldest name for interiority, decomposed under the Γ formalism
+- [The Soul](./soul-decomposition) — historical accounts of identity and continuity
 - [Two-Aspect Monism: precedents](/docs/consciousness/foundations/two-aspect-monism#прецеденты-и-родственные-программы) — Pauli and Jung, Bohm, Velmans, Chalmers' double-aspect information, Russellian monism as a field

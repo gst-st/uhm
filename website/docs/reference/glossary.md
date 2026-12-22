@@ -23,6 +23,8 @@ description: "Operational, mathematical and physical terms used in UHM"
 
 [Network experiments](./network-results) · [Observation and testing](./falsifiability).
 
+**An example of incomplete identification.** The [stress readings](../core/dynamics/viability#panel) keep shortfalls below a reference and discard surpluses. Even with purity known, the compatible states can give a whole interval of integration scores. The decision is identified if that interval lies on one side of the cut, accounting for equality.
+
 ## States, processes and readouts {#таксономия-конфигураций-γ}
 
 | Term | Meaning |

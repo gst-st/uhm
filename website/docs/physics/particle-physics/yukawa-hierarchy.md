@@ -23,6 +23,8 @@ A flow of the form $dy/d\log\mu=yF(\mu,y)$ with a locally unique solution preser
 
 In an ansatz $Y=\sum_r\epsilon^r A_r$, powers of $\epsilon$ alone leave the ranks, singular vectors and possible cancellations in the $A_r$ free. A fit to one mass ratio can calibrate $\epsilon$. A test requires fixed matrices, a common mass convention and a different ratio or mixing observable. An example is the cross-check of a six-zero texture with $|V_{cb}|$. [Mixing test](./ckm-matrix#derivation-vus).
 
+For a direct control choose $0<\epsilon<1$. The diagonal textures $\mathrm{diag}(1,\epsilon,\epsilon^2)$ and $\mathrm{diag}(1,\epsilon,0)$ have the same ratio of the two largest masses. Only the first gives a nonzero lightest mass. Even measuring all three singular values would still leave the relative left-handed rotation between two species free.
+
 ## A constraint on mode products {#veronese-conic-2hdm}
 
 In the [flux model](./fermion-generations#modular-uniqueness-m7) at $M=7$, three odd modes $\chi_i$ have six symmetric products. Assume these lie in an eight-dimensional even space and that vanishing at three fixed points imposes three independent linear conditions. The products then span at most five dimensions, so some nonzero coefficients satisfy

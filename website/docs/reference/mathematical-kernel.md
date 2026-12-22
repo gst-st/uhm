@@ -190,6 +190,8 @@ Phases alone do not determine this gate. See [Gap identifiability](/docs/conscio
 
 **Representation bridge (RI) [H].** A conditional comparison of encoders can assume that both are bijective and that their comparison is a CPTP isomorphism preserving a specified octonionic three-form. The resulting symmetry classification is then a theorem with those inputs. Observed data, dynamics and codomain symmetry do not imply (RI); it is much stronger than covariance. General reconstruction uses observation-law fibres instead. See the [corrected uniqueness theorem](/docs/proofs/categorical/uniqueness-theorem).
 
+**Two distinct inverse problems.** Fixed [deficits and purity](../core/dynamics/viability#panel) constrain the realized value of $\Phi$. Fixed [real signs and equal moduli](../core/structure/dimension-u#какое-содержание-берёт-порог) at a flat diagonal, with the common magnitude free, constrain its maximum. A separation of maxima gives no separation of all individual states.
+
 ## Dimension and physics bridges {#dimension-physics}
 
 Seven functional names do not prove seven linearly independent coordinates. The strongest established lower bound here is conditional on the perfect-diagnosability premise $(\Sigma_6)$; a separate exact representation theorem bounds faithful representations of $\mathbb C\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)$ by dimension seven. Each conclusion retains its premise. See [minimality](/docs/proofs/minimality/theorem-minimality-7).

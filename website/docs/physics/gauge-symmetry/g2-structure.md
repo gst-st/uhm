@@ -27,3 +27,5 @@ The automorphism group of this algebra is the compact group $G_2$. Choosing a un
 ## What an instrument preserves
 
 An instrument that returns populations of the seven individually labelled axes distinguishes frames that a general $G_2$ rotation mixes. For example, rotating a basis preparation into a superposition changes its population record in the fixed frame. A claim of physical gauge symmetry must specify how preparations, measuring devices and transport between sites transform together. This covariance can be verified for a chosen network and group. [Three-site transport](../../networks/three-node-transport).
+
+Take two successive transporters $U:A\to B$ and $V:B\to C$. In fixed endpoint frames change the frame at $B$ by $g$. Replacing both transporters gives $(Vg^{-1})(gU)=VU$ on every input. Replacing only $U$ by $gU$ gives $VgU$, which a calibrated detector may distinguish. The first operation is a change of description. The second can change a physical link. This cancellation works for any invertible $g$, so observing it alone cannot select $G_2$.

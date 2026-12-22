@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Theory of Interiority
-description: Mathematical theory of experiential content
+description: "What spectra, distances and recorded histories can tell us about reports of experience."
 slug: /consciousness/foundations/interiority-theory
 ---
 
@@ -9,32 +9,13 @@ slug: /consciousness/foundations/interiority-theory
 
 ## "What Is It Like to Be a Bat?"
 
-In 1974 philosopher Thomas Nagel published an essay that became one of the most cited in the philosophy of mind: *"What Is It Like to Be a Bat?"*. His argument is simple and devastating:
+Thomas Nagel’s question invites us to separate a bat’s ability to distinguish two echoes from what hearing them is like for the bat. Suppose we can predict exactly which way it will turn. We could still ask which features of the echoes matter to it, how it compares them and what would count as evidence for our description of its experience.
 
-A bat perceives the world through echolocation. It has **subjective experience** — "what it is like" to be a bat. But no amount of neurophysiological knowledge about the bat's brain will allow us to **live through** its experience. We can describe the frequency of ultrasound, the neural patterns of echo processing — but between the objective description and the subjective experience there remains an abyss.
-
-Nagel posed the question. Daniel Dennett (1991) tried to sidestep it, arguing that there is no "what it is like" at all. Michael Levin (2019) suggested that subjectivity is more widespread than we think — down to cellular aggregates. But none of these approaches provided a **mathematical language** for describing the content of experience.
-
-**UHM proposes a language for this question [I/H].** Its spectral descriptor uses a specified normalized experiential state $\rho_E$ in an augmented realization; it is not a literal partial trace of the one-dimensional native E-axis. Identifying a physical or phenomenal target requires the declared readout and independent evidence.
-
-:::info Where we come from
-The [previous chapter](./two-aspect-monism) proposes a two-aspect interpretation. Here we define a spectral descriptor and separate its mathematical construction from a physical or phenomenal attribution.
-:::
-
-### Chapter Roadmap
-
-1. **Reduced matrix $\rho_E$** — the extension and readout needed to define it
-2. **Four components of experience** — intensity, quality, context, history
-3. **Projective space of qualities** — the geometry in which sensations live
-4. **Fubini-Study metric** — distance between qualities (how much red differs from blue)
-5. **Unity of experience** — how the $U$ dimension ensures the wholeness of the "self"
-6. **Examples** — the colour red and pain in terms of the formalism
+The [two-aspect interpretation](./two-aspect-monism) motivates a model [I]. We choose a register, describe its state and ask whether those data predict independent judgements. In a study with human participants these might include which sound seems louder and which two sounds seem most alike. The first mathematical question is whether our measurements even determine the proposed register.
 
 ## Reduced Matrix of Experience {#редуцированная-матрица-опыта}
 
-### Motivation: how to extract the "experiential" part from the full description
-
-The native $7\times7$ state has seven labelled axes. E is one summand, not a tensor subsystem. A musical-section analogy can motivate a readout, but it does not define a partial trace or recover an experiential register from a population and six coherences.
+In the $7\times7$ state $\Gamma$, E is one labelled axis. A partial trace requires a tensor product. Reading one population and six coherences does not supply that product.
 
 ### Definition
 
@@ -46,91 +27,49 @@ A declared lift may supply $\rho_{\rm tot}=\mathcal E(\Gamma)$; alternatively it
 
 For the native one-dimensional axis, $P_E\Gamma P_E=\gamma_{EE}P_E$ normalizes to $P_E$ whenever $\gamma_{EE}>0$. Its spectrum is then $\{1\}$ and its entropy zero; at zero weight the conditional state is undefined. In particular $\gamma_{EE}=0.20$ is a weight, not a nontrivial normalized spectrum.
 
-:::note Section–retraction is not unique experiential reconstruction
-The product construction $\Gamma\mapsto\Gamma\otimes\sigma$ has the native marginal $\Gamma$ for every register state $\sigma$. The experiential marginal can therefore be pure or mixed while all native data stay fixed. The former 7D/42D Morita-equivalence and unique PW-reconstruction assertions are withdrawn; see [the corrected realization](/docs/core/structure/dimension-e#rho-e-7d-42d). Choosing a total dimension does not itself choose an experiential factor, lift or conditional state.
-:::
+### What determines the spectrum?
 
-:::warning Information completeness
-A partial trace generally loses correlations. Adding the native E-star context $\{\gamma_{Ej}:j\ne E\}$ and a history is a declared descriptor; it is not a proof of full reconstruction of the joint state or of phenomenal content. Any sufficiency claim needs the [observation-fibre criterion](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem), a specified readout and its empirical interpretation.
-:::
+[T] The product $\Gamma\otimes\sigma$ has native marginal $\Gamma$ for **every** state $\sigma$ of the second register. That register can therefore be pure or mixed for the same native data. A [choice of total dimension](/docs/core/structure/dimension-e#rho-e-7d-42d) alone leaves the register and its preparation unspecified.
 
-## Basic Equation
+Conversely, the partial trace generally loses correlations. To show that a record suffices for a proposed target, check that the target agrees on all preparations giving the same record. This [criterion](/docs/applied/coherence-cybernetics/reconstruction-identifiability#fiber-theorem) applies even when the record includes the native coherences and a history.
 
-Experiential content is linked to the spectral decomposition of $\rho_E$:
-
+For a normalized register state on $\mathcal H_E$, the spectral theorem gives an orthonormal basis with
 $$
-\rho_E |q_i\rangle = \lambda_i |q_i\rangle
+\rho_E|q_i\rangle=\lambda_i|q_i\rangle,\qquad
+0\le\lambda_i\le1,\qquad\sum_i\lambda_i=1.
 $$
 
-This is the standard eigenvalue problem. $\rho_E$ is a Hermitian matrix, so by the spectral theorem it is diagonalisable and all eigenvalues are real:
-
-- $\lambda_i \in [0, 1]$ — **intensity** of the $i$-th component, $\sum_i \lambda_i = 1$
-- $|q_i\rangle \in \mathcal{H}_E$ — **quality** of the $i$-th component
-- $\mathcal{H}_E$ — Hilbert space of the [Interiority dimension](/docs/core/structure/dimension-e)
-
-**Interpretation [I/H]:** eigenvalues and resolved spectral subspaces are candidate intensity and quality descriptors. Their psychological meaning requires a calibrated readout. At repeated eigenvalues the invariant objects are spectral projectors, as defined below; a chosen eigenbasis does not add observed structure.
-
-:::warning Terminology
-This chapter uses “qualia” for the selected L2 interpretation. Its formal classification requires the declared $A_1$, strict $P>2/7$, $R\ge1/3$, $\Phi\ge1$ and the chosen $D_{\rm diff}\ge2$ realization. Missing realization data remain unresolved; a metric or gate is not a phenomenal certificate.
-
-See [Interiority Hierarchy](/docs/proofs/consciousness/interiority-hierarchy) for formal definitions of levels.
-:::
+The numbers are spectral weights. At a repeated eigenvalue the state determines the entire eigenspace and leaves the choice of basis inside it free. Reading a weight as intensity or a subspace as a quality is a proposal [I/H] that needs a separate test.
 
 ## Numerical Examples of Computing $\rho_E$ {#числовые-примеры-rho-e}
 
-These are **chosen register spectra**, not reconstructions from native populations or empirical assignments of sleep, red perception or meditation. For any fixed valid native $\Gamma$, let $\rho_{\rm tot}=\Gamma\otimes\operatorname{diag}(\lambda)$ and designate the second factor as the experiential register. The following old illustrative numbers all give normalized positive six-dimensional register states:
+Fix $\Gamma$ and choose a six-dimensional second register in the diagonal state with the listed spectrum. Tracing out the first factor of the product returns exactly that diagonal state.
 
-| Illustration | Chosen spectrum $\lambda$ | Mathematical reading |
+| Register | Spectrum in decreasing order | $\lambda_1/\lambda_2$ |
 |---|---|---|
-| 1 (historical “sleep” label) | $(.17,.17,.17,.17,.16,.16)$ | Nearly uniform register |
-| 2 (historical “red perception” label) | $(.52,.23,.11,.07,.04,.03)$ | One dominant eigenvalue |
-| 3 (historical “meditation” label) | $(.38,.30,.15,.09,.05,.03)$ | Two leading eigenvalues |
+| A | $(.17,.17,.17,.17,.16,.16)$ | $1$ |
+| B | $(.52,.23,.11,.07,.04,.03)$ | $52/23$ |
+| C | $(.38,.30,.15,.09,.05,.03)$ | $19/15$ |
 
-Tracing the native factor yields the specified register state; tracing the register yields the **same** native $\Gamma$ in all three cases. The six-dimensional register was selected, not derived from the six native E-pairs. This example proves the need for extension data. It supplies neither L0/L2 assignments nor actual purity/reflection/integration values of a missing full native matrix; the old numerical assignments did not establish those claims. Experience-related names remain hypotheses requiring calibrated observations.
+### How concentrated is the spectrum? {#геометрия-спектра}
 
-### Geometric Intuition: spectrum of $\rho_E$ in different states {#геометрия-спектра}
+For $\lambda_2>0$ the ratio of the two largest weights is invariant under unitary conjugation of this register. Both $(1/2,1/2,0,0,0,0)$ and the uniform six-component spectrum give 1. The first is supported on two dimensions and the second on six. Even the effective dimension $\exp S(\rho_E)$ differs, taking values 2 and 6. A native $G_2$ transformation preserves the ratio only if the chosen lift and readout guarantee it.
 
-The spectrum of a specified $\rho_E$ lies on an $(n-1)$-simplex. The psychological labels and level assignments in the following historical illustration are proposed interpretations, not measured examples or consequences of a native partial trace:
+[H] If the ratio predicts a narrower attentional focus, specify how to measure selectivity and test the prediction on new stimuli. A model using only this ratio must predict equal selectivity for the two spectra with ratio 1.
 
-| State | Spectrum pattern | $\lambda_1 / \lambda_2$ | Geometric analogy |
-|-------|-----------------|------------------------|-------------------|
-| Deep sleep (L0) | Flat: $\lambda_i \approx 1/n$ | $\approx 1.0$ | Point at the centre of the simplex — maximum entropy |
-| Wakefulness (L2) | Peaked: $\lambda_1 \gg \lambda_2$ | $2$--$5$ | Point near the vertex — one component dominates |
-| Meditation (L2) | Two-peaked: $\lambda_1 \approx \lambda_2 \gg \lambda_3$ | $1.1$--$1.5$ | Point on the edge of the simplex — two comparable components |
-| Flow (flow) | Moderately peaked | $1.5$--$3$ | Between vertex and edge — focus + context |
-| Dissociation | Flat with gap $\gamma_{EU} \to 0$ | $\approx 1$ | Centre of simplex, but coherences are severed |
+## Four components of a record
 
-**Key invariant.** The ratio $\lambda_1/\lambda_2$ is a measure of the **focus** of experience:
-- $\lambda_1/\lambda_2 \gg 1$: narrow focus (perception of a single object, acute pain)
-- $\lambda_1/\lambda_2 \approx 1$: broad scope (panoramic awareness, "pure consciousness")
-
-For $\lambda_2>0$, this is a spectral ratio invariant under unitary conjugation of the specified register. A native $G_2$ action preserves it only through a proved compatible lift/readout. The psychological labels in the illustration above are hypotheses, not consequences of that invariance.
-
----
-
-## Experiential Content: Four Components
-
-The following four components define a selected descriptor [D/I]. They require the augmented realization and stored trajectory; a single native $\Gamma$ does not determine arbitrary extension data or its past:
+[D/I] We use four fields to describe a history $z_{\le\tau}$ up to time $\tau$. The names of the fields express their proposed roles in the model.
 
 $$
 \mathrm{Exp}(z_{\le\tau}) := (\mathrm{Intensity}, \mathrm{Quality}, \mathrm{Context}, \mathrm{History})
 $$
 
-**Analogy with the painter's palette.** Imagine a palette with paints. **Intensity** — how much paint of each colour is on the palette (a lot of red, little blue). **Quality** — the colours themselves (red, blue, green). **Context** — the lighting in the studio, which changes the perception of colours. **History** — how the palette looked a minute ago (the painter just added yellow).
+### Spectral weights and intensity
 
-### Component 1: Intensity
+[D] Define $\mathrm{Intensity}(\rho_E)$ as the ordered list of eigenvalues with multiplicity. For the spectrum $(0.6,0.3,0.1)$ the first mode carries twice the weight of the second. The sum of the weights is always one. Even a change that makes every sound seem louder cannot increase all the weights at once. A model of absolute loudness must say how it predicts a rating under that constraint.
 
-Spectrum of eigenvalues of $\rho_E$:
-
-$$
-\mathrm{Intensity}(\rho_E) := \{\lambda_i\}_{i=1}^{n}, \quad \text{where } \rho_E|q_i\rangle = \lambda_i|q_i\rangle
-$$
-
-Intensity determines the amplitude of the interiority state (at L2+: **loudness**, **brightness**, **strength** of experience).
-
-**Numerical example.** Let $\rho_E$ have spectrum $\{0.6, 0.3, 0.1\}$. This means: the dominant component of experience occupies 60% of the "bandwidth," the second — 30%, the third — 10%. Like a bright red rose against a muted green garden with the barely audible hum of a bee.
-
-### Component 2: Quality
+### Spectral projectors and quality
 
 The canonical spectral record is
 $$
@@ -141,15 +80,15 @@ Each $P_\lambda$ projects onto the complete eigenspace for the distinct eigenval
 
 A separately calibrated quality-ray map may take values in $\mathbb P(\mathcal H_E)$; it need not select eigenvectors. Rays identify nonzero vectors differing by a nonzero complex scalar, and normalized representatives differ by phase. Interpreting these data as timbre, colour or character is an empirical bridge [I/H], not a consequence of diagonalization. See [spectral readouts and degeneracies](/docs/proofs/categorical/categorical-formalism#3-функтор-f-на-объектах).
 
-### Component 3: Context
+### Context
 
-Coherences between dimension $E$ and the others **[D]**:
+[D] Keep the six labelled [coherences](/docs/core/dynamics/coherence-matrix#недиагональные-элементы-когерентности) incident on $E$ in a fixed frame.
 
 $$
-\mathrm{Context}(\Gamma) := \{\gamma_{EA}, \gamma_{ES}, \gamma_{ED}, \gamma_{EL}, \gamma_{EO}, \gamma_{EU}\}
+\mathrm{Context}(\Gamma) := (\gamma_{EA},\gamma_{ES},\gamma_{ED},\gamma_{EL},\gamma_{EO},\gamma_{EU})
 $$
 
-**Interpretive illustration [I/H] (not a derived theorem):** in the proposed phenomenological reading, these [coherences](/docs/core/dynamics/coherence-matrix#недиагональные-элементы-когерентности) are hypothesized to modulate experience as follows:
+[I/H] Each proposed connection below needs an independent observation of the corresponding judgement.
 
 | Coherence | Proposed interpretive modulation **[I/H]** |
 |-----------|-------------------------------------------|
@@ -160,37 +99,31 @@ $$
 | $\gamma_{EO}$ | Emotional tone — connection to basic dispositions |
 | $\gamma_{EU}$ | Unity — how much experience is integrated into a unified "self" |
 
-### Component 4: History
+### History
 
-Trajectory of evolution of $\rho_E$ in time window $T_{\mathrm{mem}}$ **[D]**:
-
+[D] Fix a recording window $T_{\mathrm{mem}}>0$. Retain the time associated with every reading so that reversing the order generally changes the record.
 $$
-\mathrm{History}(\tau, T_{\mathrm{mem}}) := \{\rho_E(\tau') : \tau' \in [\tau - T_{\mathrm{mem}}, \tau]\}
+\mathrm{History}(\tau,T_{\mathrm{mem}})=h,\qquad
+h(s)=\rho_E(\tau+s),\quad -T_{\mathrm{mem}}\le s\le0.
 $$
 
-where $T_{\mathrm{mem}} > 0$ is the system's characteristic memory time. **Interpretive illustration [I/H]:** within this descriptive framework, the recorded history is hypothesized to ground adaptation, habituation, and expectations — associating **anticipation** (prediction of future $\rho_E$ from the past), **habituation** (decrease of intensity upon repeated stimulation), and **surprise** (divergence between expected and actual $\rho_E$) with trajectory-dependent readouts, rather than establishing them as theorems of the matrix formalism alone.
+An investigator may have the whole trajectory while the system itself can consult only its current state. The converse is also possible. In the [forecast experiment](/docs/core/foundations/continuation-goal#forecast) even the full observed history of the pair omits a separate counter used by the device. A forecast of habituation or surprise should specify which record the predictor actually receives and test its added value over the present state alone.
 
 ## Projective Space of Qualities
 
-### Motivation: why qualities are modelled in projective space [I]
-
-**Interpretive model [I]:** when a quality-ray readout is chosen, qualities of experience are represented not merely as a list of numbers, but as points in the **projective space** $\mathbb{P}(\mathcal{H}_E)$ equipped with a metric.
-
-In this representation, the **global phase is unobservable**: vectors $|q\rangle$ and $e^{i\theta}|q\rangle$ denote the same ray. Hence the mathematical space consists of **rays** — equivalence classes **[D]**:
+[I] In one proposed readout each quality label receives a point in the projective space $\mathbb{P}(\mathcal H_E)$. Multiplying a vector by any nonzero complex scalar preserves the same ray. For normalized representatives this freedom reduces to global phase. The space of rays is
 
 $$
 \mathbb{P}(\mathcal{H}_E) := (\mathcal{H}_E \setminus \{0\}) / \sim
 $$
 
-where the equivalence relation is:
+with the equivalence relation
 
 $$
 |\psi\rangle \sim |\phi\rangle \quad \Leftrightarrow \quad \exists c \in \mathbb{C}^*: |\psi\rangle = c|\phi\rangle
 $$
 
-**Analogy.** Think of compass directions. North-east is a direction, not a point. Doubling the compass needle does not change the direction. In the same way, doubling the vector $|q\rangle$ does not change the quality — the direction is the same.
-
-**Topology** (for $\dim(\mathcal{H}_E) = n$):
+For $\dim(\mathcal H_E)=n$ this gives the following properties.
 
 | Property | Description |
 |----------|-------------|
@@ -203,21 +136,17 @@ For finite $n$, this projective space is path-connected and compact. Compactness
 
 ## Fubini-Study Metric {#метрика-фубини-штуди}
 
-### Motivation: how to measure distance between experiences
-
-Intuitively, red is "closer" to orange than to blue. Pain in a finger is "closer" to pain in the hand than to the smell of a rose. But can this be formalised?
+A participant might report that red is closer to orange than to blue. To turn that judgement into a test we need a map fixed independently of the answer.
 
 Choose a complex inner product and the Fubini–Study geometry on its ray space. The formula below uses **unit-normalized representatives**; for arbitrary nonzero representatives divide the overlap by $\|\psi\|\,\|\phi\|$. The [enriched-Yoneda results](/docs/proofs/categorical/categorical-formalism#enriched-yoneda) then apply to this specified metric space. This is not a consequence that Čencov–Petz forces a unique quantum metric: [Petz classifies a family](/docs/core/foundations/mathematical-foundations#ченцов-петц), and a psychological metric still needs calibration.
 
-**Distance between qualities:**
+The distance between two rays is
 
 $$
 d_{FS}([|\psi\rangle], [|\phi\rangle]) := \arccos(|\langle\psi|\phi\rangle|) \in [0, \pi/2]
 $$
 
 where $[|\psi\rangle]$ is the equivalence class of vector $|\psi\rangle$ in $\mathbb{P}(\mathcal{H}_E)$.
-
-**In plain terms:** Take two vectors $|q_1\rangle$ and $|q_2\rangle$ representing two qualities. Compute their inner product (in absolute value). If it equals 1 — the qualities coincide. If 0 — they are maximally distinct. The Fubini-Study distance is the arccosine of this absolute value.
 
 **Numerical example.** Let $|q_{\text{red}}\rangle = \begin{pmatrix}1\\0\end{pmatrix}$ and $|q_{\text{orange}}\rangle = \begin{pmatrix}\cos 15°\\\sin 15°\end{pmatrix}$. Then:
 
@@ -229,14 +158,7 @@ $$d_{FS}(\text{red}, \text{blue}) = \arccos(0) = \pi/2 \approx 1.57 \text{ rad}$
 
 The assigned vectors have that distance ordering. Their colour names are illustrative; the ordering becomes a prediction about perception only after independently calibrating the colour-to-ray map.
 
-**Properties:**
-
-| Condition | Value | Interpretation |
-|-----------|-------|----------------|
-| $d_{FS} = 0$ | $\vert\psi\rangle = e^{i\theta}\vert\phi\rangle$ | Identical qualities |
-| $d_{FS} = \pi/2$ | $\langle\psi\vert\phi\rangle = 0$ | Maximally distinct qualities |
-
-**Infinitesimal form** for a differentiable unit-normalized local representative:
+For unit representatives $d_{FS}=0$ means the rays coincide and $d_{FS}=\pi/2$ means they are orthogonal. For a differentiable normalized local representative the line element is
 
 $$
 ds^2 = \langle d\psi|d\psi\rangle - |\langle\psi|d\psi\rangle|^2
@@ -302,31 +224,17 @@ Distinct register states can have the same spectrum. For example, $\rho_1=\opera
 
 Thus the spectrum alone does not identify the state, while the weighted projectors do. At a degeneracy a change of eigenbasis within one eigenspace does **not** produce a different state. Reading isospectral distinctions as “equal intensity, different quality” is a testable interpretation [I/H] after the readout is fixed, not a deduction about two experiences from the eigenvalue equation alone.
 
-## Examples of Cognitive Qualia (L2)
+## What would a quality prediction look like?
 
-The examples below propose interpretations within a **declared L2 model**: $A_1\land(P>2/7)\land(R\ge1/3)\land(\Phi\ge1)\land(D_{\rm diff}\ge2)$ with the chosen proxy/extension mode. Neither this predicate nor a spectral name proves that a system knows it experiences; higher predictive self-model claims require their own certificates. Fix observations and calibration before testing the proposed readings.
+The [L2 predicate](/docs/proofs/consciousness/interiority-hierarchy) requires $A_1$, strict $P>2/7$, $R\ge1/3$, $\Phi\ge1$ and the chosen $D_{\rm diff}\ge2$. These are properties of the model record. What a person will say about an individual stimulus requires a further prediction.
 
 ### The colour red [I/H]
 
-| Component | Mathematical representation | Proposed phenomenal interpretation **[I/H]** |
-|-----------|-----------------------------|---------------------------------------------|
-| Intensity | $\lambda_{\text{red}} \in [0, 1]$ | Brightness |
-| Quality | $[\vert q_{\text{red}}\rangle] \in \mathbb{P}(\mathcal{H}_E)$ | Shade of red |
-| Context | $\gamma_{EA}$ (attention), $\gamma_{EL}$ | Lighting, background |
-| History | $\rho_E(\tau - T_{\mathrm{mem}}) \to \rho_E(\tau)$ | Retinal adaptation |
-
-**Illustration [I/H] (hypothetical values, not derived or measured):** in this interpretive picture, looking at a red rose might be modelled by a dominant eigenvalue $\lambda_{\text{red}} \approx 0.7$, a ray $|q_{\text{red}}\rangle$ indexing the shade, high $\gamma_{EA}$ (attentional focus), and $\gamma_{EO}$ encoding emotional tone; after a minute of adaptation $\lambda_{\text{red}}$ decreases slightly via the history component.
+Have the participant match the shade and rate brightness separately. Vary the background while holding the central light fixed. Calibrate a map to rays on one set of displays. On new displays, ask whether the nearest ray predicts the chosen match and whether a spectral weight predicts brightness. A single high weight cannot identify a shade without a rule relating a mode to that shade. Repeat after adaptation to test whether the recorded history improves prediction.
 
 ### Pain [I/H]
 
-| Component | Mathematical representation | Proposed phenomenal interpretation **[I/H]** |
-|-----------|-----------------------------|---------------------------------------------|
-| Intensity | $\lambda_{\text{pain}} \in [0, 1]$ | Strength of pain |
-| Quality | $[\vert q_{\text{pain}}\rangle] \in \mathbb{P}(\mathcal{H}_E)$ | Sharp/dull/throbbing |
-| Context | $\gamma_{ES}$ (structure), $\gamma_{EO}$ | Localisation, emotions |
-| History | $\{\rho_E(\tau')\}_{\tau' \in [\tau - T_{\mathrm{mem}}, \tau]}$ | Sensitisation/desensitisation |
-
-**Illustration [I/H] (hypothetical values, not derived or measured):** in this interpretive mapping, the distinction between sharp and dull pain is represented as a difference in $|q_{\text{pain}}\rangle$ rather than $\lambda_{\text{pain}}$ alone; for example, intense dull pain ($\lambda = 0.8$, $|q_{\text{dull}}\rangle$) and mild sharp pain ($\lambda = 0.3$, $|q_{\text{sharp}}\rangle$) would differ in both components.
+A person can describe a pain as sharp or dull and also rate its strength. Compare descriptions at similar reported strength, then compare strength ratings within one description. A model using only strength should fail to separate qualities at the same rating when it assigns identical records. Test whether adding a ray or context improves prediction on held-out reports. An unavailable report leaves that comparison unresolved.
 
 ## The E-Slice and the Full Content (T-301) {#e-срез-и-полнота}
 
@@ -340,25 +248,15 @@ These are complementary typed records. Whether they identify a target quality re
 
 ## Connection to Neuroscience
 
-How does $\rho_E$ relate to neural correlates of consciousness (NCC)?
+[H] A proposed neural correlate needs measurements independent of the reports it is meant to predict. Specify how the neural signal is encoded in $\Gamma$, how $\rho_E$ is obtained and which observations would count against the prediction. For example, if the largest spectral weight predicts arousal, compare it with an independent assessment of arousal across new sessions. A successful test of that prediction would still leave content identification open.
 
-In neuroscience, NCC is the minimal neural mechanism sufficient for a specific experience. In UHM:
-
-| Neuroscientific term | Correspondence in UHM |
-|---------------------|----------------------|
-| NCC (neural correlate of consciousness) | Projection of $\Gamma$ onto the neural basis |
-| Contents of consciousness | $\rho_E$ (reduced matrix) |
-| Arousal level | $\lambda_{\max}(\rho_E)$ (dominant intensity) |
-| Connectivity (functional connectivity) | $\Phi$ (integration measure) |
-| Neural differentiation | $D_{\text{diff}}$ |
-
-These correspondences are proposed readouts [I/H], not derived identities with neural mechanisms. A study must specify its encoder, experiential register, observation law and independent behavioral target. If it tests the chosen L2 classification, it must evaluate $A_1$ and all four Cap$_2$ conditions, including strict $P>2/7$ and declared $D_{\rm diff}$, with uncertainty retained.
+Likewise $\Phi$ measures relative off-diagonal weight in a specified basis. Rotating to an eigenbasis sets it to zero for the same state. To compare it with functional connectivity we need both a fixed basis and a measurement of connectivity made independently of that basis choice.
 
 ## Unity of Experience
 
 ### The Binding Problem
 
-Neuroscience knows that colour is processed in area V4, shape in area IT, motion in MT. But we see a **unified** object: a red ball flying to the right. How are representations distributed across the cortex unified into a coherent experience?
+Show a red ball moving right and a blue ball moving left. Someone may correctly name both colours and both directions yet pair them incorrectly. Can a model predict **which colour went with which direction** beyond its success on the separate features?
 
 ### Candidate UHM Binding Hypothesis [H]
 
@@ -389,7 +287,7 @@ $C=\Phi R$ uses native global integration; it contains neither $b_{EU}$ nor $\Ph
 ```mermaid
 graph LR
     subgraph Input["Components"]
-        I["Intensity {λᵢ}"]
+        I["Spectral weights {λᵢ}"]
         Q["Spectral data {(λ, Pλ)}"]
         C["Context {γₑᵢ}"]
         H["History ρₑ#40;τ#41;"]
@@ -403,15 +301,9 @@ graph LR
     H --> Exp
 ```
 
-**Intensity space:** $(n-1)$-simplex $\Delta^{n-1} = \{\boldsymbol{\lambda} : \lambda_i \geq 0, \sum_i \lambda_i = 1\}$
+The spectral weights lie in the simplex $\Delta^{n-1}$. A separately chosen ray readout takes values in $\mathbb P(\mathcal H_E)$. The weighted spectral projectors determine the entire register state.
 
-**Quality-ray space, when this readout is chosen:** $\mathbb P(\mathcal H_E)$. The full register state is represented by its weighted spectral projectors or density matrix.
-
-## For Different Audiences
-
-### For Engineers
-
-**Computational complexity:**
+## Computing the record
 
 | Operation | Complexity | Note |
 |-----------|------------|------|
@@ -419,50 +311,6 @@ graph LR
 | Fubini-Study metric | $O(n)$ | Inner product |
 | Full metric $d_{\mathcal{E}}$ | $O(n^3+Mn^2)$ | $M$ sampled history matrices with the HS integrand; specified quadrature |
 
-**Practical discretisation of history:** Store $T_{\mathrm{mem}} / \Delta\tau$ states with step $\Delta\tau$. Typical value: 100–1000 time points.
+If the sampling step $\Delta\tau$ divides the window and both endpoints are included, $M=1+T_{\mathrm{mem}}/\Delta\tau$. Record the quadrature rule and preserve missing observations. A sampled trajectory can miss a difference between samples.
 
-### For Psychologists [I/H]
-
-As a proposed **interpretive illustration [I/H]** (not a proven theorem), the theory of interiority offers a candidate mathematical vocabulary for describing phenomenology once a calibrated readout is supplied:
-
-- **Spectrum of $\rho_E$** — proposed quantitative characterisation of the "palette" of interiority states (at L2+: experiences) **[I/H]**
-- **Fubini-Study metric** — proposed geometric measure of "distance" between quality rays **[I/H]**
-- **Context** — proposed model of how attention, mood, and embodiment modulate experience **[I/H]**
-- **History** — proposed descriptor for adaptation, habituation, and sensitisation **[I/H]**
-
-### For Researchers of Inner Landscapes [I/H]
-
-As a heuristic **interpretive illustration [I/H]** (not a theorem), experiential content is pictured as a candidate **map of inner space**:
-
-- **Intensity** corresponds to "how strongly?" **[I]**
-- **Quality** corresponds to "what exactly?" (colour, sound, emotion, bodily sensation) **[I]**
-- **Context** corresponds to "under what conditions?" (attentional focus, emotional background) **[I]**
-- **History** corresponds to "where did it come from and where is it going?" **[I]**
-
-**Hypothesis [H]:** altered states of consciousness are hypothesized to correspond to changes in the effective **geometry** of this representational space — for instance, contraction of distances between qualities (synesthesia) or expansion (heightened perception); testing any such correspondence requires a fixed calibrated readout and independent behavioural data.
-
-### What We Learned
-
-- The selected descriptor records a normalized register, its canonical spectral projectors, native context and history; completeness for a further target is a separate identification claim.
-- FS is a metric on declared normalized rays. Bures gives a full-state metric that remains defined at degeneracies; the old indexed-eigenvector sum does not.
-- Cross-frame equality requires the joint unitary readout/context/history transport above, including the E-projector and common clock. Native $G_2$ membership alone is insufficient.
-- Isospectral states may be different, while different eigenbases of the same degenerate state are not different states.
-- Binding via $b_{EU},\chi_{EU}$ or a fixed-basis $\Phi_E$ is an empirical hypothesis with a declared response and controls, not a clinical implication.
-- L2 means the chosen $A_1$ plus all four Cap$_2$ conditions, including strict purity and typed differentiation; it is not a phenomenal certificate.
-
-:::tip What's Next
-The theory of interiority has specified candidate descriptors and tests for declared experiential readouts. The next question: **how** can a system observe its own content? The answer is given by [Self-Observation](./self-observation) — the operator $\varphi$, the reflection measure $R$, and the consciousness measure $C = \Phi \times R$.
-
-For quantitative definitions of stress, cap, and free energy, see [Coherence Cybernetics definitions](/docs/applied/coherence-cybernetics/definitions).
-:::
-
----
-
-**Related documents:**
-- [Self-Observation](./self-observation) — operator $\varphi$ and reflection measure R
-- [Hard Problem](./two-aspect-monism) — philosophical analysis
-- [Dimension E](/docs/core/structure/dimension-e) — dimension of experience
-- [Dimension U](/docs/core/structure/dimension-u) — dimension of unity and measure $\Phi$
-- [Interiority Hierarchy](/docs/proofs/consciousness/interiority-hierarchy) — formal definitions L0→L1→L2→L3→L4
-- [Coherence Matrix](/docs/core/dynamics/coherence-matrix) — definition of $\Gamma$ and $\rho_E$
-- [CC Definitions](/docs/applied/coherence-cybernetics/definitions) — operational formulas for engineers
+Which of these fields can the system use to predict its own next response? [Self-observation](./self-observation) distinguishes that test from calculating $R$ or $C$ on the investigator’s record.

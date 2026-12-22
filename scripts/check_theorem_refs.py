@@ -60,7 +60,7 @@ _SITE = Path(__file__).resolve().parent.parent / "website"
 REGISTRY = str(_SITE / "docs" / "reference" / "status-registry.md")
 SOURCES = [str(_SITE / "docs" / "**" / "*.md*")]
 #: Строка реестра: `| T-123 | …` или `| T-123a | …` — возможно, жирная и/или зачёркнутая.
-ROW_RE = re.compile(r"^\|\s*\*{0,2}~{0,2}T-(\d+(?:\.\d+|[a-z])?)", re.M)
+ROW_RE = re.compile(r"^\|\s*\*{0,2}~{0,2}T-(\d+(?:\.\d+|[a-z])?)~{0,2}\*{0,2}\s*\|", re.M)
 #: Объявленный пропуск нумерации. Реестр называет номера, которые НЕ присвоены;
 #: без такой строки прибор ловил реестр на его же объявлении: единственные
 #: «ссылки» на T-167..T-169 — это фраза, сообщающая, что их нет.
@@ -109,7 +109,11 @@ def base(ident: str) -> int:
 #: иначе счётчик любой другой таблицы сошёл бы за номер теоремы.
 def declared() -> set[str]:
     text = Path(REGISTRY).read_text(encoding="utf-8")
-    out = {m.group(1) for m in ROW_RE.finditer(text)}
+    return set(registry_ids(text))
+
+
+def registry_ids(text):
+    yield from ROW_RE.findall(text)
     numbered_table = False
     for line in text.split("\n"):
         if not line.startswith("|"):
@@ -126,8 +130,7 @@ def declared() -> set[str]:
             m = re.match(r"^\*{0,2}~{0,2}(\d{1,3}(?:\.\d+|[a-z])?)$",
                          cells[0].strip("*~ "))
             if m:
-                out.add(m.group(1))
-    return out
+                yield m.group(1)
 
 
 def skipped() -> set[str]:
@@ -338,13 +341,23 @@ def main() -> int:
             self_bad.append((page, "страница отсутствует", "", ""))
             continue
         txt = fp.read_text(encoding="utf-8")
+        rows = collections.Counter(registry_ids(txt))
+        missing, extra = have - rows.keys(), rows.keys() - have
+        repeated = {key: count for key, count in rows.items() if count != 1}
+        if missing or extra or repeated:
+            self_bad.append((page, "нарушена однозначность номеров",
+                             (sorted(missing), sorted(extra), repeated), "каждый номер ровно один раз"))
+        if not ROWS_RE.search(txt):
+            self_bad.append((page, "не указано число строк", "", want["строк"]))
         for m in ROWS_RE.finditer(txt):
             self_seen += 1
             if int(m.group(1)) != want["строк"]:
                 self_bad.append((page, "строк", int(m.group(1)), want["строк"]))
             win = txt[m.end(): m.end() + 160]
             sp = SPAN_RE.search(win)
-            if sp:
+            if not sp:
+                self_bad.append((page, "после числа строк нужен диапазон", "", "T-min–T-max"))
+            else:
                 self_seen += 1
                 got = (int(sp.group(1)), int(sp.group(2)))
                 if got != (want["низ"], want["верх"]):
@@ -358,57 +371,9 @@ def main() -> int:
     if self_seen == 0:
         print("  ПУСТО: ни одной заявки не найдено — шаблоны разошлись с текстом")
         self_bad.append(("—", "знаменатель пуст", 0, 1))
-    # --- ОДИН НОМЕР — ОДНА ФОРМУЛИРОВКА ---
-    # Реестр пишет строки в нескольких таблицах, и нумерация у них СКВОЗНАЯ:
-    # Level 1 идёт 1..48 с буквенными вариантами, Level 2 продолжает 39..52,
-    # Level 3 — 53..90. Оттого номера 39..52 стоя́т сразу в двух живых таблицах
-    # под РАЗНЫМИ формулировками, и цитата такого номера двусмысленна: читатель
-    # не знает, на какую из двух он сослался. Прибор не решает, какая верна —
-    # это дело автора корпуса, — но обязан назвать число и не дать ему расти
-    # молча. Зачёркнутые строки и раздел снятых результатов не в счёт: там
-    # переиспользование номера объявлено.
-    coll = collections.defaultdict(list)
-    _regt = Path(REGISTRY).read_text(encoding="utf-8")
-    sec = ""
-    for i, line in enumerate(_regt.split("\n"), 1):
-        if line.startswith("#"):
-            sec = line.strip("# ").strip()
-        if not line.startswith("|"):
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if not cells or not re.fullmatch(r"~{0,2}\*{0,2}(T-)?\d{1,3}[a-z]?\*{0,2}~{0,2}", cells[0]):
-            continue
-        struck = cells[0].startswith("~~") or (len(cells) > 1 and cells[1].startswith("~~"))
-        if struck or "Retracted" in sec:
-            continue
-        body = cells[1] if len(cells) > 1 else ""
-        coll[re.sub(r"[~*]|T-", "", cells[0])].append((sec, re.sub(r"[^a-zа-я0-9]", "", body.lower())[:60]))
-    #: Таблицы-СПУТНИКИ перечисляют не соперничающую формулировку, а сведения О
-    #: том же результате: внешнюю опору («Goderis–Verbeure–Vets 1989») или сводку
-    #: универсального свойства. Номер, встреченный в такой паре, не двусмыслен —
-    #: он просто назван дважды. Смешивать эти два случая нельзя: первая редакция
-    #: этой проверки смешала и объявила 60 там, где всего 63, а настоящих 35.
-    COMPANION = ("Framework-conditional", "Universal Property")
-    dup = {k: v for k, v in coll.items() if len({b for _, b in v}) > 1}
-    real = [k for k, v in dup.items()
-            if not any(any(c in s for c in COMPANION) for s, _ in v)]
-    D_ALL = re.compile(r"\*\*(\d{1,3})\*\* (?:номеров несут по две живые строки"
-                       r"|numbers carry two live rows)")
-    #: Число стои́т ВНУТРИ того же жирного пролёта, что и слова, — «**настоящих
-    #: столкновений 35**», — и шаблон, искавший «**» после слов, не совпадал.
-    D_REAL = re.compile(r"(?:настоящих столкновений|genuine collisions)[:\s]{1,3}(\d{1,3})")
-    said_all, said_real = D_ALL.search(_regt), D_REAL.search(_regt)
+    # Сверяем полные ключи в каждой локали. Повтор номера запрещён
+    # даже при совпадении формулировок или при одинаковом начале строк.
     print(f"файлов {len(sorted(set(glob.glob(SOURCES[0], recursive=True))))}")
-    print(f"один номер — одна формулировка: всего {len(dup)}, настоящих {len(real)}"
-          + (f"; объявлено {said_all.group(1)}" if said_all else "; всего не объявлено")
-          + (f" и {said_real.group(1)}" if said_real else " и настоящих не объявлено"))
-    for got, said, name in ((len(dup), said_all, "всего"), (len(real), said_real, "настоящих")):
-        if said is None:
-            print(f"  реестр обязан назвать «{name}» сам — молчание успехом не считается")
-            self_bad.append((REGISTRY, f"столкновения ({name}) не объявлены", got, "—"))
-        elif int(said.group(1)) != got:
-            print(f"  РАСХОЖДЕНИЕ «{name}»: объявлено {said.group(1)}, посчитано {got}")
-            self_bad.append((REGISTRY, f"столкновения ({name})", int(said.group(1)), got))
 
     # --- СТРОКА РЕЕСТРА ПРОТИВ СВОЕЙ ЖЕ СТРАНИЦЫ ---
     # Строка реестра ссылается на раздел, где результат доказан. Если раздел с тех
@@ -433,7 +398,7 @@ def main() -> int:
     ROW_LINK = re.compile(r"\]\(/docs/([^)#]+)#([^)]+)\)")
     ROW_NUM = re.compile(r"^\|\s*\*{0,2}(T-[0-9]+[a-z]?)\*{0,2}\s*\|([^\n]*)$", re.M)
     stale, seen_anchor, seen_ret = [], 0, 0
-    for _num, _rest in ROW_NUM.findall(_regt):
+    for _num, _rest in ROW_NUM.findall(regtext):
         _m = ROW_LINK.search(_rest)
         if not _m:
             continue
@@ -496,26 +461,6 @@ def main() -> int:
         print("  правило: подпись ссылки есть обещание читателю о том, куда он попадёт")
         self_bad.append(("ссылки", "подпись против узла", len(link_bad), 0))
 
-    # --- ОБРАЩЕНИЕ ПО ИМЕНИ БЕЗ АДРЕСА (храповик) ---------------------------
-    # Прибор до сих пор разрешал ссылки ПО НОМЕРУ (`T-96`) и молчал о ссылках
-    # ПО ИМЕНИ: «по теореме Банаха», «by Girard's theorem». Имя не номер,
-    # разрешать нечего — и потому такие обращения не проверял никто.
-    #
-    # Почему имя опаснее номера: номер, которого нет, виден сразу, а имя
-    # выглядит убедительно всегда — у всякого знаменитого имени есть теорема,
-    # и читатель достраивает нужную сам. В соседнем корпусе math-foundations
-    # тот же просев дал 18 настоящих находок на 45 обращений, и они оказались
-    # не косметикой: одна ссылка была ПРИПИСАНА НЕ ТОМУ (обратимость каналов
-    # выдавалась за теорему Ульмана, который о подъёме очищений); другая звала
-    # лемму, доказанную внутри чужого доказательства и не имевшую номера;
-    # третья звала теорему, которой в корпусе НЕ БЫЛО ВОВСЕ.
-    #
-    # ЗАМЕР ЗДЕСЬ, а не перенос чужого числа: 371 файл, 85 обращений по имени
-    # (53 русских, 32 английских), из них 64 без адреса. Править разом 64
-    # места чужой прозы — значит рисковать той самой ошибкой приписки, от
-    # которой прибор и стережёт. Потому храповик: долг НАЗВАН числом и не
-    # растёт. Опускать базу по мере починки — руками и осознанно.
-    #
     # Адресом считается ссылка markdown, номер реестра T-N, параграф, глава
     # или номер вида N.M в окне вокруг обращения.
     NAME_RU = re.compile(r"(?:по|из|согласно|в силу|применяя)\s+"
@@ -524,7 +469,6 @@ def main() -> int:
     NAME_EN = re.compile(r"\bby\s+(?:the\s+)?([A-Z][a-z]+(?:[-\u2013][A-Z][a-z]+)*)"
                          r"(?:'s)?\s+(?:theorem|lemma|principle|formula)\b")
     NAME_ADDR = re.compile(r"\]\(|T-\d+|§\d|\d+\.\d+|Глав[аеы]\s+\d|[Cc]h\.\s*\d")
-    NAME_BASE = 60          # 64 → 62 (25.09: кампания прецедентов дописала адреса); 62 → 60 (25.09: пропагация хвостов дала адреса); опускать руками, не поднимать
     name_seen = 0
     name_bad = []
     _paths = set()
@@ -540,17 +484,11 @@ def main() -> int:
                     continue
                 name_bad.append((_path, _t[:_m.start()].count("\n") + 1,
                                  _m.group(0).replace("\n", " ")))
-    print(f"обращение по имени: всего {name_seen}, без адреса {len(name_bad)} "
-          f"(база храповика {NAME_BASE})")
-    if len(name_bad) > NAME_BASE:
-        print(f"  ХРАПОВИК: безадресных обращений стало больше базы "
-              f"({len(name_bad)} > {NAME_BASE})")
-        for _p, _ln, _w in name_bad[-12:]:
-            print(f"  {_p}:{_ln}: «{_w}» — имя названо, адрес нет")
-        print("  правило: имя не заменяет адреса; либо адрес, либо довод на месте")
-        self_bad.append(("имена", "обращение без адреса", len(name_bad), NAME_BASE))
-    elif len(name_bad) < NAME_BASE:
-        print(f"  храповик можно опустить: было {NAME_BASE}, стало {len(name_bad)}")
+    print(f"обращение по имени: всего {name_seen}, без адреса {len(name_bad)}")
+    if name_bad:
+        for _p, _ln, _w in name_bad:
+            print(f"  {_p}:{_ln}: «{_w}» — нужен точный адрес или довод на месте")
+        self_bad.append(("имена", "обращение без адреса", len(name_bad), 0))
 
     if self_bad:
         return 1

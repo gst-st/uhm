@@ -77,6 +77,18 @@ Compare an agent with and without a specified feedback signal at matched task ac
 
 [Pr] Test all starts and allowed errors at the minimum and one reading below. The task harness alone retains the start, error locations and goal for scoring. Pass the ordered sensor replies and available actions through the normal interface. Let the shared policy choose the command. Score the actual final position. Perfect performance below the bound calls for checking the information path and trial coverage. Failure above it can expose a limitation of the tested policy. Neither result classifies experience. The [signal and prompt experiment](../empirical/overview#order-test) separately tests what the policy retained.
 
+### Predict the next decision or its timing? {#forecast}
+
+One bit can name the next branch of a two-way decision. How much must an agent retain to predict **when** it will first take that branch? In the [continuation model](/docs/core/foundations/continuation-goal#forecast) start with a pair ready at level $m\ge4$. It stops at the first decision with a separate counter $x>m$. After preparation, reset the output completely at each contact and connect only sensors 2 and 3. Each completed encounter increases the count by two and the level by one.
+
+[T] The number of complete encounters before the stop is
+$$
+D_m(x)=\max(0,m+1-x).
+$$
+All $m+2$ values occur in preparations with identical histories of the pair, including the switch. Its earlier sensor connections and the counter itself are hidden from that history. At $m=4$ the possible answers run from zero to five. Exact prediction at fixed $m$ therefore requires at least $m+2$ distinguishable memory states. Recording the delay suffices for this specific test.
+
+[Pr] To test forecasting, expose the recorded sensor replies during preparation on some runs and withhold that channel on matched runs. Keep the forecast deadline before the next contact. Score the branch and the delay separately. On runs with identical available histories, consistently different correct forecasts would be evidence of another information path. Even an accurate forecast based on the replies leaves open whether the system experienced anticipation.
+
 ## Architecture comparisons require calibration {#сводная-таблица}
 
 Architecture names (MLP, Transformer, agent loop, AGI) do not determine $P,R,\Phi$ or a cognitive level. These quantities require a specified state encoder and diagnostics. In particular the canonical $R=1/(7P)$ lies in $[1/7,1]$; assigning $R\approx0$ from absence of an explicit self-model confuses it with other reflection diagnostics. Numerical self-modeling does not alone validate a phenomenal interpretation.

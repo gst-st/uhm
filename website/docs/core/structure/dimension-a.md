@@ -6,117 +6,23 @@ description: Dimension I — the capacity to distinguish
 
 # Dimension I: Articulation (A)
 
-## What this chapter is about
+Two buttons may light up the same lamp. If a further command succeeds after one button and fails after the other, the device distinguishes the inputs. Seeing that distinction costs one more action.
 
-This chapter is devoted to the first dimension of the Holon — **Articulation**. You will learn:
+## When a difference exists {#различение-как-творение}
 
-- Why **distinction** is the most fundamental act, without which no existence is possible;
-- How the idea of distinction developed from Frege and Spencer-Brown to quantum mechanics;
-- What a projection operator is and why it is the precise mathematics of distinction;
-- How the population $\gamma_{AA}$ determines the "acuity of vision" of the system;
-- Which three lines of the Fano plane pass through Articulation.
+To test **articulation**, exhibit two preparations, an allowed sequence of interventions and a difference between the records. For random outcomes compare laws of records. Preparations that no such experiment separates are the same [operational state](../../reference/mathematical-kernel#operational-kernel) relative to the available instruments.
 
-:::info Who this chapter is for
-If you are reading about UHM for the first time — start with the [overview of dimensions](./dimensions). If you are already familiar with the seven dimensions and want to understand the first one more deeply — you are in the right place.
-:::
+### Making and finding a distinction {#историческая-предтеча}
 
-## Function
+Drawing a boundary on paper, adding a sensor and physically preparing two different states are different operations. Disconnect the sensor. Can another detector still find the difference? Undo the preparation. Can the same sensor still see it?
 
-**To distinguish, to single out, to define boundaries.**
+## A single lamp {#интуитивное-объяснение}
 
-## Historical precursor {#историческая-предтеча}
+With unknown initial phase, the periodic signal 1100 has four distinct two-bit windows. In 1000 the window 00 occurs twice. Both periods are four, yet recovering phase in the second case takes three readings. The [experiment with errors](../foundations/common-history#return) gives the exact cost of faulty bits.
 
-The idea that distinction underlies everything has appeared in the thought of many eras.
+## Binary projection {#проекционный-оператор}
 
-**Gottlob Frege** (1879), in *Begriffsschrift*, laid the foundations of formal logic, showing that all logical thinking begins with the act of **distinction** — with defining what falls under a concept and what does not. The boundary of a concept is the first distinction, without which there is neither truth nor falsehood.
-
-**George Spencer-Brown** (1969), in *Laws of Form*, expressed this intuition with utmost concision:
-
-> *Draw a distinction.*
-
-— Make a distinction. This is the single instruction from which Spencer-Brown derives all of logic and arithmetic. Distinction is primary: before one can say "this is", one must separate "this" from "not-this". The space divided by a mark gives rise to two sides — and this is sufficient for form to arise.
-
-**Gregory Bateson** (1972) developed the idea in a cybernetic key:
-
-> *Information is a difference that makes a difference.*
-
-Not every difference is informative. Information arises when a difference made in one place **affects** something in another. If a thermometer distinguishes "hot" from "cold" but this distinction acts on nothing — there is no information. If, however, this distinction switches on a heater — a bit of information arises.
-
-**Niels Bohr** and the Copenhagen interpretation of quantum mechanics (1920s) established that **measurement** — the act of distinguishing a state — is not a neutral procedure, but a fundamental process that changes reality. Before measurement a quantum system has no definite value of an observable; measurement (= distinction) **creates** definiteness.
-
-In UHM all these ideas converge in a single dimension: **Articulation ($A$)** — the system's capacity to make distinctions, and thereby to generate form, information, and being.
-
-## Distinction as an act of creation {#различение-как-творение}
-
-Why is distinction not merely a cognitive operation, but an **ontological act** that generates being?
-
-Consider physics. Before a quantum measurement the electron has no definite position — it is in superposition. The act of measurement (= the distinction "here / not-here") **creates** a definite position. This is not an epistemic limitation of our knowledge, but an ontological fact: definiteness arises **from** distinction.
-
-Consider biology. A single-celled organism, separated from its environment by a membrane, exists **by virtue of** this distinction "inside / outside". Without the membrane there is no organism — only a solution of molecules. The membrane is not a wall (a wall isolates), but a **selective filter**: it distinguishes what to admit and what to reject. This is articulation at the molecular level.
-
-Consider mathematics. A set is defined by a **predicate** — a rule distinguishing members of the set from non-members. Without a predicate (without distinction) there is no set, and without sets there is no mathematics. Cantor's notion of a set is the formalisation of articulation.
-
-Thus, from quantum physics to abstract mathematics, **distinction is primary**: it does not describe what already exists, but **brings into existence** what exists. This is precisely the principle embodied in dimension $A$.
-
-## Description
-
-Articulation is the Holon's capacity to make distinctions. Without distinction there is no form, no information, no being.
-
-:::info Ontological status
-Articulation is an **aspect** of the configuration $\Gamma$, not a separate entity. "The Holon articulates" means: in the coherence matrix $\Gamma$ the projection onto the basis vector $|A\rangle$ is active.
-:::
-
-:::warning Primacy of A
-Removing dimension $A$ violates **all three axioms** (AP), (PH), (QG) — this is the only dimension with this property. See [proof](../../proofs/minimality/theorem-minimality-7#случай-n--0-удаление-артикуляции-a).
-
-This does not imply a "hierarchy of importance" — all 7 dimensions are necessary. But $A$ is logically primary: the remaining dimensions **presuppose** distinction.
-:::
-
-**The primary act of reality is the act of distinction:** "Draw a distinction" (Spencer-Brown, *Laws of Form*, 1969). Something separates from the background — this is the minimal condition for the existence of form.
-
-## Intuitive explanation {#интуитивное-объяснение}
-
-### Analogy with vision
-
-Imagine a world of absolute uniformity — neither light nor dark nor colour. In such a world there is nothing to see, because **nothing can be distinguished**. The first thing the eye does is distinguish light from dark. This is not merely biology — it is an **ontological act**: without the distinction "light / dark" there is no form, no object, no space.
-
-When an infant first opens its eyes, the world is a blurred smear. Gradually the visual cortex learns to make ever finer distinctions: figure and ground, face and wall, mother and not-mother. Every new distinction is growth of articulation.
-
-### Analogy with birth
-
-The first cry of a newborn is the first distinction "I / not-I". Until that moment the organism was part of the mother's body; the boundaries were diffuse. The cry is the physical expression of the appearance of a **boundary**: there is an inside (lungs filled with air) and an outside (the cold world). This is the simplest act of articulation at the level of a living being.
-
-### Analogy with drawing
-
-A blank sheet of paper is pure potentiality. A single pencil line divides the sheet into two regions. This is the minimal act of distinction, and it irreversibly changes the sheet: now there is a "left side" and a "right side"; there is form. This is precisely what Spencer-Brown had in mind.
-
-## Mathematical representation
-
-### Projection operator — the mathematics of distinction {#проекционный-оператор}
-
-The projection operator $P$ that singles out a subspace from $\mathcal{H}$:
-
-$$
-P^2 = P \quad \text{(idempotency)}
-$$
-
-$$
-P^\dagger = P \quad \text{(Hermiticity)}
-$$
-
-**What does this mean intuitively?** Imagine a polarising filter for light. When unpolarised light passes through the filter, only a certain polarisation passes through — the rest is cut off. If the already-filtered light is passed through the same filter again, nothing changes — the transmitted light is already "correct". This is idempotency: $P^2 = P$, repeated distinction does not change the result.
-
-Hermiticity $P^\dagger = P$ guarantees that distinction is an **objective** operation: the result does not depend on which "side" we are looking from.
-
-The projection operator divides the space into two parts:
-
-$$
-\mathcal{H} = \mathrm{Im}(P) \oplus \mathrm{Ker}(P)
-$$
-
-where $\mathrm{Im}(P)$ is what is singled out, $\mathrm{Ker}(P) = \mathrm{Im}(I - P)$ is the background.
-
-This is the precise mathematical formulation of Spencer-Brown's "Draw a distinction": the space is divided into two non-intersecting parts, and every element belongs to exactly one of them.
+One implementation in a matrix model uses an orthogonal projector $Q$. The identities $Q^2=Q=Q^\dagger$ split the space into mutually orthogonal image and kernel. Selecting the instrument is part of specifying the experiment. For a normalized pure vector $\psi$ write the projector as $P$.
 
 ## Articulation operations
 
@@ -127,199 +33,47 @@ This is the precise mathematical formulation of Spencer-Brown's "Draw a distinct
 | Measurement | $\langle\psi\vert P\vert\psi\rangle$ | Probability of being found in the subspace |
 | Decomposition | $\sum_i P_i = I$ | Complete classification (partition) |
 
-## Complete system of projectors
+The last row assumes pairwise orthogonal projectors. On a mixed state, outcome $i$ has probability $\operatorname{Tr}(\Gamma P_i)$. Specifying probabilities leaves the post-measurement state open.
 
-Full distinction requires an **orthogonal partition** of the space:
+## What the A weight reports {#населённость}
 
-$$
-\sum_{i=1}^{n} P_i = I, \quad P_i P_j = \delta_{ij} P_i
-$$
+$\gamma_{AA}=\langle A|\Gamma|A\rangle$ is the probability of one outcome in a chosen frame. The state $I/7$ assigns it $1/7$. Zero weight still permits six mutually orthogonal preparations on the other axes, perfectly distinguishable by a complete measurement in the same frame.
 
-The condition $P_i P_j = \delta_{ij} P_i$ means: the projectors are **orthogonal** — the distinguished categories do not intersect.
+## Information gained {#артикуляция-и-информация}
 
-**Connection with the spectral decomposition:**
+### Two instruments on the same ensemble {#артикуляция-количество}
 
-Any Hermitian operator $A$ decomposes through its projectors:
+Prepare either vector with equal probability,
 
 $$
-A = \sum_i a_i P_i
+\psi_\pm=(|A\rangle\pm|S\rangle)/\sqrt2 .
 $$
 
-where $a_i$ are eigenvalues and $P_i$ are projectors onto eigensubspaces. Measuring operator $A$ is the **articulation** of its spectrum.
+Both give $\gamma_{AA}=1/2$. Measuring in the named frame gives zero bits about the sign. Projecting onto $\psi_+$ gives one bit. Perfectly identifying one of $n$ equiprobable preparations gives $\log_2 n$ bits about its label. The entropy of each pure state in the example is zero.
 
-## Population $\gamma_{AA}$ — measure of distinguishing capacity {#населённость}
+## Stress on A {#стресс-артикуляции}
 
-The diagonal element of the [coherence matrix](../../core/dynamics/coherence-matrix) $\gamma_{AA}$ is the **population** of the Articulation dimension. It shows what fraction of the Holon's "resource" is directed towards distinction.
+### Where the formula comes from {#вывод-формулы-напряжения}
 
-$$
-\gamma_{AA} = \langle A | \Gamma | A \rangle \in [0, 1], \quad \sum_{k} \gamma_{kk} = 1
-$$
-
-### What the value of $\gamma_{AA}$ means
-
-| Value of $\gamma_{AA}$ | Interpretation | Example |
-|------------------------|----------------|---------|
-| High ($\gg 1/7$) | Over-segmentation, excessive fine-graining | Rigid hyper-differentiation of every perturbation |
-| Around $1/7$ | Balanced distinguishing capacity | Healthy attention, adequate filtering |
-| Low ($\ll 1/7$) | Weakened capacity to make distinctions | Deep sleep, coarse-grained or blurred boundary detection |
-| $\to 0$ | Loss of axis discrimination in the readout | Degenerate readout along the $A$-axis (note: $\gamma_{AA}$ is an axis population, not a clinical diagnosis) |
-
-:::warning The equilibrium value is not $1/7$
-The stationary state $\rho^*$ of the Holon, determined by the [evolution equation](../../core/dynamics/evolution), does not in general give $\gamma_{AA} = 1/7$. The equilibrium depends on the sector profile — the "characteristic passport" of the system. The value $1/7$ is only the average over the fully mixed state $I/7$.
-:::
-
-## Articulation and information {#артикуляция-и-информация}
-
-Every act of distinction generates information. If a system distinguishes $n$ alternatives with equal probability, the information content is $\log_2 n$ bits. A single binary distinction (yes/no) is **1 bit**, the minimal unit of information.
-
-Connection of articulation with von Neumann entropy $S(\Gamma) = -\mathrm{Tr}(\Gamma \ln \Gamma)$:
-
-- Maximum entropy $S = \ln 7$ — the fully mixed state $I/7$; no dimension is singled out. The Holon makes no distinctions.
-- Minimum entropy $S = 0$ — a pure state, maximum distinction. But a pure state in one dimension ($\gamma_{AA} = 1$) means total loss of all the others — this is not "good" articulation, but pathological one-sidedness.
-- **Optimal articulation** is an intermediate state: enough distinctions to single out structure, but not so many as to lose connectedness with the other dimensions.
-
-This accords with the [purity threshold](../../core/foundations/axiom-septicity) $P_{\text{crit}} = 2/7$ **[D]**: the operational viability criterion requires purity above $2/7$, i.e. when the configuration stands sufficiently far from the maximally mixed background $I/7$.
-
-### Articulation and amount of information {#артикуляция-количество}
-
-The connection between articulation and information can be made quantitative. Consider a Holon with coherence matrix $\Gamma$. The information contained in the configuration is determined by the difference between the maximum entropy and the actual entropy:
+[D] Choose the same deficit scale for all seven axes. Set it to 1 at zero weight and to 0 at $1/7$ and above. Requiring linear interpolation between the two points now gives a unique answer
 
 $$
-I(\Gamma) = \ln 7 - S(\Gamma) = \ln 7 + \mathrm{Tr}(\Gamma \ln \Gamma)
+\sigma_k=\max(0,1-7\gamma_{kk}).
 $$
 
-- At $\Gamma = I/7$: $I = 0$ — the system carries no information; distinctions are absent.
-- At a pure state: $I = \ln 7 \approx 1.95$ nats — the maximum of information, but at the cost of losing six of the seven dimensions.
-- At the consciousness threshold $P = 2/7$: $I > 0$ — the system already carries information distinguishing it from noise.
+Squaring the function preserves both endpoints. Both scales miss the phase difference above. [What the readings can recover](../dynamics/viability#panel).
 
-Thus, articulation is not an abstract capacity: it is **measurable** through the information content of the configuration.
+## Change over time {#артикуляция-в-динамике}
 
-## Articulation stress $\sigma_A$ {#стресс-артикуляции}
+For a fixed projector $\dot p=\operatorname{Tr}(Q\dot\Gamma)$. Moving the detector adds $\operatorname{Tr}(\dot Q\Gamma)$. Combining these contributions can make an instrument change look like a change in the source.
 
-### Derivation of the stress formula σ from first principles {#вывод-формулы-напряжения}
+### Testing an acquired distinction {#рост-артикуляции}
 
-The stress formula $\sigma_k = \mathrm{clamp}(1 - 7\gamma_{kk},\; 0,\; 1)$ is a model definition [D]. It is unique only within the declared affine interpolation with the two endpoint values; state-space geometry alone does not select it.
+On matched copies, record the pairs separated by the initial actions. Let the source [build a new way to observe](../foundations/acquired-observation). Present a previously indistinguishable pair using fresh preparations.
 
-**Step 1. Motivation from equilibrium.** The maximally mixed state $\Gamma = I/7$ is the quantum analogue of thermodynamic equilibrium. In it all diagonal elements are equal: $\gamma_{kk} = 1/7$ for all $k$. No dimension is singled out, none is suppressed. It is natural to define stress as the **deficit** of population relative to this equilibrium value.
+### Connection with structure {#развёрнутые-связи}
 
-**Step 2. The "fair share" principle.** Since $\mathrm{Tr}(\Gamma) = 1$ and the number of dimensions is $N = 7$, the "fair share" of each dimension is $1/N = 1/7$. We impose the requirements:
-
-- $\sigma_k = 0$ when $\gamma_{kk} = 1/7$ — equilibrium, no deficit;
-- $\sigma_k = 1$ when $\gamma_{kk} = 0$ — complete absence of the dimension, maximum stress.
-
-These two conditions uniquely fix the scale.
-
-**Step 3. Linear interpolation.** The simplest (linear) function satisfying both boundary conditions:
-
-$$
-\sigma_k = 1 - N \cdot \gamma_{kk} = 1 - 7\gamma_{kk}
-$$
-
-The affine assumption is explicit. Smoothness alone gives a local linear approximation with an unspecified derivative; it does not select the global slope or interpolation.
-
-**Step 4. Clamping.** The population $\gamma_{kk}$ can exceed $1/7$ (up to $1$ for a pure state in the given dimension). When $\gamma_{kk} > 1/7$ the unclamped formula gives $\sigma_k < 0$, which would mean "surplus" — but stress is by definition **non-negative** (the absence of deficit is zero, not negative stress). Likewise, $\sigma_k > 1$ is impossible since $\gamma_{kk} \geq 0$. Therefore:
-
-$$
-\sigma_k = \mathrm{clamp}(1 - 7\gamma_{kk},\; 0,\; 1)
-$$
-
-**Step 5. Declared interpolation and covariance.** Choose a population-only stress with the same function on every labelled axis [D]. If it is affine on $[0,1/7]$, equals one at zero and zero at $1/7$, elementary interpolation uniquely gives $1-7\gamma_{kk}$ on that interval. Nonnegative continuation by zero gives the displayed clamp. Permuting axes then permutes the stress vector [T at this choice]. Atomic dissipator symmetry does not force a population-only diagnostic, the affine assumption, or full-dynamics symmetry when the Hamiltonian and feedback distinguish axes. The atomic operator list is the model convention T-5 [D].
-
-**Step 6. Scope of the formula.** The diagnostic is $\sigma_k=\max(0,1-7\gamma_{kk})$. Many nonlinear functions have the same endpoints; the affine choice selects this one. A smooth local Taylor expansion does not fix its slope from two global endpoints. A population-only vector cannot determine purity for arbitrary states: states with the same diagonal and different coherences have the same stress but different $P$. Any stress/viability equivalence must state additional model restrictions; see [the corrected CC theorem](../../applied/coherence-cybernetics/theorems#теорема-101-эквивалентность-условий).
-
-## Articulation in dynamics {#артикуляция-в-динамике}
-
-The population $\gamma_{AA}$ is not static — it evolves in [internal time](../../proofs/dynamics/emergent-time) $\tau$ according to the [Lindblad equation](../../core/operators/lindblad-operators):
-
-$$
-\frac{d\gamma_{AA}}{d\tau} = -i[H_\Omega, \Gamma]_{AA} + \sum_k \left( L_k \Gamma L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \Gamma\} \right)_{AA} + \mathcal{R}_{AA}
-$$
-
-where $\mathcal{R}$ is the [replacement operator](../../core/operators/lindblad-operators) modelling the connection with [Ground (O)](./dimension-o).
-
-### What happens when articulation is lost
-
-When $\gamma_{AA}$ decreases, the system loses the capacity to make distinctions. Here is how this manifests at different levels:
-
-| Process | What happens to $\gamma_{AA}$ | Consequence |
-|---------|-------------------------------|-------------|
-| Falling asleep | Gradual decrease | Blurring of figure/ground boundaries, reduced attention |
-| Coarse-graining / noise injection | Chronic decrease | Progressive loss of feature separability in the readout |
-| Selective boundary softening | Controlled decrease | Reduced boundary sharpness while preserving other coherences (e.g., $\gamma_{EE}$) |
-| Over-segmentation | Sharp upward jump | Hyperarticulation: fine fragmentation at the expense of integration |
-
-:::info Loss of articulation ≠ loss of consciousness
-A decrease in $\gamma_{AA}$ does not automatically mean loss of consciousness. The consciousness threshold is [determined](../../core/foundations/axiom-septicity) by four conditions ($P > 2/7$, $R \geq 1/3$, $\Phi \geq 1$, $D \geq 2$), where $P$ is the purity of the **entire** matrix $\Gamma$, not of a single element. One can have low $\gamma_{AA}$ but high purity due to other dimensions — as in deep meditation, when distinctions are blurred but interiority ($\gamma_{EE}$) is high.
-:::
-
-### Growth of articulation {#рост-артикуляции}
-
-Articulation can not only be lost, but also grow. Here are examples of processes in which $\gamma_{AA}$ increases:
-
-| Process | What happens to $\gamma_{AA}$ | Consequence |
-|---------|-------------------------------|-------------|
-| Learning to recognise | Growth from initial level | A child learns to distinguish letters — new projectors "switch on" |
-| Scientific classification | Steady growth | Linnaeus created systematics — the world is distinguished into species, genera, families |
-| Language acquisition | Stepwise growth | Each new word is a new distinction; vocabulary = measure of articulation |
-| Instrument calibration | Targeted growth | A telescope with better resolution distinguishes more detail |
-
-:::tip Articulation and development
-The development of any system — from an organism to a civilisation — can be described as **growth of articulation**: an increase in the number and fineness of distinctions made. A child who has learned to tell a cat from a dog, and then to distinguish breeds, demonstrates growth of $\gamma_{AA}$ in the cognitive domain.
-:::
-
-## Examples
-
-| Level | Example | What is distinguished | Mechanism |
-|-------|---------|----------------------|-----------|
-| Physical | Cell membrane | Inside / outside | Lipid bilayer — a physical boundary |
-| Physical | Particle detector | Types of particles | Projective measurement (literally $P$) |
-| Biological | Immune system | Self / non-self | MHC receptors distinguish antigens |
-| Biological | Retina | Light / dark | Photoreceptors — firing threshold |
-| Cognitive | Attention | Figure / ground | Selective activation of neural patterns |
-| Cognitive | Perception | Objects | Segmentation of the perceptual field |
-| Logical | Definition | Concept / non-concept | Intensional boundary (Frege) |
-| Logical | Classification | Categories | Complete projector system $\sum P_i = I$ |
-| Social | Language | Phonemes | Minimal distinctive units of sound |
-| Social | Law | Lawful / unlawful | Legal qualification — an act of distinction |
-
-## Connection with other dimensions
-
-```mermaid
-graph LR
-    A["A — Articulation"] --> S["S — creates elements of structure"]
-    A --> D["D — defines what changes"]
-    A --> L["L — provides material for connections"]
-    A --> E["E — distinguishes qualities of interiority"]
-    A --> O["O — distinguishes the system from the source"]
-    A --> U["U — provides what is to be integrated"]
-```
-
-### Detailed connections {#развёрнутые-связи}
-
-**A → S (Articulation → Structure):** Structure arises from distinctions. A crystal lattice is a set of distinguished positions in space. Grammar is a set of distinguished syntactic categories. Without articulation there are no elements from which structure can be built. Coherence $\gamma_{AS}$ shows how **structured** the distinctions are — not chaotic, but forming a stable pattern.
-
-**A → D (Articulation → Dynamics):** For something to change, one must first distinguish one state from another. Dynamics is the transition from state $|\psi_1\rangle$ to $|\psi_2\rangle$, and the very fact that we distinguish these two states is the work of articulation. Coherence $\gamma_{AD}$ is the temporality of distinctions: how quickly the system makes new distinctions.
-
-**A → L (Articulation → Logic):** Logic operates on distinguished entities. The law of identity ($A = A$) presupposes that $A$ is distinguished from non-$A$. The law of non-contradiction ($\neg(A \wedge \neg A)$) — that the distinction is sharp. Coherence $\gamma_{AL}$ is the logicality of distinctions, their consistency.
-
-**A → E (Articulation → Interiority):** Conscious experience is differentiated: we distinguish red from blue, pain from pleasure. Without articulation there are no qualia — only undifferentiated "noise" of experience. Coherence $\gamma_{AE}$ is **apperception**, the awareness of distinctions.
-
-**A → O (Articulation → Ground):** The very distinction of the system from its ground (environment, source) is an act of articulation. Coherence $\gamma_{AO}$ is the rootedness of distinctions, their connection with the "soil".
-
-**A → U (Articulation → Unity):** To integrate, one must first have distinguished parts. Unity is not uniformity, but **unity of multiplicity**. Coherence $\gamma_{AU}$ is the integratedness of distinctions, their contribution to the whole.
-
-## Coherence with A
-
-The elements $\gamma_{Ai}$ of the coherence matrix describe the connection of articulation with the other dimensions:
-
-| Coherence | Interpretation |
-|-----------|----------------|
-| $\gamma_{AS}$ | Structuredness of distinctions |
-| $\gamma_{AD}$ | Temporality of distinctions (distinctions in time) |
-| $\gamma_{AL}$ | Logicality of distinctions (consistency) |
-| $\gamma_{AE}$ | Awareness of distinctions (apperception) |
-| $\gamma_{AO}$ | Rootedness of distinctions (connection with the source) |
-| $\gamma_{AU}$ | Integratedness of distinctions (contribution to the whole) |
+Using this distinction later requires [retaining it](./dimension-s#структура-и-память). A signal lost before the decision cannot help with that decision.
 
 ## Articulation and the Fano plane {#артикуляция-и-фано}
 
@@ -357,39 +111,6 @@ graph TD
 The assignment $A=e_1\in\operatorname{Im}\mathbb O$ belongs to the declared oriented orthonormal frame. For a specified positive octonionic three-form, its stabilizer is $G_2$ [T]. This group identity does not uniquely assign functional names to axes or determine a physical encoder. [Reversible-identification assumptions](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) give a conditional comparison theorem. Incidence can constrain labels **after** the required marks are supplied; those marks and the remaining label convention are model data. The [structural derivation](/docs/proofs/minimality/theorem-octonionic-derivation) states the additional algebraic inputs, and [the frame discussion](./dimensions#октонионная-интерпретация) distinguishes its symmetries from physical gauge equivalence.
 :::
 
-## Gradations of articulation {#градации-артикуляции}
+## Comparing discriminations {#градации-артикуляции}
 
-Articulation is not a binary property ("present / absent"), but a **continuous scale** with qualitatively distinct levels:
-
-#### Level 0: Absence of distinctions ($\gamma_{AA} \approx 0$)
-
-Fully mixed state — "white noise". No boundaries, no form, no information. The physical analogue is thermal equilibrium at infinite temperature, where all configurations are equally probable.
-
-#### Level 1: Binary distinction ($\gamma_{AA} \sim 0.05$)
-
-A single distinction: "something / nothing", "figure / ground", "I / not-I". This is sufficient for the simplest form of existence (cell membrane), but insufficient for structured behaviour.
-
-#### Level 2: Categorical distinction ($\gamma_{AA} \sim 1/7$)
-
-Multiple distinctions organised into a system of categories. A complete projector system $\sum P_i = I$ — every object is assigned to a category. This is the level of balanced perceptual discrimination: the environment is partitioned into distinct objects, properties, and relations.
-
-#### Level 3: Hierarchical distinction ($\gamma_{AA} > 1/7$)
-
-Distinctions have **levels of nesting**: species within genera, genera within families, families within orders. This is the level of scientific classification — Linnaean taxonomy, Mendeleev's periodic table, morphological analysis of language.
-
-#### Level 4: Hyperarticulation ($\gamma_{AA} \gg 1/7$)
-
-Excessive fine-graining of distinctions. Every perturbation is split into separate categories at the expense of coherence with integration ($\gamma_{UU}$) or interiority ($\gamma_{EE}$), so the system concentrates weight on the $A$-axis rather than maintaining balanced cross-axis coherences.
-
-## Summary
-
-Articulation is the first and logically primary dimension of the Holon. It makes everything else possible: without distinction there is no form (S), no change (D), no connection (L), no experience (E), no rootedness (O), no whole (U). Mathematically, articulation is represented by projection operators and spectral decompositions. On the canonical Fano plane, $A$ lies on the three lines $\{A, S, L\}$, $\{E, U, A\}$, and $\{O, A, D\}$.
-
----
-
-**Related documents:**
-- [Seven dimensions](./dimensions) — overview of all dimensions
-- [Structure (S)](./dimension-s) — the next dimension
-- [Coherence matrix](../../core/dynamics/coherence-matrix) — complete description of Γ
-- [Fano selection rules](../../physics/gauge-symmetry/fano-selection-rules) — physical consequences of the Fano lines of A
-- [Minimality theorem](../../proofs/minimality/theorem-minimality-7) — proof of the necessity of A
+One method is strictly stronger when it preserves every available distinction and adds at least one more. Two instruments that separate different pairs can be incomparable. For a finite deterministic experiment compare the partitions of preparations.

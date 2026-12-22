@@ -33,7 +33,7 @@ The current is invariant under rephasing of the basis. For diagonal $H$ it vanis
 
 ## What the Fano instrument can distinguish {#разделение-когерентностей}
 
-Label the axes by the nonzero binary triples $i\in\mathbb F_2^3$. A Fano line consists of $\{i,j,i+j\}$ for distinct $i,j$. The operator $\Pi_\ell=\sum_{i\in\ell}|i\rangle\langle i|$ projects onto those three axes. Every axis belongs to three lines, so $\sum_\ell\Pi_\ell=3I$. These incidence data specify a seven-outcome instrument at the level of its effects.
+Label the axes by the nonzero triples in $\mathbb F_2^3$. For distinct $i,j$ their line is $\{i,j,i+j\}$. Define $\Pi_\ell=\sum_{i\in\ell}|i\rangle\langle i|$. Each axis belongs to three lines, so $\sum_\ell\Pi_\ell=3I$. This specifies a seven-outcome measurement at the level of effects. The state update is a [separate choice](../quantum-mechanics/measurement#2-измерение-из-omega).
 
 Let $B_{\ell i}$ be the incidence matrix and take the quantum effects $E_\ell=\Pi_\ell/3$. The seven Born probabilities are $q=Bp/3$ where $p_i=\gamma_{ii}$. From $B^\top B=2I+\mathbf1\mathbf1^\top$ one recovers $p=(3B^\top q-\mathbf1)/2$. All diagonal populations are identifiable with this instrument. Fixing an interior population vector leaves 42 real off-diagonal degrees of freedom near a full-rank state.
 
@@ -43,7 +43,7 @@ G5b tests a sharper distinction. Two positive definite conjugate states have equ
 
 For a selected pair, $(|i\rangle+i|j\rangle)/\sqrt2$ gives $\mathrm{Gap}(i,j)=1$. The uniform real superposition $7^{-1/2}\sum_i|i\rangle$ gives zero on every pair in the selected basis. Fano incidence alone therefore permits both extreme values. A tighter bound requires a restriction on preparations or a calibrated dynamics that enforces it.
 
-**Status of `T-6` (equilibrium Gap formula — withdrawn `[✗]`).** Because individual pairwise phases $\theta_{ij}$ shift arbitrarily under local basis rephasings $|i\rangle \mapsto e^{i\alpha_i}|i\rangle$ and depend on the chosen generator and frame, the earlier universal equilibrium Gap formula (`T-6`) is withdrawn (`[✗]`) in favour of exact Fano pinching readouts (above) and basis-rephasing-invariant cycle holonomies (the 15 independent cycle angles; cf. `T-306`, `T-307`, `T-317`).
+**A stationary test (T-6 [✗]).** Choose the [replacement channel](../quantum-mechanics/measurement#73-self-consistency-condition) with a fixed positive replacement weight. Set the target to either of the two states above. In each run the target is the unique stationary state, so the same marked pair can have equilibrium Gap one or zero even in the same frame. Solving the fixed-point equation requires the actual target and generator. Equating the phase of an external target to the phase of the evolving state changes that equation.
 
 ## Reconstructing the entries experimentally {#полная-49-клеточная-карта}
 

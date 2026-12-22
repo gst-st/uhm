@@ -13,7 +13,7 @@ description: "How the kernel, the estimators, the domain modules, the honesty la
 Five rings, inside-out, each depending only on those inside it:
 
 1. **Kernel** ([02](/docs/applied/console/kernel)) — the substrate-agnostic invariant engine + optical-construction guardrails. Pure, deterministic, no I/O. One library, versioned, oracle-tested on every build.
-2. **Estimators** ([03](/docs/applied/console/anchors)) — the three anchor pipelines (self-audit, measurement bridge, oracle) that produce `GammaEstimate`. Each declares its anchor class and covariance model. Pluggable: new sensors are new estimators, not kernel changes.
+2. **Estimators** ([03](/docs/applied/console/anchors)) produce versioned estimates with source, observation mask, calibration and uncertainty method. A prompt for reflection has its own record type and never creates a measured state.
 3. **Domain modules** ([04](/docs/applied/console/use-cases)) — self, trajectory, dyad, group, clinical, AI, interop. Thin logic over `kernel.evaluate`; each is a named pipeline configuration.
 4. **Honesty layer** — a mandatory middleware between any module and any surface: it verifies that every emitted claim carries an anchor tag and a confidence/loss statement, and it downgrades or blocks claims that exceed their evidence (a phase-dependent Gap value off a phase-blind estimate is blocked, not shown faint). It is a *compiler-enforced* boundary, not a UI convention (§4).
 5. **Surfaces** — apps (web/mobile), the practitioner/clinician console, the B2B/AI API, the research export. Surfaces render `Readout` + honesty metadata; they never compute invariants themselves.
@@ -26,10 +26,10 @@ Four core entities:
 
 - **Subject** — a stable id for the read system (person, team, agent). Holds no raw evidence, only references. For teams/agents, a `composition` pointing to member Subjects (composite Γ is computed, not stored redundantly).
 - **Evidence** — a raw input record (audit responses, a signal window, a legacy reading for back-projection), with source, timestamp, and the estimator that consumes it. Encrypted at rest; never leaves custody without explicit export.
-- **GammaEstimate** — the output of an estimator (`gamma`, `cov`, `anchor`, `t`, `quality`). The immutable atom the kernel consumes.
-- **Readout** — the kernel output plus honesty metadata and the domain module that produced it. Cacheable, reproducible from `(GammaEstimate, kernelVersion)`.
+- **GammaEstimate** stores the candidate matrix, mask, available covariance or bounds, source, time, scoring version and correction flags.
+- **Readout** records the exact input references, previous estimates used, model and potential if supplied, kernel and module versions, and numerical tolerances.
 
-The **autoephemeris** is simply the ordered sequence of a Subject's `GammaEstimate`s; the trajectory module ([04 §1.2](/docs/applied/console/use-cases#индивид)) reads it. Reproducibility is a hard requirement: any Readout must be re-derivable from its inputs and the pinned kernel version, so a scientific claim ([04 §7](/docs/applied/console/use-cases#наука)) is auditable.
+[design] To reproduce a [trajectory](/docs/applied/console/use-cases#индивид), preserve the event order and any persistent registers the computation used. [Testing a restored controller](/docs/applied/coherence-cybernetics/implementation#closed-loop) illustrates a failure that replay of the visible chart alone cannot detect.
 
 ## §3. Service API surfaces {#api}
 
@@ -42,7 +42,7 @@ The **B2B/AI variant** is the same Readout API with a telemetry-adapter estimato
 
 ## §4. The honesty layer, enforced in types {#честность}
 
-The single most important architectural decision: honesty is a **type-level** property, not a runtime check that can be forgotten. `Readout` fields are parameterised by their anchor and confidence, and a surface cannot render a field without also consuming its provenance — the type of a "measured" readout and an "oracular" readout differ, so a UI that tried to show an oracle draw in the measurement view would not type-check. This turns the ethical requirement ([00 §4](/docs/applied/console/overview#ось-честности)) into a compile-time invariant. The moat is partly this: a competitor bolting honesty on as a disclaimer can be undercut; one where dishonesty is unrepresentable cannot casually regress.
+[design] Type the [source of each reading](/docs/applied/console/overview#ось-честности) so a prompt cannot be passed directly to a measurement view. Test that the renderer preserves masks and uncertainty when exporting or displaying partial data. A well-typed output can still carry a miscalibrated estimate or an incorrect label. Check those against independent observations.
 
 ## §5. Data custody and privacy engineering {#приватность}
 

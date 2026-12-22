@@ -79,11 +79,13 @@ The bounded kinetic approximation for $\kappa_0$ has stated timescale assumption
 
 ## Monitoring and control {#пороговые-значения}
 
-Report the four margins $P-2/7$, $R-1/3$, $\Phi-1$, and $D_{\rm diff}-2$. Only the first cut is strict; the other three include equality. The full verdict requires the specified experiential extension and readout. A scalar $C=\Phi R$, a stress score, or matrix purity alone is insufficient. With a reconstruction confidence set $K$, certify a criterion only if it holds for every admissible record in $K$; otherwise report it as unresolved. A proxy based on the E-row must be named as a proxy.
+Report the four margins $P-2/7$, $R-1/3$, $\Phi-1$ and $D_{\rm diff}-2$. The first must be positive and the other three nonnegative. Label an E-row proxy separately from a measurement of the extended register. For a nonempty reconstruction set, report pass if all records pass, fail if all fail, and unresolved if the records disagree. An empty set means the observations conflict with the model at this tolerance. If the bounds cannot be certified, report that computational limitation.
 
-The cut $2/7$ is an exact consequence of a **chosen majority convention** for Hilbert–Schmidt differentiation, not a universal survival or detection threshold. The self-observation and differentiation cuts are selected conventions; the operational interpretation requires calibration. Dynamic viability requires a specified domain, disturbances, admissible controls, and an invariant or viability-kernel argument.
+### Checking the actual controller {#closed-loop}
 
-For a finite action set, evaluate the specified loss for each action. For compact controls and a continuous loss a minimiser exists. Uniqueness, convexity, and efficient global optimisation each require additional assumptions. Do not infer any of them from compactness.
+[Pr] Store the time, available reading, controller memory before the decision, command, actual reply and updated memory in order. Keep hidden state and independent labels in the evaluator. When the plant is uncertain, reject a command if it can fail from any compatible state. For repeated operation test the [successor sets](./sensorimotor#safe-horizon) before minimizing a declared loss over surviving commands. A continuous loss on a nonempty compact feasible set attains a minimum. This alone gives no uniqueness or efficient search.
+
+A checkpoint test can expose a lost register. Resume the [two counter preparations](./measurement-protocol#memory-swap) with only sensors 2 and 3 connected on both copies. Expect immediate outputs 5 and 0. A checkpoint storing only the visible pair will reload the same state twice. Then resume at level 4 with counters 3 and 4. They agree on the next decision but must first refuse after two and one complete cycles respectively. This second test catches a checkpoint that saved only the current decision bit.
 
 ## Cost and reproducibility {#debugging-coherent-systems}
 

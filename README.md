@@ -22,6 +22,10 @@ A wheel turns through four positions. A controller must return it to zero using 
 
 [Experiment and assumptions](https://holon.sh/docs/core/foundations/common-history#return) · [Lean proof for arbitrary error budgets](verification/operational-reconstruction/ActicaReturnControl.lean) · [Verum checks for all four-bit masks](verification/operational-reconstruction/network/ReturnControl.vr) · [Independent controls](https://holon.sh/docs/reference/falsifiability#three-tests)
 
+## What can seven readings tell us?
+
+Two states can have the same seven stress readings and purity 1/3, yet integration can equal 1 in one and 22/27 in the other. The [sharp interval](https://holon.sh/docs/core/dynamics/viability#panel) gives a decision rule for incomplete measurements. [Lean bounds for the surplus](verification/operational-reconstruction/network/StressBounds.lean) · [A separate exact test of which real signs can ever reach the cut](website/scripts/check_sign_ceiling.py)
+
 ## Documentation
 
 Read the introduction in [English](https://holon.sh/docs/intro) or [Russian](https://holon.sh/ru/docs/intro).

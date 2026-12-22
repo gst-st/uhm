@@ -190,11 +190,14 @@ $$
 :::
 
 ### 5.1 Why 1D Loop Integrals Are Not Quantized {#топологический-заряд}
+A contractible loop cannot carry a nonconstant homotopy charge. For a contour integral there is a direct test even within a single chart. Take independent local edge phases with $\theta_{ji}=-\theta_{ij}$. Sum over all ordered triples with the alternating Fano coefficients. Put $x=\theta_{ij}$ and $y=\theta_{jk}$ for a positive triple, holding the remaining phases at zero. Only the forward and reverse terms survive.
 
-Earlier versions of this page proposed a 1D contour integral $Q_{\text{top}}[C] = \frac{1}{2\pi}\oint_C \sum \epsilon_{ijk}^{\text{Fano}}\,\theta_{ij}\,d\theta_{jk}$ and claimed $Q_{\text{top}}[C] \in \mathbb{Z}$ with $dQ_{\text{top}}/d\tau = 0$. That construction is **mathematically invalid and withdrawn** for two independent reasons:
+$$
+\alpha=\sum_{ijk}\epsilon_{ijk}^{\rm Fano}\theta_{ij}\,d\theta_{jk}=x\,dy-y\,dx,\qquad
+\frac1{2\pi}\oint_{\partial([0,a]\times[0,b])}\alpha=\frac{ab}{\pi}.
+$$
 
-1. Because $\pi_1(G_2/T^2) = 0$, every closed loop $C$ in $G_2/T^2$ can be smoothly contracted to a point, so no 1D loop homotopy invariant exists on $G_2/T^2$.
-2. The 1-form $\alpha = \sum \epsilon_{ijk}^{\text{Fano}}\,\theta_{ij}\,d\theta_{jk}$ is **not closed** ($d\alpha = \sum \epsilon_{ijk}^{\text{Fano}}\,d\theta_{ij} \wedge d\theta_{jk} \neq 0$), so by Stokes' theorem $\oint_C \alpha = \iint_D d\alpha$ varies continuously with the loop $C$ and is neither integer-quantized nor invariant under smooth deformations!
+The right and top sides each contribute $ab$ before normalization. Shrinking the rectangle continuously changes the result. If the physical model restricts the phases, the rectangle must be realizable before this test can be applied to that model.
 
 ### 5.2 Two Second-Homotopy Integers $(n_1, n_2)$ {#числа-намотки}
 

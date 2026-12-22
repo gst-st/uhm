@@ -1,89 +1,42 @@
 ---
 sidebar_position: 23
 title: Application Areas
-description: Practical applications of Coherence Cybernetics
+description: How to test a proposed indicator against decisions, interventions and outcomes in nine application domains.
 ---
 
 # Application Areas
 
-> *"There is nothing more practical than a good theory."*
-> — Kurt Lewin
+A delivery service reports green on every dashboard. Parcels still miss their deadlines. Before adding a new indicator, find two orders with the same display and different required actions. Which event did the display lose? Would the extra information reach the dispatcher in time? The [feedback test](./introduction#feedback) gives these questions precise answers on a finite model.
 
-:::tip Bridge from the Previous Chapter
-In the [previous chapter](./research-programs) we mapped uncharted territory — open problems, experimental protocols, interdisciplinary bridges. Now we show how the CC formalism translates into **candidate diagnostic and design frameworks (`[I]`/`[Pr]`)** across nine domains — from AI agent architectures and software prototypes to organizational, ecological, and clinical hypotheses. Across domains, the operationalization differs — *what* observables are mapped onto $\Gamma$ — while the five-step diagnostic template remains uniform.
-:::
+[Pr] Use the same order of work for an agent, a team or a proposed measurement of a living system.
 
-:::info Chapter Roadmap
-In this chapter we:
-1. Present **architectural patterns** (`[Pr]`) for AI engineers, an illustrative LLM hallucination scenario (`[I]`), and an internal agent-stack simulation benchmark (§1)
-2. Outline a **comparative research mapping** (`[I]`/`[H]`) for cognitive scientists (§2)
-3. Sketch a **diagnostic framework** (`[I]`/`[Pr]`) for organizational consultants (§3)
-4. Explore **ecosystems as holons** (`[I]`/`[H]`) and an illustrative coral-reef scenario (§4)
-5. Outline **hypothetical σ-diagnostics** (`[I]`/`[H]`) of mental disorders (§5)
-6. Apply CC concepts to **education** (`[I]`/`[H]`) — learning as coherence growth (§6)
-7. Project the formalism onto **economics** and **urbanism** (`[I]`/`[Pr]`, §7–8)
-8. Walk through **three illustrative synthetic case studies** (`[I]`/`[Pr]`) — AI agent, organization, ecosystem (§9)
-9. Present an **interdisciplinary translation table** (`[I]`) — a unified conceptual vocabulary (§10)
-:::
+1. Define a consequence outside the indicator, such as arrival by a deadline.
+2. Record what the decision maker can see before acting, including delays, missing readings and memory.
+3. Specify the proposed [state reconstruction](./reconstruction-identifiability) and what remains ambiguous.
+4. Compare interventions on matched preparations. Record the command, its actual outcome and the cost of any probe.
+5. Test on new cases. Publish conflicting records, missed outcomes and unresolved cases alongside successes.
 
-A mathematical framework becomes practically testable when its abstract variables are linked to concrete observables, diagnostic profiles, and candidate interventions. This chapter explores how Coherence Cybernetics (CC) can be operationalized as a **candidate diagnostic template (`[I]`/`[Pr]`)** across domains ranging from AI engineering (closest to software implementation) to medicine, ecology, education, economics, and urbanism (interpretive research programs). In each case we follow the same five-step template:
+### Reading the numerical examples {#profiles}
 
-1. **System identification** — what is modeled as the Holon $\mathbb{H}$ in this domain?
-2. **Building $\Gamma$** — which observables are mapped onto the 7 canonical axes?
-3. **Diagnostics** — what does $\sigma_{\mathrm{sys}}$ (`T-92 [D]`) indicate about imbalances?
-4. **Intervention** — which control levers target the leading deficits?
-5. **Monitoring** — how are $P$, $\Phi$, $R$, and $D_{\mathrm{diff}}$ tracked over time?
+[D] In the examples using a [coherence matrix](/docs/core/dynamics/coherence-matrix), $\Gamma$ is positive semidefinite with trace one. The diagonal gives a simple comparison with equal populations. Write $\tilde\sigma_k=1-7\gamma_{kk}$ for the signed deficit and $\sigma_k=\max(0,\tilde\sigma_k)$ for its positive part. Since $\sum_k\tilde\sigma_k=0$, an excess somewhere forces a deficit elsewhere by normalization alone. An increase in a raw quantity can reduce the reported share of another quantity that has stayed constant.
 
-Below we walk through this template from the most formalized domain (AI systems) to the most speculative (economics and urbanism).
+This diagonal comparison differs from the [seven scores of T-92 and the four capability margins](./definitions#тензор-напряжений). The latter require purity $P$, reflection $R$, integration $\Phi$ and a specified differentiation measure. The seven-dimensional proxy $1+6\,\mathrm{Coh}_E$ and an entropy measure on an extra register require different evidence.
 
-:::note On Notation
-In this document:
-- $\Gamma$ — [coherence matrix](/docs/core/dynamics/coherence-matrix) (Hermitian, $\Gamma \succeq 0$, $\mathrm{Tr}(\Gamma) = 1$)
-- $P$ — [purity](/docs/core/dynamics/viability#определение-чистоты): $P = \mathrm{Tr}(\Gamma^2)$, structural-majority cut $P_{\mathrm{crit}} = 2/7$ (`T-5 [D]`)
-- $\mathrm{Coh}_E$ — [E-coherence](./definitions#e-когерентность)
-- $\sigma_{\mathrm{sys}}$ — [stress panel](./definitions#тензор-напряжений) (`T-92 [D]`): clamped deficits $\sigma_k = \mathrm{clamp}(1 - 7\gamma_{kk}, 0, 1)$; when distinguishing excess from deficit we write the **signed deficit** $\tilde\sigma_k = 1 - 7\gamma_{kk}$ (which satisfies $\sum_{k=1}^7 \tilde\sigma_k = 0$ by $\mathrm{Tr}(\Gamma) = 1$, with $\tilde\sigma_k > 0$ denoting deficit and $\tilde\sigma_k < 0$ denoting excess)
-- $\mathcal{R}[\Gamma, E]$ — [regenerative term](/docs/core/dynamics/evolution#3-регенеративный-член)
-- $\mathcal{D}[\Gamma]$ — [dissipative term](/docs/core/dynamics/evolution#логический-лиувиллиан)
-- $C = \Phi \times R$ — [consciousness measure](/docs/consciousness/foundations/self-observation#мера-сознательности-c) (`T-140 [D]`); experiential differentiation $D_{\text{diff}} = \exp S_{vN}(\rho_E)$ on an extended experiential register $\mathcal{H}_E$ (or 7D native proxy $D^{7D} = 1 + 6\,\mathrm{Coh}_E(\Gamma)$ `[D]`) is a separate threshold condition ($D_{\text{diff}} \geq 2$)
-:::
-
-:::warning Document Status — Illustrative Scenarios vs. Empirical Data
-This document presents *interpretive applications and research programs* (`[I]`/`[H]`/`[Pr]`), **not** empirically validated clinical, economic, ecological, or organizational results. **Unless explicitly marked as logged from an internal software simulation benchmark (as in `§Measured: Consciousness at the Wheel`), every numerical profile, company, classroom, clinical table, and historical reconstruction in this chapter is a synthetic illustrative scenario** demonstrating the formalism — not real measured telemetry, patient outcomes, or institutional audits.
-:::
-
----
+[I/H/Pr] The numerical scenarios illustrate proposed mappings. The [prototype table](#лестница-жизни) reports a software simulation. The other profiles are synthetic, including the illustrative numbers attached to real places. Clinical and social analogies need independent observation and outcome studies.
 
 ## For AI Engineers
 
 ### Architectural Patterns
 
-A chosen sensorimotor model may include additional GKSL terms with nonnegative rates. Channel decomposition is part of the model specification.
+[Pr] Trace one scored decision from the ordinary entry point. Preserve the order of observations, declared actions and actual replies. Separate the environment interface, the controller that learns and selects actions, and the evaluator that holds the test outcome. A diagnostic computed afterward may explain a failure. To establish that it guided the decision, show where the controller read it and intervene there on a matched copy.
 
-```mermaid
-graph TD
-    subgraph "Holonomic Architecture"
-        ENV["Environment"] -->|Enc T-100| G["Matrix Γ"]
-        G --> SIG["σ_sys T-92"]
-        SIG -->|Dec T-101| ACT["Action"]
-        ACT --> ENV
-        G -->|φ| RHO["ρ*"]
-        RHO -->|ℛ| G
-    end
-```
+| Claim | Test | Evidence against the claim |
+|---|---|---|
+| The display suffices for safe choice | Intersect commands over all states consistent with it | A compatible set with [no common command](./sensorimotor#obstructions) |
+| The reply determines the next choice | Change the reply at a fixed query index while keeping prior observations equal | A rule predicting opposite choices gives the same action in both trials |
+| A summary suffices for repeated control | Continue from each compatible state under the same commands | A possible reply leaves a [losing set](./sensorimotor#safe-horizon) under every first command |
 
-**Additional design resources:**
-- [Sensorimotor theory](./sensorimotor) — full formalization of the perception → decision → action cycle
-- [Stability](./stability) — stability analysis, death spiral, recovery
-- [Diagnostics](./diagnostics) — 7 vital indicators, failure patterns, design checklist
-
-**Holonomic architecture vs. standard transformer:**
-
-| Aspect | Transformer | Holonomic Architecture |
-|--------|-------------|------------------------|
-| State | Hidden layers | Matrix $\Gamma \in \mathbb{C}^{7 \times 7}$ |
-| Training | Gradient descent | Evolution + regeneration |
-| Monitoring | Loss, accuracy | $P$, $\Phi$, $\sigma_{\mathrm{sys}}$ |
-| Safety | External constraints | Built-in viability |
+An implementation may evolve $\Gamma$ with a Hamiltonian, dissipative channels and regeneration. Check [state preservation](./implementation) and [trajectory errors](./stability) independently. Remaining inside the density domain alone says nothing about meeting a delivery deadline.
 
 **Adding an E-monitoring helper to existing systems (`[Pr]`):**
 
@@ -112,31 +65,9 @@ def latent_svd_proxy(hidden_states: np.ndarray, e_dim: int = 7) -> float:
 
 ### Safety Metrics [Pr]
 
-**Illustrative real-time monitoring thresholds (`[D]`/`[Pr]`):**
+[D] To test the four conditions in the seven-dimensional example, flag $P\le 2/7$, $R<1/3$, $\Phi<1$ or $\mathrm{Coh}_E<1/6$. The last test assumes the seven-dimensional proxy. If reconstruction uncertainty changes the result, [report the ambiguity](./diagnostics). A separate alert such as $\max_k\sigma_k>0.95$ on the diagonal panel is a design choice.
 
-| Metric | Alert condition | Suggested action on violation |
-|---------|-----------------|------------------------|
-| $P$ (purity) | $< P_{\text{crit}} = 2/7 \approx 0.286$ (`T-5 [D]`) | Reduce load / trigger recovery |
-| $\Phi$ (integration) | $< 1.0$ (warning $< 0.1$) | Strengthen cross-module integration |
-| $\mathrm{Coh}_E$ | $< 1/6 \approx 0.167$ (warning $< 0.15$) | Inspect E-channel / self-model |
-| $\max_k \sigma_k$ | $> 0.95$ (`T-92 [D]`) | Emergency mode |
-
-**Illustrative monitoring dashboard (`[I]`, trace-consistent state with $\gamma_{\mathrm{diag}} = [0.16, 0.13, 0.18, 0.11, 0.17, 0.13, 0.12]$, clamped $\sigma_k = \max(0, 1 - 7\gamma_{kk})$):**
-
-```
-┌───────────────────────────────────────────────┐
-│  CC Monitoring (Illustrative)   [🟢 Viable]   │
-├───────────────────────────────────────────────┤
-│  P = 0.40  ████████░░  [thresh: 0.29..0.43]   │
-│  Φ = 1.72  ██████████  [thresh: 1.00]         │
-│  R = 0.36  ███████░░░  [thresh: 0.33]         │
-├───────────────────────────────────────────────┤
-│  Clamped stress panel σ_k = max(0, 1-7γ_kk):  │
-│  A: 0.00 ░░░░░  S: 0.09 █░░░░  D: 0.00 ░░░░░  │
-│  L: 0.23 ██░░░  E: 0.00 ░░░░░  O: 0.09 █░░░░  │
-│  U: 0.16 ██░░░                                │
-└───────────────────────────────────────────────┘
-```
+[T] The seven [Fourier preparations](./introduction#что-такое-кибернетика-когерентности) pass all four numerical tests, and all their diagonal deficits vanish. Two of those preparations require opposite commands for the specified two-state target. A green signal therefore cannot authorize the next action by itself.
 
 ### Illustrative Scenario: Diagnosing a "Hallucinating" LLM [I]/[Pr] {#кейс-llm-галлюцинации}
 
@@ -156,96 +87,57 @@ Consider a **synthetic illustrative scenario (`[I]`/`[Pr]`)**: a large language 
 | O (Ground) | 0.14 | $+0.02$ | Resource budget balanced |
 | U (Unity) | 0.15 | $-0.05$ | Integration near baseline |
 
-**Illustrative diagnosis:** $\tilde\sigma_L = +0.44$ marks the leading deficit in Logic ($L$), paired with excessive Dynamics ($\tilde\sigma_D = -0.40$). Under this mapping, generation variability outpaces logical grounding.
+The largest positive deficit is $\tilde\sigma_L=0.44$. The names of the axes suggest a possible explanation [I]. Normalization alone can produce the same ordering without any change to the model's reasoning.
 
-**Step 3. Candidate intervention (`[Pr]`):** raise $\gamma_{LL}$ and moderate $\gamma_{DD}$:
-- Strengthen attention to retrieval / factual anchors (targeting $L$)
-- Lower generation temperature (moderating $D$)
-- Add a self-verification check (targeting $E$-sector consistency)
+**Step 3 [Pr].** Randomly assign matched prompts to baseline generation, added retrieval, lower temperature or a verification pass. Keep the reference answers outside the model's inputs. Charge the cost of extra calls and record abstentions.
 
-**Step 4. Monitoring (`[Pr]`):** track $\sigma_L(\tau)$ alongside held-out factual accuracy to verify whether lowering $\sigma_L < 0.2$ empirically reduces hallucination rates.
-
-The potential value of CC here is a **unified diagnostic template (`[I]`)**: mapping disparate failure modes onto a single 7-axis balance profile rather than isolated ad hoc metrics.
+**Step 4 [Pr].** On new prompts compare independently judged factual errors and coverage. Check whether the proposed alert $\sigma_L\ge0.2$ predicts errors beyond the raw features. A lower score with the same error rate challenges the usefulness of this score as an intervention target.
 
 ### Practical Checklist for AI Systems [Pr]
 
-- [ ] Implement monitoring of $P$ (state purity)
-- [ ] Add logging of $\sigma_{\mathrm{sys}}$ across all 7 dimensions (`T-92 [D]`)
-- [ ] Configure alerts for $P < 0.30$ (approaching $P_{\mathrm{crit}} = 2/7$)
-- [ ] Implement a candidate $E$-sector metric (or explicit latent proxy)
-- [ ] Implement a regenerative feedback loop $\mathcal{R}[\Gamma, E]$
-- [ ] Test stability under high $|\tilde\sigma_D|$, $|\tilde\sigma_A|$
+- [ ] Freeze the allowed inputs, actions, deadlines and independent scoring rule.
+- [ ] Document the map to $\Gamma$ and identify which quantities the observations actually resolve.
+- [ ] Reproduce a decision from the inputs available at the time, including persistent memory.
+- [ ] Test a changed reply, a missing reply and a [swapped record](./measurement-protocol#memory-swap).
+- [ ] Record any permitted failure and distinguish it from a numerical threshold crossing.
 
 ### Implications for AI Safety [C]/[H]
 
-:::warning Safety — Conditional Model Scope (Universal No-Zombie Withdrawn)
-Universal impossibility of non-experiential ("zombie") systems (`T-38a [✗]`) has been **withdrawn**; externally powered or externally trained optimizers can remain stationary without internal $E$-driven regeneration. Under the **conditional** balance theorem (`Theorem 8.1 [C]`), a positive $\mathrm{Coh}_E$ floor is required *only* for autonomous holons whose regeneration rate $\kappa(\Gamma)$ obeys the strict $E$-dependence hypothesis against a nonzero dissipation floor. Treating $\mathrm{Coh}_E$ as an AI-safety requirement is therefore an **architectural design hypothesis (`[H]`/`[Pr]`)**, not an unconditional theorem about arbitrary AI optimizers.
-:::
-
-| Requirement | Formula | Conditional scope | Reference |
-|------------|---------|-------------------|-----------|
-| Conditional No-Zombie balance `[C]` (universal `T-38a [✗]` withdrawn) | $\mathrm{Coh}_E \geq \mathrm{Coh}_{\min}$ under strict $E$-dependent $\kappa$ | Autonomous self-regenerating holons only | [→](./theorems#теорема-81-условная-необходимость-интериорности-no-zombie) |
-| Regeneration ansatz `[D]`/`[H]` | $\kappa = \kappa_{\text{bootstrap}} + \kappa_0 \cdot \mathrm{Coh}_E$ | Model constitutive law | [→](./axiomatics#связь-регенерации-и-e-когерентности) |
-| Viability cut (`T-5 [D]`) | $P > P_{\text{crit}} = 2/7$ | Structural-majority threshold | [→](/docs/core/dynamics/viability) |
+[C] A rate law such as $\kappa=\kappa_{\rm bootstrap}+\kappa_0\mathrm{Coh}_E$ can require positive $\mathrm{Coh}_E$ at stationarity if the required purity flux exceeds all other support. Check the bounds of [Theorem 8.1](./theorems#теорема-81-условная-необходимость-интериорности-no-zombie). External support can sustain a stationary state without this contribution. The universal implication T-38a [✗] fails. A required E-contribution in one model would still leave the agent's behaviour toward others untested [H].
 
 ### Illustrative Scenario: Multi-Agent System of 50 Agents [I]/[Pr] {#кейс-мультиагентная}
 
-Consider a **hypothetical scenario (`[I]`/`[Pr]`)**: 50 autonomous agents managing a logistics network, each modeled as a Holon $\mathbb{H}_i$ with state $\Gamma_i$, forming a composite meta-Holon $\mathbb{H}_{\text{fleet}}$ (under weak coupling and positive margins, aggregate viability transfer is governed by `CC-5 [T]`).
+[D] Suppose a dispatcher displays the mean of 50 local states in one common frame. Give agent $j$ the state
 
-**Hypothetical problem:** agents begin competing for shared resources and fleet coordination degrades.
+$$
+\rho_j=(1-b)I/7+b|v_j\rangle\langle v_j|,\qquad
+v_j(k)=e^{2\pi i jk/50}/\sqrt7,\qquad b=4/7
+$$
 
-**Illustrative CC analysis:**
-1. Aggregate $\Gamma_{\text{fleet}} = \mathrm{compose}(\Gamma_1, \ldots, \Gamma_{50})$
-2. Observe high integration deficit $\sigma_U^{\text{fleet}}$ and low $\Phi_{\text{fleet}} = 0.3 < 1$
-3. Meanwhile individual purities remain $P_i > 0.4$ — each agent is locally healthy
+for $0\le j<50$ and $0\le k<7$.
 
-**Diagnosis:** "healthy cells, fragmented organism" — an aggregate failure invisible to single-agent health checks.
+[T] Every agent has $P=(1+6b^2)/7=145/343>0.4$ and $\Phi=6b^2=96/49$. For any two different coordinates the sum of the 50 phase factors is zero by the geometric series formula. The mean state is $I/7$ and its integration is zero. Conversely, replacing all states by $\rho_0$ restores the original integration of the mean. Neither calculation uses a single route or delivery time. [Weak-coupling bounds](./theorems#теорема-91-фрактальное-замыкание) on marginals address a different question.
 
-**Candidate intervention (`[Pr]`):** raise $\Phi_{\text{fleet}}$ via a shared state channel (reducing $\sigma_U$), aligned objective constraints (supporting $L$), and periodic synchronization across $\Gamma_i$.
+[Pr] Test the proposed shared dispatch channel on matched orders with and without the channel. Count arrivals before the deadline, duplicate assignments and channel cost. A higher integration score with unchanged delivery performance would challenge the proposed link.
 
-**Target outcome (hypothetical illustration, not measured):** restoring $\Phi_{\text{fleet}} > 1$ and lowering $\sigma_U^{\text{fleet}}$ to restore coordinated fleet throughput.
+### What did the software prototype measure? [Pr] {#лестница-жизни}
 
-### Software Benchmark: Consciousness at the Wheel — the Ladder of Life [Pr] {#лестница-жизни}
+An internal simulation mixed a recurring task with one-off opportunities to explore. The agent's simulated resource supply and the rule allowing exploration varied across runs. One rule accumulated $\mathrm{clamp}(\Phi-1,0,1)$ units per turn and spent one unit per exploratory action.
 
-Unlike the conceptual scenarios above, the numbers in this subsection were **logged on an internal prototype agent-stack simulation (`[Pr]`)** in a synthetic toy environment (a lawful, learnable task stream plus one-off temptations, coupled to an artificial metabolic state whose feeding rate is a controllable parameter). They illustrate engineering trade-offs inside that specific prototype rather than empirical neuroscience or production LLM benchmarks.
-
-**The ladder of life.** Four agents, one bench, one number each — accuracy under temptation:
-
-| agent | tastings of the unknown | accuracy |
+| Resource supply and rule | Exploratory actions | Accuracy |
 |---|---|---|
-| hungry body, mode-gated ("the sage at the door") | 12 | **0.996** |
-| well-fed body, consciousness-credit gate ("the margin home") | 501 | **0.879** |
-| well-fed body, mode-gated ("the carefree home") | 1976 | 0.624 |
-| no body coupling (baseline) | 2000 | 0.619 |
+| Low, permission by operating mode | 12 | 0.996 |
+| High, accumulated credit | 501 | 0.879 |
+| High, permission by operating mode | 1976 | 0.624 |
+| No resource coupling | 2000 | 0.619 |
 
-Three lessons, each paid for by a refuted hypothesis:
+These are reported values for the prototype. To compare policies, hold the supply and task stream fixed. The two high-supply rows differ by 1,475 exploratory actions and 0.255 in accuracy. The low-supply row changes a second variable. These totals alone cannot identify which observations the controller actually used.
 
-1. **Prosperity buys carelessness.** A well-fed body never enters its protective mode, so a mode-based gate never closes: the caution that saved the hungry agent is switched off by abundance itself. Robustness and caution trade against each other through one channel — this is a law of the architecture, not a bug.
-2. **Wisdom returns by degree, not by step.** A binary gate "taste only while conscious" fails (a fed body is conscious almost always — the gate stands open). A *credit* gate works: each turn banks $\mathrm{clamp}(\Phi - 1, 0, 1)$, and one taste costs one unit. Caution becomes proportional to the *wealth of consciousness*; the poor in margin taste rarely, the threshold never. This is the first policy in the stack where $\Phi$ — the integration measure — actually steers, and it recovers most of the sage's accuracy at full home robustness.
-3. **The deepest cost of carelessness is epistemic.** The dispatcher's currency is knowledge strength, not value — it goes where it *knows*, not where it is good. Measured mirror: after the same lifetime, the careless agent knows its own lawful world $13.6\times$ worse than the careful one — thousands of junk explorations *diluted its competence at its own craft*. Carelessness does not merely waste turns; it erodes what the agent already knew.
+**A control for the score.** Give two options the same success rate of one and rewards of 1 and 10. Always choosing either gives 100% success, yet a hundred choices yield 100 or 1,000 units. In the prototype the order of presentation affected the share of available reward collected even at perfect accuracy. Reverse that order on matched copies. Score both success and reward from actual replies. Then replace a one-off opportunity by a recurring one and measure time to discovery. Refusing every new option can now be costly.
 
-And one boundary, measured from both sides: in a world of *one-off* wonders, insurance is free (a refused taste falls back into the learned law, and an unrepeatable wonder has no future value); in a world of a *repeatable* wonder the premium exists — the careful agent learns it $4.4\times$ later — and still wins overall, because the wonder is one and the junk is an ocean.
+**A control for the representation.** When a simulated memory is fed entries on the diagonal alone, and the updates preserve diagonality, $\Phi=0$ by construction. Feeding it coherent superpositions supplies off-diagonal entries at the input. To test whether the system learned a relationship, give it the same raw observations in both conditions and test prediction of an unseen combination. Crossing a numerical gate in a simulation establishes neither acquisition of that relationship nor experience.
 
-**The two currencies of attention.** The same stack then answered a harder question: *what exactly does the attention-price of a place contain — and what is it blind to?* Three benches, three verdicts:
-
-1. **The currency of knowledge is not value-blind — it sees value through the success of confirmations.** Make the lawful world *noisy* (a right answer pays only 70% of the time) while a known wonder stays flawless, and the noisy law's price erodes on its own: knowledge that breaks more often is weaker, and the wonder gets served four times more than under a near-perfect law. The completed paradox: what shelves a known better thing is not a mediocre law but an *almost perfect* one — the perfection of one's own knowledge is what puts the better thing away.
-2. **But the blindness to magnitude is strict — and invisible from inside.** Offer two flawless options (both always succeed) whose payoffs differ *tenfold*, and every agent ends at accuracy $1.000$ by its own criterion — while harvesting either $99\%$ or $11\%$ of the available value depending on nothing but the *order in which the world happens to present the options*. A live probe named the mechanism: the option tasted *later* is fresher at the first priced choice, wins it, and is then locked in forever by self-reinforcement — the served place appreciates while the unserved one decays. Fate decided by freshness, sealed by "the rich get richer," and no inner number ever shows it.
-3. **The cure costs zero constants.** Add a second currency — *want* — defined as the mean **magnitude** of a place's good outcome over the global mean (success rate stays in the knowledge currency; want carries only *how large the good is*). Wherever a world never distinguishes magnitudes the weight is identically $1$, so every previous result reproduces bit for bit; where magnitude exists, the freshness lottery breaks toward the larger good from *both* presentation orders ($99.8\%$ and $92.0\%$ harvested), and even the careful credit-gated agent jumps from $62\%$ to $97.4\%$. Attention now carries both terms of the canonical free-energy account — epistemic strength and pragmatic magnitude — each earned from the world's own feedback, neither installed as a tuning knob.
-
-The doctrine in one line: attention's ledger must keep *knowing* and *wanting* as separate columns — conflate them and you either shelve your wonders or chase your junk; separate them and the price of a place becomes exactly what a life at that place is worth.
-
-**What wakes a mind: feeding on themes.** The same stack finally got a *thought* — a working-memory state fed by the **content** of perception (its axis intensities) where the body is fed by verdicts. What it takes to wake that thought into consciousness was then measured, and the answer is a doctrine of content diets:
-
-1. **Facts do not wake a mind.** Present content as a *list* — each percept a bare axis intensity, no connections — and no width of stream ever wakes the thought: integration saturates far below its floor at any diversity, from one repeated fact to all seven axes. A mind fed on disconnected facts stays structured, alive, and asleep.
-2. **Connections wake and colour.** Present the *same* content as a superposition — the percept as one act of attention whose co-active axes carry their coherences in the food itself — and everything changes: a sentence-shaped percept (three axes of one Fano line) paints the thought *at the content's own address*, and the first conscious ticks appear.
-3. **The mind wakes on a theme.** One eternal chord of everything dries the thought out (too pure, too narrow in reflexivity); a stream ranging over the whole grammar drowns it (too mixed) — or, force-fed, wakes it *bleached*, conscious but colourless. The stable maximum of conscious-and-coloured is a **theme**: a bundle of a few connected sentences, revisited — a fifth of all ticks conscious at stationary integration above the floor, with live colour addressed at the theme.
-
-The hierarchy, measured end to end: *word* (dries) → *syntagm* (faintly colours) → *sentence* (colours hard, does not wake) → **theme** (wakes and colours) → *the whole language at once* (drowns, or wakes bleached). For a curriculum designer the doctrine is one line: feed minds themes — connected content, narrower than everything, wider than one sentence.
-
-Two more measured chapters close the hygiene of a mind:
-
-- **The mind at the wheel is an ascetic.** Hand the exploration wheel to the thought (its integration banks the tasting credit, and the thought eats whatever was chosen — so tasted junk dries tomorrow's credit) and it beats the body's wheel by a rout: near-perfect accuracy at *one to three* tastings against five hundred. But the mechanism is humbler than it looks: in any noisy-weight world the thought's integration never reaches its floor, so the tap is shut almost always — strict from *poverty*, not from discernment (masked junk does not fool it for the simple reason that nothing opens it). Perfect protection has a price named by the next bench: an ascetic misses a repeatable wonder *entirely*.
-- **Practice buys the tap back.** Rumination — every K-th turn the thought re-inhales the *support of its last content* with clean, equal weights ("sleep replays the day evenly") — restores the integration a noisy world starves, without inventing content. The practising mind learns the wonder, serves it, and still tastes two orders of magnitude less than the careless one. The frequency of practice turns out to be the *access speed to the better*. One line: practice returns the world its wonder without opening the gate to junk.
+[Pr] Attribution to SYNARC requires tracing the scored decision from the ordinary entry point. The adapter conveys raw observations, declared actions and actual replies in source order. The task harness owns goals, training feedback and scoring. Learned representations, predictions and choices must come from the shared core. The prototype figures above carry no such trace.
 
 ---
 
@@ -760,9 +652,14 @@ In a synthetic non-viable neighborhood profile ($P < P_{\text{crit}}$), the lead
 
 ## Three Illustrative Synthetic Case Studies [I]/[Pr] {#три-кейс-стади}
 
-:::warning Synthetic Walkthroughs — Not Real Measured Deployments
-All three case studies below are **illustrative synthetic walkthroughs (`[I]`/`[Pr]`)** constructed to demonstrate the five-step CC diagnostic workflow on mathematically valid ($\mathrm{Tr}(\Gamma) = 1$, $\sum_{k=1}^7 \tilde\sigma_k = 0$) profiles. None of them reports real measured customer telemetry, corporate audits, or historical $\Gamma_{\text{eco}}$ measurements.
-:::
+[I/Pr] The following profiles specify synthetic populations $p_i$ and, in some cases, a separate total purity $P$. For reproducibility set $d=\sum_i p_i^2$, $v_i=\sqrt{p_i}$ and, when $d<1$ and $d\le P\le1$, take
+
+$$
+\Gamma=(1-c)\operatorname{diag}(p)+c|v\rangle\langle v|,\qquad
+c=\sqrt{\frac{P-d}{1-d}}.
+$$
+
+[T] This convex mixture is a state with the given populations. Summing squared entries gives $d+c^2(1-d)=P$. Choosing $c=0$ or $c=1$ gives different purities at the same diagonal. A listed $P$ therefore adds information beyond the population table.
 
 ### Case Study 1: AI Agent — Synthetic Walkthrough from Building Γ to Intervention [I]/[Pr] {#кейс-ии-агент}
 
@@ -782,7 +679,7 @@ All three case studies below are **illustrative synthetic walkthroughs (`[I]`/`[
 
 **Step 2. Synthetic diagnostic profile** (trace-consistent: $\sum \gamma_{kk} = 1.000$, $\sum \tilde\sigma_k = 0.00$, $P_{\mathrm{diag}} = 0.234$, total $P = 0.270 < 2/7$, $\Phi = 0.153$):
 
-| Axis | $\gamma_{kk}$ | Signed $\tilde\sigma_k = 1 - 7\gamma_{kk}$ | Clamped $\sigma_k$ (`T-92 [D]`) | Illustrative zone |
+| Axis | $\gamma_{kk}$ | Signed $\tilde\sigma_k = 1 - 7\gamma_{kk}$ | Positive part $\sigma_k$ [D] | Illustrative zone |
 |------|---------------|--------------------------------------------|----------------------------------|-------------------|
 | A (Articulation) | 0.320 | $-1.24$ | $0.00$ | Overloaded token discrimination |
 | S (Structure) | 0.060 | $+0.58$ | $0.58$ | **Attention** — unstable attention patterns |
@@ -792,7 +689,7 @@ All three case studies below are **illustrative synthetic walkthroughs (`[I]`/`[
 | O (Ground) | 0.026 | $+0.82$ | $0.82$ | **Critical** — context window nearly full |
 | U (Unity) | 0.050 | $+0.65$ | $0.65$ | **Warning** — cross-layer coherence degraded |
 
-**Illustrative diagnosis:** $\sigma_O = 0.82$ identifies **context-resource starvation** as the leading deficit, starving cross-layer integration ($\sigma_U = 0.65$) and attention stability ($\sigma_S = 0.58$) while surface token churn ($A, D$) dominates the state budget — matching the synthetic **energy death** pattern ([Diagnostics](./diagnostics#энергетическая-смерть)).
+The largest positive deficit is $\sigma_O\approx0.82$. Check whether the original context limit was reached in the raw token log. A small normalized share alone cannot distinguish truncation from an increase in another input.
 
 **Step 3. Candidate intervention (`[Pr]`):**
 1. **$\Delta F$-replenishment ($O$):** introduce periodic context summarization to free window capacity.
@@ -821,7 +718,7 @@ All three case studies below are **illustrative synthetic walkthroughs (`[I]`/`[
 
 **Step 2. Synthetic σ-profile** (trace-consistent: $\sum \gamma_{kk} = 1.000$, $\sum \tilde\sigma_k = 0.00$, $P_{\mathrm{diag}} = 0.220$, total $P = 0.280 < 2/7$, $\Phi = 0.271$):
 
-| Axis | $\gamma_{kk}$ | Signed $\tilde\sigma_k$ | Clamped $\sigma_k$ (`T-92 [D]`) | Illustrative comment |
+| Axis | $\gamma_{kk}$ | Signed $\tilde\sigma_k$ | Positive part $\sigma_k$ [D] | Illustrative comment |
 |------|---------------|-------------------------|----------------------------------|----------------------|
 | A (Articulation) | 0.190 | $-0.33$ | $0.00$ | Market demand well understood |
 | S (Structure) | 0.339 | $-1.37$ | $0.00$ | Over-formalized process overhead |
@@ -914,13 +811,13 @@ Below is a summary table showing how key CC concepts map onto the terminology of
 
 | Domain | Holon | Key Indicator | Goal |
 |---------|---------|---------------------|------|
-| AI | $\mathbb{H}_{\text{AI}}$ | $\mathrm{Spec}(\Gamma_E) \neq \{0\}$ | Safety |
+| AI | $\mathbb{H}_{\text{AI}}$ | Permitted transitions leaving the task region | Safety under declared conditions |
 | Cognitive science | $\mathbb{H}_{\text{mind}}$ | $C = \Phi \times R$ | Understanding |
 | Organizations | $\mathbb{H}_{\text{org}}$ | $P_{\text{org}} > P_{\text{crit}}$ | Efficiency |
 | Ecology | $\mathbb{H}_{\text{eco}}$ | $dP/d\tau \geq 0$ | Sustainability |
-| Medicine | $\mathbb{H}_{\text{human}}$ | $\mathrm{Health} \propto P$ | Health |
-| Education | $\mathbb{H}_{\text{student}}$ | $n_{\text{lower}}$, $P > P_{\text{crit}}$ | Effective learning |
-| Mental health | $\mathbb{H}_{\text{psyche}}$ | $\sigma_{\mathrm{sys}}$ profile | Diagnostics and therapy |
+| Medicine | $\mathbb{H}_{\text{human}}$ | Agreement with independent observations [Pr] | Validate the proposed measurement |
+| Education | $\mathbb{H}_{\text{student}}$ | Transfer to unseen tasks [Pr] | Effective learning |
+| Mental health | $\mathbb{H}_{\text{psyche}}$ | Association of proposed scores with independent reports [H] | Test a descriptive hypothesis |
 | Economics | $\mathbb{H}_{\text{market}}$ | $\mathrm{SysRisk}(\tau)$ | Financial stability |
 | Urbanism | $\mathbb{H}_{\text{city}}$ | $P_{\text{city}} > P_{\text{crit}}$ | Social coherence |
 
@@ -936,29 +833,9 @@ $$
 
 Within the formal 7D density-matrix model, structural results (`T-5 [D]` viability cut $P_{\text{crit}} = 2/7$, `T-92 [D]` stress panel, `T-100 [D]`/`T-101 [D]` sensorimotor interface, `T-140 [D]` measure $C$, `Theorem 8.1 [C]` conditional $E$-balance with universal `T-38a [✗]` withdrawn, and `CC-5 [T]` weak-coupling margin transfer) are mathematically explicit. Extending them to neural networks, brains, organizations, ecosystems, classrooms, markets, and cities is a **cross-domain interpretive and empirical research program (`[I]`/`[H]`/`[Pr]`)** whose empirical validity must be tested domain by domain.
 
-What does this shared diagnostic template offer as a research program?
+### What can be checked independently? {#что-мы-узнали-приложения}
 
-1. **Cross-domain hypotheses (`[I]`/`[H]`).** Patterns formalized in one domain (e.g. deficit cascades or excess-induced imbalance) suggest testable structural analogies in others.
-
-2. **Unified diagnostic vocabulary (`[I]`).** Engineers, cognitive scientists, and ecologists share common notation ($\Gamma$, $P$, $\Phi$, $R$, $\sigma_k$) once each domain specifies and validates its own observation map.
-
-3. **Structured prioritization (`[Pr]`).** Ordering candidate levers by leading stress $|\tilde\sigma_k|$ yields falsifiable intervention sequences rather than ad hoc heuristics.
-
-4. **Explicit quantitative thresholds (`[D]`/`[Pr]`).** Model gates ($P > 2/7$, $\Phi \ge 1$, $R \ge 1/3$, $D_{\mathrm{diff}} \ge 2$, $\sigma_k < 0.95$) provide crisp benchmarks for prototype verification and empirical falsification.
-
-### What We Have Learned {#что-мы-узнали-приложения}
-
-1. **One formal template — nine candidate domains (`[I]`/`[Pr]`).** From AI prototypes to urbanism, the same five-step workflow (identification → candidate $\Gamma$ mapping → $\sigma$-diagnostics → candidate intervention → monitoring) organizes cross-domain modeling.
-
-2. **Three synthetic illustrative walkthroughs** demonstrated how trace-consistent profiles ($\sum \gamma_{kk} = 1$, $\sum \tilde\sigma_k = 0$) represent: (a) context-window starvation in an AI agent; (b) process overhead vs. meaning deficit in an organization; (c) a retrospective conceptual mapping of Lake Balaton's documented eutrophication and recovery.
-
-3. **Key structural constraint** — by trace conservation, **excess on one axis inevitably induces deficits on others** ($\sum \tilde\sigma_k = 0$). Viable coherence is balanced integration, not maximizing a single metric.
-
-4. **Varying maturity across domains.** AI agent prototypes (including the internal benchmark in §1 and [SYNARC](./implementation)) are closest to software testing; neuroscience and psychiatry are at the stage of pre-registered experimental protocols (`[Pr]`); organizations, ecology, education, economics, and urbanism remain conceptual research programs (`[I]`/`[H]`).
-
-:::tip Bridge to the Next Chapter
-We have mapped *where* CC might be applied and verified. In the [next chapter](./implementation) we move to *how* the mathematical core is implemented in software — data structures, numerical integrators, verification tests, and prototype architectures.
-:::
+The [numerical implementation](./implementation) can be tested on the synthetic states above. The [measurement protocol](./measurement-protocol) tests what can be recovered from real observations. To justify an intervention, predict how the independently scored outcome will change and compare it with a control. A disagreement between those tests helps localize the failure.
 
 ---
 

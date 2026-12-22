@@ -19,11 +19,11 @@ $$
 M_\mathrm{light}=-m_D M_R^{-1}m_D^T .
 $$
 
-A one-family model illustrates the freedom. Rescaling $m_D\mapsto c m_D$, $M_R\mapsto c^2 M_R$ for real $c>0$ preserves the leading light mass while changing the heavy scale. A clock frequency or the dimension of an octonion representation alone fixes neither mass matrix. A proposed loop origin for $M_R$ would require explicit lepton-number-violating interactions.
+In one family the rescaling $m_D\mapsto c m_D$, $M_R\mapsto c^2 M_R$ with $c>0$ preserves the leading light mass and changes the heavy scale. The mixing ratio $|m_D/M_R|$ changes by $1/c$, so the approximation requires it to remain small after rescaling. A loop origin for $M_R$ would require explicit lepton-number-violating interactions.
 
 ## Observable spectral differences {#теорема-отношение-нейтринных-масс}
 
-The light masses are the nonnegative singular values in the Takagi factorization. Oscillation phases involve differences $\Delta m^2_{ij}$ and propagation distance divided by energy. A common shift of all $m_i^2$ leaves these differences fixed. Absolute masses, mass ordering and the heavy scale consequently require distinct inputs or measurements.
+The light masses are the nonnegative singular values in the Takagi factorization. Vacuum oscillation phases involve $\Delta m^2_{ij}$ and the propagation distance divided by energy. Adding a common constant to every squared mass leaves these differences unchanged. Thus the phases alone cannot fix the absolute mass scale. The shift preserves the mass ordering as well. Testing that ordering requires an observable sensitive to the pattern of splittings.
 
 ## Mixing {#теорема-pmns-анархия}
 

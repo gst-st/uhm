@@ -74,7 +74,13 @@ For example, two differently written policies implementing the same action at ev
 
 ## Self-revision and Autogeny {#self-revision}
 
-Autogeny makes a further question explicit: can the agent revise the mechanism by which it forms and executes policies while preserving specified obligations? A useful record identifies the current program, its proposed replacement, the relevant invariants, the resources used and the observations that accept or reject the change. A fixed point of a self-map supplies none of this by itself.
+An agent can change what it chooses, how it compares alternatives or which comparisons it requires before approving an action. Three experiments distinguish these cases.
+
+- [T] In the [priority experiment](/docs/core/foundations/priority-revision#test) three copies take the same initial action and follow the same recovery path. Changing the weaker trace alone leaves the initial winner ahead, produces a tie or reverses the next choice. The comparison rule is fixed.
+- [T] In the [substitution experiment](/docs/core/foundations/evaluation-criteria#memory) two prepared histories agree on **every current comparison**. After one more encounter, a demand of $(1,3)$ becomes feasible in only one history. For this update law, one bit of repair direction in addition to the full present comparison table is necessary in the worst case and sufficient to predict the whole stream of comparisons.
+- [T] Now keep even the encounter history fixed. Prepare [two lists of binding tests](/docs/core/foundations/principle-revision#experiment) which agree on every current comparison. After the same new record $(2,1)$, one list permits replacing one unit of A by two, the other refuses. A full review restores agreement. Sampling only after review would miss the difference.
+
+The tests identify different causes of a changed decision. Each device can follow a fixed update law throughout. A claim that the agent recognized the change and endorsed it needs observations of its own assessments. Autogeny also asks which commitments and resources survive a revision of the executing program itself.
 
 A successful revision may expand $\mathcal A_B$, improve a declared objective or reduce the cost of an existing response. It can also narrow immediate choices to keep a long-term commitment. These are different improvements, so they should be reported separately. An optimisation result says which objective improved; deciding whether that objective deserves pursuit belongs to [ethical evaluation](/docs/consciousness/ethics-meaning/value-consciousness).
 

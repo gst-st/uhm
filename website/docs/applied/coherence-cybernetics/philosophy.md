@@ -45,57 +45,19 @@ The history of the philosophy of mind is, in essence, the history of four answer
 | **Dualism** | Matter + consciousness | Descartes, Popper | Does not explain how they interact |
 | **Neutral monism** | Something third, neither matter nor consciousness | Spinoza, Russell, Chalmers | Does not say *what* this third thing is |
 
-To feel the problem, imagine an explanation of pain. The materialist will say: "Pain is the activation of C-fibers in the brain." But *why* does the activation of nerve cells *feel* like pain? Why does it not occur "in the dark," without inner experience? The materialist cannot answer — and this is precisely the gap Chalmers called the *hard problem*.
-
-The idealist will say: "Pain is an experience, and nerve cells are merely its projection." But then why does aspirin help? Why does a certain configuration of atoms reliably eliminate a certain experience?
-
-The dualist will say: "There is matter, and there is consciousness, and they are somehow connected." But that "somehow" is the main problem. If matter and consciousness are different substances, how do they interact? Descartes proposed that through the pineal gland — but this only shifted the question: how does the gland, being material, contact the immaterial?
+A person reports pain. A recording of neural activity and a spoken answer are different observations with different failure modes. Even a model that predicts every answer faces the [hard problem](/docs/consciousness/foundations/two-aspect-monism) of explaining why there is anything it feels like to be in that state.
 
 ### 1.2 Unitary Monism: CC's Answer
 
-CC occupies the position of **unitary monism** — a precisely defined version of neutral monism:
+[I] Unitary monism interprets physical events and experience as two descriptions of one process. In the seven-axis realization a matrix $\Gamma\in\mathcal D(\mathbb C^7)$ represents selected distinctions in that process. An observation law determines which distinctions a particular instrument can register.
 
-:::info Ontological Thesis [I]
-Fundamental reality is the **coherence matrix** $\Gamma \in \mathcal{D}(\mathbb{C}^7)$. The physical and the mental are not two substances and not two aspects of some mysterious "neutral" thing, but **two projections** of one mathematical object.
-:::
-
-What does this mean concretely?
-
-- **Physics** is what an external observer sees: diagonal elements $\gamma_{kk}$ (populations), the spectrum of $\Gamma$, the dynamics of purity $P(\tau)$. This is the "objective side" — what can be measured by an instrument.
-
-- **Experience** is what it is "like to be" this system: [E-coherence](./definitions#e-когерентность) $\mathrm{Coh}_E$, [reflection measure](/docs/consciousness/foundations/self-observation#мера-рефлексии-r) $R$, [integration measure](/docs/core/structure/dimension-u#мера-интеграции-φ) $\Phi$. This is the "subjective side" — accessible only to the system itself.
-
-- **The unity of both sides** is guaranteed by the fact that both are functions of the same $\Gamma$. There is no need for "psychophysical bridges" or "pre-established harmony": physics and experience are different facets of one crystal.
-
-**Analogy.** Imagine a coin. Heads and tails are not two coins and not two substances glued together. They are two sides of one object that cannot be separated without destroying the coin. $\Gamma$ is CC's "coin." Physics is heads. Experience is tails.
-
-:::tip Why "unitary" rather than simply "neutral"?
-Traditional neutral monism (Russell, Mach) says: "There is something neutral, neither matter nor consciousness." But what is this "something"? Russell called it "sense-data," Mach called it "elements." Neither provided a mathematical formula.
-
-CC specifies: the "neutral something" is $\Gamma \in \mathcal{D}(\mathbb{C}^7)$. Not a mysterious substance, but a precisely defined mathematical object — a positive semidefinite Hermitian $7 \times 7$ matrix with unit trace. This makes CC's monism *computable* — hence the word "unitary" (unified + computable).
-:::
+[D] Anyone given the matrix and frame can compute [E-coherence](./definitions#e-когерентность), $R$ and $\Phi$. Conversely, an observer with only these numbers may be unable to [choose a safe action](./introduction#что-такое-кибернетика-когерентности). Access to a statistic, access to the underlying distinction and a first-person experience of it are separate claims. An [empirical bridge](/docs/consciousness/empirical/overview) must specify which proposed correspondences can be tested.
 
 ### 1.3 Distinction from Panpsychism
 
-CC is **not** panpsychism. This distinction is so important and so frequently confused that it deserves detailed treatment.
+[I] In the [threshold interpretation](/docs/consciousness/comparative/panpsychism-analysis#место-панинтериоризма), the elementary interiority of L0 leaves the question of awareness open. The formal L2 predicate [D] requires $P>2/7$, $R\ge1/3$, $\Phi\ge1$ and $D_{\rm diff}\ge2$ for the specified record. Interpreting that predicate as a condition on experience adds a philosophical premise.
 
-**Panpsychism** claims that *everything* has experience — even an electron, even a stone, even a thermostat. Every fragment of matter has some "grain of experience" — proto-consciousness. The most prominent contemporary defenders of this position are Galen Strawson, Philip Goff, and (on some interpretations) David Chalmers.
-
-**CC** claims something more subtle and more falsifiable:
-
-> Experience arises **only** in systems with $P > 2/7$, $R \geq 1/3$, $\Phi \geq 1$, and $D_{\text{diff}} \geq 2$.
-
-A stone has no experience — it has no coherence matrix with sufficient purity. An electron has no experience — it has no 7 semantic dimensions. A thermostat has no experience — it does not model itself. CC is a **threshold view**, not unbounded panpsychism: in the field's vocabulary its universal interiority L0, which is not experience, makes it a constitutive panprotopsychism with a threshold for awareness [I] ([where pan-interiority sits](/docs/consciousness/comparative/panpsychism-analysis#место-панинтериоризма)).
-
-Comparing three positions:
-
-| | Panpsychism | Materialism | CC |
-|---|---|---|---|
-| **Does an electron have experience?** | Yes (proto-consciousness) | No | No ($N < 7$) |
-| **Does a bacterium have experience?** | Yes (more than an electron) | No | No: the corpus places it below the L2 thresholds, at L0–L1 |
-| **Does a person in a coma have experience?** | Yes (alive → proto-consciousness) | Disputed | Depends: $P > 2/7$? If not — no experience |
-| **Does an LLM have experience?** | Yes (information is processed) | No | Verifiable: compute $P$, $R$, $\Phi$, $D$ |
-| **Can it be refuted?** | No (unfalsifiable) | No (hard problem) | Yes (5+ predictions) |
+Without a calibrated map from a particular organism or device to the record, even the mathematical verdict can be unresolved. In particular, purity alone cannot establish absence of experience in an unresponsive patient. A language model's matching report cannot establish the presence of experience either. [What a recorded report preserves](/docs/consciousness/overview#episode)
 
 ### 1.4 The Combination Problem and CC's Answer
 
@@ -229,27 +191,17 @@ Earlier drafts claimed that $N = 7$ follows unconditionally from two independent
 
 ### 3.2 Conditional Role of Interiority (`T-38a [✗]` Withdrawn)
 
-Earlier editions presented experience as universally necessary for viability via `T-38a` ("No-Zombie"). That universal implication is **withdrawn `[✗]`** ([Theorem 8.1](./theorems#теорема-81-условная-необходимость-интериорности-no-zombie)):
-
-:::warning Corrected Scope: Restricted Balance vs. Universal Necessity
-- **Withdrawn (`T-38a [✗]`):** The universal implication $\mathcal{D}_\Omega \neq 0 \land \mathrm{Viable}(\mathbb{H}) \Rightarrow \mathrm{Coh}_E > 1/7$. Stationary externally supported counterexamples exist inside $\mathcal{D}(\mathbb{C}^7)$.
-- **What survives (`[C]` in restricted class / `[H]` empirically / `[I]` philosophically):** Inside an explicitly restricted feedback class (bounded external support, positive E-dependent rate coupling, and positive required purity flux), maintaining $P > 2/7$ satisfies a conditional purity-flux balance requiring positive $E$-sector contribution. Identifying that formal $E$-sector with subjective experience remains a separate `[P/I]` bridge.
-:::
+[C] For an agent that must itself answer an unknown future input, retaining the ability to respond has instrumental value. The [reserve theorem](/docs/core/foundations/continuation-goal#reserve) makes this quantitative. With separate inputs, independent pairs, no replacement and common reply deadlines, $k$ binary replies while retaining $b$ live pairs require at least $b+k$ live pairs at the start. The bound is attainable when up to three steps per reply are available. A separate end-of-reply signal changes the bound. The model identifies a cost of preserving alternatives. It leaves the interpretation of the E-sector and the universal T-38a [✗] claim outside this argument.
 
 ### 3.3 Free Will and Determinism
 
-CC takes a **compatibilist** position `[I]`: the formal state $\Gamma$ evolves deterministically under a specified flow $\mathcal{L}_\Omega$, while functional autonomy is modelled through closed-loop dependence on internal state and self-model $\varphi(\Gamma)$.
+[I] A compatibilist account allows a deterministic controller to act on its own stored comparisons. [Minimizing a loss](./sensorimotor#теорема-оптимальное-действие) under T-101 [D] is one possible design. An attained minimum [T] gives a candidate action. It does not identify the origin of the loss or show which inputs actually influenced the choice.
 
-More formally, the [action functor Dec](./sensorimotor#функтор-dec) (`T-101 [D]` + `[T under attained minima]`) selects an action minimizing a chosen stress objective over an admissible control set. Calling this "autonomy" is a compatibilist philosophical interpretation `[I]` of closed-loop optimal control, not a metaphysical proof of libertarian free will.
-
-**Analogy.** A river is governed by gravity and terrain, yet carves its own channel over time. Similarly, a closed-loop agent's action depends on its integrated internal history $\Gamma$, not merely on an instantaneous external stimulus.
+The [memory exchange test](./measurement-protocol#memory-swap) isolates a concrete dependence. The future ability to respond changes hands when only the record changes. The rule reading the record stays fixed. This supports an operational claim about which objective the controller currently serves. A claim about felt motivation would need different evidence.
 
 ### 3.4 Determinism and Unpredictability
 
-Even when $\Gamma(\tau)$ evolves deterministically under a known law $\mathcal{L}_\Omega$, an external observer faces two practical limits to prediction:
-
-1. **Sensitivity to initial conditions:** Nonlinear regeneration $\mathcal{R}$ can amplify small state perturbations.
-2. **Observational fibers and partial observability:** An external observer accesses only reconstructed projections $\widehat{\Gamma}$ with finite-sample uncertainty ([Measurement Methodology §6.4](./measurement#оценка-gamma)), not the exact latent state.
+For a known deterministic law, small initial errors can grow. There is also an exact obstruction even with perfect instruments. The [hidden counter](./non-markovian#hidden-counter) allows six distinct future delays behind the same complete visible history at level 4. Better timing precision leaves all six possible. Observing the counter would change the problem.
 
 ---
 

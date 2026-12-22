@@ -65,6 +65,27 @@ Expand compatibility with a record as existence of an intermediate observation. 
 
 The [Lean module](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/InquiryExperienceControl.lean) proves `Plant.feedback_iff` using [equivariant selection](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/InquirySymmetry.lean), finite-run preservation (`Plant.invariance`), the incompatible-pair obstruction (`Plant.collision`), the pullback (`Plant.relay`) and both examples. It treats deterministic policies on the supplied readings. Randomized policies, finding a smaller invariant region and discovering a memory update are separate questions.
 
+## How long can we keep control? {#safe-horizon}
+
+[P] Start from a known nonempty set $B$ of possible states in $V$ after the first observation. Allow the controller to remember its past commands and readings. Use a finite table of states, commands and readings. All restrictions on later outcomes, including spent resources and sensor errors, must be encoded in the state. Every state in $V$ admits a reading.
+
+For a command $u$ that is safe for every $s\in B$, predict all its possible outcomes. Once reading $o$ arrives, retain exactly the outcomes that can produce it.
+
+$$
+B_{u,o}=\{t\mid t\leadsto o,\ \exists s\in B,\ t\in T(s,u)\}.
+$$
+
+[T] Begin with $\mathcal W_0$ containing all nonempty subsets of $V$. Keep $B$ in $\mathcal W_{h+1}$ precisely when some common safe command $u$ has $B_{u,o}\in\mathcal W_h$ for **every** reading with $B_{u,o}\ne\varnothing$. This is the exact test for guaranteed operation over $h+1$ further steps.
+
+**Proof.** The first command must work for the entire current set. Each possible reading leaves exactly the alternatives in its updated set. The remaining strategy must work for all of them over the next $h$ steps. Conversely, store the updated set and use a witnessing strategy for it. This proves both directions by induction. The families decrease until a round removes nothing. Choosing one witness per remaining set then works indefinitely. Each discarded set has a finite horizon at which every strategy can fail.
+
+In the [switch with a single reserve pulse](./introduction#feedback), let the correct left or right command preserve the position and charge, and let the wrong one leave $V$. Write $L_1,R_1$ for the charged states and $L_0,R_0$ for the spent ones. The reserve command maps each charged state to its spent counterpart and is unavailable afterward.
+
+* With one green lamp, $\{L_0,R_0\}$ drops out in round one. The only common safe command on $\{L_1,R_1\}$ leads to that very set. The charged pair drops out in round two.
+* With separate lamps after discharge the same command leads to one of two singletons. Each has a safe command that preserves it. The charged pair survives every round.
+
+A probe therefore has two effects to account for. It can split the alternatives, and it can use up a way to act. The [single-run identification test](/docs/core/foundations/feedback-and-identification#four) gives a different failure where probing merges states irreversibly. If the controller has to respect renaming as well, check the [selection condition](#selection) on the surviving choices with the appropriate action on records.
+
 ## Can the same record be used again? {#future-record}
 
 [P] Consider a deterministic device with a finite set of states $x$, commands $u$, a total transition $F_u(x)$ and protected readings $r(x)$. Include availability and refusal in the readings or transitions if they matter. For a proposed summary $q$, ask for functions on its values that compute both the readings and the next summary.

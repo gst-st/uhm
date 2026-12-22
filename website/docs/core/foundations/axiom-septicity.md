@@ -130,31 +130,33 @@ $$
 \dot p_B=ap_O-(b+c)p_B,\qquad p_B^*=a/(a+b+c),\qquad J=c p_B^*=ac/(a+b+c).
 $$
 
-Thus $J=(ac/b)[1+(a+c)/b]^{-1}$ and
+For $b>0$ and $ac>0$ the relative error is
 
 $$
 \frac{ac/b-J}{ac/b}=\frac{a+c}{a+b+c}\le\frac{a+c}{b}.
 $$
 
-Only under rapid return $a+c\ll b$ and the additional identification $a=\omega_0|\rho_{OE}|$, $b=\omega_0\rho_{OO}$, $c=\omega_0|\rho_{OU}|$ does the leading approximation equal $\kappa_0$. The exact flux is not the product-over-occupancy formula. Other reaction networks give other laws. This replacement strengthens the kinetic claim by specifying the model and an error bound [T], while retaining the rate/coherence bridge as an assumption.
+For $ac=0$ both rates vanish and relative error is undefined. The bridge to the matrix requires choosing $a=\omega_0|\rho_{OE}|$, $b=\omega_0\rho_{OO}$ and $c=\omega_0|\rho_{OU}|$. Write $\kappa_0=ac/b$. For tolerance $0<\delta<1$ and $ac>0$, the error relative to $\kappa_0$ is at most $\delta$ exactly when $(1-\delta)(a+c)\le\delta b$. Relative to $J$ the condition is stricter, $a+c\le\delta b$.
 
 ### Boundary and regularity {#обработка-сингулярности-gamma-oo}
 
-PSD gives
+[T] On the full state space [the quotient has no unique limit](../structure/dimension-o#формула-kappa0) as $\rho_{OO}\to0$. Yet in the rapid return region $a+c\le\eta b$ for fixed $\eta$, we have
 
 $$
-\frac{|\rho_{OE}||\rho_{OU}|}{\rho_{OO}}\le\sqrt{\rho_{EE}\rho_{UU}}\le1/2.
+0\le J\le\kappa_0\le\frac{(a+c)^2}{4b}\le\frac{\eta^2 b}{4}.
 $$
 
-The quotient is bounded but has no unique continuous extension at $\rho_{OO}=0$, and its gradient blows up as $\rho_{OO}\to 0$. Along pure states with $O$ amplitude tending to zero and nonzero $E,U$ amplitudes it tends to their product; along diagonal states it is zero. Positivity forces numerator zero at the boundary, giving $0/0$, not a proof of death. Also $P>2/7$ does not bound $\rho_{OO}$ away from zero.
+Thus as $b\downarrow0$ both rates go to zero within this region. The two-path counterexample leaves the approximation regime. Purity alone cannot certify that regime.
 
-Consequently, **Lipschitz well-posedness** of the ODE vector field on $\mathcal D(\mathbb C^7)$ (and of theorems such as T-191) strictly requires explicit $\varepsilon$-regularization of $\rho_{OO}^{-1}$ (or a bounded smooth rate $\kappa$), e.g.
+The exact flux $J$ extends by zero to the origin and is Lipschitz on the nonnegative octant. For $s=a+b+c>0$ its partial derivatives are $c(b+c)/s^2,-ac/s^2,a(a+b)/s^2$. Each has modulus at most one. Integrating along a segment gives the $\ell^1$ bound, and $0\le J\le\min(a,c)$ covers the origin. With all rates zero, the stationary fraction $p_B$ is undetermined but productive flux is still zero.
+
+Existence and uniqueness require checking the whole vector field. Another possible rate is
 
 $$
 \kappa_0^{\varepsilon}=\omega_0\frac{|\rho_{OE}||\rho_{OU}|}{\rho_{OO}+\varepsilon},\qquad\varepsilon>0,
 $$
 
-or use of the exact kinetic flux with a declared boundary convention. Regularization changes the model; the number $0.01P_{\mathrm{crit}}$ is a numerical choice, not a theorem. A bootstrap coefficient is likewise a chosen parameter, and cannot cause genesis when multiplied by a gate that vanishes at the initial state.
+Regularization changes the model. Increasing a coefficient cannot initiate an action if its multiplier vanishes at the initial state.
 
 ## State preservation {#сохранение-положительности-s7}
 

@@ -26,6 +26,8 @@ $$
 
 Cyclicity of the trace and $P_k^2=P_k$ give $\mathrm{Tr}\,\mathcal I_k(\Gamma)=p_k$. Replacing $\mathcal I_k$ by $U_k\mathcal I_k(\,\cdot\,)U_k^\dagger$ leaves these probabilities unchanged and can change the conditional states. Summing the operations describes discarding the outcome record.
 
+Test the difference on a qubit. Prepare $|0\rangle$ and read the computational basis twice. A Lüders instrument gives $00$ with certainty. Apply a bit flip after each readout and the first result stays zero while the second becomes one. This tests the state update using exactly the same first-outcome statistics.
+
 ## 3. The Born rule {#3-правило-борна}
 
 The trace pairing is the probability postulate used here. Positivity and completeness of the projectors give $p_k\ge0$ and $\sum_kp_k=1$. For a pure state and $P_k=|a_k\rangle\langle a_k|$ this gives $|\langle a_k|\psi\rangle|^2$. Gleason’s theorem starts with a normalized, noncontextual, orthogonally additive probability assignment on the projectors of a complex Hilbert space of finite dimension at least three. Each such assignment has a unique representing density operator. Identifying the projectors with available tests and the representing operator with the preparation are physical premises. The topology of the state space supplies neither measurement frequencies nor the trace pairing.
@@ -86,7 +88,13 @@ $$
 
 Multiplying the difference by a scalar depending on the current marginal leaves its partial trace zero. This tests the unconditioned marginal in the stipulated joint update. For a nonlinear map $F$ the preparations $\sum_k p_kF(\rho_k)$ and $F(\sum_k p_k\rho_k)$ can disagree. A physical extension must specify which records are retained, how mixed preparations compose, and what inputs the apparatus receives. The marginal identity alone does not prove no-signalling for arbitrary adaptive protocols. [Joint update](/docs/proofs/physics/physics-correspondence#88-прочтение-вынуждено) · [Ensemble test](/docs/proofs/physics/physics-correspondence#85-ансамблевая-независимость)
 
-G4 gives a sharper resource statement for the canonical feedback ray with known target direction. For $d\ge3$ and fixed $0\le\mu<1$, the exact output conditioned on success needs three or four independent preparations per attempt, depending on $\mu$. No deterministic exact implementation with a finite input bound exists on the whole ray. A computational-speedup claim would also have to count repreparations, success probability, precision and readout. [Proof and assumptions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/feedback.md)
+**G4.** Let a source independently repeat $\rho_y=(1-y)I/d+y\Theta$ with the same unknown $0\le y\le1$ and known rank-one projector $\Theta$. For $d\ge3$ and fixed $0\le\mu<1$, the canonical feedback test asks for $\rho_{g(y)}$ on a reported success with
+
+$$
+g(y)=\mu+(1-\mu)\frac{(d-1)y^3}{1+(d-1)y^2}.
+$$
+
+One instrument must work for every $y$ with positive probability of success. The minimum worst-case number of inputs per attempt is three when $\mu\ge(2d-3)/[(d-1)(d+3)]$ and four otherwise. For $d=7$ the threshold is $11/60$. No finite input bound suffices for deterministic exact output throughout the ray. At $\mu=1$ the output is the known $\Theta$ and requires no input. [Proof and assumptions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/feedback.md)
 
 ## 9. How much coherence can a detector see? {#quantum-darwinism-fiber}
 
@@ -102,7 +110,7 @@ For $0<c<1$ and $a\ne0$ the residual is nonzero at any finite size. For orthogon
 
 A different model starts from four tables of sign pairs. Each setting pair $i,j$ has the same positive integer total $D$ and agreement count $H_{ij}$. Set $E_{ij}=2H_{ij}/D-1$ and $S=E_{00}+E_{01}+E_{10}-E_{11}$. To test the proposed mechanism, one also needs an instrument that executes words of commands. Its reading $q$ gives a second difference $Q(w)=q(ww)-2q(w)+q(\varnothing)$.
 
-Assume integer readings, the [exchange and restoration laws](../../core/foundations/bell-limit#data) and a reachable minimum in each preparation. Calibrate the response to a positive pulse and its eraser. For faithful replay of sign pairs in row $i$ the required comparisons are
+Assume integer readings, the [exchange and restoration laws](../../core/foundations/bell-limit#data) on all words and a reachable minimum in each preparation. Use a reference cell with those laws and positive gain. Replay a plus as a pulse and a minus as its eraser, retaining the same sign pair throughout each word. Faithful [replay](../../core/foundations/bell-limit#replay) within each pair is then equivalent to three comparisons in row $i$
 
 $$
 Q_i(A_i)=Q_i(B_j)=D,\qquad Q_i(A_iB_j)=4H_{ij}.
@@ -114,7 +122,9 @@ $$
 S^2\le 8+2g/D.
 $$
 
-At $g=0$ the right responses agree on all continuations and $|S|\le2\sqrt2$. At $S=3$ the word must reveal $g/D\ge1/2$. Equal one-button frequencies alone allow a [two-register example](../../core/foundations/bell-limit#controls) with $S=4$ and $g=4D$. This is a test of an extension of the sign experiment. Ordinary Bell data supply no replay device. A physical comparison must also specify how events are [sampled](../../core/foundations/source-and-sampling#clock) and how uncertainty affects the [decision](../../reference/falsifiability#bell).
+At $g=0$ the **second differences** agree on every word of right buttons. Then $2\sqrt2$ is the least upper bound of $|S|$, unattainable at finite integer $D$. At $S=3$ we must find $g/D\ge1/2$. Equal single-button frequencies alone allow a [two-register example](../../core/foundations/bell-limit#controls) with $S=4$ and $g=4D$.
+
+Even a score below $2\sqrt2$ can rule out a proposed common response. For $g=0$ put $b=(Q_0(B_0B_1)-2D)/2$. The [stronger inequality](../../core/foundations/bell-limit#rigidity) $S^2+2(b/D)^2\le8$ excludes $S=14/5$ together with $b/D=1/3$. These are tests of the sign tables **and** the replay instrument. Applying them to finite data requires a [sampling model](../../core/foundations/source-and-sampling#clock) and [uncertainty rule](../../reference/falsifiability#bell).
 
 **Related models and definitions**
 

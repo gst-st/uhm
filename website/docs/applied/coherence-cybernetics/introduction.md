@@ -1,14 +1,16 @@
 ---
 sidebar_position: 1
 title: Introduction to coherence cybernetics
-description: Which distinctions must a controller retain? A safety criterion, two obstructions and a seven-dimensional example.
+description: How to choose a safe command, test whether feedback matters and find the memory that changes which device keeps running.
 ---
 
 # Coherence cybernetics
 
 A switch has two positions. In one, only the left command keeps the device running. In the other, only the right command works. A lamp glows green in both. The designer knows a safe response to **each state**. An operator who sees only the lamp has no guaranteed response.
 
-Change one detail. A third command works in both positions. The lamp still cannot tell them apart, yet the operator can keep the device running. This is the starting question of coherence cybernetics. **Which distinctions must survive observation, memory and registration for a system to maintain itself?**
+Give the operator a third command that holds the switch in either position indefinitely. The lamp still cannot tell the positions apart, yet the operator can keep the device running. **Which distinctions does the task require the controller to retain?**
+
+To answer, start with the commands and their actual consequences. Then ask what information reaches the controller in time. The distinction may lie in the [current reading](#feedback), a [previous reply](#one-history) or a [record hidden from an observer](#objective). The [seven-dimensional example](#что-такое-кибернетика-когерентности) shows how even exact numerical indicators can lose it.
 
 ## Feedback from the available record {#feedback}
 
@@ -23,7 +25,9 @@ $$
 
 **[T]** A deterministic rule $k$ admits a next step for each possible reading and keeps all its outcomes inside the region exactly when $k(o)\in K(o)$ for every such reading. Assume every state in the region supplies at least one reading. The nonempty successor condition excludes a broken actuator that would otherwise pass the subset test. Induction now covers every finite run. This proves preservation at decision times. Recovery from outside, convergence, and safety between samples require further arguments.
 
-A controller must sometimes respect renaming. Swapping the labels on two leads and their readouts should then merely translate the command. If a relabelling fixes the observation, the chosen command must also be fixed. Under the [transport assumptions and exact selection criterion](./sensorimotor#selection), this test on one reading per orbit together with membership in $K(o)$ suffices. Even two equally safe actions can fail it when a swap exchanges them and the lamp stays green.
+What if the third command works **once**? It leaves the switch untouched but spends the only reserve pulse. After that the two positions again require opposite commands. If the lamp stays green, the operator can guarantee only one step from a charged start. If it shows the position after the pulse, the operator can keep applying the correct command. This [test on successive readings](./sensorimotor#safe-horizon) also works when we know only a set of possible starting states.
+
+A controller may also have to respect renaming. If exchanging two leads and their labels leaves the reading unchanged, the chosen command must then survive that exchange. Even two equally safe actions can fail this test when the swap exchanges them and the lamp stays green. [Exact selection criterion](./sensorimotor#selection)
 
 In [the study of experience](/docs/consciousness/overview#episode) the same issue appears when a participant retains a distinction that a recorder loses. An observer who receives only the registered report must work with the whole set of compatible episodes. A change in what the participant can report need not change what they can use to act.
 
@@ -40,27 +44,23 @@ In [the study of experience](/docs/consciousness/overview#episode) the same issu
 
 [T] Require progress just for an isolated mark. The request $3$ must move, while $0,1,3$ must wait. Insert $0$ and then $1$. At one insertion the decision switches even if the controller may decline some feasible moves. This is a [control bit](/docs/core/foundations/first-bit#condition). Its location can depend on the policy. The proof forces sensitivity to context without specifying a memory circuit.
 
-A further question concerns [future use of a record](./sensorimotor#future-record). Two histories can allow the same command now and require different decisions after one more step. The [measurement protocol](./measurement-protocol#phase-record) gives an example with an exact cost in readings.
+Sometimes the evidence disappears during the move. In the [experiment with two loads](/docs/core/foundations/acquired-observation#record), recording whether the probe moved preserves a distinction lost in the final position. A controller that must [reuse a record](./sensorimotor#future-record) needs a way to update it from the command and the actual reply. The [clock experiment](./measurement-protocol#phase-record) counts how many readings suffice even with errors.
 
 ## When the next objective changes {#objective}
 
-At a given level list the commands that can still make progress. The [selection theorem](/docs/core/foundations/acquired-observation#goal) gives conditions under which today's failed tests identify exactly the commands that will work one level later. This calls for saving the transition bit before the two possible loads merge. A controller that stores every final position may already have lost the evidence.
+A device has one pulse. It can use it to recover or send it to another device. Tomorrow one of them will have to answer a question whose answer is still unknown. Test each device separately by varying the future input and checking whether its answer can change. A stopped device can emit a strong signal yet [fail this test](/docs/core/foundations/continuation-goal#signal).
 
-There is a network test of the same requirement. In the [two-site contact law](/docs/core/foundations/need-for-development#cycle), a tie in reciprocal choice somewhere permits a two-event cycle on three sites. Test adjacent levels as well as self-contact. Perfect self-application can coexist with indefinite recycling at a fixed level.
+[P] Give a fresh receiver a single chance to start at output level 5. The source is ready at level 4. Keeping the connection resets its output to zero, then recovery adds one per step up to 5. Opening the connection before contact gives an immediate output of 5 and stops the source for good.
 
-A controller can [compare two recoveries](/docs/core/foundations/origin-of-need#race) by advancing both once and stopping on the first ready signal. Count attempts on each side independently when auditing it. If one side gets extra service, the controller may reverse their order.
+| When the receiver samples | Keep the connection | Open the connection |
+|---|---|---|
+| Immediately | Only the source can answer later | Only the receiver can answer later |
+| After five recovery steps | Both can answer later | Only the receiver can answer later |
 
-[Replay without feedback](/docs/core/foundations/internal-value#clock) has an exact cost. For the first seven full-erasure cycles a deterministic controller without an outside clock needs 22 states. Even a perfect record can come from that controller. Perturb the remainder at the same query index to test actual dependence on the reply.
+[T] At the first deadline choosing who can still answer is unavoidable. At the second the source can serve both aims. The [general deadline criterion](/docs/core/foundations/continuation-goal#conflict) explains why the timing and the identity of the responding device belong in the record. If we record only the eventual arrival of one ready device at level 5, we cannot tell which action was taken.
 
-[Measure how long an option can keep winning](/docs/core/foundations/priority-revision#limit). When each recovery step writes once across the pair, every repeat spends at least one unit of the initial lead. A longer run rules out this wiring and timing together. Log the pre-probe traces, recovery contacts and first tie separately.
+What makes the choice change **at the same deadline**? In the [memory exchange experiment](./measurement-protocol#memory-swap) the source follows exactly the same visible trajectory on two runs. Exchanging only the hidden counters reverses the decision. The operational change of goal is a change in whose future responses are protected. A fixed rule acting on a changing memory explains the entire effect. We have no evidence here for a change in the rule itself or in ultimate values.
 
-[Before compressing a controller’s memory](/docs/core/foundations/evaluation-criteria#experiment), test both its current decisions and how they change after a new contact. Log which two signals belonged to the same encounter. Storing each maximum independently can invent a capability. An unchanging test suite can eventually miss every reversal.
-
-[Before reusing a decision](/docs/core/foundations/principle-revision#review), try to break it by adding one elementary demand to each stored test. Keep both the failed substitution and the new obligation it reveals. This local check suffices when those elementary operations generate all the allowed loads and the initial test remains available.
-
-[Check the deadline](/docs/core/foundations/continuation-goal#conflict) before attributing a change of goal. A device can appear to sacrifice its own future when the same receiver would have started after one recovery cycle. Record the time of the read and both outputs.
-
-Test the choice on two hidden initial loads with the same controller. A preset alternation can yield unbounded progress on both. Require each move to change a site and retain the possibility of reverse action and the correct first moves diverge. These are different engineering specifications.
 
 ## A seven-dimensional example {#что-такое-кибернетика-когерентности}
 

@@ -66,24 +66,29 @@ Total time about seven minutes. For teams and organisations the same geometry is
 
 ## §3. Anchor II — the scoring model {#скоринг}
 
-The Likert-to-$\Gamma$ scoring map is a **prospective empirical protocol `[Pr]`** whose calibration parameter $\beta$ is to be validated against independent psychometric criteria in V0-VAL ([07 §2](/docs/applied/console/roadmap-validation#v0)), not a canon-derived physical law. From the 28 raw responses $r$ (each in $\{0,1,2,3\}$) to a valid `gamma`:
+[Pr] The 28 ratings $r_i,r_{ij}\in\{0,1,2,3\}$ define a proposed scoring rule. Check its repeatability and its ability to predict independent criteria in [V0-VAL](/docs/applied/console/roadmap-validation#v0). Freeze the rule before testing.
 
-1. **Populations.** Set raw diagonal $\tilde p_i = (r_i + \alpha)$ with Laplace smoothing $\alpha = 0.5$, then normalise to unit trace: $p_i = \tilde p_i / \sum_j \tilde p_j$. The trace constraint ($\sum_i p_i = 1$) maps seven independent ratings onto the simplex.
-2. **Calibrated coherence magnitudes (preventing the all-3s pathology).** A naive mapping $\tilde m_{ij} = r_{ij}/3 \in [0,1]$ with $|\gamma_{ij}| = \tilde m_{ij}\sqrt{p_i p_j}$ has a fatal boundary pathology: when a maximally flourishing user answers all-3s ($r_i = 3, r_{ij} = 3$), uniform populations $p_i = 1/7$ combine with $\tilde m_{ij} = 1$ to produce the rank-1 pure state $\Gamma = \frac{1}{7}\mathbf 1\mathbf 1^\top$, giving $P = 1$ and $R = 1/(7P) = 1/7 < 1/3$ — absurdly classifying a maximally flourishing respondent as over-coherent/unconscious. To align flourishing self-report profiles with the viable conscious window $P \in (2/7, 3/7]$, $R \geq 1/3$, $\Phi \geq 1$, $D_{\mathrm{diff}}^{7D} \geq 2$, map item scores linearly in **coherence energy** with a calibrated ceiling $\beta$:
+[D] With smoothing $\alpha=0.5$ and a provisional scale $\beta=0.55$, set
 
-   $$\tilde m_{ij} = \beta\,\sqrt{\frac{r_{ij}}{3}}, \qquad |\gamma_{ij}| = \tilde m_{ij}\,\sqrt{p_i p_j}, \qquad \beta \in \bigl(1/\sqrt{6},\ 1/\sqrt{3}\bigr) \approx (0.408,\ 0.577).$$
+$$
+p_i=\frac{r_i+\alpha}{\sum_j(r_j+\alpha)},\qquad
+m_{ij}=\beta\sqrt{r_{ij}/3}\sqrt{p_i p_j}.
+$$
 
-   For uniform populations $p_i = 1/7$ and uniform $\tilde m_{ij} = c$, $P = (1 + 6c^2)/7$, so $P \in (2/7, 3/7] \iff c \in (1/\sqrt{6}, 1/\sqrt{3}]$. With the provisional default $\beta = 0.55$ (to be empirically calibrated in V0-VAL `[Pr]`):
-   - **all-3s** ("almost always"): $P \approx 0.402 \in (2/7, 3/7]$, $R \approx 0.355 \geq 1/3$, $\Phi \approx 1.82 \geq 1$, $D_{\mathrm{diff}}^{7D} \approx 2.41 \geq 2$ (viable, high integration);
-   - **all-2s** ("often"): $P \approx 0.316 \in (2/7, 3/7]$, $R \approx 0.452 \geq 1/3$, $\Phi \approx 1.21 \geq 1$, $D_{\mathrm{diff}}^{7D} \approx 2.33 \geq 2$ (viable, moderate integration);
-   - **all-1s** ("sometimes"): $P \approx 0.229 < 2/7$, $\Phi \approx 0.61 < 1$ (below viability);
-   - **all-0s** ("almost never"): $\Gamma = I/7$, $P = 1/7$, $\Phi = 0$, $R = 1$ (maximally mixed).
-   The factor $\sqrt{p_i p_j}$ enforces the pairwise Cauchy–Schwarz bound so strong coherences cannot be claimed on weak populations.
-3. **Phases.** Set $\theta_{ij} = 0$ (all coherences real and non-negative) — the honest default, because the questionnaire carries no phase information. The estimate is therefore a *real, non-negative* coherence matrix; its Gap map is flagged non-resolved.
-4. **PSD projection.** Assemble $\Gamma$, then project to the PSD cone (clip negative eigenvalues, renormalise) exactly as the kernel does on ingestion. (Uniform profiles are already PSD with zero projection distance; heterogeneous off-diagonal patterns may require minor projection, recorded in `quality`.)
-5. **Uncertainty.** `cov` is estimated from the instrument's test-retest statistics (population-level, refined per user as their own repeat sessions accumulate): each item's response variance propagates through steps 1–2 by the delta method. This is a *self-report* uncertainty, not a physical measurement covariance, and is labelled as such.
+The populations sum to one and $m_{ij}^2\le p_i p_j$. These pairwise checks alone do not imply positivity of the full matrix. The questionnaire contains no phase measurements. A real completion with zero phases is one modelling choice. If it needs [projection](/docs/applied/console/kernel#представление), retain the original scores alongside the correction. Never report imputed phases as observations.
 
-The output is a fully valid `GammaEstimate` with `anchor = AUTOEPHEMERIS`, marked `[Pr]` pending V0-VAL calibration, and honest about its phase-blindness and self-report covariance.
+**A calibration trap [T].** If every answer equals $r$, the real completion has $p_i=1/7$ and off-diagonal entries $c/7$ with $c=\beta\sqrt{r/3}$. Its eigenvalues are $(1+6c)/7$ and $(1-c)/7$ with multiplicity six for the latter. Thus $P=(1+6c^2)/7$, $R=1/(1+6c^2)$ and $\Phi=6c^2$.
+
+| Common answer | $P$ rounded | $\Phi$ |
+|---|---|---|
+| 0 | 0.143 | 0 |
+| 1 | 0.229 | 0.605 |
+| 2 | 0.316 | 1.210 |
+| 3 | 0.402 | 1.815 |
+
+For all threes, choosing $\beta\in(1/\sqrt6,1/\sqrt3]$ places purity inside $(2/7,3/7]$ by construction. This agreement cannot validate the threshold. At $\beta=1$ the very same responses give $P=1$. Use the table to test arithmetic. Any claim about well-being requires independent outcomes.
+
+[Pr] Estimate repeatability from repeated sessions, retaining dependence among items. Carry the scoring version, missing inputs and any projection into the uncertainty analysis. Test–retest variability measures variation of reports under the protocol. It does not establish a physical error model for $\Gamma$.
 
 ## §4. Anchor I — the measurement bridge {#измерение}
 
@@ -107,8 +112,8 @@ The **projective casting protocol `[I]`** is retained in full, with its epistemi
 
 ## §6. Fusion and the autoephemeris {#слияние}
 
-When multiple evidence types are present (e.g. a self-audit plus a wearable), the Console fuses them by inverse-variance weighting on the shared sectors and keeps them separate on the disjoint ones: the wearable's phase-resolved Gap map is used where the questionnaire is blind; the questionnaire's fine population items refine the diagonal where the wearable is coarse. The fused estimate carries the *weakest* anchor tag present on each sector, so no sector is ever labelled more rigorous than its actual source.
+[Pr] Before combining measurements, check that both estimate the same quantity in the same frame and interval. Inverse-variance weighting applies directly to uncorrelated unbiased scalar estimates with known positive variances. Shared data, systematic error and matrix constraints need a joint model. Until it is validated, show the two records separately. A prompt never enters this calculation.
 
-The **autoephemeris** is the time series of estimates (§[07](/docs/applied/console/roadmap-validation) details the cadence): four or more repeats activate the [trajectory layer](/docs/applied/coherence-cybernetics/engineering-insights#прогностика) — trends per cell, mode identification, bifurcation warnings (accelerating loss of a stable profile = the saddle-node "dark night" signature), and archetype drift. Predictions, where the Console makes them, are statements about *this trajectory's* attractors — falsifiable per person, which is what no natal chart can be.
+[design] Four observations can trigger display of a time series. Their count cannot establish a bifurcation or identify a feedback law. Compare forecasts on later records with persistence of the last observation. A [hidden counter](/docs/applied/coherence-cybernetics/non-markovian#hidden-counter) can make even an exact visible history insufficient for a unique prediction.
 
 **Where this leads.** [04 · The use-case catalogue](/docs/applied/console/use-cases) configures these estimators and the kernel into named product features across every domain the instrument serves.

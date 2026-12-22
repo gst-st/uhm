@@ -112,15 +112,11 @@ $$
 
 ## 3. Value, development and choice {#определение-ценности}
 
-Which opportunities should be protected? In the [two-carrier experiment](/docs/core/foundations/internal-value#outside), one intervention permits unlimited joint activity and removes an exactly specified set of targets from the partner’s immediate reach. Both effects follow from the same law. Giving priority to the pair, the partner or a negotiated constraint requires a further commitment.
+Whose opportunities should a policy protect? In the [two-carrier experiment](/docs/core/foundations/internal-value#outside) one intervention makes indefinite joint activity possible while taking some immediate actions out of the partner's reach. A score for the pair alone could hide that loss. An account that values the partner's remaining options needs to record them independently.
 
-In the [experiment with conflicting opportunities](/docs/core/foundations/priority-revision#scope) the weaker option can take priority because a longer recovery gives its trace more time to grow. To infer a change in the standard of evaluation, one must also match the traces and vary the conflict. A claim about what ought to matter requires its own justification.
+The reason for a changed choice matters too. More time for a [trace to grow](/docs/core/foundations/priority-revision#test) can reverse a priority under a fixed rule. The [exchange rate between two capabilities](/docs/core/foundations/evaluation-criteria#cost) can also change as new opportunities appear. Neither change tells us whether the source has undertaken a new obligation. To test that, examine [which demands it now checks](/docs/core/foundations/principle-revision#scope) before approving a substitution.
 
-[An exchange rate between two capabilities](/docs/core/foundations/evaluation-criteria#cost) can reverse while the principle of preserving future options stays fixed. The result answers which substitutions preserve opportunities. A decision about whose opportunities matter still needs a separate reason.
-
-A failed substitution can [make a new test binding](/docs/core/foundations/principle-revision#scope) even when every existing ability survives. Requiring the source to protect the future of another participant would be a further commitment.
-
-[Keeping the next answer possible](/docs/core/foundations/continuation-goal#signal) can require self-preservation without assigning any value to survival. The decisive question is whether the answer has to come from this carrier.
+Suppose a later question must receive an answer. If the answer must come from the original carrier, [preserving its ability to respond](/docs/core/foundations/continuation-goal#signal) is a means to that end. If another carrier may answer, the same goal can permit the loss of the original. The ethical decision is whether such a substitution is acceptable to the people affected. The model below records benefits for each subject separately so the substitution remains visible.
 
 Let $b_{ik}(x,u)$ be a declared benefit rate and $b^{\mathrm{term}}_{ik}(x)$ a terminal criterion. Define
 

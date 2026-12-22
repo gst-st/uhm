@@ -12,6 +12,8 @@ description: "A finite orbit calculation, real clock harmonics and the independe
 
 A cyclic shift on seven states has the complex characters $k=0,\ldots,6$. In a real signal the six nonconstant characters form three conjugate pairs $\{1,6\}$, $\{2,5\}$, $\{3,4\}$. Each gives one real two-dimensional harmonic plane. The quadratic residues $\{1,2,4\}$ select one representative per pair. Assigning one fermion family to each plane is the hypothesis (GC). For any matter representation $V$, the same internal group acts on $V^{\oplus m}$ for every positive $m$.
 
+The planes describe the **space of possible signals**. A particular sensor can miss modes. A constant readout has no nonzero Fourier components away from $k=0$. A readout that flashes at one position has all seven coefficients nonzero. To test which modes an apparatus resolves, calibrate its position labels and sample a complete turn before comparing spectra. [Clock observations](../../core/foundations/common-history#observer)
+
 ## Pairings at a Fano point {#thm-2-1}
 
 Fix a Fano point $O$. The four lines avoiding it are the vertices of a tetrahedron. Each of the other six points lies on two of these lines and labels the corresponding edge. The three lines through $O$ pair opposite edges. Its stabilizer $S_4$ permutes the tetrahedron vertices.

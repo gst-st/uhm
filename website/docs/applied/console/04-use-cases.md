@@ -14,9 +14,9 @@ Every use case is specified on eight fields: **User** (who), **Job** (the outcom
 
 ## §1. Individual — self-reading and navigation {#индивид}
 
-**1.1 State read.** *User:* anyone doing self-work. *Job:* "where am I, really — as coordinates, not a horoscope." *Hook:* the eleven invariants ([02](/docs/applied/console/kernel)). *In:* Anchor-II self-audit (or I where a wearable is present). *Out:* mandalagram + invariant readout + archetype + mode. *Validation:* convergent validity against Big Five, well-being, and integration/differentiation scales; test-retest reliability. *Status:* `[design]`. *Pay:* consumer subscription (the core loop).
+**1.1 Session report [design].** Show a subscriber the chart derived from the current questionnaire, any separately calibrated sensor readings and the [kernel outputs](/docs/applied/console/kernel) their evidence supports. Test repeatability and agreement with independent scales. A self-report supplies no observed phase.
 
-**1.2 Trajectory & personal forecast.** *User:* returning user. *Job:* "what's coming — when will this channel open, when am I near a break." *Hook:* [transparency windows, turbulence zones, bifurcation warnings](/docs/applied/coherence-cybernetics/engineering-insights#прогностика). *In:* autoephemeris (≥4 sessions). *Out:* trend chart, window/turbulence forecast, saddle-node ("dark night") early warning. *Validation:* prospective — does a flagged bifurcation precede a self-reported crisis above chance? *Status:* `[research]` (needs longitudinal data). *Pay:* premium tier; the retention engine.
+**1.2 Trajectory [research].** Four comparable sessions can start a trend display. For a proposed [forecast](/docs/applied/coherence-cybernetics/engineering-insights#прогностика), fix a future observable and deadline before observing the outcome. Compare with the last recorded value and report prediction error on new sessions. A change of slope alone cannot diagnose a bifurcation or predict a personal crisis.
 
 **1.3 Correction / practice guidance.** *User:* someone seeking a specific change. *Job:* “which small intervention helps this goal?” *Hook:* the [minimal-intervention proposal](/docs/applied/coherence-cybernetics/engineering-insights#коррекция), subject to the [ethical trajectory constraints](/docs/consciousness/ethics-meaning/value-consciousness#рассогласование). Phase Gap does not determine purity or moral alignment. *In:* a declared goal, evidence and estimated state with uncertainty. *Out:* candidate practices, costs and hypotheses about their effects. *Validation:* controlled comparison on independently specified outcomes, including adverse effects; changing a proxy alone is insufficient. *Status:* `[research]`. *Pay:* optional practitioner tools after validation.
 
@@ -40,11 +40,11 @@ Every use case is specified on eight fields: **User** (who), **Job** (the outcom
 
 ## §4. Clinical and health — hardest, most valuable {#клиника}
 
-**4.1 Consciousness-level assessment.** *User:* anaesthesiologist / ICU / DOC clinician. *Job:* "is there someone in there, and how deep." *Hook:* [altered-states profiles](/docs/consciousness/states/altered-states) checked against the PCI verdict by [concordance of verdicts](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position). *In:* Anchor-I neural signals. *Out:* $P$ with confidence, band membership. *Validation:* against established DOC/anaesthesia-depth measures — the corpus prediction F-Neural is exactly this. *Status:* `[research]` → regulated `[medical]`; the highest-stakes and highest-validation surface. *Pay:* clinical device/software (regulated).
+**4.1 Concordance study [research].** Under a separate study protocol compare the predeclared four-condition verdict on a calibrated neural record with the [independent PCI comparator](/docs/applied/coherence-cybernetics/measurement-protocol#substitution-position). Report uncertainty and indeterminate cases. Purity by itself cannot establish presence, absence or depth of experience.
 
 **4.2 Contemplative-practice research.** *User:* practitioner / researcher. *Job:* “which capacities and experiences change under this practice?” *Hook:* [spiritual synthesis](/docs/consciousness/ethics-meaning/spiritual-synthesis) and declared measurement hypotheses. A training-law contraction assumption must be verified for this intervention; no universal depth or attainment score follows. *In/Out:* practice records, reports and calibrated task measures, with their distinct statuses retained. *Status:* `[research]`. *Pay:* research tooling.
 
-**4.3 Mental-health trajectory (adjunct, not diagnosis).** *User:* therapist + client. *Job:* "track state between sessions." *Hook:* autoephemeris + bifurcation warning. *Status:* `[research]`, explicitly non-diagnostic until validated. *Pay:* practitioner tier.
+**4.3 Between-session reports [research].** With the participant's consent, compare repeated reports and mark missing sessions. Keep crisis warnings and diagnostic interpretations outside this descriptive view.
 
 ## §5. Contemplative — practice instrumentation {#созерцание}
 
@@ -60,7 +60,7 @@ Every use case is specified on eight fields: **User** (who), **Job** (the outcom
 
 ## §7. Scientific — the validation platform {#наука}
 
-**7.1 Prediction testing.** *User:* researchers (and the project itself). *Job:* "test UHM's [falsifiable predictions](/docs/reference/falsifiability) at scale." *Hook:* the whole instrument. *Out:* population data on F-Gap-2 (triad clustering), F-ISF, F-Neural. *Status:* `[design]` (data collection) — *this is where product and science are the same activity* ([00 §2](/docs/applied/console/overview#почему-коммерция)). *Pay:* grants; the legitimacy flywheel.
+**7.1 Prediction testing [design].** For each [scientific prediction](/docs/reference/falsifiability), provide an opt-in study with its own sampling plan, exposure, comparator and outcome. A questionnaire session cannot substitute for missing neural measurements.
 
 ## §8. Education — literacy in the frame {#образование}
 

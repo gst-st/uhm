@@ -9,24 +9,18 @@ description: "Finite-lattice partition integral on (S¹)²¹ (T-37, T-66), condi
 
 A finite partition integral, a curvature term in a spectral expansion and an entropy proportional to area address three different questions. Each calculation needs its own degrees of freedom, measure and limiting procedure.
 
-:::info Scope
-At fixed finite lattice size $N$, integrating a bounded measurable integrand over the compact torus $(S^1)^{21N}$ yields a finite partition function (`T-37 [T]`, `T-66 [T at fixed finite N]`). Existence of a continuum limit, ultraviolet finiteness of gravity, and derivation of a dynamical metric remain open `[Pr]`.
-:::
+## 1. A continuum model for comparison {#функциональный-интеграл}
 
----
-
-## 1. Formal Continuum Action vs. Lattice Definition {#функциональный-интеграл}
-
-Writing a continuum phase integral
+Consider a formal Euclidean functional integral
 
 $$
 Z = \int \mathcal{D}[\theta_{ij}] \, e^{-S_{\mathrm{Gap}}[\theta]}, \qquad
-S_{\mathrm{Gap}} = \int d^4x \sqrt{-g[\theta]}\left[\frac{1}{2}m_{ij}(\partial_\mu \theta_{ij})^2 + V_{\mathrm{Gap}}(\theta)\right]
+S_{\mathrm{Gap}} = \int d^4x \sqrt{g[\theta]}\left[\frac{1}{2}\sum_{i<j}m_{ij}\,g^{\mu\nu}[\theta]\partial_\mu\theta_{ij}\partial_\nu\theta_{ij} + V_{\mathrm{Gap}}(\theta)\right].
 $$
 
-already presupposes a four-dimensional spacetime manifold, continuous phase fields $\theta_{ij}(x)$, and an unproved field-to-metric map $g[\theta]$ whose covariance and spin-2 dynamics remain open ([Einstein Equations](/docs/physics/gravity/einstein-equations)).
+This expression already assumes continuous fields, their kinetic coefficients, four dimensions and a positive metric $g[\theta]$. A finite lattice gives a way to define the measure at each resolution. Connecting the models requires convergence of specified observables as the mesh shrinks. [Field equations](./einstein-equations)
 
-Moreover, conjugation by $G_2$ on $\mathcal{D}(\mathbb{C}^7)$ generically changes diagonal populations and coherence moduli $|\gamma_{ij}|$, so the fixed-modulus phase torus $(S^1)^{21}$ admits no general continuous $G_2$ quotient. Any lattice model defined on $(S^1)^{21N}$ must also specify how density-matrix positivity constraints are enforced on its field domain.
+At fixed populations and nonzero coherence magnitudes there are 21 angles. General $G_2$ conjugation can change the populations and magnitudes, so it does not restrict to this torus in general. For a density-matrix interpretation we must also enforce positivity. The [three-axis test](../cosmology-phys/dark-matter#теорема-11-2) changes only phases and violates it.
 
 ---
 
@@ -43,7 +37,7 @@ $$
 
 any continuous real action $S_N[\theta]$ is bounded below on $(S^1)^{21N}$, so $e^{-S_N[\theta]}$ is bounded and integrable and $0 < Z_N < \infty$ for every fixed finite $N$.
 
-This controls field amplitudes at fixed finite resolution; it establishes neither the existence of a continuum limit $\lim_{N\to\infty} Z_N$ (`[Pr]`) nor a dynamical correspondence with the algebraic product $\mathbb{R}\times S^3$ of `T-120` ([Emergent Manifold](/docs/proofs/physics/emergent-manifold#теорема-произведение-троек)).
+The estimate depends on $N$. For example, $S_N=-N$ gives $Z_N=e^N$ with the same normalized measure. Even the partition function can therefore grow without bound while every normalized expectation is unchanged by this additive shift.
 
 ### 2.2 Spectral action on a supplied 4D spin manifold (`T-65`) {#теорема-полное-спектральное-действие}
 
@@ -54,7 +48,7 @@ $$
 D = D_{M^4} \otimes I_{\mathbb{C}^7} + \gamma_5 \otimes D_{\mathrm{int}},
 $$
 
-and its fluctuated version $D_A = D + A + JAJ^{-1}$ where applicable. Then the asymptotic expansion of the spectral action $\mathrm{Tr}\,f(D_A^2/\Lambda^2)$ as $\Lambda \to \infty$ contains the Einstein–Hilbert action with Newton's constant $G_N = 3\pi / (7 f_2 \Lambda^2)$.
+with constant $D_{\rm int}$ and no additional fluctuations. For the smooth cutoff below with $f_2>0$ the **leading** curvature term fixes the Euclidean normalization $G_N=3\pi/(7f_2\Lambda^2)$.
 
 **Proof.**
 
@@ -70,11 +64,11 @@ $$
 E = -\frac{1}{4} R\, I_S \otimes I_{\mathbb{C}^7} - I_S \otimes D_{\mathrm{int}}^2.
 $$
 
-**Step 2 (Asymptotic expansion of the spectral action).** For a smooth rapid-decay cutoff $f: [0,\infty) \to \mathbb{R}_{\ge 0}$, the Chamseddine–Connes spectral action with **squared** argument $D_A^2/\Lambda^2$ admits the heat-kernel expansion (Gilkey 1984; Chamseddine–Connes 1996)
+**Step 2.** A smooth rapidly decreasing nonnegative cutoff $f$ applied to the **squared** operator gives the asymptotic expansion
 
 $$
-S_{\mathrm{spec}}[D_A, \Lambda] = \mathrm{Tr}\,f\!\left(\frac{D_A^2}{\Lambda^2}\right)
-\;\sim\; f_0 \Lambda^4 a_0(D_A^2) + f_2 \Lambda^2 a_2(D_A^2) + f_4 a_4(D_A^2) + \mathcal{O}(\Lambda^{-2}),
+S_{\mathrm{spec}}[D, \Lambda] = \mathrm{Tr}\,f\!\left(\frac{D^2}{\Lambda^2}\right)
+\;\sim\; f_0 \Lambda^4 a_0(D^2) + f_2 \Lambda^2 a_2(D^2) + f_4 a_4(D^2) + \mathcal{O}(\Lambda^{-2}),
 $$
 
 with moments $f_0 = \int_0^\infty u\,f(u)\,du$, $f_2 = \int_0^\infty f(u)\,du$, and $f_4 = f(0)$.
@@ -99,25 +93,19 @@ $$
 G_N = \frac{3\pi}{7 f_2 \Lambda^2}, \qquad \frac{3\pi}{7} \approx 1.346.
 $$
 
-**Step 4 (Scope of inputs).** The multiplicity $\mathrm{Tr}(I_{\mathbb{C}^7}) = 7$ is the **only** input from the 7D UHM register. The four-manifold $(M^4, g)$, spin structure $S$, Dirac operator $D_{M^4}$, cutoff scale $\Lambda$, cutoff moments $(f_0, f_2, f_4)$, and any Standard Model matter module are externally supplied. On $\mathbb{C}^7$, odd dimension forbids a KO-dimension-6 real structure (`T-178 [✗]`), and importing Connes' Standard Model bimodule imports its matter content and unification boundary conditions (including the well-known 170 GeV vs. 125 GeV Higgs-quartic history of Chamseddine–Connes–Marcolli 2007 and Chamseddine–Connes 2012). On noncompact $\mathbb{R}\times S^3$, separate trace or localization hypotheses are required.
+The leading curvature coefficient counts the internal multiplicity. For an internal space of dimension $d$ the same trace replaces 7 by $d$. Terms at lower powers of the cutoff can also depend on internal eigenvalues. Adding matter requires a [specified module](../../proofs/physics/bimodule-construction#бимодульная-конструкция). The proposed KO-dimension-six module on $\mathbb C^7$ is excluded by odd dimension (T-178 [✗]).
 
-**Step 5 (Riemannian signature).** The heat-kernel expansion is strictly Euclidean/Riemannian; obtaining Lorentzian field equations and cosmological solutions requires separate analytic, causal, and matter inputs. $\blacksquare$
+The calculation uses a closed Riemannian manifold. On $\mathbb R\times S^3$ one must provide trace or localization hypotheses. Lorentzian evolution requires its own causal and matter assumptions. [Metric variation](./einstein-equations#3-einstein-equations-from-gap-variation)
 
 ### 2.3 Cutoff function convention {#canonical-f}
 
-:::note Moment-labeling convention (corpus-wide)
-The subscript of $f_{2k}$ matches the Seeley–DeWitt coefficient $a_{2k}$ it multiplies: $f_0 \leftrightarrow \Lambda^4 a_0$, $f_2 \leftrightarrow \Lambda^2 a_2$, $f_4 = f(0) \leftrightarrow a_4$ (consistent with [Cosmological Constant](/docs/physics/gravity/cosmological-constant#теорема-спектральная-лямбда) and `T-70`). In the original Chamseddine–Connes papers, moments are indexed by the power of $\Lambda$ instead (their $f_4$ is our $f_0$; their $f_0 = f(0)$ is our $f_4$).
-:::
-
-#### Definition (Canonical cutoff convention) `[D]`
-
-As a **definitional convention** (not a theorem derived from UHM), this corpus fixes the heat-kernel test function
+The index of $f_{2k}$ refers to $a_{2k}$. Thus $f_0$ weights volume at order $\Lambda^4$, $f_2$ weights $a_2$ at order $\Lambda^2$ and $f_4=f(0)$. For a numerical example choose [D]
 
 $$
 f(u) = e^{-u},
 $$
 
-for which $(f_0, f_2, f_4) = (1, 1, 1)$. Setting $\Lambda = M_P$ gives $G_N = \frac{3\pi}{7 M_P^2} \approx \frac{1.346}{M_P^2}$; conversely, calibrating $G_N = M_P^{-2}$ fixes $\Lambda_{\mathrm{eff}} = \sqrt{3\pi/7}\,M_P \approx 1.160\,M_P$. Both are parameter conventions/calibrations rather than predictions of $G_N$ or $\Lambda_{\mathrm{cc}}$.
+giving $(f_0,f_2,f_4)=(1,1,1)$. At $\Lambda=M_P$ the coefficient gives $G_N\simeq1.346/M_P^2$. Conversely, matching $G_N=M_P^{-2}$ fixes $\Lambda_{\rm eff}=\sqrt{3\pi/7}\,M_P\simeq1.160\,M_P$. This uses the measured coupling as a calibration.
 
 | Choice | $f(u)$ | $f_0$ | $f_2$ | $f_4$ | $f_0/f_2^2$ |
 |---|---|---|---|---|---|
@@ -127,7 +115,7 @@ for which $(f_0, f_2, f_4) = (1, 1, 1)$. Setting $\Lambda = M_P$ gives $G_N = \f
 
 #### Scope of cutoff independence {#f-independence}
 
-Changing the test function $f$ preserves purely algebraic data (the input representation and Fano incidence table) and alters dimensionless moment ratios such as $f_0/f_2^2$ by $\mathcal{O}(1)$ factors. Cutoff independence does **not** establish any dynamical physical identification (`[C]`/`[H]`/`[Pr]`), nor does it fix the renormalized cosmological constant.
+At fixed $f_2\Lambda^2$ the leading volume coefficient varies as $f_0/f_2^2$. The table already shows that fixing $G_N$ leaves this ratio free. The sharp cutoff row compares moments only. Its discontinuity puts it outside the smooth expansion used above. [Volume response](./cosmological-constant#теорема-спектральная-лямбда)
 
 ---
 
@@ -139,15 +127,9 @@ On an externally supplied flat 4D background, canonically normalized scalar fiel
 
 ## 4. Open Continuum Limit (`T-66`) {#уф-конечность}
 
-#### Theorem T-66 (Finiteness at fixed finite lattice cutoff; continuum limit open) `[T at fixed finite N]` {#теорема-уф-конечность}
+### Which bound must survive refinement? {#теорема-уф-конечность}
 
-For every fixed finite number of sites $N$, finite Haar measure on $(S^1)^{21N}$, and bounded measurable integrand $e^{-S_N[\theta]}$, the lattice partition function $Z_N$ is finite (`T-37`).
-
-Removing the lattice cutoff ($N \to \infty$, lattice spacing $a \to 0$) introduces arbitrarily short wavelengths and requires uniform renormalization estimates and a scaling law. **Continuum UV finiteness, all-orders cancellation of gravitational divergences, and a quantum theory of gravity remain completely open (`[Pr]`).** In particular:
-
-- A Ward identity requires a verified symmetry of both action and measure, whereas the fixed-modulus phase torus $(S^1)^{21}$ carries no continuous $G_2$ action.
-- Non-renormalization theorems require an explicitly constructed $\mathcal{N}=1$ supersymmetric field theory and constrain only holomorphic superpotentials, not arbitrary gravitational counterterms.
-- No GUT instanton action or exponential suppression factor is derived from UHM.
+**T-66 [T].** For each fixed $N$, a bounded measurable integrand on the finite torus has a finite integral. To remove the cutoff, specify the family of actions, how couplings vary with the spacing, and how the same measurable quantities are reconstructed at successive resolutions. Uniform control in this limit remains open [Pr]. A Ward identity would require a symmetry of both action and measure. The phase coordinates alone do not supply one.
 
 ---
 
@@ -192,20 +174,17 @@ $$
 
 which includes closed four-step matrix walks and does **not** reduce to a sum of fourth powers of individual off-diagonal entries. Positing a direct Weyl-squared coupling $L = L_{\mathrm{EH}} + a(\Gamma) C_{abcd}C^{abcd}$ (`[H]`) with independent field coefficient $a(\Gamma)$ would yield $\Delta S = -4\pi \int_\Sigma a(\Gamma) C^{abcd}\epsilon_{ab}\epsilon_{cd}\,dA$, whose sign and magnitude depend entirely on the supplied coupling and solution.
 
-### 6.2 Note on Hawking's 1974 temperature formula (not derived from UHM) {#теорема-температура-хокинга}
+### 6.2 Temperature in a specified background {#теорема-температура-хокинга}
 
-:::note Assumed background
-On an **externally supplied** asymptotically flat Schwarzschild background, standard semiclassical quantum field theory (Hawking 1974) yields $T_H = \frac{\hbar c^3}{8\pi G_N M k_B}$. Substituting the spectral-action normalization $G_N = 3\pi/(7 f_2 \Lambda^2)$ from `T-65` into Hawking's 1974 formula is a purely algebraic substitution into textbook QFT on a supplied black-hole metric — **not** a derivation of black-hole thermodynamics or evaporation dynamics from UHM. Neither a Gap-driven evaporation channel nor a Page time has been derived.
-:::
+On an asymptotically flat Schwarzschild background semiclassical field theory gives $T_H=\hbar c^3/(8\pi G_N M k_B)$. Substituting the T-65 normalization after converting units expresses this temperature through cutoff parameters. The background, mass and semiclassical calculation remain independent inputs. Predicting the records of evaporation would also require dynamics for the outgoing field.
 
 ### 6.3 The de Sitter observer algebra and the holon tower (`T-348 [T]+[I]`) {#алгебра-наблюдателя-де-ситтера}
 
-In Chandrasekaran–Longo–Penington–Witten (CLPW, [arXiv:2206.10780](https://arxiv.org/abs/2206.10780)), the dressed algebra of observables in the static patch of de Sitter space with an observer is a Type $\mathrm{II}_1$ factor whose normalized trace corresponds to the maximal-entropy empty de Sitter state.
+In Chandrasekaran–Longo–Penington–Witten ([CLPW](https://arxiv.org/abs/2206.10780)), the dressed algebra of observables in the static patch of de Sitter space with an observer is a Type $\mathrm{II}_1$ factor whose normalized trace corresponds to the maximal-entropy empty de Sitter state.
 
-**Theorem T-348 (`[T]` as mathematics under the split property of the matter net and CLPW assumption $\mathcal{A}^H = \mathbb{C}$; physical reading `[I]`).**
-The infinite tensor product of $7$-dimensional holon algebras $\bigotimes (M_7(\mathbb{C}), \mathrm{tr}_7)$ closes in the GNS representation to the unique hyperfinite Type $\mathrm{II}_1$ factor $\mathcal{R}$. Under the split property of the external matter net (proved for the free massive Klein–Gordon field) and the CLPW assumption $\mathcal{A}^H = \mathbb{C}$, the de Sitter observer algebra is also isomorphic to $\mathcal{R}$, and every isomorphism carries the unique normalized trace to the unique normalized trace: empty de Sitter space maps to all holons at $I/7$ (outside the viability window), and in any normal state only finitely many holons can be viable, each costing more than $0.344$ nat of entropy.
+**T-348 [T].** The infinite tensor product of $(M_7(\mathbb C),\mathrm{tr}_7)$ in the GNS representation of the product trace generates the hyperfinite type $\mathrm{II}_1$ factor. Under the split property of the matter net and the CLPW assumption $\mathcal A^H=\mathbb C$, the observer algebra is isomorphic to this factor. The normalized trace corresponds to $I/7$ on each register. In a normal state only finitely many registers can exceed purity $2/7$. Each such register contributes more than $0.344$ nat to the entropy deficit.
 
-Crucially, `T-348` is a **Type $\mathrm{II}_1$ reparametrization**: a finite clock gives only a Type $\mathrm{I}$ algebra, and matching $7^M = e^{S_{\mathrm{dS}}}$ merely renames an externally given cosmological constant as $M \approx 1.677 \times 10^{122}$ holons — it fixes **neither the sign nor the magnitude of $\Lambda$** (nor $\kappa$). See [Emergent Time §11.5](/docs/proofs/dynamics/emergent-time#t-348) for the full proof and hypotheses.
+The same factor arises for any fixed matrix size $d\ge2$. Identifying registers with physical systems remains an interpretation [I]. Matching $M\ln7=S_{\rm dS}$ at the assumed $S_{\rm dS}=3.263\times10^{122}$ gives $M\simeq1.677\times10^{122}$. This simply expresses the input cosmological constant in register units. [Full conditions](../../proofs/dynamics/emergent-time#t-348)
 
 For a finite register of $M$ sites the matrix size is $7^M$, always odd. A full matrix algebra of even size therefore cannot be isomorphic to this register algebra. Matching an entropy alone leaves the physical meaning of its observables undetermined.
 

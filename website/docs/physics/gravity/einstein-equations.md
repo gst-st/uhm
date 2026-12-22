@@ -9,30 +9,24 @@ description: Which geometry enters the spectral action, which field equations fo
 
 Varying the Einstein–Hilbert action gives a field equation for the metric. To predict this equation from UHM we would need to identify the metric measured by independent probes, obtain an action for its changes and determine how matter couples to it. The spectral calculation starts with a metric already present in the Dirac operator. [What two probes can test](./emergent-geometry#probes)
 
-## 1. Failure of the Gap Metric Ansatz {#1-emergent-metric-from-coherences}
+<a id="1-эмерджентная-метрика-из-когерентностей"></a>
 
-### 1.1 Frame dependence of the 4D coordinate split
+## 1. A trial metric and its reference frame {#1-emergent-metric-from-coherences}
 
-Fixing a unit imaginary octonion $e_O$ decomposes $\mathrm{Im}\,\mathbb{O} = \mathbb{R}e_O \oplus \mathbb{R}^6$. Its stabilizer $\mathrm{SU}(3) \subset G_2$ acts irreducibly on the real 6-plane $\mathbb{R}^6$; only after complexification does $\mathbb{C}^6$ split as $\mathbf{3} \oplus \bar{\mathbf{3}}$ (`T-48a [✗]`). No choice of three real coordinate axes inside $\mathbb{R}^6$ spans a colour triplet or is $\mathrm{SU}(3)$-invariant, so any putative projector $\Pi_{\mathrm{ST}} = \Pi_O \oplus \Pi_{\mathrm{Re}}$ onto four coordinates depends on an externally chosen frame ([Spacetime](/docs/core/foundations/spacetime#теорема-секторная-декомпозиция)).
+Fix a unit imaginary octonion $e_O$. Its stabilizer $\mathrm{SU}(3)$ acts irreducibly on the orthogonal real six-plane. Only the complexification splits as $\mathbf{3}\oplus\bar{\mathbf{3}}$. Choosing three real axes alongside $e_O$ thus fixes an extra frame. The proposed invariant coordinate split fails (T-48a [✗]). [Representation](../../core/foundations/spacetime#теорема-секторная-декомпозиция)
 
-### 1.2 Why the coherence-metric ansatz does not derive a metric
-
-An earlier ansatz (`[H]`) defined a perturbed metric on a prescribed background $\eta_{\mu\nu} = \mathrm{diag}(+1,-1,-1,-1)$ via
+Consider a proposed readout [H] with four groups of indices and background $\eta=\mathrm{diag}(+1,-1,-1,-1)$
 
 $$
 g_{\mu\nu}(x) = \eta_{\mu\nu} + h_{\mu\nu}(x), \qquad
 h_{\mu\nu}(x) = \sum_{i \in \mu,\, j \in \nu} |\gamma_{ij}|^2\,\mathrm{Gap}(i,j)^2.
 $$
 
-This expression is not a derivation of spacetime geometry:
+Each summand extends to zero coherence as $(\operatorname{Im}\gamma_{ij})^2$. Rephase one basis vector to make a nonzero coherence real. That summand vanishes although the physical state is unchanged. The formula thus needs a [phase reference](../dual-aspect/gap-semantics) and a transformation law for comparing sites. Even with these inputs it assumes the coordinates $x$. For symmetric $h$ with $\|h\|_{\rm op}<1$ the signature follows from the background by continuity. The [spectral distance](./emergent-geometry) also uses a metric already present in the manifold Dirac operator.
 
-1. **Imported signature:** For any real symmetric $h$ with sufficiently small operator norm, $\eta + h$ inherits the signature of the externally supplied $\eta_{\mu\nu}$.
-2. **Imported manifold and field structure:** Promoting $\gamma_{ij}$ to fields $\gamma_{ij}(x)$ presupposes spacetime coordinates $x$, a rule for comparing registers at distinct sites, and a coordinate transformation law. Neither the charge-spectrum construction `T-119` nor the determinant form on $2\times 2$ Hermitian matrices (`T-48c [T]`) derives this formula ([Emergent Geometry](/docs/physics/gravity/emergent-geometry)).
-3. **Connes distance:** The spectral distance $d(p,q) = \sup\{|f(p) - f(q)| : \|[D, f]\| \le 1\}$ uses the commutator with the supplied manifold Dirac operator $D$ and therefore recovers the metric already encoded in that external operator.
+<a id="2-проекция-gap-действия-на-4d"></a>
 
----
-
-## 2. Failure of the Gap-Action Projection and Linearized Bridge {#2-projection-of-the-gap-action-onto-4d}
+## 2. What a spin-two field requires {#2-projection-of-the-gap-action-onto-4d}
 
 The standard four-dimensional Einstein–Hilbert action with matter,
 
@@ -42,57 +36,46 @@ $$
 
 already assumes a four-dimensional smooth manifold, a Lorentzian metric $g_{\mu\nu}$, and matter fields $\phi$. Partitioning the 21 internal pairs of $\mathbb{C}^7$ into 6 and 15 after choosing four axes is an index count that yields neither local spin-2 gauge symmetry nor a physical matter action.
 
+<a id="21-цепочка-вывода-проекции-т"></a>
+
 ### 2.1 The missing spin-2 symmetry {#21-derivation-chain-for-the-projection-t}
 
-The universal derivation of a unique Gap potential and 4D effective gravitational action from the spectral action (**`T-74 [✗]`**) is withdrawn. The internal phase system has a single evolution parameter; promoting phases $\theta_{ij}$ to 4D fields $\theta_{ij}(x)$ and replacing time derivatives by $\partial_\mu$ imports spacetime by hand. Moreover, an algebraic potential $V_2(\theta)$ can be nonzero on constant configurations, whereas the linearized Ricci scalar $R^{(1)}[h]$ contains second derivatives of $h$ and vanishes identically for constant $h$; no kinematic identification exists between the two.
+Test a constant perturbation. The linearized curvature vanishes because every second derivative vanishes. An algebraic potential $V_2(\theta)$ can stay nonzero. This rules out the proposed universal identification (T-74 [✗]). Replacing a time derivative by four spacetime derivatives would itself require a field theory.
 
 <a id="лемма-линеаризованный-мост"></a>
 
-**Failure of the linearized bridge lemma.** Defining $h_{\mu\nu} = 2\,\mathrm{Re}\,\delta\gamma_{\mu\nu}/\varepsilon_0$ on six off-diagonal pairs in a chosen frame fails to produce linearized general relativity for three independent reasons:
+Setting $h_{\mu\nu}=2\,\mathrm{Re}\,\delta\gamma_{\mu\nu}/\varepsilon_0$ on the six off-diagonal pairs gives six real numbers for a tensor with ten independent entries. To treat this as a gauge choice one would need the symmetry $h_{\mu\nu}\mapsto h_{\mu\nu}+\partial_\mu\xi_\nu+\partial_\nu\xi_\mu$. Independent scalar kinetic terms lack the trace and mixed derivatives that give the Fierz–Pauli action this symmetry.
 
-1. **Component deficit:** Six off-diagonal pairs cannot supply the ten independent components of a general symmetric $4\times 4$ metric perturbation $h_{\mu\nu}$.
-2. **No Fierz–Pauli structure or gauge invariance:** A sum of scalar kinetic terms for $\delta\gamma_{\mu\nu}$ lacks the cross-derivative and trace terms of the Fierz–Pauli Lagrangian and has no linearized diffeomorphism symmetry $h_{\mu\nu} \mapsto h_{\mu\nu} + \partial_\mu \xi_\nu + \partial_\nu \xi_\mu$. Imposing de Donder gauge therefore presupposes a gauge symmetry the model does not possess.
-3. **Circularity of the coupling:** Substituting the target spin-2 field equation to relate $\partial^2 h$ to a matter source assumes the conclusion.
+Using the desired field equation to supply the missing matter coupling would assume the result. We can still test the proposed normalization $G_N^{(\mathrm{ST})}=4\pi\mu^2/\varepsilon_0^2$ as a separate hypothesis. For dimensionless $\varepsilon_0$, this $\mu$ has units of inverse energy in natural units.
 
-Consequently, the coupling formula $G_N^{(\mathrm{ST})} = 4\pi\mu^2/\varepsilon_0^2$ is an **unproved bridge assumption**, not a theorem derived from UHM.
-
----
+<a id="3-уравнения-эйнштейна-из-gap-вариации"></a>
 
 ## 3. Conditional Einstein–Hilbert Variation on a Supplied 4D Spin Manifold {#3-einstein-equations-from-gap-variation}
 
-**Theorem T-65 (`[T under supplied product geometry, elliptic Dirac operator and cutoff]`).**
-Let $(M^4, g, S, D_{M^4})$ be an externally supplied compact four-dimensional Riemannian spin manifold with Dirac operator $D_{M^4}$, formed into a product spectral triple with $H_{\mathrm{int}} = \mathbb{C}^7$. In the heat-kernel expansion of the spectral action $\mathrm{Tr}\,f(D_A^2/\Lambda_{\mathrm{cut}}^2)$, the Seeley–DeWitt coefficient $a_2(D^2)$ yields the Einstein–Hilbert term $\int R\sqrt{g}\,d^4x$. In the normalization of [Quantum Gravity](/docs/physics/gravity/quantum-gravity#теорема-полное-спектральное-действие), the effective gravitational coupling is
+**T-65 [T].** Take the product of the spin Dirac operator on a closed four-dimensional Riemannian spin manifold with a constant finite Hermitian operator on $\mathbb C^7$. For a smooth rapidly decreasing cutoff with moment $f_2>0$, the leading curvature term in the expansion of $\mathrm{Tr}\,f(D^2/\Lambda_{\rm cut}^2)$ is $-7 f_2\Lambda_{\rm cut}^2\int R\sqrt g\,d^4x/(48\pi^2)$. Matching the [Euclidean coefficient](./quantum-gravity#теорема-полное-спектральное-действие) to $-1/(16\pi G_N)$ gives
 
 $$
 G_N = \frac{3\pi}{7 f_2 \Lambda_{\mathrm{cut}}^2}.
 $$
 
-Here the factor $7 = \dim H_{\mathrm{int}} = \mathrm{Tr}(I_{\mathbb{C}^7})$ is the **only** contribution coming from the 7D UHM register; the manifold $(M^4, g)$, spin bundle $S$, Dirac operator $D_{M^4}$, cutoff scale $\Lambda_{\mathrm{cut}}$, and cutoff moment $f_2$ are all external inputs.
+Only the multiplicity seven of the internal register enters this leading curvature coefficient. The term proportional to $\mathrm{Tr}\,D_{\rm int}^2$ in the same heat coefficient multiplies volume.
 
 For a Lorentzian Einstein–Hilbert action with matter on a supplied 4-manifold, varying with respect to $g^{\mu\nu}$ (with standard Gibbons–Hawking–York boundary terms) gives
 
 $$
 G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\,T_{\mu\nu}, \qquad
-T_{\mu\nu} = -\frac{2}{\sqrt{-g}}\frac{\delta S_{\mathrm{matter}}}{\delta g^{\mu\nu}},
+T_{\mu\nu} = -\frac{2}{\sqrt{-g}}\frac{\delta S_{\mathrm{matter}}}{\delta g^{\mu\nu}}.
 $$
 
-which satisfies $\nabla_\mu T^{\mu\nu} = 0$ by diffeomorphism invariance (or equivalently by the contracted Bianchi identity at constant $G, \Lambda$). Higher-curvature invariants ($C_{\mu\nu\rho\sigma}^2$, $R^2$) appearing in $a_4$ and higher terms of the full spectral expansion generically modify the purely second-order equation.
+On a solution with constant $G,\Lambda$ and $G\ne0$, the contracted Bianchi identity implies $\nabla_\mu T^{\mu\nu}=0$. Varying higher-curvature terms of the full spectral expansion can modify this second-order field equation.
 
 ### 3.0 Comparison with the Connes–Chamseddine spectral action {#сравнение-connes-chamseddine}
 
-The gravitational $a_2$ term is shared because both constructions place an external 4D spin manifold into a product triple; the finite internal modules differ fundamentally.
-
-| # | Structure | Connes–Chamseddine | UHM product triple | Status |
-|---|---|---|---|---|
-| 1 | Product triple | External 4D spin geometry $\otimes$ even-dim real module $H_F$ | External 4D spin geometry $\otimes\, H_{\mathrm{int}} = \mathbb{C}^7$ (odd dim forbids KO-6) | Distinct finite modules (`T-178 [✗]`) |
-| 2 | Internal algebra | $A_F = \mathbb{C} \oplus \mathbb{H} \oplus M_3(\mathbb{C})$ (centre $\dim_{\mathbb{R}} = 5$) | $A_{\mathrm{int}} = \mathbb{C} \oplus M_3(\mathbb{C}) \oplus M_3(\mathbb{C})$ (centre $\dim_{\mathbb{R}} = 6$) | Not Morita equivalent (`T-175a [✗]`) |
-| 3 | $a_2$ → Einstein–Hilbert | $S_{\mathrm{EH}} = \frac{1}{16\pi G_N}\int R\sqrt{g}\,d^4x$ | Same structure with $G_N = 3\pi/(7 f_2 \Lambda_{\mathrm{cut}}^2)$ | Identical mechanism (`T-65`) |
-| 4 | $a_0$ (volume term) | Cutoff-dependent $\Lambda_{\mathrm{cut}}^4$ term | Same; mapping opacity to vacuum energy requires a physical readout | `[H]` |
-| 5 | $a_4$ & Higgs / matter | Supplied SM bimodule and Yukawa matrices | Seven-register supplies neither electroweak doublets nor Higgs mass | Imported if added (`T-178 [✗]`) |
+The common curvature term comes from the four-dimensional Dirac operator. Compare the real internal algebras $\mathbb C\oplus\mathbb H\oplus M_3(\mathbb C)$ and $\mathbb C\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)$. Their centres have real dimensions five and six, precluding Morita equivalence (T-175a [✗]). The seven-dimensional space cannot support the required KO-dimension-six bimodule (T-178 [✗]). A [separate matter module](../../proofs/physics/bimodule-construction#бимодульная-конструкция) supplies the representations and Yukawa matrices.
 
 ### 3.1 Exact Quantum Fisher Information Pair Lemma (`T-264`) {#взаимность-обучаемость-гравитация}
 
-The phase-direction quantum Fisher information on $\mathcal{D}(\mathbb{C}^7)$ is an exact, self-contained matrix-geometry theorem that requires no gravitational bridge.
+Consider measuring a phase in a seven-level register. The Fisher information for this experiment can be calculated without gravitational assumptions.
 
 #### Theorem T-264 (QFI pair lemma and eigenvalue sandwich) {#теорема-информационно-гравитационная-взаимность}
 
@@ -103,7 +86,7 @@ $$
 g_{\mathrm{Bures}}(\partial_{\theta_{ij}}, \partial_{\theta_{ij}}) = \frac{1}{4}\,\mathrm{QFI}(\theta_{ij}),
 $$
 
-independent of population imbalance.
+independently of population imbalance at fixed sum $p+q$ and fixed $|g|$. If $g=0$, the phase rotation leaves the block unchanged and the information is zero. Otherwise $R>0$ in the calculation below. Terms with $\lambda_m+\lambda_n=0$ are omitted in the spectral formula.
 
 *Proof.* Diagonalizing the decoupled $2\times 2$ block yields eigenvalues $\lambda_\pm = \frac{p+q}{2} \pm R$ with $R = \sqrt{(p-q)^2/4 + |g|^2}$. In the eigenbasis, $X = i[\Pi_i, \Gamma]$ is purely off-diagonal with $|X_{+-}|^2 = (\lambda_+ - \lambda_-)^2 |\langle +|\Pi_i|-\rangle|^2 = 4R^2 \cdot \frac{|g|^2}{4R^2} = |g|^2$. Substituting into the SLD formula $\mathrm{QFI}_\Gamma(X) = 2\sum_{m,n} |X_{mn}|^2 / (\lambda_m + \lambda_n)$ gives
 
@@ -123,8 +106,9 @@ $$
 
 On a coupled $7\times 7$ state, the **pair-only** tangent ($X_{ij} = i\gamma_{ij}$, $X_{ji} = -i\gamma_{ji}$, $\|X\|_{\mathrm{HS}}^2 = 2|\gamma_{ij}|^2$) and the **full passport charge** ($X_i = i[\Pi_i, \Gamma]$, $\|X_i\|_{\mathrm{HS}}^2 = 2\sum_{k\ne i}|\gamma_{ik}|^2$) coincide only when row $i$ carries no other coherences (for example, $\Gamma = I_3/3 + (E_{02}+E_{20})/12$ has $\gamma_{01}=0$ yet $\mathrm{QFI}(X_0)=1/24 > 0$). If $\delta = \max_i\bigl(|\Gamma_{ii} - 1/7| + \sum_{j\ne i}|\gamma_{ij}|\bigr) < 1/7$, Gershgorin's theorem gives $|\lambda_k - 1/7| \le \delta$, so for any $X \neq 0$ the relative deviation of $\mathrm{QFI}_\Gamma(X)$ from $7\|X\|_{\mathrm{HS}}^2$ is bounded by $7\delta/(1 - 7\delta)$.
 
-**Demotion of `T-264(b)` (algebraic identity on an unproved bridge, not a derivation of $G_N$).**
-Near uniform populations $\Gamma_{ii} = 1/7$, part (a) gives $\langle\mathrm{QFI}(\theta_{\mu\nu})\rangle_{\mathrm{ST}} = 14\varepsilon_0^2(1 + O(\bar\varepsilon))$ where $\varepsilon_0^2 := \langle|\gamma_{\mathrm{ST}}|^2\rangle$. Multiplying the *assumed* Fierz–Pauli bridge normalization $G_N^{(\mathrm{ST})} = 4\pi\mu^2/\varepsilon_0^2$ (§2.1) by $14\varepsilon_0^2$ cancels $\varepsilon_0^2$ tautologically, giving $G_N^{(\mathrm{ST})} \cdot \langle\mathrm{QFI}\rangle_{\mathrm{ST}} = 56\pi\mu^2 = 8\pi N\mu^2|_{N=7}$. Because $G_N^{(\mathrm{ST})} = 4\pi\mu^2/\varepsilon_0^2$ is not derived from UHM, this product is an **algebraic identity on an unproved bridge assumption**, **not** a derivation of Newton's constant or of a physical information–gravity law. (Likewise, the effective-fluid drift identity `T-254` on an assumed readout $\rho_{\mathrm{DE}} = C\mathcal{G}_O^2$ is a chain-rule identity whose cosmological identification remains `[H]`; see [Cosmological Constant](/docs/physics/gravity/cosmological-constant#теорема-лямбда-дрейф).)
+**T-264(b) [C].** Prepare a separate isolated block for each tested pair with $p=q=1/7$. Average the squared moduli over these trials, $\varepsilon_0^2=\langle|g|^2\rangle>0$. Then $\langle\mathrm{QFI}\rangle=14\varepsilon_0^2$. Multiplying by the assumed $4\pi\mu^2/\varepsilon_0^2$ gives $56\pi\mu^2$. The cancellation tests the algebra of the two formulas. It supplies no measurement of $G_N$. Equal populations in a single coupled state would not justify averaging the isolated-block formula.
+
+<a id="33-согласованность-двух-определений-g-т"></a>
 
 ### 3.2 Independence of candidate $G_N$ normalizations {#33-consistency-of-the-two-definitions-of-g-t}
 
@@ -136,18 +120,20 @@ Lovelock's theorem (`T-121`) classifies local, diffeomorphism-covariant, symmetr
 
 ---
 
+<a id="4-тензор-энергии-импульса-из-gap"></a>
+
 ## 4. Stress–Energy Tensor and Non-Perturbative Spectral Scope {#4-energy-momentum-tensor-from-gap}
 
 For a *supplied* homogeneous scalar matter action $S_{\mathrm{matter}}[g,\theta]$ on a 4D FLRW background with kinetic energy $K = \sum \frac{m_{ij}}{2}\dot\theta_{ij}^2$ and potential $V(\theta)$, standard variation gives $\rho = T_{00} = K + V$, $p = K - V$, equation of state $w = (K-V)/(K+V)$ (approaching $w \to -1$ when $K \ll V$), and covariant conservation $\nabla_\mu T^{\mu\nu} = 0$.
 
-Assigning $\mu \sim 10^{-3}\;\mathrm{eV}$ and $\langle\mathrm{Gap}^2\rangle \sim 0.1$ to match $\rho_{\mathrm{DE}} \sim \mu^4 \sim 10^{-47}\;\mathrm{GeV}^4$ ($\rho_{\mathrm{DE}}^{\mathrm{obs}} \approx 2.6 \times 10^{-47}\;\mathrm{GeV}^4$) is a **two-parameter phenomenological fit (`[H]`)**, not a theorem or conditional prediction (`T-266 [H]`). Neither $\mu$ nor $\langle\mathrm{Gap}^2\rangle$ is derived from UHM.
+For an energy scale $E_*=10^{-3}\,\mathrm{eV}$ one has $E_*^4=10^{-48}\,\mathrm{GeV}^4$. Matching the example density $2.6\times10^{-47}\,\mathrm{GeV}^4$ would require a factor of 26 at that scale. A mean $\langle\mathrm{Gap}^2\rangle=0.1$ has no units and requires its own normalization and phase reference. Choosing parameters to match the density calibrates the [cosmological readout](./cosmological-constant#теорема-стадия-вселенной) (T-266 [H]).
 
 ### Scope of non-perturbative spectral evaluation (`T-184`) {#непертурбативная-извлекаемость}
 
 **Theorem T-184 (`[T under supplied finite Hermitian matrix or compact elliptic Dirac operator, geometry and cutoff]`).**
 For a supplied finite Hermitian matrix $D$, exact matrix diagonalization evaluates $\mathrm{Tr}\,f(D^2/\Lambda^2)$ without perturbative loop expansion. For a supplied elliptic Dirac operator on a compact Riemannian manifold with smooth cutoff $f$, heat-kernel asymptotics determine the large-$\Lambda$ expansion under standard analytic hypotheses.
 
-This theorem evaluates a chosen spectral functional on supplied data; it does **not** derive $D$, the cutoff $\Lambda$, physical field content, beta functions, a unique vacuum potential (`T-74 [✗]`), or continuum UV finiteness. Earlier heuristic two-loop $1/\mu^2$ beta functions, claims of a 4D Wilson–Fisher or octonionic fixed point, anomalous-dimension estimates, and quintic catastrophe / clinical narratives have been removed as ungrounded in UHM.
+The finite trace is a sum over the supplied eigenvalues. A large-cutoff asymptotic expansion instead controls successive orders as the cutoff grows. Removing it requires [uniform estimates](./quantum-gravity#уф-конечность) for a specified family.
 
 ---
 
@@ -170,12 +156,3 @@ Vary the matter preparation after calibrating the probes. A physical field equat
 - [Response Metric](/docs/geometry/response-metric) — directed and symmetric distances from minimal intervention cost and first-arrival timing
 - [Common Limiting Metric](/docs/geometry/common-limit) — scaling limits of network probe metrics (rings and asynchronous products)
 - [Verified Network Results](/docs/reference/network-results) — machine-checked Lean and Verum theorems on operational distances, gauge transport, and foundational bounds
-
----
-
-**Related documents:**
-- [Emergent Geometry](/docs/physics/gravity/emergent-geometry)
-- [Quantum Gravity](/docs/physics/gravity/quantum-gravity)
-- [Cosmological Constant](/docs/physics/gravity/cosmological-constant)
-- [Emergent Manifold](/docs/proofs/physics/emergent-manifold)
-- [Spacetime](/docs/core/foundations/spacetime)

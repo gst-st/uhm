@@ -50,8 +50,7 @@ A separate algebraic route constructs a Standard Model generation without import
 
 **Theorem T-350 (Non-inducibility of spinors from $\mathcal{D}(\mathbb{C}^7)$) `[T]`.**
 Although a Clifford/spinor module can be constructed algebraically from a supplied seven-axis frame and octonionic three-form, **no spinor module carrying the required electroweak doublets can be induced from transformations of $\Gamma \in \mathcal{D}(\mathbb{C}^7)$ or from any tensor power $(\mathbb{C}^7)^{\otimes M}$**:
-
-1. On a single site $\mathbb{C}^7 = \mathbf{1} \oplus \mathbf{3} \oplus \bar{\mathbf{3}}$, the three $\mathrm{SU}(3)$ summands are pairwise inequivalent and multiplicity-free; by Schur's lemma the commutant of $\mathrm{SU}(3)$ is abelian ($\mathbb{C}^3$) and cannot host a non-abelian weak $\mathrm{SU}(2)$.
+1. On one site $\mathbb C^7=\mathbf1\oplus\mathbf3\oplus\bar{\mathbf3}$ has three inequivalent irreducible complex $\mathrm{SU}(3)$ summands. A nonzero equivariant block between distinct summands would be an isomorphism since its kernel and image are invariant. Within one summand an equivariant block has a nonzero invariant eigenspace, hence is scalar. The commutant is $\mathbb C^3$ and cannot contain a nonabelian weak $\mathrm{SU}(2)$.
 2. Every tensor power $(\mathbb{C}^7)^{\otimes M}$ transforms in representations that factor through $\mathrm{SO}(7) \supset G_2$ (trivial action of the central element $-1 \in \mathrm{Spin}(7)$), whereas genuine spinor modules of $\mathrm{Spin}(7)$, $\mathrm{Spin}(9)$, or $\mathrm{Spin}(10)$ are double-valued representations on which $-1 \in \mathrm{Spin}$ acts as $-I$.
 
 Consequently, `(Cl₀)` and `(W₀)` cannot be derived from the 7D holon state axioms; they enter as independent physical hypotheses `[H]` ([Premises §7](/docs/reference/premises#t-350)).

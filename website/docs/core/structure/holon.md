@@ -6,37 +6,17 @@ description: Self-sustaining configuration Γ
 
 # Holon ($\mathbb{H}$)
 
-A **Holon** is a proposed model of a system that maintains a specified organisation under declared environmental conditions **[D/H]**. This chapter distinguishes the numerical state, its physical readout, dynamics and capability certificates. The categorical primitive is a chosen structured sheaf model, not a unique density matrix containing all of reality. See the [typed mathematical kernel](/docs/reference/mathematical-kernel).
+A **holon** is a system that maintains a specified organization under declared conditions and can itself form part of a larger system [D]. The boundary matters. A stopped pair and an active receiver together can retain the ability to give a new answer even though the original pair has lost it.
 
-## Historical precursors
+## Choosing a boundary
 
-The idea of self-sustaining wholes has deep roots in the scientific thought of the twentieth century.
+In the [handoff experiment](../foundations/continuation-goal#conflict), name the required carrier before the trial. Record both outputs immediately and after recovery. Observing only the ready device and discarding its identity removes the distinction between preservation and transfer from the data.
 
-**Arthur Koestler** (1967) introduced the term **"holon"** in his book *The Ghost in the Machine*. Koestler noticed a paradox: every entity in nature is simultaneously a **whole** (a self-contained unit) and a **part** of something larger. A cell is a whole with respect to its molecules, but a part of an organ. An organ is a whole with respect to cells, but a part of an organism. Koestler called this duality a "holon" (from Greek *holos* — whole + the suffix *-on* denoting a constituent, as in "proton", "neutron"). UHM inherits this intuition, giving it precise mathematical meaning.
+More generally, specify replaceable parts, admissible resource flows and the recovery test. Returning to a prescribed state under an external command leaves open whether the system reproduces its own repair apparatus. This calls for a [separate test](../foundations/origin-of-the-copier).
 
-**Humberto Maturana and Francisco Varela** (1972) formulated the concept of **autopoiesis** — self-production. An autopoietic system is a system that continuously produces the components of which it is itself composed. A living cell is the classic example: it is constantly being broken down and rebuilt, yet preserves its organisation. In UHM this corresponds to condition **(AP)** — autopoietic closure.
+## Connection to the numerical model
 
-**Robert Rosen** (1991), in his theory of **(M,R)-systems**, showed that the living cannot be reduced to a mechanism: it requires a special type of closure in which the "repair" function of the system is itself part of the system. In UHM this is formalised through the regeneration operator $\mathcal{R}$ and condition **(QG)**.
-
-The Holon in UHM **unifies and formalises** all three ideas: the whole/part duality (Koestler), self-production (Maturana/Varela), and functional closure (Rosen) — within a single mathematical object.
-
-| Precursor | Key idea | What is formalised in UHM |
-|---|---|---|
-| Koestler (1967) | Holon = whole and part | Nesting hierarchy of Holons; $\mathrm{Tr}_E$ — part, $\Gamma_{\text{global}}$ — whole |
-| Maturana/Varela (1972) | Autopoiesis = self-production | Condition (AP): closure of the autopoietic cycle |
-| Rosen (1991) | (M,R)-closure = repair of the repairer | Condition (QG): operator $\mathcal{R}$ regenerates itself as well |
-
-**Mapping scope [I/H].** These precursors motivate the vocabulary; the correspondences to a numerical feedback model are additional hypotheses, not proofs that a physical system satisfies the Holon predicates.
-
-## Intuitive explanation
-
-The whirlpool analogy describes persistence of a pattern despite exchange of components **[I]**. It motivates a distinction between a state and the mechanisms maintaining it. It does not prove that every pattern has phenomenal experience or that seven numbers completely describe a cell or brain. Physical autonomy, self-maintenance and experience require independently specified tests.
-
-## Ontological status
-
-The categorical layer is the chosen $\mathcal E_N=\operatorname{Sh}_\infty(\operatorname{Open}(D_N,d_B),J_{\mathrm{open}})$; process maps live in the separate channel category. A numerical state $\Gamma\in D_7$ belongs to an effective state model. Connecting it to a sheaf object and a physical system requires declared representation and observation maps **[P/H]**.
-
-The model distinguishes autonomy and maintenance conditions (AP)+(PH)+(QG)+(V) from the operational hierarchy. $R=1/(7P)$ lies in $[1/7,1]$, so “fundamental mode $R=0$” is impossible in this definition. Vanishing regeneration rate or absent tested self-model can be recorded separately. An organisational hierarchy is not a cognitive-depth hierarchy.
+The [model conditions](../foundations/axiom-septicity) distinguish maintenance of organization (AP), interpretation of experience (PH), quantum descriptions of states and processes (QG) and a selected viability domain (V). Self-repair requires a maintenance mechanism and evidence of its operation. QG permits a completely passive channel as well. The sheaf model specifies compatibility of local descriptions and does not select the mechanism.
 
 ## Hierarchical definition
 

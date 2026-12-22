@@ -18,7 +18,7 @@ description: Explicit assumptions, genuine sheaf site and categorical/numerical 
 | A4: scale | A calibrated $\omega_0>0$; Hamiltonian and dissipative rates specified separately | [P]; not inferred from terminality or positivity of the Hamiltonian |
 | A5: clock extension | A chosen extended tensor realization, clock readout and support constraint $\operatorname{supp}\rho\subseteq\ker\hat C$ | [P]/[D]; conditional Page–Wootters consequences |
 
-The quantum framework **(QG)** ($\mathbb C^7$, $\mathcal D(\mathbb C^7)$, Born rule, linear CPTP channels) is an explicit modelling postulate [P]/[D]. A self-model $M$, its anchor, state-dependent coefficients, preparation/environment, observation law and phenomenal identification are additional typed data. $(\Sigma_6)$, (MaxΦ), (Mod)/(Cl₀) and (P) retain their explicit bridge status. No equivalence of operational slogans with A1–A5 is inferred without these inputs and actual implication proofs.
+In the [explicit model](/docs/reference/premises) **QG** specifies finite-dimensional complex density matrices and linear CPTP channels. The Born rule relates them to readings. The choice of $\mathbb C^7$ and a labelled basis belongs to **A3**. A self-model $M$, its anchor, state-dependent coefficients, preparation/environment, observation law and phenomenal identification are additional typed data. $(\Sigma_6)$, (MaxΦ), (Mod)/(Cl₀) and (P) retain their explicit bridge status. No equivalence of operational slogans with A1–A5 is inferred without these inputs and actual implication proofs.
 
 ## Structured primitive {#примитив}
 

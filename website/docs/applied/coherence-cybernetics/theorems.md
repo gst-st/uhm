@@ -447,11 +447,11 @@ so $\tfrac12\lVert \mathcal{M}_k(X(t)) - \rho_* \rVert_1$ obeys the same bound h
 
 ---
 
-We have travelled from the existence of dynamics through self-reference and conditional purity balance to composition. Now let us turn to another practical block: **how to diagnose whether a state stays inside the chosen viability region?** The seven-component stress panel provides a convenient diagnostic dashboard, while the exact four capability margins remain the canonical viability test.
+A state can satisfy a numerical criterion while its next transition leaves the chosen region. Test the current state and the controller separately.
 
 ## Unified Viability Condition
 
-The seven raw stress scores define the panel region $V_\sigma=\{\Gamma:\|\sigma_{\mathrm{sys}}(\Gamma)\|_\infty<1\}$. A component reaching one identifies the threshold crossed in this panel. Biological health would require a separately calibrated observation and outcome.
+[D] Form nonnegative scores $\sigma_k=\max(0,\tilde\sigma_k)$ from the raw scores. The panel region is $V_\sigma=\{\Gamma:\|\sigma_{\mathrm{sys}}(\Gamma)\|_\infty<1\}$. Using absolute values of the raw signed scores can change the verdict.
 
 ### Diagnostic panel scope {#теорема-101-эквивалентность-условий}
 
@@ -463,9 +463,7 @@ The seven raw scores define a separate region $V_\sigma$; their U-condition impl
 
 ## Sensorimotor Encoding
 
-Every living organism exists in the cycle "perception — decision — action — evaluation". A bacterium senses a sugar gradient, swims towards it, obtains nutrition — or not, and corrects its course. A human sees danger, chooses a path, evaluates the result. CC formalises this cycle using explicitly declared interfaces and control objectives.
-
-Sections 11.1–11.4 describe **four facets** of the sensorimotor cycle: observation-to-control interfaces (`T-100 [D]`), minimax action selection (`T-101 [D]` + `[T under attained minima]`), admissible generator sums (where the earlier three-term exhaustion claim `T-102 [✗]` is withdrawn), and regenerative purity flux / hedonic valence (`T-103 [T at specified differentiable injection field]` + `[I]`).
+A controller can receive the current observation, a stored record of earlier replies, or both. A state estimator and a control law may therefore have different inputs. Specify the information available at the decision time. In the [memory exchange test](./measurement-protocol#memory-swap), an observer who sees only the source cannot reproduce the choice of a controller that also reads the counter.
 
 ### Observation-to-control interfaces {#теорема-111-кодирование-среды}
 
@@ -475,27 +473,16 @@ Sections 11.1–11.4 describe **four facets** of the sensorimotor cycle: observa
 
 ### Theorem 11.2 / T-101 (Optimal Action) [D] + [T under attained minima] {#теорема-112-оптимальное-действие}
 
-:::note In Plain Terms
-How does a controller decide what to do? One natural minimax criterion is to **minimise the maximum stress** across the seven panel gauges. The chosen action leads to a predicted state where the worst of the seven indicators is as small as possible, rather than sacrificing one component for another.
-
-Choosing this minimax objective is a design convention **[D]**; once the calibrated stress scales and admissible action set $\mathcal{A}$ are specified, attainment of a minimizer on a finite nonempty set is a mathematical theorem **[T under attained minima]**. Whether a biological organism actually optimizes this particular objective is an empirical question requiring separate evidence.
-
-**Connection:** [Stress tensor](./definitions#тензор-напряжений), [Motor stress](./sensorimotor#теорема-моторный-стресс)
-:::
-
-:::tip Statement [D] + [T under attained minima]
-The minimax controller selects an action minimising the sup-norm of the chosen stress objective over an admissible action set $\mathcal{A}$:
+[D] Fix the time step $\delta\tau$, a prediction $\Gamma(\tau+\delta\tau\mid a)$ for each feasible action $a\in\mathcal A$, and a [panel](./definitions#тензор-напряжений) on a common scale. One design minimizes the largest predicted score.
 
 $$
-a^* = \arg\min_{a \in \mathcal{A}} \|\sigma_{\mathrm{sys}}(\Gamma(\tau + \delta\tau \mid a))\|_\infty
+a^*\in\operatorname*{argmin}_{a\in\mathcal A}
+\|\sigma_{\rm sys}(\Gamma(\tau+\delta\tau\mid a))\|_\infty.
 $$
 
-where $\Gamma(\tau + \delta\tau \mid a)$ is the predicted state under action $a$.
-:::
+[T] A real-valued loss on a finite nonempty action set attains its minimum. A continuous loss on a nonempty compact set does too. The rank score can be discontinuous, so continuity needs checking. Several commands can tie. Implementing a deterministic policy then requires a selection, possibly [compatible with renaming](./sensorimotor#selection).
 
-**Design criterion.** Choose calibrated losses on a specified action set. A finite nonempty set has at least one minimizer. Uniqueness requires a single minimizing action or a supplied tie rule; biological or experiential optimality needs separate evidence.
-
-**See:** [Sensorimotor theory](./sensorimotor#теорема-оптимальное-действие)
+[P] If the task requires continued safety, first restrict $\mathcal A$ to commands passing the [horizon test](./sensorimotor#safe-horizon) for the current information set. An empty set exposes failure of the required guarantee. For several possible outcomes one can then optimize the worst loss over all of them. Minimizing a score on one reconstructed state need not protect even the next step from another compatible state.
 
 ### Target-dependent motor scores {#теорема-моторный-стресс}
 

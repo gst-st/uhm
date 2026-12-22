@@ -6,322 +6,56 @@ description: Dimension II — capacity to hold form
 
 # Dimension II: Structure (S)
 
-## What this chapter is about
+A record can survive the replacement of its parts. Two messages must still be distinguishable when they are read. Structure in UHM concerns what persists under specified operations.
 
-This chapter is devoted to the second dimension of the Holon — **Structure**. You will learn:
+## Testing persistence {#историческая-предтеча}
 
-- Why **preservation of form** is a necessary condition for the existence of anything in time;
-- How the idea of invariants developed from Galois through Noether to modern physics;
-- What a Hamiltonian is and why its spectrum is the system's "fingerprint";
-- How the population $\gamma_{SS}$ determines the rigidity of a configuration;
-- Why Structure and Dynamics are two sides of the same coin;
-- What place S occupies on the Fano plane.
+### Why a pattern persists {#почему-форма-сохраняется}
 
-:::info Who this chapter is for
-If you are reading about UHM for the first time — start with the [overview of dimensions](./dimensions). If you want to understand where the stability of form comes from — you are in the right place. Familiarity with [Articulation (A)](./dimension-a) is assumed.
-:::
+Specify an action $F$ and a feature $h$. The equality $h(Fx)=h(x)$ on every reachable state implies preservation under iteration. If $h$ is constant across messages, it carries none of their distinctions. A memory needs at least two distinct records and a way to read them.
 
-## Function
+### Changing carrier {#интуитивное-объяснение}
 
-**To hold form, to preserve configuration.**
+Swap two registers at every tick. The first register alone changes. Knowing the parity of the elapsed ticks lets us read its original value. Without parity the preparations $(0,1)$ and $(1,0)$ can yield the same observation after an unknown number of swaps.
 
-## Historical precursor {#историческая-предтеча}
+## The S weight and memory lifetime {#населённость}
 
-The idea that behind the mutability of the world lie unchanging structures is one of the oldest in human thought.
+Store a bit in orthogonal states $|A\rangle$ and $|D\rangle$. Both have $\gamma_{SS}=0$. The identity channel preserves the bit indefinitely. The channel $X\mapsto\operatorname{Tr}(X)|A\rangle\langle A|$ erases it in one step. The $S$ weight is unchanged under either operation.
 
-**Plato** (4th century BCE) taught that behind changeable things stand unchanging **eide** — forms. A chair will break, but the "idea of a chair" is eternal. Although Platonic idealism is no longer taken literally, the intuition is correct: behind the flux of the world lie invariants.
+### Stress {#стресс-структуры}
 
-**Évariste Galois** (1832) — a young genius who died in a duel at the age of 20 — made one of the greatest discoveries in mathematics. Studying which equations can be solved in radicals, he found that the answer depends not on the specific coefficients, but on the **structure of the symmetries** of the roots. This gave birth to **group theory** — the mathematics of invariants. The main lesson of Galois: what matters is not the content (specific numbers), but the **structure** (how elements are related to each other).
+[D] Both experiments have $\sigma_S=\max(0,1-7\gamma_{SS})=1$. To assess memory at a given delay, score recovery of concealed labels under a common readout protocol. Declare any external cues.
 
-**Claude Lévi-Strauss** (1958) in *Structural Anthropology* showed that behind the diversity of myths, rituals, and kinship systems lie **invariant structures**. The flood myth looks different in Mesopotamia and among the Navajo, but the **structure** of the myth (threat → trial → rebirth) is the same. Structuralism is the search for what remains unchanged under variations.
+## Preservation under motion {#структура-в-динамике}
 
-**Emmy Noether** (1918) proved one of the most beautiful theorems in physics: **every continuous symmetry** of a physical system corresponds to a **conserved quantity**. Rotational symmetry → conservation of angular momentum. Translational symmetry → conservation of momentum. Temporal symmetry → conservation of energy. Noether's theorem formalised the connection between structure (symmetry) and invariants (conservation laws).
-
-In UHM theory all these ideas converge in the dimension **Structure ($S$)** — the aspect of configuration $\Gamma$ responsible for the preservation of form, the retention of invariants, and the provision of identity in time.
-
-## Why does form persist at all? {#почему-форма-сохраняется}
-
-The question seems naïve, but it is deep. Why does anything remain unchanged? Why is an electron after a billion years still the same electron? Why does DNA copy itself with an error rate of just one mistake per billion base pairs?
-
-Physics answers: because **symmetries** exist. If a law of nature does not change under some transformation (rotation, translation, reflection), then there exists a quantity that **cannot** change. This is not a postulate — it is a mathematical theorem (Noether). Conservation is not a property of things, but a **consequence of the symmetries** of the laws to which things are subject.
-
-In UHM theory this principle operates at the level of the effective Hamiltonian: $H_\Omega$ is supplied dynamical data (modelling input rather than uniquely derived from axioms [A1–A5](../../core/foundations/axiom-omega)). Once $H_\Omega$ is specified, its symmetries determine the conserved invariants of the unitary evolution by Noether's theorem. Thus structural stability in the unitary sector is directly linked to the symmetry structure of the chosen generator.
-
-## Description
-
-Structure is what remains unchanged through changes. It is invariants, conservation laws, topological properties.
-
-:::info Ontological status
-Structure is an **aspect** of configuration $\Gamma$, not a separate entity. "The Holon has structure" means: in the coherence matrix $\Gamma$ the projection onto the basis vector $|S\rangle$ is active, and there exists a Hamiltonian $H$ with a non-trivial spectrum.
-:::
-
-:::warning Connection with autopoiesis
-Removal of dimension $S$ violates **(AP)** — there is no identity, no self-sameness. Without structure one cannot define what "the same system" means. See [proof](../../proofs/minimality/theorem-minimality-7#случай-n--1-удаление-структуры-s).
-:::
-
-**Structure provides the Holon's identity in time:** while dynamics ($D$) changes the state, structure ($S$) determines *what exactly* remains invariant — and thereby allows one to speak of "the same" Holon at different moments in time.
-
-## Intuitive explanation {#интуитивное-объяснение}
-
-### Analogy with a building frame
-
-Imagine a building. The walls can be repainted, the windows replaced, the furniture rearranged — and it is still "the same building". What makes it the same? The **frame** — the load-bearing structure that is preserved through all cosmetic changes. Remove the frame and the building collapses, no matter how good the walls are.
-
-The Structure of a Holon is its "frame": what is preserved during evolution. The diagonal elements $\gamma_{kk}$ may fluctuate, the coherences $\gamma_{ij}$ may oscillate, but certain combinations remain invariant. These invariants define the **identity** of the system.
-
-### Analogy with DNA
-
-When a cell divides, all its contents are rearranged: the membrane ruptures, proteins are distributed, the cytoplasm divides. But **DNA is copied exactly** — it is the structure that is preserved across generations of cells. DNA is the invariant of cellular dynamics, the "frame" of biological identity.
-
-Moreover, DNA is an example of an **informational** structure: what matters is not the physical molecule (atoms are replaced), but the **sequence** of nucleotides. Analogously, the Structure of a Holon is not the specific values of $\gamma_{ij}$, but the **pattern** of their relationships.
-
-### Analogy with stellar spectra
-
-Astronomers determine the chemical composition of a star millions of light-years away from its **spectrum** — the set of frequencies of emitted light. Each chemical element leaves a unique "spectral fingerprint" — a set of absorption and emission lines.
-
-In the same way, the Hamiltonian $H$ of a Holon has a **spectrum** $\{E_n\}$ (characteristic energy levels and transition frequencies), which together with its **eigenbasis** $\{|\psi_n\rangle\}$ determines the full unitary generator and its symmetries.
-
-## Mathematical representation
-
-### Hamiltonian — the structure operator
-
-The Hamiltonian $H$ is a Hermitian operator that determines the structure of the system:
+For a closed model with constant Hermitian $H$ and $\hbar=1$,
 
 $$
-H^\dagger = H
+H=\sum_j E_j\Pi_j,\qquad U_\tau=\sum_j e^{-iE_j\tau}\Pi_j,
+\qquad \frac{d}{d\tau}\operatorname{Tr}(B\Gamma)=i\operatorname{Tr}([H,B]\Gamma).
 $$
 
-The eigenvectors of the Hamiltonian are the **stationary states**:
+[T] The expectation of a fixed observable $B$ is conserved **for all initial states** precisely when $[H,B]=0$. For necessity take the derivative at zero on each pure state. All quadratic forms of the Hermitian $i[H,B]$ vanish, so the operator vanishes. One stationary trajectory gives no such conclusion.
 
-$$
-H|\psi_n\rangle = E_n|\psi_n\rangle
-$$
+### Symmetry and conservation {#теорема-нётер}
 
-Structure is determined by:
-- **Spectrum** $\{E_n\}$ — the set of eigenvalues (energies)
-- **Eigenvectors** $\{|\psi_n\rangle\}$ — stationary configurations
-
-**Why $H$ specifically?** The Hamiltonian is the unique operator that simultaneously determines:
-1. **What is conserved** — through commuting observables ($[A, H] = 0$ ⟹ $A$ is conserved)
-2. **How the system evolves** — through $U(\tau) = e^{-iH_{eff}\tau}$
-
-This dual role makes $H$ the ideal mathematical representation of structure.
-
-## Hamiltonian in the dimension basis
-
-In the basis $\{|A\rangle, |S\rangle, |D\rangle, |L\rangle, |E\rangle, |O\rangle, |U\rangle\}$:
-
-$$
-H = \sum_{i} \omega_i |i\rangle\langle i| + \sum_{i \neq j} J_{ij} |i\rangle\langle j|
-$$
-
-where:
-- $\omega_i$ — natural frequencies of the basis states (diagonal elements)
-- $J_{ij}$ — coupling coefficients between dimensions (off-diagonal elements)
-
-The diagonal elements $\omega_i$ define the "energy landscape" — which states are preferred. The off-diagonal elements $J_{ij}$ define **connectivity** — how easily the system transitions between dimensions.
-
-## Population $\gamma_{SS}$ — measure of rigidity {#населённость}
-
-The diagonal element of the [coherence matrix](../../core/dynamics/coherence-matrix) $\gamma_{SS}$ is the **population** of the Structure dimension. It shows what fraction of the Holon's "resource" is directed towards holding form.
-
-$$
-\gamma_{SS} = \langle S | \Gamma | S \rangle \in [0, 1], \quad \sum_{k} \gamma_{kk} = 1
-$$
-
-### What the value of $\gamma_{SS}$ means
-
-| Value of $\gamma_{SS}$ | Interpretation | Example |
-|------------------------|----------------|---------|
-| High ($\gg 1/7$) | Rigid system, resists change | Crystal, dogma, obsessiveness |
-| Around $1/7$ | Balanced stability | Healthy adaptability: form is preserved but allows plasticity |
-| Low ($\ll 1/7$) | Weak structuredness, amorphousness | Gas, stream of consciousness without focus, disorganisation |
-| $\to 0$ | Loss of all structure | Heat death, complete destructuration |
-
-:::warning Structure ≠ rigidity
-High $\gamma_{SS}$ is not always good. Excessive structuredness (rigidity) impedes adaptation. Living systems maintain $\gamma_{SS}$ in a range that combines stability with plasticity. This is consistent with the [Goldilocks zone](../../core/foundations/axiom-septicity) $P \in (2/7, 3/7]$ (**[T]** given the **[D]** threshold cuts $P_{\text{crit}} = 2/7$ and $R_{\text{th}} = 1/3$) — balanced operation requires neither total mixing nor rigid collapse.
-:::
-
-## Structural stress $\sigma_S$ {#стресс-структуры}
-
-The [stress variable](../../core/operators/lindblad-operators) $\sigma_S$ (T-92 **[D]**) characterises the **deficit** of structural stability:
-
-$$
-\sigma_S = \mathrm{clamp}(1 - 7\gamma_{SS},\; 0,\; 1)
-$$
-
-| $\sigma_S$ | State | Interpretation |
-|------------|-------|----------------|
-| $0$ | $\gamma_{SS} \geq 1/7$ | Structure is sufficient or in excess |
-| $0.5$ | $\gamma_{SS} \approx 1/14$ | Moderate deficit — the system is "shaky" |
-| $1$ | $\gamma_{SS} \to 0$ | Critical deficit — form is lost |
-
-:::info Stress and experience
-At the cognitive level, high $\sigma_S$ is experienced as **disorientation**, **loss of ground**, **a sense of chaos** — the world has ceased to be predictable, familiar structures have collapsed. Low $\sigma_S$ feels like **confidence**, **reliability**, **understanding the rules of the game**. Stress $\sigma_S$ affects the [hedonic signal](../../consciousness/foundations/self-observation#мера-рефлексии-r) and motivates the system to seek stable patterns.
-:::
-
-## Structure in dynamics {#структура-в-динамике}
-
-The population $\gamma_{SS}$ evolves in [internal time](../../proofs/dynamics/emergent-time) $\tau$ according to the full equation:
-
-$$
-\frac{d\gamma_{SS}}{d\tau} = -i[H_\Omega, \Gamma]_{SS} + \mathcal{D}_{SS}[\Gamma] + \mathcal{R}_{SS}
-$$
-
-where $\mathcal{D}$ is the dissipative part ([Lindblad operators](../../core/operators/lindblad-operators)) and $\mathcal{R}$ is the [replacement operator](../../core/operators/lindblad-operators).
-
-### Processes that change structure
-
-| Process | What happens to $\gamma_{SS}$ | Consequence |
-|---------|-------------------------------|-------------|
-| Crystallisation | Sharp increase | A liquid acquires long-range order — phase transition |
-| Skill learning | Gradual increase | Repetition consolidates neural patterns (myelination) |
-| Trauma, shock | Sharp decrease | Familiar structures destroyed, the world has become unpredictable |
-| Ageing | Chronic decrease | Cellular repair mechanisms weaken |
-| Revolution | Decrease + subsequent increase | Old institutions destroyed, new ones not yet formed |
-
-:::tip Structural plasticity
-A healthy system does not merely hold structure — it is capable of **restructuring itself**. This means: $\gamma_{SS}$ temporarily decreases (the old form is dismantled), then increases in a new configuration ($\gamma_{Sk}$ are redistributed). This dynamic is the basis of adaptation. A system incapable of temporarily "releasing" its structure cannot learn anything new.
-:::
-
-## Invariants and conservation laws
-
-Structure is expressed through **conserved quantities**:
-
-$$
-\frac{d\langle A \rangle}{d\tau} = 0 \quad \Leftrightarrow \quad [A, H] = 0
-$$
-
-An operator $A$ is conserved if and only if it commutes with the Hamiltonian. This is **Noether's theorem** in quantum form.
-
-### Noether's theorem in detail {#теорема-нётер}
-
-The classical Noether theorem states: if the equations of motion are invariant under a continuous transformation, then there exists a conserved quantity. In quantum mechanics this takes an elegant form:
-
-| Symmetry | Transformation | Conserved quantity |
-|----------|---------------|-------------------|
-| Spatial translation | $x \to x + a$ | Momentum $p$ |
-| Time translation | $t \to t + \Delta t$ | Energy $E$ |
-| Rotation | $\theta \to \theta + \alpha$ | Angular momentum $L$ |
-| Phase transformation | $\psi \to e^{i\alpha}\psi$ | Charge $Q$ |
-
-In the context of the Holon: the symmetries of the Hamiltonian $H_\Omega$ determine which combinations of populations and coherences are conserved during evolution. The complete set of such invariants is precisely the **structure** of the system.
-
-:::info Generator of symmetry = conserved quantity
-In quantum mechanics the generator of a symmetry (the operator that produces the transformation) and the conserved quantity are **one and the same operator**. Momentum $\hat{p}$ simultaneously generates translations and is conserved under translational symmetry. This deep unity — "two sides of the same coin" — is reflected in the S ↔ D duality.
-:::
+Commutation means that $e^{-isB}$ preserves $H$. For an open linear generator $\mathcal L$ the exact condition becomes $\mathcal L^\dagger(B)=0$. Dissipation can break conservation even with a zero commutator.
 
 ## Structure and memory {#структура-и-память}
 
-Structure provides the system's **memory** — the capacity to retain information. Without invariants, all information would be instantly lost in the flux of dynamics.
+In the [two-sensor test](../foundations/continuation-goal#forecast) the entire visible history up to readiness at level $m\ge4$ is shared. A single future experiment has $m+2$ possible delays to refusal. Given access to the internal record and a known $m$, the shortest exact fixed-length binary forecast needs $\lceil\log_2(m+2)\rceil$ bits. A longer history of the pair alone cannot help.
 
-| Memory type | Structural invariant | Lifetime |
-|-------------|---------------------|----------|
-| DNA | Nucleotide sequence | $\sim 10^9$ years (species) |
-| Crystal structure | Lattice parameters | $\sim 10^{10}$ years |
-| Long-term memory | Synaptic weights | $\sim 10^1$ years |
-| Short-term memory | Activity patterns | $\sim 10^1$ seconds |
-| Quantum coherence | Phase $\gamma_{ij}$ | $\sim 10^{-12}$ seconds (at room $T$) |
+### Structure and dynamics {#дуальность-sd}
 
-The higher $\gamma_{SS}$ relative to $\gamma_{DD}$, the longer the system's "memory" lives. When $\gamma_{SS} \to 0$ the system loses the ability to store information and becomes "memoryless" — each moment begins from a blank slate.
+What persists matters as much as what remains possible. When [available actions](./dimension-d) depend on the record, erasing memory can destroy a recovery path.
 
-## Types of structures
+### Composite systems {#уровни-организации}
 
-| Type | Mathematical invariant | Example |
-|------|----------------------|---------|
-| Topological | Homotopy classes | Number of holes in a torus |
-| Algebraic | Symmetry groups | Crystallographic groups |
-| Metric | Distances, angles | Riemannian manifold geometry |
-| Informational | Patterns, correlations | DNA sequence |
+An equal mixture of 00 and 11 differs from a mixture of 01 and 10 in parity. Each individual bit is fair in both cases. Retaining only separate frequencies erases the distinction.
 
-## S ↔ D duality {#дуальность-sd}
+### Related roles {#развёрнутые-связи}
 
-Structure and [Dynamics](./dimension-d) are two aspects of one object: **the Hamiltonian $H$**.
-
-**One operator — two faces:**
-
-| Aspect | What $H$ describes | Mathematical operation |
-|--------|-------------------|----------------------|
-| **Structure (S)** | Spectrum $\{E_n\}$ and eigenbasis $\{\lvert\psi_n\rangle\}$ — stationary states | Spectral decomposition: $H = \sum_n E_n \lvert\psi_n\rangle\langle\psi_n\rvert$ |
-| **Dynamics (D)** | Evolution $U(\tau) = e^{-iH_{\text{eff}}\tau}$ | Exponential map: $U(\tau) = \sum_n e^{-iE_n\tau}\lvert\psi_n\rangle\langle\psi_n\rvert$ |
-
-The unitary evolution $U(\tau) = e^{-iH_{\text{eff}}\tau}$ is determined by **both** the spectrum $\{E_n\}$ and the eigenbasis $\{|\psi_n\rangle\}$ of $H_{\text{eff}}$: knowing the eigenvalues alone does **not** determine $U(\tau)$, because isospectral Hamiltonians $H' = V H V^\dagger$ with different eigenbases generate distinct unitary evolutions. Conversely, knowing the full one-parameter group $\{U(\tau)\}_{\tau\in\mathbb{R}}$ recovers the full generator $H_{\text{eff}} = i\left.\frac{dU}{d\tau}\right|_{\tau=0}$, and therefore both its spectrum and its eigenbasis.
-
-**Music analogy:** A score (structure: both pitches and which instruments play them) and a performance (dynamics) are two aspects of the same work. The full spectral decomposition of $H$ determines the unitary performance; the full trajectory of the unitary group recovers the generator.
-
-:::tip Consequence of duality
-The coherence $\gamma_{SD}$ is the **stability under evolution**. High $\gamma_{SD}$ means that structure and dynamics are "aligned": the system evolves without destroying its own form. Low $\gamma_{SD}$ is a sign of instability: dynamics destroys structure (chaotic collapse) or structure suppresses dynamics (freezing).
-:::
-
-## Examples
-
-| Level | Example | Structural invariant |
-|-------|---------|---------------------|
-| Physical | Crystal lattice | Translational symmetry |
-| Physical | Atomic orbitals | Quantum numbers $(n, l, m)$ |
-| Biological | DNA | Nucleotide sequence |
-| Biological | Protein | Tertiary folding structure |
-| Cognitive | Grammar | Syntactic rules |
-| Cognitive | Long-term memory | Stable neural patterns |
-| Social | Constitution | Fundamental legal norms |
-| Social | Language | Phonological system |
-| Mathematical | Symmetry group | Group multiplication table |
-| Mathematical | Topological space | Homeomorphism type |
-
-## Structure at different levels of organisation {#уровни-организации}
-
-Structure manifests at every level of complexity, but the form of the invariants differs:
-
-### Physical level
-At the level of elementary particles, structure is **quantum numbers** (spin, charge, colour) that are conserved in interactions. A crystal is an example of macroscopic structure: the translational symmetry of the lattice determines the electronic bands and all physical properties of the material.
-
-### Biological level
-The genetic code is an informational structure preserved across billions of years of evolution. The triplet code (3 nucleotides → 1 amino acid) is an invariant shared by all living organisms on Earth. Morphogenesis is the process in which structure (the body plan) is realised through dynamics (cell division and differentiation).
-
-### Cognitive level
-Grammar is the structure of language. Specific words (the dynamics of speech) change, but grammatical rules (structure) are preserved across generations. A child acquires grammar without memorising rules — they recover the **structure** from the flow of speech, demonstrating the fundamentality of $S$.
-
-### Social level
-Institutions are social structures that persist across generations. A constitution is the structural invariant of a state: governments change, but the fundamental rules remain. When structure is destroyed (revolution, chaos), the social system loses its identity — exactly as a Holon does when $\gamma_{SS} \to 0$.
-
-## Connection with other dimensions
-
-```mermaid
-graph LR
-    S["S — Structure"] --> A["A — defines what to distinguish"]
-    S --> D["D — determines evolutionary trajectories"]
-    S --> L["L — encodes logical relations"]
-    S --> E["E — defines the quality space"]
-    S --> O["O — rooted in the ground"]
-    S --> U["U — provides wholeness"]
-```
-
-### Expanded connections {#развёрнутые-связи}
-
-**S ↔ A (Structure ↔ Articulation):** Structure and distinction are mutually necessary. [Articulation](./dimension-a) creates the elements from which structure is built, and structure determines **which** distinctions are stable. The grammar of a language (structure) determines which phonemic distinctions (articulations) are meaningful: in Russian "р" and "л" are different phonemes, in Japanese they are not. The coherence $\gamma_{SA}$ is the **articulatedness of structure**: how sharply the boundaries of form are expressed.
-
-**S ↔ D (Structure ↔ Dynamics):** The central duality of the theory (details [above](#дуальность-sd)). $H$ simultaneously determines the spectrum (structure) and the evolution (dynamics). The coherence $\gamma_{SD}$ is **stability under evolution**: high means the system evolves without destroying its own form. Analogy: a river flows (D), but the riverbed (S) is preserved — this is high $\gamma_{SD}$.
-
-**S → L (Structure → Logic):** Structure defines the **relations** between elements, while [Logic](./dimension-l) defines the **rules** of those relations. A crystal lattice (structure) determines which chemical bonds (logical relations) are possible. The coherence $\gamma_{SL}$ is the **logical consistency** of form: the non-contradictoriness of structure.
-
-**S → E (Structure → Interiority):** Structure determines the **space of possible experiences**. The architecture of the visual cortex (structure) determines which colours, shapes, and motions can be perceived (interiority). The coherence $\gamma_{SE}$ is the **awareness of structure**: whether the system experiences its own form.
-
-**S → O (Structure → Ground):** Structure is rooted in the [Ground](./dimension-o) — the source from which it draws resources for self-maintenance. The coherence $\gamma_{SO}$ is **fundamentality**: how much the structure is connected to the deep source rather than being a superficial overlay.
-
-**S → U (Structure → Unity):** Structure is not a chaotic set of invariants but an **organised whole**. The coherence $\gamma_{SU}$ is the **integration of structure**: the contribution of form to the unity of the Holon. On the Fano plane this connection is expressed by the line $\{U, O, S\}$: structure emerges from the ground through integration.
-
-## Coherence with S
-
-The elements $\gamma_{Si}$ of the coherence matrix describe the connection of structure with other dimensions:
-
-| Coherence | Interpretation |
-|-----------|----------------|
-| $\gamma_{SA}$ | Articulatedness of structure (sharpness of boundaries) |
-| $\gamma_{SD}$ | Stability under evolution (robustness) |
-| $\gamma_{SL}$ | Logical consistency (non-contradictoriness) |
-| $\gamma_{SE}$ | Awareness of structure (perception of form) |
-| $\gamma_{SO}$ | Rootedness in the ground (fundamentality) |
-| $\gamma_{SU}$ | Integration of structure (contribution to the whole) |
+[Articulation](./dimension-a) provides a discriminating test. [Logic](./dimension-l) asks whether its use is justified under changed conditions.
 
 ## Structure and the Fano plane {#структура-и-фано}
 
@@ -359,39 +93,6 @@ graph TD
 The assignment $S=e_2\in\operatorname{Im}\mathbb O$ belongs to the declared oriented orthonormal frame. For a specified positive octonionic three-form, its stabilizer is $G_2$ [T]. This group identity does not uniquely assign functional names to axes or determine a physical encoder. [Reversible-identification assumptions](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) give a conditional comparison theorem. Incidence can constrain labels **after** the required marks are supplied; those marks and the remaining label convention are model data. The [structural derivation](/docs/proofs/minimality/theorem-octonionic-derivation) states the additional algebraic inputs, and [the frame discussion](./dimensions#октонионная-интерпретация) distinguishes its symmetries from physical gauge equivalence.
 :::
 
-## Gradations of structure {#градации-структуры}
+## Comparing memories {#градации-структуры}
 
-Like [Articulation](./dimension-a#градации-артикуляции), Structure is not a binary property but a **continuous scale**:
-
-#### Level 0: Amorphousness ($\gamma_{SS} \approx 0$)
-
-No invariants are distinguished — complete disorder. The physical analogue is an ideal gas at infinite temperature: each moment is unconnected to the previous, there is no "memory". In a cognitive readout, this corresponds to an uncoordinated stream in which no pattern persists beyond an instant.
-
-#### Level 1: Local order ($\gamma_{SS} \sim 0.05$)
-
-There is short-range order but no long-range order. A liquid: neighbouring molecules are still correlated, but correlations disappear beyond a few molecular radii. The cognitive analogue is drowsiness, where thoughts are locally connected but the overall structure of reasoning is absent.
-
-#### Level 2: Stable form ($\gamma_{SS} \sim 1/7$)
-
-Balanced structure: invariants are strong enough to ensure identity, but flexible enough to allow adaptation. This is the level of a healthy organism, a functioning society, a working theory.
-
-#### Level 3: Crystalline order ($\gamma_{SS} > 1/7$)
-
-High long-range order. Crystal, bureaucracy, rigid character. Stability is guaranteed, but at the cost of flexibility. New information is difficult to integrate — structure "rejects" what does not fit existing frameworks.
-
-#### Level 4: Ossification ($\gamma_{SS} \gg 1/7$)
-
-Pathological rigidity. The system is incapable of adaptation: any deviation from form is suppressed. Fanaticism, institutional sclerosis, "the dead letter of the law". Structure turns from a means of survival into an obstacle to it.
-
-## Summary
-
-Structure is the second dimension of the Holon, providing its identity in time. Without structure there are no invariants, no memory, no self-sameness. Mathematically, structure is represented by the Hamiltonian — the Hermitian generator whose spectrum and eigenbasis jointly determine both stationary invariants and unitary evolution. The S ↔ D duality (spectral decomposition ↔ unitary group) is one of the central relations of the theory. On the canonical Fano plane, $S$ lies on the three lines $\{A, S, L\}$, $\{S, D, E\}$, and $\{U, O, S\}$.
-
----
-
-**Related documents:**
-- [Articulation (A)](./dimension-a) — previous dimension
-- [Dynamics (D)](./dimension-d) — next dimension
-- [Coherence matrix](../../core/dynamics/coherence-matrix) — full description of Γ
-- [Minimality theorem](../../proofs/minimality/theorem-minimality-7) — proof of the necessity of S
-- [Emergent time](../../proofs/dynamics/emergent-time) — τ from the structure of Γ
+For one task compare lifetime, required cues, readout error and cost of recovery. A longer-lived record might need unavailable cues. Comparing a single number requires holding the other conditions fixed.

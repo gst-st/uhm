@@ -15,7 +15,15 @@ Let $U_{uL},U_{dL}$ diagonalize $Y_uY_u^\dagger,Y_dY_d^\dagger$ in the same weak
 
 ## A texture tested on another observable {#derivation-vus}
 
-A zero in a mass matrix is a basis-dependent statement. A texture hypothesis must fix the form of both matrices in a common basis. In the Hermitian six-zero Fritzsch ansatz, $V_{cb}$ is a sum of three complex terms with two adjustable relative phases. For the running masses in the repository test at $M_Z$, $(m_u,m_c,m_t)=(0.00123,0.620,168.26)$ GeV and $(m_d,m_s,m_b)=(0.00267,0.05316,2.839)$ GeV, diagonalization gives their magnitudes $a_i$ as $0.00002491$, $0.13181608$ and $0.05993983$. Opposing the smaller terms to the largest attains the triangle bound $2\max_i a_i-\sum_i a_i=0.07185$. The reference value in this test is $0.04183$. Agreement of $\sqrt{m_d/m_s}$ with a Cabibbo estimate does not repair that failure. [Reproducible mass and mixing checks](https://github.com/gst-st/uhm/blob/main/website/scripts/check_core_numbers.py).
+A texture hypothesis fixes both mass matrices in a common basis. The Hermitian six-zero Fritzsch ansatz sets entries $11,13,22$ to zero in each matrix, with $31$ fixed by Hermiticity. Use eigenvalues $(m_1,-m_2,m_3)$ in each sector. For the comparison at $M_Z$ take $(m_u,m_c,m_t)=(0.00123,0.620,168.26)$ GeV and $(m_d,m_s,m_b)=(0.00267,0.05316,2.839)$ GeV.
+
+After diagonalization $V_{cb}$ is a sum of three terms with two independent relative phases and magnitudes $a_i$ of $0.00002491$, $0.13181608$ and $0.05993983$. Opposing the two smaller terms to the largest attains the triangle bound
+
+$$
+\min |V_{cb}|=2\max_i a_i-\sum_i a_i\simeq0.07185.
+$$
+
+The comparison value is $0.04183$. Even a perfect phase choice cannot reach it at these mass inputs. A numerical phase scan tests selected values. The triangle bound covers **every** phase. [Mass and mixing checks](https://github.com/gst-st/uhm/blob/main/website/scripts/check_core_numbers.py)
 
 ## The seven-tick clock {#11-вкус-с-часов}
 

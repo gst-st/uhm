@@ -26,6 +26,35 @@ $$
 
 The lower equality holds exactly at $I/7$ and the upper exactly at rank-one states. These are algebraic statements [T], not labels of physiological or psychological conditions. Numerical assignments such as “flow means $P>0.7$” or “psychosis means $P<2/7$” require an independently validated measurement bridge and are not asserted here.
 
+## What seven stress readings identify {#panel}
+
+Suppose the only readings are the deficits $\sigma_i=\max(0,1-7p_i)$ with $p_i=\gamma_{ii}$. A positive reading fixes a weight exactly. A zero reading gives only the lower bound $1/7$. How much information was lost?
+
+[T] A vector in $[0,1]^7$ is realizable exactly when at least one reading vanishes. Write $r$ for the number of zeros and $B$ for the sum of deficits. Where the reading is positive, $7p_i=1-\sigma_i$. At zero readings write $7p_i=1+x_i$. Normalization requires $x_i\ge0$ and $\sum x_i=B$. Every such allocation defines a valid diagonal state. If all readings were positive the weights would sum to less than one.
+
+Put $C_0=\sum_{\sigma_i>0}(1-\sigma_i)^2+r+2B$. For $d=\sum_i p_i^2$ the sharp bounds are
+
+$$
+d_-=\frac{C_0+B^2/r}{49}\le d\le
+d_+=\frac{C_0+B^2}{49}.
+$$
+
+Indeed $49d=C_0+\sum x_i^2$. Spreading the surplus equally attains the lower bound. Concentrating it on one axis attains the upper bound. Continuous interpolation covers every intermediate value.
+
+The [Lean proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/StressBounds.lean) covers both bounds on the sum of squares and equality for the two extremal allocations in arbitrary dimension. The passage from a diagonal to a matrix follows separately.
+
+### Also knowing purity {#panel-purity}
+
+[T] A given purity $P$ is compatible with the readings exactly for $d_-\le P\le1$. Then
+
+$$
+\frac{P}{\min(P,d_+)}-1\ \le\ \Phi\ \le\ \frac{P}{d_-}-1 .
+$$
+
+Every value is attainable. For the selected diagonal put $v_i=\sqrt{p_i}$ and $\Gamma_s=(1-s)\operatorname{diag}(p)+svv^\dagger$ with $0\le s\le1$. This preserves the diagonal and gives purity $d+s^2(1-d)$. Hence at fixed $P$ every $d$ from $d_-$ through $\min(P,d_+)$ works, including the degenerate case $d=P=1$.
+
+**A test at the cut.** Let one deficit be one and the others zero. At $P=1/3$ equal allocation over six axes gives $d=1/6$ and $\Phi=1$. The weights $(0,2,1,1,1,1,1)/7$ give $d=9/49$ and $\Phi=22/27$. All seven readings and purity agree, yet the decisions at the integration cut are opposite. Measuring $d$ resolves this ambiguity. Differentiation on E still requires [a separate reading](../structure/dimension-e#количественные-характеристики).
+
 ## Relation to entropy {#связь-с-энтропией}
 
 $$
@@ -76,10 +105,10 @@ $$
 \mathrm{Viable}_{\mathrm{static}}(\Gamma):=P(\Gamma)>2/7.
 $$
 
-Specify dynamics $\dot\Gamma=f(\Gamma,u,w)$, admissible controls $u$, disturbances $w$, initial state, time horizon and existence of state-preserving solutions. For a declared margin $0<\varepsilon<5/7$ define the closed constraint set $K_\varepsilon=\{\Gamma:P\geq2/7+\varepsilon\}$. Robust dynamical viability is
+Specify dynamics $\dot\Gamma=f(\Gamma,u,w)$, admissible controls $u$, disturbances $w$, initial state, time horizon and existence of state-preserving solutions. For a declared margin $0<\varepsilon<5/7$ define the closed constraint set $K_\varepsilon=\{\Gamma:P\geq2/7+\varepsilon\}$. Let $\mathsf U$ consist of admissible policies using only information available at the time of action and let $\mathsf W$ specify the disturbances. Assume a unique trajectory exists on the whole horizon for every admissible choice. With nonunique solutions require the constraint on every admissible trajectory. On an infinite horizon this gives
 
 $$
-\mathrm{Viab}_{f,\mathsf U,\mathsf W}(K_\varepsilon)=\{\Gamma_0\in K_\varepsilon:\exists\text{ admissible causal policy }u\ \forall w,\ \Gamma(t)\in K_\varepsilon\ \forall t\geq0\}.
+\mathrm{Viab}_{f,\mathsf U,\mathsf W}(K_\varepsilon)=\{\Gamma_0\in K_\varepsilon:\exists u\in\mathsf U\ \forall w\in\mathsf W,\ \Gamma(t)\in K_\varepsilon\ \forall t\geq0\}.
 $$
 
 Without controls this reduces to states whose actual trajectories remain in the constraint set. Quantifier order matters: a policy cannot depend on future disturbances. This is a stronger formalization than a one-time purity check; it follows the controlled-invariance approach of [Aubin, *Viability Kernels and Capture Basins of Sets Under Differential Inclusions*](https://doi.org/10.1137/S036301290036968X).

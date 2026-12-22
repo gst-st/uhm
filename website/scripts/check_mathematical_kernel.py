@@ -469,5 +469,66 @@ check('cyclic observation closure distinguishes seven populations without cohere
       len(diagonal_closure) == N
       and all(np.allclose(b, np.diag(np.diag(b))) for b in diagonal_closure))
 
+# Reconstruct actual density operators on each extremal diagonal, including
+# the pure vertex, uniform input and equality at the integration cut.
+def stress_witness(weights, target):
+    d = sum(v * v for v in weights)
+    check('compatible diagonal', sum(weights) == 1 and min(weights) >= 0 and d <= target <= 1)
+    p = np.array(weights, dtype=float)
+    scale = 0. if d == 1 else np.sqrt(float((target - d) / (1 - d)))
+    rho = (1 - scale) * np.diag(p) + scale * np.outer(np.sqrt(p), np.sqrt(p))
+    observed, _, phi = stats(rho)
+    check('stress interpolation produces the requested state and purity',
+          np.linalg.eigvalsh(rho)[0] >= -1e-12 and np.allclose(np.diag(rho), p)
+          and abs(observed - float(target)) < 1e-12 and abs(phi - float(target/d - 1)) < 1e-12)
+    return tuple(max(0, 1 - N*v) for v in weights), target/d - 1
+
+
+for r in range(1, N+1):
+    for loss in (Fraction(1, 3), Fraction(1)):
+        fixed = [(1-loss)/N] * (N-r)
+        budget = (N-r)*loss
+        base = sum((N*v)**2 for v in fixed) + r + 2*budget
+        lo, hi = (base + budget**2/r)/N**2, (base + budget**2)/N**2
+        for fraction in (Fraction(0), Fraction(1, 2), Fraction(1)):
+            surplus = [(1-fraction)*budget/r]*r
+            surplus[0] += fraction*budget
+            weights = fixed + [(1+x)/N for x in surplus]
+            d = sum(v*v for v in weights)
+            check('diagonal interpolation spans the sharp bounds', d == lo + fraction**2*(hi-lo))
+            for target in (d, (1+d)/2, Fraction(1)):
+                panel, phi = stress_witness(weights, target)
+                check('integration in the identified interval',
+                      panel == tuple([loss]*(N-r)+[0]*r)
+                      and target/min(target, hi)-1 <= phi <= target/lo-1)
+first = stress_witness([0]+[Fraction(1, 6)]*6, Fraction(1, 3))
+second = stress_witness([0, Fraction(2, 7)]+[Fraction(1, 7)]*5, Fraction(1, 3))
+check('stress and purity leave opposite cut decisions',
+      first[0] == second[0] and first[1] == 1 and second[1] == Fraction(22, 27))
+
+# A non-real edge phase violates sign factorization above the cut.
+z = Fraction(9, 4)
+check('complex witness positive leading determinant',
+      (z*z-1)*(z+4)-10*z == Fraction(185, 64))
+for phase in (1, 1j):
+    signed = np.ones((N, N), dtype=complex) - np.eye(N)
+    signed[0, 1], signed[1, 0] = phase, np.conj(phase)
+    witness = (np.eye(N) + signed/float(z))/N
+    check('cycle phase invisible to the integration cut',
+          np.linalg.eigvalsh(witness)[0] > 0 and abs(stats(witness)[2]-float(6/z**2)) < 1e-12)
+
+# Check both conventions for relative kinetic error, including equality.
+for a, b, c in itertools.product(range(5), range(1, 6), range(5)):
+    exact = Fraction(a*c, a+b+c)
+    approx = Fraction(a*c, b)
+    eta = Fraction(a+c, b)
+    check('rapid return controls both rates', 0 <= exact <= approx <= eta**2*b/4)
+    if a*c:
+        for delta in (Fraction(1, 5), Fraction(1, 2), Fraction(2, 3)):
+            check('tolerance relative to the approximate rate',
+                  ((approx-exact)/approx <= delta) == ((1-delta)*(a+c) <= delta*b))
+            check('tolerance relative to the stationary flux',
+                  ((approx-exact)/exact <= delta) == (a+c <= delta*b))
+
 print(f'PASS: {len(checks)} mathematical kernel checks ({len(set(checks))} named properties).')
 print('Scope: explicit witnesses and finite constructions; no certification of the full theory or empirical bridges.')

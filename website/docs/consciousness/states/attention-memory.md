@@ -7,25 +7,27 @@ slug: /consciousness/states/attention-memory
 
 # Attention and Memory
 
-[The Unconscious](/docs/consciousness/states/unconscious) separates phase statistics from access to content. This chapter proposes models of attention and memory; the correspondence to cognitive processes is an empirical hypothesis **[H]**.
-
-:::note Typed quantities
-$\Gamma\in\mathcal D(\mathbb C^7)$ is a density matrix in a declared native frame, $P=\mathrm{Tr}(\Gamma^2)$ and $\Phi=P/\sum_i\gamma_{ii}^2-1$. Trace normalization constrains populations and bounds coherences, but does not conserve an attention resource or personal identity. For $\gamma_{ij}\ne0$, $\mathrm{Gap}(i,j)=|\sin\arg\gamma_{ij}|$ is a phase statistic; at zero coherence the phase is undefined. A memory kernel describes dependence of an evolution equation on earlier states. It is not a stored memory or a recall score by definition.
-:::
-
-:::warning Scope
-Matrix inequalities below are **[T]**. Chosen control objectives and kernel families are **[D]**; their identification with attention, recall and phenomenology — including all historical correspondences in §§1 and 3 — are modelling proposals **[H]**/**[I]** that do not follow from the cited psychological findings or from trace normalization, and require an observation model and task validation. Neither $P$, $\Phi$, Gap nor a fixed-point score alone determines physical consciousness, clinical condition or treatment efficacy. See the [mathematical kernel](/docs/reference/mathematical-kernel).
-:::
-
-### Chapter roadmap
-
-Historical models; constrained coherence control; operational tests of attention; kernel families; recoverability and forgetting; interaction with memory.
+After hearing a series of sounds, a listener can pick out the last one. Ask instead which came first, or which to play next, and the same listener may need a different trace. The [study of access](./unconscious) starts with a specified question and a way to answer it. Here we also vary the time allowed, the information left elsewhere and the effects of earlier questions.
 
 ## Memory that changes when questioned {#active-memory}
 
 A person asked about the beginning of a sound and then its end may use the first answer to shape the second. An apparent trace of the sound can therefore be a trace of the interview. Vary the sound and the order of questions independently. Include a delay without a question, a sham cue and separate trials with each question alone. Keep the questioner's transcript out of the participant's view.
 
 In the [two-bit cell](/docs/core/foundations/local-arrows#cell) one contact toggles the first bit, the other toggles the second only if the first is set. Starting at $00$, the two orders leave $11$ and $10$. An unknown initial second bit defeats this inference. The example explains why a comparison needs a known preparation. It supplies a control for [testing active memory](../empirical/overview#order-test) without assuming that a person implements this cell.
+
+## What did the system have to retain? {#recovery}
+
+First choose the question **after** the input has changed. In the [threshold experiment](/docs/core/foundations/acquired-observation#record) the source starts with an unknown load $w$. A command moves a load if its level reaches the load. The first $w$ probes fail, then successes and refusals alternate. Count consecutive pairs of refusals, including an initial refusal just before the first probe. After $t$ probes the count is $r_t=\min(t,w)$. For every command $b<t$, the condition $b\ge r_t$ is equivalent to $b\ge w$. The count retains the answer even when the load has moved. After the first success the count itself can move a fresh copy of the original load.
+
+Now ask how much of a trace **one site** must keep. In a [different experiment](/docs/core/foundations/need-for-development#trade) a main carrier remains at $i+1$ while its partner recovers from level $r$. Each attempt advances the partner by one while possible and checks for equality after the advance. Only then can the pair act together again.
+
+[T] Recovery within $H$ attempts requires and suffices that $r\le i<r+H$. One stored value of $r$ covers at most $H$ initial levels. For $H>0$ storing the start of each block of $H$ levels attains this bound. Thus $M$ possible local values suffice for the first $n$ levels exactly when $n\le MH$. With twelve levels and three attempts, storing one of $0,3,6,9$ suffices. With twelve attempts, resetting the partner to zero every time also works.
+
+This last success depends on the main carrier retaining its level. A delayed correct answer need not locate a trace at the site being tested. In a recall study, vary the delay **before** asking and the time allowed **after** asking separately. Withhold or change the contextual cues available during retrieval. A model of [what is retained](../foundations/phenomenal-distinction#trace) should predict which changes matter.
+
+## Modelling attention and recall
+
+In a specified basis let $\Gamma\in\mathcal D(\mathbb C^7)$, $P=\mathrm{Tr}(\Gamma^2)$ and $\Phi=P/\sum_i\gamma_{ii}^2-1$. For $\gamma_{ij}\ne0$, $\mathrm{Gap}(i,j)=|\sin\arg\gamma_{ij}|$. At zero coherence the phase is undefined. A memory kernel describes how earlier states enter an equation of motion. A recall score measures success on a task. The proposed links between these quantities and the psychological accounts in sections 1 and 3 are hypotheses [I/H]. The matrix bounds use the [mathematical assumptions](/docs/reference/mathematical-kernel) alone.
 
 ## 1. Historical perspective: attention {#история-внимание}
 
@@ -160,7 +162,7 @@ In UHM:
 
 ---
 
-## 4. Types of memory from the non-Markovian kernel {#память}
+## 4. Models of temporal dependence {#память}
 
 A temporal kernel and cognitive memory have different types. The former belongs to an evolution law; the latter requires encoded information and a recall task. The following families are candidate models **[D/H]**, not a theorem deriving four cognitive stores.
 
@@ -217,7 +219,7 @@ A candidate empirical retention fit is $b(\tau)=b_0(1+\tau/\tau_0)^{-\beta}$ **[
 
 Learned parameters of $H_{\mathrm{eff}}$ or of an open-system generator may encode a persistent change of policy **[D/H]**. This does not give a canonical embedding $K\hookrightarrow H_{\mathrm{eff}}$: kernels and Hamiltonians have different types and units. Persistence requires an evolution law for the parameters and a performance test. Parameters may drift or be overwritten; being stored in a generator does not prove a skill is never forgotten.
 
-## 5. Forgetting as kernel decoherence {#забывание}
+## 5. Forgetting and kernel decay {#забывание}
 
 Operational forgetting is a decline of performance on a declared recall task **[D]**. It may be modeled through changing dynamics, stored records or access. Decay of a history kernel is one candidate mechanism **[H]**, not an equivalent definition.
 
@@ -261,7 +263,7 @@ Empirical psychology documents **state-dependent recall**: material learned in o
 Within a seven-axis Fano-structured state space, two elementary structural facts **[T]** constrain how such a context key can be chosen:
 
 1. **Point versus line indexing.** Because each of the seven Fano points lies on three distinct Fano lines, indexing memory solely by a single dominant axis is structurally ambiguous with respect to the seven triad blocks, whereas any two distinct axes uniquely determine a single Fano line. Comparing single-axis indexing, Fano-line indexing, and explicit change-detection resets on controlled interference benchmarks (separating transition-model storage from action-policy storage) is a testable engineering protocol **[Pr]**.
-2. **Real-valued inputs versus oriented-cycle phase.** Each Fano line admits two opposite cyclic orientations (corresponding to the sign of the oriented triple product $e_i e_j = \pm e_k$ in the chosen octonionic convention). However, purely real-valued encodings carry zero relative phase; using triangle holonomy phase as an address bit requires an observation or input channel that encodes complex phase information above the declared carrier-amplitude floor, together with a specified non-equilibrium dynamical readout.
+2. **Orientation and phase.** Let $z=\gamma_{ij}\gamma_{jk}\gamma_{ki}$ along a selected Fano line. Reversing the cycle conjugates $z$. For real nonzero entries the phase can be $0$ or $\pi$. Both survive reversal unchanged, so the phase alone cannot distinguish the two orientations. At $z=0$ it is undefined. To use the sign of $\operatorname{Im}z$ as an address bit, fix an orientation and measure a nonzero imaginary part above the uncertainty floor.
 
 All architectural performance claims (interference reduction, return-switch accuracy, and phase-sensitivity thresholds) require published benchmarks, explicit baselines, and independent empirical testing before any biological analogy is drawn **[H]**/**[Pr]**.
 

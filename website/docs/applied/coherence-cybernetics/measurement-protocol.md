@@ -38,6 +38,23 @@ A Jacobian rank depends on the perturbations and tolerance. An order effect $f(g
 
 [T] At length six there are $4(1+6)=28$ start and error combinations per sensor. For $1000$ the four clean records are $100010$, $000100$, $001000$ and $010001$. Only the middle pair is within distance two. Their one-error neighbourhoods intersect in exactly $000000$ and $001100$. Each ambiguous record occurs twice. A controller that issues a command only when certain can therefore act on 24 of the 28 trials. For $1100$ it can act on all 28. These counts weight each trial once. They imply no probability of failure without a distribution on starts and errors.
 
+## Does a stored record change who keeps running? {#memory-swap}
+
+[P] Use the [two-device test](./introduction#objective) with full erasure of the source's output at each engagement. The separate counter $x$ starts at zero and persists. At readiness level $m$ the source keeps the connection if $x\le m$ and opens it otherwise. A completed cycle from level $i$ takes one contact and $i+1$ recovery steps. It increments $x$ once per connected threshold in the integer interval $[2,i+1]$. The [local recording rule](/docs/core/foundations/continuation-goal#switch) specifies how these increments arise.
+
+[T] Prepare two copies and check their logs before the decision. Both reach level 4 in $2+3+4+5=14$ steps. The sequences below include the initial value.
+
+| Connected thresholds | Counter at readiness levels 0 through 4 | Immediate output at level 4 before exchange | After exchanging counters |
+|---|---|---|---|
+| 2 and 3 | $0,0,1,3,5$ | 5 | 0 |
+| 3 and 4 | $0,0,0,1,3$ | 0 | 5 |
+
+[Pr] Save both preparations before contact. On all copies connect the same sensors from now on. Give each a fresh receiver with threshold 5. Compare untouched copies, copies with the counter read and written back unchanged, and copies with only the counters exchanged. Also set $x=4$ on a control copy. It must retain the connection and give output zero. Record the output immediately and test the ability of each labelled device to [answer a new input](/docs/core/foundations/continuation-goal#signal) on separate copies.
+
+Changing the sensors alone must leave the immediate choice intact. Changing only the counter must reverse both choices. If the unchanged write has an effect, the operation itself needs checking before attributing the effect to the value. If a run with output 5 has no receiver attached, it demonstrates arrest of the source alone.
+
+[Proof of the exchange and its limits](/docs/core/foundations/continuation-goal#proof) · [How many future delays remain possible?](./non-markovian#hidden-counter)
+
 ## Reconstructing a set of states {#алгоритм-pi-bio}
 
 [D] For a calibrated linear observation law let $M_a(\Gamma)=\operatorname{Tr}(H_a\Gamma)$ and let $C\succ0$ be the covariance of the observed vector $y$. With an orthonormal real basis $B_j$ of the traceless Hermitian space write

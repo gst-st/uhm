@@ -47,6 +47,10 @@ Use $N$ cells with the same total time per cell and permit different interior de
 
 With two independent ring coordinates, allow one coordinate to move on each tick. Actual paths split into the two coordinate trips and either trip can be executed while the other coordinate stays still. This yields the sum of the two angular distances and a separated metric on their product. Adding a diagonal step changes travel times even while individual axis tests continue to agree. This sensitivity is relevant when inferring geometry from an instrument's permitted actions. The broader study of stable norms provides precedents for large-scale geometry of periodic metrics. [Product dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ProductLimit.lean) · [Burago, Ivanov and Kleiner](https://doi.org/10.4310/MRL.1997.v4.n6.a2)
 
+## A reference path cannot calibrate every distance {#triangle-test}
+
+Consider three fixed ports. For the pairs $AB,BC,AC$ let the first probe measure $(1,1,2)$ ticks and the second $(2,2,3)$. Reciprocal links with these costs realize the distances by first arrival. Dividing the second clock by two fits the whole path $A,B,C$ edge by edge. The direct measurement gives $3/2$ instead of $2$. Repeating the network at every scale gives two nondegenerate limits and no common clock ratio. The shortcut is invisible if the protocol only measures the tree. This is a test of distance, distinct from [transport around a loop](../networks/cycle-observations#root).
+
 ## Ways to falsify the inference {#controls}
 
 - **Slow drift.** A reciprocal two-station cycle has normalized first arrivals between 1 and 2. Two identical probes agree at every scale and the difference between successive readings tends to zero. Nevertheless the readings return to 1 and 2 at arbitrarily late scales. The all-tail Cauchy test rejects this model. [Pulse-level counterexample](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/DriftControl.lean)

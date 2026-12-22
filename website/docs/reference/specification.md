@@ -41,6 +41,8 @@ The metric opens form a site with inclusions and ordinary union covers. A sheaf 
 
 In a specified basis put $d=\sum_i\Gamma_{ii}^2$, $q=\sum_{i\ne j}|\Gamma_{ij}|^2$, $P=d+q$, $\Phi=q/d$ and $R=1/(7P)$. Since $d\ge1/7$, the condition $\Phi\ge1$ implies $P\ge2/7$. The converse can fail on diagonal states. The conjunction $P>2/7$, $R\ge1/3$, $\Phi\ge1$ and $D_{\rm diff}\ge2$ defines the chosen gate. Its numerical cuts are conventions. The entropy-based $D_{\rm diff}=\exp S(\rho_E)$ requires a specified density-valued readout or tensor factor. A basis axis by itself has no such nontrivial marginal. [Thresholds](./mathematical-kernel#thresholds) · [Empirical tests](./falsifiability).
 
+**Decision with missing weights.** Given $P$ and the seven deficits, first check feasibility using the [sharp bounds](../core/dynamics/viability#panel). If $d\in[d_-,\min(P,d_+)]$, all compatible states pass the integration cut exactly when $2\min(P,d_+)\le P$. All fail exactly when $2d_->P$. Otherwise measure $d$ or retain both outcomes.
+
 ## Octonion and field data {#октонионная-алгебра}
 
 A positive three-form on a real seven-dimensional vector space determines a metric, orientation and stabilizer $G_2$. An oriented Fano basis displays its multiplication components. Assigning matter to a bimodule $H_F$, choosing a physical Dirac operator and specifying the field action are independent steps. A fixed algebra and frame do not determine a particle spectrum. [Gauge representations](../physics/gauge-symmetry/standard-model).

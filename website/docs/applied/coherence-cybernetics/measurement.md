@@ -1,34 +1,14 @@
 ---
 sidebar_position: 28
 title: "Measurement Methodology"
-description: "How to measure coherence, purity, stresses, and consciousness: from theory to practice"
+description: What observations identify about a coherence matrix, how to handle uncertainty and which interpretations need independent tests.
 ---
 
 # Measurement Methodology
 
-> *"Measurement is the assignment of numerals to objects or events according to rules."*
-> — Stanley Smith Stevens
+Two sensors give the same populations on a uniform mixture and a uniform pure superposition. The first state has purity $1/7$, the second has purity one. Repeating an exact population measurement cannot resolve that difference. The first design decision is therefore **which question the instrument must answer**.
 
-:::info Who this chapter is for
-A bridge between the CC formalism and experiment: protocols for measuring purity $P$, the stress tensor $\sigma$, and the consciousness measures $R$, $\Phi$, $C$.
-:::
-
-In the previous chapter we saw that CC surpasses competing theories in computability and falsifiability ([Comparison with Alternatives](./comparison)). But computability is useless without data. The most beautiful theory is useless if it cannot be tested. CC generates precise numerical predictions — but how do we measure them? How do we map the matrix $\Gamma$ onto a real biological, social, or artificial system?
-
-This section is the **bridge between formalism and experiment**. We will show how each CC quantity can be estimated in various contexts: from neuroimaging to organisational audits, from simulations to psychometric tests.
-
-:::info Chapter Roadmap
-In this chapter we:
-1. Establish the **principles of measurement** in CC: what we measure, the hierarchy of observables, calibration (section 1)
-2. Show concrete **protocols for measuring purity** $P$ for different systems (section 2)
-3. Describe the **seven-dimensional audit** — measurement of the stress tensor $\sigma$ (section 3)
-4. Discuss **measurement of consciousness measures** $R$, $\Phi$, $C$ (section 4)
-5. Provide **complete experimental protocols** for neuroscience, AI, and organisations (section 5)
-6. Work through **calibration with numerical examples** (section 6)
-7. Honestly discuss **limitations** (section 7)
-:::
-
----
+[Reconstruction](./reconstruction-identifiability) asks which states remain possible. [Feedback](./sensorimotor#safe-horizon) asks whether one command works across those states. [Prediction](./measurement-protocol#confirmatory) asks whether an estimate made before an intervention survives comparison with its actual outcome.
 
 ## 1. Principles of Measurement in CC {#принципы}
 
@@ -46,10 +26,10 @@ Not all CC quantities require the same observational data:
 
 | Level | Quantities | Data requirements | Limitations |
 |-------|------------|-------------------|-------------|
-| **L1: Global** | $P = \mathrm{Tr}(\Gamma^2)$, $\|\sigma\|_\infty$ | Full matrix $\widehat{\Gamma}$ for $P$; 7 panel scores for $\|\sigma\|_\infty$ | Scalar $P$ alone does not determine $\Phi$, $R$, or $D_{\mathrm{diff}}$ |
-| **L2: Diagonal** | $\gamma_{kk}$, diagonal scores $\sigma_k$ | 7 normalized axis populations ($\sum_k \gamma_{kk} = 1$) | Supplies at most **6 of 48** real parameters; carries zero coherence/phase information |
-| **L3: Off-diagonal** | $\lvert\gamma_{ij}\rvert$, phases $\theta_{ij}$ | Complex cross-channel second moments ([§6.4](#оценка-gamma)) | Requires phase-preserving estimation and PSD enforcement |
-| **L4: Derived** | $R$, $\Phi$, $C$, $\mathrm{Coh}_E$, $D_{\mathrm{diff}}$ | Same reconstructed $\widehat{\Gamma}$ plus declared $D_{\mathrm{diff}}$ readout | Must check all four margins over the reconstruction uncertainty set |
+| Global scores | $P=\mathrm{Tr}(\Gamma^2)$, $\|\sigma\|_\infty$ | Populations and all coherence magnitudes suffice for $P$. Use the declared panel for $\|\sigma\|_\infty$. | $P$ fixes $R=1/(7P)$ but generally leaves $\Phi$ and $D_{\mathrm{diff}}$ open. |
+| Diagonal | $\gamma_{kk}$, population deficits | Seven normalized populations | At most six independent coordinates. Positivity bounds the missing entries. |
+| Off-diagonal | $\lvert\gamma_{ij}\rvert$, phase $\theta_{ij}$ | Complex cross-channel moments in a fixed frame | At zero magnitude the phase is undefined. |
+| Derived | $R$, $\Phi$, $C$, $\mathrm{Coh}_E$, $D_{\mathrm{diff}}$ | Jointly compatible inputs and a specified differentiation readout | Bound all four margins over the same reconstruction set. |
 
 :::tip Practical rule
 Fix the observation model $\pi$ and target ($M/\mathrm{Tr}\,M$ vs. $C/\mathrm{Tr}\,C$) **before** inspecting evaluation outcomes, verify PSD and positive trace, and evaluate all functionals ($P$, $R$, $\Phi$, $D_{\mathrm{diff}}$) from the **same** reconstructed matrix $\widehat{\Gamma}$ with uncertainty bounds ([§6.4](#оценка-gamma)).
@@ -217,8 +197,8 @@ Suppose seven psychometric instruments are normalized to $[0, 1]$ (illustrative 
 
 Profile: $\sigma = [0.53,\; 0.20,\; 0.70,\; 0.30,\; 0.65,\; 0.52,\; 0.56]$, with $\|\sigma\|_\infty = 0.70$ (highest exploratory load on $D$ and $E$; clinical interpretation and intervention require standard clinical evaluation, not matrix scores alone).
 
-:::warning Mathematical Correction: Trace Never Lives in Off-Diagonals!
-Attempting naive "inverse conversion" via $\tilde{\gamma}_{kk} = (1 - \sigma_k)/7$ gives:
+:::warning A consistency check
+Consider the proposed inverse $\tilde{\gamma}_{kk}=(1-\sigma_k)/7$.
 
 $$
 \tilde{\gamma} = \left(\frac{0.47}{7},\; \frac{0.80}{7},\; \frac{0.30}{7},\; \frac{0.70}{7},\; \frac{0.35}{7},\; \frac{0.48}{7},\; \frac{0.44}{7}\right) = (0.067,\; 0.114,\; 0.043,\; 0.100,\; 0.050,\; 0.069,\; 0.063),
@@ -226,9 +206,9 @@ $$
 
 whose sum is $\sum_{k=1}^7 \tilde{\gamma}_{kk} = 0.506 \neq 1$.
 
-**Why this fails (correcting an earlier error):** For **every** density matrix $\Gamma$, the trace equals the sum of its **diagonal entries alone** ($\mathrm{Tr}\,\Gamma = \sum_{k=1}^7 \gamma_{kk} = 1$). Off-diagonal elements contribute **zero** to the trace — the missing $0.494$ is **never** "distributed across off-diagonal elements"! Rather, $\sum_k \tilde{\gamma}_{kk} < 1$ is mathematically inevitable whenever all seven inputs are positive ($\sigma_k > 0$), because the clamping map $\sigma_k = \max(0, 1 - 7\gamma_{kk})$ discards all negative deficits ($s_k < 0$, where $\gamma_{kk} > 1/7$) and is therefore **non-invertible**: for a genuine density matrix, $\sum_{k=1}^7 (1 - 7\gamma_{kk}) = 0$, so at least one axis must satisfy $\gamma_{kk} \ge 1/7$ ($\sigma_k = 0$).
+[T] The trace is the sum of the diagonal entries alone. In any normalized population vector at least one entry reaches $1/7$. At least one clamped deficit $\max(0,1-7\gamma_{kk})$ must therefore be zero. Seven strictly positive scores contradict this measurement model. If two scores are zero, any surplus above $1/7$ can be redistributed between those two coordinates without changing the scores.
 
-To construct valid diagonal populations $\gamma_{kk} \ge 0$ with $\sum_k \gamma_{kk} = 1$ from nonnegative availability scores $a_k = 1 - \sigma_k > 0$, one must explicitly **normalize on the probability simplex**:
+[D] To treat these responses as independent ratings instead, one possible encoder normalizes their positive availability scores $a_k=1-\sigma_k$.
 
 $$
 \gamma_{kk} = \frac{1 - \sigma_k}{\sum_{j=1}^7 (1 - \sigma_j)} \approx (0.133,\; 0.226,\; 0.085,\; 0.198,\; 0.099,\; 0.136,\; 0.124), \qquad \sum_{k=1}^7 \gamma_{kk} = 1.000.
@@ -466,9 +446,6 @@ shows why the pair statistic need not equal the purity of the constructed matrix
 [**gamma_tomography.py**](pathname:///code/gamma_tomography.py) separates the normalized second moment, explicitly requested sample covariance, matrix purity and pair ratio. Default analysis is descriptive. A finite-sample region is available only under an explicitly declared fixed-i.i.d. population-bound contract; same-sample centering rejects that option. Model functionals are evaluated from the same constructed matrix. The old energy-based confidence shortcut and automatic L2 verdict have been removed.
 
 Running the module checks the translation/centering example above. The repository regression check, scripts/verify_measurement_tomography.py, also covers exact finite counterexamples, complex phase orientation, degeneracy and confidence-contract rejection. These tests are not a population coverage study, a clinical validation, or a Lean/Verum proof of the probability theorem.
-
-**Revision note (6 November 2026).** This replaces the previous unconditional confidence/debiasing claims and simulated “theorem guarantees.” Their historical numerical examples remain in Git history; they are not evidence of general validity.
-
 
 ---
 

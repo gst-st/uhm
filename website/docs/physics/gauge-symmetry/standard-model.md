@@ -23,6 +23,8 @@ $$
 (SU(3)\times SU(2)\times U(1))/\mathbb Z_6.
 $$
 
+The kernel follows directly. Triviality on the singlet doublet gives $h=z^3 I_2$ and hence $z^6=1$. Triviality on the triplet doublet then gives $g=z^{-4}I_3$. Choosing $z=e^{i\pi/3}$ generates all six possibilities. This computes the image on the two supplied doublets. Adding a representation on which the generator acts nontrivially would change the common kernel.
+
 The choice of triplet, the common axis and the weak action on two sites are inputs. Extending the same construction edge by edge encounters an obstruction. On a shared register, rotations $X_{ij}=E_{ij}-E_{ji}$ satisfy $[X_{12},X_{23}]=X_{13}$. Independent local gauge actions need additional structure. In a [three-site example](../../networks/three-node-transport), matter sits at vertices and each oriented link has a separate transport variable. Gauge covariance tests the consistency of those choices.
 
 ## The spinor construction {#sm-из-клиффорда}

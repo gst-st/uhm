@@ -98,6 +98,8 @@ $$
 
 Equality in the last implication requires both uniform diagonal and $\Phi=1$. The converse is false: a diagonal pure state has $P=1$ and $\Phi=0$. For $N=7$, $P>2/7$ and the chosen access threshold $R\ge1/3$ give $(2/7,3/7]$; the integration and differentiation conditions remain additional conjuncts. Neither the interval nor $\Phi R\ge1/3$ alone establishes consciousness. See the [typed kernel](/docs/reference/mathematical-kernel#thresholds).
 
+Even exact $P$ and all seven deficits can leave $\Phi\ge1$ undecided. At $P=1/3$ two admissible diagonals give $d=1/6$ and $d=9/49$. The first meets the cut at equality, the second misses it. [Construction and proof of attainability](../../core/dynamics/viability#panel-purity)
+
 ## Dynamical viability
 
 A static majority predicate differs from forward invariance or survival under disturbances. For a chosen dynamics and region $V$, viability requires an admissible trajectory staying in $V$; robust viability also quantifies over an explicitly stated disturbance class. A stationary state with $P>2/7$ is sufficient for an unperturbed constant trajectory, but stability and persistence under perturbations need separate estimates.

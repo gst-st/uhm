@@ -14,7 +14,7 @@ The stabilizer of a marked octonion unit supplies an abstract $SU(3)$. A spaceti
 
 ## A scale for the tension {#диагностика-расхождения-σ}
 
-In a trial model $\sqrt\sigma=C|\gamma|^2\mu_\mathrm{phys}$, the scale $\mu_\mathrm{phys}$ carries energy units. At fixed $C,\mu_\mathrm{phys}$, changing $|\gamma|$ from $0.047$ to $0.13$ multiplies the result by about $7.65$. Using a measured tension to choose either parameter makes it a calibration. A distinct test is to fix both parameters independently and predict a long-distance static potential.
+In the trial relation $\sqrt\sigma=C|\gamma|^2\mu_\mathrm{phys}$, $\mu_\mathrm{phys}$ carries energy units. At fixed $C,\mu_\mathrm{phys}$, changing $|\gamma|$ from $0.047$ to $0.13$ multiplies $\sqrt\sigma$ by about $7.65$ and **the tension itself by $58.53$**. To test the relation, calibrate $C,\mu_\mathrm{phys}$ and the coherence measurement independently. Compare $[V(L_2)-V(L_1)]/(L_2-L_1)$ with the predicted tension where the potential is linear within the stated accuracy. A common additive source energy cancels.
 
 ## Chiral matter and strong CP {#тета-не-из-потенциала}
 

@@ -10,25 +10,31 @@ description: A mathematical research programme on state dynamics, physical measu
 <a id="etymology-of-the-name"></a>
 <a id="research-program"></a>
 
-Can an action change what a system will be able to do next? Imagine a wheel with four positions and a lamp. The wheel advances by one position per tick. Can you stop it at zero just by watching the lamp? If it lights up twice in a row on each turn, **two readings suffice**. If it lights up only at zero, you may need three. Allow one wrong reading and the limits become six and seven. The mechanism has stayed the same. What matters is which possibilities remain open after the observation.
+**What do you need to know in order to act?** A wheel has four positions. Its starting position is hidden. All you can see is a lamp. Between readings the wheel advances one step. After the last reading you choose how many more steps to turn it to zero.
 
-UHM studies this relation between action, observation and the ability to act again. [Work through the wheel experiment](/docs/core/foundations/common-history#return) or start from [how to compare preparations](/docs/core/foundations/operational-processes).
+If the lamp lights at two adjacent positions, two readings suffice. The pairs $11,10,00,01$ distinguish all four starts. If the lamp lights only at zero, two dark readings can come from different starts. You need a third reading. Change the goal to reaching any even position and a lamp that lights at alternate positions will do the job in one reading. With that lamp, even a thousand turns cannot guarantee an exact return to zero.
 
-A harder case starts with a single command. [How can the source make its next instrument](/docs/core/foundations/acquired-observation) and use the answer to change its immediate objective?
+UHM starts from this relation between **action, observation and purpose**. A source here is a system whose actions and subsequent possibilities we study. We gave the wheel experiment its instrument and its goal. What happens when the source can change both?
 
-If that action spends the conditions that made it possible, [what must the source restore to act again](/docs/core/foundations/need-for-development#pair)?
+[Check the calculation with sensor errors](/docs/core/foundations/common-history#return) · [Compare two preparations](/docs/core/foundations/operational-processes)
 
-Can the partners [organize themselves and distinguish how much recovery remains](/docs/core/foundations/origin-of-need#meeting)? A separate test compares that physical distinction with a felt need.
+## When a source changes its own goal {#choices}
 
-What gives a signal [a positive or negative value](/docs/core/foundations/internal-value#outside)? A switch that keeps two partners working together can limit what one of them can do outside the pair.
+Two pairs of devices are equally ready to act. Each has enough resources to keep itself going or to start a different pair. One continues, the other hands over. **Exchange only their records of the conditions that brought them here and the decisions trade places.** Wait for recovery and check only whether a pair is running, and the difference disappears from view.
 
-What if the two partners cannot both reach the next target? [Change a trace of the losing option](/docs/core/foundations/priority-revision#test). The same first action can lead to repetition, a tie or reversal.
+Each step in this argument has a separate test.
 
-Can two sources agree on **every** comparison today and disagree tomorrow? In a [matched experiment](/docs/core/foundations/evaluation-criteria#memory), a single bit of how they got here determines the difference.
+| What changes | What to compare |
+|---|---|
+| [Means of observation](/docs/core/foundations/acquired-observation) | Can the source issue a command that gives it a reading on which its next choice depends? |
+| [Conditions for repetition](/docs/core/foundations/need-for-development#pair) | What does acting consume and can the [partners restore their connection](/docs/core/foundations/origin-of-need#meeting) in time? |
+| [System boundary](/docs/core/foundations/internal-value#outside) | What does the same switch enable for the pair and preclude for one member? |
+| [Memory of a forgone option](/docs/core/foundations/priority-revision#test) | Does the choice recur if the losing option leaves a different trace? |
+| [History of comparisons](/docs/core/foundations/evaluation-criteria#memory) | Will two systems that agree on every comparison today make the same choices tomorrow? |
+| [Rule for revision](/docs/core/foundations/principle-revision#experiment) | Which tests change the very basis of a choice? |
+| [Record before a fork](/docs/core/foundations/continuation-goal#experiment) | Who acts immediately after the decision? Can we still tell the outcomes apart later? |
 
-[Which tests should bind a decision?](/docs/core/foundations/principle-revision#experiment) Two equally accurate rules disagree after the same encounter. The difference disappears once both sources review their judgments.
-
-[Why keep going?](/docs/core/foundations/continuation-goal#experiment) Two devices are in the same condition. One keeps working, the other spends its last pulse starting a receiver. Exchange their records and the decisions trade places.
+These models make testable claims about changes in behaviour. A claim about a felt desire to continue needs independent evidence.
 
 ## One question across four domains {#directions}
 
@@ -49,7 +55,7 @@ The example uses four positions and a binary observation. It needs no choice of 
 <a id="takes-as-primitive-categorical-gap"></a>
 <a id="terminal-object-t"></a>
 
-Adopting quantum kinematics **(QG)** — $\mathcal H = \mathbb C^7$, density-matrix state space $\mathcal D(\mathbb C^7)$, the Born rule, and linear CPTP channels — is an **explicit modelling postulate** [P]/[D], not a theorem deduced from operational wiring alone. For a chosen finite dimension $N$, the state space is
+In the [premise ledger](/docs/reference/premises), **QG** specifies quantum states and linear CPTP channels. The Born rule gives observation probabilities in this model. The independent choice **A3** singles out seven directions and a labelled basis. For any finite dimension $N$ the state space is
 
 $$
 X_N=\mathcal D(\mathbb C^N)=\{\Gamma=\Gamma^\dagger\geq0:\operatorname{Tr}\Gamma=1\}.
@@ -100,6 +106,8 @@ $$
 One has $d\geq1/7$, $0\leq\Phi\leq6$, and $\Phi\leq7P-1$ [T]. A pure coordinate state has $P=1$ and $\Phi=0$, so purity alone does not imply integration. Unlike $P$, $\Phi$ depends on the declared frame.
 
 The orbit quotient by a specified $G_2$ action has **generic** dimension $48-14=34$ [T on the principal stratum]. It is not a universal count of physical parameters: stabilizers change on exceptional strata, and the dynamics may distinguish frames. A unique encoder of physical systems is not inferred from this dimension count or from uniqueness of a forward flow; [reversible-identification assumptions](/docs/proofs/categorical/uniqueness-theorem#теорема-единственности) and an empirical measurement bridge are required.
+
+**What does a measurement lose?** At the same purity $P=1/3$ and the same seven stress readings, integration $\Phi$ can be $1$ or $22/27$. Measuring the sum of squared diagonal weights settles the threshold decision. [Sharp bounds and two states](/docs/core/dynamics/viability#panel)
 
 ## Self-models, dynamics and viability
 

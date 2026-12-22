@@ -22,6 +22,20 @@ $$
 
 Start at a uniformly random phase of the cycle. One instrument reads the four sites, another only the first. The full configuration determines the next one. On the second instrument, a reading of 1 preceded by 0 leads to 1, while a 1 preceded by 1 leads to 0. Both histories occur at the same time across trials. The last two readings suffice to identify the phase. Measuring only the current bit loses predictive power.
 
+### When even a complete history loses the answer {#hidden-counter}
+
+In the [counter experiment](./measurement-protocol#memory-swap) the observer sees both levels of the source and its switch at every step. The counter $x$ and the sensors used to prepare it are hidden. At readiness level $m\ge4$ every observed step so far can agree while the counters differ. Could a longer window recover the missing information?
+
+[T] From this point keep full erasure and connect only thresholds 2 and 3. Each completed cycle adds two to $x$ and one to $m$. The first refusal occurs when $x>m$. Hence the number of **complete cycles** still possible is
+
+$$
+D_m(x)=\max(0,m+1-x).
+$$
+
+At level 4, counters 3 and 4 both permit the next cycle. After that cycle the states have $m=5$ with counters 5 and 6. Only the first permits another cycle. The bit saying “continue now” loses this difference. At the same initial level, counters 0 through 5 yield delays 5 through 0. An exact forecast at this point needs six distinguishable values, or three bits in a fixed-length binary register.
+
+The [preparation and lower bound](/docs/core/foundations/continuation-goal#forecast) give exactly $m+2$ delays compatible with the same observed history. Larger counters all refuse immediately. Storing the delay itself suffices for this fixed future test, provided it can be initialized. **Capacity and access are distinct constraints.** Even unlimited storage of the two levels and switch cannot initialize that forecast. Recording the sensor events during preparation would change the observation model.
+
 ## 1. A memory kernel {#ядро-памяти}
 
 ### What the integral represents {#формализация-ядра}

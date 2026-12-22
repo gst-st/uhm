@@ -15,7 +15,7 @@
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
     "test:mermaid": "node tests/mermaid-check.mjs",
-    "test:math": "python3 scripts/check_mathematical_kernel.py && python3 scripts/check_hierarchy_kernel.py && python3 scripts/check_core_numbers.py",
+    "test:math": "python3 scripts/check_mathematical_kernel.py && python3 scripts/check_hierarchy_kernel.py && python3 scripts/check_core_numbers.py && python3 scripts/check_sign_ceiling.py",
     "test:status": "python3 scripts/check_status_consistency.py",
     "test:canon": "python3 scripts/check_canon_content.py",
     "test:render": "python3 scripts/render_lint.py",

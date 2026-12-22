@@ -193,46 +193,25 @@ On the incidence flag graph of `PG(2,q)`, a path `p₀ ∈ L₁ ∋ p₁ ∈ L�
 
 ## 2.7 The network's coherence matrix and its live measures {#coherence-matrix}
 
-:::tip Orientation
-Everything so far used the *combinatorics* of the plane (points, lines, quorums). UHM offers one more object that existing overlays have no analogue of: the plane's **coherence matrix** Γ — a small dense operator whose scalar invariants are live health readings of the cell. This subsection defines it and its three measures; Part VI (DIAKRISIS) turns them into a self-diagnosis system. This is the concrete answer to "what does the coherence-matrix paradigm buy a network".
-:::
+[D] Record one real activity signal per node on the same time grid. Fix the observation window and missing-data rule. If a column is constant, report its correlation as undefined. For $N=q^2+q+1$ nonconstant columns on a common set of samples, centre each column and normalize it to unit Euclidean length. Form the matrix $Z$ of these columns.
 
-A cell of `N = q²+q+1` nodes is not only a set of quorums; at runtime it has **behaviour**. Let `a_i(t)` be node `i`'s activity signal over a monitoring window (bytes relayed, liveness, load — any per-node observable). The `N × N` sample **correlation matrix** `C` of these signals is symmetric positive-semidefinite with unit diagonal; its trace-normalised form
+$$
+C=Z^\top Z,\qquad \Gamma_{\rm net}=C/N.
+$$
 
-```
-Γ_net = C / N          (Hermitian, PSD, Tr Γ_net = 1)
-```
+[T] The Gram matrix $C$ is positive semidefinite with unit diagonal. Thus $\Gamma_{\rm net}$ has trace one and diagonal $1/N$. Pairwise deletion on different time windows can break the Gram construction. For $q=2$ the result is a seven-dimensional state in the [matrix model](/docs/applied/coherence-cybernetics/definitions). The assignment of functional roles to nodes is an additional hypothesis.
 
-is a bona fide **coherence matrix** in `D(ℂ^N)` — exactly the object the UHM corpus studies. For the base cell `q=2` this is literally a `7 × 7` Γ over the seven sectors `A,S,D,L,E,O,U` ([coherence matrix](/docs/core/structure/dimension-u#мера-интеграции-φ)). A FANOS cell therefore *is* a Holon in the corpus sense, and inherits its three scalar invariants:
+Let $r_{\rm rms}^2$ be the mean squared correlation over distinct pairs. Squaring and summing entries gives
 
-| Measure | Formula on `Γ_net` | Reads out | Threshold |
-|---|---|---|---|
-| **Integration** `Φ` | `Σ_{i≠j}\|γ_ij\|² / Σ_i γ_ii²` ([Φ [T]](/docs/core/structure/dimension-u#мера-интеграции-φ)) | how much the cell is "more than its parts" (cross-node binding) | `Φ_th = 1` (T-129 [T]) |
-| **Structuredness** `P` | `Tr(Γ_net²)` (purity) | how far the cell is from a formless uniform mesh | `P_crit = 2/7` [T] |
-| **Reflection** `R` | `1/(7P)` (canonical: proximity to `I/7`) | upper bound on purity / over-coupling (`R ≥ 1/3 ⟺ P ≤ 3/7`); **not** a CPU cycle quota (§6.8) | `R_th = 1/3` [D]/[T] |
+$$
+\Phi_{\rm net}=(N-1)r_{\rm rms}^2,\qquad P_{\rm net}=(1+\Phi_{\rm net})/N.
+$$
 
-**The systemic-correlation threshold `r* = 1/√6 ≈ 0.408` [T]** (numbers are for the base 7-cell `q=2`; at general `N` the thresholds scale as `r* = 1/√(N−1)`, `P_crit = 2/N`)**.** On the equicorrelated stratum — all off-diagonal correlations equal to a mean `r` — the measures collapse to closed form (verified  V15):
+For seven nodes with common off-diagonal correlation $r$, positivity requires $-1/6\le r\le1$ by the eigenvalues $1+6r$ and $1-r$ of $C$. Hence $\Phi_{\rm net}=6r^2$ and $\Phi_{\rm net}=1$ exactly at $r=1/\sqrt6$ (V15). With unequal correlations use the root mean square. The arithmetic mean loses their variation. Weighting nodes unequally changes the diagonal and requires [a different calculation](/docs/core/structure/dimension-u#ворота-суть-одно-неравенство).
 
-```
-Φ_net = 6r²,     P_net = (1 + 6r²)/7,     Φ = 7P − 1.
-```
+**A test for misleading telemetry.** Give all seven nodes the same varying input and have each report that input without ever sending anything to another node. Then $C$ is all ones, $P=1$ and $\Phi=6$. Now leave those reports unchanged and enable successful delivery. The matrix is identical. Even perfect knowledge of its entries leaves the delivery question open.
 
-Hence `Φ = 1 ⟺ P = 2/7 ⟺ r = 1/√6`: the integration and structure thresholds coincide at a **single critical mean correlation**. This is a phase line for the whole cell:
-
-:::note The second condition, and the law behind the closed form
-The collapse above needs *two* assumptions, and the stratum's name carries only one of them. Equal correlations give `Φ = r²·(1−p)/p` where `p = Σᵢ dᵢ²` is the purity of the diagonal — the general law of [T-312](/docs/core/structure/dimension-u#ворота-суть-одно-неравенство) — and the factor `6` appears only when the diagonal is **flat**, `p = 1/7`. A cell whose node weights are uneven crosses its phase line at `r* = √(p/(1−p))`, which is *above* `0.408` and rises as the weights concentrate: a lopsided cell needs more correlation to go systemic, not less. The `N`-scaling quoted above is the same statement at a flat diagonal of dimension `N`, since `√((1/N)/(1−1/N)) = 1/√(N−1)`.
-
-The monitor is unaffected in practice — a deployment that keeps node weights balanced *is* on the flat stratum — but a monitor reading `0.408` off an unbalanced cell fires early, and by a knowable amount.
-:::
-
-- **`r < 1/√6` (Φ < 1): diversified / resilient.** Node behaviours are weakly coupled; the cell is *pre-integrative*. A local failure stays local — diversification "works", no single trigger cascades.
-- **`r > 1/√6` (Φ > 1): systemic.** The cell "moves as one subject": behaviours are strongly coupled, so a single perturbation propagates cell-wide. This is precisely the **cascade-failure regime**, and it is detectable *before* any node has failed — from the correlation structure alone.
-
-This is Discovery 9 of the UHM engineering catalogue (systemic risk of an equicorrelated 7-portfolio) redeployed as a **reliability early-warning**: a monitor that watches mean behavioural correlation crossing `0.408` sees an incipient cascade a full regime ahead of any liveness alarm. No DHT or onion overlay exposes such a quantity, because none carries a coherence matrix.
-
-:::note Why this is not available to Kademlia/Tor
-Their state is a routing table — a *graph*, whose only spectral invariant is connectivity. A coherence matrix is a *density operator*: it has purity, integration, a self-model, and a critical correlation. The third-order principle (§2.5, §2.8) is what makes these invariants meaningful — they read the triple-structure the graph cannot see.
-:::
+[Pr] To test an alarm, define the outcome as failed deliveries within a fixed future interval. Compare its predictions on new windows with a baseline using load and recent delivery failures. Keep [independent arrival records](/docs/applied/coherence-cybernetics/engineering-insights#воркед-mixnet) and count false alarms and missed failures.
 
 ## 2.8 The third-order principle, sharpened: first-order blindness [T] {#third-order-blindness}
 
@@ -572,18 +551,15 @@ A whole line or sub-cell can drop. Here the projective structure gives a hard gu
 
 **Partition-resistance [T]** (verified V14). *Removing any single line from a cell leaves it connected; to isolate a node one must remove all q+1 lines through it; to split the cell one must cut a full line-cover.* Proof sketch: any two lines meet (dual Steiner), so the survivors still join every pair; a node's only incidences are its q+1 lines, so nothing short of all of them isolates it. This is the anti-eclipse property (§L3) stated as a reliability theorem — **no single-segment failure can partition a cell.**
 
-When degradation is graded rather than binary, two continuous readings localize and rank it:
+[T] For an undirected graph with nonnegative weights the second eigenvalue of the unnormalized Laplacian is positive exactly when the positive-weight edges connect the graph. For a complete unweighted seven-node cell it is 7. Removing the three edges of a single line leaves it at 4 (V14). A Fiedler vector can suggest a cut. Its sign pattern may depend on the chosen eigenvector in a repeated eigenspace.
 
-- **Algebraic connectivity (Fiedler value `λ₂`)** of the health-weighted line graph. `λ₂ > 0 ⟺ connected`; the Fiedler vector's sign pattern names the two sides of an incipient split. For a full cell `λ₂ = 7`; with one line down, `λ₂ = 4` (verified V14) — still comfortably intact.
-- **Integration `Φ_net`** (§2.7): `Φ < 1` is the "the cell is no longer one integrated whole" alarm, and the **mean-correlation early-warning** `r → 1/√6 ≈ 0.408` flags a cascade regime *before* any node fails (V15). A monitor watching `r` cross `0.408` sees systemic fragility a full phase ahead of any liveness signal — a quantity no DHT/onion overlay exposes, because none carries a coherence matrix.
+[H] The [activity statistic](#coherence-matrix) $\Phi_{\rm net}$ tests a different property. Predicting a future partition from it requires independent evidence.
 
 Segment *loss* (as opposed to split) is then repaired by the projective LRC (§L4, §6.8): the lost nodes are reconstructed from any surviving line through them.
 
-## 6.6 Integration is the leading failure indicator [T] {#diakrisis-leading}
+## 6.6 Ordering two numerical alarms [T] {#diakrisis-leading}
 
-Which alarm fires first — the integration alarm `Φ < 1` or the structure alarm `P < 2/7`? There is a clean answer, and it is unconditional (verified V17):
-
-**Alarm containment [T].** For a positive semidefinite matrix of trace one, `P < 2/7` implies `Φ < 1`. For a uniform diagonal the two conditions are equivalent.
+[T] For a seven-dimensional positive semidefinite matrix of trace one, $P<2/7$ implies $\Phi<1$ (V17). For a uniform diagonal the two conditions are equivalent. Both alarm comparisons here are strict. The [structural gate](/docs/core/dynamics/viability) also excludes equality at $P=2/7$.
 
 **Proof.** Write `x = Σ γ_ii²` (diagonal weight) and `y = Σ_{i≠j}|γ_ij|²` (coherence energy), so `P = x + y` and `Φ = y/x`. By Cauchy–Schwarz with `Σ γ_ii = 1`, `x ≥ 1/7`. If `P < 2/7` then `y < 2/7 − x ≤ x` (the last step is `2/7 − x ≤ x ⟺ x ≥ 1/7`), hence `y < x`, i.e. `Φ < 1`. ∎
 
@@ -601,9 +577,9 @@ Diagnosis without repair is a smoke alarm without a sprinkler. DIAKRISIS heals t
 
 ## 6.8 The reflection bound and monitoring overhead {#diakrisis-budget}
 
-With canonical reflection `R = 1/(7P)` defined on the normalized behavioural correlation matrix `Γ_net = C/7` (§2.7), the algebraic condition `R ≥ R_th = 1/3` holds **if and only if** `P ≤ 3/7` `[T]` (on the flat-diagonal equicorrelated stratum, mean correlation `r ≤ 1/√3 ≈ 0.577`, verified V18). Operationally, this inequality is a **dimensionless upper bound on cross-node correlation / purity**: it warns when the cell collapses into rank-1 lockstep (`r > 0.577`), where nodes lose independent variation and local anomalies become indistinguishable from global drift.
+[T] For $\Gamma_{\rm net}=C/7$, $R=1/(7P)\ge1/3$ exactly when $P\le3/7$. On the equicorrelated family this means $r\le1/\sqrt3$ (V18). For example $r=0.6$ violates the chosen bound and still gives seven positive eigenvalues. Rank one occurs only at $r=1$ in this family.
 
-**Scope note (no CPU-quota numerology):** `R_th = 1/3` is a bound on the purity of `Γ_net`, **not** a law requiring a cell to spend 1/3 of its CPU cycles or bandwidth on health gossip. Actual DIAKRISIS monitoring overhead (gossip cadence, cross-attestation frequency, averaging window length) is an engineering parameter sized to link churn and the empirical spectral gap `Δ` (§6.7), typically a few percent of node compute and bandwidth rather than a fixed one-third fraction.
+[Pr] To estimate monitoring cost, record time spent sampling and processing the signals, bytes transferred and delays caused by monitoring. A dimensionless cut on $R$ supplies no compute or bandwidth budget.
 
 ## 6.9 The DIAKRISIS protocol (reference) {#diakrisis-protocol}
 
@@ -628,7 +604,7 @@ sequenceDiagram
 
 ## 6.10 What the coherence matrix gives — synthesis, and honest limits {#diakrisis-synthesis}
 
-Pulling the thread of the whole part: **working in the Γ-paradigm gives a network a faculty no graph overlay has — a self-model with theorem-fixed health thresholds and a third-order diagnostic that provably sees what pairwise monitoring cannot.**
+The activity monitor, the incidence tests and the delivery checks use different evidence. The table identifies the assumptions under which each result holds.
 
 | Capability | What the coherence matrix / third-order gives | Status |
 |---|---|---|
@@ -637,10 +613,10 @@ Pulling the thread of the whole part: **working in the Γ-paradigm gives a netwo
 | Locate one changed bit | three checks on calibrated node bits (T-225) | [T] code · [C] measurement |
 | Rerouting | verify both legs and the failure domain (§6.7) | [C] |
 | Partition immunity | no single line-kill disconnects; need q+1 (V14) | [T] |
-| Integration health + early warning | `Φ_net`, and mean-corr `r*=1/√6` cascade line (V15) | [T] arith · [C] dictionary |
-| Earliest alarm | `{P<2/7} ⊂ {Φ<1}` leading-indicator theorem (V17) | [T] |
+| Integration | $r=1/\sqrt6$ at $\Phi=1$ for seven equicorrelated nodes (V15) | [T] arithmetic, [H] predictive use |
+| Alarm order | $P<2/7$ implies $\Phi<1$ in dimension seven (V17) | [T] |
 | Channel attenuation | factor 1/9 in the specified projection model (V16) | [C] |
-| Over-coupling / reflection bound | `R_th = 1/3 ⟺ P ≤ 3/7` purity guard (not a CPU quota; §6.8, V18) | [T] arith |
+| Reflection | $R\ge1/3\iff P\le3/7$ (§6.8, V18) | [T] |
 
 **Scope.** Constant pair rates fit every Fano labelling. Passing the polar tests once cannot establish the labelling or identify a failure cause. Reliability claims need independent delivery measurements.
 
@@ -1215,8 +1191,8 @@ FANOS is an engineering deployment of the finite projective and diagnostic appar
 | Syndrome (T-225) | single-bit localization | `syndrome-calculus` |
 | Polar rate law (T-226) | consistency of a specified dephasing model | `fano-fingerprint` |
 | First-order blindness (`Σ line-adj = J−I`) | why a heartbeat mesh is Fano-blind | `fano-fingerprint` §1; §2.8 |
-| Leading-indicator `{P<2/7} ⊂ {Φ<1}` | `Φ_net` is the earliest health alarm | §6.6 (V17) |
-| `r* = 1/√6` systemic correlation | cascade early-warning | Discovery 9; §2.7 (V15) |
+| $P<2/7\Rightarrow\Phi<1$ | Simultaneous alarms for uniform diagonal | §6.6 (V17) |
+| $r=1/\sqrt6$ | Equicorrelation at $\Phi=1$ | §2.7 (V15) |
 | Coherence matrix `Γ_net`, measures Φ/P/R | the network's self-model | `dimension-u`; §2.7 |
 | `R_th = 1/3 ⟺ P ≤ 3/7` reflection bound | purity / over-coupling guard (not a CPU quota) | `self-observation`; §6.8 |
 
@@ -1313,12 +1289,12 @@ No performance result for SYNARC follows from the cell geometry alone.
 | **Mediator** | third point of a pair’s line, a candidate relay under §6.7 |
 | **Polar identity** | one of 14 rate equalities under T-226 |
 | **Partition-resistance** | no single-line failure disconnects a cell; isolating a node needs all its q+1 lines |
-| **Integration monitor `Φ_net`** | `Φ<1` = the cell is fragmenting; the earliest failure alarm |
+| **Integration monitor** | $\Phi_{\rm net}$ measures squared correlations on the chosen signals (§2.7). |
 | **CALYPSO** | anonymous hidden services; Greek Καλυψώ "the concealer" (Part XII) |
 | **Computed rendezvous** | the meeting line `L_rdv = MapToLine(VRF(service_pubkey, epoch))` — no HSDir, rotates per epoch |
 | **Threshold-hosted service** | a service hosted across a line's `q+1` members; `< t` seized hosts learn nothing |
 | **`.fanos` address** | `<base32(BLAKE3(service_pubkey))>.fanos`, self-certifying and post-quantum |
-| **Collective-subject window** | `r ∈ (1/√6, 1/√3]` — a 7-agent cell is a candidate unified subject (V19) |
+| **Three-score window** | $r\in(1/\sqrt6,1/\sqrt3]$ in the equicorrelated seven-node family (V19, §18.2) |
 | **Conformance KAT** | known-answer vectors (§7.9) that pin the wire so any language interoperates |
 | **PROTEUS** | optional polymorphic transport / censorship & DPI resistance; Greek Πρωτεύς "the shape-shifter" (Part XIII) |
 | **Morph** | a configurable obfuscation mode = codec + traffic-shaper + bridge-discovery (`polymorph`, `tls-tunnel`, `webrtc`, …) |

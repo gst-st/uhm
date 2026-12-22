@@ -15,6 +15,14 @@ An emotion label is an observation when a participant supplies it under a stated
 
 For a differentiable density matrix, $P=\operatorname{Tr}\Gamma^2$ gives $\dot P=2\operatorname{Tr}(\Gamma\dot\Gamma)$. A Hamiltonian commutator contributes zero by cyclicity. In a reset flow $\dot\Gamma=k(\sigma-\Gamma)$ the sign depends on $\operatorname{Tr}(\Gamma\sigma)-P$. Resetting toward a pure state, starting from a partly mixed state on the line joining it to $I/d$, can increase purity. Resetting toward $I/d$ decreases the purity of every nonuniform state. The same two effects occur in a prepared register with no emotion report. A sign assignment such as “increasing purity means pleasure” requires a separately measured outcome.
 
+## How urgent does a need feel? {#need}
+
+[H] Ask which of two episodes felt more urgent, allowing a tie or an inability to compare. Independently measure the number $d$ of matched steps still required to reach readiness for the first time. The [recovery model](/docs/core/foundations/origin-of-need#order) makes a prediction if three conditions hold. Comparisons are transitive, all ready episodes tie, and taking one step on both unfinished episodes preserves the comparison in both directions, including ties.
+
+[T] If one step from readiness feels more urgent than readiness, more steps must always mean greater reported urgency. Repeated paired steps reduce equal distances to two ready episodes and adjacent distances to one versus zero. Transitivity gives the remaining comparisons.
+
+Ask about two steps versus one both before and after a paired step. A binary answer “still needed” ties them at first and separates them afterwards. It passes the one-versus-zero check but violates preservation. Even perfect agreement on the order leaves open the [scale of intensity](/docs/core/foundations/origin-of-need#test). Applying the result requires observations of the person's judgements independent of the readiness signal.
+
 <a id="карта-эмоций"></a><a id="страх"></a><a id="сложные-эмоции"></a><a id="сравнение"></a>
 
 ## Testing a proposed correspondence

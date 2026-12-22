@@ -11,7 +11,7 @@ Start with a question that has yet to arrive. Tomorrow's answer must depend on t
 
 [P] Take the [two coupled carriers](./evaluation-criteria#contact). A pair has a main level $m$, an output level $p$ and a switch. Contact with level $b$ advances a probe $t$ by one if $t\le b$. Otherwise the probe stays put.
 
-* With the switch on, equal levels become $(m+1,g(m))$ and the switch goes off. Unequal levels freeze. The retention function is fixed and satisfies $0\le g(m)\le m$.
+* With the switch on, equal levels become $(m+1,g(m))$ and the switch goes off. Unequal levels freeze. The retention function $g$ is fixed and satisfies $0\le g(m)\le m$.
 * With the switch off and $p\le m$, the output advances once. An input bit sets the switch **after** the advance. If $p>m$, nothing changes. Under ordinary recovery the switch comes on upon reaching equality.
 
 Call a pair **live** if it changes at every subsequent step under ordinary recovery. To test whether it can answer, supply either of two equal-length sequences of input bits. Read only the final $p$. The bit has no direct way to restart a stopped pair.
@@ -92,9 +92,9 @@ A control record of 4 keeps the original pair. Read both sides immediately. If w
 
 Keep full erasure. From now on connect only levels 2 and 3 on every copy. Each completed encounter adds two to the record and one to the main level. For an initial record $x$, the number of complete encounters before refusal is
 
-$
+$$
 D_m(x)=\max(0,m+1-x).
-$
+$$
 
 At $m=4$ all delays from zero through five are possible. Even the entire past trajectory of the pair including the switch leaves the delay undetermined when the record and the sensors that produced it are hidden.
 

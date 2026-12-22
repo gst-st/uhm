@@ -1,30 +1,26 @@
 ---
 sidebar_position: 1
 title: "01 · From theory to instrument"
-description: "The load-bearing document of the suite: the unbroken chain from the founding object Γ, through the theorems that make it the unique and substrate-free self-reading grammar, to the concrete observables the Console computes, the estimation problem that separates a state from its measurement, and the algorithmic pipeline that ends at a product feature. Closes with the master traceability table — every feature traced to its source."
+description: What the coding theorem selects, when a state reduction is faithful and how to check each feature against its evidence.
 ---
 
 # 01 · From theory to instrument
 
-> *A specification earns trust by never skipping a link. This document walks the whole chain — object, theorems, observables, estimation, pipeline, feature — so that every later document can point back to a step proved here, and so that nothing downstream rests on a claim that was never made upstream.*
+Two records produce the same chart. Must they also produce the same response to a new question? To answer, trace the chart to its input and test which differences were lost.
 
-The chain has six links. Each is stated, then justified from the corpus, then handed to the next.
+## §1. What the Console represents {#объект}
 
-## §1. Link 1 — the object: what the Console reads {#объект}
+[D] In the selected model $\Gamma\in\mathcal D(\mathbb C^7)$ is Hermitian, positive semidefinite and of trace one. The populations $p_i=\gamma_{ii}$ contribute six independent coordinates. The 21 complex entries above the diagonal contribute 42 more. This counts coordinates of the model. How much of a person's state they can represent remains an empirical question.
 
-Everything the Console computes is a function of a single object: the **coherence matrix** $\Gamma \in \mathcal D(\mathbb C^7)$ — a $7\times 7$ Hermitian, positive-semidefinite, unit-trace matrix. Its diagonal entries $p_i = \gamma_{ii}$ are the **populations** of the seven axes; its off-diagonal entries $\gamma_{ij} = |\gamma_{ij}|e^{i\theta_{ij}}$ are the **coherences** — the relationships between axes, carrying both a magnitude and a phase.
+The Console stores the axes in order $[A,S,D,L,E,O,U]$. In the [syndrome table](/docs/applied/coherence-cybernetics/syndrome-calculus#атом-верности) U precedes O. Assign each column by its label. Interchanging the two positions without transporting their addresses can change the result of decoding.
 
-The seven axes are not a stylistic choice. They are $[A,S,D,L,E,O,U]$ — Articulation, Structure, Dynamics, Logic, Interiority, Ground, Unity — the seven functional roles isolated by the [minimality analysis](/docs/proofs/minimality/theorem-minimality-7) and [Theorem Σ (T-224)](/docs/applied/coherence-cybernetics/syndrome-calculus#теорема-сигма) as the smallest self-diagnosing grammar supporting single-fault localisation and a nontrivial state repertoire.
+## §2. What the formal results allow {#теоремы}
 
-*Why this matters for a product:* the object is low-dimensional (a person's entire readable state is 49 real numbers, 48 after the trace constraint), yet it is compact enough to compute and estimate while carrying both diagonal populations and pairwise coherences.
+**T-224 [T].** A binary code with disjoint radius-one balls covering the cube and more than two words has length $2^r-1$ with $r\ge3$. The minimum is seven. Length fifteen also works. Requiring every such code of the given length to be equivalent under permutation and translation singles out seven. [Proof and counterexample](/docs/applied/coherence-cybernetics/syndrome-calculus#t-224)
 
-## §2. Link 2 — the theorems that license the instrument {#теоремы}
+[design] Mapping a thresholded questionnaire to the nearest of 16 Hamming words is an additional choice. Without evidence that the responses encode a word with at most one error, the result labels the chart. It cannot identify a faulty response or a personality type.
 
-Four corpus results (three theorems/constructions and one explicit modelling hypothesis) turn "we have an object" into "we may build an instrument on it."
-
-**(T-224 [T]) The grammar is unique.** [Theorem Σ](/docs/applied/coherence-cybernetics/syndrome-calculus#теорема-сигма) proves that any complete self-reading grammar — one that can localise a single fault in itself and distinguish a nontrivial repertoire of global states — has *exactly* seven axes with the Fano incidence and the 16-codeword Hamming $H(7,4)$ grammar, uniquely up to relabelling. *Consequence for the product:* the frame is not one option among many; it is the unique minimal single-fault-diagnosable grammar.
-
-**(T-153 [D]/[C] / T-153a [T] / T-253 [T]+[C]) The instrument is substrate-free.** [Substrate closure](/docs/proofs/consciousness/substrate-closure) shows the same formal predicate reads a biological brain, a digital agent, or any admissible carrier once an observation bridge is calibrated, and [T-253](/docs/proofs/consciousness/substrate-closure#t-253) gives the explicit retraction $G_V$ modulo the accessibility clause (Acc). *Consequence:* one kernel serves human, team, and AI targets — the platform thesis of [00 §2](/docs/applied/console/overview#почему-коммерция).
+**T-153 [D/C], T-153a [T/C], T-253 [T/C].** A [quantum readout](/docs/proofs/consciousness/substrate-closure#t-253) can recover a specified embedded seven-dimensional sector exactly. No linear CPTP readout into seven dimensions is injective on the entire state space of a higher-dimensional register. Access to the sector, calibration of classical observations and [closure under future commands](/docs/applied/coherence-cybernetics/sensorimotor#future-record) require separate checks.
 
 **(T-256 [T]+[I]) Axis-subset orbits are finite and classified.** Under the finite Fano collineation group $\mathrm{GL}(3,2)$ ([Mathematical kernel](/docs/reference/mathematical-kernel), [Status registry](/docs/reference/status-registry)), nonempty subsets of the seven axes partition into **nine nonempty orbit types** `[T]`. Mapping legacy symbolic systems (astrology, I Ching, tarot) onto these subsets is an interpretation `[I]`. *Consequence:* the Console can *host* legacy charts as named sub-configurations with honest loss accounting — the interop feature of [04](/docs/applied/console/use-cases).
 
@@ -32,7 +28,7 @@ Four corpus results (three theorems/constructions and one explicit modelling hyp
 
 ## §3. Link 3 — from object to observables {#наблюдаемые}
 
-The kernel computes eleven derived quantities from $\Gamma$. Each is a defined function with a corpus home; [02](/docs/applied/console/kernel) gives the algorithms, here we establish *why each is well-defined and computable*.
+The [kernel](/docs/applied/console/kernel) specifies the following calculations and their additional inputs.
 
 | Observable | Definition (from $\Gamma$) | Why computable / scope |
 |---|---|---|
@@ -48,32 +44,24 @@ The kernel computes eleven derived quantities from $\Gamma$. Each is a defined f
 | Meaning | $P\cdot D_{\mathrm{diff}}^{7D}\cdot\Phi\cdot R_\varphi$ | chosen composite indicator `[D]` (not a unique canonical scalar) |
 | Freedom | $\mathrm{Freedom}_V(\Gamma_*)=1+\dim\ker\operatorname{Hess}_{\Gamma_*}V$ | chosen Hessian score `[D]` for a supplied $C^2$ potential $V$ (`T-89 [T]` under Morse–Bott) |
 
-The point of the table is that *nothing in the readout requires hidden metaphysical inputs beyond $\Gamma$ (plus a trajectory increment for mode and a declared potential $V$ for the Hessian score).* Every quantity carries its exact scope — unitary-invariant vs fixed-frame, theorem vs definition.
+An increment does not determine its decomposition into three terms. To report a dominant term the model must supply each contribution, the comparison rule and a test of their sum against the observed increment.
 
 ## §4. Link 4 — the estimation problem {#оценка}
 
-Γ is not handed to us; it must be **estimated** from what a system exposes. This is the honest core of the whole enterprise and the reason the anchor classes exist. The estimation problem is: given observable evidence $e$ about a system, produce $\widehat\Gamma(e)$ and a confidence region. Three evidence types, three estimators ([03](/docs/applied/console/anchors) gives the mathematics):
+The [three sources](/docs/applied/console/anchors) support different claims. A measured signal requires a frozen observation model, calibrated uncertainty and independent comparison. Repeated questionnaires measure variability of self-reports under the scoring rule. A prompt for reflection supplies no estimate of $\Gamma$.
 
-- **Measured (Anchor I).** Freeze the reconstruction before comparing latent-model verdicts to observed outcomes. PCI and purity need independent calibration.
-- **Self-tracked (Anchor II):** $e$ = responses to the 28-item audit; $\widehat\Gamma$ via a scoring model that maps item responses to populations and coherences, with test-retest reliability standing in for measurement error.
-- **Oracular (Anchor III):** $e$ = a structured random draw; $\widehat\Gamma$ is *not* estimated — the draw is a projective prompt, and the Console labels it so.
-
-The estimation link is where over-claim would enter, and it is exactly where the honesty spine ([00 §4](/docs/applied/console/overview#ось-честности)) clamps it: the confidence region and anchor class travel with $\widehat\Gamma$ through every downstream computation, so no readout can present more certainty than its evidence earned.
+[design] Store the source and unresolved coordinates with every estimate. If two compatible preparations yield different values of a requested output, return a bound covering both or mark the output unresolved.
 
 ## §5. Link 5 — the analytic pipeline {#конвейер}
 
-Given $\widehat\Gamma$ (and its confidence region), the pipeline is deterministic:
-
-1. **Invariants** — evaluate the eleven observables (§3), propagating confidence.
-2. **Optical construction** — run the three guardrail checks ([Mathematical kernel](/docs/reference/mathematical-kernel), [Reconstruction identifiability](/docs/applied/coherence-cybernetics/reconstruction-identifiability)): which sector/orbit does this reading actually resolve (`T-256 [T]+[I]`), is any external anchor physically modelled (`T-257 [H]`), and is the subject inside the viability window (`P > 2/7`, viability gate). These decide *what kind of statement the reading is allowed to make.*
-3. **Domain module** — self / trajectory / dyad / group / clinical / AI (see [04](/docs/applied/console/use-cases)) applies domain logic over the invariants.
-4. **Rendering + honesty layer** — produce the mandalagram, forecast, or recommendation, each stamped with anchor class and loss/confidence.
-
-The pipeline has no hidden stage. Every arrow from evidence to a rendered claim is one of these four steps, and each step is specified in a later document.
+1. Evaluate only the quantities whose model inputs and calibrated measurements are available.
+2. Check the source, the unresolved coordinates and the [four formal margins](/docs/applied/coherence-cybernetics/definitions#тензор-напряжений) when applicable. Retain inconclusive results.
+3. Apply the [domain model](/docs/applied/console/use-cases) within its validated scope.
+4. Display the source, scoring version, assumptions and uncertainty next to the output.
 
 ## §6. Link 6 — from pipeline to product feature {#фича}
 
-A product feature is a pipeline configured for a job. "Read my current state" is (Anchor II → invariants → self module → mandalagram). "Are we compatible" is (two Anchor-II estimates → composite Γ → dyad module → cross-coherence report). "Is this AI drifting" is (agent telemetry → Anchor I → invariants → AI module → safety readout). Every feature in [04](/docs/applied/console/use-cases) is a named configuration of the one pipeline — which is why the whole product is one codebase.
+A chart of two people's separate self-reports allows comparison of those reports. Many joint states have the same marginals, so a claim about their interaction requires joint evidence. Likewise, a controller's telemetry can document a change of score. To connect it to safety, [test the scored decision](/docs/applied/coherence-cybernetics/applications#лестница-жизни).
 
 ## §7. The master traceability table {#трассируемость}
 
@@ -81,7 +69,7 @@ The single artifact that makes this suite a specification rather than a brochure
 
 | Product feature | Rests on (source) | Corpus status | Spec doc |
 |---|---|---|---|
-| Seven-axis frame | Diagnosability rigidity: Theorem Σ (`T-224`) | [T] | 02 |
+| Seven-axis chart | Choice of labels [D] and minimum code length under T-224 | [D]/[T] | 02 |
 | State readout (invariants) | definitions of $P,R,\Phi,D_{\mathrm{diff}}^{7D},R_\varphi$ (`T-129`, `T-249`) + thresholds | [T]/[D] | 02 |
 | Mandalagram / bodygraph | 28-cell coherence chart (7 populations + 21 channels) | [D] | 02, 05 |
 | Archetype & mode | 16 Hamming $H(7,4)$ codewords (`T-224 [T]`); chosen 3-part dynamical grouping `[D]` | [T]/[D] | 02 |
@@ -95,7 +83,7 @@ The single artifact that makes this suite a specification rather than a brochure
 | Ethical protections and non-manipulation | Explicit normative context, consent and protection constraints; conditional preservation certificates | [I]/[D]; certificates [T] | 10 |
 | Org diagnostics | 7-D org profile; structural overlap heuristics | [D]/[H] | 04 |
 | Clinical (DOC/anaesthesia/meditation) | altered-states profiles; PCI verdict concordance | [C]/[Pr] | 04, 07 |
-| AI introspection | substrate closure (`T-153`, `T-153a`, `T-253`); SYNARC | [D]/[C]/[T] | 04 |
+| AI introspection | Sector reduction (T-153, T-153a, T-253) and a separately tested link to behaviour | [D]/[C]/[T]/[H] | 04 |
 | Symbolic interop | back-projection; 9 nonempty Fano collineation orbits (`T-256`) | [T]+[I] | 04 |
 | Human "why/tasks" reading | archetype + Freedom (`T-89`) + $\Gamma^*(\tau)$; birth-refusal | [D]/[I] + refusal | 05 |
 | Chronobiology anchor | external-coupling model (`T-257`) | [H]/[Pr] | 03, 08 |

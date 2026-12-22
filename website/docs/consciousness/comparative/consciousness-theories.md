@@ -57,7 +57,7 @@ Test whether information delivered to one subsystem becomes available to other t
 
 Vary the accuracy of a higher-order representation while matching first-order discrimination. Confidence, type-two sensitivity and reports must have distinct scoring rules.
 
-<a id="предиктивное-кодирование"></a><a id="predictive-processing"></a>
+<a id="предиктивное-кодирование"></a>
 
 ### Predictive processing
 
@@ -152,8 +152,6 @@ Compare matched stimuli with different reported percepts while tracking report d
 ### Assembly theory
 
 An assembly index depends on the allowed components and joining operations. It says how an object can be constructed under those rules.
-
-<a id="quantum-mind"></a>
 
 ### Quantum mind
 
@@ -261,7 +259,7 @@ To compare process representations, specify the preparations, admissible interve
 
 Specify the observer’s physical interface and which boundary records the two models predict. Independence under a frame change is a property of those records.
 
-<a id="perceptronium"></a><a id="perceptronium-history"></a><a id="perceptronium-key-idea"></a><a id="perceptronium-formal"></a><a id="perceptronium-comparison"></a><a id="perceptronium-difference"></a><a id="perceptronium-borrows"></a><a id="perceptronium-better"></a><a id="perceptronium-honest"></a><a id="perceptronium-standing"></a><a id="perceptronium-functor"></a>
+<a id="perceptronium-history"></a><a id="perceptronium-key-idea"></a><a id="perceptronium-formal"></a><a id="perceptronium-comparison"></a><a id="perceptronium-difference"></a><a id="perceptronium-borrows"></a><a id="perceptronium-better"></a><a id="perceptronium-honest"></a><a id="perceptronium-standing"></a><a id="perceptronium-functor"></a>
 
 ### Perceptronium
 
@@ -273,7 +271,7 @@ A proposed phase of matter needs a state space, dynamics and an order parameter.
 
 Purity and distinguishability have precise meanings for a stated quantum preparation. Identifying them with the privacy or unity of experience needs an independent bridge.
 
-<a id="observer-theory"></a><a id="observer-theory-history"></a><a id="observer-theory-key-idea"></a><a id="observer-theory-formal"></a><a id="observer-theory-comparison"></a><a id="observer-theory-precedent"></a><a id="observer-theory-borrows"></a><a id="observer-theory-better"></a><a id="observer-theory-honest"></a><a id="observer-theory-standing"></a><a id="observer-theory-functor"></a>
+<a id="observer-theory-history"></a><a id="observer-theory-key-idea"></a><a id="observer-theory-formal"></a><a id="observer-theory-comparison"></a><a id="observer-theory-precedent"></a><a id="observer-theory-borrows"></a><a id="observer-theory-better"></a><a id="observer-theory-honest"></a><a id="observer-theory-standing"></a><a id="observer-theory-functor"></a>
 
 ### Observer theory
 

@@ -6,7 +6,7 @@ description: "A periodic lattice weight, its theta sum at S₀ = 20, and the sco
 
 # Zeta Regularisation with Fano Character
 
-The model takes 21 independent integer labels, a Euclidean cost $S_0|n|^2$, a phase of period seven and a common coefficient for seven oriented Fano lines. It gives two calculable quantities: the relative change of a weighted Gaussian sum and the zeros of its analytically continued zeta function. A physical vacuum-energy calculation requires a spectrum and a normalization for a specified field. [Spectral assumptions](/docs/physics/gravity/cosmological-constant)
+The model takes 21 independent integer labels, a Euclidean cost $S_0|n|^2$, a phase of period seven and a common coefficient for seven oriented Fano lines. We can calculate the relative change of a weighted Gaussian sum and find zeros of its analytically continued zeta function. A physical vacuum-energy calculation requires a spectrum and a normalization for a specified field. [Spectral assumptions](/docs/physics/gravity/cosmological-constant)
 
 ## The seven three-dimensional blocks
 
@@ -35,7 +35,15 @@ $$
 \end{aligned}
 $$
 
-At $S_0=20$ the relative reduction including the zero vector is about $1.34\times10^{-16}$. The triangle inequality bounds the modulus ratio above by one. Excluding the zero vector in both sums gives $1-|\Theta_M-1|/(\Theta_0-1)\simeq1.55\times10^{-9}$. Both ratios are near unity. This refutes the proposed nine- and fifteen-order multiplicative suppressions **at this input value**. A uniform Gauss sum over the residue classes describes a different limit.
+At $S_0=20$ the relative reduction including the zero vector is about $1.34\times10^{-16}$. If zero winding is excluded from **both** sums, the reference starts at $\Theta_0-1=42q+O(q^2)$. The relative reduction becomes
+
+$$
+1-\frac{|\Theta_M-1|}{\Theta_0-1}
+=2(1-\cos(2\pi/7))q+O(q^2)
+\simeq1.55\times10^{-9}.
+$$
+
+In both cases the ratio of magnitudes is close to one. The small quantities measure the **departure** from unity. A uniform Gauss sum over residues uses a different weighting. [Comparison of conventions](../cosmology-phys/berry-phase#единственность-билинейной-формы-bb)
 
 ## Poisson summation and analytic continuation {#тета-плюс-функциональное-уравнение}
 

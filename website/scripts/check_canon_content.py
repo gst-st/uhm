@@ -23,12 +23,28 @@ EDITION = re.compile(
 errors = []
 pages = 0
 proofs = set()
+def document_names(root):
+    return {p.relative_to(root) for p in root.rglob('*') if p.suffix in ('.md', '.mdx')}
+
+
+for missing in sorted(document_names(ROOTS[0]) ^ document_names(ROOTS[1])):
+    errors.append(f'missing translation for {missing}')
+
 for root in ROOTS:
     for path in sorted(root.rglob('*')):
         if path.suffix not in ('.md', '.mdx'):
             continue
         pages += 1
+        fence = None
         for n, line in enumerate(path.read_text().splitlines(), 1):
+            marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+            if fence:
+                if line.strip().rstrip(fence[0]) == '' and len(line.strip()) >= len(fence):
+                    fence = None
+            elif marker:
+                fence = marker[1]
+            elif line.strip() == '$':
+                errors.append(f'{path.relative_to(SITE)}:{n}: use $$ for display math')
             if EDITION.search(line):
                 errors.append(f'{path.relative_to(SITE)}:{n}: edition history belongs in Git')
             if RETIRED.search(line):

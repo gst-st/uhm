@@ -16,7 +16,7 @@ Start with a complex Hilbert space, density operators, a specified Hamiltonian a
 4. [The restricted category equivalence](#4-функтор-редукции)
 5. [Proposed classification of physical systems](#5-таксономия)
 6. [Finite clock readings and conditional states](#6-дискретность-времени)
-7. [Precedents: Reconstructions of Quantum Theory](#7-прецеденты-реконструкции)
+7. [What reconstruction requires](#7-прецеденты-реконструкции)
 8. [Kochen–Specker Contextuality in the Holon Space](#8-контекстуальность-кш)
 
 ## 1. Connection to L-Unification {#1-связь-с-l-унификацией}
@@ -37,39 +37,9 @@ For constant $H$, $\Gamma(t)=e^{-itH/\hbar}\Gamma(0)e^{itH/\hbar}$. A pure initi
 
 ## 3. Category of Quantum-Mechanical Systems {#3-категория-qm}
 
-### 3.1 Definition of the Category QM
+**Definition 3.1 [D].** Here an object of $\mathbf{QM}$ consists of a finite-dimensional Hilbert space, a self-adjoint Hamiltonian and an initial density operator. The arrows compare initial states. A unitary $U$ must satisfy $U\rho_1U^\dagger=\rho_2$. Comparing dynamics would add $UH_1=H_2U$. For example, two different Hamiltonians can start from the same state and give different later probabilities.
 
-**Definition 3.1 (Category QM).**
-
-Objects are triples (Hilbert space, Hamiltonian, initial state):
-
-$$
-\mathrm{Ob}(\mathbf{QM}) = \{(\mathcal{H}, H, \rho_0) : \mathcal{H} \text{ — Hilbert space, } H = H^\dagger, \rho_0 \text{ — initial state}\}
-$$
-
-Here arrows are unitary isomorphisms $U:\mathcal H_1\to\mathcal H_2$ satisfying $U\rho_1U^\dagger=\rho_2$. This definition compares states and imposes no intertwining condition on the Hamiltonians. Adding one changes the category and its stabilisers.
-
-### 3.2 Connection to the Category of Holons
-
-The category $\mathbf{Hol}$ (of Holons) is defined via:
-- **Objects:** Holons $\mathbb{H}$ with 7-dimensional coherence matrix $\Gamma^{(7)}$
-- **Morphisms:** Structure-preserving CPTP channels
-
-The forgetful functor $\mathcal{U}: \mathbf{Hol} \to \mathbf{DensityMat}$ is defined by:
-
-$$
-\mathcal{U}(\mathbb{H}) := \Gamma_{\mathbb{H}}^{(7)}, \quad \mathcal{U}(f: \mathbb{H}_1 \to \mathbb{H}_2) := \Phi_f
-$$
-
-where $\Phi_f$ is the CPTP channel induced by morphism $f$.
-
-:::tip [T] Theorem 3.1 (Functoriality of the forgetful functor)
-$\mathcal{U}$ is a functor preserving identities and composition.
-
-*Proof:* Direct consequence of the definition of morphisms in $\mathbf{Hol}$ as structure-preserving CPTP channels. $\blacksquare$
-:::
-
----
+**Theorem 3.1 [T].** For a category of holons whose arrows act by linear CPTP channels taking the specified input state to the specified output state, forgetting additional structure gives a functor to $\mathbf{DensityMat}_7$. Its object is $(\mathbb C^7,\Gamma)$ and its arrow is the underlying channel. Identity and composition are precisely those of the channels. If a controller updates a state-dependent coupling, this argument requires a channel description including the controller and its records. [Process category](../../proofs/categorical/categorical-formalism#1-категория-densitymat)
 
 ## 4. The restricted category equivalence {#4-функтор-редукции}
 
@@ -89,18 +59,13 @@ Choose a clock with $N$ pointer labels and cyclic shift $V|k\rangle=|k+1\bmod N\
 
 Removing two terms recovers unitary dynamics inside the chosen quantum model. The Hilbert space and probability rule already enter the calculation. In a reconstruction one asks which physical requirements on preparations, transformations, measurements and composition would force those choices. The [operational construction](../../core/foundations/operational-processes#alternative) permits competing state spaces. The [CHSH bound](./measurement#bell) under a replay law constrains one set of correlations and leaves the full state space open.
 
-In a generalized probabilistic theory an operational state specifies outcome probabilities for the available measurements. The reconstructions below vary the assumptions about which tests and joint systems are available. The two-rebit example gives an explicit experiment where that choice matters.
+### 7.1 Which tests fix the joint state? {#71-реконструкции}
 
-### 7.1 The reconstructions {#71-реконструкции}
+**Local tomography** means that the joint probabilities of all products of allowed local effects determine the composite state. Equal marginal distributions are much weaker. For example, two fair bits can always agree or always disagree. Their local marginals coincide, while comparing the two records from each run distinguishes the preparations.
 
-- **Hardy (2001).** L. Hardy, "Quantum theory from five reasonable axioms", arXiv:quant-ph/0101012. A system is characterised by two integers: $K$, the number of probabilities needed to fix a state, and $N$, the largest number of states that can be told apart in a single shot. From five axioms — probabilities as limits of relative frequencies; *simplicity* ($K$ is the smallest function of $N$ consistent with the other axioms); *subspaces* (a system confined to $M$ of its $N$ distinguishable states behaves as a system with $N = M$); *composite systems* ($N_{AB} = N_A N_B$, $K_{AB} = K_A K_B$); *continuity* (a continuous reversible transformation connects any two pure states) — Hardy derives $K = N^r$ with $r$ a positive integer and then $r = 2$, which is complex quantum theory. Dropping the single word "continuous" leaves classical probability theory, with $K = N$.
-- **Dakić and Brukner (2011).** B. Dakić, Č. Brukner, "Quantum theory and beyond: is entanglement special?", in *Deep Beauty: Understanding the Quantum World through Mathematical Innovation*, ed. H. Halvorson, Cambridge University Press 2011, pp. 365–392, doi:10.1017/CBO9780511976971.011, arXiv:0911.0695. Three axioms — all systems that carry at most one bit are equivalent; the state of a composite system is fixed by measurements on its parts; any two pure states are connected by a reversible transformation — reconstruct classical probability theory and quantum theory, and continuity of the transformation separates quantum theory. A by-product: no other probabilistic theory can have entanglement without breaking one of the axioms.
-- **Masanes and Müller (2011).** Ll. Masanes, M. P. Müller, "A derivation of quantum theory from physical requirements", *New J. Phys.* **13**, 063001 (2011), arXiv:1004.1483. Five requirements — *finiteness* (a system with two distinguishable states has a finite-dimensional state space), *local tomography* (the state of a composite is fixed by the statistics of measurements on its parts), *equivalence of subspaces*, *symmetry* (every pure state can be reversibly mapped to every other), *all measurements allowed* — are met by exactly two theories, classical probability theory and quantum theory; requiring the reversible transformations to be continuous leaves quantum theory alone. The three-dimensionality of the qubit's Bloch ball gets a group-theoretic explanation.
-- **Chiribella, D'Ariano and Perinotti (2011).** G. Chiribella, G. M. D'Ariano, P. Perinotti, "Informational derivation of quantum theory", *Phys. Rev. A* **84**, 012311 (2011), arXiv:1011.6451. Five informational principles — causality, perfect distinguishability, ideal compression, local distinguishability, pure conditioning — define a class of theories; one further postulate, **purification** (every mixed state is the marginal of a pure state of a larger system, unique up to a reversible transformation of the added system), singles out finite-dimensional quantum theory, derived without assuming the Hilbert-space framework.
-- **The seven-dimensional case with $G_2$ (2013–2021).** In these reconstructions the elementary system — the analogue of a bit — has a Euclidean ball as its state space, and the requirement that any pure state be reachable from any other by a reversible transformation makes its symmetry group transitive on the boundary sphere. For odd ball dimension $d \neq 7$ that group must be $SO(d)$; for $d = 7$ it may also be the exceptional group $G_2$, transitive on $S^6$. This is the one place where the octonionic structure used by UHM appears in the reconstruction literature, and it has been examined and set aside. B. Dakić and Č. Brukner ("The classical limit of a physical theory and the dimensionality of space", in *Quantum Theory: Informational Foundations and Foils*, eds. G. Chiribella, R. W. Spekkens, Springer 2016, arXiv:1307.3984, §VI.C) showed that the unique $G_2$-invariant tensor — the octonionic structure constants $\psi_{ijk}$, nonzero exactly on the seven Fano triples — couples the system to a classical field through generators outside $\mathfrak{g}_2$, so the dynamics leaves $G_2$ and would have to be $SO(7)$, a case they had already excluded. Ll. Masanes, M. P. Müller, D. Pérez-García and R. Augusiak ("Entanglement and the three-dimensionality of the Bloch ball", *J. Math. Phys.* **55**, 122203 (2014), arXiv:1111.4060, §IV.I) proved that two such systems with local group $G_2$ admit no interacting dynamics, hence no entanglement. M. P. Müller's review calls the $d = 7$ ball with $G_2$ "a curious special case", ruled out for two systems, and leaves open whether a post-quantum $G_2$-related theory exists for three or more (lecture notes cited under *Standing* below, §4.2).
-- **Höhn (2017).** P. A. Höhn, "Toolbox for reconstructing quantum theory from rules on information acquisition", *Quantum* **1**, 38 (2017), arXiv:1412.8323; the many-qubit case is completed in P. A. Höhn, C. S. M. Wever, "Quantum theory from questions", *Phys. Rev. A* **95**, 012102 (2017), arXiv:1511.01130. An observer interrogates a system with yes/no questions; four rules — a limit on the information available, the existence of complementary information, conservation of the total information between interrogations, and continuous evolution of the observer's knowledge — give the Bloch ball of a qubit (and the disc of a rebit, which an extra rule removes), with unitary time evolution.
+For two real two-level systems each local symmetric matrix space has dimension three. Products span nine dimensions. A real symmetric $4\times4$ matrix has ten independent entries before trace normalization. Can an apparatus detect the tenth direction? The experiment below asks this question with a second gate, holding the local readouts fixed.
 
-**Standing.** These are accepted theorems within the GPT framework; what the field discusses is which requirements are physically compelling. Dakić and Brukner, for instance, note that most earlier attempts either fall short of deriving the theory uniquely or rest on abstract assumptions that themselves need physical motivation (2011, abstract), and Masanes and Müller replaced Hardy's simplicity axiom by their fifth requirement (2011, §I). M. P. Müller's lecture notes review the framework and a reconstruction from tomographic locality, continuous reversibility and the subspace axiom ("Probabilistic theories and reconstructions of quantum theory", *SciPost Phys. Lect. Notes* **28** (2021), arXiv:2011.01286).
+Reconstructions that use local tomography, reversible transformations or purification rely on different physical assumptions. Testing one composition rule leaves the other assumptions open. A seven-dimensional Euclidean ball used in a reconstruction also differs from the 48-dimensional space of full-rank density matrices on $\mathbb C^7$. [Hardy](https://arxiv.org/abs/quant-ph/0101012) · [Dakić and Brukner](https://arxiv.org/abs/0911.0695) · [Masanes and Müller](https://arxiv.org/abs/1004.1483) · [Chiribella, D'Ariano and Perinotti](https://arxiv.org/abs/1011.6451) · [Ball models](https://arxiv.org/abs/1111.4060) · [Höhn and Wever](https://arxiv.org/abs/1511.01130) · [Review](https://arxiv.org/abs/2011.01286)
 
 ### 7.2 An experiment with two rebits {#72-что-реконструкции-значат-для-угм}
 
@@ -111,7 +76,7 @@ $$
 
 Every symmetric local product effect has equal expectation on the two states. A single joint measurement distinguishes the labels perfectly. Apply the same gate once more, measure $X$ and $Z$ locally, and take their parity. The probability of the prepared parity is one. Omit the analyser gate and each parity has probability one half. Reading the control in $Z$ before the preparation gate erases the difference completely. This comparison depends on availability of the specified coherent interaction. [Circuit, local tests and exact controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RebitExperiment.lean) · [Real local tomography](https://arxiv.org/abs/1005.4870)
 
-More generally, a jointly symmetric difference is invisible to all products of real local projectors exactly when partial transposition on one port negates it. For two rebits this kernel has one dimension, spanned by $J\otimes J$. Nine product tests suffice to detect every difference outside it. The result supplies a discriminator between composition laws for given devices. Deriving a physical realization from weaker premises still requires evidence about what can actually be built. [Operational models](/docs/core/foundations/operational-processes#alternative)
+For real symmetric $A,B$, $\operatorname{Tr}(AJ)=\operatorname{Tr}(BJ)=0$. This explains the blind direction of the nine product probes. More generally a jointly symmetric difference is invisible to all products of real local projectors exactly when partial transposition on one port negates it. For two rebits this kernel is spanned by $J\otimes J$. If complex local effects are available, $iJ$ is Hermitian and $(iJ)\otimes(iJ)=-J\otimes J$ reveals the distinction locally through correlations. The gate experiment tests the sufficiency of the **declared local probes**. Its statistics alone do not select real or complex quantum mechanics. [Operational alternatives](../../core/foundations/operational-processes#alternative)
 
 The nonlinear feedback law also depends on operational resources. A fixed environment, channel and partial trace produce an affine map. On the specified canonical ray, the exact nonlinear target requires repeated preparations and heralded success. [Resource bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/feedback.md)
 
@@ -119,15 +84,21 @@ The nonlinear feedback law also depends on operational resources. A fixed enviro
 
 The Fano-line projectors $\Pi_\ell=\sum_{i\in\ell}|i\rangle\langle i|$ commute. The populations $p_i=\Gamma_{ii}$ give one classical distribution reproducing all of their contexts. Additional bases can test contextuality.
 
-**The rays.** In $\mathbb{R}^7 \subset \mathbb{C}^7$ take the seven basis vectors $|i\rangle$ and, for each of the seven complements $q = \{a, b, c, d\}$ of a Fano line (the words of weight four of the Hamming code $H(7,4)$ of Step T8), the eight rays $\tfrac12(|a\rangle \pm |b\rangle \pm |c\rangle \pm |d\rangle)$. These are 63 rays; with both signs they are 126 unit vectors, closed under the reflections $v \mapsto v - 2\langle u, v\rangle u$ — the root system $E_7$. As octonions they are the purely imaginary units of Coxeter's integral octonions. No orientation of the Fano lines enters: only the lines, through their complements, do.
+**The rays.** Take the seven coordinate rays of $\mathbb R^7$ and the eight rays $\tfrac12(e_a\pm e_b\pm e_c\pm e_d)$ on each of the seven complements of Fano lines. These weight-four supports give the $63$ rays of $E_7$, or $126$ unit vectors counting signs. They form $135$ orthogonal bases, each ray in $15$ bases. Of $1953$ distinct pairs, $1008$ have noncommuting projectors. [Enumeration and numerical feasibility check](https://github.com/gst-st/uhm/blob/main/website/scripts/check_core_numbers.py)
 
-:::tip Theorem T-201′ (Kochen–Specker contextuality of the Fano–Hamming rays) [T]
-The 63 rays form 135 orthonormal bases of $\mathbb{C}^7$, each ray lying in 15 of them, and every set of mutually orthogonal rays extends to one of these bases. There is no assignment $v : \{\text{rays}\} \to \{0, 1\}$ with exactly one ray of value 1 in each basis. Hence for every state $\Gamma \in \mathcal{D}(\mathbb{C}^7)$ the rank-one projectors onto these rays admit no non-contextual value assignment: UHM's state space carries state-independent Kochen–Specker contextuality, with projectors from different bases that do not commute (1008 of the 1953 pairs of rays are neither orthogonal nor equal).
-:::
+**T-201′ [T].** No assignment of zeroes and ones to these rays puts exactly one 1 in every basis. The obstruction is independent of the state. Every orthogonal subset extends to a basis in this family. To check extension, start with each ray and recursively append every ray orthogonal to the whole current set. All maximal sets have size seven.
 
-**Proof.** The counts are a finite enumeration of the maximal orthogonal subsets (all have seven elements). Non-colourability is a finite 0/1 feasibility problem — 63 variables, 135 equality constraints $\sum_{r \in b} v_r = 1$ — and it is infeasible; this is checked by an exact integer-programming solver (`test_e7_rays_from_the_hamming_quadrangles_are_kochen_specker`) and was confirmed independently by a propagating backtracking search. A basis-critical subfamily of 36 of the 135 bases is already uncolourable. The configuration $63_{15}$–$135_7$ of the $E_7$ rays and its Kochen–Specker property are due to A. Ruuge, "Exceptional and non-crystallographic root systems and the Kochen–Specker theorem", *J. Phys. A: Math. Theor.* **40**, 2849–2859 (2007), arXiv:0906.2696; what is added here is its construction from the Fano plane and the Hamming code of the UHM chain. $\blacksquare$
+**Proof.** A proposed assignment selects one coordinate ray $e_o$. On a four-point support $P$ containing $o$, fix the sign at $o$ positive. The eight rays split by parity of the number of minus signs into two orthogonal bases of that four-plane. Complete each with the same three outside coordinate rays, all valued zero. Thus each parity class has one selected ray.
 
-The $E_7$ result assumes that all the indicated bases are available as quantum measurements. It supplies no method of implementing them on a physical node. In reconstruction G3 the scalar subcontext covers every context in the proposed dense topology. Sheafification there identifies all spectral characters. A physical contextuality claim requires a site that retains the distinctions and an operational implementation of the contexts. [Ruuge’s construction](https://arxiv.org/abs/0906.2696) · [Context checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/verify_context.py)
+For each $j\in P$ other than $o$, exactly one other support $Q$ contains $o,j$. Indeed two Fano lines avoid both points, and their complements intersect exactly in that pair. Any selected ray on $Q$ forces both selected rays on $P$ to have its sign at $j$. Opposite signs would make the two rays orthogonal.
+
+To see that this orthogonal pair occurs in a tested basis, write $P=\{o,j,a,b\}$ and $Q=\{o,j,c,d\}$. Add a copy of each ray with both signs outside the intersection reversed. Add the remaining coordinate axis. The four points $a,b,c,d$ also form a line complement. On this support choose opposite relative signs to the original pair on $a,b$ and on $c,d$. The two possible relative signs between those blocks give the last two orthogonal rays.
+
+Applying the sign constraint at every $j$ makes the two selected rays on $P$ identical, contradicting their different parities. $\blacksquare$
+
+**A smaller test.** One can reproduce a critical family of 36 bases by a finite search. List the coordinate rays first, then supports in [line order](../gauge-symmetry/g2-structure#октонионное-умножение-и-g2). Order each support by increasing index and the sign patterns lexicographically with $+$ first. List the bases as increasing tuples of ray indices in lexicographic order. Try deleting each basis in turn, keeping the deletion whenever the remaining equations still admit no assignment. To decide feasibility, select one ray in a remaining basis and remove all bases it covers, forbidding every other ray in those bases. Try every permitted choice. The resulting 36 bases admit no assignment, and deleting any one of them permits one. This tests irreducibility under deletion. Other deletion orders can yield smaller families.
+
+A physical test requires the ability to implement the selected bases and to identify the same projector across different settings. The commuting line readout alone cannot do this. In reconstruction G3 the scalar subcontext covers every context in the proposed dense topology. Sheafification there identifies all spectral characters. A physical realization must preserve the distinctions used by the test. [Ruuge’s construction](https://arxiv.org/abs/0906.2696) · [Context checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/verify_context.py)
 
 **Related models and definitions**
 

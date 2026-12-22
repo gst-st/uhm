@@ -8,7 +8,9 @@ description: Derivations, competing networks and explicit premises for physical 
 
 Two devices produce the same infinite sequence of readings. Must they obey the same law? Prepare four positions in the state $1100$, with one for a mark and zero for a vacancy. One device exchanges the outer positions. The other does so only when the second position is occupied. Both alternate between $1100$ and $0101$ forever. Move the second mark one place to the right. From $1010$ the first device gives $0011$ and the second stays at $1010$. **One intervention separates laws that passive observation cannot distinguish.** [The two sources](../core/foundations/first-bit#start)
 
-Both satisfy the thirteen conditions of Actica, the theory of actions in UHM. Autogeny describes how a source implements an update with the resources available to it. Both devices also admit that implementation. The distinction appears when we specify which preparations and commands an experimenter can actually use.
+Both devices satisfy the thirteen conditions of Actica, the theory of actions in UHM. Both admit an Autogeny implementation, where the source uses available resources to perform the update. The choice of preparation decides which of these possibilities we can rule out.
+
+We will use the same procedure for clocks, correlations and distances. **Declare what we can change, calibrate the readout, then predict a result on a different trial.** Keep the order of operations and record refusals. Dropping either can make physically different devices look identical.
 
 ## When does a law survive a change of description? {#hierarchy}
 
@@ -18,7 +20,7 @@ $$
 \operatorname{Cg}(E)\subseteq R\subseteq F.
 $$
 
-Here $E$ lists required identifications, $\operatorname{Cg}(E)$ adds all their consequences under substitution, and $F$ identifies preparations whose protected readings agree after every finite continuation. A compatible equivalence $R$ exists exactly when $E\subseteq F$. It is unique exactly when the bounds coincide. A single distinguishing continuation can rule out a proposed identification.
+Here $E$ lists the pairs we want to identify. The lower bound closes them under equivalence, both substitutions and the actual update. The upper bound $F$ pairs preparations whose protected readings agree after every such finite continuation, including the empty one. Among equivalences **closed under these operations**, precisely those in this interval work. A solution exists exactly when $E\subseteq F$. It is unique exactly when the bounds coincide. One distinguishing continuation rules out a proposed pair.
 
 The scale and duration of a test matter together. In a [renewing threshold model](../core/foundations/law-selection#depth), two rules have identical self-motion and the same large-scale limit at every fixed depth. On a specified sequence of neighbouring inputs the mean discrepancy over grid origins is $h/b$ cells for block width $b$ and depth $h$. Setting $h=b$ reveals a whole cell of disagreement at every origin.
 
@@ -28,6 +30,12 @@ A lamp flashes according to the repeating word $1101000$. Ask for flashes at sev
 
 Now let requests move along the edges of a finite connected graph. Suppose removing marks preserves admissibility, each isolated mark can move either way on an edge, and commands can only exchange its ends or wait. Whenever two arrangements of equal count differ in admissibility, **one outside mark must switch some exchange between motion and rest**. If every admissible exchange runs, two individually checked commuting involutions can even produce a three-cycle. The square of unchecked actions must have exactly three admissible corners. [Control and copying](../core/foundations/first-bit#condition) · [Three-step test](../core/foundations/first-bit#cycle)
 
+## What makes one action come first? {#stock}
+
+Two requests share a single place. The first occupies it. To transfer the place, try releasing it and then activating the second request. Now reverse the commands. If each unplaced request needs one borrowed unit, **without a spare only release first works**. One spare allows either order. Both completed transfers have zero net cost. The refusal exposes a constraint hidden by the final balance. [Contact experiment](../core/foundations/contact-order#host)
+
+Can these costs be differences of a state energy? Measure the net cost of toggling each request in every background. On the full binary cube it suffices to check that undo cancels the cost and both routes around every square agree. This fixes energy up to a constant. On a three-dimensional cube missing two opposite corners, the surviving hexagon has no squares. The same checks can miss a net cost around the loop. Units of stock would also need a physical calibration before we could report joules. [Energy and deposits](../core/foundations/contact-order#field)
+
 ## What do the clocks measure? {#time}
 
 Two shared encounters let neighbours compare the directions in which they read their records. In a connected comparison network, align the records along paths, identify shared events and combine the precedence relations. A common order exists exactly when there is no directed cycle. Reversing all the records preserves that answer. In a finite history the longest chain into an event gives its minimum rank. Converting that rank to seconds requires a clock. [Aligning records](../core/foundations/local-arrows#order) · [Selecting a direction](../core/foundations/selection-of-arrows#contact)
@@ -36,11 +44,18 @@ A reversible system can retain a measurable relation to an earlier event. The [d
 
 Timing an action can demand more evidence than identifying a period. On a four-position wheel, hide the start and allow one wrong bit in the record. With one final command to return to zero, a sensor reading $1100$ requires six samples and a sensor reading $1000$ requires seven. Both have period four. The difference comes from the minimum number of disagreements between records of distinct starts. [Return test and calibration](../core/foundations/common-history#trial)
 
+## When does the time of a reply carry information? {#replies}
+
+A pair of carriers has an output level that advances during recovery. A switch determines whether contact resumes when the levels meet. Call a pair live if it keeps changing under ordinary recovery. In the [specified dynamics](../core/foundations/continuation-goal#signal), two equal-length input sequences that both leave a pair live give the same final state. A readable difference at one deadline costs at least one live pair on some branch.
+
+Use independent pairs with separate inputs, no repair, exchanges or replacements. To answer $k$ successive binary questions and retain at least $b$ live pairs on every branch requires exactly **$b+k$ initially live pairs** at minimum. Allow up to three steps per question, with a common deadline for its two replies. Now let the sender announce when to read. One ready pair can signal by completing one or two cycles and end ready either way. Changing the timing channel changes the bound. [Proof and control](../core/foundations/continuation-goal#reserve)
+
 ## How to distinguish competing models {#cross-doc}
 
 | Experiment | Calibrate independently | Reserve for the test |
 |---|---|---|
 | [Common phase](../core/foundations/common-history#experiment) | Verify the repeating signal and the offset convention. | Replace offset 3 by 2. The pair $0,2$ occurs, the triple $0,1,2$ never does. Letting each offset choose its own start restores both. |
+| [Exchange of records](../core/foundations/continuation-goal#experiment) | Run two copies from zero with full erasure for 14 steps, using sensors 2 and 3 on one and 3 and 4 on the other. Both reach level 4, with records 5 and 3. | Use identical sensors from now on and exchange only the records. Test threshold 5 immediately. The receiver continues in the copy now holding 5, the original in the one holding 3. Waiting for readiness and hiding the labels erases the distinction. |
 | [CHSH correlations](./quantum-mechanics/measurement#bell) | Check the integer response laws and the replay of each pair of signs. | Compare a sequence of two right buttons across preparations. Equal single-button frequencies alone allow $S=4$. |
 | [Travel time](./gravity/emergent-geometry#probes) | Set clock units, detector thresholds and the rule for registering a missed arrival. | Compare two probes on a different route. A discrepancy beyond the stated uncertainty rules out the proposed common distance. |
 

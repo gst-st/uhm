@@ -8,7 +8,9 @@ description: "Support of the octonionic three-form and a conditional interaction
 
 ## Support of the trilinear form {#теорема-фано-отбор-fijk}
 
-In an orthonormal imaginary-octonion basis define $f_{ijk}=\langle e_i e_j,e_k\rangle$. For distinct units, $f_{ijk}$ is nonzero exactly on an oriented Fano line and equals $+1$ or $-1$ according to the ordering. Mark $E=5$ and $U=6$. The unique third index is $A=1$ because $(5,6,1)$ is a line. Thus $f_{1EU}=1$ and $f_{kEU}=0$ for all $k\ne1$. Choosing another pair selects a different component by the same calculation. [Multiplication table](./g2-structure#октонионное-умножение-и-g2).
+Choose the orthonormal octonionic frame of the [multiplication table](./g2-structure#октонионное-умножение-и-g2). The tensor $f_{ijk}=\langle e_i e_j,e_k\rangle$ has entries $\pm1$ on ordered Fano triples and zero elsewhere. Mark $E=5$ and $U=6$. The line $(5,6,1)$ gives $f_{1EU}=1$ and $f_{kEU}=0$ for $k\ne1$. Another pair can select the same index. For example, $(7,1,3)$ gives $f_{137}=1$. Each index completes three pairs.
+
+Orthonormality alone is insufficient. Keep $E,U$ fixed and rotate $e_1,e_2$ by $45^\circ$. The original product $e_Ee_U=e_1$ now has two nonzero components in the new frame.
 
 ## From a component to an interaction {#каппа-по-подавленным}
 

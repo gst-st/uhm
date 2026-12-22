@@ -11,7 +11,9 @@ The Frobenius and Bures metrics compare preparations. A physical distance compar
 
 ## A prediction in ticks {#probes}
 
-Place stations A, B and C in order along a chain. Suppose the front of each detectable signal advances by one cell per tick. Calibrate both clocks on AB, where each probe takes two ticks. The first probe takes three ticks on BC. If the probes share a distance, the second must now give **three ticks on BC and five on AC**. Four ticks on BC would exclude a single conversion of units if the disagreement exceeds the calibration error.
+Place stations A, B and C in order along a chain. Compare first arrivals with a fixed clock conversion for each probe and no unknown delay at a station. Both probes take two ticks on AB after calibration. The first takes three on BC. A common distance requires **three ticks on BC** for the second probe. Four ticks would rule out a single conversion factor if the difference exceeds the combined uncertainty.
+
+What should AC give? If travel times add along this chain, the answer is **five ticks**. For instance, a detectable front can advance one cell per tick along a unique path with no waiting. A common metric by itself gives only $1\le d(A,C)\le5$ in these units. A shorter arrival could expose a shortcut.
 
 Interference can hide an arrival. Reverse the sign of the amplitude on one arm and repeat. The leading amplitudes $a+b$ and $a-b$ can vanish together only if both paths are silent. With absolute intensity error at most $e$ and $\|a\|^2+\|b\|^2>2e$, a threshold between $e$ and $\|a\|^2+\|b\|^2-e$ separates at least one leading signal from the quiet baseline. Record every missed arrival. [Propagation and interference](../../geometry/response-metric)
 
@@ -19,7 +21,7 @@ With a complete catalogue of transfers, attainable finite costs and relay compos
 
 ## When do two instruments agree on three directions? {#directions}
 
-A different experiment counts distinguishable preparations reached by programs of increasing length. Under exchange, restoration, a reachable minimum and a shared finite set of commands, dimension can still vary. Assume also that each instrument sees a nonzero direction, the same programs restore both starts and their summed signal obeys the deflection laws with a live perpendicular pair. Then [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and growth is cubic.
+Count distinguishable preparations reached by programs of increasing length. Give both instruments the same complete finite command alphabet and fix the units before adding their readings. Each integer channel must satisfy [exchange and restoration](../../core/foundations/selection-and-observers#exchange), admit a reachable minimum and see a nonzero direction. For each command one program must restore both instruments at their respective starts. If the sum obeys the [deflection laws](../../core/foundations/selection-and-observers#turn) with a live perpendicular pair, [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and both counts grow cubically.
 
 For example, weight the three squared coordinates by $(1,2,1)$ on one instrument and $(2,1,2)$ on the other. The sum weights all axes equally. The first two axes have ratios $1/2$ and $2$ between instruments. No common scale exists. Interpreting these directions as physical displacements still requires independent signal tests.
 
@@ -37,11 +39,11 @@ $$
 
 Restricting the matrix to selected coordinates defines another readout. There is no invariant real spatial triplet of the six non-clock axes (§4.3).
 
-### 1.2 From Pre-metric to Metric: Thermodynamic Limit
+### 1.2 A spectrum of charges
 
-**T-117.** For bounded single-site observables, the commutator of their site averages scales as $O(M^{-1})$: only the $M$ same-site terms survive the $1/M^2$ normalization. The use of a fluctuation central limit theorem for interacting dynamics separately requires clustering. [T-117](/docs/proofs/physics/emergent-manifold#теорема-коммутативность-макроалгебры)
+**T-117 [T].** Average two uniformly bounded single-site observables over $M$ tensor factors. Operators on different factors commute, leaving at most $M$ terms divided by $M^2$ in the commutator of the averages. Its norm is $O(M^{-1})$. A probability law for fluctuations needs separate assumptions on the state and correlations. [Commutator bound](/docs/proofs/physics/emergent-manifold#теорема-коммутативность-макроалгебры)
 
-**T-119.** Generic commutativity gives a spectrum, without fixing its dimension. Here one chooses three commuting generators of a maximal torus of $\mathrm U(3)$. Their averages fill an octahedron, their centered $\sqrt M$-scaled fluctuations fill $\mathbb R^3$, and the minimal unitization of $C_0(\mathbb R^3)$ has spectrum $S^3$. This identifies the algebra used in T-120. A metric still enters through the Dirac operator $D$. [T-119](/docs/proofs/physics/emergent-manifold#теорема-эмерджентное-пространство)
+**T-119 [T].** Choose the three commuting generators of the specified maximal torus of $\mathrm U(3)$. The joint spectra of their averages become dense in an octahedron. Center at its interior origin and scale by $\sqrt M$. The allowed values now approximate every point of $\mathbb R^3$. Choosing the minimal unitization of $C_0(\mathbb R^3)$ gives spectrum $S^3$. A distance on this spectrum still depends on a Dirac operator $D$ through the [spectral construction](/docs/proofs/physics/emergent-manifold#теорема-эмерджентное-пространство)
 
 $$
 d_{\text{Connes}}(x, y) = \sup\{|f(x) - f(y)| : \|[D, f]\| \leq 1, \; f \in \mathcal{A}_{\text{macro}}\}
@@ -71,44 +73,31 @@ Spatial localization would require an independently specified map from preparati
 
 ## 3. Information Geometry
 
-### 3.1 Fisher–Rao Metric
+### 3.1 Accuracy of parameter estimation
 
-:::tip [T] Quantum Fisher metric (standard result)
-The natural Riemannian metric on $\mathcal{D}(\mathcal{H})$ is the quantum Fisher metric:
+On a smooth family of full-rank states, define the symmetric logarithmic derivatives by $\partial_i\rho=\{\rho,L_i\}/2$. The corresponding quantum Fisher information matrix is
 
 $$
 g_{ij}^{(F)}(\rho) = \frac{1}{2}\mathrm{Tr}\!\left(\rho\{L_i, L_j\}\right)
 $$
 
-where $L_i$ are logarithmic derivatives: $\partial_i \rho = \frac{1}{2}\{\rho, L_i\}$.
-:::
-
-This metric defines the "distance" between quantum states and is connected to quantum estimation via the Cramér–Rao inequality:
+For $n$ independent preparations and a locally unbiased estimator of the parameter vector, the quantum Cramér–Rao bound at a regular point with invertible $g^{(F)}$ gives
 
 $$
-\mathrm{Var}(\hat{\theta}_i) \geq [g^{(F)}(\rho)]^{-1}_{ii}
+\mathrm{Var}(\hat{\theta}_i)\ge \frac{[(g^{(F)})^{-1}]_{ii}}{n}.
 $$
+
+A single measurement need not attain all these bounds simultaneously. An [isolated pair of levels](./einstein-equations#теорема-информационно-гравитационная-взаимность) gives an exact phase example.
 
 ### 3.2 Minimality of the Bures metric {#единственность-метрики-бюреса}
 
-In the **classical** case the Fisher–Rao metric is the unique (up to normalization) monotone Riemannian metric on the simplex of probability distributions (Chentsov theorem, 1982). In the **quantum** case uniqueness is broken: by the Petz theorem (1996), on $\mathcal{D}(\mathcal{H})$ there exists an entire **family** of monotone metrics, parametrized by operator-monotone functions $f$.
-
-:::warning Theorem (Privileged status of the Bures metric) [T]
-The Bures metric (Axiom A2 of UHM) is distinguished within the Petz class as the **minimal** monotone metric:
-
-$$
-g_{\text{Bures}}(\rho) \leq g_f(\rho) \quad \text{for any monotone } g_f \text{ (Petz, 1996)}
-$$
-
-Explicit formula:
+The Petz family contains many quantum metrics contractive under channels. Fix a common normalization on commuting states. The symmetric logarithmic derivative metric is minimal in that family [T]. With the Bures distance convention below, its infinitesimal squared length is four times the Bures one, $g^{(F)}=4g_{\rm Bures}$. Comparing metrics with different normalizations would change the inequality by a constant factor.
 
 $$
 d_B(\rho_1, \rho_2) = \sqrt{2\left(1 - \mathrm{Tr}\sqrt{\sqrt{\rho_1}\rho_2\sqrt{\rho_1}}\right)}
 $$
 
-:::
-
-Minimality compares normalized monotone metrics on the state space. It supplies no physical length scale.
+A calibration of physical length would have to relate these state measurements to the signal experiment.
 
 ### 3.3 From Information Geometry to the Spacetime Metric
 
@@ -118,7 +107,7 @@ $$
 (\mathcal{A}_{\text{int}}, \mathcal{H}_{\text{int}}, D_{\text{int}}) = \left(\mathbb{C} \oplus M_3(\mathbb{C}) \oplus M_3(\mathbb{C}), \; \mathbb{C}^7, \; D_{\text{Gap}}\right)
 $$
 
-This finite operator triple is an abstract internal datum on $\mathbb{C}^7$, not a KO-dimension-6 Standard Model fermion bimodule (KO-dimension six is impossible on $\mathbb{C}^7$ by T-65, and the 7D Standard Model bimodule embedding T-178 is withdrawn [✗]). Computing the Connes distance on a manifold uses the **external** Dirac operator $D_M$ of its metric. The finite $D_{\rm int}$ acts on a different factor. No equality of Bures distances and physical spacetime intervals follows from forming this product.
+A KO-dimension-six grading would have two subspaces interchanged by an antiunitary and hence of equal dimension. Seven is odd, ruling out that Standard Model bimodule (T-178 [✗]). In a product the internal operator and the manifold Dirac operator act on different factors. The latter encodes the Riemannian distance. [Module test](../../proofs/physics/bimodule-construction#бимодульная-конструкция)
 
 | Level | Metric | Space | Determines |
 |---------|---------|--------------|------------|
@@ -132,7 +121,7 @@ This finite operator triple is an abstract internal datum on $\mathbb{C}^7$, not
 
 ### 4.1 Charge-Fluctuation Product $\mathbb{R}\times S^3$ [C]
 
-The macroscopic fluctuations of the three selected commuting charges fill $\mathbb R^3$. Minimal unitization gives $C(S^3)$. Two of the three charges are colour Cartan generators $\subset \mathrm{SU}(3)_C \subset G_2$, creating a direct Coleman–Mandula obstruction to identifying their joint spectrum with physical spatial coordinates; interpreting the spectrum as ordinary space is therefore an external premise `[I]`. T-118 supplies a time coordinate in the depth-clock scaling limit. [T-119 and T-120](/docs/proofs/physics/emergent-manifold#теорема-эмерджентное-пространство)
+Two combinations of the chosen charges generate the colour Cartan subalgebra. Interpreting these internal labels as positions [I] would require explaining how spatial and internal transformations act on the same measured states. A Coleman–Mandula argument additionally needs its scattering hypotheses. T-118 obtains a real coordinate by refining a depth mesh about a receding basepoint. The mesh and its calibration remain inputs. [T-118–T-120](/docs/proofs/physics/emergent-manifold#теорема-эмерджентное-время)
 
 ### 4.2 Inputs to the product construction
 
@@ -152,16 +141,10 @@ With $\mathrm{SU}(3)=\mathrm{Stab}_{G_2}(e_O)$ the real representation is $\math
 
 ### 5.1 Spectral Action
 
-For a supplied four-dimensional spin geometry and internal operator, the spectral action is
+For a closed four-dimensional Riemannian spin geometry and a fixed internal operator take $S_{\rm spec}=\mathrm{Tr}\,f(D^2/\Lambda^2)$ with a smooth rapidly decreasing cutoff. Keep the leading volume and scalar curvature terms in the large-$\Lambda$ expansion and write them in the Euclidean convention
 
 $$
-S_{\text{spec}}[\mathcal{A}, D] = \mathrm{Tr}\!\left(f(D^2/\Lambda^2)\right) + \frac{1}{2}\langle\psi, D\psi\rangle
-$$
-
-where $f$ is a smooth cutoff function, $\Lambda$ is the scale. Expansion in a series in $\Lambda$ gives:
-
-$$
-S_{\rm grav}=\frac{1}{16\pi G}\int_{M^4}(R-2\Lambda_{\rm CC})\sqrt g\,d^4x .
+S_{\rm grav}=-\frac{1}{16\pi G}\int_{M^4}(R-2\Lambda_{\rm CC})\sqrt g\,d^4x .
 $$
 
 This is the volume and Einstein–Hilbert part of the heat-kernel expansion. Other coefficients can include curvature-squared and internal-field terms. Their content depends on the supplied triple and cutoff. A Standard Model matter action needs its fermion module, representation and couplings. The seven-dimensional register supplies none of that spectrum. [Spectral action and matter inputs](/docs/physics/gravity/quantum-gravity#теорема-полное-спектральное-действие)
@@ -172,36 +155,14 @@ This is the volume and Einstein–Hilbert part of the heat-kernel expansion. Oth
 |-----------|--------|---------|
 | Product $\mathbb R\times S^3$ | **[T]** for the selected algebras on supplied Riemannian data | [T-120](/docs/proofs/physics/emergent-manifold#теорема-произведение-троек) |
 | Einstein–Hilbert term from spectral action | **[T under supplied product geometry, elliptic Dirac operator and cutoff]** | [T-65](/docs/physics/gravity/quantum-gravity#теорема-полное-спектральное-действие) · [Einstein equations](/docs/physics/gravity/einstein-equations) |
-| Cosmological constant $\Lambda_{\text{CC}} > 0$ | **[H]** physical bridge; positivity follows conditionally for the selected positive readout | [T-71](/docs/core/foundations/consequences#теорема-лямбда-положительна) |
+| Positive physical $\Lambda_{\rm CC}$ | **[H]** The chosen matrix readout is positive away from $I/7$ for positive scale. | [T-71](./cosmological-constant#теорема-лямбда-положительна) |
 | Lovelock classification | **[T]** under the four-dimensional metric and differential hypotheses | [T-121](/docs/proofs/physics/emergent-manifold#теорема-лавлок-замыкание) |
-| Vacuum topology $\Sigma^3 \cong S^3$ | **[T]** for the selected spatial algebra (T-119); round metric and $k=+1$ slicing **[C at supplied field, symmetry and global conditions]** | [T-120b](/docs/proofs/physics/emergent-manifold#следствие-вакуумная-топология) |
+| Spatial spectrum $S^3$ | **[T]** for minimal unitization. A round metric and global $k=+1$ slicing need additional symmetry and global conditions **[C]**. | [T-120b](/docs/proofs/physics/emergent-manifold#следствие-вакуумная-топология) |
 
 ### 5.3 What Lovelock's classification assumes
 
 In four dimensions the classification under the stated locality, covariance, symmetry, divergence and differential conditions gives linear combinations of the Einstein tensor and the metric. It leaves the coefficients free. Higher-curvature terms can change the differential order. [Field equations and limitations](./einstein-equations#34-ограничения-аргумента-лавлока)
 
-## 6. Operational Network Geometry and Connection with Other Sections
+## 6. A test after calibration
 
-Whereas the spectral-triple route imports a continuum manifold metric through $D_M$, the constructive operational route builds distances directly from intervention costs, first-arrival timing, and probe calibration on finite and limiting networks ([Response Metric](/docs/geometry/response-metric), [Common Limiting Metric](/docs/geometry/common-limit), [Verified Network Results](/docs/reference/network-results)).
-
-| Topic | Page | Connection |
-|------|----------|-------|
-| Response metric | [Response metric](/docs/geometry/response-metric) | Operational distances from minimal intervention cost and first-arrival timing |
-| Common limiting metric | [Common limiting metric](/docs/geometry/common-limit) | Constructive scaling limits of network probe metrics |
-| Emergent manifold $M^4$ | [Emergent manifold](/docs/proofs/physics/emergent-manifold) | Product-triple construction on supplied geometry and Coleman–Mandula obstruction (T-117–T-121) |
-| Einstein equations | [Einstein equations](/docs/physics/gravity/einstein-equations) | Conditional Einstein–Hilbert variation on supplied 4D geometry (T-65) and exact QFI lemma (T-264) |
-| Cosmological constant | [Cosmological constant](/docs/physics/gravity/cosmological-constant) | Volume-response identifiability and open sign/magnitude of $\Lambda$ |
-| Berry phase | [Berry phase](/docs/physics/cosmology-phys/berry-phase) | Holonomy for a specified connection and exact no-go theorems |
-| $G_2$ | [Octonionic structure](/docs/physics/gauge-symmetry/g2-structure) | Stabilizer of the chosen clock axis |
-| Coherence matrix | [Coherence matrix](/docs/core/dynamics/coherence-matrix) | Definition of $\Gamma$ and coherences $\gamma_{ij}$ |
-
----
-
-**Related documents:**
-- [Response metric](/docs/geometry/response-metric)
-- [Common limiting metric](/docs/geometry/common-limit)
-- [Verified network results](/docs/reference/network-results)
-- [Einstein equations](/docs/physics/gravity/einstein-equations)
-- [Quantum gravity](/docs/physics/gravity/quantum-gravity)
-- [Spacetime](/docs/core/foundations/spacetime)
-- [Emergent manifold](/docs/proofs/physics/emergent-manifold)
+Use [independent probes](../../geometry/response-metric) to determine whether one distance fits the travel times. Change the resolution and check the [limiting distances](../../geometry/common-limit) on the same routes. A model of gravity must also predict how the calibrated readings change when we move a source. This last experiment can distinguish models sharing the initial metric. [Network results](../../reference/network-results) · [Field equations](./einstein-equations)

@@ -19,7 +19,9 @@ Increasing $M_X$ by one decade then raises the partial lifetime by four decades.
 
 ## A test with a second channel {#каналы}
 
-A bound on one partial lifetime constrains the corresponding operator coefficient. Using that bound to set the mediator scale spends it as input. If the same field model independently fixes the relative flavour couplings and matrix elements, a ratio of two partial rates can cancel a common $M_X^{-4}$ factor. Another channel can then distinguish competing operator assignments. Several contributing operators also require relative phases. [Conditional experimental comparisons](../../reference/frontier-ledger).
+If one operator dominates and its matrix element is known, a lower bound on the partial lifetime gives an **upper bound** on the magnitude of its coefficient. Saturating that bound to set a mediator scale adds an assumption. If several amplitudes interfere, the data constrain their sum.
+
+Suppose the field model fixes $\Gamma_f=C_f/M_X^4$ in two channels. For the same proton exposure $\mathcal E$ and calibrated efficiencies $\epsilon_f$, the expected signal counts are $s_f=\mathcal E\epsilon_f\Gamma_f$. Thus $s_1/s_2=\epsilon_1 C_1/(\epsilon_2 C_2)$ when $s_2>0$. Compare the predicted counts including backgrounds. A zero observed count in the second channel does not justify dividing by that count. [Conditional experimental comparisons](../../reference/frontier-ledger)
 
 ## Sensitivity to the intermediate spectrum {#chain-a2-proton-decay}
 

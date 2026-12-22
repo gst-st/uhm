@@ -83,7 +83,7 @@ $$
 
 [T] The first application advances one stage. Induction doubles the advance. Substitution proves the converse. One fixed input $c_0$ now distinguishes all the names through their outputs, provided these codes can be read. The count concerns represented actions. Their physical duration and energy cost remain unspecified.
 
-[T] The two routes to motion are distinct. On pairs of depth and label, let an address add its depth to the operand and update the label by any table with an idle row. Greater depths reach everything below, and at equal depths an object reaches only itself. Every depth-one address moves forever under self-application. For labels $0,1,2$ let row $1$ send $0,1,2$ respectively to $2,0,2$, leaving the other rows idle. At address $(1,1)$ and input $(0,0)$ the two tests return $(2,0)$ and $(2,2)$. Motion persists despite failure of doubling on the labels. Conversely, with a single label the law holds, yet the zero-depth seed stays fixed. Which state was prepared matters.
+[T] The two routes to motion are distinct. On pairs of depth and label, let an address add its depth to the operand and update the label by any table with an idle row. Greater depths reach everything below, and at equal depths an object reaches only itself. Every depth-one address moves forever under self-application. For labels $0,1,2$ let row $1$ send them respectively to $2,0,2$, leaving the other rows idle. At address $(1,1)$ and input $(0,0)$ the two tests return $(2,0)$ and $(2,2)$. Motion persists despite failure of doubling on the labels. Conversely, with a single label the law holds, yet the zero-depth seed stays fixed. Which state was prepared matters.
 
 ## What makes an allowed step inevitable? {#occurrence}
 
@@ -91,9 +91,9 @@ $$
 
 [T] Every complete history from $x$ contains a change exactly when
 
-$
+$$
 (\exists y\ R(x,y))\ \land\ \neg R(x,x).
-$
+$$
 
 At a dead end or with a self-loop the constant history is complete. Otherwise every history changes on the first opportunity. This allows nondeterministic alternatives and uses no probability measure. A requirement to eventually take a particular enabled edge would restrict the histories further.
 

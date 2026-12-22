@@ -395,7 +395,7 @@ $$
 - **In psychology `[I]`:** alexithymia → impaired recovery → burnout → social withdrawal → ...
 - **In organisations `[I]`:** reflection deficit → unnoticed problems → financial losses → fragmentation → ...
 
-Within the model, intervening to restore E-coherence interrupts the feedback loop before $P$ crosses below $P_{\mathrm{crit}}$ (see [Stability](./stability)).
+[T] Check each arrow separately. For regeneration $\kappa(M-\Gamma)$ the purity contribution is $2\kappa(\mathrm{Tr}(\Gamma M)-P)$. At $M=I/7$ this is negative whenever $\kappa>0$ and $P>1/7$. Increasing $\kappa$ can then accelerate loss of purity even if $\mathrm{Coh}_E$ rises. To claim that an intervention avoids crossing a threshold, specify the target and bound the [whole trajectory](./stability).
 
 ---
 

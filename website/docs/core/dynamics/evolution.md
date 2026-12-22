@@ -101,14 +101,14 @@ The full equation $\mathcal{L}_\Omega[\Gamma] = -i[H_{eff}, \Gamma] + \mathcal{D
 
 The reflection measure $R = 1/(7P)$ is defined through $\rho^*_{\mathrm{diss}} = I/7$ (iteration level 0) and **does not depend** on the full $\varphi$.
 :::
+:::info What one numerical step guarantees
+First set $\Gamma'=e^{\Delta\tau\mathcal L_0}(\Gamma)$. Then set $\Gamma''=(1-\alpha)\Gamma'+\alpha\varphi(\Gamma')$, with $0<\alpha\le1$. This is a split update with an explicit relaxation step. Identifying it with a continuous flow requires a step-size rule and a convergence argument.
 
-:::info Split-step method: resolving apparent circularity
-The nonlinearity $\mathcal{R}$ (dependence on $\varphi(\Gamma)$) is resolved by **step splitting** (Lie–Trotter):
-
-1. **Linear step:** $\Gamma' = e^{\Delta\tau \cdot \mathcal{L}_0}[\Gamma]$ — the linear part is applied (Hamiltonian + dissipator), **not depending on φ**
-2. **Nonlinear step:** $\Gamma'' = (1-\alpha)\Gamma' + \alpha\,\varphi(\Gamma')$ — regeneration with φ computed from the *previous* state $\Gamma'$
-
-Analogue: operator splitting in numerical PDE. *Corrected 2026-09-25:* the box said that "the scheme converges to the fixed point by the Banach theorem, since φ is a contracting map with coefficient $k = 1 - R < 1$". The factor $k$ multiplies the deviation from $I/7$, $\varphi_{\mathrm{coh}}(\Gamma) - I/7 = k\,\mathcal{P}_\alpha(\Gamma - I/7)$; it is not a Lipschitz constant, and $\varphi_{\mathrm{coh}}$ is not a contraction: along $\Gamma = (1-s)I/7 + s\,e_0$ its derivative at the pure state $s = 1$ is $54/49 > 1$, and its largest value on that ray is $9/8$, at $s = 1/\sqrt2$, $P = 4/7$ — the Lipschitz constant of $\varphi_{\mathrm{coh}}$ ([three maps](/docs/core/operators/phi-operator#три-определения)). What is true [T]: for $\varphi_{\mathrm{coh}}$ one step $S = [(1-\alpha)\,\mathrm{id} + \alpha\varphi_{\mathrm{coh}}] \circ e^{\Delta\tau\mathcal{L}_0}$ gives $\|S(\Gamma) - I/7\|_F \leq (1 - \alpha/7)\|\Gamma - I/7\|_F$ ($e^{\Delta\tau\mathcal{L}_0}$ is unital and does not increase the Hilbert–Schmidt norm, $k \leq 6/7$, $\|\mathcal{P}_\alpha\| \leq 1$), so the scheme converges geometrically — to $I/7$, as [dead isolation](#теорема-мёртвая-изоляция) requires. For a self-model that keeps an isolated holon alive no global contraction exists: at $H = 0$ the step with $\varphi_s$ has at least eight fixed points ($I/7$ and every $e_m$), and the scheme converges only locally, near a hyperbolic attractor (`test_phi_coh_contracts_toward_i7_but_is_not_a_contraction`).
+[T] Take a unital CPTP linear step and the [coherence map](/docs/core/operators/phi-operator#три-определения). The linear step fixes $I/7$ and is nonexpansive in Hilbert–Schmidt norm by the operator Schwarz inequality and trace preservation. The coherence map multiplies the projected displacement from $I/7$ by $1-R\le6/7$. Thus
+$$
+\|\Gamma''-I/7\|_F\le(1-\alpha/7)\|\Gamma-I/7\|_F .
+$$
+Fixed positive $\alpha$ gives geometric convergence to $I/7$. This bound compares every state with one centre. For two moving states the factor depends on the input. On the preserved diagonal ray $\Gamma_s=(1-s)I/7+se_0$ the output coordinate is $6s^3/(1+6s^2)$ with derivative $9/8$ at $s=1/\sqrt2$. For a different map even the fixed points change. At $H=0$ with coordinate pinching, $\varphi_s$ preserves $I/7$ and every $e_m$. [Isolation](#теорема-мёртвая-изоляция)
 :::
 
 ## Components of the equation

@@ -170,7 +170,9 @@ $$
 
 Necessity follows by substitution; sufficiency defines $j$ using any history in the observed fibre **[T]**. This is Autogeny's observation-factorisation criterion, not a computability theorem.
 
-If preserved and interrupted histories yield the same retained record, that record alone cannot decide between them. Better diagnostics must retain the missing distinction: provenance, causal transitions, the properties actually maintained and the failures left unresolved. This gives “continuity” an investigable content without pretending that a snapshot contains an entire person.
+Consider two histories from the [memory exchange](/docs/core/foundations/continuation-goal#experiment). Define $J$ to be one if the original device remains able to reply to a new input and zero otherwise. Let $D$ return only the level of the ready device once recovery is complete. Both histories give 5. In one the original recovers, in the other it stops and the receiver takes over. Thus $J$ has no decoder from $D$. A record of which device reached readiness would suffice for this question.
+
+This example separates the continuation of a function from the persistence of its carrier. A record that answers both questions can still leave the identity of an experiencing subject undecided.
 
 ## 5. Copying and transfer {#no-cloning}
 

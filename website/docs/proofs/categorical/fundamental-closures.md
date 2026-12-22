@@ -332,10 +332,9 @@ the spectrum of $\Gamma_{1/\sqrt6} = (1 - \tfrac{1}{\sqrt6})\,I/7 + \tfrac{1}{\s
 **(iv)** A unital channel maps $\rho$ to $\sigma$ if and only if $\lambda(\sigma) \prec \lambda(\rho)$ (P. M. Alberti, A. Uhlmann, *Stochasticity and Partial Order*, Reidel 1982). Let $\tau \in \overline{\mathcal{W}}$ with $\lambda(\tau) \prec s_1$. Then $P(\tau) \leq P(s_1) = 2/7 \leq P(\tau)$, and strict Schur-convexity of $\sum\lambda_i^2$ makes $\lambda(\tau)$ a permutation of $s_1$. But $s_1 \not\prec (\tfrac13, \tfrac13, \tfrac13, 0, 0, 0, 0)$, as $0.4928 > 1/3$. A terminal object would be reachable from both.
 
 **(v)** $P(\Gamma_{\eta_\infty}) = 5/14$, $0.334$, $0.317$ at $\alpha = 0, 1/2, 1$ (Theorem 10.1(b)), in $(2/7, 3/7]$, and $\eta_\infty \in [0.4507, 0.5] > 1/\sqrt6 = 0.4082$. Then $\Gamma_{1/\sqrt6} = s\,\Gamma_{\eta_\infty} + (1-s)\,I/7$ with $s = 1/(\sqrt6\,\eta_\infty) \in (0, 1)$, and (i) applies.
+**(vi)** $C_{HS} = P - P_\text{diag}$ (direct HS decomposition) and $P_\text{diag} = \sum_i\gamma_{ii}^2 \geq 1/7$ by Cauchy–Schwarz, with equality exactly at $\gamma_{ii} = 1/7$. $C_\text{rel}(\rho) = S(\Delta(\rho)) - S(\rho)$ and $\Delta(\rho) = I/7$ on uniform-diagonal states.
 
-**(vi)** $C_{HS} = P - P_\text{diag}$ (direct HS decomposition) and $P_\text{diag} = \sum_i\gamma_{ii}^2 \geq 1/7$ by Cauchy–Schwarz, with equality exactly at $\gamma_{ii} = 1/7$. $C_\text{rel}(\rho) = S(\Delta(\rho)) - S(\rho)$ and $\Delta(\rho) = I/7$ on uniform-diagonal states. The twirl: $\int_{G_2} g\rho g^\dagger\,dg = I/7$ by Schur's lemma, since $G_2$ acts irreducibly on $\mathbb{C}^7$, and each $T_a$ is traceless. $\blacksquare$
-
-**Numerical check** (scratch run, 2026-09-26). Twenty thousand random spectra scaled onto $P = 2/7$: the best $H_{1/2}$ ($1.7893$) and $H_1$ ($1.6019$) are at $s_1$; the best $H_3$ ($1.2181$) and $H_\infty$ ($1.1225$, below $H_\infty(s_3) = 1.1783$) are at spectra with three large and four small eigenvalues, not at $s_1$.
+With normalized Haar measure the average $\int_{G_2}g\rho g^\dagger\,dg$ commutes with the group action. Each eigenspace is invariant. Irreducibility on $\mathbb C^7$ allows only one eigenvalue and unit trace fixes it at $1/7$. Hence the average is $I/7$ and pairs to zero with every traceless $T_a$. $\blacksquare$
 
 ### 16.3. Categorical interpretation {#t-222-categorical}
 

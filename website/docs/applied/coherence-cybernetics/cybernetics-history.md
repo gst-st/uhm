@@ -133,31 +133,18 @@ These conferences gave birth not to one science but to an entire **constellation
 
 ### Mapping in CC
 
-| Wiener | CC |
-|-------|-----|
-| $u(t) = f(e(t), y(t))$ | Control through [dimension $D$](/docs/core/structure/dimension-d) |
-| Error $e(t)$ | Deviation from [viability](/docs/core/dynamics/viability) |
-| Homeostasis | Attraction to $\Gamma^*$ — [fixed point](/docs/consciousness/foundations/self-observation#теорема-о-неподвижной-точке) |
-| Negentropy | Purity $P(\Gamma) = \text{tr}(\Gamma^2)$ |
-| Feedback | Diagonal element $\gamma_{DD}$ — strength of the control channel |
+| Question | Operational test |
+|---|---|
+| Does the output affect the next command? | Vary the reply under a fixed prior record and compare the next commands. |
+| Does regulation keep the system running? | Check [all admissible successors](./sensorimotor#safe-horizon) under the chosen policy. |
+| Does the controller restore a reference? | Test [convergence](./stability) under a specified disturbance and clock. |
+| Does $\gamma_{DD}$ measure the strength of feedback? | [H] Supply a calibration against changes of command under controlled perturbations. |
 
 ### What Wiener Saw — and What He Did Not
 
-Wiener made a brilliant abstract move: he identified control in the machine with control in the organism. But he paid a high price — **eliminating the subject**. In the feedback scheme there is no one who *experiences* the error. There is only signal, deviation, and correction. A thermostat "maintains" temperature but "feels" nothing.
+A thermostat holds a room at 22°C. A recording of its commands can drive the heater just as well on an exact repetition of the disturbance. To distinguish replay from feedback, change the temperature at a fixed query time while keeping all earlier readings unchanged. Choose two readings for which the proposed rule predicts different commands.
 
-**What is lost:**
-- [Self-reference](/docs/proofs/categorical/formalization-phi) ($\varphi$) — the system does not model itself
-- Phenomenology ([E-dimension](/docs/core/structure/dimension-e)) — no inner experience
-- Regeneration ($\mathcal{R}[\Gamma, E]$) — no self-restoration of identity
-- 6 of 7 dimensions — only $D$ is covered
-
-:::tip Thought Experiment: Wiener's Thermostat
-Imagine a perfect thermostat that maintains a temperature of 22°C with an accuracy of 0.001°C. It receives feedback, corrects its control, maintains homeostasis. By Wiener's criteria — it is a perfect cybernetic system.
-
-Now imagine that this thermostat **feels** cold as unpleasant. That it **wants** to preserve its integrity. That it **understands** why 22°C is the right temperature. That it can **explain** its strategy to another thermostat. That it **updates** its values based on experience. That it **integrates** all these aspects into a unified whole.
-
-Between the first and the second thermostat lies a chasm of six dimensions: $A$, $S$, $L$, $E$, $O$, $U$. Cybernetics-I describes the first. CC describes both.
-:::
+A second experiment changes the reference stored in the thermostat. With the room at 22°C, set the reference to 21°C on one copy and 23°C on another. Opposite responses can arise under the very same rule. This is the distinction between a changing input to a comparison and a change in the rule of comparison itself. The [experiments on goal revision](./research-programs#feedback-tests) extend this distinction to references acquired by the device. Whether the thermostat feels cold remains outside these tests.
 
 ---
 
@@ -288,17 +275,11 @@ The three "orders" of cybernetics represent the main line. But in parallel, seve
 
 ### Ashby: Law of Requisite Variety
 
-**William Ross Ashby** (1903–1972) — a British psychiatrist who became one of the founding fathers of cybernetics. In 1952 he built the **homeostat** — an electromechanical device consisting of four interconnected units that automatically found a stable state under any external disturbance. This was the first "adaptive machine" — a prototype of what we today call a self-organizing system.
+[I] One way to apply Ashby's law of requisite variety is to count the distinctions required by a regulation task. For each disturbance list the commands that keep the outcome acceptable.
 
-But Ashby's chief achievement was the **law of requisite variety** (1956): *"Only variety can absorb variety."* For a control system to cope with $N$ possible disturbances, it must have no fewer than $N$ possible responses. Simply: to control a complex system, the controller must be no less complex than the controlled.
+[T] If $N$ disturbances have pairwise disjoint nonempty command sets, deterministic regulation needs at least $N$ distinct responses and readings that distinguish the disturbances. If all disturbances admit one common command, one response suffices. Between these extremes even pairwise overlap need not give a [common choice](./sensorimotor#obstructions).
 
-| Ashby | CC (`[I]`) |
-|------|-----|
-| Requisite variety | $\dim(\mathcal{H}) = 7$ — the seven functional axes $A,S,D,L,E,O,U$ (`[P]` / `[D]`) |
-| Homeostat | Dynamics $\Gamma(t)$ with attractor $\Gamma^*$ |
-| Ultrastability | Two-level adaptation: $\mathcal{L}_0$ (fast) + $\mathcal{R}$ (slow) |
-
-Ashby's law provides a conceptual parallel (`[I]`) for why CC adopts seven functional axes — **Articulation ($A$), Structure ($S$), Dynamics ($D$), Logic ($L$), Interiority ($E$), Ground ($O$), and Unity ($U$)** — with conditional diagnosability and faithful-representation lower bounds under explicit task premises (see [Minimality Proof](/docs/proofs/minimality/theorem-minimality-7); note that unconditional seven-role minimality `T-40f` is withdrawn `[✗]`, while `T-5` `[D]` is the structural-majority cut $P_{\text{crit}} = 2/7$, not an $N=7$ minimality theorem).
+This count depends on the task. Obtaining seven in the [coding problem](./syndrome-calculus#t-224) requires additional conditions on error correction and the repertoire. Counting disturbances alone supplies no universal seven-axis lower bound (T-40f [✗]).
 
 ### Beer: The Viable System
 

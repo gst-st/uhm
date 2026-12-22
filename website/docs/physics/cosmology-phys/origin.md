@@ -20,21 +20,26 @@ Look back $k$ steps and the mark is certain. Look forward by the same amount and
 
 To compare independent records, first check whether the events fit a [common order](../../core/foundations/local-arrows#order). To explain a persistent preference, specify the preparation and how records are renewed. Reversible contacts preserve joint entropy while redistributing information between the record and the environment. [Entropy balance](../../core/foundations/renewal-and-entropy#entropy)
 
+<a id="источник"></a>
+<a id="доказательство-нестабильности"></a>
+
 ## 1. Source and stationary state
 
 The state $I/7$ maximizes the entropy of a seven-level register. Choosing that register leaves the initial state of the Universe open.
 
-For a unital linear generator, $\mathcal L(I/7)=0$. Normalized Fano dephasing plus a Hamiltonian with connected coupling graph has this unique stationary density. In the HS inner product,
+Take only the seven Fano operators $K_\ell=\Pi_\ell/\sqrt3$ at a common rate $\gamma>0$, with a time-independent Hamiltonian. Every axis belongs to three lines and every pair to one. Thus $\sum_\ell K_\ell X K_\ell^\dagger$ leaves the diagonal fixed and multiplies each off-diagonal entry by $1/3$. The generator $\mathcal LX=-i[H,X]+\gamma(\sum_\ell K_\ell X K_\ell^\dagger-X)$ fixes $I/7$ in units with $\hbar=1$. Its Hilbert–Schmidt inner product satisfies
 
 $$
 \mathrm{Re}\langle X,\mathcal LX\rangle=-\frac{2\gamma}{3}\|X_{\mathrm{off}}\|_2^2\le0.
 $$
 
-Under that connectivity there are no stationary or purely imaginary traceless modes, and the finite-dimensional flow approaches $I/7$.
+Every mode with zero real part must therefore be diagonal. The commutator with a diagonal matrix has zero diagonal, so such a mode must commute with $H$. If the graph of nonzero off-diagonal entries of $H$ is connected, this forces all its diagonal entries to agree. Every traceless mode decays and every density matrix approaches $I/7$. For diagonal $H$ every population instead stays fixed. Adding [seven atomic operators at different rates](../quantum-mechanics/many-worlds) changes the decay coefficient.
+
+<a id="самоусиление"></a>
 
 A feedback term that vanishes at $I/7$ leaves this state stationary. A nonzero injection towards a different target can move it. The target and rate are additional inputs.
 
-## 2. Entropy rate (T-271)
+## 2. Entropy rate (T-271) {#t-271}
 
 **[T under full rank and a differentiable trajectory].** For $S(\rho)=-\mathrm{Tr}(\rho\log\rho)$ and $\mathrm{Tr}\dot\rho=0$,
 
@@ -42,16 +47,11 @@ $$
 \dot S=-\mathrm{Tr}(\dot\rho\log\rho).
 $$
 
-Units are nats; bits use $\log_2$. On the cone boundary the derivative may be infinite, so substituting $\log0$ needs a limiting argument.
+Natural logarithms give nats and base-two logarithms give bits. At the boundary a limiting derivative can be infinite.
 
-For the specified field $\dot\rho=-i[H,\rho]+\mathcal D\rho+a(\sigma-\rho)$:
+For $\dot\rho=-i[H,\rho]+\mathcal D\rho+a(\sigma-\rho)$ with $a\ge0$, the commutator contributes zero since $[\rho,\log\rho]=0$. Unital dephasing cannot decrease entropy and leaves every diagonal state fixed, including ones with purity above $2/7$. The injection contributes $-a\mathrm{Tr}((\sigma-\rho)\log\rho)$. The target $I/7$ can increase entropy, while injection towards a more populated eigenstate can reduce it. At stationarity the sum vanishes. A measured purity alone does not determine any rate.
 
-- $\dot S_H=0$, because $[\rho,\log\rho]=0$.
-- A unital semigroup does not decrease $S$. Fano dephasing fixes every diagonal state, including states with $P>2/7$, so its contribution is not universally strictly positive.
-- $\dot S_{\mathrm{inj}}=-a\mathrm{Tr}((\sigma-\rho)\log\rho)$ has no universal sign. A target $I/7$ can increase entropy; a purer target can decrease it in an appropriate region.
-- At stationarity the sum of **all** fluxes vanishes. Exactly two nonzero nonunitary contributions must balance, but their signs need separate hypotheses.
-
-Purity alone determines neither entropy nor its flux. The consciousness reading is an interpretation that a matrix derivative does not prove.
+<a id="количественные-оценки"></a>
 
 ## 3. Physical cost of erasure (T-273 and T-276)
 
@@ -61,32 +61,17 @@ $$
 \beta Q=\Delta S+I(S':R')+D(\rho'_R\|\rho_R),
 $$
 
-where $\Delta S=S(\rho_S)-S(\rho'_S)$ is system entropy decrease and $\beta=1/(k_BT)$. The last terms are nonnegative, giving $Q\ge k_BT\Delta S$. See [Reeb–Wolf](https://arxiv.org/abs/1306.4352).
+where $\Delta S=S(\rho_S)-S(\rho'_S)$ is the entropy decrease, $Q$ the heat delivered to the reservoir and $\beta=1/(k_BT)$. Mutual information and relative entropy are nonnegative, giving $Q\ge k_BT\Delta S$. [Reeb–Wolf](https://arxiv.org/abs/1306.4352)
 
-If an additional physical model identifies maintenance with positive erasure rate $\dot S_{\mathrm{erase}}$ in nats/s, then $\dot Q\ge k_BT\dot S_{\mathrm{erase}}$. For bits/s include $\ln2$. Model dephasing is not automatically that erasure. Universal positive hardware power from purity alone and monotonic cost in $\kappa/\gamma$ are unproved.
+For repeated erasures satisfying those conditions at the same temperature, sum the bounds and divide by elapsed physical time. Mean power is bounded below by $k_BT$ times the mean entropy erased per second in nats, with an extra $\ln2$ for bits. Changing a simulation step cannot change this physical bound. Measuring the loss of a phase alone gives no erased entropy rate. [Test of record renewal](../../core/foundations/renewal-and-entropy#entropy)
 
-Changing the numerical timestep leaves a fixed physical process unchanged. It changes approximation error and computational load. Physical hardware frequency and entropy rate need independent measurement; femto/picowatt estimates do not follow from a software matrix.
-
-## 4. Cosmological programme
-
-A cosmological comparison needs:
-
-1. observable energy density, pressure, geometry and conservation laws;
-2. a specific mapping from model states into those quantities, including units and scales;
-3. field degrees of freedom, an action and boundary conditions;
-4. initial data and solution stability;
-5. independent observations distinguishing the model from alternatives.
-
-Finite internal coordinates do not derive spatial dimension. Local ODE uniqueness does not select an initial condition or prove time’s origin. Metrics, topologies and a chosen octonionic frame may be useful model inputs; their cosmological role remains a testable hypothesis.
-
-See the [cosmological constant](/docs/physics/gravity/cosmological-constant), [Λ budget](/docs/proofs/gap/lambda-budget), [evolution](/docs/core/dynamics/evolution) and [mathematical kernel](/docs/reference/mathematical-kernel).
-
-<a id="источник"></a>
-<a id="доказательство-нестабильности"></a>
-<a id="космогенезис-неизбежность"></a>
-<a id="самоусиление"></a>
-<a id="эволюция-от-источника"></a>
 <a id="направление-эволюции"></a>
-<a id="t-271"></a>
-<a id="количественные-оценки"></a>
 <a id="почему-вообще-что-то-есть"></a>
+<a id="эволюция-от-источника"></a>
+<a id="космогенезис-неизбежность"></a>
+
+## 4. What would select a cosmological history?
+
+At $I/7$ compare two trials with the same Hamiltonian and dephasing. With no injection the state stays there. With constant $a>0$ and a different target $\sigma$ its initial velocity is $a(\sigma-I/7)$. A probe sensitive to that difference can distinguish the preparations of the apparatus. It cannot determine why the initial state was chosen.
+
+A cosmological model would have to specify initial data, map the evolving state to energy density and pressure with units and predict an independent expansion or [volume measurement](../gravity/cosmological-constant#требования-полного-решения). [Evolution](../../core/dynamics/evolution) · [Vacuum energy](../../proofs/gap/lambda-budget)
