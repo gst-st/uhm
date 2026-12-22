@@ -2,6 +2,35 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Can internal ordering realize the commuting quotient?
+
+[OrderQuotient](OrderQuotient.lean) imposes interchange in every primitive context.
+[OrderDynamics](OrderDynamics.lean) then cancels transient equalities of the joint round,
+proves the universal property and recovers the input from the complete order record.
+[OrderFeedback](OrderFeedback.lean), [OrderBands](OrderBands.lean) and
+[OrderReach](OrderReach.lean) connect this law to the actual observation fibres, a
+stationary selector and its finite decision horizon. [OrderLab](OrderLab.lean)
+identifies a pair of distinct implementations of the same injective dynamics.
+
+[OrderPhase](OrderPhase.lean) compiles an arbitrary finite-horizon merger to a cyclic register,
+including every initial phase. [OrderRotor](OrderRotor.lean) proves a sharp period requirement
+on odd rings. [ActicaOrderLoop](../ActicaOrderLoop.lean) realizes the two pulses and lifts
+the exact test, retaining depth. [Verum](FeedbackOrder.vr) checks five parametric transport,
+sensor and rank obligations. [Controls](FeedbackOrderControls.vr) check 51 inputs across
+seven obligations, including a frozen-bit mutation. The general quotient, synthesis and
+sharp period results are proved in Lean.
+
+```bash
+set -o pipefail
+lake build +OrderRotor
+lake env lean -DwarningAsError=true --run checks/OrderCensus.lean | python3 -B check_feedback_order.py
+```
+
+The checker fails on a missing, reordered, additional or wrong stationary result.
+It independently computes the finest partition and recurrence under fixed, stationary and
+alternating rules. It also tests common exact-length endpoints up to repetition of the full
+reachability relation. Counts refer to labelled pairs. The four-state run uses permutations only.
+
 ## Does composition select one partition of the starting states?
 
 [ScaleTail](ScaleTail.lean) separates merger under some word from merger under every sufficiently long word. [ScaleDepth](ScaleDepth.lean) counts the successive classes and [ScaleWitness](ScaleWitness.lean) proves optimality of the N−1 threshold and correctness of the executable decision. [ScaleImage](ScaleImage.lean) constructs minimum-rank words and inverses on moving images. [ScaleLimit](ScaleLimit.lean) derives the permutation criterion. Its `at_scale` characterizes a proposed horizon on arbitrary carriers without enumerating the states. [ScaleBlocks](ScaleBlocks.lean) separates grouping time from grouping states, including conjugacy for exact changes of description.

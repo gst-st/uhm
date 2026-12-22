@@ -16,6 +16,8 @@ parser.add_argument('--origins-sweep', action='store_true',
                     help='check clocks, distance, influence and composition against independent finite controls')
 args = parser.parse_args()
 network = ROOT / 'network'
+order_modules = ('OrderFeedback', 'OrderBands', 'OrderReach', 'OrderQuotient',
+                 'OrderDynamics', 'OrderLab', 'OrderPhase', 'OrderRotor')
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionCharge', '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
@@ -33,6 +35,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryBranching', '+InquiryReserve', '+InquiryCarrierLoop', '+CarrierWidth', '+EffectSchedule', '+PairAmbiguity',
                 '+LayerRenewal', '+PortChart', '+TraceBoundary', '+TraceSimple',
                 '+ScaleTail', '+ScaleDepth', '+ScaleBlocks', '+ScaleImage', '+ScaleLimit', '+ScaleWitness',
+                *('+' + name for name in order_modules),
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -173,8 +176,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRepertoireRank', 'ActicaRepertoireCost', 'ActicaRepertoireTape',
            'ActicaRepertoireExamples', 'ActicaTraceDelay', 'ActicaTraceShield',
            'ActicaTraceWindow', 'ActicaTraceWheel', 'ActicaTracePort', 'ActicaTraceCost',
-           'ActicaScaleLaw', 'ActicaScaleExamples')
-if len(modules) != len(set(modules)):
+           'ActicaScaleLaw', 'ActicaScaleExamples', 'ActicaOrderLoop')
+audit_modules = modules + order_modules
+if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
     launch = ['lake', 'env', 'sh', '-c',
@@ -186,6 +190,11 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
+        orders = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                                 str(network / 'checks/OrderCensus.lean')],
+                                cwd=args.kernel.resolve(), check=True, stdout=subprocess.PIPE)
+        subprocess.run(['python3', '-B', str(network / 'check_feedback_order.py')],
+                       check=True, input=orders.stdout)
         for control in ('test_return_memory.py', 'test_carrier_choice.py',
                         'test_bond_genesis.py', 'test_contact_field.py', 'test_motion_pair.py',
                         'test_first_bit.py', 'test_trace_constraint.py',
@@ -210,8 +219,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                            cwd=args.kernel.resolve(), check=True)
     from network.audit_lean import INSPECT, replay
     audit = Path(output) / 'ActionAudit.lean'
-    audit.write_text('import Lean\n' + ''.join(f'import {name}\n' for name in modules)
-                     + INSPECT.replace('MODULE_NAMES', ', '.join('`' + name for name in modules)))
+    audit.write_text('import Lean\n' + ''.join(f'import {name}\n' for name in audit_modules)
+                     + INSPECT.replace('MODULE_NAMES', ', '.join('`' + name for name in audit_modules)))
     proc = subprocess.run([*launch, 'lean', '-DwarningAsError=true', str(audit)],
                           cwd=args.kernel.resolve(), text=True, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT)
@@ -225,12 +234,14 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             summary[name] = int(count)
         elif line.startswith('EXPORT '):
             public.add(line.removeprefix('EXPORT '))
-    if set(summary) != set(modules) or not public:
+    if set(summary) != set(audit_modules) or not public:
         raise RuntimeError('incomplete action bridge inventory')
-    print(f'{sum(summary.values())} theorem closures in {len(modules)} bridge modules, '
+    print(f'{sum(summary.values())} theorem closures in {len(modules)} bridge and {len(order_modules)} order modules, '
           f'{len(public)} public theorems. Allowed axioms: propext, Quot.sound', flush=True)
     if args.replay_kernels:
         # Include the constructive realizations as well as the theorem inventory.
+        public.update(('UHM.OrderFeedback.order', 'UHM.OrderFeedback.loop', 'UHM.OrderFeedback.Bands.select',
+                       'UHM.OrderPhase.policy', 'UHM.OrderDynamics.law', 'UHM.ActicaOrderLoop.cert'))
         public.update(('UHM.ScaleTail.Menu.verdict', 'UHM.ScaleImage.backward',
                        'UHM.ActicaScale.Realization.cell', 'UHM.ActicaScale.extend'))
         public.update(('UHM.TraceShield.Control.erase', 'UHM.TraceDelay.common',
@@ -896,4 +907,4 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.Aim.exposed',
                        'UHM.Aim.delay',
                        'UHM.Aim.envelope'))
-        replay([*launch, 'leanexport', *modules, '--', *sorted(public)], output, args.kernel.resolve())
+        replay([*launch, 'leanexport', *audit_modules, '--', *sorted(public)], output, args.kernel.resolve())

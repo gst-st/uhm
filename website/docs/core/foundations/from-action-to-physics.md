@@ -17,6 +17,10 @@ Each pair of sites has a clock. Connect two pairs without changing the rule at e
 
 [P] Before reading a physical clock from this quotient, check whether the grouping of steps retained its phase. Observing a toggle only every second step loses every tick although the two initial settings remain distinct. [Scale tests](./law-selection#scale-transport)
 
+### A clock used by the source {#internal-cycle}
+
+[T] The order of two actions can carry information about a transient state. On a [ring of five positions](./law-selection#order-period), the two orders advance by one or two sites. A controller that retains a periodic phase and removes the initial position within each phase needs at least three phases. A two-step return could advance at most four sites. Three phases suffice, with a return along the route $0\to2\to4\to0$. The bound measures the internal period required for this task. It supplies no unit of physical duration.
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.

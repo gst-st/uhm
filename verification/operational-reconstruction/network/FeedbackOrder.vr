@@ -1,0 +1,82 @@
+// Orders ab and ba exhaust O. Each branch and each command square is
+// supplied by transport in an arbitrary predicate. A acts first in ab.
+// Only the projected commands commute. The sensor need not factor via q.
+public theorem feedback_order_project(
+    X:Type,Y:Type,S:Type,O:Type,q:fn(X)->Y,h:fn(X)->S,choice:fn(S)->O,
+    actA:fn(X)->X,actB:fn(X)->X,a:fn(Y)->Y,b:fn(Y)->Y,
+    ab:O,ba:O,branch:fn(O,X)->X,
+    orders:fn<o:meta O,P:meta fn(O)->Type>(P(ab),P(ba))->P(o),
+    first:fn<i:meta X,P:meta fn(X)->Type>(P(actB(actA(i))))->P(branch(ab,i)),
+    second:fn<i:meta X,P:meta fn(X)->Type>(P(actA(actB(i))))->P(branch(ba,i)),
+    squareA:fn<i:meta X,P:meta fn(Y)->Type>(P(a(q(i))))->P(q(actA(i))),
+    squareB:fn<i:meta X,P:meta fn(Y)->Type>(P(b(q(i))))->P(q(actB(i))),
+    commute:fn<t:meta Y>()->Path<Y>(a(b(t)),b(a(t))),
+    x:X):q(branch(choice(h(x)),x))==b(a(q(x)))
+proof = orders(choice(h(x)),|o:O| q(branch(o,x))==b(a(q(x))),
+    first(x,|i:X| q(i)==b(a(q(x))),
+        squareB(actA(x),|t:Y| t==b(a(q(x))),
+            squareA(x,|t:Y| b(t)==b(a(q(x))),@builtin_refl(b(a(q(x))))))),
+    second(x,|i:X| q(i)==b(a(q(x))),
+        squareA(actB(x),|t:Y| t==b(a(q(x))),
+            squareB(x,|t:Y| a(t)==b(a(q(x))),commute(q(x))))));
+
+// Take F(i) = branch(choice(h(i)),i) and g(t) = b(a(t)) above.
+public theorem feedback_order_fibre(
+    X:Type,Y:Type,q:fn(X)->Y,F:fn(X)->X,g:fn(Y)->Y,
+    project:fn<i:meta X>()->Path<Y>(q(F(i)),g(q(i))),
+    x:X,y:X,same:Path<Y>(q(x),q(y))):q(F(x))==q(F(y))
+proof by rewrite(project(x)); rewrite(project(y)); rewrite(same); reflexivity;
+
+public theorem feedback_order_choice(
+    X:Type,S:Type,O:Type,h:fn(X)->S,choice:fn(S)->O,
+    x:X,y:X,seen:Path<S>(h(x),h(y))):choice(h(x))==choice(h(y))
+proof by rewrite(seen); reflexivity;
+
+// Need(i,o) may allow several orders. Equal readings force both demands
+// onto the same order. The only equality rule supplied is substitution.
+public theorem feedback_order_conflict(
+    X:Type,S:Type,O:Type,h:fn(X)->S,choice:fn(S)->O,
+    Need:fn(X,O)->Type,Void:Type,
+    subst:fn<u:meta S,v:meta S,P:meta fn(S)->Type>(Path<S>(u,v),P(u))->P(v),
+    x:X,y:X,blind:Path<S>(h(x),h(y)),
+    disjoint:fn<o:meta O>(Need(x,o),Need(y,o))->Void,
+    left:Need(x,choice(h(x))),right:Need(y,choice(h(y)))):Void
+proof = disjoint(choice(h(y)),
+    subst(h(x),h(y),|u:S| Need(x,choice(u)),blind,left),right);
+
+// Induct on the time budget, generalizing both states. At zero, the
+// rank bound identifies the pair. At a successor, an equal pair stays
+// equal by determinism. Otherwise the strict drop pays for one step.
+// The iterate equation is transport from run(t,F(i)) to run(s(t),i).
+// No uniform rank bound across fibres is assumed.
+public theorem feedback_order_merge(
+    X:Type,Y:Type,N:Type,Void:Type,q:fn(X)->Y,F:fn(X)->X,run:fn(N,X)->X,
+    z:N,s:fn(N)->N,rank:fn(X,X)->N,lt:fn(N,N)->Type,le:fn(N,N)->Type,
+    peel:fn<a:meta N,b:meta N,t:meta N>(lt(a,b),le(b,s(t)))->le(a,t),
+    zero:fn<i:meta X,j:meta X>(Path<Y>(q(i),q(j)),le(rank(i,j),z))->Path<X>(i,j),
+    split:fn<i:meta X,j:meta X,R:meta Type>(
+        fn(Path<X>(i,j))->R,fn(fn(Path<X>(i,j))->Void)->R)->R,
+    keep:fn<i:meta X,j:meta X>(Path<Y>(q(i),q(j)))->Path<Y>(q(F(i)),q(F(j))),
+    drop:fn<i:meta X,j:meta X>(Path<Y>(q(i),q(j)),fn(Path<X>(i,j))->Void)->
+        lt(rank(F(i),F(j)),rank(i,j)),
+    push:fn<t:meta N,i:meta X,j:meta X>(Path<X>(i,j))->Path<X>(run(t,i),run(t,j)),
+    initial:fn<i:meta X,P:meta fn(X)->Type>(P(i))->P(run(z,i)),
+    step:fn<t:meta N,i:meta X,P:meta fn(X)->Type>(P(run(t,F(i))))->P(run(s(t),i)),
+    x:X,y:X,n:N,
+    ind:fn<M:meta fn(N)->Type>(M(z),fn<t:meta N>(M(t))->M(s(t)))->M(n),
+    tied:Path<Y>(q(x),q(y)),bound:le(rank(x,y),n)):run(n,x)==run(n,y)
+proof = ind(|t:N| forall i:X. forall j:X. forall e:Path<Y>(q(i),q(j)).
+        forall b:le(rank(i,j),t). run(t,i)==run(t,j),
+    |i:X| |j:X| |e:Path<Y>(q(i),q(j))| |b:le(rank(i,j),z)|
+        initial(j,|v:X| run(z,i)==v,initial(i,|u:X| u==j,zero(i,j,e,b))),
+    |t:N| |ih:fn<i:meta X,j:meta X>(Path<Y>(q(i),q(j)),le(rank(i,j),t))->
+        Path<X>(run(t,i),run(t,j))|
+    |i:X| |j:X| |e:Path<Y>(q(i),q(j))| |b:le(rank(i,j),s(t))|
+        split(i,j,run(s(t),i)==run(s(t),j),
+            |eq:Path<X>(i,j)| push(s(t),i,j,eq),
+            |apart:fn(Path<X>(i,j))->Void|
+                step(t,j,|v:X| run(s(t),i)==v,
+                    step(t,i,|u:X| u==run(t,F(j)),
+                        ih(F(i),F(j),keep(i,j,e),
+                            peel(rank(F(i),F(j)),rank(i,j),t,drop(i,j,e,apart),b))))),
+    x,y,tied,bound);

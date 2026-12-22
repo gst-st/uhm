@@ -303,6 +303,24 @@ In the [computational control](https://github.com/gst-st/uhm/blob/main/verificat
 
 These counts describe labelled tables. They assign no probability to physical sources. Restricting the order or keeping only repeated copies of one command changes the question.
 
+## Can feedback realize the order-independent classes? {#order-census}
+
+[P] Fix two labelled commands. Run each once per round. Derive the [finest commuting description with an injective round](../core/foundations/law-selection#order-law) before trying any controller. Require actual states to merge precisely within its classes. Give the controller the whole current state. In the phase experiment additionally retain a bit that flips each round. Test both initial phases, comparing starts in the same phase. Count each pair once in the first applicable column.
+
+| Ordered command pairs | Total | One constant order | Added by a stationary state rule | Added by a phase bit | No common endpoint |
+|---|---:|---:|---:|---:|---:|
+| All maps on two states | 16 | 16 | 0 | 0 | 0 |
+| All maps on three states | 729 | 519 | 84 | 78 | 48 |
+| Permutations on four states | 576 | 120 | 264 | 120 | 72 |
+
+The [Lean enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/OrderCensus.lean) runs all stationary state rules to the proven horizon. The [independent calculation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_feedback_order.py) intersects every admissible partition and follows each transformation to exact recurrence. All 15,112 output tables agreed. The second calculation separately checks both phase slices for every pair of rules and follows the exact-length reachable sets to repetition. The last column has no common arrival time even with arbitrary auxiliary memory. In this census every feasible case beyond stationary control admitted a toggling bit. The [five-site ring](../core/foundations/law-selection#order-period) disproves extrapolation.
+
+**Prewritten schedules.** Allowing any one common sequence of orders, exhaustive traversal of the reachable transformations gives 663 successes among the 729 three-state pairs. A schedule already stores information about progress. Of the 84 pairs added by stationary state rules, 72 also admit a prewritten schedule. Of the 78 pairs added by a phase bit, 72 also admit one. In the remaining 12 and 6 cases respectively every common schedule fails. This isolates the contribution of sensing.
+
+**Two discriminating controls.** Of 18 noncommuting permutation pairs on three states, 12 work with state feedback alone. The other six work with a phase bit. Exchange 0 with 1 and 1 with 2 respectively. Both orders move every position. Use the reversed order exactly when the phase bit equals the indicator of position 2, then flip the bit. Two rounds leave position 0 at phase zero and position 1 at phase one. Freezing the bit prevents any stationary merger to a point. [Verum transport and rank](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/FeedbackOrder.vr) · [Finite checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/FeedbackOrderControls.vr)
+
+For four states use $A=(2,3,1,0)$ and $B=(3,0,2,1)$ as **lists of images**. Interchange identifies 1 with 2. Applying $A$ identifies 3 with 1. Yet each complete order fixes 3 and permutes its complement. The full command algebra can identify states that no schedule of the allowed rounds can bring together. [Proof for every controller](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderPhase.lean)
+
 ## Testing composition {#composition-test}
 
 Before recording observations, freeze the [commands, undo sequences, settings and units](../core/foundations/composition-and-geometry). Separate interventions, calibration and held-out tests.

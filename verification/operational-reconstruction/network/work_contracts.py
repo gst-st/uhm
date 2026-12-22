@@ -554,6 +554,88 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def feedback_order(name):
+        x, y, t, n, z, u, v, o = 'xytnzuvo'
+        q, f, g, run = map(op, ('q', 'F', 'g', 'run'))
+        observe, choice, need = map(op, ('h', 'choice', 'Need'))
+        sensor = [('S', universe), ('O', universe)]
+        policy = [('h', arity('X', 'S')), ('choice', arity('S', 'O'))]
+        projection = ('q', arity('X', 'Y'))
+        states = [('X', universe), ('Y', universe)]
+        endo = arity('X', 'X')
+        pair = xs('ij')
+        clock = [(t, 'N')]
+
+        def path(ty, l, r):
+            return 'id', ty, l, r
+
+        def fibre(l, r):
+            return path('Y', q(l), q(r))
+
+        def transport(args, ty, l, r):
+            return quantify([*args, ('P', arity(ty, universe))], arity(app('P', l), app('P', r)))
+
+        cx, cy = choice(observe(x)), choice(observe(y))
+        if name == 'project':
+            A, B, a, b, branch, pred = map(op, ('actA', 'actB', 'a', 'b', 'branch', 'P'))
+            orders = quantify([(o, 'O'), ('P', arity('O', universe))],
+                              arity(pred('ab'), pred('ba'), pred(o)))
+            first = transport(xs(i), 'X', B(A(i)), branch('ab', i))
+            second = transport(xs(i), 'X', A(B(i)), branch('ba', i))
+            square_a = transport(xs(i), 'Y', a(q(i)), q(A(i)))
+            square_b = transport(xs(i), 'Y', b(q(i)), q(B(i)))
+            commute = quantify([(t, 'Y')], path('Y', a(b(t)), b(a(t))))
+            return telescope([
+                *states, *sensor, projection, *policy, ('actA', endo), ('actB', endo),
+                ('a', arity('Y', 'Y')), ('b', arity('Y', 'Y')), ('ab', 'O'), ('ba', 'O'),
+                ('branch', arity('O', 'X', 'X')), ('orders', orders), ('first', first),
+                ('second', second), ('squareA', square_a), ('squareB', square_b),
+                ('commute', commute), (x, 'X')], path('Y', q(branch(cx, x)), b(a(q(x)))))
+        if name == 'fibre':
+            project = quantify(xs(i), path('Y', q(f(i)), g(q(i))))
+            return telescope([
+                *states, projection, ('F', endo), ('g', arity('Y', 'Y')), ('project', project),
+                *xs('xy'), ('same', fibre(x, y))], fibre(f(x), f(y)))
+
+        observed = [('X', universe), *sensor, *policy]
+        seen = path('S', observe(x), observe(y))
+        if name == 'choice':
+            return telescope([*observed, *xs('xy'), ('seen', seen)], path('O', cx, cy))
+        if name == 'conflict':
+            subst = quantify([(u, 'S'), (v, 'S'), ('P', arity('S', universe))],
+                             arity(path('S', u, v), app('P', u), app('P', v)))
+            disjoint = quantify([(o, 'O')], arity(need(x, o), need(y, o), 'Void'))
+            return telescope([
+                *observed, ('Need', arity('X', 'O', universe)), ('Void', universe),
+                ('subst', subst), *xs('xy'), ('blind', seen), ('disjoint', disjoint),
+                ('left', need(x, cx)), ('right', need(y, cy))], 'Void')
+        if name == 'merge':
+            succ, rank, lt, le, pred = map(op, ('s', 'rank', 'lt', 'le', 'M'))
+            order = arity('N', 'N', universe)
+            peel = quantify([('a', 'N'), ('b', 'N'), *clock],
+                            arity(lt('a', 'b'), le('b', succ(t)), le('a', t)))
+            eq = path('X', i, j)
+            apart = arity(eq, 'Void')
+            zero = quantify(pair, arity(fibre(i, j), le(rank(i, j), z), eq))
+            split = quantify([*pair, ('R', universe)],
+                             arity(arity(eq, 'R'), arity(apart, 'R'), 'R'))
+            keep = quantify(pair, arity(fibre(i, j), fibre(f(i), f(j))))
+            drop = quantify(pair, arity(fibre(i, j), apart, lt(rank(f(i), f(j)), rank(i, j))))
+            push = quantify([*clock, *pair], arity(eq, path('X', run(t, i), run(t, j))))
+            initial = transport(xs(i), 'X', i, run(z, i))
+            step = transport([*clock, *xs(i)], 'X', run(t, f(i)), run(succ(t), i))
+            advance = quantify(clock, arity(pred(t), pred(succ(t))))
+            ind = quantify([('M', arity('N', universe))], arity(pred(z), advance, pred(n)))
+            return telescope([
+                *states, ('N', universe), ('Void', universe), projection, ('F', endo),
+                ('run', arity('N', 'X', 'X')), (z, 'N'), ('s', arity('N', 'N')),
+                ('rank', arity('X', 'X', 'N')), ('lt', order), ('le', order), ('peel', peel),
+                ('zero', zero), ('split', split), ('keep', keep), ('drop', drop), ('push', push),
+                ('initial', initial), ('step', step), *xs('xy'), (n, 'N'), ('ind', ind),
+                ('tied', fibre(x, y)), ('bound', le(rank(x, y), n))],
+                path('X', run(n, x), run(n, y)))
+        raise ValueError(name)
+
     def scale_tail(name):
         e, run, long, f = map(op, ('E', 'run', 'Long', 'f'))
         a, b, m, n, p, v, w, x, y = 'abmnpvwxy'
@@ -780,7 +862,9 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {**{'scale_tail_' + name: (lambda key=name: scale_tail(key))
+    return {**{'feedback_order_' + name: (lambda key=name: feedback_order(key))
+               for name in ('project', 'fibre', 'choice', 'conflict', 'merge')},
+            **{'scale_tail_' + name: (lambda key=name: scale_tail(key))
                for name in ('witness', 'preserve', 'reflect', 'fold', 'kernel')},
             'trace_local': trace_local, 'trace_reflect': trace_reflect,
             'trace_paid': trace_paid, 'trace_cut': trace_cut,
@@ -856,6 +940,30 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('FeedbackOrder.vr', 'pi-id', 'feedback_order_project', None,
+         'a(b(t)),b(a(t))', 'a(b(t)),a(b(t))'),
+        ('FeedbackOrder.vr', 'pi-id', 'feedback_order_fibre', None,
+         'same:Path<Y>(q(x),q(y))', 'same:Path<Y>(q(x),q(x))'),
+        ('FeedbackOrder.vr', 'pi-id', 'feedback_order_choice', None,
+         'seen:Path<S>(h(x),h(y))', 'seen:Path<S>(h(x),h(x))'),
+        ('FeedbackOrder.vr', 'pi-id', 'feedback_order_conflict', None,
+         'right:Need(y,choice(h(y)))', 'right:Need(x,choice(h(y)))'),
+        ('FeedbackOrder.vr', 'pi-id', 'feedback_order_merge', None,
+         'lt(rank(F(i),F(j)),rank(i,j))', 'lt(rank(i,j),rank(F(i),F(j)))'),
+        ('FeedbackOrderControls.vr', 'finite', 'feedback_order_commands', 3,
+         'swap12(actA(i))', 'actA(swap12(i))'),
+        ('FeedbackOrderControls.vr', 'finite', 'feedback_order_fixed', 18,
+         'same(branch(reverse,u),i)', 'same(branch(!reverse,u),i)'),
+        ('FeedbackOrderControls.vr', 'finite', 'feedback_order_register', 3,
+         'branch(two(i),i)', 'branch(one(i),i)'),
+        ('FeedbackOrderControls.vr', 'finite', 'feedback_order_rank', 9,
+         'else { near(u,v) }', 'else { same(u,v) }'),
+        ('FeedbackOrderControls.vr', 'finite', 'feedback_order_unique', 8,
+         'hits==(!a&&!b&&c)', 'hits==(!a&&c)'),
+        ('FeedbackOrderControls.vr', 'finite', 'feedback_order_blind', 4,
+         'branch(first,Site.Two)', 'branch(!first,Site.Two)'),
+        ('FeedbackOrderControls.vr', 'finite', 'feedback_order_phase', 6,
+         'timed(!p,timed(p,x))', 'timed(p,timed(p,x))'),
         ('ScaleTail.vr', 'pi-id', 'scale_tail_witness', None,
          'tied:E(x,y),R:Type', 'tied:E(x,x),R:Type'),
         ('ScaleTail.vr', 'pi-id', 'scale_tail_preserve', None,

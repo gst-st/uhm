@@ -1,0 +1,106 @@
+// One fibre. The bit false executes A then B, true executes B then A.
+type Site is Zero | One | Two;
+fn zero(i:Site)->Bool { match i { Site.Zero=>true,_=>false } }
+fn one(i:Site)->Bool { match i { Site.One=>true,_=>false } }
+fn two(i:Site)->Bool { match i { Site.Two=>true,_=>false } }
+fn same(i:Site,j:Site)->Bool {
+    match i { Site.Zero=>zero(j),Site.One=>one(j),Site.Two=>two(j) }
+}
+fn actA(i:Site)->Site {
+    match i { Site.Zero=>Site.One,Site.One=>Site.Zero,Site.Two=>Site.Two }
+}
+fn swap12(i:Site)->Site {
+    match i { Site.Zero=>Site.Zero,Site.One=>Site.Two,Site.Two=>Site.One }
+}
+fn actB(i:Site)->Site { swap12(actA(i)) }
+fn branch(reverse:Bool,i:Site)->Site {
+    if reverse { actA(actB(i)) } else { actB(actA(i)) }
+}
+fn closed(i:Site)->Site { branch(two(i),i) }
+
+// Bind the primitives and both composites independently, point by point.
+fn feedback_order_commands(i:Site)->Bool
+    ensures result
+{
+    let a = actA(i);
+    let p = swap12(i);
+    let b = actB(i);
+    let ab = branch(false,i);
+    let ba = branch(true,i);
+    match i {
+        Site.Zero=>one(a)&&zero(p)&&two(b)&&zero(ab)&&two(ba),
+        Site.One=>zero(a)&&two(p)&&zero(b)&&two(ab)&&one(ba),
+        Site.Two=>two(a)&&one(p)&&one(b)&&one(ab)&&zero(ba)
+    }
+}
+
+// Each fixed order is its own inverse and preserves distinctness.
+fn feedback_order_fixed(reverse:Bool,i:Site,j:Site)->Bool
+    ensures result
+{
+    let u = branch(reverse,i);
+    let v = branch(reverse,j);
+    same(branch(reverse,u),i)&&(same(u,v)==same(i,j))
+}
+
+// One step leaves exactly the input One unfinished.
+fn feedback_order_register(i:Site)->Bool
+    ensures result
+{
+    let u = closed(i);
+    (two(u)==one(i))&&(zero(u)==(!one(i)))&&zero(closed(u))
+}
+
+// Rank is zero on the diagonal, one on {0,2}, two on other pairs.
+// These clauses check the strict drop on every off-diagonal pair.
+fn near(i:Site,j:Site)->Bool {
+    (zero(i)&&two(j))||(two(i)&&zero(j))
+}
+fn feedback_order_rank(i:Site,j:Site)->Bool
+    ensures result
+{
+    let u = closed(i);
+    let v = closed(j);
+    if same(i,j) { same(u,v) }
+    else { if near(i,j) { same(u,v) } else { near(u,v) } }
+}
+
+// Exhaust all eight maps from states to order bits, including both
+// constants. Only the prescribed feedback reaches zero everywhere in two.
+fn policy(i:Site,a:Bool,b:Bool,c:Bool)->Site {
+    let reverse = match i { Site.Zero=>a,Site.One=>b,Site.Two=>c };
+    branch(reverse,i)
+}
+fn twice(i:Site,a:Bool,b:Bool,c:Bool)->Bool {
+    zero(policy(policy(i,a,b,c),a,b,c))
+}
+fn feedback_order_unique(a:Bool,b:Bool,c:Bool)->Bool
+    ensures result
+{
+    let hits = twice(Site.Zero,a,b,c)&&twice(Site.One,a,b,c)&&twice(Site.Two,a,b,c);
+    hits==(!a&&!b&&c)
+}
+
+// A blind sensor cannot meet the incompatible one-step requirements
+// at Zero and Two. Even changing the common order at the second step
+// leaves those two starts distinguishable.
+fn feedback_order_blind(first:Bool,second:Bool)->Bool
+    ensures result
+{
+    let u = branch(first,Site.Zero);
+    let v = branch(first,Site.Two);
+    (zero(u)==(!first))&&(zero(v)==first)&&(!same(branch(second,u),branch(second,v)))
+}
+
+// In the second plant B itself exchanges One and Two. Both words
+// move every input. The order uses the phase before it is flipped.
+fn around(r:Bool,x:Site)->Site {
+    if r { actA(swap12(x)) } else { swap12(actA(x)) }
+}
+fn timed(p:Bool,x:Site)->Site { around(p==two(x),x) }
+fn feedback_order_phase(p:Bool,x:Site)->Bool
+    ensures result
+{
+    let z = timed(!p,timed(p,x));
+    (!same(around(p,x),x))&&(if p { one(z) } else { zero(z) })
+}

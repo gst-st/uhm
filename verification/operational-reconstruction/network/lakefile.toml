@@ -20,7 +20,8 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "LawRescaling", "LawEmergence", "SourceOrigin", "SourceSurvey", "StressBounds", "DecisionMargin", "SignObstruction", "SignRigidity",
   "ReportCode", "ReportBound", "LineSchedule", "AdaptiveLine", "PersistentLine",
   "PortChart", "ActionPolarity", "CarrierWidth", "SwitchSource", "WeightedLines",
-  "EffectRetention", "EffectReplay", "EffectSchedule", "PairAmbiguity", "LayerRenewal", "TraceBoundary", "TraceSimple", "ScaleTail", "ScaleDepth", "ScaleBlocks", "ScaleImage", "ScaleLimit", "ScaleWitness"]
+  "EffectRetention", "EffectReplay", "EffectSchedule", "PairAmbiguity", "LayerRenewal", "TraceBoundary", "TraceSimple", "ScaleTail", "ScaleDepth", "ScaleBlocks", "ScaleImage", "ScaleLimit", "ScaleWitness",
+  "OrderFeedback", "OrderBands", "OrderReach", "OrderQuotient", "OrderDynamics", "OrderLab", "OrderPhase", "OrderRotor"]
 
 [[lean_exe]]
 name = "triple_family_replay"
@@ -31,3 +32,8 @@ root = "TripleFamilyReplay"
 name = "scale_census"
 srcDir = "checks"
 root = "ScaleCensus"
+
+[[lean_exe]]
+name = "order_census"
+srcDir = "checks"
+root = "OrderCensus"

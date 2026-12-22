@@ -9,7 +9,7 @@ There are three different tests. Can we forget a distinction without losing a fu
 
 For an arbitrary action table, [where does a threshold come from?](./source-selection) The same question determines which instruments can distinguish two sources while keeping them running.
 
-[Convergence across orders](#common-limit) · [Changes of scale](#scale-transport) · [Limiting algebra](#latin)
+[Convergence across orders](#common-limit) · [Changes of scale](#scale-transport) · [Limiting algebra](#latin) · [Feedback and order](#feedback-order)
 
 ## Which distinctions must survive? {#interval}
 
@@ -108,6 +108,57 @@ Every choice of the register and the two writing rules gives the same persistent
 **What the foundations leave open.** With the same identity update and the same organizational reading of one bit, exclusive OR passes and conjunction fails. Both products have [paid realizations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaScaleExamples.lean) in the strict interface. The comparison uses the indicated payload sector. The full implementation also has depth and control data. Even requiring self-application as update leaves several widths. The [nonzero-address operation](./retention#trace-paid) has bijective rows and columns and fixes its diagonal at every positive binary width. Neither a particular dimension nor an associative product follows.
 
 [Independent composition test](/docs/reference/falsifiability#scale-census) · [Verum proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleTail.vr) · [Finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleTailControls.vr)
+
+## Can choosing the order create a common law? {#feedback-order}
+
+Two devices have the same two buttons. In each round both buttons must be pressed once. The only freedom is which one goes first. Can that freedom do the work of an eraser even when each button can be undone?
+
+**A test with three positions.** Let $A$ exchange 0 and 1. Let $B$ send $0,1,2$ to $2,0,1$ respectively. The word $AB$ means $A$ first. It exchanges 1 and 2. The other order exchanges 0 and 2. Any fixed sequence of orders keeps the three starts distinct. Now read one bit before the round. Use $BA$ at 2 and $AB$ elsewhere. The three paths are
+
+$$
+0\to0\to0,\qquad 1\to2\to0,\qquad 2\to0\to0 .
+$$
+
+[T] No single round suffices even with full sensing. If the device keeps the sequence of order bits, the final position and that sequence jointly determine the start. Run the chosen permutations backwards. This separates equality of the controlled states from equality of the complete records. [Example](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderLab.lean) · [Reconstruction of the input](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderDynamics.lean)
+
+### Deriving the law before choosing a controller {#order-law}
+
+[T] Fix the tests that the law must support. Each primitive command must act on classes, interchanging adjacent commands must leave the class unchanged in every future context, and one complete round must keep different classes distinct. These requirements select a unique finest description up to renaming.
+
+1. Identify $A(Bx)$ with $B(Ax)$ for every $x$. Close under equivalence and both commands. Adjacent interchanges generate all permutations of a word. The resulting classes support commuting actions. Write $D$ for their common round.
+2. On these classes identify $u,v$ exactly when $D^n u=D^n v$ for some $n\ge0$. Either command transports this equality to another such equality, since both commute with $D$. If the next two classes coincide in this description, they already agree after one more round. This gives injectivity.
+
+Call the resulting map $q$ and its round $T$. Every description meeting the three requirements factors uniquely through $q$, with both commands preserved. This construction works on infinite sets too. It can leave just one class. Order independence in [abelian networks](https://arxiv.org/abs/1309.3445) follows from local commutation rules. Here the primitive commands may disagree, and the first step determines exactly what must be identified. [Interchanges](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderQuotient.lean) · [Universal property](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderDynamics.lean)
+
+**Different sources, same motion.** Attach the three positions above to any system with injective update $T$. Advance that system only on $A$. In a second implementation both buttons reset the position to 0, with the same external update. In both cases the construction recovers precisely equality of the external coordinate. One device needs feedback, the other needs one fixed round. The common motion can itself be periodic. Erasing the transients does not select a unique motion for nature.
+
+### When can the source realize that description? {#order-realization}
+
+[T] Write $F$ for the actual round. A stationary rule reads $h(x)$ and picks one of the two orders. Success at depth $n$ means
+
+$$
+F^n x=F^n y\quad\Longleftrightarrow\quad q(x)=q(y).
+$$
+
+The equivalence then holds at every later depth since $qF=Tq$ and $T$ is injective. This also covers sampling at any positive block length after convergence. On $N>0$ finite states it suffices to test $N-1$ rounds. Each strict change merges classes, and equality at consecutive depths stops further changes.
+
+**Exact sensor test.** Seek nested sets $R_0\subseteq\cdots\subseteq R_n=X$. The first contains at most one representative per class. For each sensor value there must be **one** order taking every matching state in every $R_i$ into $R_{\max(i-1,0)}$. This includes keeping the first set inside itself. A successful rule supplies these sets as $R_i=F^{n-i}(X)$. Conversely, any such sets yield a rule by checking the two orders on each whole sensor fibre. The rule never reads the index $i$. [Construction and converse](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderBands.lean)
+
+With full sensing it suffices that each state has some path of length $n$ into the same thin set and each member has a step back into that set. Choose a step along a shortest path and a staying step inside. With injective branches, a sensor that can already be read from $q$ alone cannot merge any two states. The controller must use a distinction that will disappear from the final law. [Reachability](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderReach.lean)
+
+### How much internal rhythm does the source need? {#order-period}
+
+[T] Allow auxiliary memory and full sensing. At a common positive depth $d$, a merger is possible precisely when one can choose a single endpoint per class reachable in exactly $d$ rounds from every member. Necessity follows by taking actual endpoints. For sufficiency give the source a cyclic register of $d$ positions. With $j$ rounds left, choose a branch that still allows arrival in $j-1$ rounds. Injectivity of the projected motion prevents a wrong class from reaching the same endpoint. From any initial phase a complete block finishes within $2d-1$ rounds. The surviving description includes the phase. The argument does not provide a physical clock for free. [Compilation and obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderPhase.lean)
+
+**A sharp family.** On a ring of $2k+1$ sites take $A(x)=2x$ and $B(x)=x/2+1$ modulo $2k+1$. Division uses the inverse of doubling. The orders advance by one or two sites, so interchange identifies all sites. To merge sites while retaining an autonomous phase of period $p$, one needs exactly
+
+$$
+p_{\min}=k+1 .
+$$
+
+A return of the phase after merger forces a closed walk of length $p$ on the ring. For $1\le p\le k$ the displacement lies between $p$ and $2p$, too short to return. Conversely the sites $0,2,\ldots,2k$ followed by 0 form a cycle of length $k+1$. Each initial site can reach its required place on this cycle in $2k$ rounds, since all displacements from $2k$ to $4k$ are available. The full sensing test produces one stationary rule on position and phase. One named command advances the phase in either order. [Sharp bound in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderRotor.lean)
+
+**Where memory is powerless.** Two orders can protect a distinction that the individual commands need not respect. No controller confined to these rounds can remove it. The [finite tests](/docs/reference/falsifiability#order-census) include this failure, successful switching, and a frozen phase control. The [strict realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrderLoop.lean) checks the cost and organization of the two pulses. [Scope](/docs/reference/premises#order-scope)
 
 ## Let the source choose the large-scale table {#exact}
 

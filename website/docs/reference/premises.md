@@ -25,6 +25,12 @@ Actica supplies evaluations. Autogeny adds a specified form of reproduction. To 
 
 [P] A time block is an executable word, not necessarily a named primitive. An identity evaluation need not be an available command. A family of ordered actions, a rule that restricts their order and a probability distribution over orders define different experiments. The [finite census](./falsifiability#scale-census) tests unrestricted ordered actions only.
 
+### What can select an order? {#order-scope}
+
+[P] Declare the two executable pulses, the obligation to use each once, the sensor before the first pulse, and all persistent registers. A rule choosing the second pulse after seeing a new result, a missing pulse or a reset of the phase changes the experiment. Finite synthesis assumes an exhaustive list of states and decidable equality of states and readings. The phase construction uses full sensing. The [minimum period](../core/foundations/law-selection#order-period) concerns a returning phase retained in the law. It is not a lower bound on every possible memory architecture.
+
+[T] In the [Actica realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrderLoop.lean), a description selects a two-pulse word from the current payload. The round costs two units of the specified word-length tariff. Its two constituent evaluations cost one each. Only a complete reproductive step increases depth. A reproduction certificate exists exactly when the designated organization is preserved at round boundaries. The initial depth remains a separate coordinate in the exact comparison. The model supplies the tariff and the available resource. It does not derive a source of energy or an obligation to install this controller.
+
 ## Starting from a laboratory {#как-читать}
 
 A laboratory supplies typed preparations and processes, sequential and parallel wiring, and records for closed experiments. In the specified test class two preparations are operationally equivalent exactly when every allowed intervention gives the same record. Saying that a record is a probability distribution adds structure. A classical fair-coin laboratory with one fixed pointer can distinguish $n$ symbols for every finite $n$. The composition rules alone therefore determine neither complex amplitudes nor a seven-point alphabet. [Operational results](./network-results) · [Mathematical kernel](./mathematical-kernel).
