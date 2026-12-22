@@ -1,0 +1,125 @@
+// All six permutations of A,B,C. Each flip fixes its named point.
+type Point is A | B | C;
+type Row is Id | FlipA | FlipB | FlipC | Next | Prev;
+
+fn same(x:Point,y:Point)->Bool {
+    match x {
+        Point.A=>match y { Point.A=>true,_=>false },
+        Point.B=>match y { Point.B=>true,_=>false },
+        Point.C=>match y { Point.C=>true,_=>false }
+    }
+}
+fn equal(x:Row,y:Row)->Bool {
+    match x {
+        Row.Id=>match y { Row.Id=>true,_=>false },
+        Row.FlipA=>match y { Row.FlipA=>true,_=>false },
+        Row.FlipB=>match y { Row.FlipB=>true,_=>false },
+        Row.FlipC=>match y { Row.FlipC=>true,_=>false },
+        Row.Next=>match y { Row.Next=>true,_=>false },
+        Row.Prev=>match y { Row.Prev=>true,_=>false }
+    }
+}
+fn first(r:Row)->Point {
+    match r { Row.FlipB=>Point.C,Row.FlipC=>Point.B,Row.Next=>Point.B,Row.Prev=>Point.C,_=>Point.A }
+}
+fn second(r:Row)->Point {
+    match r { Row.FlipA=>Point.C,Row.FlipC=>Point.A,Row.Next=>Point.C,Row.Prev=>Point.A,_=>Point.B }
+}
+fn third(r:Row)->Point {
+    match r { Row.FlipA=>Point.B,Row.FlipB=>Point.A,Row.Next=>Point.A,Row.Prev=>Point.B,_=>Point.C }
+}
+fn act(r:Row,x:Point)->Point {
+    match x { Point.A=>first(r),Point.B=>second(r),Point.C=>third(r) }
+}
+
+// The six labels specify distinct permutations even if just two
+// outputs are read. Thus three independent labels cover 6^3 tables.
+fn contact_transport_rows(r:Row,s:Row)->Bool
+    ensures result
+{
+    let a = act(r,Point.A);
+    let b = act(r,Point.B);
+    let c = act(r,Point.C);
+    !same(a,b)&&!same(a,c)&&!same(b,c)&&
+        (equal(r,s)==(same(a,act(s,Point.A))&&same(b,act(s,Point.B))))
+}
+
+// Conjugation permutes flip axes and reverses a rotation just
+// when the conjugating row is odd.
+fn flip(x:Point)->Row {
+    match x { Point.A=>Row.FlipA,Point.B=>Row.FlipB,Point.C=>Row.FlipC }
+}
+fn sign(r:Row)->Bool {
+    match r { Row.FlipA=>true,Row.FlipB=>true,Row.FlipC=>true,_=>false }
+}
+fn conj(u:Point,v:Point,w:Point,odd:Bool,s:Row)->Row {
+    match s {
+        Row.Id=>Row.Id,
+        Row.FlipA=>flip(u),
+        Row.FlipB=>flip(v),
+        Row.FlipC=>flip(w),
+        Row.Next=>if odd { Row.Prev } else { Row.Next },
+        Row.Prev=>if odd { Row.Next } else { Row.Prev }
+    }
+}
+fn contact_transport_conj(r:Row,s:Row,x:Point)->Bool
+    ensures result
+{
+    same(act(conj(first(r),second(r),third(r),sign(r),s),act(r,x)),act(r,act(s,x)))
+}
+fn read(a:Row,b:Row,c:Row,j:Point)->Row {
+    match j { Point.A=>a,Point.B=>b,Point.C=>c }
+}
+fn actor(a:Row,b:Row,c:Row,r:Row)->Bool {
+    let u = first(r);
+    let v = second(r);
+    let w = third(r);
+    let odd = sign(r);
+    equal(read(a,b,c,u),conj(u,v,w,odd,a))&&equal(read(a,b,c,v),conj(u,v,w,odd,b))&&
+        equal(read(a,b,c,w),conj(u,v,w,odd,c))
+}
+
+// Six constant tables, three with just one flip, three with a
+// shared flip at the moving pair, and one with all rows distinct.
+// Among valid nonconstant tables precisely the shared flips give a nontrivial D.
+fn contact_transport_three(a:Row,b:Row,c:Row)->Bool
+    ensures result
+{
+    let valid = actor(a,b,c,a)&&actor(a,b,c,b)&&actor(a,b,c,c);
+    let common = equal(a,b)&&equal(b,c);
+    let aId = match a { Row.Id=>true,_=>false };
+    let aFlipA = match a { Row.FlipA=>true,_=>false };
+    let aFlipB = match a { Row.FlipB=>true,_=>false };
+    let aFlipC = match a { Row.FlipC=>true,_=>false };
+    let bId = match b { Row.Id=>true,_=>false };
+    let bFlipA = match b { Row.FlipA=>true,_=>false };
+    let bFlipB = match b { Row.FlipB=>true,_=>false };
+    let bFlipC = match b { Row.FlipC=>true,_=>false };
+    let cId = match c { Row.Id=>true,_=>false };
+    let cFlipA = match c { Row.FlipA=>true,_=>false };
+    let cFlipB = match c { Row.FlipB=>true,_=>false };
+    let cFlipC = match c { Row.FlipC=>true,_=>false };
+    let single = (aFlipA&&bId&&cId)||(aId&&bFlipB&&cId)||(aId&&bId&&cFlipC);
+    let pair = (aId&&bFlipA&&cFlipA)||
+        (aFlipB&&bId&&cFlipB)||
+        (aFlipC&&bFlipC&&cId);
+    let separate = aFlipA&&bFlipB&&cFlipC;
+    let fixed = same(first(a),Point.A)&&same(second(b),Point.B)&&same(third(c),Point.C);
+    (valid==(common||single||pair||separate))&&((valid&&!common&&!fixed)==pair)
+}
+
+// Omitting one of the three flips keeps D the identity, hence both
+// diagonal tests pass. Transport fails at (B,C,A), giving C versus B.
+fn counter(i:Point)->Row {
+    match i { Point.A=>Row.Id,Point.B=>Row.FlipB,Point.C=>Row.FlipC }
+}
+fn step(i:Point,j:Point)->Point { act(counter(i),j) }
+fn contact_transport_counter(i:Point,j:Point)->Bool
+    ensures result
+{
+    let d = step(i,i);
+    let y = step(i,j);
+    let left = step(step(Point.B,Point.C),step(Point.B,Point.A));
+    let right = step(Point.B,step(Point.C,Point.A));
+    same(d,i)&&same(step(d,j),y)&&same(step(y,y),step(i,step(j,j)))&&!same(left,right)
+}

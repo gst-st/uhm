@@ -37,6 +37,17 @@ For a counterexample, let a dial have four positions. One command advances it by
 
 These criteria depend on the actual repertoire. A cell here is a persistent physical distinction **if** the stated interventions are physically executable and the states distinguishable. They give no location in space or constituent material. [Testing the reading](/docs/reference/falsifiability#contact-sampling).
 
+## Can a contact produce a new action? {#contact-growth}
+
+[P] Identify what a participant $a$ does by its response $L_a(x)$ on every admissible probe $x$. Several participants can act alike. Start with two participants. A recipe uses either one or brings the results of two earlier recipes into contact. Every finite recipe is allowed. This defines the least closed repertoire. Its physical realization requires access to the operands and the ability to combine them.
+
+[T] Suppose each response is reversible and the pair preserves its [effect on outside probes](./law-selection#contact-law) when one participant passes the other. Write $A=L_a$ and $B=L_b$. The resulting participant acts as $ABA^{-1}$ when $a$ acts on $b$. Test the two orders on the same input.
+
+* If $AB=BA$, **no finite recipe** built from this pair can give a third action. At each contact the acted-on response survives unchanged.
+* If $AB\ne BA$, one contact already produces an action distinct from both. Equality with $B$ would imply commutation. Equality with $A$ would imply $B=A$.
+
+The criterion concerns responses. A change of carrier alone can be invisible to it. With a single seed $x$, every recipe has the form $D^k(x)$ where $D(x)=L_x(x)$ and $k$ counts the contacts down the right branch of the recipe. All these states have exactly the original response. With three or more seeds an already present third action can absorb a clash. [Proof and scope](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactTransport.lean) · [Choosing among the new actions](./law-selection#contact-choice).
+
 ## A test on the whole network {#sweep}
 
 [T] Each site is empty or occupied. A pass $F$ exchanges the contents at the endpoints of each contact in a given list, in order. The reverse list realizes $F^{-1}$. Start with the names of the sites and perform one pass. The resulting list tells us where each final value came from. Follow these names around their cycles.

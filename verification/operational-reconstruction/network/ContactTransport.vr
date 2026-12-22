@@ -1,0 +1,273 @@
+// L(a,x) is the result of contact with a. The transport equation
+// moves both participants of a contact by the same action. Throughout,
+// D(x) abbreviates L(x,x). There is no separate evolution function.
+
+// Transport at (a,b,b) says that D commutes with every action.
+public theorem contact_transport_commute(
+    X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->
+        Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    a:X,b:X):L(L(a,b),L(a,b))==L(a,L(b,b))
+proof by exact(transport(a,b,b));
+
+// Transport at (x,x,z) identifies the rows of D(x) and x on the
+// image of L(x,-). Surjectivity extends the equality to every y.
+public theorem contact_transport_row(
+    X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->
+        Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    onto:fn<i:meta X,j:meta X,T:meta Type>(fn<k:meta X>(Path<X>(L(i,k),j))->T)->T,
+    x:X,y:X):L(L(x,x),y)==L(x,y)
+proof {
+    have image: forall z:X. forall h:Path<X>(L(x,z),y). L(L(x,x),y)==L(x,y)
+        by intro(z), intro(h), rewrite < h, exact(transport(x,x,z));
+    exact(onto(x,y,L(L(x,x),y)==L(x,y),image));
+}
+
+// If distinct addresses induce distinct actions, D fixes every x.
+public theorem contact_transport_rigid(
+    X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->
+        Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    onto:fn<i:meta X,j:meta X,T:meta Type>(fn<k:meta X>(Path<X>(L(i,k),j))->T)->T,
+    faithful:fn<i:meta X,j:meta X>(
+        fn<k:meta X>()->Path<X>(L(i,k),L(j,k)))->Path<X>(i,j),
+    x:X):L(x,x)==x
+proof {
+    have image: forall y:X. forall z:X. forall h:Path<X>(L(x,z),y). L(L(x,x),y)==L(x,y)
+        by intro(y), intro(z), intro(h), rewrite < h, exact(transport(x,x,z));
+    exact(faithful(L(x,x),x,|y:X| onto(x,y,L(L(x,x),y)==L(x,y),image(y))));
+}
+
+// Involutive rows give D squared equal to the identity, allowing
+// both fixed points and two-cycles.
+public theorem contact_transport_twice(
+    X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->
+        Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    twice:fn<i:meta X,j:meta X>()->Path<X>(L(i,L(i,j)),j),
+    x:X):L(L(x,x),L(x,x))==x
+proof by rewrite(transport(x,x,x)); exact(twice(x,x));
+
+// With inverse rows B the inverse of D is E(x) = B(x,x).
+// For E(D(x)) use the row identity on the preimage B(x,x) of x.
+public theorem contact_transport_undo(
+    X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->
+        Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    B:fn(X,X)->X,
+    hit:fn<i:meta X,j:meta X>()->Path<X>(L(i,B(i,j)),j),
+    undo:fn<i:meta X,j:meta X>()->Path<X>(B(i,L(i,j)),j),
+    x:X):B(L(x,x),L(x,x))==x
+proof {
+    have image: forall y:X. forall z:X. forall h:Path<X>(L(x,z),y). L(L(x,x),y)==L(x,y)
+        by intro(y), intro(z), intro(h), rewrite < h, exact(transport(x,x,z));
+    have row: L(L(x,x),x)==L(x,x) by exact(image(x,B(x,x),hit(x,x)));
+    have back: B(L(x,x),L(L(x,x),x))==B(L(x,x),L(x,x))
+        by rewrite(row), reflexivity;
+    rewrite < back; exact(undo(L(x,x),x));
+}
+
+// For D(E(x)) first transport D through L(x,-), then undo L(x,-).
+public theorem contact_transport_redo(
+    X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->
+        Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    B:fn(X,X)->X,
+    hit:fn<i:meta X,j:meta X>()->Path<X>(L(i,B(i,j)),j),
+    undo:fn<i:meta X,j:meta X>()->Path<X>(B(i,L(i,j)),j),
+    x:X):L(B(x,x),B(x,x))==x
+proof {
+    have front: L(x,L(B(x,x),B(x,x)))==L(x,x)
+        by rewrite < transport(x,B(x,x),B(x,x)), rewrite(hit(x,x)), reflexivity;
+    have back: B(x,L(x,L(B(x,x),B(x,x))))==x
+        by rewrite(front), exact(undo(x,x));
+    rewrite < undo(x,L(B(x,x),B(x,x))); exact(back);
+}
+
+// Uniqueness of the diagonal needs no transport. With decidable
+// equality, take a preimage y of M(x,x) under L(x,-). If y differs
+// from x, off-diagonal agreement and cancellation of M force y=x.
+public theorem contact_transport_unique(
+    X:Type,L:fn(X,X)->X,M:fn(X,X)->X,
+    onto:fn<i:meta X,j:meta X,T:meta Type>(fn<k:meta X>(Path<X>(L(i,k),j))->T)->T,
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(M(i,j),M(i,k)))->Path<X>(j,k),
+    decide:fn<i:meta X,j:meta X,T:meta Type>(
+        fn(Path<X>(i,j))->T,fn(fn<F:meta Type>(Path<X>(i,j))->F)->T)->T,
+    off:fn<i:meta X,j:meta X>(fn<F:meta Type>(Path<X>(i,j))->F)->Path<X>(L(i,j),M(i,j)),
+    x:X):L(x,x)==M(x,x)
+proof {
+    have shift: forall y:X. forall e:Path<X>(x,y). L(x,x)==L(x,y)
+        by intro(y), intro(e), rewrite < e, reflexivity;
+    have finish: forall y:X. forall h:Path<X>(L(x,y),M(x,x)).
+            forall e:Path<X>(x,y). L(x,x)==M(x,x)
+        by intro(y), intro(h), intro(e), rewrite(shift(y,e)), exact(h);
+    have tie: forall y:X. forall h:Path<X>(L(x,y),M(x,x)).
+            forall p:Path<X>(L(x,y),M(x,y)). M(x,x)==M(x,y)
+        by intro(y), intro(h), intro(p), rewrite < h, exact(p);
+    exact(onto(x,M(x,x),L(x,x)==M(x,x),|y:X| |h:Path<X>(L(x,y),M(x,x))|
+        decide(x,y,L(x,x)==M(x,x),finish(y,h),
+            |ne:fn<F:meta Type>(Path<X>(x,y))->F|
+                finish(y,h,cancel(x,x,y,tie(y,h,off(x,y,ne)))))));
+}
+
+// For a pair of actions write T = B after A. Replacing (A,B) by
+// (B,C) preserves the complete response precisely when C(B(x))=T(x).
+// Since B is its own inverse this fixes C at every input.
+public theorem contact_exchange_forced(
+    X:Type,A:fn(X)->X,B:fn(X)->X,C:fn(X)->X,
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    conserve:fn<i:meta X>()->Path<X>(C(B(i)),B(A(i))),
+    y:X):C(y)==B(A(B(y)))
+proof {
+    have shift: C(B(B(y)))==C(y) by rewrite(bb(y)), reflexivity;
+    rewrite < shift; exact(conserve(B(y)));
+}
+
+// The forced candidate C = B after A after B does preserve T.
+public theorem contact_exchange_realize(
+    X:Type,A:fn(X)->X,B:fn(X)->X,
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    x:X):B(A(B(B(x))))==B(A(x))
+proof by rewrite(bb(x)); reflexivity;
+
+// Preservation alone propagates involutivity to the new action.
+public theorem contact_exchange_closed(
+    X:Type,A:fn(X)->X,B:fn(X)->X,C:fn(X)->X,
+    aa:fn<i:meta X>()->Path<X>(A(A(i)),i),
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    conserve:fn<i:meta X>()->Path<X>(C(B(i)),B(A(i))),
+    x:X):C(C(x))==x
+proof {
+    have image: forall j:X. C(C(B(j)))==B(j)
+        by intro(j), rewrite(conserve(j)), rewrite(conserve(A(j))), rewrite(aa(j)), reflexivity;
+    rewrite < bb(x); exact(image(B(x)));
+}
+
+// P and Q start at identity. Each successor extends P by BA on
+// the left and Q by AB on the right. The eliminator steps restricts
+// n to indices generated from o by s. Thus P(n)=(BA)^n, Q(n)=(AB)^n.
+// Neither inverse law is assumed. For the forward implication derive
+// P(n) Q(n)=id and evaluate agreement of the two replies at A(x).
+public theorem contact_exchange_odd(
+    X:Type,A:fn(X)->X,B:fn(X)->X,
+    aa:fn<i:meta X>()->Path<X>(A(A(i)),i),
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    N:Type,o:N,s:fn(N)->N,P:fn(N,X)->X,Q:fn(N,X)->X,
+    first:fn<i:meta X>()->Path<X>(P(o,i),i),
+    second:fn<i:meta X>()->Path<X>(Q(o,i),i),
+    advance:fn<t:meta N,i:meta X>()->Path<X>(P(s(t),i),B(A(P(t,i)))),
+    retreat:fn<t:meta N,i:meta X>()->Path<X>(Q(s(t),i),Q(t,A(B(i)))),
+    n:N,steps:fn<H:meta fn(N)->Type>(H(o),fn<t:meta N>(H(t))->H(s(t)))->H(n),
+    same:fn<i:meta X>()->Path<X>(P(n,B(i)),Q(n,A(i))),
+    x:X):P(n,P(n,B(A(x))))==x
+proof {
+    have start: forall z:X. P(o,Q(o,z))==z
+        by intro(z), rewrite(first(Q(o,z))), exact(second(z));
+    have step: forall t:N. forall ih:fn<j:meta X>()->Path<X>(P(t,Q(t,j)),j).
+            forall z:X. P(s(t),Q(s(t),z))==z
+        by intro(t), intro(ih), intro(z), rewrite(advance(t,Q(s(t),z))),
+            rewrite(retreat(t,z)), rewrite(ih(A(B(z)))), rewrite(aa(B(z))), exact(bb(z));
+    have inverse: forall z:X. P(n,Q(n,z))==z
+        by exact(steps(|t:N| forall j:X. P(t,Q(t,j))==j,start,step));
+    rewrite(same(A(x))); rewrite(aa(x)); exact(inverse(x));
+}
+
+// Conversely, from P(n) P(n) BA = id, i.e. the odd return of BA,
+// derive agreement. This direction uses Q(n) P(n)=id.
+public theorem contact_exchange_same(
+    X:Type,A:fn(X)->X,B:fn(X)->X,
+    aa:fn<i:meta X>()->Path<X>(A(A(i)),i),
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    N:Type,o:N,s:fn(N)->N,P:fn(N,X)->X,Q:fn(N,X)->X,
+    first:fn<i:meta X>()->Path<X>(P(o,i),i),
+    second:fn<i:meta X>()->Path<X>(Q(o,i),i),
+    advance:fn<t:meta N,i:meta X>()->Path<X>(P(s(t),i),B(A(P(t,i)))),
+    retreat:fn<t:meta N,i:meta X>()->Path<X>(Q(s(t),i),Q(t,A(B(i)))),
+    n:N,steps:fn<H:meta fn(N)->Type>(H(o),fn<t:meta N>(H(t))->H(s(t)))->H(n),
+    odd:fn<i:meta X>()->Path<X>(P(n,P(n,B(A(i)))),i),
+    x:X):P(n,B(x))==Q(n,A(x))
+proof {
+    have start: forall z:X. Q(o,P(o,z))==z
+        by intro(z), rewrite(second(P(o,z))), exact(first(z));
+    have step: forall t:N. forall ih:fn<j:meta X>()->Path<X>(Q(t,P(t,j)),j).
+            forall z:X. Q(s(t),P(s(t),z))==z
+        by intro(t), intro(ih), intro(z), rewrite(retreat(t,P(s(t),z))),
+            rewrite(advance(t,z)), rewrite(bb(A(P(t,z)))), rewrite(aa(P(t,z))), exact(ih(z));
+    have inverse: forall z:X. Q(n,P(n,z))==z
+        by exact(steps(|t:N| forall j:X. Q(t,P(t,j))==j,start,step));
+    have align: forall y:X. forall h:Path<X>(A(y),x). P(n,P(n,B(x)))==y
+        by intro(y), intro(h), rewrite < h, exact(odd(y));
+    rewrite < inverse(P(n,B(x))); rewrite(align(A(x),aa(x))); reflexivity;
+}
+
+// Q above grows by right multiplication. For the reversed ordering
+// the same powers also grow by left multiplication, as required in
+// the reply theorem below.
+public theorem contact_exchange_order(
+    X:Type,A:fn(X)->X,B:fn(X)->X,N:Type,o:N,s:fn(N)->N,Q:fn(N,X)->X,
+    second:fn<i:meta X>()->Path<X>(Q(o,i),i),
+    retreat:fn<t:meta N,i:meta X>()->Path<X>(Q(s(t),i),Q(t,A(B(i)))),
+    n:N,steps:fn<H:meta fn(N)->Type>(H(o),fn<t:meta N>(H(t))->H(s(t)))->H(n),
+    x:X):Q(s(n),x)==A(B(Q(n,x)))
+proof {
+    have start: forall z:X. Q(s(o),z)==A(B(Q(o,z)))
+        by intro(z), rewrite(retreat(o,z)), rewrite(second(z)), exact(second(A(B(z))));
+    have step: forall t:N. forall ih:fn<j:meta X>()->Path<X>(Q(s(t),j),A(B(Q(t,j)))).
+            forall z:X. Q(s(s(t)),z)==A(B(Q(s(t),z)))
+        by intro(t), intro(ih), intro(z), rewrite(retreat(s(t),z)), rewrite(retreat(t,z)),
+            exact(ih(A(B(z))));
+    exact(steps(|t:N| forall j:X. Q(s(t),j)==A(B(Q(t,j))),start,step,x));
+}
+
+// Suppose the current action is F(t) and the new one is F(s(t)).
+// Here steps gives induction on all of N. Given F(o)=B, preservation
+// determines every reply with no involutivity assumption on F(t).
+// First prove P(t) B P(t) = B. Thus the predicted P(t) B is itself
+// an involution and supplies a preimage in the induction step.
+public theorem contact_exchange_reply(
+    X:Type,A:fn(X)->X,B:fn(X)->X,
+    aa:fn<i:meta X>()->Path<X>(A(A(i)),i),
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    N:Type,o:N,s:fn(N)->N,P:fn(N,X)->X,F:fn(N,X)->X,
+    first:fn<i:meta X>()->Path<X>(P(o,i),i),
+    advance:fn<t:meta N,i:meta X>()->Path<X>(P(s(t),i),B(A(P(t,i)))),
+    initial:fn<i:meta X>()->Path<X>(F(o,i),B(i)),
+    keep:fn<t:meta N,i:meta X>()->Path<X>(F(s(t),F(t,i)),B(A(i))),
+    steps:fn<H:meta fn(N)->Type>(H(o),fn<t:meta N>(H(t))->H(s(t)))->fn<t:meta N>()->H(t),
+    n:N,x:X):F(n,x)==P(n,B(x))
+proof {
+    have start: forall z:X. P(s(o),z)==P(o,B(A(z)))
+        by intro(z), rewrite(advance(o,z)), rewrite(first(z)), rewrite(first(B(A(z)))), reflexivity;
+    have commute: forall t:N. forall ih:fn<j:meta X>()->Path<X>(P(s(t),j),P(t,B(A(j)))).
+            forall z:X. P(s(s(t)),z)==P(s(t),B(A(z)))
+        by intro(t), intro(ih), intro(z), rewrite(advance(s(t),z)), rewrite(ih(z)),
+            rewrite(advance(t,B(A(z)))), reflexivity;
+    have base: forall z:X. P(o,B(P(o,z)))==B(z)
+        by intro(z), rewrite(first(z)), exact(first(B(z)));
+    have reverse: forall t:N. forall order:fn<j:meta X>()->Path<X>(P(s(t),j),P(t,B(A(j)))).
+            forall ih:fn<j:meta X>()->Path<X>(P(t,B(P(t,j))),B(j)).
+            forall z:X. P(s(t),B(P(s(t),z)))==B(z)
+        by intro(t), intro(order), intro(ih), intro(z), rewrite(order(z)),
+            rewrite(advance(t,B(P(t,B(A(z)))))), rewrite(ih(B(A(z)))), rewrite(bb(A(z))),
+            rewrite(aa(z)), reflexivity;
+    have order: forall t:N. forall j:X. P(s(t),j)==P(t,B(A(j)))
+        by exact(steps(|t:N| forall j:X. P(s(t),j)==P(t,B(A(j))),start,commute));
+    have inv: forall t:N. forall j:X. P(t,B(P(t,j)))==B(j)
+        by exact(steps(|t:N| forall j:X. P(t,B(P(t,j)))==B(j),base,
+            |t:N| reverse(t,order(t))));
+    have seed: forall z:X. F(o,z)==P(o,B(z))
+        by intro(z), rewrite(first(B(z))), exact(initial(z));
+    have produce: forall t:N. forall ih:fn<j:meta X>()->Path<X>(F(t,j),P(t,B(j))).
+            forall z:X. F(t,P(t,B(z)))==z
+        by intro(t), intro(ih), intro(z), rewrite(ih(P(t,B(z)))),
+            rewrite(inv(t,B(z))), exact(bb(z));
+    have next: forall t:N. forall z:X. forall y:X. forall h:Path<X>(F(t,y),z).
+            F(s(t),z)==B(A(y))
+        by intro(t), intro(z), intro(y), intro(h), rewrite < h, exact(keep(t,y));
+    have extend: forall t:N. forall ih:fn<j:meta X>()->Path<X>(F(t,j),P(t,B(j))).
+            forall z:X. F(s(t),z)==P(s(t),B(z))
+        by intro(t), intro(ih), intro(z), rewrite(advance(t,B(z))),
+            exact(next(t,z,P(t,B(z)),produce(t,ih,z)));
+    exact(steps(|t:N| forall j:X. F(t,j)==P(t,B(j)),seed,extend,n,x));
+}

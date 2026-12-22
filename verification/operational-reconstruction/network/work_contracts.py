@@ -554,6 +554,105 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def contact_transport(name):
+        def eq(u, v):
+            return 'id', 'X', u, v
+
+        a, b, x, y = 'abxy'
+        act, back, other = map(op, ('L', 'B', 'M'))
+        binary = arity('X', 'X', 'X')
+        actions = [('X', universe), ('L', binary)]
+        transport = quantify(xs('ijk'), eq(act(act(i, j), act(i, k)), act(i, act(j, k))))
+        law = [*actions, ('transport', transport)]
+        answer = [*xs('ij'), ('T', universe)]
+        preimage = quantify(xs(k), arity(eq(act(i, k), j), 'T'))
+        onto = ('onto', quantify(answer, arity(preimage, 'T')))
+
+        def diagonal(z):
+            return act(z, z)
+
+        d = diagonal(x)
+        if name == 'commute':
+            return telescope([*law, *xs('ab')], eq(diagonal(act(a, b)), act(a, diagonal(b))))
+        if name == 'row':
+            return telescope([*law, onto, *xs('xy')], eq(act(d, y), act(x, y)))
+        if name == 'rigid':
+            same = quantify(xs(k), eq(act(i, k), act(j, k)))
+            faithful = quantify(xs('ij'), arity(same, eq(i, j)))
+            return telescope([*law, onto, ('faithful', faithful), (x, 'X')], eq(d, x))
+        if name == 'twice':
+            twice = quantify(xs('ij'), eq(act(i, act(i, j)), j))
+            return telescope([*law, ('twice', twice), (x, 'X')], eq(diagonal(d), x))
+        if name in ('undo', 'redo'):
+            hit = quantify(xs('ij'), eq(act(i, back(i, j)), j))
+            undo = quantify(xs('ij'), eq(back(i, act(i, j)), j))
+            result = back(d, d) if name == 'undo' else diagonal(back(x, x))
+            return telescope([*law, ('B', binary), ('hit', hit), ('undo', undo), (x, 'X')],
+                             eq(result, x))
+        if name == 'unique':
+            cancel = quantify(xs('ijk'), arity(eq(other(i, j), other(i, k)), eq(j, k)))
+            apart = quantify([('F', universe)], arity(eq(i, j), 'F'))
+            decide = quantify(answer, arity(arity(eq(i, j), 'T'), arity(apart, 'T'), 'T'))
+            off = quantify(xs('ij'), arity(apart, eq(act(i, j), other(i, j))))
+            return telescope([*actions, ('M', binary), onto, ('cancel', cancel), ('decide', decide),
+                              ('off', off), (x, 'X')], eq(d, other(x, x)))
+        raise ValueError(name)
+
+    def contact_exchange(name):
+        def eq(u, v):
+            return 'id', 'X', u, v
+
+        a, b, c, p, q, f, successor, motive = map(op, 'ABCPQFsH')
+        x, y, n, t, o = 'xynto'
+        endo = arity('X', 'X')
+        pair = [('X', universe), ('A', endo), ('B', endo)]
+        aa = ('aa', quantify(xs(i), eq(a(a(i)), i)))
+        bb = ('bb', quantify(xs(i), eq(b(b(i)), i)))
+        conserve = ('conserve', quantify(xs(i), eq(c(b(i)), b(a(i)))))
+        if name == 'forced':
+            return telescope([*pair, ('C', endo), bb, conserve, (y, 'X')], eq(c(y), b(a(b(y)))))
+        if name == 'realize':
+            return telescope([*pair, bb, (x, 'X')], eq(b(a(b(b(x)))), b(a(x))))
+        if name == 'closed':
+            return telescope([*pair, ('C', endo), aa, bb, conserve, (x, 'X')], eq(c(c(x)), x))
+
+        power = arity('N', 'X', 'X')
+        args = [(t, 'N'), (i, 'X')]
+        step = quantify([(t, 'N')], arity(motive(t), motive(successor(t))))
+        steps = quantify([('H', arity('N', universe))], arity(motive(o), step, motive(n)))
+        indices = [('N', universe), (o, 'N'), ('s', arity('N', 'N'))]
+        first = ('first', quantify(xs(i), eq(p(o, i), i)))
+        second = ('second', quantify(xs(i), eq(q(o, i), i)))
+        advance = ('advance', quantify(args, eq(p(successor(t), i), b(a(p(t, i))))))
+        retreat = ('retreat', quantify(args, eq(q(successor(t), i), q(t, a(b(i))))))
+        if name == 'order':
+            return telescope([*pair, *indices, ('Q', power), second, retreat,
+                              (n, 'N'), ('steps', steps), (x, 'X')],
+                             eq(q(successor(n), x), a(b(q(n, x)))))
+        if name == 'reply':
+            every = quantify([(t, 'N')], motive(t))
+            induction = quantify([('H', arity('N', universe))], arity(motive(o), step, every))
+            initial = quantify(xs(i), eq(f(o, i), b(i)))
+            keep = quantify(args, eq(f(successor(t), f(t, i)), b(a(i))))
+            return telescope([*pair, aa, bb, *indices, ('P', power), ('F', power),
+                              first, advance, ('initial', initial), ('keep', keep),
+                              ('steps', induction), (n, 'N'), (x, 'X')], eq(f(n, x), p(n, b(x))))
+
+        iteration = [*pair, aa, bb, *indices, ('P', power), ('Q', power),
+                     first, second, advance, retreat, (n, 'N'), ('steps', steps)]
+
+        def same(z):
+            return eq(p(n, b(z)), q(n, a(z)))
+
+        def odd(z):
+            return eq(p(n, p(n, b(a(z)))), z)
+
+        if name == 'odd':
+            return telescope([*iteration, ('same', quantify(xs(i), same(i))), (x, 'X')], odd(x))
+        if name == 'same':
+            return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
+        raise ValueError(name)
+
     def pulse_origin(name):
         def state(l, r):
             return 'id', 'X', l, r
@@ -1025,7 +1124,11 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {**{'pulse_origin_' + name: (lambda key=name: pulse_origin(key))
+    return {**{'contact_transport_' + name: (lambda key=name: contact_transport(key))
+               for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
+            **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
+               for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'pulse_origin_' + name: (lambda key=name: pulse_origin(key))
                for name in ('cover', 'disjoint', 'extreme', 'contact', 'active', 'switch', 'commute')},
             **{'endogenous_memory_' + name: (lambda key=name: endogenous_memory(key))
                for name in ('exchange', 'window', 'fibre', 'write', 'return', 'steady', 'mixed', 'lock', 'merge')},
@@ -1107,6 +1210,44 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('ContactTransport.vr', 'pi-id', 'contact_transport_commute', None,
+         'L(L(a,b),L(a,b))==L(a,L(b,b))', 'L(L(a,b),L(a,b))==L(b,L(a,b))'),
+        ('ContactTransport.vr', 'pi-id', 'contact_transport_row', None,
+         'x:X,y:X):L(L(x,x),y)==L(x,y)', 'x:X,y:X):L(L(x,x),y)==L(y,x)'),
+        ('ContactTransport.vr', 'pi-id', 'contact_transport_rigid', None,
+         'L(i,k),L(j,k)))->Path<X>(i,j)', 'L(i,k),L(j,k)))->Path<X>(i,i)'),
+        ('ContactTransport.vr', 'pi-id', 'contact_transport_twice', None,
+         'Path<X>(L(i,L(i,j)),j)', 'Path<X>(L(i,L(i,j)),L(i,j))'),
+        ('ContactTransport.vr', 'pi-id', 'contact_transport_undo', None,
+         'x:X):B(L(x,x),L(x,x))==x', 'x:X):B(L(x,x),L(x,x))==L(x,x)'),
+        ('ContactTransport.vr', 'pi-id', 'contact_transport_redo', None,
+         'x:X):L(B(x,x),B(x,x))==x', 'x:X):L(B(x,x),B(x,x))==B(x,x)'),
+        ('ContactTransport.vr', 'pi-id', 'contact_transport_unique', None,
+         'M(i,j),M(i,k)))->Path<X>(j,k)', 'M(i,j),M(i,k)))->Path<X>(j,j)'),
+        ('ContactTransport.vr', 'pi-id', 'contact_exchange_forced', None,
+         'y:X):C(y)==B(A(B(y)))', 'y:X):C(y)==A(B(y))'),
+        ('ContactTransport.vr', 'pi-id', 'contact_exchange_realize', None,
+         'x:X):B(A(B(B(x))))==B(A(x))', 'x:X):B(A(B(B(x))))==A(B(x))'),
+        ('ContactTransport.vr', 'pi-id', 'contact_exchange_closed', None,
+         'C(B(i)),B(A(i))),\n    x:X):C(C(x))', 'C(B(i)),B(A(B(i)))),\n    x:X):C(C(x))'),
+        ('ContactTransport.vr', 'pi-id', 'contact_exchange_odd', None,
+         'same:fn<i:meta X>()->Path<X>(P(n,B(i)),Q(n,A(i)))',
+         'same:fn<i:meta X>()->Path<X>(P(n,B(i)),Q(n,B(i)))'),
+        ('ContactTransport.vr', 'pi-id', 'contact_exchange_same', None,
+         'odd:fn<i:meta X>()->Path<X>(P(n,P(n,B(A(i)))),i)',
+         'odd:fn<i:meta X>()->Path<X>(P(n,P(n,i)),i)'),
+        ('ContactTransport.vr', 'pi-id', 'contact_exchange_order', None,
+         'x:X):Q(s(n),x)==A(B(Q(n,x)))', 'x:X):Q(s(n),x)==B(A(Q(n,x)))'),
+        ('ContactTransport.vr', 'pi-id', 'contact_exchange_reply', None,
+         'F(s(t),F(t,i)),B(A(i))', 'F(s(t),F(t,i)),A(B(i))'),
+        ('ContactTransportControls.vr', 'finite', 'contact_transport_rows', 36,
+         'same(b,act(s,Point.B))', 'same(a,act(s,Point.A))'),
+        ('ContactTransportControls.vr', 'finite', 'contact_transport_conj', 108,
+         'Row.FlipB=>flip(v)', 'Row.FlipB=>flip(u)'),
+        ('ContactTransportControls.vr', 'finite', 'contact_transport_three', 216,
+         'common||single||pair||separate', 'common||single||separate'),
+        ('ContactTransportControls.vr', 'finite', 'contact_transport_counter', 9,
+         'Point.A=>Row.Id,Point.B=>Row.FlipB', 'Point.A=>Row.FlipA,Point.B=>Row.FlipB'),
         ('PulseOrigin.vr', 'pi-id', 'pulse_origin_cover', None,
          'twice:fn<i:meta X>()->Path<X>(a(a(i)),i)', 'twice:fn<i:meta X>()->Path<X>(a(a(i)),a(i))'),
         ('PulseOrigin.vr', 'pi-id', 'pulse_origin_disjoint', None,

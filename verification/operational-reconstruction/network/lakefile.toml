@@ -23,7 +23,8 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "EffectRetention", "EffectReplay", "EffectSchedule", "PairAmbiguity", "LayerRenewal", "TraceBoundary", "TraceSimple", "ScaleTail", "ScaleDepth", "ScaleBlocks", "ScaleImage", "ScaleLimit", "ScaleWitness",
   "OrderFeedback", "OrderBands", "OrderReach", "OrderQuotient", "OrderDynamics", "OrderLab", "OrderPhase", "OrderRotor",
   "EndogenousPhase", "EndogenousClock", "EndogenousFeedback", "EndogenousCarrier", "EndogenousPath", "EndogenousCells", "EndogenousTour", "EndogenousCount", "EndogenousStock", "EndogenousTurn", "EndogenousLedger",
-  "PulseOrigin", "PulseCounter", "PulseMetric", "PulseCube", "PulseContact", "PulseSwitch", "PulseMechanism", "PulseReturn"]
+  "PulseOrigin", "PulseCounter", "PulseMetric", "PulseCube", "PulseContact", "PulseSwitch", "PulseMechanism", "PulseReturn",
+  "OpenContact", "ContactTransport", "ContactOrbit", "ContactChoice", "ContactFormation", "ContactRealization", "ContactLimits", "ContactDecision"]
 
 [[lean_exe]]
 name = "triple_family_replay"
@@ -49,3 +50,8 @@ root = "EndogenousCensus"
 name = "pulse_census"
 srcDir = "checks"
 root = "PulseCensus"
+
+[[lean_exe]]
+name = "contact_census"
+srcDir = "checks"
+root = "ContactCensus"

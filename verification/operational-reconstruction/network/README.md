@@ -2,6 +2,39 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## From two open rows to a selected response
+
+[OpenContact](OpenContact.lean) completes the missing self-inputs of reversible
+rows. A second missing entry can destroy uniqueness. [ContactTransport](ContactTransport.lean)
+identifies the three-crossing test with the transport equation and characterizes
+strict growth from two seeds. [ActicaContactFormation](../ActicaContactFormation.lean)
+uses one contact for Actica and Autogeny. Reproduction of the pair's response on
+all outside probes is equivalent to the transport test for this production scheme.
+The unit resource witness prices a contact only.
+
+For self-inverse seeds, [ContactRealization](ContactRealization.lean) constructs
+operators directly on the probe set. [ContactOrbit](ContactOrbit.lean) and
+[ContactChoice](ContactChoice.lean) classify order-neutral responses over all
+finite binary recipes. [ContactFormation](ContactFormation.lean) proves that the
+two synchronized runs exhaust the neutral responses. [ContactDecision](ContactDecision.lean)
+holds the first agreement using a separating probe list, without a supplied period.
+[ContactLimits](ContactLimits.lean) separates names from actions, arbitrary motion
+from growth, and new actions from neutral ones.
+
+[Verum](ContactTransport.vr) checks 14 parametric statements, including propagation
+of the response and the odd-return equivalence. [Finite contracts](ContactTransportControls.vr)
+check 369 inputs, including the 216 reversible-row tables on three points.
+The all-recipe classification, controller and joint realization are Lean proofs.
+The census tests the actual latch on rings of sizes 1–12, rebuilds open rows and
+compares 331,997 tables with an independent enumeration. The separate Python
+closure compares all paired responses for 797 ordered pairs of involutions.
+
+```sh
+set -o pipefail
+lake build +OpenContact +ContactDecision +ContactLimits
+lake env lean -DwarningAsError=true --run checks/ContactCensus.lean | python3 -B check_contact.py
+```
+
 ## What counts as a site?
 
 [PulseOrigin](PulseOrigin.lean) computes a positive modulus from two actual returns

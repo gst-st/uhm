@@ -184,6 +184,32 @@ Now allow the current state to select a sequence. For any proposed evolution $C$
 
 This [joint realization and obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPulseSource.lean) shows where an explanation could become circular. The whole law can enter through the state-to-address assignment. An independent constraint on that assignment needs a separate test. Even a single material state is compatible with the formal clauses. The growth of the abstract action levels does not guarantee a changing material reading. [Test for physical control](./from-action-to-physics#pulse-contact).
 
+## Which action survives a change of order? {#contact-law}
+
+[P] Send a probe through $a$ and then $b$. Write $A=L_a$, $B=L_b$, with the rightmost factor acting first. The organization we ask the pair to reproduce is the whole transformation $BA$ of external probes. Retain the second participant and let it act on the first. The ordered pair becomes $(b,L_b(a))$. This contact arrangement and the choice of what is conserved are experimental hypotheses.
+
+[T] If the offspring acts by $C$, reproduction requires $CB=BA$. For reversible $B$ this fixes **one response** $C=BAB^{-1}$. It can be built from the two original actions and the inverse. It need not have a unique material name. No table of desired future responses enters this construction.
+
+In the [joint realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactFormation.lean) the same operation evaluates contacts in Actica and produces pairs in Autogeny. A positive resource is required per step. The existence of a reproduction certificate for this organization is equivalent to
+
+$$
+L_{L_a(b)}(L_a(x))=L_a(L_b(x)).
+$$
+
+There is an independent test. Apply the crossing $(a,b)\mapsto(L_a(b),a)$ to three participants, first on positions 1–2, then 2–3, then 1–2. Compare with the opposite sequence 2–3, 1–2, 2–3. Agreement on every triple is equivalent to the displayed law. This is the familiar braid relation. With reversible rows the algebra is a rack. See [Szymik and Vik, §1](https://arxiv.org/pdf/2111.08998#page=3). Agreement on this overlap does not settle arbitrary schedules.
+
+### Can two participants select one action without a leader? {#contact-choice}
+
+[P] Assume $A^2=B^2=1$. Use the same finite [contact recipe](./bond-genesis#contact-growth) on the pair in both orders. A neutral choice must give exactly the same transformation of probes. The recipe has no other participants or participant-specific constants.
+
+[T] **A neutral action exists exactly when $T=BA$ has an odd return on all probes at once. Whenever it exists it is unique.** For different responses it differs from both. A permutation of infinite order has no such return.
+
+Run the two orders in parallel, renewing each pair by the same contact. At round $n$ the second responses are $T^nB$ and $T^{-n}A$. Equality holds exactly when $T^{2n+1}=1$. If the least positive period $m$ is odd, the first agreement occurs at $(m-1)/2$. If it is even, agreement is impossible. A [controller](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactDecision.lean) can compare responses on a separating panel and hold the first agreement. It is never given $m$. Failure to agree by a deadline alone proves no impossibility.
+
+**Why branching cannot do better at finding a different neutral response.** Index actions by $R_i=T^iA$, so the seeds have indices 0 and 1. Contact replaces indices $i,j$ by $2i-j$. Reversing the inputs replaces $i$ by $1-i$ throughout any recipe. Equality requires $2i-1$ to be a period. If $i,j$ both work, $2(i-j)$ and the odd number $2i-1$ are periods. Their integer multiples imply that $i-j$ is a period too. Hence both recipes give the same action. This is an existence and uniqueness result, with no assertion of minimum circuit depth. The reflection formula also occurs in [Bergman's analysis of trajectories, §3](https://arxiv.org/pdf/2006.00641#page=5).
+
+[Integer orbit](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactOrbit.lean) · [All finite recipes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactChoice.lean) · [Construction on probes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactRealization.lean) · [Physical test](./from-action-to-physics#contact-probe).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.
