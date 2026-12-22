@@ -197,7 +197,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaReturnPace', 'ActicaMixedClock', 'ActicaControlCut', 'ActicaPhaseRecord',
            'ActicaSharedContact', 'ActicaPhaseWeights', 'ActicaPhaseSchedule',
            'ActicaArrivalGeometry', 'ActicaArrivalDecision', 'ActicaArrivalTrial',
-           'ActicaArrivalScale', 'ActicaArrivalMemory')
+           'ActicaArrivalScale', 'ActicaArrivalMemory',
+           'ActicaContactTrace', 'ActicaContactRewire', 'ActicaContactLoop',
+           'ActicaContactSearch', 'ActicaContactTransfer', 'ActicaContactSweep',
+           'ActicaContactTriangle', 'ActicaContactPanel')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -225,6 +228,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run(['python3', '-B', str(network / 'check_response_return.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_shared_contact.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_arrival.py')], check=True)
+        subprocess.run(['python3', '-B', str(network / 'check_moving_record.py')], check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / 'checks/OrbitCensus.lean'), *flags],
@@ -320,6 +324,21 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ActicaReturnGate.Resistant',
                        'UHM.ActicaReturnPace.matchesBy', 'UHM.ActicaReturnPace.Ahead',
                        'UHM.ActicaReturnPace.Dwindles'))
+        public.update(('UHM.ContactTrace.imprint', 'UHM.ContactTrace.wait',
+                       'UHM.ContactTrace.view', 'UHM.ContactTrace.Reverses',
+                       'UHM.ContactTrace.Aligned', 'UHM.ContactTrace.feedback',
+                       'UHM.ContactTrace.Device', 'UHM.ContactTrace.Pause',
+                       'UHM.ContactTrace.start', 'UHM.ContactTrace.idle',
+                       'UHM.ContactTrace.ports', 'UHM.ContactTrace.hit',
+                       'UHM.ContactTrace.round', 'UHM.ContactTrace.run',
+                       'UHM.ContactTrace.test', 'UHM.ContactTrace.Frame',
+                       'UHM.ContactTrace.taps', 'UHM.ContactTrace.fires',
+                       'UHM.ContactTrace.Covers', 'UHM.ContactTrace.Single',
+                       'UHM.ContactTrace.Ring.sensor', 'UHM.ContactTrace.Ring.shift',
+                       'UHM.ContactTrace.Ring.packet',
+                       'UHM.ContactTrace.Panel.lit', 'UHM.ContactTrace.Panel.report',
+                       'UHM.ContactTrace.Panel.Trial', 'UHM.ContactTrace.Panel.add',
+                       'UHM.ContactTrace.Panel.train', 'UHM.ContactTrace.Panel.Covered'))
         public.update(('UHM.Arrival.Fits', 'UHM.Arrival.detour', 'UHM.Arrival.contrast', 'UHM.Arrival.loop',
                        'UHM.Arrival.circuit', 'UHM.Arrival.complete', 'UHM.Arrival.Band', 'UHM.Arrival.accepts',
                        'UHM.Arrival.sample', 'UHM.Arrival.Confusable', 'UHM.Arrival.estimate',

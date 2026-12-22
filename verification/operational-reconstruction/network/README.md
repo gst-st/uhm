@@ -2,6 +2,26 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## From contact to a reusable way of observing
+
+Start with the [paid two-contact write](../ActicaContactTrace.lean). The
+[feedback identity](../ActicaContactRewire.lean) explains why the
+[three-pair device](../ActicaContactLoop.lean) advances by two probes
+after a miss. [Exact reach](../ActicaContactSearch.lean) counts an
+inspection after the last update. [Replace the trace](../ActicaContactTransfer.lean)
+to test the path independently of the original signal. The
+[panel](../ActicaContactPanel.lean) only appends successful routes,
+requires spare carriers and never needs a label. [Odd rings](../ActicaContactSweep.lean)
+attain the worst-case bound. The [circuit test](../ActicaContactTriangle.lean)
+predicts ambiguity from independently measured times.
+
+Run `python3 -B check_moving_record.py` for the contact simulation and its
+passive, aliasing, loss and accumulation controls. Only the examiner
+uses the closed-form prediction. [Verum](MovingRecord.vr) checks the
+row identities and positive-tap cancellation. [Finite Verum controls](MovingRecordControls.vr)
+test a second inspection and preservation of the dark class under
+extension to one additional route. Lean verifies arbitrary iteration.
+
 ## From first arrivals to a delayed action
 
 Start with [the timing table](../ActicaArrivalGeometry.lean). Compare

@@ -30,6 +30,10 @@ description: "Как связать динамику действия с физ�
 
 [Замкнутый обход](/docs/physics/gravity/emergent-geometry#triangle-forecast) предсказывает, сможет ли устройство с [неизвестным ходом внутренних переходов](/docs/applied/coherence-cybernetics/sensorimotor#arrival-memory) действовать по исчезнувшему сигналу. На более тонких масштабах [порог потери гарантии](/docs/geometry/common-limit#threshold-limit) восстанавливает метрику возвратов при достаточном покрытии приёмниками. [Вычислительный опыт](./falsifiability#arrival-test) позволяет различить потери в датчиках и в памяти. Следующая проверка потребует отдельного физического маршрута и [нового вопроса наблюдателю](/docs/consciousness/foundations/phenomenal-distinction#late-report). Оба результата должны остаться закрытыми до фиксации прогноза.
 
+### Что меняется внутри наблюдателя? {#moving-source}
+
+[Запись](/docs/core/foundations/bond-genesis#moving-record) удерживает действие при возобновлении. Неудачная проба меняет путь следующей. [Предсказание по обходу](/docs/physics/gravity/emergent-geometry#moving-geometry) указывает различия, недоступные даже такому устройству. [Удержание прежних маршрутов](/docs/applied/coherence-cybernetics/sensorimotor#retained-views) позволяет сохранять или уточнять разбиение ценой расхода носителей. [Перенос](/docs/consciousness/foundations/phenomenal-distinction#view-transfer) нужно проверять отдельно от припоминания. Остаётся физический вопрос о том, какие контакты поставляют ориентир, свободные носители и избирательное соединение в неподготовленном источнике.
+
 ### Какие части теории предстоит построить? {#programme-dependencies}
 
 * **Действие, сети и время.** Вывести, какие способы управления источник может собрать из собственных контактов. Начать с [обратной связи](../core/foundations/feedback-and-identification), [записей](../core/foundations/origins-of-records) и [локального порядка](../core/foundations/local-arrows). В одном опыте учесть подготовку, отвод энтропии при стирании и доступ к свежим входам. Число записей само по себе не задаёт шкалу энергии.

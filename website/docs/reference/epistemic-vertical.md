@@ -30,6 +30,10 @@ Each row names a result one could actually obtain. Experiments involving equipme
 
 The [closed circuit](/docs/physics/gravity/emergent-geometry#triangle-forecast) predicts whether a controller with [unknown internal motion](/docs/applied/coherence-cybernetics/sensorimotor#arrival-memory) can act on a signal after it vanishes. At finer resolutions the [failure threshold](/docs/geometry/common-limit#threshold-limit) recovers the return metric under a coverage condition. The [finite test](./falsifiability#arrival-test) separates lost sensory information from lost memory. Next, reserve a physical route and a [new question for the observer](/docs/consciousness/foundations/phenomenal-distinction#late-report). Neither outcome may be used to tune the prediction.
 
+### What changes inside the observer? {#moving-source}
+
+The [record](/docs/core/foundations/bond-genesis#moving-record) holds an action through renewal. A failed probe changes the path of the next one. The [circuit prediction](/docs/physics/gravity/emergent-geometry#moving-geometry) identifies distinctions lost even to this controller. [Keeping earlier routes](/docs/applied/coherence-cybernetics/sensorimotor#retained-views) yields a finer or equal partition at a material cost. Test [transfer](/docs/consciousness/foundations/phenomenal-distinction#view-transfer) separately from recall. The open physical question is which contacts supply the reference, spare carriers and selective connection in an unprepared source.
+
 ### Which theories must follow? {#programme-dependencies}
 
 * **Actions, networks and time.** Derive which controls one source can build out of its own contacts. Start from [feedback](../core/foundations/feedback-and-identification), [records](../core/foundations/origins-of-records) and [local order](../core/foundations/local-arrows). Track preparation, entropy exported by erasure and access to fresh inputs in the same experiment. The count of records alone supplies no energy scale.

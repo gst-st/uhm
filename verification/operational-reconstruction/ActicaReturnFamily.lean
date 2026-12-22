@@ -20,7 +20,7 @@ def mark (n : Nat) [NeZero n] (i : Int) : Fin n :=
 private theorem read (i : Int) : ((mark n i).val : Int) = i % n :=
   Int.toNat_of_nonneg (Int.emod_nonneg i (by exact_mod_cast NeZero.ne n))
 
-private theorem repr (x : Fin n) : mark n x.val = x := by
+theorem repr (x : Fin n) : mark n x.val = x := by
   apply Fin.ext
   have e := read (n := n) x.val
   rw [Int.emod_eq_of_lt (by omega) (by omega)] at e
@@ -29,7 +29,7 @@ private theorem repr (x : Fin n) : mark n x.val = x := by
 def reflect (s x : Fin n) := mark n ((s.val : Int) + s.val - x.val)
 def expand (s x : Fin n) := reflect x s
 
-private theorem mirror (s x : Int) :
+theorem mirror (s x : Int) :
     reflect (mark n s) (mark n x) = mark n (s+s-x) := by
   apply Fin.ext
   have e : ((reflect (mark n s) (mark n x)).val : Int) = (mark n (s+s-x)).val := by

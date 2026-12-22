@@ -1,0 +1,21 @@
+// Two looks per round. A fourth look can only affect the result
+// if all preceding positions failed.
+fn moving_scan(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let first = a||b;
+    let second = if first { first } else { c||d };
+    (second==(a||b||c||d))&&((second!=first)==(!a&&!b&&(c||d)))
+}
+
+// For distinct probe values. The old panel separates all but its dark
+// class. Each new tap lights for at most one of the two values.
+fn moving_append(oldEqual:Bool,oldX:Bool,oldY:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let prior = oldEqual==(!oldX&&!oldY);
+    let unique = !(a&&c)&&!(b&&d);
+    let same = oldEqual&&((a==c)&&(b==d));
+    let dark = !(oldX||a||b)&&!(oldY||c||d);
+    !(prior&&unique)||(same==dark)
+}

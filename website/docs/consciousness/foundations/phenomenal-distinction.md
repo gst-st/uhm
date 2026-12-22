@@ -78,6 +78,16 @@ Present the two events on distinguishable channels with a randomized common dela
 
 [H] Predict both tasks from independently measured sensory errors and delay-dependent recall. Test on held-out routes with the [sensor move and erasure controls](/docs/reference/falsifiability#arrival-test). Successful interval transfer beyond the prespecified origin-only prediction supports a more detailed usable record. If ordinary attention and memory explain the result, this experiment supplies no additional evidence for a theory of subjective experience.
 
+## Remembering an event or acquiring a way of seeing? {#view-transfer}
+
+Imagine that two rhythms sound identical to you. After working with one rhythm, you can tell them apart even on a different instrument. What did the exercise change? You may have held a sample for comparison, learned where to listen, or inferred which answer the experimenter expects.
+
+[T] The [moving reader](/docs/applied/coherence-cybernetics/sensorimotor#moving-reader) separates two causal roles. Replacing the sample after learning leaves a selective response to a new occurrence. Replacing the reading head while leaving the sample intact restores the original blind spot if the search remains disabled. In this model the distinction depends on how the probe travels through the observer.
+
+[Pr] For listeners, first measure baseline sensitivity independently. Randomize instrument, onset, intensity and response mapping. Match exposure time and feedback across active listening and playback of another participant's sequence. Use fresh recordings. Include a delay with interference, a test without feedback, a second contrast that was easy at baseline, and a separate report of what changed in experience. Specify the feature expected to transfer and the ordinary attention and memory models before collecting data.
+
+A gain confined to the original recording supports an item-specific account. Improvement on fresh examples accompanied by loss on the other contrast is compatible with a shift of attention. Measuring both contrasts again after new training tests retention. Interference in a person does not certify erasure of a trace. This [device experiment](/docs/reference/falsifiability#moving-test) alone settles neither the human mechanism nor the presence of subjective experience.
+
 ## What survives a change of vocabulary {#translation}
 
 Take two catalogues describing the **same episodes**. Each name has a recorded example. Suppose two episodes receive the same name in the first catalogue exactly when they receive the same name in the second. Then there is one and only one translation compatible with all the paired examples; its inverse exists. To translate a name, take its example and read the other catalogue. The agreement condition makes the result independent of which example was selected (`sameDistinctions`). A single pair grouped together on one side and distinguished on the other refutes exact translation.

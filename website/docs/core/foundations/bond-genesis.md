@@ -133,6 +133,32 @@ No experiment here requires measuring the graph to set a period. The two selecti
 
 [Equivalence in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnGate.lean) · [Information and recovery](./from-action-to-physics#repair-capacity).
 
+## A memory whose parts keep moving {#moving-record}
+
+A pulse arrives once. Later we want to try several ways of looking at it. Which part of a changing source could still supply the same sample?
+
+[P] Use the [contact realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactFormation.lean) of Actica and Autogeny. Write $L_v u$ for the result of applying $v$ to $u$. A pair acts on a probe by $F(u,v)=L_v L_u$, with the rightmost action first. A contact with address $c$ produces
+
+$$
+C_c(u,v)=(c,L_c u).
+$$
+
+It needs one unit of resource. Zero gives no production. Ordinary renewal uses the pair's own second component as the address. The same production interface can take an incoming address. Assume transport $L_{L_c u}L_c=L_c L_u$. This is precisely the condition for ordinary renewal to preserve the response on **every** probe. A certificate for this organization forces the ordinary trajectory. Certification by itself supplies neither an external contact nor the resources for it.
+
+[T] Two consecutive arrivals $a,x$ have a striking effect. Whatever the previous contents,
+
+$$
+C_x C_a(u,v)=(x,L_x a),\qquad F(C_x C_a(u,v))=L_x L_a.
+$$
+
+Every subsequent ordinary renewal preserves this answer. A probe at $a$ can recover $z_x=L_x(L_a a)$ after any finite number of renewals. This derives a writer and a repeatable readout from one operation. Local overwrite leaves the fate of discarded information outside this pair unspecified.
+
+**What can go wrong?** Assume now that the rows are bijections. One arrival leaves the factor $L_u$ in the response. It cannot guarantee the same preparation across different initial rows. If a private renewal sequence intervenes *between* the arrivals, writing succeeds on all probes exactly when the first component just before the second arrival still acts as $L_a$. After writing, independent renewal counts no longer matter. A stable response also need not be accessible. Two inputs give distinct full responses exactly when their rows differ. A single reference probe may still give $z_x=z_y$, and a lamp can merge even distinct probe values.
+
+The identity table $L_v u=u$ admits transport and renewal but records no input in its response. The [source assumptions](#source) therefore leave a genuine choice of contact dynamics. The next step is to [change the path to the lamp](/docs/applied/coherence-cybernetics/sensorimotor#moving-reader).
+
+[Writing, retention and interrupted writes in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTrace.lean)
+
 ## Who decides when to stop? {#control-cut}
 
 A lamp lights when a receiver is ready. An engineer disconnects the wire that chooses the next command. The machine still recovers from every interruption. There may be a second wire from the lamp to the switch that **stops** the machine. The same command repeated a different number of times gives a different physical action.

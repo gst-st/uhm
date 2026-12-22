@@ -653,6 +653,30 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
         raise ValueError(name)
 
+    def moving(name):
+        def eq(l, r):
+            return 'id', 'X', l, r
+
+        def cancel(f):
+            return quantify(xs('ij'), arity(eq(f(i), f(j)), eq(i, j)))
+
+        p, b, actor, q = map(op, 'pbhq')
+        endo = arity('X', 'X')
+        x, y, a = 'xya'
+        if name == 'fresh':
+            return telescope([('X', universe), ('p', endo), ('q', endo),
+                ('cp', cancel(p)), ('cq', cancel(q)), *xs('xya'),
+                ('hit', eq(p(q(x)), a)), ('again', eq(p(q(y)), a))], eq(x, y))
+        args = [('X', universe), *[(v, endo) for v in 'pbh'],
+                ('transport', quantify(xs(i), eq(actor(p(i)), p(b(i)))))]
+        if name == 'force':
+            return telescope([*args, ('cancel', cancel(p)),
+                ('step', quantify(xs(i), eq(actor(i), p(p(b(i)))))), *xs(x)], eq(p(b(p(x))), b(x)))
+        onto = quantify([(i, 'X'), ('V', universe)],
+                        arity(quantify(xs(j), arity(eq(p(j), i), 'V')), 'V'))
+        return telescope([*args, ('onto', onto), ('rev', quantify(xs(i), eq(p(b(p(i))), b(i)))),
+            *xs(x)], {'step': eq(actor(x), p(p(b(x)))), 'keep': eq(p(actor(p(x))), actor(x))}[name])
+
     def arrival(name):
         def eq(l, r, ty='X'):
             return 'id', ty, l, r
@@ -1568,6 +1592,8 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'moving_' + name: (lambda key=name: moving(key))
+               for name in ('step', 'force', 'keep', 'fresh')},
             **{'arrival_' + name: (lambda key=name: arrival(key))
                for name in ('route', 'merge', 'writer')},
             **{'shared_' + name: (lambda key=name: shared(key))
@@ -1703,6 +1729,18 @@ def install(app, arity, quantify, telescope, universe):
          'common||single||pair||separate', 'common||single||separate'),
         ('ContactTransportControls.vr', 'finite', 'contact_transport_counter', 9,
          'Point.A=>Row.Id,Point.B=>Row.FlipB', 'Point.A=>Row.FlipA,Point.B=>Row.FlipB'),
+        ('MovingRecord.vr', 'pi-id', 'moving_step', None,
+         'x:X):h(x)==p(p(b(x)))', 'x:X):h(x)==p(b(x))'),
+        ('MovingRecord.vr', 'pi-id', 'moving_force', None,
+         'step:fn<i:meta X>()->Path<X>(h(i),p(p(b(i))))', 'step:fn<i:meta X>()->Path<X>(h(i),p(b(i)))'),
+        ('MovingRecord.vr', 'pi-id', 'moving_keep', None,
+         'x:X):p(h(p(x)))==h(x)', 'x:X):p(h(x))==h(x)'),
+        ('MovingRecord.vr', 'pi-id', 'moving_fresh', None,
+         'again:Path<X>(p(q(y)),a)', 'again:Path<X>(p(q(x)),a)'),
+        ('MovingRecordControls.vr', 'finite', 'moving_scan', 16,
+         'else { c||d }', 'else { c }'),
+        ('MovingRecordControls.vr', 'finite', 'moving_append', 128,
+         '((a==c)&&(b==d))', '((a||b)==(c||d))'),
         ('ArrivalProfiles.vr', 'pi-id', 'arrival_route', None,
          'via:Path<X>(add(a,b),add(d,h))', 'via:Path<X>(add(a,b),add(a,h))'),
         ('ArrivalProfiles.vr', 'pi-id', 'arrival_merge', None,

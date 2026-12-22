@@ -127,6 +127,55 @@ For necessity use the same packet from either launch, then encode each clean tem
 
 [Packet and task proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalDecision.lean) · [Waiting dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalMemory.lean) · [From error tolerance to distance](/docs/geometry/common-limit#threshold-limit)
 
+## How a silent sensor finds a new reading {#moving-reader}
+
+Two inputs both give $00$. An observer may have lost their difference at reception, or the difference may still be present in a [moving record](/docs/core/foundations/bond-genesis#moving-record). To tell these apart, let the source change its own probe path. Then replace the original record with a fresh input and stop the search.
+
+[P] Give three pairs the same reversible contact rows and transport law. Two available references $a,b$ act as involutions. Six contacts prepare the pairs from arbitrary contents.
+
+| Pair | Consecutive contacts | Action after writing |
+|---|---|---|
+| Drive | $a,b$ | $P=L_b L_a$ |
+| Reading head | $a,a$ | $Q=I$ |
+| Signal trace | $a,x$ | $E=L_x L_a$ |
+
+The input $x$ arrives once. Send $a$ through the trace, the head and the drive. Apply the same fixed test $D$ just before and just after the drive. Keep both bits in order,
+
+$$
+R_Q(x)=\big(D(Qz_x), D(PQz_x)\big),\qquad z_x=E(a).
+$$
+
+If either bit lights, leave the path alone. If both are dark, take the head's own renewal address $v$, pass it through the drive and feed it back. The controller sees neither the position of the target nor the number of past attempts. Between complete rounds each pair may renew independently any finite number of times. This construction assumes non-destructive probing, the two taps, the conditional connection, contact order and supply. A renewal inside a write or an arbitrary disturbance is outside the guarantee.
+
+**Why does the head advance by two?** [T] For a head $(u,v)$ the new action is $Q'=L_{Pv}L_u$. Transport gives $L_{Pv}P=PL_v$. Cancelling bijections gives the exact criterion
+
+$$
+Q'=P^2Q\quad\Longleftrightarrow\quad PL_vP=L_v.
+$$
+
+Initially the second row of the head acts as $L_a$ by transport. It reverses $P$ because the two reference actions square to the identity. The head commutes with $P$. Both properties survive renewal and feedback. On a miss the next two readings therefore start exactly where the previous two ended. For any $k$ updates followed by inspection,
+
+$$
+\text{hit}\quad\Longleftrightarrow\quad
+\exists j<2(k+1)\quad D(P^j z_x)=1.
+$$
+
+A missed orbit stays dark forever. A hit holds as long as the trace is retained and only the specified operations occur.
+
+**The transfer test.** [T] Allow $D$ to light at most one point. After success on $x$, overwrite the trace with two fresh contacts $a,y$ and read before any further search. The same ordered answer as on a fresh $x$ occurs exactly when $z_x=z_y$. Indeed at least one tap was lit, and the route to that tap is injective. This compares two possible trials. No stored label or external success verdict enters the device. Mere waiting without feedback preserves every original reading.
+
+[Contact algebra](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRewire.lean) · [Controller](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactLoop.lean) · [Search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSearch.lean) · [Transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTransfer.lean)
+
+### How to keep earlier discoveries {#retained-views}
+
+A single retuned head can lose distinctions. Keep its working route and let a new pair of taps join only after a successful search. Each incoming signal is written once on a spare device. Use its probe value on all retained routes. If any tap lights, skip the search. Otherwise let the spare seek a response and retain it only on success. Record the ordered outputs of all retained routes on later challenges.
+
+[T] **Two reports coincide exactly when the probe values coincide or every tap stays dark on both.** Each positive tap singles out one probe value. Two completely dark reports coincide component by component. Appending a route preserves every earlier distinction. The partition strictly improves precisely if the new route lights some member of a previously dark class containing at least two distinct probe values. Every arrival covered within its search budget remains distinguishable from every different probe value through all later additions. Its copies may renew independently.
+
+This uses an expandable supply of devices, distribution of a common probe and ordered outputs. It proves no growth of storage at fixed material cost. With limited space, deciding which routes to discard is a separate problem.
+
+[Accumulation and exact partition in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactPanel.lean) · [Test with fresh signals](/docs/reference/falsifiability#moving-test)
+
 ## What is a phase signal worth? {#phase-information}
 
 Two controllers each receive one bit. Both see as many zeros as ones. Both restore the original response on half the trials. Would a second check help them equally?

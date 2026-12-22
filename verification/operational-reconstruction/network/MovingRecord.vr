@@ -1,0 +1,50 @@
+// The new head has product H A after feeding B's address through P.
+// H P = P B is the transported action identity on all probes.
+public theorem moving_step(
+    X:Type,p:fn(X)->X,b:fn(X)->X,h:fn(X)->X,
+    transport:fn<i:meta X>()->Path<X>(h(p(i)),p(b(i))),
+    onto:fn<i:meta X,V:meta Type>(fn<j:meta X>(Path<X>(p(j),i))->V)->V,
+    rev:fn<i:meta X>()->Path<X>(p(b(p(i))),b(i)),
+    x:X):h(x)==p(p(b(x)))
+proof {
+    have atProbe: forall j:X. forall e:Path<X>(p(j),x). h(x)==p(p(b(x)))
+        by intro(j), intro(e), rewrite < e, rewrite(transport(j)), rewrite(rev(j)), reflexivity;
+    exact(onto(x,h(x)==p(p(b(x))),atProbe));
+}
+
+public theorem moving_force(
+    X:Type,p:fn(X)->X,b:fn(X)->X,h:fn(X)->X,
+    transport:fn<i:meta X>()->Path<X>(h(p(i)),p(b(i))),
+    cancel:fn<i:meta X,j:meta X>(Path<X>(p(i),p(j)))->Path<X>(i,j),
+    step:fn<i:meta X>()->Path<X>(h(i),p(p(b(i)))),
+    x:X):p(b(p(x)))==b(x)
+proof {
+    have same: p(p(b(p(x))))==p(b(x)) by rewrite < step(p(x)), exact(transport(x));
+    exact(cancel(p(b(p(x))),b(x),same));
+}
+
+// New address reverses the same drive, even after a phase change.
+public theorem moving_keep(
+    X:Type,p:fn(X)->X,b:fn(X)->X,h:fn(X)->X,
+    transport:fn<i:meta X>()->Path<X>(h(p(i)),p(b(i))),
+    onto:fn<i:meta X,V:meta Type>(fn<j:meta X>(Path<X>(p(j),i))->V)->V,
+    rev:fn<i:meta X>()->Path<X>(p(b(p(i))),b(i)),
+    x:X):p(h(p(x)))==h(x)
+proof {
+    have atProbe: forall j:X. forall e:Path<X>(p(j),x). p(h(p(x)))==h(x)
+        by intro(j), intro(e), rewrite < e, rewrite(transport(p(j))), rewrite(rev(j)),
+            rewrite(transport(j)), reflexivity;
+    exact(onto(x,p(h(p(x)))==h(x),atProbe));
+}
+
+// The second tap follows the first. The comparison tests on the
+// fresh challenge use the same physical port, at arbitrary phase.
+public theorem moving_fresh(
+    X:Type,p:fn(X)->X,q:fn(X)->X,
+    cp:fn<i:meta X,j:meta X>(Path<X>(p(i),p(j)))->Path<X>(i,j),
+    cq:fn<i:meta X,j:meta X>(Path<X>(q(i),q(j)))->Path<X>(i,j),
+    x:X,y:X,a:X,hit:Path<X>(p(q(x)),a),again:Path<X>(p(q(y)),a)):x==y
+proof {
+    have eq: p(q(x))==p(q(y)) by rewrite(hit), rewrite(again), reflexivity;
+    exact(cq(x,y,cp(q(x),q(y),eq)));
+}

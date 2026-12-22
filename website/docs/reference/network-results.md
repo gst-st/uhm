@@ -7,6 +7,9 @@ Each row states what is fixed before deriving its conclusion. Follow the experim
 
 | Result | Premises and witness | Checked conclusion |
 |---|---|---|
+| [Moving record](../core/foundations/bond-genesis#moving-record) [T] | Consecutive writes under transport. | Two contacts prepare the same response for every prior state. Its action survives all ordinary renewals. |
+| [Acquired observation](../applied/coherence-cybernetics/sensorimotor#retained-views) [T] | Bijective rows, two involutive references, a single sensitive point, spare routes. | Fresh probes give the same report exactly for equal probe values or two wholly dark readings. Appending a route preserves prior distinctions. |
+| [Circuit and observer](../physics/gravity/emergent-geometry#moving-geometry) [T] | Stable offset, exact residue on an odd ring, sufficient rounds. | The trained path merges the two launches exactly when $n$ divides $L-G$. |
 | [Arrival table](../geometry/network-scales#arrival-reconstruction) [T] | Integer ticks, stable offsets, composable first trips, zero times allowed. | Nonnegative detours characterize realizability. Rooted returns and oriented triangles determine the table up to offsets. |
 | [Delayed decision](../physics/gravity/emergent-geometry#triangle-forecast) [T] | Hidden launch, two receivers, stamp error at most $e$, decidable reachability through unobserved waits. | The guarantee is equivalent to $L-G>4e$ together with two disjoint reachable sets. |
 | [Threshold and geometry](../geometry/common-limit#threshold-limit) [T] | Working memory, receiver coverage error vanishing in common units, one Cauchy series. | Four times the threshold yields the same limiting pseudometric as round trips. |

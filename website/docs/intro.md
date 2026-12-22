@@ -22,6 +22,8 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[Two networks, one distance, different decisions](/docs/physics/gravity/emergent-geometry#triangle-forecast)** · Each pair return takes 12 ticks. Why can an observer always locate the signal in one network and lose the distinction in the other? [See the experiment](/docs/reference/falsifiability#arrival-test).
 
+**[Can a source learn to notice a difference?](/docs/applied/coherence-cybernetics/sensorimotor#moving-reader)** Two signals leave both lamps dark. After a single exposure the source changes the path of a probe. Now one signal lights the first lamp and the other lights the second. [Replace the sample and see what survives](/docs/reference/falsifiability#moving-test).
+
 ## When a source changes its own goal {#choices}
 
 Two pairs of devices are equally ready to act. Each has enough resources to keep itself going or to start a different pair. One continues, the other hands over. **Exchange only their records of the conditions that brought them here and the decisions trade places.** Wait for recovery and check only whether a pair is running, and the difference disappears from view.

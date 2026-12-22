@@ -86,6 +86,28 @@ In the second network a signal taking the direct link from $A$ to $C$ ties a sig
 
 [Blind test and negative controls](/docs/reference/falsifiability#arrival-test) · [Finite examples in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalTrial.lean) · [Joint theorem with internal dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalMemory.lean)
 
+## What the observer can recover from a circuit {#moving-geometry}
+
+[P] Fix the physical time unit before the trial. Use exact integer arrivals and stable clocks. A receiver now sends just the residue
+
+$$
+r_x=(\phi+T_{xB}-T_{xC})\bmod n
+$$
+
+to a [moving reader](/docs/applied/coherence-cybernetics/sensorimotor#moving-reader). The unknown relative offset $\phi$ is common to training and challenge. A common launch time cancels. Use an odd ring of size $n=2m+1$, contacts $L_s(t)=2s-t\bmod n$, references $0,1$ and a detector at zero. Here $L_s$ denotes an action, while $L$ alone denotes the measured circuit time.
+
+[T] The drive adds two. The probe at inspection position $j$ carries $2(r_x+j)\bmod n$. Since two is invertible, the first hit is at $j=(-r_x)\bmod n$. The two taps cover successive positions. Thus $m$ feedback updates plus final inspection suffice for every input and no smaller worst-case budget suffices for this controller. For $n>1$ the input $1$ first lights at $j=n-1$. This tests every odd size, including composite ones.
+
+Expose the source once to a launch at $A$. After acquisition, challenge the frozen path separately with fresh launches at $A$ and $B$. [T] For every fixed offset, arbitrary original contents and arbitrary finite private renewals, the ordered answers agree exactly when
+
+$$
+(L-G)\bmod n=0.
+$$
+
+Indeed the path separates the trained probe from every different value. Multiplication by two loses nothing here, and the packet difference equals the independently measured detour modulo $n$. The mechanism never receives the calibration totals. The zero difference can have two origins. The timing contrast may vanish in the network, or the instrument may wrap a nonzero contrast to zero. Vary the modulus to tell these cases apart. The [error bound](#held-out-launch) for unwrapped times cannot be used unchanged for a noisy residue.
+
+[Sharp cost in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSweep.lean) · [Circuit criterion in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTriangle.lean) · [Discriminating test](/docs/reference/falsifiability#moving-test)
+
 ## When do two instruments agree on three directions? {#directions}
 
 Count distinguishable preparations reached by programs of increasing length. Give both instruments the same complete finite command alphabet and fix the units before adding their readings. Each integer channel must satisfy [exchange and restoration](../../core/foundations/selection-and-observers#exchange), admit a reachable minimum and see a nonzero direction. For each command one program must restore both instruments at their respective starts. If the sum obeys the [deflection laws](../../core/foundations/selection-and-observers#turn) with a live perpendicular pair, [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and both counts grow cubically.
