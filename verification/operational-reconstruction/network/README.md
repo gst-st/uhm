@@ -2,6 +2,47 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## What a positive return tests
+
+[EncounterScan](EncounterScan.lean) tests the original and renewed action of
+a pair by steering a probe through one of them whenever it meets a moving
+marker, and through the other at every remaining step. Each input starts with
+the same marker. A return must restore the probe, marker and next turn.
+One such scan checks exactly the component visited by the marker.
+
+Under two spanning involutions on a finite set, [EncounterGeneration](EncounterGeneration.lean)
+reduces transport on the whole table to at most two **pair settings** per
+participant. Every probe is still tested. It derives involutivity for every
+other row, and a path from the first seed to the second forces an odd return.
+[ActicaEncounter](../ActicaEncounter.lean) proves the reproduction and emission
+claims and gives a binary source where the pair returns while its effect changes.
+
+[EncounterRecurrence](EncounterRecurrence.lean) and [EncounterMemory](EncounterMemory.lean)
+identify the precise ambiguity left by fixed switches and route erasure.
+[JunctionAccess](JunctionAccess.lean) and [JunctionSwitch](JunctionSwitch.lean)
+resolve simultaneous access and aliases of phases. [EncounterOrbit](EncounterOrbit.lean)
+and [EncounterSocket](EncounterSocket.lean) justify one pulse on a connected
+component. [EncounterLatch](EncounterLatch.lean) implements a single orientation,
+advancing only on joint visits, and proves exactly which action it can report.
+[Verum](EncounterEcho.vr) checks twelve parametric claims about decoding,
+collisions, fixed points, propagation and preservation of the operation.
+Lean carries the full composition, including scheduling.
+
+```sh
+set -o pipefail
+lake build +EncounterGeneration +EncounterLatch
+lake env lean -DwarningAsError=true --run checks/EncounterCensus.lean | python3 -B check_encounter.py --lean
+```
+
+The two enumerators compare every return bit, including failures.
+The Lean executable also compares the latched actor at each visit against
+two directly simulated orders, including visits after the first agreement.
+As a separate predictive control, six single and double rings of odd base
+sizes 3, 5 and 7 leave 325 ordered pairs out of the trials. They all satisfy
+the predicted law. The scans detect 1,492 nontrivial single-row perturbations
+by conjugation with transpositions, counted by intervention. These keep both
+seed rows fixed and all rows involutive.
+
 ## From two open rows to a selected response
 
 [OpenContact](OpenContact.lean) completes the missing self-inputs of reversible

@@ -653,6 +653,123 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
         raise ValueError(name)
 
+    def encounter_echo(name):
+        def eq(l, r):
+            return 'id', 'X', l, r
+
+        x, y, z = 'xyz'
+        endo = arity('X', 'X')
+        if name in ('conserve', 'recover', 'gap'):
+            a, b, c, d = map(op, 'ABCD')
+
+            def old(t):
+                return b(a(t))
+
+            def new(t):
+                return c(b(t))
+
+            decoder = [('X', universe), *((s, endo) for s in 'ABCD'),
+                       ('before', quantify(xs(i), eq(d(old(i)), i)))]
+            if name == 'recover':
+                keep = quantify(xs(i), eq(new(i), old(i)))
+                return telescope([*decoder, ('conserve', keep), *xs(x)], eq(d(new(x)), x))
+            both = [*decoder, ('after', quantify(xs(i), eq(d(new(i)), i)))]
+            if name == 'conserve':
+                preimage = quantify(xs(j), arity(eq(old(j), i), 'T'))
+                onto = quantify([*xs(i), ('T', universe)], arity(preimage, 'T'))
+                return telescope([*both, ('onto', onto), *xs(x)], eq(new(x), old(x)))
+            return telescope([*both, *xs('xy'), ('Void', universe),
+                              ('differ', arity(eq(new(x), old(x)), 'Void')),
+                              ('hit', eq(old(y), new(x)))], 'Void')
+        if name == 'counter':
+            g, d, other, choose = map(op, ('G', 'D', 'H', 'choose'))
+            apart = arity(eq(i, j), 'Void')
+            hit = quantify(xs('iab'), eq(choose(i, i, 'a', 'b'), 'a'))
+            miss = quantify(xs('ijab'), arity(apart, eq(choose(i, j, 'a', 'b'), 'b')))
+            decide = quantify([*xs('ij'), ('T', universe)],
+                              arity(arity(eq(i, j), 'T'), arity(apart, 'T'), 'T'))
+            recover = quantify(xs(i), eq(d(other(i)), i))
+            differ = arity(eq(other(d(z)), g(d(z))), 'Void')
+            use = quantify([('H', endo)], arity(recover, differ, 'R'))
+            return telescope([
+                ('X', universe), ('G', endo), ('D', endo), *xs(z), ('Void', universe),
+                ('undo', quantify(xs(i), eq(d(g(i)), i))),
+                ('hole', quantify(xs(i), arity(eq(g(i), z), 'Void'))),
+                ('choose', arity('X', 'X', 'X', 'X', 'X')),
+                ('hit', hit), ('miss', miss), ('decide', decide), ('R', universe), ('use', use)], 'R')
+
+        if name in ('collision', 'switch'):
+            g, h, m, r, p, s, motive = map(op, 'GHmrpsA')
+            n, t, o = 'nto'
+            routes = [('X', universe), ('G', endo), ('H', endo), *xs(x)]
+            time = [('N', universe), (o, 'N'), ('s', arity('N', 'N'))]
+            experiment = [('m', endo), ('r', endo), ('p', arity('N', 'X', 'X')), (n, 'N')]
+            start = quantify(xs(i), eq(p(o, i), i))
+            step = quantify([(t, 'N'), *xs(i)], eq(p(s(t), i), r(m(p(t, i)))))
+            advance = quantify([(t, 'N')], arity(motive(t), motive(s(t))))
+            steps = quantify([('A', arity('N', universe))], arity(motive(o), advance, motive(n)))
+            evidence = [
+                ('mx', eq(m(x), h(x))), ('my', eq(m(y), g(y))),
+                ('start', start), ('step', step), ('steps', steps),
+                ('backX', eq(p(s(n), x), x)), ('backY', eq(p(s(n), y), y))]
+            if name == 'collision':
+                return telescope([*routes, *xs(y), ('hit', eq(h(x), g(y))),
+                                  *time, *experiment, *evidence], eq(x, y))
+
+            preimage = quantify(xs(j), arity(eq(g(j), i), 'T'))
+            onto = quantify([*xs(i), ('T', universe)], arity(preimage, 'T'))
+            answer = [*xs(y), ('T', universe)]
+            apart = quantify([('F', universe)], arity(eq(x, y), 'F'))
+            decide = quantify(answer, arity(arity(eq(x, y), 'T'), arity(apart, 'T'), 'T'))
+            trial = quantify(answer, arity(apart, quantify([*experiment, *evidence], 'T'), 'T'))
+            return telescope([*routes, *time, ('onto', onto), ('decide', decide), ('trial', trial)],
+                             eq(h(x), g(x)))
+
+        if name in ('row_twice', 'row_preserve'):
+            act = op('L')
+            a, b = 'ab'
+            c = act(a, b)
+
+            def twice(row):
+                return quantify(xs(i), eq(act(row, act(row, i)), i))
+
+            def preserve(row):
+                return quantify(xs('ij'), eq(act(row, act(i, j)), act(act(row, i), act(row, j))))
+
+            rows = [('X', universe), ('L', arity('X', 'X', 'X')), *xs('ab'),
+                    ('aa', twice(a)), ('pushA', preserve(a))]
+            if name == 'row_twice':
+                return telescope([*rows, ('bb', twice(b)), *xs(x)], eq(act(c, act(c, x)), x))
+            return telescope([*rows, ('pushB', preserve(b)), *xs('xy')],
+                             eq(act(c, act(x, y)), act(act(c, x), act(c, y))))
+
+        def word(first, second):
+            m = op('M')
+            left = quantify(xs(i), arity(m(i), m(first(i))))
+            right = quantify(xs(i), arity(m(i), m(second(i))))
+            return quantify([('M', arity('X', universe))], arity(m(x), left, right, m(y)))
+
+        if name == 'word':
+            a, b, w = map(op, 'abw')
+            return telescope([
+                ('X', universe), ('a', endo), ('b', endo), ('w', endo),
+                ('throughA', quantify(xs(i), eq(w(a(w(i))), a(i)))),
+                ('throughB', quantify(xs(i), eq(w(b(w(i))), b(i)))),
+                *xs('xy'), ('seed', eq(w(x), x)), ('word', word(a, b))], eq(w(y), y))
+        u, v = map(op, 'uv')
+        pair = [('X', universe), ('u', endo), ('v', endo)]
+        vv = ('vv', quantify(xs(i), eq(v(v(i)), i)))
+        fixed, equal = eq(v(u(x)), x), eq(u(x), v(x))
+        if name == 'equal':
+            return telescope([*pair, vv, *xs(x), ('fixed', fixed)], equal)
+        if name == 'fixed':
+            return telescope([*pair, vv, *xs(x), ('equal', equal)], fixed)
+        if name == 'orbit':
+            uu = ('uu', quantify(xs(i), eq(u(u(i)), i)))
+            return telescope([*pair, uu, vv, *xs('xy'), ('seed', fixed),
+                              ('word', word(u, v))], eq(v(u(y)), y))
+        raise ValueError(name)
+
     def pulse_origin(name):
         def state(l, r):
             return 'id', 'X', l, r
@@ -1128,6 +1245,9 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'encounter_echo_' + name: (lambda key=name: encounter_echo(key))
+               for name in ('conserve', 'recover', 'gap', 'counter', 'collision', 'switch',
+                            'equal', 'fixed', 'orbit', 'word', 'row_twice', 'row_preserve')},
             **{'pulse_origin_' + name: (lambda key=name: pulse_origin(key))
                for name in ('cover', 'disjoint', 'extreme', 'contact', 'active', 'switch', 'commute')},
             **{'endogenous_memory_' + name: (lambda key=name: endogenous_memory(key))
@@ -1248,6 +1368,36 @@ def install(app, arity, quantify, telescope, universe):
          'common||single||pair||separate', 'common||single||separate'),
         ('ContactTransportControls.vr', 'finite', 'contact_transport_counter', 9,
          'Point.A=>Row.Id,Point.B=>Row.FlipB', 'Point.A=>Row.FlipA,Point.B=>Row.FlipB'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_conserve', None,
+         'Path<X>(B(A(j)),i))->T', 'Path<X>(B(A(j)),B(A(i))))->T'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_recover', None,
+         'conserve:fn<i:meta X>()->Path<X>(C(B(i)),B(A(i)))',
+         'conserve:fn<i:meta X>()->Path<X>(C(B(i)),A(B(i)))'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_gap', None,
+         'hit:Path<X>(B(A(y)),C(B(x)))', 'hit:Path<X>(B(A(y)),C(B(y)))'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_counter', None,
+         'hole:fn<i:meta X>(Path<X>(G(i),z))', 'hole:fn<i:meta X>(Path<X>(G(G(i)),z))'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_collision', None,
+         'backX:Path<X>(p(s(n),x),x),backY:Path<X>(p(s(n),y),y)',
+         'backX:Path<X>(p(n,x),x),backY:Path<X>(p(n,y),y)'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_switch', None,
+         'Path<X>(m(x),H(x)),Path<X>(m(y),G(y))',
+         'Path<X>(m(x),H(x)),Path<X>(m(y),H(y))'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_equal', None,
+         'fixed:Path<X>(v(u(x)),x)', 'fixed:Path<X>(u(v(x)),x)'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_fixed', None,
+         'equal:Path<X>(u(x),v(x))):v(u(x))==x', 'equal:Path<X>(u(x),v(x))):u(v(x))==x'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_orbit', None,
+         'uu:fn<i:meta X>()->Path<X>(u(u(i)),i)', 'uu:fn<i:meta X>()->Path<X>(u(u(i)),u(i))'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_word', None,
+         'throughB:fn<i:meta X>()->Path<X>(w(b(w(i))),b(i))',
+         'throughB:fn<i:meta X>()->Path<X>(w(a(w(i))),a(i))'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_row_twice', None,
+         'bb:fn<i:meta X>()->Path<X>(L(b,L(b,i)),i)',
+         'bb:fn<i:meta X>()->Path<X>(L(b,L(b,i)),L(b,i))'),
+        ('EncounterEcho.vr', 'pi-id', 'encounter_echo_row_preserve', None,
+         'pushB:fn<i:meta X,j:meta X>()->Path<X>(L(b,L(i,j)),L(L(b,i),L(b,j)))',
+         'pushB:fn<i:meta X,j:meta X>()->Path<X>(L(a,L(i,j)),L(L(a,i),L(a,j)))'),
         ('PulseOrigin.vr', 'pi-id', 'pulse_origin_cover', None,
          'twice:fn<i:meta X>()->Path<X>(a(a(i)),i)', 'twice:fn<i:meta X>()->Path<X>(a(a(i)),a(i))'),
         ('PulseOrigin.vr', 'pi-id', 'pulse_origin_disjoint', None,

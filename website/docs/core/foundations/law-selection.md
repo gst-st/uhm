@@ -210,6 +210,26 @@ Run the two orders in parallel, renewing each pair by the same contact. At round
 
 [Integer orbit](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactOrbit.lean) · [All finite recipes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactChoice.lean) · [Construction on probes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactRealization.lean) · [Physical test](./from-action-to-physics#contact-probe).
 
+## Can conservation itself be tested by motion? {#return-law}
+
+The pair can come back intact after several encounters while changing its effect at the first one. A sharper test lets a probe encounter a moving marker. **Can every probe return together with the marker and its next turn?** The test asks for a return to the starting state. It never compares the two transformations.
+
+[P] Take a finite set of $N$ states. The same states serve as participants, marker positions and probe inputs. Choose two participants $a,b$ with $A=L_a$, $B=L_b$ and $A^2=B^2=1$. From $a$ every state must be reachable by these actions. For each $z$ and $s\in\{a,b\}$ prepare the two repeatable routes
+$$
+G=L_s L_z,\qquad H=L_{L_s(z)} L_s.
+$$
+Start the marker at $a$. On each step a probe at the marker takes $H$, every other probe takes $G$. The marker moves alternately by $A,B$, starting with $A$, independently of the probe. Only the probe, marker and next turn carry over. Start a separate run for every probe input. Each may take its own positive number of steps to return.
+
+[T] **All runs return exactly when every row is a bijection preserving the operation.** In this setting every row then squares to the identity. The entire pair law follows from at most $2N$ ordered pair settings. The number of initial probe runs is at most $2N^2$. Run lengths are separate.
+
+1. Suppose $G$ is onto and the marker is at $d$. If $H(d)\ne G(d)$, some other input $u$ has $G(u)=H(d)$. The two joint states merge in one step. Two different points on cycles of a deterministic map cannot merge. Thus $H(d)=G(d)$. Now the whole slice follows $G$, so all probe values reach the next marker position and still lie on cycles. No fresh preparation there is needed.
+2. On a finite set the alternating marker is reversible. Every visited position has both a predecessor and a successor along the cycle. They give the two neighbours under the generators. The marker therefore visits exactly the component of $a$. For bijective $G$ the converse follows by taking a common multiple of the probe and marker return times. This argument allows arbitrary $H$.
+3. **Why is the first step applicable to unknown rows?** Start with $z=a$. Whenever $L_z^2=1$, the reference route is bijective. The scan forces $L_{L_s(z)}=L_s L_z L_s$, another involution. Follow paths from $a$ to obtain the property for every row. The tests now show that both generators preserve the operation. Conjugation carries this property along the same paths. Hence $CB=BA$ for every renewed pair, including pairs outside the test list.
+
+There is a further consequence. As soon as the transport law holds, **a path from $a$ to $b$ alone guarantees a neutral action**. Along this path the response starts at index zero. Conjugation by either seed takes an even index $j$ to $-j$ or $2-j$. At $b$ the same response has index one. Thus $R_{2k}=R_1$ for some integer $k$, giving an odd return of $BA$. No period was put into the scan.
+
+[Moving marker](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterScan.lean) · [Generation and odd return](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterGeneration.lean) · [Actica and Autogeny](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEncounter.lean) · [Access to a contact](./bond-genesis#joint-access) · [Single-pulse comparison](./from-action-to-physics#one-socket) · [Limits](/docs/reference/premises#route-limits).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.

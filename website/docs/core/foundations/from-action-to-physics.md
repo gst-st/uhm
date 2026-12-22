@@ -59,6 +59,21 @@ The controlled exchange is familiar from [Fredkin and Toffoli's conservative log
 
 On three marks let each participant fix its own mark and interchange the other two. The first two participants in either order produce the third response in one round. Attach a passive colour to each participant and keep the colour of the one acted upon. The two orders still produce the same action, yet **no recipe gives the same coloured carrier** in both orders. Each result retains the colour of the rightmost input. [Controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactLimits.lean) · [Experiment](/docs/reference/falsifiability#contact-trial).
 
+### How can one socket compare two results? {#one-socket}
+
+[P] Use the [return law](./law-selection#return-law) and two self-inverse actions $A,B$ whose paths from $a$ reach all probes. Prepare a single pulse at $a$. Put $T=BA$. Send the pulse through $T$ once, and start the ordered pair at $(a,b)$. On each [joint visit](./bond-genesis#joint-access) inspect the launch port.
+
+* If occupied, hold the state and present the second participant.
+* Otherwise renew the pair once and send the pulse through $T$ twice. Between visits both wait.
+
+[T] At comparison round $n$, counted from zero, the pulse is at $T^{2n+1}a$. If a power of $T$ fixes one point, it fixes both neighbours because conjugating by either generator reverses $T$. This propagates along all paths. **One returning pulse thus certifies agreement of the two orders on every probe.** The device runs only one order. It reads a local bit and emits a participant whose action is the unique neutral response. The carrier name can depend on the order.
+
+With the spanning return tests passed, a report occurs exactly when the two visitors can meet. The visit for round $n$ occurs within the first $(n+1)M$ transitions when joint visits have spacing $M$. This bound counts complete rounds as single steps. It requires synchronizing the pulse with the pair, storing both between visits and physically routing the pulse. A [controlled contact](#pulse-contact) can write the local bit into an empty receipt using a prepared unit and a calibrated control. Reset and supply are additional costs.
+
+**Failure control.** Let $A$ fix all three ports and $B$ exchange the last two. A pulse at the first port always comes back. On the other two ports every odd power still exchanges them. One socket certifies its own component only.
+
+[Propagation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterOrbit.lean) · [Pulse and receiver](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterSocket.lean) · [Device and timing](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterLatch.lean) · [Complete inference](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEncounter.lean).
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.

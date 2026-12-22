@@ -48,6 +48,22 @@ These criteria depend on the actual repertoire. A cell here is a persistent phys
 
 The criterion concerns responses. A change of carrier alone can be invisible to it. With a single seed $x$, every recipe has the form $D^k(x)$ where $D(x)=L_x(x)$ and $k$ counts the contacts down the right branch of the recipe. All these states have exactly the original response. With three or more seeds an already present third action can absorb a clash. [Proof and scope](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactTransport.lean) · [Choosing among the new actions](./law-selection#contact-choice).
 
+## When can two participants actually meet? {#joint-access}
+
+A probe visits a port every four steps. A second one visits it every six. Both keep returning. With phases $(0,1)$ they never meet. With $(0,2)$ they meet after four steps and then every twelve. A list of individual connections misses this difference.
+
+[P] Let two local readings of **one autonomous state** increase by one modulo $p,q>0$ on each transition. Contact requires simultaneous zeros. Neither visitor waits. The step index counts transitions and never enters the switch.
+
+[T] With initial phases $\alpha,\beta$, contact occurs exactly when
+$$
+\gcd(p,q)\mid(\alpha-\beta).
+$$
+There is then one visit in every interval of $M=\operatorname{lcm}(p,q)$ consecutive steps. A third reading of period $m$ sampled only at visits sees one residue class modulo $\gcd(M,m)$. It sees all phases exactly when this divisor is one. Missing readings can therefore come from the timing of access alone.
+
+Record one bit per step for a single common period. **Each trace with a visit identifies the two starting phases. All incompatible starts share one silent trace.** Hidden states with the same phases also remain indistinguishable. If the source can repeat trials at each fixed delay, these traces describe exactly which changes escape the [return test](/docs/reference/premises#route-limits). For a source with other visit rules the periods and this criterion must be established separately.
+
+[Visits and sampling](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/JunctionAccess.lean) · [Which switches separate inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/JunctionSwitch.lean) · [An alternative with one moving marker](./law-selection#return-law).
+
 ## A test on the whole network {#sweep}
 
 [T] Each site is empty or occupied. A pass $F$ exchanges the contents at the endpoints of each contact in a given list, in order. The reverse list realizes $F^{-1}$. Start with the names of the sites and perform one pass. The resulting list tells us where each final value came from. Follow these names around their cycles.

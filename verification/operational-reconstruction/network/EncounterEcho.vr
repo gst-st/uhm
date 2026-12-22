@@ -1,0 +1,220 @@
+// Before contact execute A then B, afterwards B then C. Only the
+// output reaches D. In particular D has no argument for the branch.
+// Take a preimage y of C(B(x)) under B after A. Decoding the same
+// output along both paths identifies y with x.
+public theorem encounter_echo_conserve(
+    X:Type,A:fn(X)->X,B:fn(X)->X,C:fn(X)->X,D:fn(X)->X,
+    before:fn<i:meta X>()->Path<X>(D(B(A(i))),i),
+    after:fn<i:meta X>()->Path<X>(D(C(B(i))),i),
+    onto:fn<i:meta X,T:meta Type>(fn<j:meta X>(Path<X>(B(A(j)),i))->T)->T,
+    x:X):C(B(x))==B(A(x))
+proof {
+    have same: forall y:X. forall h:Path<X>(B(A(y)),C(B(x))). x==y
+        by intro(y), intro(h), rewrite < after(x), rewrite < h, exact(before(y));
+    have image: forall y:X. forall h:Path<X>(B(A(y)),C(B(x))). C(B(x))==B(A(x))
+        by intro(y), intro(h), rewrite < h, rewrite < same(y,h), reflexivity;
+    exact(onto(C(B(x)),C(B(x))==B(A(x)),image));
+}
+
+// In the converse direction any old decoder still works, even if
+// some outputs are unreachable.
+public theorem encounter_echo_recover(
+    X:Type,A:fn(X)->X,B:fn(X)->X,C:fn(X)->X,D:fn(X)->X,
+    before:fn<i:meta X>()->Path<X>(D(B(A(i))),i),
+    conserve:fn<i:meta X>()->Path<X>(C(B(i)),B(A(i))),
+    x:X):D(C(B(x)))==x
+proof by rewrite(conserve(x)); exact(before(x));
+
+// A disagreement witnesses a specific missing output. No global
+// surjectivity is needed if every new output is an old one.
+public theorem encounter_echo_gap(
+    X:Type,A:fn(X)->X,B:fn(X)->X,C:fn(X)->X,D:fn(X)->X,
+    before:fn<i:meta X>()->Path<X>(D(B(A(i))),i),
+    after:fn<i:meta X>()->Path<X>(D(C(B(i))),i),
+    x:X,y:X,Void:Type,differ:fn(Path<X>(C(B(x)),B(A(x))))->Void,
+    hit:Path<X>(B(A(y)),C(B(x)))):Void
+proof {
+    have same: x==y by rewrite < after(x), rewrite < hit, exact(before(y));
+    have agree: C(B(x))==B(A(x)) by rewrite < hit, rewrite < same, reflexivity;
+    exact(differ(agree));
+}
+
+// Conversely take any G with decoder D and missing output z. With
+// decidable equality, change only the output at D(z) to z. The new
+// branch H still decodes and differs there. Take A=G, B=id, C=H.
+public theorem encounter_echo_counter(
+    X:Type,G:fn(X)->X,D:fn(X)->X,z:X,Void:Type,
+    undo:fn<i:meta X>()->Path<X>(D(G(i)),i),
+    hole:fn<i:meta X>(Path<X>(G(i),z))->Void,
+    choose:fn(X,X,X,X)->X,
+    hit:fn<i:meta X,a:meta X,b:meta X>()->Path<X>(choose(i,i,a,b),a),
+    miss:fn<i:meta X,j:meta X,a:meta X,b:meta X>(fn(Path<X>(i,j))->Void)->
+        Path<X>(choose(i,j,a,b),b),
+    decide:fn<i:meta X,j:meta X,T:meta Type>(
+        fn(Path<X>(i,j))->T,fn(fn(Path<X>(i,j))->Void)->T)->T,
+    R:Type,use:fn<H:meta fn(X)->X>(fn<i:meta X>()->Path<X>(D(H(i)),i),
+        fn(Path<X>(H(D(z)),G(D(z))))->Void)->R):R
+proof {
+    have here: forall i:X. forall h:Path<X>(i,D(z)). D(choose(i,D(z),z,G(i)))==i
+        by intro(i), intro(h), rewrite(h), rewrite(hit(D(z),z,G(D(z)))), reflexivity;
+    have away: forall i:X. forall h:fn(Path<X>(i,D(z)))->Void. D(choose(i,D(z),z,G(i)))==i
+        by intro(i), intro(h), rewrite(miss(i,D(z),z,G(i),h)), exact(undo(i));
+    have collision: forall e:Path<X>(choose(D(z),D(z),z,G(D(z))),G(D(z))). G(D(z))==z
+        by intro(e), rewrite < e, exact(hit(D(z),z,G(D(z))));
+    exact(use(|i:X| choose(i,D(z),z,G(i)),
+        |i:X| decide(i,D(z),D(choose(i,D(z),z,G(i)))==i,here(i),away(i)),
+        |e:Path<X>(choose(D(z),D(z),z,G(D(z))),G(D(z)))| hole(D(z),collision(e))));
+}
+
+// Probe a single switch m executing H at x and G at y. A common
+// reply r follows every execution. A collision persists at every
+// positive time, so a simultaneous return forces the two inputs equal.
+public theorem encounter_echo_collision(
+    X:Type,G:fn(X)->X,H:fn(X)->X,x:X,y:X,hit:Path<X>(H(x),G(y)),
+    N:Type,o:N,s:fn(N)->N,m:fn(X)->X,r:fn(X)->X,p:fn(N,X)->X,n:N,
+    mx:Path<X>(m(x),H(x)),my:Path<X>(m(y),G(y)),
+    start:fn<i:meta X>()->Path<X>(p(o,i),i),
+    step:fn<t:meta N,i:meta X>()->Path<X>(p(s(t),i),r(m(p(t,i)))),
+    steps:fn<A:meta fn(N)->Type>(A(o),fn<t:meta N>(A(t))->A(s(t)))->A(n),
+    backX:Path<X>(p(s(n),x),x),backY:Path<X>(p(s(n),y),y)):x==y
+proof {
+    have first: p(s(o),x)==p(s(o),y)
+        by rewrite(step(o,x)), rewrite(step(o,y)), rewrite(start(x)), rewrite(start(y)),
+            rewrite(mx), rewrite(my), rewrite(hit), reflexivity;
+    have next: forall t:N. forall ih:Path<X>(p(s(t),x),p(s(t),y)).
+            p(s(s(t)),x)==p(s(s(t)),y)
+        by intro(t), intro(ih), rewrite(step(s(t),x)), rewrite(step(s(t),y)),
+            rewrite(ih), reflexivity;
+    rewrite < backX; rewrite < backY;
+    exact(steps(|t:N| p(s(t),x)==p(s(t),y),first,next));
+}
+
+// Fix x and choose a preimage y of H(x) under G. If y differs
+// from x, the experiment supplies its own m, r, iterator and time.
+// Its positive return is impossible by the same induction.
+public theorem encounter_echo_switch(
+    X:Type,G:fn(X)->X,H:fn(X)->X,x:X,N:Type,o:N,s:fn(N)->N,
+    onto:fn<i:meta X,T:meta Type>(fn<j:meta X>(Path<X>(G(j),i))->T)->T,
+    decide:fn<y:meta X,T:meta Type>(
+        fn(Path<X>(x,y))->T,fn(fn<F:meta Type>(Path<X>(x,y))->F)->T)->T,
+    trial:fn<y:meta X,T:meta Type>(fn<F:meta Type>(Path<X>(x,y))->F,
+        fn<m:meta fn(X)->X,r:meta fn(X)->X,p:meta fn(N,X)->X,n:meta N>(
+            Path<X>(m(x),H(x)),Path<X>(m(y),G(y)),
+            fn<i:meta X>()->Path<X>(p(o,i),i),
+            fn<t:meta N,i:meta X>()->Path<X>(p(s(t),i),r(m(p(t,i)))),
+            fn<A:meta fn(N)->Type>(A(o),fn<t:meta N>(A(t))->A(s(t)))->A(n),
+            Path<X>(p(s(n),x),x),Path<X>(p(s(n),y),y))->T)->T):H(x)==G(x)
+proof {
+    have first: forall y:X. forall hit:Path<X>(G(y),H(x)).
+            forall m:fn(X)->X. forall r:fn(X)->X. forall p:fn(N,X)->X.
+            forall mx:Path<X>(m(x),H(x)). forall my:Path<X>(m(y),G(y)).
+            forall start:fn<i:meta X>()->Path<X>(p(o,i),i).
+            forall step:fn<t:meta N,i:meta X>()->Path<X>(p(s(t),i),r(m(p(t,i)))).
+            p(s(o),x)==p(s(o),y)
+        by intro(y), intro(hit), intro(m), intro(r), intro(p), intro(mx), intro(my),
+            intro(start), intro(step), rewrite(step(o,x)), rewrite(step(o,y)), rewrite(start(x)),
+            rewrite(start(y)), rewrite(mx), rewrite(my), rewrite(hit), reflexivity;
+    have next: forall y:X. forall m:fn(X)->X. forall r:fn(X)->X. forall p:fn(N,X)->X.
+            forall step:fn<t:meta N,i:meta X>()->Path<X>(p(s(t),i),r(m(p(t,i)))).
+            forall t:N. forall ih:Path<X>(p(s(t),x),p(s(t),y)). p(s(s(t)),x)==p(s(s(t)),y)
+        by intro(y), intro(m), intro(r), intro(p), intro(step), intro(t), intro(ih),
+            rewrite(step(s(t),x)), rewrite(step(s(t),y)), rewrite(ih), reflexivity;
+    have collision: forall y:X. forall hit:Path<X>(G(y),H(x)).
+            forall m:fn(X)->X. forall r:fn(X)->X. forall p:fn(N,X)->X. forall n:N.
+            forall mx:Path<X>(m(x),H(x)). forall my:Path<X>(m(y),G(y)).
+            forall start:fn<i:meta X>()->Path<X>(p(o,i),i).
+            forall step:fn<t:meta N,i:meta X>()->Path<X>(p(s(t),i),r(m(p(t,i)))).
+            forall steps:fn<A:meta fn(N)->Type>(A(o),fn<t:meta N>(A(t))->A(s(t)))->A(n).
+            forall backX:Path<X>(p(s(n),x),x). forall backY:Path<X>(p(s(n),y),y). x==y
+        by intro(y), intro(hit), intro(m), intro(r), intro(p), intro(n), intro(mx), intro(my),
+            intro(start), intro(step), intro(steps), intro(backX), intro(backY),
+            rewrite < backX, rewrite < backY, exact(steps(|t:N| p(s(t),x)==p(s(t),y),
+                first(y,hit,m,r,p,mx,my,start,step),next(y,m,r,p,step)));
+    have output: forall y:X. forall hit:Path<X>(G(y),H(x)). forall e:Path<X>(x,y). H(x)==G(x)
+        by intro(y), intro(hit), intro(e), rewrite < hit, rewrite < e, reflexivity;
+    exact(onto(H(x),H(x)==G(x),|y:X| |hit:Path<X>(G(y),H(x))|
+        output(y,hit,decide(y,x==y,|e:Path<X>(x,y)| e,
+            |apart:fn<F:meta Type>(Path<X>(x,y))->F| trial(y,x==y,apart,collision(y,hit))))));
+}
+
+// The echo v after u fixes x exactly when the two actions agree at
+// x. For this pointwise test only v must be its own inverse.
+public theorem encounter_echo_equal(
+    X:Type,u:fn(X)->X,v:fn(X)->X,
+    vv:fn<i:meta X>()->Path<X>(v(v(i)),i),
+    x:X,fixed:Path<X>(v(u(x)),x)):u(x)==v(x)
+proof by rewrite < vv(u(x)); rewrite(fixed); reflexivity;
+
+public theorem encounter_echo_fixed(
+    X:Type,u:fn(X)->X,v:fn(X)->X,
+    vv:fn<i:meta X>()->Path<X>(v(v(i)),i),
+    x:X,equal:Path<X>(u(x),v(x))):v(u(x))==x
+proof by rewrite(equal); exact(vv(x));
+
+// For two involutions, propagate the fixed point along arbitrary
+// words. The eliminator expresses generation from x by u and v.
+public theorem encounter_echo_orbit(
+    X:Type,u:fn(X)->X,v:fn(X)->X,
+    uu:fn<i:meta X>()->Path<X>(u(u(i)),i),
+    vv:fn<i:meta X>()->Path<X>(v(v(i)),i),
+    x:X,y:X,seed:Path<X>(v(u(x)),x),
+    word:fn<M:meta fn(X)->Type>(M(x),fn<i:meta X>(M(i))->M(u(i)),
+        fn<i:meta X>(M(i))->M(v(i)))->M(y)):v(u(y))==y
+proof {
+    have same: forall i:X. forall h:Path<X>(v(u(i)),i). u(i)==v(i)
+        by intro(i), intro(h), rewrite < vv(u(i)), rewrite(h), reflexivity;
+    have left: forall i:X. forall h:Path<X>(v(u(i)),i). v(u(u(i)))==u(i)
+        by intro(i), intro(h), rewrite(uu(i)), rewrite(same(i,h)), reflexivity;
+    have right: forall i:X. forall h:Path<X>(v(u(i)),i). v(u(v(i)))==v(i)
+        by intro(i), intro(h), rewrite < same(i,h), exact(left(i,h));
+    exact(word(|i:X| v(u(i))==i,seed,left,right));
+}
+
+// More generally w reverses through both generators. A fixed point
+// then propagates even without assuming that a, b or w are involutions.
+public theorem encounter_echo_word(
+    X:Type,a:fn(X)->X,b:fn(X)->X,w:fn(X)->X,
+    throughA:fn<i:meta X>()->Path<X>(w(a(w(i))),a(i)),
+    throughB:fn<i:meta X>()->Path<X>(w(b(w(i))),b(i)),
+    x:X,y:X,seed:Path<X>(w(x),x),
+    word:fn<M:meta fn(X)->Type>(M(x),fn<i:meta X>(M(i))->M(a(i)),
+        fn<i:meta X>(M(i))->M(b(i)))->M(y)):w(y)==y
+proof {
+    have left: forall i:X. forall j:X. forall h:Path<X>(w(i),j). w(a(j))==a(i)
+        by intro(i), intro(j), intro(h), rewrite < h, exact(throughA(i));
+    have right: forall i:X. forall j:X. forall h:Path<X>(w(i),j). w(b(j))==b(i)
+        by intro(i), intro(j), intro(h), rewrite < h, exact(throughB(i));
+    exact(word(|i:X| w(i)==i,seed,|i:X| left(i,i),|i:X| right(i,i)));
+}
+
+// Write A and B for the rows at a and b. If A preserves the table
+// and A squared is the identity, the row C at A(b) is A B A.
+// Consequently it inherits involutivity from B.
+public theorem encounter_echo_row_twice(
+    X:Type,L:fn(X,X)->X,a:X,b:X,
+    aa:fn<i:meta X>()->Path<X>(L(a,L(a,i)),i),
+    pushA:fn<i:meta X,j:meta X>()->Path<X>(L(a,L(i,j)),L(L(a,i),L(a,j))),
+    bb:fn<i:meta X>()->Path<X>(L(b,L(b,i)),i),
+    x:X):L(L(a,b),L(L(a,b),x))==x
+proof {
+    have conjugate: forall z:X. L(a,L(b,L(a,z)))==L(L(a,b),z)
+        by intro(z), rewrite(pushA(b,L(a,z))), rewrite(aa(z)), reflexivity;
+    rewrite < conjugate(L(L(a,b),x)); rewrite < conjugate(x);
+    rewrite(aa(L(b,L(a,x)))); rewrite(bb(L(a,x))); exact(aa(x));
+}
+
+// Preservation of L passes to C by composing the three actions.
+// This part does not require B to be an involution.
+public theorem encounter_echo_row_preserve(
+    X:Type,L:fn(X,X)->X,a:X,b:X,
+    aa:fn<i:meta X>()->Path<X>(L(a,L(a,i)),i),
+    pushA:fn<i:meta X,j:meta X>()->Path<X>(L(a,L(i,j)),L(L(a,i),L(a,j))),
+    pushB:fn<i:meta X,j:meta X>()->Path<X>(L(b,L(i,j)),L(L(b,i),L(b,j))),
+    x:X,y:X):L(L(a,b),L(x,y))==L(L(L(a,b),x),L(L(a,b),y))
+proof {
+    have conjugate: forall z:X. L(a,L(b,L(a,z)))==L(L(a,b),z)
+        by intro(z), rewrite(pushA(b,L(a,z))), rewrite(aa(z)), reflexivity;
+    rewrite < conjugate(L(x,y)); rewrite(pushA(x,y)); rewrite(pushB(L(a,x),L(a,y)));
+    rewrite(pushA(L(b,L(a,x)),L(b,L(a,y)))); rewrite(conjugate(x)); rewrite(conjugate(y));
+    reflexivity;
+}

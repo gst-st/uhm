@@ -343,6 +343,16 @@ For a [candidate switch](/docs/core/foundations/from-action-to-physics#pulse-con
 
 [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactTransport.vr) checks the response equation, iteration, odd-return equivalence and diagonal constraints. [Finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactTransportControls.vr) include all 216 tables on three marks. These are mathematical controls. Physical tests require independent measurements.
 
+### A return trial with held-out pairs {#scan-test}
+
+[P] Freeze the state set, observation boundary, two generators, marker start, turn order and coincidence rule. Check the two involutions and coverage independently. Run the [marker protocol](/docs/core/foundations/law-selection#return-law) only on the generator settings. Keep pairs ending in other participants out of the return test. A positive result predicts preservation for those pairs as well. A fresh probe on which their actions before and after renewal differ refutes the joint assumptions.
+
+With $N$ states, the declared marker, turn and probe have at most $2N^2$ joint configurations. In this closed deterministic model a repeated configuration before return rules out return for that start. A timeout with hidden state, drift or missed observations is inconclusive. Freeze the marker as a negative control. Separately test predicted [joint visits](/docs/core/foundations/bond-genesis#joint-access), and compare the [one-port result](/docs/core/foundations/from-action-to-physics#one-socket) against the two full orders.
+
+[T] [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/EncounterCensus.lean) and an [independent enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_encounter.py) compared all 17,610 return bits from 5,890 settings. Among 19,700 labelled binary operations on one to three states, 987 triples of operation and ordered seeds satisfied the entry conditions. Eleven triples passed. In 144 failures every row was self-inverse. The device also matched both ordered runs on 784,584 readings on rings of sizes 1 through 9, including inaccessible visits and readings after agreement.
+
+A separate check over 7,841 scans with arbitrary second routes found 1,524 false passes from freezing the marker. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EncounterEcho.vr) checks twelve general statements covering collisions, decoding, propagation and the algebraic induction on rows. The full device and its timing are proved in Lean. These counts are exhaustive controls on the stated finite domains. They give no physical frequency.
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.
