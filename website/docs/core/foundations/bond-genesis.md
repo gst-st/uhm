@@ -3,6 +3,8 @@ title: What forces motion and where memory comes from
 description: A test on ordered networks, a four-site source, and the exact cost of freeing a cell by reversible exchange.
 ---
 
+Before calling anything a cell, ask which difference the source can keep while other actions take place. Counting returns gives an answer. We can then ask about transport.
+
 Imagine four sites occupied by two particles. We know neither particle's position. Can we predict that an exchange will change the signal? Can we make room for a record without dropping any information?
 
 The first question depends on how a complete pass transports the contents of each site. The second depends on how many arrangements the medium allowed before the contact and how many it allows afterwards. A medium can be forced to change at every pass and still offer **no guaranteed blank cell**.
@@ -12,6 +14,28 @@ The first question depends on how a complete pass transports the contents of eac
 [T] Fix the same microscopic state, the same occupation count and the same preserved organization. There is a realization of the thirteen Actica clauses and a certified Autogeny update that leave the physical state at the anchor fixed forever. There is another with a moving three-cycle. The [two realizations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBondOrigin.lean) use the same criterion of validity. The action witnessing change elsewhere in the actic structure need not equal the self-action at the chosen anchor.
 
 We can therefore ask a sharper question. For what contact laws does every preparation with particles and vacancies have to move, even if we know nothing about their arrangement?
+
+## Finding a cell before assigning coordinates {#pulse-origin}
+
+[P] Start with a finite table of repeatable actions on distinguishable states. From one reference preparation we can reach every state and get back. A **private memory** for an action $a$ is a reading that all other preparation actions leave alone. Each occurrence of $a$ updates the reading by the same rule, using only its previous value. We impose no alphabet, reset, inverse or period.
+
+[T] Follow every closed sequence of actions and count the occurrences of $a$. Let $g_a$ be the greatest common divisor of those counts. Then
+
+* $g_a=1$ means that every private memory for this action is constant on the accessible states.
+* For $g_a>1$ the largest such memory has exactly $g_a$ values. Read it by counting $a$ along any path from the reference to the state and taking the remainder modulo $g_a$. A cycle of size $m>0$ exists exactly when $m\mid g_a$.
+* The maximal readings for different actions admit every joint setting. To prepare it, repeat each action the required number of times. There may still be different physical states with identical readings.
+
+Why does this cover arbitrary update rules? Let $T$ update one private reading and let $u$ be its reference value. Two paths to the same state can be closed by the **same** return path. Their counts have the same remainder. Every loop count $n$ satisfies $T^n u=u$. If two counts restore $u$, the remainder on dividing the larger by the smaller also restores it. Euclidean reduction therefore gives $T^{g_a}u=u$. Every attainable reading is a function of the remainder. The possible irreversibility of the full dynamics does not enter this argument. [General factorization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseCounter.lean).
+
+There is a [finite test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseOrigin.lean). For each edge $x\to y$, compare the chosen access to $y$ with the access to $x$ followed by that edge. Complete each with the chosen return from $y$. Take the gcd of the counts on these actual loops. The resulting residue advances correctly on every edge, so its modulus divides every return count. The answer is independent of the paths and the reference. Changing the reference can change the zero of the reading.
+
+### When the cells describe the whole state {#pulse-cube}
+
+[T] An exact binary description in which each declared pulse flips just its own bit exists **if and only if** each pulse cancels itself on repetition, the pulses commute, and no pulse's effect at the reference can be obtained using only the others. A double application gives a return count of two. An odd count on any loop would let us cancel pairs and reproduce the missing pulse with the others. This forces two values. Conversely, two histories with the same parities act identically by cancellation. [Construction and converse](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseCube.lean).
+
+For a counterexample, let a dial have four positions. One command advances it by one, another by two. The first has a private parity bit. The second has no private memory because it can be replaced by two advances. The bit merges opposite positions. A laboratory that can only read that bit cannot certify that it sees the entire state.
+
+These criteria depend on the actual repertoire. A cell here is a persistent physical distinction **if** the stated interventions are physically executable and the states distinguishable. They give no location in space or constituent material. [Testing the reading](/docs/reference/falsifiability#pulse-test).
 
 ## A test on the whole network {#sweep}
 

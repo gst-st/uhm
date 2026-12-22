@@ -2,6 +2,35 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## What counts as a site?
+
+[PulseOrigin](PulseOrigin.lean) computes a positive modulus from two actual returns
+per labelled edge. [PulseCounter](PulseCounter.lean) proves factorization of every
+private, autonomously updated memory, even for irreversible sources, and joint
+realizability. [PulseCube](PulseCube.lean) gives the exact criterion for a faithful
+binary chart relative to the declared pulse set. [PulseMetric](PulseMetric.lean)
+derives the shortest-path metric and rigidity of isometries fixing the reference.
+
+[PulseContact](PulseContact.lean) reconstructs the background selector for an
+injective two-site contact preserving pair population. [PulseSwitch](PulseSwitch.lean)
+and [PulseMechanism](PulseMechanism.lean) derive the population premise from
+invariance of return cost and detect a switch by a distance change from 1 to 3.
+[PulseReturn](PulseReturn.lean) is a control for unequal sampling intervals.
+[ActicaPulseSource](../ActicaPulseSource.lean) realizes the preparation pulses and
+diagonal step in one actic table and a certified production law. The target is
+encoded in the address program. This realization proves underdetermination.
+
+[Verum](PulseOrigin.vr) checks seven parametric claims about the two halves,
+conservative contacts and the switch. [Controls](PulseOriginControls.vr) check
+1,033 finite inputs, factoring the two-context table space. They complement the
+general Lean results. The independent checker enumerates all 65,536 tables directly
+and checks the Lean modulus and readings against direct label search.
+
+```sh
+lake build +PulseMechanism +PulseReturn
+lake env lean -DwarningAsError=true --run checks/PulseCensus.lean | python3 -B check_pulse.py
+```
+
 ## From a recurrence to a physical record
 
 [Phase](EndogenousPhase.lean) tests a common period of observable tails.

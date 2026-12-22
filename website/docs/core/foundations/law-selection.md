@@ -176,6 +176,14 @@ At a fixed current reading, an exact predictive record must distinguish precisel
 
 **What actually controls the actions?** Give two independently executable commands and compare both orders with $F$ on each state. A stationary switch using $h$ realizes $F$ exactly when each state permits at least one order and no two states with equal readings demand opposite orders. Feedback is necessary within this menu only if some states force each direction. The [construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousCells.lean) leaves the true implementation unidentified where both orders agree. A return law alone does not establish a switch. [Physical test with the same contacts](./bond-genesis#memory-direction).
 
+### Who programmed the address? {#pulse-diagonal}
+
+[T] On a [faithful binary preparation system](./bond-genesis#pulse-cube), take one fixed sequence of preparation pulses. Suppose that it preserves the minimum cost of returning to the reference on every input. It fixes the reference, since only the reference costs zero. It commutes with every preparation, so it fixes every accessible state. **Such a sequence cannot even produce an active exchange.**
+
+Now allow the current state to select a sequence. For any proposed evolution $C$, store at address $x$ a path back to the reference followed by a path to $C(x)$. Each row, held fixed, still commutes with every other row and cancels itself on repetition. Self-application executes $C$ exactly. If the return cost is conserved, this same table realizes all thirteen Actica clauses and a certified Autogeny update with that cost as its organization. The preparation addresses act on the same states as the diagonal update. The construction assigns a unit resource witness per production and makes no prediction about its physical supply.
+
+This [joint realization and obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPulseSource.lean) shows where an explanation could become circular. The whole law can enter through the state-to-address assignment. An independent constraint on that assignment needs a separate test. Even a single material state is compatible with the formal clauses. The growth of the abstract action levels does not guarantee a changing material reading. [Test for physical control](./from-action-to-physics#pulse-contact).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.

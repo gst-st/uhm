@@ -31,6 +31,14 @@ Actica supplies evaluations. Autogeny adds a specified form of reproduction. To 
 
 [T] In the [Actica realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrderLoop.lean), a description selects a two-pulse word from the current payload. The round costs two units of the specified word-length tariff. Its two constituent evaluations cost one each. Only a complete reproductive step increases depth. A reproduction certificate exists exactly when the designated organization is preserved at round boundaries. The initial depth remains a separate coordinate in the exact comparison. The model supplies the tariff and the available resource. It does not derive a source of energy or an obligation to install this controller.
 
+## What counts as a cell or a contact? {#pulse-premises}
+
+[P] The [return test](/docs/core/foundations/bond-genesis#pulse-origin) uses a complete finite table with repeatable labelled actions and tested paths to and from a reference. Its maximality applies to memories updated autonomously by one label and invariant under the others. The word “private” refers to that condition. A joint memory may retain information invisible to all these readings.
+
+[T] A faithful binary chart requires cancellation on repetition, commutation and indispensability of the preparation pulses. These are equivalent to the chart, not consequences of the thirteen clauses. Removing redundant pulses can change the metric. Keep the same independently declared preparations across comparisons.
+
+[P] The [control test](/docs/core/foundations/from-action-to-physics#pulse-contact) adds a common observation boundary, an injective action preserving the reference distance and at most two writable sites in a specified pair. It neither assumes nor guarantees a particular rule for manufacturing contacts. A [programmable diagonal](/docs/core/foundations/law-selection#pulse-diagonal) admits multiple incompatible choices.
+
 ## What a returning signal presupposes {#memory-premises}
 
 [P] For [predictive memory](/docs/core/foundations/law-selection#endogenous-feedback), supply a closed deterministic table, all possible starts and a probe. For [localization](/docs/core/foundations/from-action-to-physics#return-clock), also supply complete coordinates and independent interventions. A missing environment can imitate a hidden internal carrier.

@@ -31,6 +31,26 @@ The distinction is general for a finite deterministic source. Two delays are obs
 
 The [contact experiment](./bond-genesis#memory-clock) realizes all three tests. A fixed pass stores a history in other sites. Letting a site choose direction produces a faster rhythm in long orbits and can erase the distinction between two pasts. [What the readings alone force](./law-selection#endogenous-feedback).
 
+### From preparations to an active contact {#pulse-contact}
+
+[P] Use the [exact cell test](./bond-genesis#pulse-cube) on the preparation pulses. Measure distance $d(x,y)$ by the least number of these pulses taking $x$ to $y$. Keep this calibration fixed when testing a further closed action $C$. Count every pulse once. The reference $s$ sets the zero. The test does not assign a duration or an energy to a pulse.
+
+[T] This distance equals the number of disagreeing sites. Each pulse changes one site and the list of disagreements supplies a shortest path. Any map fixing $s$ and preserving **all** distances can only permute the sites. Its values on the one-pulse preparations determine the permutation. [Metric and rigidity](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseMetric.lean).
+
+[P] Test three conditions independently. The action $C$ is injective. The least return cost to $s$ is unchanged at every input. Over all preparations only two sites $i,j$ can change. Other sites may influence the outcome. These conditions can fail separately.
+
+[T] The unchanged exterior cancels from the return cost. This forces conservation of the sum on the pair. For each fixed background, the endpoints **00** and **11** are fixed. Injectivity leaves either rest or exchange for **10** and **01**. Prepare **10** on that background and read the second output. It gives the unique background-dependent permission to exchange. **Activity requires both permission and unequal contents.** [Contact and selector](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseContact.lean).
+
+There are three equivalent ways to detect a switch.
+
+1. A pulse outside the pair and the contact give different results in opposite orders on some input.
+2. Some pairwise distance changes.
+3. Some two inputs at distance one give outputs at distance three.
+
+Indeed, if the permission varies, move between two backgrounds one pulse at a time. Somewhere one step reverses permission. Hold everything else fixed. On that three-site slice the third bit selects exchange or rest, with a polarity inferred from the two outcomes. At mixed payloads the original difference survives and **both** data sites acquire a difference. Conversely, a fixed exchange preserves all distances. [Equivalence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseSwitch.lean) · [transport to the original action table](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseMechanism.lean).
+
+The controlled exchange is familiar from [Fredkin and Toffoli's conservative logic](https://dspace.mit.edu/entities/publication/19826ace-4422-4f48-b134-5be130d5bcf5). Here the test recovers its location and polarity on a slice. Several controls can participate globally. A one-pulse contrast growing to three need not indicate a physical coupling if the two measurements used different delays. [Matched-delay control](/docs/reference/falsifiability#pulse-test).
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.

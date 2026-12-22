@@ -1,0 +1,100 @@
+// Each output is a completely free member of the four-state pair.
+// O, L, R and B denote 00, 10, 01 and 11.
+type Pair is O | L | R | B;
+fn left(x:Pair)->Bool { match x { Pair.L=>true,Pair.B=>true,_=>false } }
+fn right(x:Pair)->Bool { match x { Pair.R=>true,Pair.B=>true,_=>false } }
+fn same(x:Pair,y:Pair)->Bool { (left(x)==left(y))&&(right(x)==right(y)) }
+fn weight(x:Pair,y:Pair)->Bool {
+    match x {
+        Pair.O=>!left(y)&&!right(y),
+        Pair.L=>left(y)!=right(y),
+        Pair.R=>left(y)!=right(y),
+        Pair.B=>left(y)&&right(y)
+    }
+}
+fn distinct(a:Pair,b:Pair,c:Pair,d:Pair)->Bool {
+    !same(a,b)&&!same(a,c)&&!same(a,d)&&!same(b,c)&&!same(b,d)&&!same(c,d)
+}
+fn ends(a:Pair,d:Pair)->Bool { weight(Pair.O,a)&&weight(Pair.B,d) }
+fn middle(b:Pair,c:Pair)->Bool { weight(Pair.L,b)&&weight(Pair.R,c)&&!same(b,c) }
+fn idle(b:Pair,c:Pair)->Bool { same(b,Pair.L)&&same(c,Pair.R) }
+fn swap(b:Pair,c:Pair)->Bool { same(b,Pair.R)&&same(c,Pair.L) }
+
+// First check the factorization against all six inequalities for
+// injectivity. The outputs in a single context are in O,L,R,B order.
+fn pulse_origin_context(a:Pair,b:Pair,c:Pair,d:Pair)->Bool
+    ensures result
+{
+    let conserve = weight(Pair.O,a)&&weight(Pair.L,b)&&weight(Pair.R,c)&&weight(Pair.B,d);
+    let valid = conserve&&distinct(a,b,c,d);
+    valid==(ends(a,d)&&middle(b,c))
+}
+
+// Two contexts are preserved, so their outputs cannot collide across
+// contexts. The 4^8 tables split as a Cartesian product. This first
+// factor is all 4^4 assignments on O,B in context 0 then O,B in 1.
+fn pulse_origin_ends(a:Pair,b:Pair,c:Pair,d:Pair)->Bool
+    ensures result
+{
+    let conserve = ends(a,b)&&ends(c,d);
+    conserve==(same(a,Pair.O)&&same(b,Pair.B)&&same(c,Pair.O)&&same(d,Pair.B))
+}
+
+// Independent second factor, all 4^4 assignments on L,R in 0 then
+// L,R in 1. Measure change on actual outputs, before classification.
+fn pulse_origin_mixed(a:Pair,b:Pair,c:Pair,d:Pair)->Bool
+    ensures result
+{
+    let legal = middle(a,b)&&middle(c,d);
+    let varies = !same(a,c)||!same(b,d);
+    let constant = (idle(a,b)&&idle(c,d))||(swap(a,b)&&swap(c,d));
+    let rise = idle(a,b)&&swap(c,d);
+    let fall = swap(a,b)&&idle(c,d);
+    let both = (left(a)!=left(c))&&(right(a)!=right(c))&&
+               (left(b)!=left(d))&&(right(b)!=right(d));
+    (legal==(constant||rise||fall))&&((legal&&varies)==(rise||fall))&&
+    ((legal&&!varies)==constant)&&(!(legal&&varies)||both)
+}
+
+// A permutation assigns distinct input axes to the two output cells.
+// Test every assignment on the input edge (L,0)--(L,1). Both output
+// cells would have to vary there, but only the control axis varies.
+type Axis is First | Second | Control;
+fn along(k:Axis,c:Bool)->Bool {
+    match k { Axis.First=>true,Axis.Second=>false,Axis.Control=>c }
+}
+fn differs(i:Axis,j:Axis)->Bool {
+    match i {
+        Axis.First=>match j { Axis.First=>false,_=>true },
+        Axis.Second=>match j { Axis.Second=>false,_=>true },
+        Axis.Control=>match j { Axis.Control=>false,_=>true }
+    }
+}
+fn pulse_origin_permutation(i:Axis,j:Axis)->Bool
+    ensures result
+{
+    let u = along(i,false)!=along(i,true);
+    let v = along(j,false)!=along(j,true);
+    !(differs(i,j)&&u&&v)
+}
+
+// Reuse the four labels as points. Fix the other generator g=(OL)(RB)
+// and root O. Range over every map a. Independence means a(O) lies
+// outside {O,L}. The two solutions pair those halves in opposite ways.
+fn g(x:Pair)->Pair {
+    match x { Pair.O=>Pair.L,Pair.L=>Pair.O,Pair.R=>Pair.B,Pair.B=>Pair.R }
+}
+fn table(x:Pair,a:Pair,b:Pair,c:Pair,d:Pair)->Pair {
+    match x { Pair.O=>a,Pair.L=>b,Pair.R=>c,Pair.B=>d }
+}
+fn pulse_origin_pair(a:Pair,b:Pair,c:Pair,d:Pair)->Bool
+    ensures result
+{
+    let twice = same(table(a,a,b,c,d),Pair.O)&&same(table(b,a,b,c,d),Pair.L)&&
+                same(table(c,a,b,c,d),Pair.R)&&same(table(d,a,b,c,d),Pair.B);
+    let commute = same(g(a),b)&&same(g(b),a)&&same(g(c),d)&&same(g(d),c);
+    let independent = !same(a,Pair.O)&&!same(a,g(Pair.O));
+    let straight = same(a,Pair.R)&&same(b,Pair.B)&&same(c,Pair.O)&&same(d,Pair.L);
+    let crossed = same(a,Pair.B)&&same(b,Pair.R)&&same(c,Pair.L)&&same(d,Pair.O);
+    (twice&&commute&&independent)==(straight||crossed)
+}

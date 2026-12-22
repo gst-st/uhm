@@ -1,0 +1,161 @@
+// Fix one generator a. g ranges over all remaining generators. Let H
+// be the orbit of root using g alone. Words start at root and may use
+// a anywhere. Moving a past g and cancelling a twice reduces every
+// endpoint x to one of the two halves H(x) or H(a(x)).
+public theorem pulse_origin_cover(
+    X:Type,B:Type,a:fn(X)->X,g:fn(B,X)->X,root:X,H:fn(X)->Type,
+    start:H(root),step:fn<b:meta B,i:meta X>(H(i))->H(g(b,i)),
+    twice:fn<i:meta X>()->Path<X>(a(a(i)),i),
+    commute:fn<b:meta B,i:meta X>()->Path<X>(a(g(b,i)),g(b,a(i))),
+    x:X,word:fn<M:meta fn(X)->Type>(M(root),fn<i:meta X>(M(i))->M(a(i)),
+        fn<b:meta B,i:meta X>(M(i))->M(g(b,i)))->M(x),
+    R:Type,left:fn(H(x))->R,right:fn(H(a(x)))->R):R
+proof {
+    have back: forall i:X. forall h:H(i). H(a(a(i)))
+        by intro(i), intro(h), rewrite(twice(i)), exact(h);
+    have carry: forall b:B. forall i:X. forall h:H(a(i)). H(a(g(b,i)))
+        by intro(b), intro(i), intro(h), rewrite(commute(b,i)), exact(step(b,a(i),h));
+    exact(word(|i:X| forall l:fn(H(i))->R. forall r:fn(H(a(i)))->R. R,
+        |l:fn(H(root))->R| |r:fn(H(a(root)))->R| l(start),
+        |i:X| |ih:fn(fn(H(i))->R,fn(H(a(i)))->R)->R|
+        |l:fn(H(a(i)))->R| |r:fn(H(a(a(i))))->R|
+            ih(|h:H(i)| r(back(i,h)),l),
+        |b:B| |i:X| |ih:fn(fn(H(i))->R,fn(H(a(i)))->R)->R|
+        |l:fn(H(g(b,i)))->R| |r:fn(H(a(g(b,i))))->R|
+            ih(|h:H(i)| l(step(b,i,h)),|h:H(a(i))| r(carry(b,i,h))),
+        left,right));
+}
+
+// Conversely, use the induction principle of H to run a word for x
+// backwards from a(x). An overlap would realize a(root) without a.
+// This is the only place where independence at root is required.
+public theorem pulse_origin_disjoint(
+    X:Type,B:Type,a:fn(X)->X,g:fn(B,X)->X,root:X,H:fn(X)->Type,
+    step:fn<b:meta B,i:meta X>(H(i))->H(g(b,i)),
+    generate:fn<i:meta X,M:meta fn(X)->Type>(
+        H(i),M(root),fn<b:meta B,j:meta X>(M(j))->M(g(b,j)))->M(i),
+    inverse:fn<b:meta B,i:meta X>()->Path<X>(g(b,g(b,i)),i),
+    commute:fn<b:meta B,i:meta X>()->Path<X>(a(g(b,i)),g(b,a(i))),
+    Void:Type,independent:fn(H(a(root)))->Void,x:X,left:H(x),right:H(a(x))):Void
+proof {
+    have undo: forall b:B. forall i:X. forall h:H(a(g(b,i))). H(a(i))
+        by intro(b), intro(i), intro(h), rewrite < inverse(b,a(i)),
+            rewrite < commute(b,i), exact(step(b,a(g(b,i)),h));
+    exact(generate(x,|i:X| forall h:H(a(i)). Void,left,independent,
+        |b:B| |i:X| |ih:fn(H(a(i)))->Void| |h:H(a(g(b,i)))|
+            ih(undo(b,i,h)),right));
+}
+
+// Once all other coordinates are fixed, a contact acts by f(c,-) on
+// the four pair states X. The context c is arbitrary and unchanged.
+// A weight attained only at o fixes o. Apply also with the full pair
+// as o. No injectivity is needed for these two rows.
+public theorem pulse_origin_extreme(
+    X:Type,C:Type,W:Type,f:fn(C,X)->X,w:fn(X)->W,c:C,o:X,l:X,r:X,b:X,
+    rows:fn<i:meta X,T:meta Type>(fn(Path<X>(i,o))->T,fn(Path<X>(i,l))->T,
+        fn(Path<X>(i,r))->T,fn(Path<X>(i,b))->T)->T,
+    conserve:fn<i:meta X>()->Path<W>(w(f(c,i)),w(i)),
+    left:fn<T:meta Type>(Path<W>(w(l),w(o)))->T,
+    right:fn<T:meta Type>(Path<W>(w(r),w(o)))->T,
+    last:fn<T:meta Type>(Path<W>(w(b),w(o)))->T):f(c,o)==o
+proof {
+    have mass: forall i:X. forall h:Path<X>(f(c,o),i). w(i)==w(o)
+        by intro(i), intro(h), rewrite < h, exact(conserve(o));
+    exact(rows(f(c,o),f(c,o)==o,|h:Path<X>(f(c,o),o)| h,
+        |h:Path<X>(f(c,o),l)| left(f(c,o)==o,mass(l,h)),
+        |h:Path<X>(f(c,o),r)| right(f(c,o)==o,mass(r,h)),
+        |h:Path<X>(f(c,o),b)| last(f(c,o)==o,mass(b,h))));
+}
+
+// The equal-weight inputs l and r are distinct. Eliminate the two
+// extreme outputs by conservation, and both collapses by injectivity.
+// The continuations idle and swap consume the resulting alternatives.
+public theorem pulse_origin_contact(
+    X:Type,C:Type,W:Type,f:fn(C,X)->X,w:fn(X)->W,c:C,o:X,l:X,r:X,b:X,
+    rows:fn<i:meta X,T:meta Type>(fn(Path<X>(i,o))->T,fn(Path<X>(i,l))->T,
+        fn(Path<X>(i,r))->T,fn(Path<X>(i,b))->T)->T,
+    conserve:fn<i:meta X>()->Path<W>(w(f(c,i)),w(i)),
+    cancel:fn<i:meta X,j:meta X>(Path<X>(f(c,i),f(c,j)))->Path<X>(i,j),
+    mixed:Path<W>(w(r),w(l)),R:Type,low:fn(Path<W>(w(o),w(l)))->R,
+    high:fn(Path<W>(w(b),w(l)))->R,apart:fn(Path<X>(l,r))->R,
+    idle:fn(Path<X>(f(c,l),l),Path<X>(f(c,r),r))->R,
+    swap:fn(Path<X>(f(c,l),r),Path<X>(f(c,r),l))->R):R
+proof {
+    have mass: forall i:X. forall j:X. forall e:Path<W>(w(i),w(l)).
+            forall h:Path<X>(f(c,i),j). w(j)==w(l)
+        by intro(i), intro(j), intro(e), intro(h), rewrite < h, rewrite(conserve(i)), exact(e);
+    have narrow: forall i:X. forall e:Path<W>(w(i),w(l)).
+            forall u:fn(Path<X>(f(c,i),l))->R. forall v:fn(Path<X>(f(c,i),r))->R. R
+        by intro(i), intro(e), intro(u), intro(v),
+            exact(rows(f(c,i),R,|h:Path<X>(f(c,i),o)| low(mass(i,o,e,h)),
+                u,v,|h:Path<X>(f(c,i),b)| high(mass(i,b,e,h))));
+    have tie: forall j:X. forall p:Path<X>(f(c,l),j). forall q:Path<X>(f(c,r),j).
+            f(c,l)==f(c,r)
+        by intro(j), intro(p), intro(q), rewrite(p), rewrite(q), reflexivity;
+    exact(narrow(l,@builtin_refl(w(l)),
+        |p:Path<X>(f(c,l),l)| narrow(r,mixed,
+            |q:Path<X>(f(c,r),l)| apart(cancel(l,r,tie(l,p,q))),idle(p)),
+        |p:Path<X>(f(c,l),r)| narrow(r,mixed,
+            swap(p),|q:Path<X>(f(c,r),r)| apart(cancel(l,r,tie(r,p,q))))));
+}
+
+// Any witnessed change in one context forces exchange on its entire
+// mixed fibre. Here fixed endpoints and modes are the preceding results.
+public theorem pulse_origin_active(
+    X:Type,C:Type,f:fn(C,X)->X,c:C,o:X,l:X,r:X,b:X,
+    rows:fn<i:meta X,T:meta Type>(fn(Path<X>(i,o))->T,fn(Path<X>(i,l))->T,
+        fn(Path<X>(i,r))->T,fn(Path<X>(i,b))->T)->T,
+    empty:Path<X>(f(c,o),o),full:Path<X>(f(c,b),b),
+    modes:fn<T:meta Type>(
+        fn(Path<X>(f(c,l),l),Path<X>(f(c,r),r))->T,
+        fn(Path<X>(f(c,l),r),Path<X>(f(c,r),l))->T)->T,
+    x:X,R:Type,changed:fn(Path<X>(f(c,x),x))->R,
+    exchange:fn(Path<X>(f(c,l),r),Path<X>(f(c,r),l))->R):R
+proof {
+    have fixed: forall j:X. forall h:Path<X>(x,j). forall e:Path<X>(f(c,j),j). f(c,x)==x
+        by intro(j), intro(h), intro(e), rewrite(h), exact(e);
+    exact(modes(R,|p:Path<X>(f(c,l),l)| |q:Path<X>(f(c,r),r)|
+        changed(rows(x,f(c,x)==x,
+            |h:Path<X>(x,o)| fixed(o,h,empty),|h:Path<X>(x,l)| fixed(l,h,p),
+            |h:Path<X>(x,r)| fixed(r,h,q),|h:Path<X>(x,b)| fixed(b,h,full))),exchange));
+}
+
+// Instantiate contact at c and at a(c), where a changes one outside
+// coordinate. If the rows differ, the two constant choices are ruled
+// out. The proof also applies to any other pair of contexts.
+public theorem pulse_origin_switch(
+    X:Type,C:Type,f:fn(C,X)->X,a:fn(C)->C,c:C,l:X,r:X,
+    modes:fn<i:meta C,T:meta Type>(
+        fn(Path<X>(f(i,l),l),Path<X>(f(i,r),r))->T,
+        fn(Path<X>(f(i,l),r),Path<X>(f(i,r),l))->T)->T,
+    R:Type,varies:fn(Path<X>(f(c,l),f(a(c),l)),Path<X>(f(c,r),f(a(c),r)))->R,
+    rise:fn(Path<X>(f(c,l),l),Path<X>(f(c,r),r),
+            Path<X>(f(a(c),l),r),Path<X>(f(a(c),r),l))->R,
+    fall:fn(Path<X>(f(c,l),r),Path<X>(f(c,r),l),
+            Path<X>(f(a(c),l),l),Path<X>(f(a(c),r),r))->R):R
+proof {
+    have same: forall i:X. forall j:X. forall p:Path<X>(f(c,i),j).
+            forall q:Path<X>(f(a(c),i),j). f(c,i)==f(a(c),i)
+        by intro(i), intro(j), intro(p), intro(q), rewrite(p), rewrite(q), reflexivity;
+    exact(modes(c,R,
+        |p:Path<X>(f(c,l),l)| |q:Path<X>(f(c,r),r)| modes(a(c),R,
+            |u:Path<X>(f(a(c),l),l)| |v:Path<X>(f(a(c),r),r)|
+                varies(same(l,l,p,u),same(r,r,q,v)),rise(p,q)),
+        |p:Path<X>(f(c,l),r)| |q:Path<X>(f(c,r),l)| modes(a(c),R,
+            fall(p,q),|u:Path<X>(f(a(c),l),r)| |v:Path<X>(f(a(c),r),l)|
+                varies(same(l,r,p,u),same(r,l,q,v)))));
+}
+
+// A coordinate permutation fixing the outside coordinates commutes
+// with each outside flip g. Commutation forces equal local outputs
+// across that edge, even for an arbitrary alphabet of local states.
+public theorem pulse_origin_commute(
+    S:Type,X:Type,C:Type,F:fn(S)->S,g:fn(S)->S,x:fn(S)->X,c:fn(S)->C,f:fn(C,X)->X,
+    local:fn<i:meta S>()->Path<X>(x(F(i)),f(c(i),x(i))),
+    s:S,outside:Path<X>(x(g(s)),x(s)),stable:Path<X>(x(g(F(s))),x(F(s))),
+    square:Path<S>(F(g(s)),g(F(s)))):f(c(g(s)),x(s))==f(c(s),x(s))
+proof {
+    have atNeighbour: x(F(g(s)))==f(c(g(s)),x(s))
+        by rewrite(local(g(s))), rewrite(outside), reflexivity;
+    rewrite < atNeighbour; rewrite(square); rewrite(stable); exact(local(s));
+}

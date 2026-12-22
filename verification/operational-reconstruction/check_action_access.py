@@ -21,6 +21,8 @@ order_modules = ('OrderFeedback', 'OrderBands', 'OrderReach', 'OrderQuotient',
 endogenous_modules = ('EndogenousPhase', 'EndogenousClock', 'EndogenousFeedback',
                       'EndogenousCarrier', 'EndogenousPath', 'EndogenousCells',
                       'EndogenousTour', 'EndogenousCount', 'EndogenousStock', 'EndogenousTurn', 'EndogenousLedger')
+pulse_modules = ('PulseOrigin', 'PulseCounter', 'PulseMetric', 'PulseCube',
+                 'PulseContact', 'PulseSwitch', 'PulseMechanism', 'PulseReturn')
 subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionCharge', '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
@@ -38,7 +40,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryBranching', '+InquiryReserve', '+InquiryCarrierLoop', '+CarrierWidth', '+EffectSchedule', '+PairAmbiguity',
                 '+LayerRenewal', '+PortChart', '+TraceBoundary', '+TraceSimple',
                 '+ScaleTail', '+ScaleDepth', '+ScaleBlocks', '+ScaleImage', '+ScaleLimit', '+ScaleWitness',
-                *('+' + name for name in order_modules + endogenous_modules),
+                *('+' + name for name in order_modules + endogenous_modules + pulse_modules),
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -179,8 +181,8 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRepertoireRank', 'ActicaRepertoireCost', 'ActicaRepertoireTape',
            'ActicaRepertoireExamples', 'ActicaTraceDelay', 'ActicaTraceShield',
            'ActicaTraceWindow', 'ActicaTraceWheel', 'ActicaTracePort', 'ActicaTraceCost',
-           'ActicaScaleLaw', 'ActicaScaleExamples', 'ActicaOrderLoop', 'ActicaEndogenous')
-audit_modules = modules + order_modules + endogenous_modules
+           'ActicaScaleLaw', 'ActicaScaleExamples', 'ActicaOrderLoop', 'ActicaEndogenous', 'ActicaPulseSource')
+audit_modules = modules + order_modules + endogenous_modules + pulse_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -194,7 +196,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
         for census, control in (('OrderCensus', 'check_feedback_order.py'),
-                                ('EndogenousCensus', 'check_endogenous.py')):
+                                ('EndogenousCensus', 'check_endogenous.py'),
+                                ('PulseCensus', 'check_pulse.py')):
             tables = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / f'checks/{census}.lean')],
                                     cwd=args.kernel.resolve(), check=True, stdout=subprocess.PIPE)
@@ -241,10 +244,14 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
     if set(summary) != set(audit_modules) or not public:
         raise RuntimeError('incomplete action bridge inventory')
     print(f'{sum(summary.values())} theorem closures in {len(modules)} bridge, {len(order_modules)} order '
-          f'and {len(endogenous_modules)} endogenous modules, '
+          f'{len(endogenous_modules)} endogenous and {len(pulse_modules)} pulse modules, '
           f'{len(public)} public theorems. Allowed axioms: propext, Quot.sound', flush=True)
     if args.replay_kernels:
         # Include the constructive realizations as well as the theorem inventory.
+        public.update(('UHM.PulseOrigin.modulus', 'UHM.PulseCounter.joint', 'UHM.PulseCube.bits',
+                       'UHM.PulseContact.selector', 'UHM.PulseMetric.readProbe',
+                       'UHM.PulseMechanism.Bench.load', 'UHM.PulseMechanism.Bench.action',
+                       'UHM.PulseReturn.tick', 'UHM.ActicaPulseSource.program', 'UHM.ActicaPulseSource.cert'))
         public.update(('UHM.EndogenousLedger.count', 'UHM.EndogenousLedger.undo'))
         public.update(('UHM.EndogenousTurn.drive', 'UHM.ActicaEndogenous.respond'))
         public.update(('UHM.EndogenousFeedback.depth', 'UHM.EndogenousBit.correction',

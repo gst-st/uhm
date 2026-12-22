@@ -554,6 +554,98 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def pulse_origin(name):
+        def state(l, r):
+            return 'id', 'X', l, r
+
+        x, b, c, l, r, o = 'xbclro'
+        f, a, g = map(op, ('f', 'a', 'g'))
+        if name in ('cover', 'disjoint'):
+            root = 'root'
+            half, motive = map(op, ('H', 'M'))
+            pred = arity('X', universe)
+            letters = [(b, 'B'), (i, 'X')]
+            alphabet = [('X', universe), ('B', universe), ('a', arity('X', 'X')),
+                        ('g', arity('B', 'X', 'X')), (root, 'X'), ('H', pred)]
+            step = ('step', quantify(letters, arity(half(i), half(g(b, i)))))
+            commute = ('commute', quantify(letters, state(a(g(b, i)), g(b, a(i)))))
+            other = quantify(letters, arity(motive(i), motive(g(b, i))))
+            if name == 'cover':
+                flip = quantify(xs(i), arity(motive(i), motive(a(i))))
+                word = quantify([('M', pred)], arity(motive(root), flip, other, motive(x)))
+                return telescope([
+                    *alphabet, ('start', half(root)), step,
+                    ('twice', quantify(xs(i), state(a(a(i)), i))), commute,
+                    (x, 'X'), ('word', word), ('R', universe),
+                    ('left', arity(half(x), 'R')), ('right', arity(half(a(x)), 'R'))], 'R')
+            generate = quantify([(j, 'X'), ('M', pred)],
+                                arity(half(j), motive(root), other, motive(j)))
+            return telescope([
+                *alphabet, step, ('generate', generate),
+                ('inverse', quantify(letters, state(g(b, g(b, i)), i))), commute,
+                ('Void', universe), ('independent', arity(half(a(root)), 'Void')),
+                (x, 'X'), ('left', half(x)), ('right', half(a(x)))], 'Void')
+
+        contexts = [('X', universe), ('C', universe)]
+        family = ('f', arity('C', 'X', 'X'))
+        if name == 'commute':
+            move, local, frame = map(op, ('F', x, c))
+            s = 's'
+            return telescope([
+                ('S', universe), *contexts, ('F', arity('S', 'S')), ('g', arity('S', 'S')),
+                (x, arity('S', 'X')), (c, arity('S', 'C')), family,
+                ('local', quantify([(i, 'S')], state(local(move(i)), f(frame(i), local(i))))),
+                (s, 'S'), ('outside', state(local(g(s)), local(s))),
+                ('stable', state(local(g(move(s))), local(move(s)))),
+                ('square', ('id', 'S', move(g(s)), g(move(s))))],
+                state(f(frame(g(s)), local(s)), f(frame(s), local(s))))
+
+        def mode(t, swap):
+            u, v = (r, l) if swap else (l, r)
+            return state(f(t, l), u), state(f(t, r), v)
+
+        def modes(t):
+            return arity(arity(*mode(t, False), 'T'), arity(*mode(t, True), 'T'), 'T')
+
+        answer = [('T', universe)]
+        if name == 'switch':
+            other = a(c)
+            return telescope([
+                *contexts, family, ('a', arity('C', 'C')), (c, 'C'), *xs('lr'),
+                ('modes', quantify([(i, 'C'), *answer], modes(i))), ('R', universe),
+                ('varies', arity(state(f(c, l), f(other, l)), state(f(c, r), f(other, r)), 'R')),
+                ('rise', arity(*mode(c, False), *mode(other, True), 'R')),
+                ('fall', arity(*mode(c, True), *mode(other, False), 'R'))], 'R')
+
+        points = 'olrb'
+        cases = arity(*(arity(state(i, p), 'T') for p in points), 'T')
+        rows = [(c, 'C'), *xs(points), ('rows', quantify([(i, 'X'), *answer], cases))]
+        if name == 'active':
+            return telescope([
+                *contexts, family, *rows, ('empty', state(f(c, o), o)), ('full', state(f(c, b), b)),
+                ('modes', quantify(answer, modes(c))), (x, 'X'), ('R', universe),
+                ('changed', arity(state(f(c, x), x), 'R')),
+                ('exchange', arity(*mode(c, True), 'R'))], 'R')
+
+        def weight(p, q):
+            return 'id', 'W', app('w', p), app('w', q)
+
+        conserve = [*contexts, ('W', universe), family, ('w', arity('X', 'W')), *rows,
+                    ('conserve', quantify(xs(i), weight(f(c, i), i)))]
+        if name == 'extreme':
+            return telescope([
+                *conserve, *((key, quantify(answer, arity(weight(p, o), 'T')))
+                             for key, p in zip(('left', 'right', 'last'), 'lrb'))],
+                state(f(c, o), o))
+        if name == 'contact':
+            cancel = quantify(xs('ij'), arity(state(f(c, i), f(c, j)), state(i, j)))
+            return telescope([
+                *conserve, ('cancel', cancel), ('mixed', weight(r, l)), ('R', universe),
+                ('low', arity(weight(o, l), 'R')), ('high', arity(weight(b, l), 'R')),
+                ('apart', arity(state(l, r), 'R')), ('idle', arity(*mode(c, False), 'R')),
+                ('swap', arity(*mode(c, True), 'R'))], 'R')
+        raise ValueError(name)
+
     def endogenous_memory(name):
         s, t = 'st'
         f, x, y, z, pack = map(op, ('F', 'x', 'y', 'z', 'pack'))
@@ -933,7 +1025,9 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {**{'endogenous_memory_' + name: (lambda key=name: endogenous_memory(key))
+    return {**{'pulse_origin_' + name: (lambda key=name: pulse_origin(key))
+               for name in ('cover', 'disjoint', 'extreme', 'contact', 'active', 'switch', 'commute')},
+            **{'endogenous_memory_' + name: (lambda key=name: endogenous_memory(key))
                for name in ('exchange', 'window', 'fibre', 'write', 'return', 'steady', 'mixed', 'lock', 'merge')},
             **{'feedback_order_' + name: (lambda key=name: feedback_order(key))
                for name in ('project', 'fibre', 'choice', 'conflict', 'merge')},
@@ -1013,6 +1107,31 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('PulseOrigin.vr', 'pi-id', 'pulse_origin_cover', None,
+         'twice:fn<i:meta X>()->Path<X>(a(a(i)),i)', 'twice:fn<i:meta X>()->Path<X>(a(a(i)),a(i))'),
+        ('PulseOrigin.vr', 'pi-id', 'pulse_origin_disjoint', None,
+         'Path<X>(g(b,g(b,i)),i)', 'Path<X>(g(b,g(b,i)),g(b,i))'),
+        ('PulseOrigin.vr', 'pi-id', 'pulse_origin_extreme', None,
+         'last:fn<T:meta Type>(Path<W>(w(b),w(o)))->T',
+         'last:fn<T:meta Type>(Path<W>(w(b),w(l)))->T'),
+        ('PulseOrigin.vr', 'pi-id', 'pulse_origin_contact', None,
+         'Path<X>(f(c,i),f(c,j)))->Path<X>(i,j)', 'Path<X>(f(c,i),f(c,j)))->Path<X>(i,i)'),
+        ('PulseOrigin.vr', 'pi-id', 'pulse_origin_active', None,
+         'full:Path<X>(f(c,b),b)', 'full:Path<X>(f(c,o),o)'),
+        ('PulseOrigin.vr', 'pi-id', 'pulse_origin_switch', None,
+         'f(c,r),f(a(c),r)))->R', 'f(c,r),f(a(c),l)))->R'),
+        ('PulseOrigin.vr', 'pi-id', 'pulse_origin_commute', None,
+         'square:Path<S>(F(g(s)),g(F(s)))', 'square:Path<S>(F(g(s)),F(g(s)))'),
+        ('PulseOriginControls.vr', 'finite', 'pulse_origin_pair', 256,
+         'twice&&commute&&independent', 'twice&&commute'),
+        ('PulseOriginControls.vr', 'finite', 'pulse_origin_context', 256,
+         'conserve&&distinct(a,b,c,d)', 'conserve'),
+        ('PulseOriginControls.vr', 'finite', 'pulse_origin_ends', 256,
+         'ends(a,b)&&ends(c,d)', 'ends(a,b)&&ends(c,b)'),
+        ('PulseOriginControls.vr', 'finite', 'pulse_origin_mixed', 256,
+         'idle(a,b)&&swap(c,d)', 'swap(a,b)&&swap(c,d)'),
+        ('PulseOriginControls.vr', 'finite', 'pulse_origin_permutation', 9,
+         'differs(i,j)&&u&&v', 'u&&v'),
         ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_exchange', None,
          'R(pack(i,j,k)),pack(i,k,j)', 'R(pack(i,j,k)),pack(i,j,k)'),
         ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_window', None,
