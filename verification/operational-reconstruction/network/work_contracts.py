@@ -653,6 +653,74 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
         raise ValueError(name)
 
+    def contact_scale(name):
+        x, s, t = 'xst'
+        a, b, c, d, f, g, r, u, v, w = map(op, 'abcdfgruvw')
+        endo = arity('X', 'X')
+
+        def base(ops):
+            return [('X', universe)] + [(p, endo) for p in ops]
+
+        def eq(l, right, carrier='X'):
+            return 'id', carrier, l, right
+
+        def cancel(z):
+            return quantify(xs('ij'), arity(eq(z(i), z(j)), eq(i, j)))
+
+        def onto(z):
+            witness = quantify(xs(j), arity(eq(z(j), i), 'P'))
+            return quantify([*xs(i), ('P', universe)], arity(witness, 'P'))
+
+        def commute(p, q):
+            return quantify(xs(i), eq(p(q(i)), q(p(i))))
+
+        if name in ('renew', 'reverse'):
+            moves = [('first', quantify(xs(i), eq(u(a(i)), a(b(i))))),
+                     ('second', quantify(xs(i), eq(w(a(i)), a(u(i)))))]
+            if name == 'renew':
+                slide = quantify(xs(i), eq(a(a(b(i))), b(a(a(i)))))
+                return telescope([*base('abuw'), ('onto', onto(a)), *moves, ('slide', slide),
+                                  *xs(x)], eq(w(x), b(x)))
+            return telescope([*base('abuw'), *moves, ('same', quantify(xs(i), eq(w(i), b(i)))),
+                              *xs(x)], eq(b(a(a(x))), a(a(b(x)))))
+        if name == 'seed':
+            double = lambda z: a(a(z))
+            pair = lambda z: b(a(z))
+            return telescope([*base('ab'), ('onto', onto(a)), ('swap', commute(double, pair)),
+                              *xs(x)], eq(double(b(x)), b(double(x))))
+        if name == 'extend':
+            return telescope([
+                *base('cuvw'), ('onto', onto(u)),
+                ('push', quantify(xs(i), eq(w(u(i)), u(v(i))))),
+                ('first', commute(c, u)), ('second', commute(c, v)), *xs(x)],
+                eq(c(w(x)), w(c(x))))
+        if name == 'normalize':
+            return telescope([
+                *base('dfg'), ('cancel', cancel(d)),
+                ('split', quantify(xs(i), eq(d(g(i)), f(i)))), ('carry', commute(d, f)),
+                ('square', quantify(xs(i), eq(f(f(i)), d(d(i))))), *xs(x)], eq(g(g(x)), x))
+        if name == 'phase':
+            act, read, prev, m = map(op, ('act', 'read', 'prev', 'M'))
+            step = quantify(xs('ijst'), arity(m(act(s, i), act(t, j)), m(i, j)))
+            path = quantify([('M', rel)], arity(quantify(xs(i), m(i, i)), step, m(x, 'y')))
+            return telescope([
+                ('X', universe), ('Y', universe), ('act', arity('X', 'X', 'X')),
+                ('read', arity('X', 'Y')), ('prev', arity('Y', 'Y')),
+                ('past', quantify(xs('ij'), eq(prev(read(act(i, j))), read(j), 'Y'))),
+                *xs('xy'), ('meet', path)], eq(read(x), read('y'), 'Y'))
+        if name == 'decoder':
+            out = op('h')
+            return telescope([
+                *base('fgh'), ('left', quantify(xs(i), eq(out(i), f(g(i))))),
+                ('right', quantify(xs(i), eq(out(i), g(f(i))))), *xs(x)], eq(f(g(x)), g(f(x))))
+        if name == 'difference':
+            return telescope([
+                *base('rfg'), ('cancel', cancel(r)), ('first', commute(r, f)),
+                ('second', commute(r, g)),
+                ('swap', quantify(xs(i), eq(r(f(r(g(i)))), r(g(r(f(i))))))), *xs(x)],
+                eq(f(g(x)), g(f(x))))
+        raise ValueError(name)
+
     def orbit_support(name):
         def eq(l, r, carrier='X'):
             return 'id', carrier, l, r
@@ -1369,6 +1437,9 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'contact_scale_' + name: (lambda key=name: contact_scale(key))
+               for name in ('seed', 'extend', 'normalize', 'phase', 'decoder', 'difference',
+                            'renew', 'reverse')},
             **{'orbit_support_' + name: (lambda key=name: orbit_support(key))
                for name in ('cover', 'return', 'joint', 'diagonal', 'period',
                             'square', 'exchange', 'spread', 'generate', 'central', 'separate')},
@@ -1495,6 +1566,22 @@ def install(app, arity, quantify, telescope, universe):
          'common||single||pair||separate', 'common||single||separate'),
         ('ContactTransportControls.vr', 'finite', 'contact_transport_counter', 9,
          'Point.A=>Row.Id,Point.B=>Row.FlipB', 'Point.A=>Row.FlipA,Point.B=>Row.FlipB'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_renew', None,
+         'a(a(b(i))),b(a(a(i)))', 'a(a(b(i))),a(a(b(i)))'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_reverse', None,
+         'w(i),b(i)', 'w(i),w(i)'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_seed', None,
+         'b(a(a(a(i)))))', 'b(a(a(i))))'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_extend', None,
+         'c(v(i)),v(c(i))', 'c(v(i)),c(v(i))'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_normalize', None,
+         'f(f(i)),d(d(i))', 'f(f(i)),d(i)'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_phase', None,
+         'M(act(s,i),act(t,j))', 'M(act(s,i),act(t,i))'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_decoder', None,
+         'h(i),g(f(i))', 'h(i),f(g(i))'),
+        ('ContactScale.vr', 'pi-id', 'contact_scale_difference', None,
+         'r(f(r(g(i)))),r(g(r(f(i))))', 'r(f(r(g(i)))),r(f(r(g(i))))'),
         ('OrbitSupport.vr', 'pi-id', 'orbit_support_cover', None,
          'Path<X>(E(j),i))->P', 'Path<X>(E(j),E(j)))->P'),
         ('OrbitSupport.vr', 'pi-id', 'orbit_support_return', None,

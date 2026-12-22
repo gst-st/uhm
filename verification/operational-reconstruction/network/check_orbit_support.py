@@ -110,7 +110,7 @@ def generates(table, a, b):
     return twice(p) and twice(q) and len(reached(a, (p, q))) == len(table)
 
 
-def edge_graph(table, a, b):
+def orbit_degrees(table, a, b):
     """Grow the unordered edge orbit by simultaneous forward moves."""
     edges = {tuple(sorted((a, b)))}
     while True:
@@ -133,7 +133,12 @@ def edge_graph(table, a, b):
             component.update(new)
             remaining.difference_update(new)
         sizes.append(len(component))
-    return max(map(len, neighbors)), tuple(sorted(sizes))
+    return tuple(map(len, neighbors)), tuple(sorted(sizes))
+
+
+def edge_graph(table, a, b):
+    degrees, sizes = orbit_degrees(table, a, b)
+    return max(degrees), sizes
 
 
 def code(table):

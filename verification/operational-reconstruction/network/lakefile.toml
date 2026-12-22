@@ -28,7 +28,8 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "EncounterMemory", "EncounterOrbit", "JunctionAccess", "EncounterRecurrence", "EncounterSocket",
   "JunctionSwitch", "EncounterLatch", "EncounterScan", "EncounterGeneration",
   "OrbitSupport", "OrbitImage", "OrbitReturn", "OrbitRigidity",
-  "OrbitReach", "OrbitConverse", "OrbitCriterion", "OrbitSeparation"]
+  "OrbitReach", "OrbitConverse", "OrbitCriterion", "OrbitSeparation",
+  "ContactScale", "ContactPhase", "ContactDegree", "ContactBlocks"]
 
 [[lean_exe]]
 name = "triple_family_replay"

@@ -71,9 +71,8 @@ private theorem translates (i : Int) (x y : X) :
       rw [e.moves,e.moves]
       exact congrArg (L a ∘ L b) ih
 
-theorem reflectPoint (faithful : Function.Injective L) (i j : Int) :
+theorem reflectPoint (aa : e.frame.A a = a) (i j : Int) :
     L (point e i) (point e j) = point e (2*i-j) := by
-  have aa : e.frame.A a = a := e.honest faithful a
   unfold point
   have eq := e.frame.add i (j-i) a
   rw [show i+(j-i)=j by omega] at eq
@@ -81,9 +80,8 @@ theorem reflectPoint (faithful : Function.Injective L) (i j : Int) :
   change e.frame.shift i (e.frame.A (e.frame.shift (j-i) a)) = _
   rw [e.frame.reflect,aa,← e.frame.add,show i+ -(j-i) = 2*i-j by omega]
 
-theorem covers (faithful : Function.Injective L) (span : e.frame.Spans a) :
+theorem covers (aa : e.frame.A a = a) (span : e.frame.Spans a) :
     Function.Surjective (point e) := by
-  have aa : e.frame.A a = a := e.honest faithful a
   have ba : e.frame.B a = e.frame.shift 1 a := by
     change e.frame.B a = e.frame.B (e.frame.A a)
     rw [aa]
@@ -162,17 +160,34 @@ theorem lengthLaw [DecidableEq X] (span : e.frame.Spans a) :
     rw [Int.mul_comm]
     exact e.frame.scale period _
 
-theorem rowPoint (faithful : Function.Injective L) (span : e.frame.Spans a) (i : Int) :
+theorem rowPoint (aa : e.frame.A a = a) (span : e.frame.Spans a) (i : Int) :
     L (point e i) = e.frame.row (2*i) := by
-  have aa : e.frame.A a = a := e.honest faithful a
   funext x
-  obtain ⟨j,rfl⟩ := covers e faithful span x
-  rw [reflectPoint e faithful,point,point,Mirror.row,e.frame.reflect,aa,← e.frame.add,Int.sub_eq_add_neg]
+  obtain ⟨j,rfl⟩ := covers e aa span x
+  rw [reflectPoint e aa,point,point,Mirror.row,e.frame.reflect,aa,← e.frame.add,Int.sub_eq_add_neg]
+
+/-- One fixed seed suffices. Equal rows would give a doubled
+period, and the odd return lets us cancel the factor two. -/
+theorem distinctOfCenter (aa : e.frame.A a = a) (span : e.frame.Spans a) :
+    Function.Injective L := by
+  intro x y eq
+  obtain ⟨i,rfl⟩ := covers e aa span x
+  obtain ⟨j,rfl⟩ := covers e aa span y
+  rw [rowPoint e aa span,rowPoint e aa span] at eq
+  have twice := (e.frame.coincidence _ _).mp eq
+  rw [← Int.mul_sub] at twice
+  obtain ⟨n,p⟩ := EncounterGeneration.oddFromPath L e (span b)
+  have odd : e.frame.Period (↑(2*n+1 : Nat)) := p
+  have d := e.frame.sub (e.frame.scale odd (i-j)) (e.frame.scale twice n)
+  rw [Int.natCast_add,Int.natCast_mul,show (↑(2:Nat):Int) = 2 by rfl,show (↑(1:Nat):Int) = 1 by rfl,
+    Int.mul_add,Int.mul_one,Int.mul_comm (i-j) (2*n),← Int.mul_assoc (n:Int),
+    Int.mul_comm (n:Int) 2,show ∀ x y : Int, x+y-x=y by omega] at d
+  exact (samePoint e span i j).mpr d
 
 private theorem turns (faithful : Function.Injective L) (span : e.frame.Spans a) (z t : X) :
     L z (e.frame.step t) = e.frame.back (L z t) := by
-  obtain ⟨i,rfl⟩ := covers e faithful span z
-  rw [rowPoint e faithful span]
+  obtain ⟨i,rfl⟩ := covers e (e.honest faithful a) span z
+  rw [rowPoint e (e.honest faithful a) span]
   change e.frame.row (2*i) (e.frame.shift 1 t) = _
   rw [Mirror.row,e.frame.reflect,← e.frame.add,Int.sub_eq_add_neg.symm,e.frame.down]
   rfl
@@ -226,12 +241,12 @@ theorem normal [DecidableEq X] (faithful : Function.Injective L) (span : e.frame
       (∀ i j : Int, L (point e i) (point e j) = point e (2*i-j)) ∧
       point e 0 = a ∧ point e ↑((m+1)/2) = b := by
   obtain ⟨m,pos,odd,criterion⟩ := lengthLaw e span
-  refine ⟨m,pos,odd,covers e faithful span,?_,reflectPoint e faithful,rfl,?_⟩
+  refine ⟨m,pos,odd,covers e (e.honest faithful a) span,?_,reflectPoint e (e.honest faithful a),rfl,?_⟩
   · intro i j
     rw [samePoint e span,criterion,Int.emod_eq_emod_iff_emod_sub_eq_zero,
       Int.dvd_iff_emod_eq_zero]
   · apply faithful
-    rw [rowPoint e faithful span]
+    rw [rowPoint e (e.honest faithful a) span]
     change e.frame.row _ = e.frame.B
     rw [← e.frame.seedB,e.frame.coincidence,criterion]
     exact ⟨1,by omega⟩
@@ -251,7 +266,7 @@ theorem periodSize (faithful : Function.Injective L) (span : e.frame.Spans a)
       Nat.mod_eq_of_lt y.isLt,Int.natCast_inj] at r
     exact Fin.ext r
   · intro x
-    obtain ⟨i,rfl⟩ := covers e faithful span x
+    obtain ⟨i,rfl⟩ := covers e (e.honest faithful a) span x
     have above := Int.emod_nonneg i (Int.ne_of_gt (Int.natCast_pos.mpr pos))
     have below := Int.emod_lt_of_pos i (Int.natCast_pos.mpr pos)
     refine ⟨⟨(i % m).toNat,by omega⟩,(residue _ i).mpr ?_⟩

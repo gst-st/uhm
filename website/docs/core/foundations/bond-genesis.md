@@ -87,6 +87,32 @@ For transitive permutations on at least three states **two is the lowest possibl
 
 [Deriving distinct rows](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitSeparation.lean) · [Rigidity](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitRigidity.lean) · [Reachability](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitReach.lean) · [Criterion and minimum degree](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitCriterion.lean).
 
+## Why exactly two neighbours? {#degree-origin}
+
+Can a source predict the shape of its contacts before anyone draws the graph? It can test which responses it can produce, whether two histories can meet and how much of their order a descendant must remember.
+
+[P] Take a finite table in which every state can reach every other, order sometimes matters and the [joint record reproduces](/docs/reference/premises#joint-record). Thus the rows are permutations and transport holds. Fix distinct participants $a,b$. A neighbour still means an endpoint of a transported copy of this particular edge.
+
+[T] **The graph covers the states in one connected component with exactly two neighbours at every state if and only if all three tests pass.** The tests use only responses. Connectivity matters here. Several disjoint cycles also give every point two neighbours.
+
+1. **Production.** Starting with $a,b$, combine any two available results by the original action. Every response row of the source must occur among these expressions. Several carriers may still have the same response.
+2. **Timing.** From any two starting states it must be possible to reach a common state in the same number of steps. The two trials may use different actors. The length can depend on the starting pair. This excludes exactly a [common clock](./from-action-to-physics#common-phase) that no choice of actor can change.
+3. **Memory.** Compare the completed contacts $(a,a)$ and $(a,b)$ in both orders on every probe. Preserve the order inside each contact. The offspring must reproduce the result after losing the bit specifying which contact ran first. This one [order test](./law-selection#block-order) decides the same question for arbitrary completed contacts.
+
+**How can we see this in the action itself?** Apply actor $a$ twice to $b$. After each step measure how the resulting participant itself acts on every probe. Under full production the first step must change the response. If it stayed the same, transport would give $AB=BA$ for $A=L_a$, $B=L_b$. Conjugating either of two commuting actions by the other leaves it unchanged. The entire repertoire would then contain only these actions and order would never matter.
+
+The earliest possible response return is therefore at the second step. It is exactly equivalent to the third test. Indeed $L_{A^2 b}=A^2 B A^{-2}$. Return means $A^2 B=B A^2$, which is equivalent to commutation of the blocks $A^2$ and $BA$. The carrier may still differ from the original. Comparing its responses suffices.
+
+**Why does a memory test restrict geometry?** The double action commutes with both seeds, hence with every response they produce by conjugation. Transport and reachability then give $L_x^2=A^2$ everywhere. The common square can still move the carrier.
+
+Let $D(x)=L_x x$ be the change on self-contact. Transport gives $L_{D(x)}=L_x$ and makes $D$ commute with all actions. It is invertible. Equal images give equal rows, which cancel. A preimage of $x$ under its own row is also a preimage under $D$. Moreover $D^2=A^2$. In coordinates moving with this drift, $M_x=D^{-1}L_x$ fixes its centre and squares to the identity.
+
+The production test now lets the two corrected seed actions simulate every corrected action. Equal-length histories have the same drift, which cancels at their meeting. Running one corrected history backwards therefore connects the two starts. The two corrected actions reach every state. Their odd return forces different states to have different corrected rows, since a doubled period on an odd cycle is already a period. But $D$ preserves the row. It must fix each state. The original actions consequently coincide with the corrected ones. The [pair theorem](#pair-graph) gives a single odd cycle. In its coordinates the seed edge has step $d$ with $2d=1$ modulo the period. Actions preserve this step or reverse its sign. Hence the only neighbours of $i$ are $i+d$ and $i-d$, and both occur.
+
+Conversely, the graph forces two spanning reflections with distinct rows. Following their paths gives the expressions. One history can stay at its destination by self-contact while the other approaches. The repeated seed is the identity as a pair, so the order bit can be lost.
+
+[Equivalence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactDegree.lean) · [Autogeny certificates](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactScale.lean) · [Independent controls](/docs/reference/falsifiability#degree-test).
+
 ## A test on the whole network {#sweep}
 
 [T] Each site is empty or occupied. A pass $F$ exchanges the contents at the endpoints of each contact in a given list, in order. The reverse list realizes $F^{-1}$. Start with the names of the sites and perform one pass. The resulting list tells us where each final value came from. Follow these names around their cycles.

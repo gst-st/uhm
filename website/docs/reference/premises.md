@@ -72,6 +72,16 @@ These examples rule out both unconditional implications. Injective naming alone 
 
 [Exact bridge](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrbit.lean) · [Countermodels](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrbitExamples.lean).
 
+### What is the cost of losing the order? {#order-record}
+
+[P] Consider a second Autogeny experiment. The parent holds two programs in fixed, named slots and a bit saying which ran first. Each program describes its action on every probe. The child receives just the two slots. Giving a positive resource allows one write in a fixed order. Neither the parent, the timing nor the resource amount can transmit the missing bit. The meaning to be preserved is the complete composed response. This measures how many extra messages are needed once both programs are known. It assigns no physical energy to writing a bit.
+
+[T] An exact decoder exists if and only if the programs commute for every allowed pair. Both histories have the same description. If one probe distinguishes the histories, any exact code for that pair requires at least two distinguishable messages, and one bit suffices. If all probes agree, the fixed order works and gives an Autogeny reproduction certificate.
+
+There are two ways to apply the [degree theorem](/docs/core/foundations/bond-genesis#degree-origin) to finite sources. Start with the joint record above, reachability and sensitivity to order. Alternatively, require reversible individual actions and reproduction of the [full contact response](/docs/core/foundations/law-selection#contact-law). In the latter setting the three tests already imply reachability and sensitivity to order. Both routes require distinct starting participants. Neither prescribes a graph.
+
+All thirteen Actica clauses and reproduction of both the joint record and full contact response allow [two or three neighbours](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchExamples.lean) and [four neighbours](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactClock.lean). The ability to discard order, the available repertoire and the absence of a separate phase must be established for the particular source. [Definitions and proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactScale.lean).
+
 ## What a returning signal presupposes {#memory-premises}
 
 [P] For [predictive memory](/docs/core/foundations/law-selection#endogenous-feedback), supply a closed deterministic table, all possible starts and a probe. For [localization](/docs/core/foundations/from-action-to-physics#return-clock), also supply complete coordinates and independent interventions. A missing environment can imitate a hidden internal carrier.

@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "1ccd8ab49a79ac06213c49ce2c650aadce37898960ce8ad5a9fd85c2d822d804",
+  "work_contracts_sha256": "4befbaff0494264db9cfe2bee0a2c872ee7f59d29c66cbcb4852905e9fdb3111",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4871,6 +4871,78 @@
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "824fba8c7157558da12e8a00b486b9f6b3be1fd0119d6ad914379281cf12eeee",
       "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "contact_scale_renew",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "650bdf1bc6157d28690be6a2a6490b24c97f06f55b27d77281f5394c6e3fe20f",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "contact_scale_reverse",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "3ef72a96966683a0973e0dcc7d1e1396b05e48108dbbacaca733e2f4b6e8cbd3",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "contact_scale_seed",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "7dccff421113ee385e0e20822ad16bb4da55d467551d44705db16e88561a8ad8",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "contact_scale_extend",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "cd227776e3a62213e542bb856551afc9d19b079ae57b719833c56d9090727cff",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "contact_scale_normalize",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "2e46d0066744ecb7fd0511aef63e14e91bc2418f1047074a46b9b563e4ce9247",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "contact_scale_phase",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "ea63025b8fb92134456ba88a4fbfe9c8e8a269c78f4815cf4bf8b39295d76ca3",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "contact_scale_decoder",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "7bd587e138bbc3d1094519778053bd77b801e6d118cf5a7158cd8617c9fad669",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "contact_scale_difference",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "9f1e5e816e096ba66015a4bde4d2ceb0a217b1d19c5e61f5c6832ddf76c1b609",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "8eec8f99d36e66f317648d3b8f2d4390f984939bb3cab39efe034ce822311c08",
+      "mutation_rejected": "ill_typed_source"
     },
     {
       "name": "orbit_support_cover",

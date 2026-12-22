@@ -1,0 +1,106 @@
+// The interchange of the two seed contacts gives commutation of
+// a double stimulus with the second actor on arbitrary inputs.
+public theorem contact_scale_seed(
+    X:Type,a:fn(X)->X,b:fn(X)->X,
+    onto:fn<i:meta X,P:meta Type>(fn<j:meta X>(Path<X>(a(j),i))->P)->P,
+    swap:fn<i:meta X>()->Path<X>(a(a(b(a(i)))),b(a(a(a(i))))),x:X):a(a(b(x)))==b(a(a(x)))
+proof {
+    have step: forall j:X. forall e:Path<X>(a(j),x). a(a(b(x)))==b(a(a(x)))
+        by intro(j), intro(e), rewrite < e, exact(swap(j));
+    exact(onto(x,a(a(b(x)))==b(a(a(x))),step));
+}
+
+// If c commutes with u and v, it commutes with the transported row w.
+public theorem contact_scale_extend(
+    X:Type,c:fn(X)->X,u:fn(X)->X,v:fn(X)->X,w:fn(X)->X,
+    onto:fn<i:meta X,P:meta Type>(fn<j:meta X>(Path<X>(u(j),i))->P)->P,
+    push:fn<i:meta X>()->Path<X>(w(u(i)),u(v(i))),
+    first:fn<i:meta X>()->Path<X>(c(u(i)),u(c(i))),
+    second:fn<i:meta X>()->Path<X>(c(v(i)),v(c(i))),x:X):c(w(x))==w(c(x))
+proof {
+    have step: forall j:X. forall e:Path<X>(u(j),x). c(w(x))==w(c(x))
+        by intro(j), intro(e), rewrite < e, rewrite(push(j)), rewrite(first(v(j))),
+            rewrite(second(j)), rewrite(first(j)), rewrite(push(c(j))), reflexivity;
+    exact(onto(x,c(w(x))==w(c(x)),step));
+}
+
+// A common square of the raw actions is the square of the drift.
+// Removing that drift by a lookup produces an involution.
+public theorem contact_scale_normalize(
+    X:Type,d:fn(X)->X,f:fn(X)->X,g:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(d(i),d(j)))->Path<X>(i,j),
+    split:fn<i:meta X>()->Path<X>(d(g(i)),f(i)),
+    carry:fn<i:meta X>()->Path<X>(d(f(i)),f(d(i))),
+    square:fn<i:meta X>()->Path<X>(f(f(i)),d(d(i))),x:X):g(g(x))==x
+proof {
+    have two: d(d(g(g(x))))==d(d(x))
+        by rewrite(split(g(x))), rewrite(carry(g(x))), rewrite(split(x)), exact(square(x));
+    exact(cancel(g(g(x)),x,cancel(d(g(g(x))),d(x),two)));
+}
+
+// A coincidence after independent runs with the same number of
+// actions forces every actor-independent past reading to agree.
+public theorem contact_scale_phase(
+    X:Type,Y:Type,act:fn(X,X)->X,read:fn(X)->Y,prev:fn(Y)->Y,
+    past:fn<i:meta X,j:meta X>()->Path<Y>(prev(read(act(i,j))),read(j)),x:X,y:X,
+    meet:fn<M:meta fn(X,X)->Type>(fn<i:meta X>()->M(i,i),
+        fn<i:meta X,j:meta X,s:meta X,t:meta X>(M(act(s,i),act(t,j)))->M(i,j))->M(x,y)):read(x)==read(y)
+proof {
+    have start: forall i:X. read(i)==read(i) by intro(i), reflexivity;
+    have back: forall i:X. forall j:X. forall s:X. forall t:X.
+            forall e:Path<Y>(read(act(s,i)),read(act(t,j))). read(i)==read(j)
+        by intro(i), intro(j), intro(s), intro(t), intro(e),
+            rewrite < past(s,i), rewrite < past(t,j), rewrite(e), reflexivity;
+    exact(meet(|i:X| |j:X| read(i)==read(j),start,back));
+}
+
+// A decoder using the same order-free record must give both responses.
+public theorem contact_scale_decoder(
+    X:Type,f:fn(X)->X,g:fn(X)->X,h:fn(X)->X,
+    left:fn<i:meta X>()->Path<X>(h(i),f(g(i))),
+    right:fn<i:meta X>()->Path<X>(h(i),g(f(i))),x:X):f(g(x))==g(f(x))
+proof {
+    rewrite < left(x); exact(right(x));
+}
+
+// Subtract a cancellable reference block from both schedules.
+public theorem contact_scale_difference(
+    X:Type,r:fn(X)->X,f:fn(X)->X,g:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(r(i),r(j)))->Path<X>(i,j),
+    first:fn<i:meta X>()->Path<X>(r(f(i)),f(r(i))),
+    second:fn<i:meta X>()->Path<X>(r(g(i)),g(r(i))),
+    swap:fn<i:meta X>()->Path<X>(r(f(r(g(i)))),r(g(r(f(i))))),x:X):f(g(x))==g(f(x))
+proof {
+    have inner: f(r(g(x)))==g(r(f(x))) by exact(cancel(f(r(g(x))),g(r(f(x))),swap(x)));
+    have same: r(f(g(x)))==r(g(f(x))) by rewrite(first(g(x))), rewrite(second(f(x))), exact(inner);
+    exact(cancel(f(g(x)),g(f(x)),same));
+}
+
+// One actor A applied to the carrier of B twice produces the row W.
+// U is the intermediate response. Both transport laws are on all probes.
+public theorem contact_scale_renew(
+    X:Type,a:fn(X)->X,b:fn(X)->X,u:fn(X)->X,w:fn(X)->X,
+    onto:fn<i:meta X,P:meta Type>(fn<j:meta X>(Path<X>(a(j),i))->P)->P,
+    first:fn<i:meta X>()->Path<X>(u(a(i)),a(b(i))),
+    second:fn<i:meta X>()->Path<X>(w(a(i)),a(u(i))),
+    slide:fn<i:meta X>()->Path<X>(a(a(b(i))),b(a(a(i)))),x:X):w(x)==b(x)
+proof {
+    have twice: forall i:X. w(a(a(i)))==b(a(a(i)))
+        by intro(i), rewrite(second(a(i))), rewrite(first(i)), exact(slide(i));
+    have inner: forall j:X. forall i:X. forall e:Path<X>(a(i),j). w(a(j))==b(a(j))
+        by intro(j), intro(i), intro(e), rewrite < e, exact(twice(i));
+    have once: forall j:X. w(a(j))==b(a(j))
+        by intro(j), exact(onto(j,w(a(j))==b(a(j)),inner(j)));
+    have outer: forall j:X. forall e:Path<X>(a(j),x). w(x)==b(x)
+        by intro(j), intro(e), rewrite < e, exact(once(j));
+    exact(onto(x,w(x)==b(x),outer));
+}
+
+public theorem contact_scale_reverse(
+    X:Type,a:fn(X)->X,b:fn(X)->X,u:fn(X)->X,w:fn(X)->X,
+    first:fn<i:meta X>()->Path<X>(u(a(i)),a(b(i))),
+    second:fn<i:meta X>()->Path<X>(w(a(i)),a(u(i))),
+    same:fn<i:meta X>()->Path<X>(w(i),b(i)),x:X):b(a(a(x)))==a(a(b(x)))
+proof {
+    rewrite < same(a(a(x))); rewrite(second(a(x))); rewrite(first(x)); reflexivity;
+}

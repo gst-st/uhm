@@ -116,7 +116,7 @@ theorem result (ne : a ≠ b) (obs : Observable L a b) :
   obtain ⟨inj,onto⟩ := periodSize e faith span pos per
   refine ⟨faith,returns xs full e.toLaw,
     ⟨certify L e.consistency⟩,e,span,EncounterScan.spin e.frame xs full,?_,
-    m,pos,odd,?_,reflectPoint e faith,inj,onto⟩
+    m,pos,odd,?_,reflectPoint e (e.honest faith a),inj,onto⟩
   · intro z s
     have rev : Rows L := fun t => ⟨e.cancel t,e.onto t⟩
     exact (EncounterScan.component e.frame xs full (rowPair rev (z,s)) a).mpr

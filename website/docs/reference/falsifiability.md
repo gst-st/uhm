@@ -366,6 +366,26 @@ A separate check over 7,841 scans with arbitrary second routes found 1,524 false
 
 A separate count allowing repeated rows gives 38,375 labelled transport laws on two through six states. Of these, 141 have both transitivity and an order effect. In 60 of those 141 some rows coincide. All 60 are relabellings of $L_a x=2a-x+3$ modulo six. Every one of their 900 pairs has a disconnected graph. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitSupport.vr) checks eleven general steps. Lean proves the complete criteria. These counts describe finite controls only.
 
+### Can we predict the graph before tracing its edges? {#degree-test}
+
+[P] Fix the complete finite domain, the starting pair, the duration of a step and the reset protocol before taking data. Test the [premises](./premises#order-record). Close the two starting states under the measured action and compare the resulting **rows** with the full repertoire. In the product of two copies start at the diagonal and include every pair that can enter the current set in one step using independently chosen actors. Repeat until stable. For the third test measure the response of $b$ after one and two applications of $a$. Under full production the first response must change. As an independent control exchange the two blocks $(a,a)$ and $(a,b)$ on every probe. Agreement on all probes must coincide with return of the response at the second step.
+
+Freeze the [prediction](/docs/core/foundations/bond-genesis#degree-origin). On fresh trials apply the **same** successive actors to both endpoints of the initial contact. Record both orientations of each resulting edge. Compare connectivity and each individual degree with the prediction. Using the same measured table twice tests mathematical consistency only. Missing states, unknown reset errors or a finite timeout leave a universal test inconclusive.
+
+[T] Three controls isolate the three conditions. In each row the other two pass.
+
+| Failed test | Source and initial contact | Result |
+| --- | --- | --- |
+| Production | $L_u v=2u-v$ modulo nine, $(0,3)$ | Three triangles. Each vertex still has two neighbours. |
+| Meeting | [Common phase](/docs/core/foundations/from-action-to-physics#common-phase), $((0,0),(1,1))$ | Connected, four neighbours. |
+| Order | Rotation on two bits from the [joint record](./premises#joint-record), $((0,0),(0,1))$ | Connected, three neighbours. |
+
+Of 38,375 labelled transport tables on two through six states, 141 are transitive and sensitive to order. Of 3,990 ordered starting pairs in those tables, 1,566 pass production and interchange. The meeting test excludes 1,440 of them. The remaining 126 agree exactly with the connected graphs of degree two.
+
+The [least admissible length](/docs/core/foundations/law-selection#block-order) is two in 67 tables, three in two tables and four in twelve tables. In the other 60 no positive length works. The [enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_contact_scale.py) advances the entire set of attainable effects until a set repeats. This covers all later lengths. The counts describe labelled mathematical models. They give no frequency in nature.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactDegree.lean) proves the equivalence. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactScale.vr) checks eight steps covering both directions of the return test, cancellation, transport, drift, phase, decoding and block subtraction.
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.

@@ -87,6 +87,28 @@ For example, if the walk gives five states in the order $a,u,v,b,w$, the action 
 
 [Coordinate theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitConverse.lean) · [From reproduction to the alternating scan](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrbit.lean).
 
+### Can the same responses hide an extra clock? {#common-phase}
+
+A pulse advances a pointer by one division regardless of who acted. Two runs starting at different pointer positions stay apart at equal ages, even if either can visit every state given enough time. This distinction matters for the [two-neighbour criterion](./bond-genesis#degree-origin).
+
+[T] On a finite set with reversible actions, two independently driven runs can meet at equal age from **every** starting pair exactly when every reading $c$ with a common predecessor rule $p$ is constant. The rule is
+
+$$
+p(c(L_s x))=c(x)\qquad\forall s,x.
+$$
+
+To see necessity, apply $p$ backwards from the meeting. To detect any obstruction, take $c(x)$ to be the set of starts that can meet $x$ at equal age. Membership survives one step on both sides with any two actors. Indeed, repeating those actors returns the pair simultaneously by finiteness and reversibility, after which the original meeting is available. Conversely, prepend the two steps to any meeting of the successors. Thus $p(S)=L_r^{-1}(S)$ works with any fixed reference actor $r$. If two starts cannot meet, this reading separates them because each can meet itself.
+
+Consider nine states with both coordinates taken modulo three. The action is
+
+$$
+L_{(u,r)}(v,t)=(2u-v,t+1).
+$$
+
+The action depends only on $u$. The second coordinate always advances. Starting from the contact $((0,0),(1,1))$, the neighbours of a state are precisely the four points differing in both coordinates. Forgetting the second coordinate gives a triangle. In both descriptions any two completed contacts commute. The [order experiment](./law-selection#block-order) alone cannot distinguish these geometries.
+
+[Phase theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactPhase.lean) · [Nine-state model](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactClock.lean).
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.

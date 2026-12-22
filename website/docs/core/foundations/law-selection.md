@@ -251,6 +251,24 @@ Conversely a returning pair has a predecessor, so every list is full. If all row
 
 [Proof of the missing entry argument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitImage.lean) · [Exact alternative](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrbitReturn.lean) · [Reproduction of the record](/docs/reference/premises#joint-record) · [Finding the two actors](./bond-genesis#pair-graph).
 
+## When can a source forget the order of two histories? {#block-order}
+
+Keep the actions inside each history in their original order. Include a length $n$ in the set $\mathcal{D}$ of admissible lengths if exchanging **any two** histories of exactly that length leaves every final probe unchanged. This is precisely the condition for reproducing their effect from a [record missing one bit](/docs/reference/premises#order-record).
+
+[T] For reversible actions, if a least positive admissible length $h$ exists, then
+
+$$
+n\in\mathcal{D}\quad\Longleftrightarrow\quad h\mid n.
+$$
+
+Split a multiple into blocks of length $h$ and move them past each other. For the converse, take admissible lengths $n>0$ and $m+n$. Repeat one reference action $A$ to form $R=A^n$. Compare $R$ with $L_s A^{n-1}$. The two commute, so cancellation of the common prefix shows that $R$ commutes with every single action. Append $R$ to each of two arbitrary histories of length $m$. Their extended effects commute. Move the copies of $R$ together and cancel $R^2$. The length $m$ is admissible. Subtracting the largest multiple of $h$ now leaves an admissible remainder, necessarily zero. This argument needs neither a geometry nor a finite state space.
+
+[T] On a reachable transport table with [production from two participants](./bond-genesis#degree-origin), a single comparison on all probes decides admissibility of length two. Write $A=L_a$, $B=L_b$. If $A^2$ commutes with $BA$, every row has the same central square $C$. The four seed products commute because $AA=BB=C$ and $(AB)(BA)=(BA)(AB)=C^2$. Transport expresses every generated row as a conjugate. In a word for that row replace each inverse $U^{-1}$ of a seed by $UC^{-1}$. The number of seed letters stays odd. A product of two such rows therefore splits into commuting pairs and powers of $C$.
+
+If single actions sometimes fail to commute, this gives **exactly the even lengths**. For every odd length some pair of histories changes the response on some probe. An independent [phase test](./from-action-to-physics#common-phase) is still needed to infer the geometry.
+
+[Propagation from the seeds](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactScale.lean) · [Divisibility proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactBlocks.lean) · [Reproduction at arbitrary lengths](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactScale.lean).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.
