@@ -2,6 +2,13 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Which physical distinctions must survive?
+
+* [TraceDelay](../ActicaTraceDelay.lean) gives the exact local test for total actions and constructs a uniform translation at finite operational capacity. [TraceShield](../ActicaTraceShield.lean) derives persistence of common successful probes from a morphism realizing the actual update. The eraser and extra-display controls distinguish the roles of transport and separation.
+* [TraceSimple](TraceSimple.lean) and its [paid implementation](../ActicaTracePort.lean) derive separation in at most two pulses for a specified nonzero-address operation with any nonconstant bit. [TraceWheel](../ActicaTraceWheel.lean) realizes exactly 2^(m+1) profiles in m steps with one public bit and a supplied natural register.
+* [TraceBoundary](TraceBoundary.lean) checks that every input path meets a common data cut. [TraceWindow](../ActicaTraceWindow.lean) bounds profiles and [TraceCost](../ActicaTraceCost.lean) bounds growth from one seed without a size or separation hypothesis on the final fibre. A b-bit cut carrying all relevant translated answers after n rounds must satisfy r^n ≤ 2^b for r repeatedly merging addresses under the specified interventions.
+* [Verum](TraceDelay.vr) checks the local translation, propagation along a word, non-merger of successful contrasting runs and the circuit induction. [Finite controls](TraceDelayControls.vr) check focusing, a sharp two-pulse example and duplicated channels. The general counting, finite converse and connection to certified reproduction are in Lean.
+
 ## What forces the full repertoire to recur?
 
 * [LayerRenewal](LayerRenewal.lean) counts actual traces from one seed. Repeatedly merging r inputs without physical erasure needs at least rⁿ hidden states in one fibre by round n. The tape attains equality. A second source allows every external address but erases earlier distinctions on intervention.

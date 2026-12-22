@@ -1,0 +1,77 @@
+// TraceDelay.localLaw. One translated word send(a) works on both
+// descendants. Its result need only agree experimentally with D after a.
+public theorem trace_local(
+    X:Type,A:Type,W:Type,E:fn(X,X)->Type,D:fn(X)->X,
+    step:fn(A,X)->X,send:fn(A)->W,run:fn(W,X)->X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(E(i,j),E(j,k))->E(i,k),
+    flip:fn<i:meta X,j:meta X>(E(i,j))->E(j,i),
+    follow:fn<w:meta W,i:meta X,j:meta X>(E(i,j))->E(run(w,i),run(w,j)),
+    square:fn<a:meta A,i:meta X>()->E(run(send(a),D(i)),D(step(a,i))),
+    x:X,y:X,b:A,merged:E(D(x),D(y))):E(D(step(b,x)),D(step(b,y)))
+proof = chain(D(step(b,x)),run(send(b),D(x)),D(step(b,y)),
+    flip(run(send(b),D(x)),D(step(b,x)),square(b,x)),
+    chain(run(send(b),D(x)),run(send(b),D(y)),D(step(b,y)),
+        follow(send(b),D(x),D(y),merged),square(b,y)));
+
+// TraceDelay.criterion, reverse direction. The same word takes x,y
+// to u,v by a fold independent of E. Apply it to the pullback of E
+// and use protection at the two endpoints for any chosen reading.
+public theorem trace_reflect(
+    X:Type,A:Type,B:Type,E:fn(X,X)->Type,H:fn(B,B)->Type,
+    D:fn(X)->X,step:fn(A,X)->X,read:fn(X)->B,
+    stable:fn<a:meta A,i:meta X,j:meta X>(E(D(i),D(j)))->E(D(step(a,i)),D(step(a,j))),
+    observe:fn<i:meta X,j:meta X>(E(i,j))->H(read(i),read(j)),
+    safe:fn<i:meta X>()->H(read(D(i)),read(i)),
+    join:fn<r:meta B,s:meta B,t:meta B>(H(s,r),H(s,t))->H(r,t),
+    chain:fn<r:meta B,s:meta B,t:meta B>(H(r,s),H(s,t))->H(r,t),
+    x:X,y:X,u:X,v:X,merged:E(D(x),D(y)),
+    word:fn<M:meta fn(X,X)->Type>(M(x,y),
+        fn<a:meta A,i:meta X,j:meta X>(M(i,j))->M(step(a,i),step(a,j)))->M(u,v)):
+    H(read(u),read(v))
+proof = chain(read(u),read(D(v)),read(v),
+    join(read(u),read(D(u)),read(D(v)),safe(u),
+        observe(D(u),D(v),word(|i:X| |j:X| E(D(i),D(j)),merged,stable))),
+    safe(v));
+
+// TraceShield.Lift.survives and ne. W includes resources. Transport
+// only successful runs. A merger would give deterministic agreement
+// after the common translated word, contradicting the old contrast.
+public theorem trace_paid(
+    X:Type,W:Type,B:Type,Void:Type,E:fn(X,X)->Type,H:fn(B,B)->Type,
+    Paid:fn(X,W,X)->Type,D:fn(X)->X,send:fn(W)->W,org:fn(X)->B,
+    carry:fn<i:meta X,w:meta W,j:meta X>(Paid(i,w,j))->Paid(D(i),send(w),D(j)),
+    det:fn<i:meta X,j:meta X,w:meta W,p:meta X,q:meta X>(
+        E(i,j),Paid(i,w,p),Paid(j,w,q))->E(p,q),
+    see:fn<i:meta X,j:meta X>(E(i,j))->H(org(i),org(j)),
+    chain:fn<r:meta B,s:meta B,t:meta B>(H(r,s),H(s,t))->H(r,t),
+    x:X,y:X,u:X,v:X,a:W,left:Paid(x,a,u),right:Paid(y,a,v),
+    first:H(org(u),org(D(u))),last:H(org(D(v)),org(v)),
+    apart:fn(H(org(u),org(v)))->Void,hit:E(D(x),D(y))):Void
+proof = apart(chain(org(u),org(D(u)),org(v),first,
+    chain(org(D(u)),org(D(v)),org(v),
+        see(D(u),D(v),det(D(x),D(y),send(a),D(u),D(v),hit,
+            carry(x,a,u,left),carry(y,a,v,right))),last)));
+
+// TraceBoundary.Graph.agree. A(i) is agreement for a fixed pair at i.
+// The graph fold visits parents before their child. At an unmarked
+// gate, a bypass at any parent would extend to a bypass at the gate.
+public theorem trace_cut(
+    V:Type,Void:Type,P:fn(V,V)->Type,Port:fn(V)->Type,Miss:fn(V)->Type,
+    Src:fn(V)->Type,Gate:fn(V)->Type,Bypass:fn(V)->Type,A:fn(V)->Type,
+    cases_:fn<i:meta V,R:meta Type>(
+        fn(Port(i))->R,fn(Miss(i),Src(i))->R,fn(Miss(i),Gate(i))->R)->R,
+    source:fn<i:meta V>(Miss(i),Src(i))->Bypass(i),
+    edge:fn<i:meta V,j:meta V>(Miss(i),P(j,i),Bypass(j))->Bypass(i),
+    same:fn<i:meta V>(Port(i))->A(i),
+    combine:fn<i:meta V>(Gate(i),fn<j:meta V>(P(j,i))->A(j))->A(i),
+    absurd:fn<i:meta V>(Void)->A(i),
+    v:V,fold:fn<M:meta fn(V)->Type>(
+        fn<i:meta V>(fn<j:meta V>(P(j,i))->M(j))->M(i))->M(v),
+    blocked:fn(Bypass(v))->Void):A(v)
+proof = fold(|i:V| forall deny:fn(Bypass(i))->Void. A(i),
+    |i:V| |ih:fn<j:meta V>(P(j,i),fn(Bypass(j))->Void)->A(j)|
+    |deny:fn(Bypass(i))->Void|
+    cases_(i,A(i),same(i),
+        |miss:Miss(i)| |src:Src(i)| absurd(i,deny(source(i,miss,src))),
+        |miss:Miss(i)| |g:Gate(i)| combine(i,g,
+            |j:V| |p:P(j,i)| ih(j,p,|b:Bypass(j)| deny(edge(i,j,miss,p,b))))))(blocked);

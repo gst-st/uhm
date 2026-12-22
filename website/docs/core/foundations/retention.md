@@ -9,7 +9,7 @@ A switch changes position twice. The switch, its controller and the available su
 
 [T] The strict conditions admit **any specified deterministic update on an equality-decidable carrier** under self-application, even at a unique anchor. A separate [transport law](#pilot) links that update to the growing activation and gives an internal test for each completed stage.
 
-[Which effects survive](#effect-retention) · [Sharp loss boundary](#effect-return) · [Detecting hidden channels](#effect-channels) · [When the repertoire persists](#repertoire)
+[Which effects survive](#effect-retention) · [Sharp loss boundary](#effect-return) · [Detecting hidden channels](#effect-channels) · [When the repertoire persists](#repertoire) · [What protects a trace](#trace-law) · [Memory bound](#trace-cut)
 
 ## What the foundations require {#scope}
 
@@ -112,6 +112,56 @@ All thirteen Actica conditions and a reproduction certificate allow the [reset d
 Two devices show what the bound costs. A blank tape can store the previous setting at every reset. With $r$ choices this gives exactly $r^n$ possible records. Supplying the tape is part of the model. Alternatively, let the intervention itself erase the old index. A [counter with just five states after three rounds](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/LayerRenewal.lean) can then reset while accepting either button and keeping production injective. An experiment must test the intervention too.
 
 This is a count of distinct physical possibilities at a fixed stage, with no probability law, entropy production or energy scale assumed. An unobserved reservoir prevents the inference from visible storage alone. See the [exact cost for signed actions](/docs/core/foundations/hypermathematics#repertoire-rank) and the [branching experiment](/docs/reference/falsifiability#repertoire-test).
+
+## Can a physical difference vanish without a trace? {#trace-law}
+
+Try two preparations of a device. Its lamp is off in both. Pressing the same button would reveal a stored bit. Instead, let the device reproduce first. Can the descendant still tell the preparations apart?
+
+**[T] Both outcomes are possible.** Take two bits $(u,v)$. The organization reads $u$. A paid pulse swaps the bits. Production increments the depth and sends $(u,v)$ to $(u,0)$. Thus $(0,0)$ and $(0,1)$ give different answers to the pulse but identical complete descendants. This [source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceShield.lean) satisfies the [thirteen Actica conditions and the Autogeny reproduction certificate](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEffectSource.lean). There is no record elsewhere in the model. Requiring an external record would change the source.
+
+### When an old experiment can be repeated later {#trace-test}
+
+[P] Fix a deterministic system with total commands, including production $D$. Write $x\sim y$ when every finite command sequence, including the empty one, gives equal final readings on both preparations. Call the collection of these answers a profile. Assume that $D$ preserves the chosen immediate readings. The reproduction certificate provides this for the designated organization.
+
+**[T] Exact test.** The implication $Dx\sim Dy\Rightarrow x\sim y$ holds precisely when for every command $a$,
+
+$$
+Dx\sim Dy\quad\Longrightarrow\quad D(ax)\sim D(ay).
+$$
+
+Indeed, the test propagates the initial agreement through the successive commands of any old experiment. At its end, preservation of the immediate reading removes the last production step. Conversely, recover agreement before production, apply $a$, then apply $D$. This [local criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceDelay.lean) needs no finite state bound.
+
+A sufficient mechanism is a translation of commands. For each $a$ one executable word $w_a$ must work for **all** preparations, with $w_a(Dx)\sim D(ax)$. The translator may know the command. It cannot read the erased input.
+
+**[T] With finite capacity this translation is also necessary.** Given a code of at most $N$ values determining profiles, two of the first $N+1$ visits under production share a code. Cancel the common prefix using reflection of differences. Each starting profile returns in at most $N$ steps. For $N\ge 1$ a common return time is $N!$. Starting on the descendant, perform $N!-1$ productions, then $a$, then $D$. The construction proves existence. It gives no short running time or return of the microscopic state.
+
+### Which differences does Autogeny protect? {#trace-paid}
+
+[P] A command may need resources or fail. Require that the state map of an Autogeny morphism (`AutRealHom1`) agree with **actual certified production** on valid states. The morphism supplies uniform translations of programs and resources, preserves admissibility and commutes with successful production. Its existence for this particular map is a substantive condition. The two-bit eraser fails it.
+
+**[T]** If one common sequence of programs and supplies succeeds on both inputs and yields different organizations, the translated sequence distinguishes their descendants. Otherwise deterministic execution from the same state would have two different results. [Induction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceShield.lean) gives a witness after every finite number of reproductions, conditional on the supplies. A refusal on just one input is outside this argument. Even a source with the morphism can erase an extra display bit that no such test can expose. To protect every state, establish that every distinct pair admits a test.
+
+**[T] One concrete way to establish separation.** On nonzero binary addresses let a pulse $a$ fix $a$ and take each other $x$ to $a\oplus x$. This is a specified control law, distinct from signed multiplication. Give the source any nonconstant binary reading. For $x\ne y$ put $z=x\oplus y$ and choose $u$ with a reading different from that of $z$. If $u=x$, pulse $x$ once. Otherwise pulse $u\oplus x$ then $u$. In either case the resulting pair is $(u,z)$. The [two-pulse bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TraceSimple.lean) is sharp. For three bits, the high bit cannot distinguish addresses 1 and 2 in one pulse. Pulses 5 then 4 yield 4 and 3. In the [paid realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTracePort.lean), transfer of the experiments forces production to be injective on addresses. The test may depend on the pair, never on which member was prepared.
+
+## What limits hidden memory? {#trace-cut}
+
+A one-bit lamp can show a different bit tomorrow. Counting lamps alone misses the storage feeding them.
+
+[P] For a fixed final address, trace every relevant answer back through a finite circuit of deterministic local operations. Mark $b$ binary values so that every path from preparation to an answer crosses a mark. **The values at those marks must be the same functions of the preparation across experiments.** The circuits may differ. Include environmental records, controllers and timing if they influence the answers. A fresh choice of which private bit to read for each question is not a common cut.
+
+**[T]** Equal values at the cut force equal answers. Trace any disagreement backwards through an earlier input to the gate. It would have to reach a differing mark or an unblocked input. Both possibilities are excluded. Thus at most $2^b$ profiles can pass. Correlations can lower this number. Two copies of one bit carry at most two profiles. For the total system above, one may take $N=2^b$ if the cut covers the entire system. [Causal proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TraceBoundary.lean) · [Counting and return](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceWindow.lean)
+
+**[T] Joint bound.** Keep the interventions and address rule of the [branching experiment](#repertoire-cost). At each round represent the prepared states by valid source states so that actual production implements the layer transition. Require separation before production by common successful experiments and the morphism above. At the final address a common cut must carry the answers to the last translated experiments wherever they succeed. For $r$ distinct addresses repeatedly sent to one address over $n\ge 1$ rounds,
+
+$$
+r^n\le 2^b.
+$$
+
+The [proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceCost.lean) counts only endpoints reached from one seed. If two endpoints have equal cut values, all successful distinguishing tests on their immediate parents would agree after translation. Separation makes those parents equal. No independent axiom of injective production or finite microscopic state space is needed. With all switches available, $b<n$ at each output excludes even a two-way merger.
+
+**[T] Why one display gives no absolute ceiling.** In a [strict source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceWheel.lean) use a natural-number register, display its low bit and allow four unit-supply commands. They leave the register unchanged, divide by two rounding down, or append a zero or a one in binary. With at most $m$ commands, two values agree on every final display exactly when their low $m+1$ bits agree. Division exposes any differing bit in this range. No command can expose a higher bit faster. All $2^{m+1}$ profiles can be prepared from zero in $m+1$ appends. Here the register and supplies are explicit resources. A numerical limit for a physical device needs independent evidence of the available carriers and paths. Neither an energy per bit nor a universal conservation law follows from the count.
+
+[Test the cut](/docs/reference/falsifiability#trace-audit) · [Verum transport and circuit checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TraceDelay.vr) · [Finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TraceDelayControls.vr)
 
 ## A two-object test of A-8 {#absorber}
 

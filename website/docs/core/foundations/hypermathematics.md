@@ -176,6 +176,16 @@ states after $n\ge 1$ rounds. This is sharp at the address interface. For each o
 
 [Interaction test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRenewalLift.lean) · [Null directions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoire.lean) · [Surviving chart](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireRank.lean) · [Width spectrum and controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireExamples.lean) · [Lower bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireCost.lean) · [Matching storage](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireTape.lean) · [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/Repertoire.vr) · [Experiment](/docs/reference/falsifiability#repertoire-test)
 
+### How much of the hidden register must be readable? {#trace-width}
+
+**[T]** Suppose each layer implements production by a [transport of successful experiments](/docs/core/foundations/retention#trace-paid). Before each production, common successful experiments separate the prepared states. Let a [common cut](/docs/core/foundations/retention#trace-cut) of $b$ binary values carry the translated answers at the final zero address. Keep the interventions on null displacements from the preceding argument. Their number is $2^{k-d}$. Substitution in the branching bound gives
+
+$$
+n(k-d)\le b.
+$$
+
+One missing address bit costs at least one additional bit of distinguishable storage per round. If $b$ stays fixed for arbitrarily long windows under these conditions, the width cannot drop. A tape that can store an input but can never affect the protected answers cannot account for this bound. Attaining equality requires an implementation of the probes as well as the storage. The [width theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceCost.lean) uses the signed action hypotheses only to identify and count the merging inputs.
+
 ### Why one calibration suffices at three bits {#единственность-калибровки}
 
 **T-281.** Fix a unit $e_0$. For distinct rows $i,j$ and columns $u,v$ satisfying $u+v=i+j$, require

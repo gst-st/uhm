@@ -1,0 +1,73 @@
+// TraceSimple at width three. The command and state domains exclude zero.
+// A..G are 1..7. Compute the three XOR bits and replace zero by x.
+type Addr is A | B | C | D | E | F | G;
+fn high(x:Addr)->Bool {
+    match x { Addr.A=>false,Addr.B=>false,Addr.C=>false,_=>true }
+}
+fn mid(x:Addr)->Bool {
+    match x { Addr.B=>true,Addr.C=>true,Addr.F=>true,Addr.G=>true,_=>false }
+}
+fn low(x:Addr)->Bool {
+    match x { Addr.A=>true,Addr.C=>true,Addr.E=>true,Addr.G=>true,_=>false }
+}
+fn same(x:Addr,y:Addr)->Bool {
+    (high(x)==high(y))&&(mid(x)==mid(y))&&(low(x)==low(y))
+}
+fn act(a:Addr,x:Addr)->Addr {
+    let h = high(a)!=high(x);
+    let m = mid(a)!=mid(x);
+    let l = low(a)!=low(x);
+    if h {
+        if m { if l { Addr.G } else { Addr.F } }
+        else { if l { Addr.E } else { Addr.D } }
+    } else {
+        if m { if l { Addr.C } else { Addr.B } }
+        else { if l { Addr.A } else { x } }
+    }
+}
+
+// Reach (u,d) from (x,y) exactly when equality of the pair is preserved.
+// Use [x] if u=x and [act(u,x),u] otherwise. Both inputs see the same word.
+fn trace_focus(x:Addr,y:Addr,u:Addr)->Bool
+    ensures result
+{
+    let d = act(x,y);
+    let a = act(u,x);
+    let short = same(u,x);
+    let left = if short { act(x,x) } else { act(u,act(a,x)) };
+    let right = if short { d } else { act(u,act(a,y)) };
+    let hit = same(left,u)&&same(right,d);
+    hit==(same(x,y)==same(u,d))
+}
+
+// Single-command readings at 1 and 2 always coincide. The word [5,4]
+// gives 4 and 3, with distinct high bits.
+fn trace_sharp(c:Addr)->Bool
+    ensures result
+{
+    let x = Addr.A;
+    let y = Addr.B;
+    let second = Addr.D;
+    let u = act(second,act(Addr.E,x));
+    let v = act(second,act(Addr.E,y));
+    (high(x)==high(y))&&(high(act(c,x))==high(act(c,y)))&&
+        same(u,Addr.D)&&same(v,Addr.C)&&(high(u)!=high(v))
+}
+
+// Two probes use a common bit. The first accepts its two copies through
+// any binary gate, the second has an independent truth table on the bit.
+// Across three preparations one pair must match in both experiments.
+fn gate(a:Bool,b:Bool,c:Bool,d:Bool,i:Bool,j:Bool)->Bool {
+    if i { if j { d } else { c } } else { if j { b } else { a } }
+}
+fn trace_copies(x:Bool,y:Bool,z:Bool,a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool)->Bool
+    ensures result
+{
+    let i = gate(a,b,c,d,x,x);
+    let j = gate(a,b,c,d,y,y);
+    let k = gate(a,b,c,d,z,z);
+    let p = if x { f } else { e };
+    let q = if y { f } else { e };
+    let r = if z { f } else { e };
+    ((i==j)&&(p==q))||((i==k)&&(p==r))||((j==k)&&(q==r))
+}

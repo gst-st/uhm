@@ -56,6 +56,12 @@ The first equality counts a partition. The second inequality counts addresses. T
 
 [P] The [reduced width](/docs/core/foundations/hypermathematics#repertoire-rank) instead uses completeness of the unordered pair and transport of the interaction. These conditions admit partial loss. The complete channel here concerns the specified address and polarity experiments. The lower bound counts the entire physical state. A hidden tape can realize the bound only if later probes in that channel cannot use it to distinguish merged inputs. If they can, repeat the completeness test with the larger interface.
 
+### What protects a trace and limits its storage? {#trace-premises}
+
+[P] Record which readings production preserves. For total deterministic commands the [local criterion](/docs/core/foundations/retention#trace-test) is exact. With resources and partial commands, check the actual production map against the [Autogeny morphism](/docs/core/foundations/retention#trace-paid). Translation must be uniform on the two preparations. The proof covers common successful tests with supplied resources. To infer preservation of all physical differences one also needs separation on the declared state space.
+
+[P] Establish a [common causal cut](/docs/core/foundations/retention#trace-cut) independently of the observed successes. Its width bounds the number of distinguishable profiles. An upper bound on the number of physical states requires separation too. A bound for the [reachable histories](/docs/core/foundations/hypermathematics#trace-width) needs separation only before production and a cut carrying the translated tests at the last step.
+
 ## Physical identifications {#гипотезы-отождествления}
 
 <a id="мостовые-посылки"></a>

@@ -71,6 +71,17 @@ A finite set of successful trials cannot establish completeness for all future w
 
 [The two sharp controls in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/LayerRenewal.lean) · [Finite tests in Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RepertoireControls.vr) · [Premises](/docs/reference/premises#repertoire-scope)
 
+## Has a trace been erased or has the reader missed it? {#trace-audit}
+
+[P] Use independent preparations for destructive tests. Fix the protected output, powers of intervention, resource supplies and candidate translator before examining the trial outcomes. Reserve a separate record for the evaluator. It must be inaccessible to both device and translator.
+
+1. **Test the reader.** Use the [three-bit pulse law](/docs/core/foundations/retention#trace-paid) and the high bit. For inputs 1 and 2 all seven single pulses should agree. The sequence 5 then 4 must separate them. Failure of this control invalidates the proposed apparatus.
+2. **Test transfer.** On fresh copies compare the old successful experiment with its declared translation after reproduction. A refusal with the promised supplies or a changed protected answer rejects that translation. A failure to find another translation in a finite search does not establish erasure.
+3. **Test the cut.** Find preparations with the same final address and identical values on all marked channels. A different protected answer to one common translated test falsifies the proposed [cut model](/docs/core/foundations/retention#trace-cut). As a control, duplicate a single wire. Two copies cannot separate three preparations. Then expose a second independent bit and verify that the procedure detects the additional path.
+4. **Test joint consistency.** Two merging choices repeated three times require eight distinguishable endpoints. A verified common two-bit cut allows at most four. With reliable observations this rejects the conjunction of the [stated premises](/docs/reference/premises#trace-premises). Localize the failure using the preceding controls and the [intervention test](#repertoire-test).
+
+These are deterministic predictions. Declare the noise and decision protocol separately for physical measurements. Agreement on sampled inputs cannot certify completeness of all paths.
+
 ## What can a later observer read? {#retention}
 
 [P] Fix the preparation, the system boundary, the event and the readout before collecting data. Keep a separate execution log inaccessible to the decoder. The experiments have different rejection conditions.

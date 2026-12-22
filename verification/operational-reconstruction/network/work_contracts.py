@@ -554,6 +554,83 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def trace_local():
+        e, d, step, send, run = map(op, ('E', 'D', 'step', 'send', 'run'))
+        a, b, w, x, y = 'abwxy'
+        return telescope([
+            ('X', universe), ('A', universe), ('W', universe), ('E', rel),
+            ('D', arity('X', 'X')), ('step', arity('A', 'X', 'X')),
+            ('send', arity('A', 'W')), ('run', arity('W', 'X', 'X')),
+            ('chain', quantify(xs('ijk'), arity(e(i, j), e(j, k), e(i, k)))),
+            ('flip', quantify(xs('ij'), arity(e(i, j), e(j, i)))),
+            ('follow', quantify([(w, 'W'), *xs('ij')],
+                                arity(e(i, j), e(run(w, i), run(w, j))))),
+            ('square', quantify([(a, 'A'), (i, 'X')], e(run(send(a), d(i)), d(step(a, i))))),
+            *xs('xy'), (b, 'A'), ('merged', e(d(x), d(y)))], e(d(step(b, x)), d(step(b, y))))
+
+    def trace_chain(hrel, reverse=False):
+        r, s, t = 'rst'
+        return quantify([(z, 'B') for z in 'rst'],
+                        arity(hrel(s, r) if reverse else hrel(r, s), hrel(s, t), hrel(r, t)))
+
+    def trace_reflect():
+        e, hrel, d, step, read, m = map(op, ('E', 'H', 'D', 'step', 'read', 'M'))
+        a, x, y, u, v = 'axyuv'
+        def closed(r):
+            return quantify([(a, 'A'), *xs('ij')],
+                            arity(r(i, j), r(step(a, i), step(a, j))))
+        word = quantify([('M', rel)], arity(m(x, y), closed(m), m(u, v)))
+        return telescope([
+            ('X', universe), ('A', universe), ('B', universe), ('E', rel),
+            ('H', arity('B', 'B', universe)), ('D', arity('X', 'X')),
+            ('step', arity('A', 'X', 'X')), ('read', arity('X', 'B')),
+            ('stable', closed(lambda p, q: e(d(p), d(q)))),
+            ('observe', quantify(xs('ij'), arity(e(i, j), hrel(read(i), read(j))))),
+            ('safe', quantify(xs('i'), hrel(read(d(i)), read(i)))),
+            ('join', trace_chain(hrel, reverse=True)), ('chain', trace_chain(hrel)),
+            *xs('xyuv'), ('merged', e(d(x), d(y))), ('word', word)], hrel(read(u), read(v)))
+
+    def trace_paid():
+        e, hrel, paid, d, send, org = map(op, ('E', 'H', 'Paid', 'D', 'send', 'org'))
+        w, p, q, x, y, u, v, a = 'wpqxyuva'
+        carry = quantify([(i, 'X'), (w, 'W'), (j, 'X')],
+                         arity(paid(i, w, j), paid(d(i), send(w), d(j))))
+        det = quantify([*xs('ij'), (w, 'W'), *xs('pq')],
+                       arity(e(i, j), paid(i, w, p), paid(j, w, q), e(p, q)))
+        return telescope([
+            ('X', universe), ('W', universe), ('B', universe), ('Void', universe),
+            ('E', rel), ('H', arity('B', 'B', universe)), ('Paid', arity('X', 'W', 'X', universe)),
+            ('D', arity('X', 'X')), ('send', arity('W', 'W')), ('org', arity('X', 'B')),
+            ('carry', carry), ('det', det),
+            ('see', quantify(xs('ij'), arity(e(i, j), hrel(org(i), org(j))))),
+            ('chain', trace_chain(hrel)), *xs('xyuv'), (a, 'W'),
+            ('left', paid(x, a, u)), ('right', paid(y, a, v)),
+            ('first', hrel(org(u), org(d(u)))), ('last', hrel(org(d(v)), org(v))),
+            ('apart', arity(hrel(org(u), org(v)), 'Void')), ('hit', e(d(x), d(y)))], 'Void')
+
+    def trace_cut():
+        symbols = ('Port', 'Miss', 'Src', 'Gate', 'Bypass', 'A')
+        port, miss, src, gate, bypass, agree = map(op, symbols)
+        parent, m = op('P'), op('M')
+        predicate = arity('V', universe)
+        node = [(i, 'V')]
+        def parents(prop):
+            return quantify([(j, 'V')], arity(parent(j, i), prop(j)))
+        cases = quantify([*node, ('R', universe)], arity(
+            arity(port(i), 'R'), arity(miss(i), src(i), 'R'), arity(miss(i), gate(i), 'R'), 'R'))
+        edge = quantify([*node, (j, 'V')],
+                        arity(miss(i), parent(j, i), bypass(j), bypass(i)))
+        fold = quantify([('M', predicate)],
+                        arity(quantify(node, arity(parents(m), m(i))), m('v')))
+        return telescope([
+            ('V', universe), ('Void', universe), ('P', arity('V', 'V', universe)),
+            *((name, predicate) for name in symbols), ('cases_', cases),
+            ('source', quantify(node, arity(miss(i), src(i), bypass(i)))), ('edge', edge),
+            ('same', quantify(node, arity(port(i), agree(i)))),
+            ('combine', quantify(node, arity(gate(i), parents(agree), agree(i)))),
+            ('absurd', quantify(node, arity('Void', agree(i)))), ('v', 'V'), ('fold', fold),
+            ('blocked', arity(bypass('v'), 'Void'))], agree('v'))
+
     def repert_branch():
         r, e, step, port = map(op, ('R', 'E', 'step', 'port'))
         return telescope([
@@ -629,7 +706,9 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'repert_branch': repert_branch, 'repert_inside': repert_inside,
+    return {'trace_local': trace_local, 'trace_reflect': trace_reflect,
+            'trace_paid': trace_paid, 'trace_cut': trace_cut,
+            'repert_branch': repert_branch, 'repert_inside': repert_inside,
             'repert_pulse': repert_pulse, 'effect_return': effect_return, 'effect_probe': effect_probe, 'effect_stop': effect_stop,
             'aim_separation': aim_separation, 'aim_reserve': aim_reserve,
             'principle_retract': principle_retract, 'principle_chain': principle_chain,
@@ -701,6 +780,20 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('TraceDelay.vr', 'pi-id', 'trace_local', None,
+         'E(run(send(a),D(i)),D(step(a,i)))', 'E(run(send(a),D(i)),step(a,D(i)))'),
+        ('TraceDelay.vr', 'pi-id', 'trace_reflect', None,
+         'M(step(a,i),step(a,j))', 'M(step(a,i),j)'),
+        ('TraceDelay.vr', 'pi-id', 'trace_paid', None,
+         'right:Paid(y,a,v)', 'right:Paid(y,send(a),v)'),
+        ('TraceDelay.vr', 'pi-id', 'trace_cut', None,
+         'P(j,i),Bypass(j)', 'P(i,j),Bypass(j)'),
+        ('TraceDelayControls.vr', 'finite', 'trace_focus', 343,
+         'act(u,act(a,y))', 'act(a,act(u,y))'),
+        ('TraceDelayControls.vr', 'finite', 'trace_sharp', 7,
+         'let second = Addr.D;', 'let second = Addr.A;'),
+        ('TraceDelayControls.vr', 'finite', 'trace_copies', 512,
+         'gate(a,b,c,d,z,z)', 'gate(a,b,c,d,z,x)'),
         ('Repertoire.vr', 'pi-id', 'repert_branch', None, 'hit:R(step(x),step(y))', 'hit:R(step(x),step(x))'),
         ('Repertoire.vr', 'pi-id', 'repert_inside', None, 'hit:R(D(T(x)),D(T(y)))', 'hit:R(D(T(x)),T(D(y)))'),
         ('Repertoire.vr', 'pi-id', 'repert_pulse', None, 'right:H(p(F(z)),p(z))', 'right:H(p(F(z)),p(x))'),

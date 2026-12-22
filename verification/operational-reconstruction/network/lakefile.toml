@@ -20,7 +20,7 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "LawRescaling", "LawEmergence", "SourceOrigin", "SourceSurvey", "StressBounds", "DecisionMargin", "SignObstruction", "SignRigidity",
   "ReportCode", "ReportBound", "LineSchedule", "AdaptiveLine", "PersistentLine",
   "PortChart", "ActionPolarity", "CarrierWidth", "SwitchSource", "WeightedLines",
-  "EffectRetention", "EffectReplay", "EffectSchedule", "PairAmbiguity", "LayerRenewal"]
+  "EffectRetention", "EffectReplay", "EffectSchedule", "PairAmbiguity", "LayerRenewal", "TraceBoundary", "TraceSimple"]
 
 [[lean_exe]]
 name = "triple_family_replay"

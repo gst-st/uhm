@@ -176,6 +176,16 @@ $$
 
 [Проверка взаимодействия](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRenewalLift.lean) · [Нулевые направления](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoire.lean) · [Координаты образа](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireRank.lean) · [Спектр ширин и контрпримеры](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireExamples.lean) · [Нижняя граница](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireCost.lean) · [Достижение границы](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireTape.lean) · [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/Repertoire.vr) · [Опыт](/docs/reference/falsifiability#repertoire-test)
 
+### Какая часть скрытого регистра должна быть доступна чтению? {#trace-width}
+
+**[Т]** Пусть на каждом слое воспроизводство реализует [перенос успешных проб](/docs/core/foundations/retention#trace-paid). Перед каждым воспроизводством общие успешные пробы различают приготовления. Пусть через [общий срез](/docs/core/foundations/retention#trace-cut) из $b$ двоичных значений проходят ответы на переведённые пробы при конечном нулевом адресе. Сохраним вмешательства по нулевым смещениям из предыдущего рассуждения. Таких смещений $2^{k-d}$. Подстановка в оценку ветвления даёт
+
+$$
+n(k-d)\le b.
+$$
+
+Каждый утраченный разряд адреса требует как минимум одного дополнительного различимого бита памяти за раунд. Если $b$ остаётся фиксированным на сколь угодно длинных отрезках при этих условиях, ширина не может уменьшиться. Лента, на которую можно записать вход, но которая никогда не влияет на защищённые ответы, не объясняет сохранность различий. Для достижения равенства требуется реализовать и память, и пробы. В [теореме о ширине](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTraceCost.lean) условия на знаковое действие нужны только для выявления и подсчёта сливающихся входов.
+
 ### Почему на трёх разрядах хватает одной калибровки {#единственность-калибровки}
 
 **T-281.** Зафиксируем единицу $e_0$. Для разных строк $i,j$ и столбцов $u,v$ при $u+v=i+j$ потребуем
