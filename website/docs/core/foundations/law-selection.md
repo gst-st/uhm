@@ -269,6 +269,46 @@ If single actions sometimes fail to commute, this gives **exactly the even lengt
 
 [Propagation from the seeds](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactScale.lean) · [Divisibility proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactBlocks.lean) · [Reproduction at arbitrary lengths](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactScale.lean).
 
+## Which return times does a source inherit? {#inherited-period}
+
+Let $A=L_a$ and $B=L_b$. Compare the response of the second participant with its initial response after repeated exposure to the first. One can perform this experiment without holding the first carrier fixed. Apply the first participant simultaneously to itself and its partner,
+
+$$
+(x,y)\longmapsto (L_x x,L_x y).
+$$
+
+Transport gives $L_{L_x x}=L_x$. Thus the acting response persists and the second carrier after $k$ rounds is $A^k b$. Starting the marker at the actor gives exactly the same two readings under the [certified record](/docs/reference/premises#joint-record). A finite reversible table permits a search up to the carrier's first return. The response may return earlier.
+
+[T] Under reversible transport, mutual reachability and production of all rows from $a,b$, for every $k$,
+
+$$
+L_{A^k b}=B
+\quad\Longleftrightarrow\quad
+A^k B=B A^k
+\quad\Longleftrightarrow\quad
+\forall s,t,\ L_s^k=L_t^k.
+$$
+
+Indeed $A^k$ already commutes with $A$. Commutation with $B$ extends by conjugation to all generated rows. Moving $a$ to any actor therefore preserves its entire power. Conversely a common power commutes with each actor. It may move a carrier while preserving its response.
+
+The right side is independent of the generating pair. Even the actual Autogeny renewal $(a,b)\mapsto(b,L_b a)$ preserves the measured first period at every generation. A map commuting with $B$ and $BAB^{-1}$ commutes with $A$ too. This is a statement about the exposure experiment begun **after** renewal. The two operations count different steps. Waiting for more generations or changing the generating pair cannot shorten the period.
+
+### Same carriers, arbitrary periods {#return-family}
+
+[T] For every integer $h\ge 2$ put $N=2^h-1$. On the same residues modulo $N$ and with the same initial pair $(0,1)$, compare
+
+$$
+L_s x=2x-s,\qquad L'_s x=2s-x.
+$$
+
+Exchange the roles of the two inputs and the first return changes from $h$ to two. Both laws satisfy all thirteen Actica clauses in the contact realization, injective naming, distinct rows, joint and full contact reproduction, sensitivity to order, production and equal-age meeting.
+
+Both multipliers are invertible because $N$ is odd. Choosing the actor reaches any target in one step. From neighbouring residues the action produces the next residue. Under the first law, after $k$ pulses the second participant has response index $2^k$. It returns at $h$. For $0 < k < h$ we have $1 < 2^k < N$. The second law reflects twice to the starting point. The formula constructs countermodels. It does not prescribe a size for a physical source.
+
+The first response return and the [least length at which all blocks commute](#block-order) are different tests. A common power addresses repeated exposure to one actor. Arbitrary histories can mix actors.
+
+[Self-contact and register](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnSource.lean) · [Invariant](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnInvariant.lean) · [All periods](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnFamily.lean) · [Selection](./bond-genesis#return-selection).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.

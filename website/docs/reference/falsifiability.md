@@ -386,6 +386,19 @@ The [least admissible length](/docs/core/foundations/law-selection#block-order) 
 
 [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactDegree.lean) proves the equivalence. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactScale.vr) checks eight steps covering both directions of the return test, cancellation, transport, drift, phase, decoding and block subtraction.
 
+### Does the source select a return time? {#return-test}
+
+[P] Fix the carriers, contact ports, reset, pulse boundaries and complete probe panel before calibration. Record both the identity of each carrier and what it does. Check the [joint record](./premises#joint-record), reachability, order effect and production separately. Use fresh trials for each intervention.
+
+1. **Renewal.** Measure the [first response return](/docs/core/foundations/law-selection#inherited-period) under self-contact. Replace the seed by a different generating pair or apply a predetermined number of certified pair renewals before restarting the measurement. The first period must stay fixed. A changed period refutes the fixed transport model on that domain.
+2. **Interruption.** Withhold the pulse count and interrupt at every changed phase. Block readout through timing, energy, side channels and discarded carriers. Count all messages and comparisons. Success beyond the [capacity bound](/docs/core/foundations/from-action-to-physics#repair-capacity) contradicts at least one operational assumption. Failure of a particular strategy within the bound does not exclude a better one. Test the constructive waiting schedule separately.
+3. **Growth.** Count usable continuation sites per match and measure pulse rates independently of population shares. Under [equal supply](./premises#growth-premises), compare periods two and three. Then increase the yield of the longer cycle from two to three with the same pulse rate. From equal counts the leader must reverse after six pulses.
+4. **Pace.** For different rates use the [return count criterion](./premises#unequal-pace). Loss of phase or shared resource depletion invalidates the comparison.
+
+[T] Direct enumeration on the 141 labelled transitive transport laws with an order effect on two through six states gives 2,550 generating ordered pairs. Their periods are two for 1,566 pairs, three for 24 and four for 960. Following 21,090 positions along the renewal orbits preserves the measured period. In 119,496 combinations of starting pair, message count and test limit, inverse images under arbitrary action sequences give exactly the predicted recovery boundary. These checks cover finite models. The physical premises await independent measurements.
+
+[Enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_response_return.py) · [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ResponseReturn.vr) checks renewal, transport of powers, cancellation, blind recovery, identification of the phase by a successful test and propagation of cumulative output. Lean carries the full theorems.
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.

@@ -2,6 +2,39 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Selection of the first response return
+
+Start with an acting participant and a receiver. In a pulse the actor
+acts both on itself and on the receiver. In a pair renewal the second
+participant takes the first position and supplies the action. The
+experiment measures a return *in pulses* after any number of renewals.
+
+* [Controls](../ActicaReturnControls.lean) define the first observable
+  return and verify periods two and three. [The family](../ActicaReturnFamily.lean)
+  realizes every period at least two with two roles on the same finite set.
+* [Invariance](../ActicaReturnInvariant.lean) proves that generation and
+  ordinary renewals cannot optimize this period inside one active law.
+  [The source](../ActicaReturnSource.lean) identifies the pulse trace with
+  the actual joint-record update and derives a finite observable scan.
+* [Repair](../ActicaReturnRepair.lean) proves an exact bound for interrupted
+  phases with multiple messages and sequential equality tests. The encoder
+  has the phase. Action words may have any finite length.
+* [Lineages](../ActicaReturnLineage.lean) count inherited continuations
+  on every pulse under an explicit supply law. [Selection](../ActicaReturnGate.lean)
+  relates blind repair at unknown times, resistance against the full
+  equal-yield comparison class and the degree of the contact graph.
+  Physical exclusion by recovery and relative population loss are distinct.
+* [Unequal pulse counts](../ActicaReturnPace.lean) remove the common
+  rate assumption. At equal yield above one, a line's share vanishes
+  exactly when the other line's lead in observed matches tends to infinity.
+  A lead along a subsequence does not suffice.
+
+Run `python3 -B check_response_return.py` in this directory. It computes
+the inverse images for all repair plans by finite closure and follows the
+renewal and pulse maps separately. The action bridge runs the control
+under `--origins-sweep`. [Verum](ResponseReturn.vr) checks six parametric
+implications. Lean proves the complete criteria and the unbounded family.
+
 ## Predicting connectivity without a graph
 
 [ContactScale](ContactScale.lean) tests the effects of the two contacts

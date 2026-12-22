@@ -109,6 +109,24 @@ The action depends only on $u$. The second coordinate always advances. Starting 
 
 [Phase theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactPhase.lean) · [Nine-state model](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactClock.lean).
 
+### How much information does recovery require? {#repair-capacity}
+
+[P] Use the [first response return](./law-selection#inherited-period) $p$. Interrupt a run after an unknown number of pulses between the first change and the first return. An encoder with access to the phase can send one of $m$ messages. After receiving it, the device can apply arbitrary finite sequences of available actions. It may check the response against the original at most $q$ times, stopping on success. A miss reveals nothing else. No replacement carrier, hidden phase input or irreversible reset is available. The count concerns messages and tests. It places no upper bound on the duration of a sequence.
+
+[T] Exact recovery from **every** such interruption is possible precisely when
+
+$$
+p-1\le m q.
+$$
+
+There are $p-1$ distinct changed responses. If two agreed, the common prefix could be cancelled to give an earlier return. For each message, follow the branch of successive misses. At any one checkpoint the cumulative action is injective on responses, so the checkpoint can restore at most one of the starting phases. This proves the bound even if the device can try any actor in the repertoire.
+
+For sufficiency group the remaining waiting times $1,\ldots,p-1$ into consecutive groups of at most $q$. Send the group index. Repeat the original action up to the first candidate in that group and then check after each pulse until the response returns. The plan needs the period for calibration. The [blind recovery](./bond-genesis#return-selection) in the shortest case works without a phase counter.
+
+For example, a five-pulse cycle can recover with two messages and two tests. One message instructs the receiver to check at delays one and two, the other at three and four. A single message means **zero phase bits**. There must still be a way to know that the input changed. A physical system that can overwrite states or observe more than agreement can escape this bound.
+
+[Proof and construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnRepair.lean) · [Protocol](/docs/reference/falsifiability#return-test).
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.

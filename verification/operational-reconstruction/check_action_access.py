@@ -44,7 +44,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryPort', '+InquiryNucleation', '+InquiryRack', '+InquiryCircuit', '+InquiryMixing',
                 '+InquiryCofinal', '+InquiryEventBoundary', '+InquiryThreshold', '+InquiryCompression',
                 '+InquiryOccurrence', '+InquiryWaiting', '+InquiryWaitingTime', '+InquiryCarry', '+InquiryProvision', '+InquirySymmetry',
-                '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance',
+                '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance', '+InquiryFixed', '+InquiryLineage',
                 '+InquiryBranching', '+InquiryReserve', '+InquiryCarrierLoop', '+CarrierWidth', '+EffectSchedule', '+PairAmbiguity',
                 '+LayerRenewal', '+PortChart', '+TraceBoundary', '+TraceSimple',
                 '+ScaleTail', '+ScaleDepth', '+ScaleBlocks', '+ScaleImage', '+ScaleLimit', '+ScaleWitness',
@@ -191,7 +191,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaTraceWindow', 'ActicaTraceWheel', 'ActicaTracePort', 'ActicaTraceCost',
            'ActicaScaleLaw', 'ActicaScaleExamples', 'ActicaOrderLoop', 'ActicaEndogenous', 'ActicaPulseSource',
            'ActicaContactFormation', 'ActicaEncounter', 'ActicaOrbit', 'ActicaOrbitExamples',
-           'ActicaBranchExamples', 'ActicaContactClock', 'ActicaContactScale')
+           'ActicaBranchExamples', 'ActicaContactClock', 'ActicaContactScale',
+           'ActicaReturnControls', 'ActicaReturnFamily', 'ActicaReturnInvariant',
+           'ActicaReturnLineage', 'ActicaReturnRepair', 'ActicaReturnSource', 'ActicaReturnGate',
+           'ActicaReturnPace')
 audit_modules = modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -216,6 +219,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             flags = ['--lean'] if census == 'EncounterCensus' else []
             subprocess.run(['python3', '-B', str(network / control), *flags], check=True, input=tables.stdout)
         subprocess.run(['python3', '-B', str(network / 'check_contact_scale.py')], check=True)
+        subprocess.run(['python3', '-B', str(network / 'check_response_return.py')], check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / 'checks/OrbitCensus.lean'), *flags],
@@ -298,6 +302,18 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactScale.Free', 'UHM.ActicaContactScale.archive',
                        'UHM.ActicaContactScale.Test', 'UHM.ActicaContactScale.Scale',
                        'UHM.ActicaContactScale.sample', 'UHM.ActicaContactScale.result'))
+        public.update(('UHM.ActicaReturnControls.First', 'UHM.ActicaReturnControls.Control',
+                       'UHM.ActicaReturnFamily.mark', 'UHM.ActicaReturnFamily.reflect',
+                       'UHM.ActicaReturnFamily.expand', 'UHM.ActicaReturnLineage.matchAt',
+                       'UHM.ActicaReturnLineage.slots', 'UHM.ActicaReturnLineage.history',
+                       'UHM.ActicaReturnLineage.Fades', 'UHM.ActicaReturnLineage.Cycle',
+                       'UHM.ActicaReturnLineage.delay', 'UHM.ActicaReturnRepair.play',
+                       'UHM.ActicaReturnRepair.Hits', 'UHM.ActicaReturnRepair.Repair',
+                       'UHM.ActicaReturnRepair.scan', 'UHM.ActicaReturnSource.pulse',
+                       'UHM.ActicaReturnSource.initial', 'UHM.ActicaReturnGate.Blind',
+                       'UHM.ActicaReturnGate.Resistant',
+                       'UHM.ActicaReturnPace.matchesBy', 'UHM.ActicaReturnPace.Ahead',
+                       'UHM.ActicaReturnPace.Dwindles'))
         public.update(('UHM.PulseOrigin.modulus', 'UHM.PulseCounter.joint', 'UHM.PulseCube.bits',
                        'UHM.PulseContact.selector', 'UHM.PulseMetric.readProbe',
                        'UHM.PulseMechanism.Bench.load', 'UHM.PulseMechanism.Bench.action',

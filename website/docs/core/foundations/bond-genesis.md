@@ -113,6 +113,26 @@ Conversely, the graph forces two spanning reflections with distinct rows. Follow
 
 [Equivalence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactDegree.lean) · [Autogeny certificates](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactScale.lean) · [Independent controls](/docs/reference/falsifiability#degree-test).
 
+## What selects the earliest return? {#return-selection}
+
+Imagine a contact cut short. A receiver is told that the response changed. It is told nothing about the phase, the number of pulses or the elapsed time. Can it restore the original response with one prepared sequence of actions, without taking a reading along the way?
+
+[T] **Such recovery is possible exactly when the first return takes two pulses**, provided the first pulse changes the response and actions are reversible and obey transport. The sequence may be arbitrarily long. The input may have passed through arbitrarily many cycles.
+
+If the second pulse still leaves a changed response, the first two interrupted states must be different in response. Otherwise cancelling one pulse would say that the first pulse changed nothing. The same recovery sequence cannot take these two responses to a single target. Transport and reversibility make every common sequence cancellable on responses. Conversely, with a return at the second pulse the responses alternate. One more pulse restores every disturbed input. The assumption that a disturbance has been signalled matters. A receiver that must also handle an unchanged input without being told cannot do this even in the alternating case.
+
+**There is a second selection experiment.** Give each inherited line one continuation per pulse. When the response matches the original, allow the same total number of continuations greater than one in every line. Assume independent supplies and a common pulse rate. A line resists competition if no eligible rival can drive its share to zero.
+
+[T] Under the [finite joint record assumptions](#degree-origin) with production and equal-age meeting, three statements are equivalent.
+
+* The contact graph is connected with two neighbours per state.
+* The receiver can restore every disturbed input without knowing its phase.
+* The line resists every [eligible rival](/docs/reference/premises#growth-premises) at equal yield.
+
+No experiment here requires measuring the graph to set a period. The two selection mechanisms have different consequences. A failed recovery rules out a device required to recover in every case. A declining population share can coexist with absolute growth. [Longer periods exist at every length](./law-selection#inherited-period). The base laws allow them. Which constraint operates in a particular physical source is an [experimental question](/docs/reference/falsifiability#return-test).
+
+[Equivalence in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnGate.lean) · [Information and recovery](./from-action-to-physics#repair-capacity).
+
 ## A test on the whole network {#sweep}
 
 [T] Each site is empty or occupied. A pass $F$ exchanges the contents at the endpoints of each contact in a given list, in order. The reverse list realizes $F^{-1}$. Start with the names of the sites and perform one pass. The resulting list tells us where each final value came from. Follow these names around their cycles.

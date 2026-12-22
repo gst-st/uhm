@@ -1,0 +1,86 @@
+// Renewal replaces A,B by B,C where CB=BA. Passing both new
+// responses transports the comparison back to the old pair.
+public theorem response_return_renewal(
+    X:Type,a:fn(X)->X,b:fn(X)->X,c:fn(X)->X,f:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(b(i),b(j)))->Path<X>(i,j),
+    carry:fn<i:meta X>()->Path<X>(c(b(i)),b(a(i))),
+    left:fn<i:meta X>()->Path<X>(f(b(i)),b(f(i))),
+    right:fn<i:meta X>()->Path<X>(f(c(i)),c(f(i))),x:X):f(a(x))==a(f(x))
+proof {
+    have same: b(f(a(x)))==b(a(f(x))) by rewrite < left(a(x)), rewrite < carry(x),
+        rewrite(right(b(x))), rewrite(left(x)), exact(carry(f(x)));
+    exact(cancel(f(a(x)),a(f(x)),same));
+}
+
+// A power r at the transported actor equals the original power p
+// if the latter commutes with the transporting action t.
+public theorem response_return_power(
+    X:Type,t:fn(X)->X,p:fn(X)->X,r:fn(X)->X,
+    onto:fn<i:meta X,P:meta Type>(fn<j:meta X>(Path<X>(t(j),i))->P)->P,
+    shift:fn<i:meta X>()->Path<X>(r(t(i)),t(p(i))),
+    slide:fn<i:meta X>()->Path<X>(p(t(i)),t(p(i))),x:X):r(x)==p(x)
+proof {
+    have atProbe: forall j:X. forall e:Path<X>(t(j),x). r(x)==p(x)
+        by intro(j), intro(e), rewrite < e, rewrite(shift(j)), rewrite(slide(j)), reflexivity;
+    exact(onto(x,r(x)==p(x),atProbe));
+}
+
+// If two actions U,V become equal after the same exposure T,
+// their previous responses agreed on every probe.
+public theorem response_return_cancel(
+    X:Type,t:fn(X)->X,u:fn(X)->X,v:fn(X)->X,c:fn(X)->X,d:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(t(i),t(j)))->Path<X>(i,j),
+    left:fn<i:meta X>()->Path<X>(c(t(i)),t(u(i))),
+    right:fn<i:meta X>()->Path<X>(d(t(i)),t(v(i))),
+    same:fn<i:meta X>()->Path<X>(c(i),d(i)),x:X):u(x)==v(x)
+proof {
+    have hit: t(u(x))==t(v(x)) by rewrite < left(x), rewrite(same(t(x))), exact(right(x));
+    exact(cancel(u(x),v(x),hit));
+}
+
+// No cancellation through a blind recovery word can restore
+// two successive changed phases to the same response.
+public theorem response_return_blind(
+    X:Type,t:fn(X)->X,w:fn(X)->X,
+    step:fn<i:meta X,j:meta X>(Path<X>(t(i),t(j)))->Path<X>(i,j),
+    word:fn<i:meta X,j:meta X>(Path<X>(w(i),w(j)))->Path<X>(i,j),
+    x:X,one:Path<X>(w(t(x)),x),two:Path<X>(w(t(t(x))),x)):t(x)==x
+proof {
+    have merged: w(t(t(x)))==w(t(x)) by rewrite(two), rewrite(one), reflexivity;
+    exact(step(t(x),x,word(t(t(x)),t(x),merged)));
+}
+
+// The pair of message and successful checkpoint identifies the phase.
+// U records the response and W the cumulative action up to that test.
+public theorem response_return_slot(
+    I:Type,X:Type,M:Type,Q:Type,U:fn(I)->X,W:fn(M,Q,X)->X,
+    state:fn<i:meta I,j:meta I>(Path<X>(U(i),U(j)))->Path<I>(i,j),
+    word:fn<m:meta M,q:meta Q,x:meta X,y:meta X>(
+        Path<X>(W(m,q,x),W(m,q,y)))->Path<X>(x,y),
+    c:fn(I)->M,d:fn(I)->Q,b:X,hit:fn<i:meta I>()->Path<X>(W(c(i),d(i),U(i)),b),
+    i:I,j:I,msg:Path<M>(c(i),c(j)),check:Path<Q>(d(i),d(j))):i==j
+proof {
+    have same: W(c(i),d(i),U(i))==W(c(i),d(i),U(j))
+        by rewrite(hit(i)), rewrite(msg), rewrite(check), rewrite(hit(j)), reflexivity;
+    exact(state(i,j,word(c(i),d(i),U(i),U(j),same)));
+}
+
+// Compare cumulative output after a fixed offset and from the start.
+// A common pulse schedule from that point gives a common factorization
+// at every horizon, not just at multiples of the return time.
+public theorem response_return_product(
+    X:Type,mul:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(mul(mul(i,j),k),mul(i,mul(j,k))),
+    N:Type,o:N,s:fn(N)->N,n:N,b:X,u:fn(N)->X,v:fn(N)->X,g:fn(N)->X,h:fn(N)->X,
+    start:Path<X>(v(o),mul(b,u(o))),
+    fresh:fn<t:meta N>()->Path<X>(u(s(t)),mul(u(t),g(t))),
+    later:fn<t:meta N>()->Path<X>(v(s(t)),mul(v(t),h(t))),
+    repeat:fn<t:meta N>()->Path<X>(h(t),g(t)),
+    steps:fn<P:meta fn(N)->Type>(P(o),fn<t:meta N>(P(t))->P(s(t)))->P(n)):
+    v(n)==mul(b,u(n))
+proof {
+    have next: forall t:N. forall e:Path<X>(v(t),mul(b,u(t))). v(s(t))==mul(b,u(s(t)))
+        by intro(t), intro(e), rewrite(later(t)), rewrite(e), rewrite(repeat(t)),
+           rewrite(fresh(t)), exact(assoc(b,u(t),g(t)));
+    exact(steps(|t:N| v(t)==mul(b,u(t)),start,next));
+}

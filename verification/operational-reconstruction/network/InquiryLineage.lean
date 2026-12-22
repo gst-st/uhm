@@ -118,7 +118,7 @@ def together (m n : Nat) (s : List (List A)) (t : List (List B)) :
 
 variable {m n : Nat} {s : List (List A)} {t : List (List B)}
 
-private theorem indices (m : Nat) : (List.range m).Nodup := by
+theorem indices (m : Nat) : (List.range m).Nodup := by
   induction m with
   | zero => exact List.nodup_nil
   | succ m ih =>

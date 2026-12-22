@@ -82,6 +82,39 @@ There are two ways to apply the [degree theorem](/docs/core/foundations/bond-gen
 
 All thirteen Actica clauses and reproduction of both the joint record and full contact response allow [two or three neighbours](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchExamples.lean) and [four neighbours](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactClock.lean). The ability to discard order, the available repertoire and the absence of a separate phase must be established for the particular source. [Definitions and proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactScale.lean).
 
+### When does reproduction favour an earlier return? {#growth-premises}
+
+What persists under a certified update is an organization. Counting its descendants requires a separate law of production. For example, the update can keep one successor forever at every pulse. Then a period of two has no numerical advantage over a period of three.
+
+[P] In the following experiment each parent has one continuing line. A complete response match releases enough separate sites for $B$ continuations **in total**, including that line. Each descendant inherits the current phase and the action table. Contacts run at a common physical rate with independent resources. The comparison uses the whole fixed probe panel. We assume that copying, comparing and supplying the sites can keep up. The pulse rule sees the observed match only. It receives no period, graph or preferred law.
+
+[T] Suppose the first line returns every $p$ pulses with yield $B$ and the second every $q$ pulses with yield $C$. The yields and both initial populations are positive integers. Over $pq$ pulses their numbers multiply by $B^q$ and $C^p$ respectively. Even including all incomplete cycles, the second line's share tends to zero exactly when
+
+$$
+B^q>C^p.
+$$
+
+Fixed start delays with survival during the wait and cyclic shifts of the initial phase do not change the test. At equal yield greater than one the shorter period prevails. With periods two and three, a yield of two for each gives eight against four after six pulses from one founder each. Raising only the second yield to three gives eight against nine.
+
+In the [resistance theorem](/docs/core/foundations/bond-genesis#return-selection) a potential competitor is any finite transitive source with a generating pair of responses, an order effect, a reproducible joint record and a complete panel. Each comparison uses the same yield greater than one. A three-state reflection is an eligible competitor. This establishes resistance against the entire class. An actual population might lack that competitor. The argument supplies neither a mechanism of mutation nor a guarantee that a missing law will arise.
+
+[Pulse counts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnLineage.lean) · [Reproduction trace](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnSource.lean) · [First periods two and three](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnControls.lean).
+
+### What if the pulse rates differ? {#unequal-pace}
+
+[T] Keep the same yield $B>1$ per match, the same starting phase convention and the supply assumptions. At census $i$ let $s_i,t_i$ count the actual pulses of the two lines since preparation. The numbers of completed returns are
+
+$$
+U_i=\left\lfloor\frac{s_i}{p}\right\rfloor,\qquad
+V_i=\left\lfloor\frac{t_i}{q}\right\rfloor.
+$$
+
+The second line's share tends to zero **if and only if for every gap there is a census after which the first line always leads by at least that gap**. The two populations from positive initial counts $m,n$ are exactly $m B^{U_i}$ and $n B^{V_i}$. If a fixed gap is missed infinitely often, the second fraction stays bounded away from zero on those occasions. Conversely every fixed initial disadvantage is overcome by a sufficiently large persistent gap. The same criterion works with actual counts of successful matches even for irregular response sequences when each match alone triggers multiplication.
+
+For instance, a three-pulse cycle receiving six pulses per observation interval completes two returns. A two-pulse cycle receiving two pulses completes only one. At equal yield the three-pulse line wins. Censuses must include pauses and unproductive inputs. No common microscopic clock is needed, but the populations must be compared at the same observation events.
+
+[Exact counts, all schedules and a reversal](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnPace.lean).
+
 ## What a returning signal presupposes {#memory-premises}
 
 [P] For [predictive memory](/docs/core/foundations/law-selection#endogenous-feedback), supply a closed deterministic table, all possible starts and a probe. For [localization](/docs/core/foundations/from-action-to-physics#return-clock), also supply complete coordinates and independent interventions. A missing environment can imitate a hidden internal carrier.
