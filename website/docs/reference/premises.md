@@ -42,7 +42,7 @@ The first equality counts a partition. The second inequality counts addresses. T
 
 **Controls.** Without perfect coverage the four words $00000,11100,10011,01111$ correct a single error at length five. With only two words, $000,111$ cover length three perfectly. With separate address spaces, the same column construction gives a length-fifteen code on four syndrome bits alongside a three-bit multiplication. A source must demonstrate the shared addressing and the two tasks independently.
 
-Perfect coverage can be replaced by a different testable condition. Given one reading per line of a fixed table and two calibrations that must remain distinguishable despite one flip, the [code derived directly from signs](/docs/core/foundations/hypermathematics#sign-code) selects three bits and supplies all seven checks.
+[P] A separate route requires two testable properties of one device. The receiver must reproduce distinct effects from two outputs with their order erased. Two calibrations must be distinguishable by signs even under persistent inversion of one line. [The passage from switches to signs](/docs/core/foundations/hypermathematics#carrier-law) uses finiteness, the full return test, separating levels, transport of betweenness and two initial preparations. [Selection of three bits](/docs/core/foundations/hypermathematics#repeat-test) allows retries. Corrupting one reply while leaving its line intact gives a different task. Repeating a query can then be informative.
 
 ## Physical identifications {#гипотезы-отождествления}
 

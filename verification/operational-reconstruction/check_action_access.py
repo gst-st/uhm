@@ -30,7 +30,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+InquiryCofinal', '+InquiryEventBoundary', '+InquiryThreshold', '+InquiryCompression',
                 '+InquiryOccurrence', '+InquiryWaiting', '+InquiryWaitingTime', '+InquiryCarry', '+InquiryProvision', '+InquirySymmetry',
                 '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance',
-                '+InquiryBranching', '+InquiryReserve', '+InquiryCarrierLoop',
+                '+InquiryBranching', '+InquiryReserve', '+InquiryCarrierLoop', '+CarrierWidth',
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -165,7 +165,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaPrincipleContact',
            'ActicaAimTrace', 'ActicaAimMachine', 'ActicaAimRun', 'ActicaAimFork',
            'ActicaAimThreshold', 'ActicaAimTiming', 'ActicaAimSignal',
-           'ActicaAimReserve', 'ActicaAimGoal', 'ActicaAimSource')
+           'ActicaAimReserve', 'ActicaAimGoal', 'ActicaAimSource', 'ActicaCarrier')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -223,7 +223,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
           f'{len(public)} public theorems. Allowed axioms: propext, Quot.sound', flush=True)
     if args.replay_kernels:
         # Include the constructive realizations as well as the theorem inventory.
-        public.update(('UHM.RefusalObservation.Rank.canonical', 'UHM.EndogenousActions.exchange',
+        public.update(('UHM.ActicaCarrier.Law.cert', 'UHM.ActicaCarrier.Law.apparatus',
+                       'UHM.RefusalObservation.Rank.canonical', 'UHM.EndogenousActions.exchange',
                        'UHM.ActicaSelection.embed', 'UHM.ObservableCuts.cut', 'UHM.LocalChanges.restrict',
                        'UHM.GeneratedClosure.advance', 'UHM.GeneratedClosure.history',
                        'UHM.GeneratedClosure.rank', 'UHM.InformationLaws.mask',

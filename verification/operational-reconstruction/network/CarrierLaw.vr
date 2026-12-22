@@ -1,0 +1,84 @@
+// Signs a,b at one port and c,d at the other, for commands i,j.
+// Test all four input pairs and an explicit witness for a collision.
+fn swapped(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let mm = (a==d)&&(c==b);
+    let mp = (a==!d)&&(!c==b);
+    let pm = (!a==d)&&(c==!b);
+    let pp = (!a==!d)&&(!c==!b);
+    let q = a!=d;
+    let hit = (a==(d!=q))&&((c!=q)==b);
+    let flat = (a!=b)==(c!=d);
+    ((((mm||mp)||pm)||pp)==flat)&&(hit==flat)
+}
+
+// Possible tables after the first six answers 100000, with at most
+// one transient error. Track both whether it was spent and whether an
+// additional disagreement occurred. No assumption on the seventh answer.
+fn revisit(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let z = a!=d;
+    let u = b!=d;
+    let v = c!=d;
+    let w = (a!=b)!=c;
+    let paid2 = (!c)||b;
+    let paid3 = paid2||z;
+    let paid4 = paid3||a;
+    let paid5 = paid4||u;
+    let spent = paid5||v;
+    let bad2 = (!c)&&b;
+    let bad3 = bad2||(paid2&&z);
+    let bad4 = bad3||(paid3&&a);
+    let bad5 = bad4||(paid4&&u);
+    let bad6 = bad5||(paid5&&v);
+    let possible = ((!a)&&(!b))&&(!d);
+    ((!bad6)==possible)&&(bad6||(spent&&(c==w)))
+}
+
+// Two ways to evaluate the same three basis inputs after arbitrary
+// changes of their local sign frames and those of the intermediates.
+fn associator(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,g:Bool)->Bool
+    ensures result
+{
+    let l = ((a!=b)!=c)!=((c!=d)!=e);
+    let r = ((b!=d)!=g)!=(!((a!=g)!=e));
+    l!=r
+}
+
+// A repeated nonzero displacement alternates between two ports.
+// Validate both possible starting polarities, including the converse.
+fn returns(a:Bool,b:Bool,s:Bool)->Bool
+    ensures result
+{
+    let first = a!=s;
+    let second = b!=first;
+    let third = a!=second;
+    let fourth = b!=third;
+    let fifth = a!=fourth;
+    ((second!=s)==(a!=b))&&(fourth==s)&&(fifth==first)
+}
+
+// Decode both completions of the first six measurements. An omitted
+// seventh line is harmless precisely for the clean or last-fault cases.
+fn early_stop(a:Bool,b:Bool,c:Bool,d:Bool,e:Bool,f:Bool,g:Bool)->Bool
+    ensures result
+{
+    let x = (a!=c)!=e;
+    let y = (b!=c)!=f;
+    let z = (d!=e)!=f;
+    let p = a!=(x&&!y&&!z);
+    let q = b!=(!x&&y&&!z);
+    let r = d!=(!x&&!y&&z);
+    let s = f!=(!x&&y&&z);
+    let u = a!=(!x&&y&&z);
+    let v = b!=(x&&!y&&z);
+    let w = d!=(x&&y&&!z);
+    let t = f!=(x&&!y&&!z);
+    let same = ((p==u)&&(q==v))&&((r==w)&&((s!=p)==(t!=u)));
+    let i = x!=g;
+    let j = y!=g;
+    let k = z!=g;
+    same==((i==j)&&(j==k))
+}

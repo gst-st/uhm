@@ -18,7 +18,8 @@ roots = ["Network", "WordResponse", "JointResponse", "WordGeometry", "Interactio
   "TripleParabola", "TripleParabolaFactor", "TripleMix", "TripleChord", "TripleCollision",
   "TripleFamily", "TriplePersistent", "TripleDisjoint", "TripleMidpoint", "TripleNested", "TripleDark", "TripleCoupled", "TripleHull", "TripleFrame", "TriplePencil", "TripleTransfer", "TripleFace", "TriplePivot", "TripleTransversal",
   "LawRescaling", "LawEmergence", "SourceOrigin", "SourceSurvey", "StressBounds", "DecisionMargin", "SignObstruction", "SignRigidity",
-  "ReportCode", "ReportBound"]
+  "ReportCode", "ReportBound", "LineSchedule", "AdaptiveLine", "PersistentLine",
+  "PortChart", "ActionPolarity", "CarrierWidth", "SwitchSource", "WeightedLines"]
 
 [[lean_exe]]
 name = "triple_family_replay"

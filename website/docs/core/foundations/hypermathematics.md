@@ -12,6 +12,8 @@ The answer is at most **three independent bits**, hence at most seven nonzero ad
 
 The restriction on cancellations carries physical content only if an experiment actually needs these pairs to remain distinguishable. A memory that merely stores bit strings has no such limit. Nor does existence of a maximum require a source to attain it. [Admission of actions](./admission-of-actions) · [Choice of seven](./why-seven)
 
+[From actions to signs](#carrier-law) · [When one reading per line is necessary](#repeat-test) · [What amplitudes change](#поглощение)
+
 ## §1. Layer zero: the distinction {#слой-различения}
 
 Use the two-element set $\Omega=\{\bot,\top\}$ as the alphabet of a single distinction. This is also the truth-value object of $\mathbf{Set}$. Connecting this binary test to a physical operation on a preparation is a further premise.
@@ -84,6 +86,44 @@ $$
 $$
 The five terms of the pentagon cancel in pairs after expanding each associator. That identity holds for every sign table. It cannot select which products preserve a norm. An arbitrary two-variable twist can change $\alpha$ and has more freedom than a change of basis.
 
+### When does an action have to carry a sign? {#carrier-law}
+
+Two known preparations receive the same command. They arrive together, without labels telling which came first. A receiver needs to reproduce a different effect for each command. Can it do so from this pair alone? This question can be decided before introducing amplitudes.
+
+**[P] Visible switches.** At a reference port $o$, switch $S_x$ takes the display to $x$. Use one switch per port and check that $S_o$ does nothing. For every pair and every starting port, test
+$$
+S_x S_y S_x S_y z=z.
+$$
+**[T]** Taking $y=o$ gives involutions. Each product is its own inverse, hence the switches commute. Acting on the origin now gives $S_{S_x y}z=S_x S_y z$. Scan a complete finite list of ports. Each switch reaching outside the set already generated makes a disjoint copy of that set. An intersection would put the new switch inside by cancellation. The scan constructs a binary address for every port, with $S_i x=i+x$. Both the width $k$ and the coordinates are outputs of the scan. This test concerns the display. A hidden state need not return with it.
+
+**[P] Resolving a port.** A second probe assigns a nonnegative integer level and separates states within each port. Any state can be moved to any other while preserving strict betweenness within a port, allowing reversal. Two preparations at the origin are distinguishable. The reference actions $T_i$ lift the visible switches, preserve distinctions and include the identity at zero.
+
+**[T]** No level can lie strictly between two others at the same port. Otherwise take a triple with least middle level and move its middle state to the lower one. The image would be a triple with a lower middle. Transporting the two preparations therefore exhausts every port. Call the transported pair $L(x,0),L(x,1)$. An injective action permutes the pair. Measure which member receives the first input. The second output is then fixed by
+$$
+T_i L(x,b)=L(i+x,f(i,x)+b),\qquad f(0,x)=f(i,0)=0.
+$$
+The least-level argument uses well-foundedness. Integer levels extending without bound in both directions admit translations preserving betweenness and have no such minimum.
+
+**When a preparation can act.** Check that $L(i,0)$ acts by $T_i$ and that $L(i,1)$ reaches the same visible port with a distinguishable result on every input. The second command must take the remaining slot. Thus
+$$
+L(i,a)L(x,b)=L(i+x,a+b+f(i,x)).
+$$
+Writing $L(x,b)$ as $(-1)^b e_x$ gives the signed basis law. Adding real amplitudes and extending by bilinearity still require a superposition experiment.
+
+**Why the four signs are linked.** For two different commands $i,j$, ordered outputs already distinguish them. A collision after swapping can only come from input ports $u=x+i,v=x+j$. With input polarities $p,q$ it requires
+$$
+f(i,u)+p=f(j,v)+q,\qquad f(i,v)+q=f(j,u)+p.
+$$
+These equations have a solution exactly when the four entries sum to zero. Set $p=0$ and solve the first for $q$. Consequently reproducing distinct effects from the unordered pair is **equivalent** to odd parity on every such rectangle. The receiver tries both matchings, computes the displacement from the first input and checks both outputs. Any successful match gives the same command. If an independent tag survives, or two commands may have the same effect, this argument no longer forces the signs. At three bits every valid table has $\alpha(1,2,4)=1$. The two bracketings differ in sign, even though composition of maps is associative.
+
+**What the foundations allow.** In a common model of all thirteen Actica conditions let $d=(x,b)$ and set
+$$
+(m,i,a)\cdot(n,x,b)=(n+m,i+x,a+b+f(i,x)).
+$$
+Any table with zero axes works. At resource one the self-description $(1,0,0)$ advances depth and preserves the entire label $d$, satisfying the Autogeny reproduction certificate. The certificate tests the label, with no extra validity or goal restriction. In the unsigned case $f=0$, the identity and the shift by $i\ne0$ give the same unordered pair on $(0,0),(i,0)$. In the three-bit case all sixteen tables below admit the receiver. The difference is **which effect must survive a loss of information**. Ordinary self-reproduction alone leaves that choice open.
+
+[Switches](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PortChart.lean) · [Polarity and recovery](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionPolarity.lean) · [Strict source and reproduction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaCarrier.lean) · [Verum, local identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierLaw.vr)
+
 ### Why one calibration suffices at three bits {#единственность-калибровки}
 
 **T-281.** Fix a unit $e_0$. For distinct rows $i,j$ and columns $u,v$ satisfying $u+v=i+j$, require
@@ -122,9 +162,35 @@ The binary sum of the labels at which $y$ is one vanishes. Indeed each of $a,b,c
 
 **Why seven readings?** Even if each next binary question depends on earlier replies, a fixed hidden table produces $n+1$ different histories at depth $n$ under at most one flip. The first different error position separates them. A correct decoder needs disjoint histories for different tables, so $16(n+1)\le2^n$. This fails through six and is tight at seven. Early stopping with a worst-case bound can be padded by ignored questions. This proves an optimum for a fixed table under one binary substitution, with no assumption of independent errors.
 
-**Why three address bits?** Suppose we must distinguish at least two possible calibrations despite one arbitrary substitution, reading at most once per distinct line. There are $(2^k-1)(2^k-2)/6$ lines because each has six ordered generating pairs. At $k\le2$ there is at most one reading. An all-zero report can then be produced from either candidate. Four bits are [inconsistent](#линейная-несовместность), and the construction above works at three. This selection needs neither perfect coverage as a premise nor a preference for the largest algebra. It does require the signed product, distinct calibrations in a fixed frame and the ban on repeated line readings. Three repeated uses of the same binary channel with majority voting could otherwise protect a single distinction.
+**Transient errors and address width.** Reading each line at most once allows $(2^k-1)(2^k-2)/6$ queries because each line has six ordered generating pairs. At $k\le2$ there is at most one query. It cannot separate two calibrations under one substitution. With retries, three readings of the single line and a majority vote already protect one distinction. The restriction on retries matters for transient errors.
 
 [Lean, reconstruction and width](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReportCode.lean) · [Lean, adaptive bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReportBound.lean) · [Verum, both decoding directions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReportCode.vr) · [Independent control](/docs/reference/falsifiability#sign-control)
+
+### When must every line be read exactly once? {#repeat-test}
+
+A transient error changes one answer. A persistent fault reverses one physical line, including retries and the other five ordered pairs representing it. Allow no fault in either model as well. In all cases the frame and the table remain fixed.
+
+**[T] Selecting the width without banning retries.** Require [recovery of the common instruction](#carrier-law) and the ability to distinguish at least two calibrations by product signs despite one persistent fault. The first task bounds $k$ above by three. At $k\le2$ even access to every entry of the table cannot solve the second task. The axes and diagonal are fixed. On any proper line the relative sign of two admissible tables is unchanged by exchanging the arguments or adding one to the other. At two bits the six orders form a single line. One fault on that line in the first apparatus exactly mimics the second. At three bits a line inversion changes exactly one of the seven readings. The decoder above corrects it. This proves $k=3$ for this pair of tasks, with no prior choice of width, perfect coverage or number of trials.
+
+**[T] A fixed schedule, one transient error.** Require all sixteen tables to be identifiable with seven line queries. Let $m_l$ be the number of times line $l$ is queried. Changing one basis sign at a point changes the three lines through it. These two tables need at least three differing answers to correct one substitution. Sum the three bounds for the points on $l$. Every other line meets it once, and $l$ counts three times. Hence
+$$
+9\le 7+2m_l.
+$$
+Each line occurs at least once and the budget makes it exactly once. This conclusion uses the full family of tables. It cannot justify selecting that family in advance.
+
+**[T] Adaptive queries, one transient error.** Read the first six lines in order. After $100000$ only $0000000$ and $1000011$ remain possible. Both have spent their single error, at the first or the sixth answer. Querying the first line again returns the missing seventh bit in either case. On every other prefix query line seven. Both branches of the repeat matter and the resulting tree is optimal. Adaptivity alone invalidates the fixed-schedule conclusion.
+
+**[T] Adaptive queries, one persistent fault.** If the receiver must recover the table **and locate the fault**, every path visits every line. Otherwise flip the unvisited bit. Both reports are realizable, and a deterministic receiver sees identical answers but owes different results. A budget of seven forces a single visit to each.
+
+If the table alone matters, omitting line $l$ requires the syndrome to be zero or $l$. Only then can both completions correct to the same table. Two different omissions would allow a double flip as well, so at least six visits remain necessary. A faulty line can be skipped only when the same line is skipped on the clean path for that table. Thus at most two of the eight fault scenarios save a visit. After six distinct readings, decode both completions and stop if they agree. This attains the exact minimum
+$$
+2\cdot6+6\cdot7=54
+$$
+summed over the eight cases for **each** table. The mean is $6.75$ only under equal weights. The worst case is seven. These are limits on information, with no implication that a physical reading consumes its carrier.
+
+**Can the same carrier be reused?** Compare any nonzero $i$ with the idle command. Odd parity gives $f(i,x+i)+f(i,x)=1$. Thus $T_i^2$ restores the address and reverses the polarity, while $T_i^4$ restores the entire initial state. In the [Actica and Autogeny model](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaCarrier.lean) a fifth application repeats the first answer for all 16 calibrations. Each step receives one unit of resource. Observation in this model preserves the output. A physical single-use restriction would require an additional mechanism such as destruction of the carrier upon reading.
+
+[From switch tests to width](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SwitchSource.lean) · [Physical faults](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierWidth.lean) · [Fixed order](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/LineSchedule.lean) · [Adaptive repeat](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/AdaptiveLine.lean) · [Fault location and exact cost](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PersistentLine.lean) · [Verum, repeat test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierLaw.vr)
 
 ## §6. Which symmetry survives a measurement? {#машинерия-измерений}
 
@@ -173,7 +239,11 @@ Multiply their fifteen required products. Each table entry occurs an even number
 
 ## §8. What transfers to other models? {#поглощение}
 
-A one-dimensional grading gives $e_i e_x=\lambda(i,x)e_{i+x}$. It even allows zero coefficients. The rectangle test uses unit magnitudes. For example, change the single product $e_1e_2$ in a quaternion table to $2e_3$. The grading survives, but the original Euclidean norm no longer composes. A transfer of the theorem needs the coefficient rule as well as the addresses.
+**A four-bit counterexample.** Keep $e_0$ as unit, $e_i^2=-e_0$ for $i\ne0$ and $e_i e_j=\lambda(i,j)e_{i+j}$. List the 35 lines as increasing triples in lexicographic order. Assign magnitudes 2 through 36 in that order. Use positive signs for cyclic orders of the triple and negative signs for the reverse. Distinct nonzero addresses still anticommute. Every product of two pairs with coefficients $\pm1$ and distinct addresses within each pair is nonzero. Yet
+$$
+e_1e_2=2e_3,\qquad (5e_1-e_8)(5e_4+3e_{13})=0.
+$$
+[The check of all signed pairs and the exact zero](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/WeightedLines.lean) explains why measuring the response magnitude matters. Tests for cancellation with equal input magnitudes miss a separate channel of information in the output amplitudes.
 
 The [shared-register theorem](/docs/reference/premises#shared-register) combines this upper bound with perfect one-error coverage. It singles out seven positions without a maximality postulate **if** both tasks use the same register.
 

@@ -9,6 +9,8 @@ Press two buttons in sequence. Now undo what would have happened had you pressed
 
 [When two actions suffice](./context-and-order) derives both information-loss tests from experiments with neighbouring states and permutations of commands. It also gives a test for interaction inside a larger source.
 
+**Two laws of composition.** Here a composite command acts by sequential execution. In the [experiment with two unlabelled carriers](/docs/core/foundations/hypermathematics#carrier-law) the maps still compose associatively, but using an output as a new command gives opposite signs for the two bracketings on addresses $1,2,4$. One comparison of bracketings in a fixed frame separates these claims.
+
 ## From action to a repeatable experiment {#source}
 
 [P] Select a finite closed sector of Actica. Identify two objects when the available probes cannot distinguish them under any further substitutions into either argument of the action. A class can act and can serve as a preparation. In $ab$, command $b$ acts first. Check three properties on these classes.
