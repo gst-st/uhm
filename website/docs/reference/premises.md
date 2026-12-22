@@ -10,6 +10,21 @@ description: "Operational primitives, selected state models and independently te
 
 Actica supplies evaluations. Autogeny adds a specified form of reproduction. To obtain an experiment, state separately which evaluations have accessible names, which commands are executable, how a record persists and what observations determine success. [A source with a moving evaluation and no moving internal command](../core/foundations/common-history#outcome) separates these obligations. [Two sources agreeing on one history](../core/foundations/first-bit#start) show why feedback needs an intervention off that history.
 
+### What the foundations actually constrain {#scale-scope}
+
+[P] Keep the following levels separate when testing [convergence](../core/foundations/law-selection#common-limit).
+
+| Level | What the argument uses | What still needs a witness |
+|---|---|---|
+| Foundations of Mathematics, §2.5 | An articulation is available to a later act, possibly erasure | That all distinguishing records persist |
+| Diakrisis, ch. 12, and the strict Lean signature | In `SatAll13Act`, A-2 gives evaluation of identity on objects and a designated activation, A-4 evaluates a name on an object, A-7 compares objects for a chosen activation and embedding | Accessibility of the activation functor, functoriality of the naming map on higher cells and coherent comparison of functors in the stronger formulation |
+| Autogeny | `SelfReproCert` implements a valid successor preserving the specified organization with the supplied resource | A supply in every round, equality with self-application, access to every context |
+| MSFS, conditional AC/OC comparison | Operations transfer when the comparison descends and preserves them | Comparison maps on the proposed carriers and compatibility with the selected operations |
+
+[T] For an arbitrary binary table and a deterministic update preserving the specified organization, the [strict construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaScaleExamples.lean) realizes the table on a payload with decidable equality and the update by certified production. A pulse applies the binary table to a named payload and the prepared one. Depth and command data remain explicit. Therefore a property that fails for one such table cannot follow for **every** such payload from the strict conditions alone. This argument does not settle independence for the stronger functorial axioms.
+
+[P] A time block is an executable word, not necessarily a named primitive. An identity evaluation need not be an available command. A family of ordered actions, a rule that restricts their order and a probability distribution over orders define different experiments. The [finite census](./falsifiability#scale-census) tests unrestricted ordered actions only.
+
 ## Starting from a laboratory {#как-читать}
 
 A laboratory supplies typed preparations and processes, sequential and parallel wiring, and records for closed experiments. In the specified test class two preparations are operationally equivalent exactly when every allowed intervention gives the same record. Saying that a record is a probability distribution adds structure. A classical fair-coin laboratory with one fixed pointer can distinguish $n$ symbols for every finite $n$. The composition rules alone therefore determine neither complex amplitudes nor a seven-point alphabet. [Operational results](./network-results) · [Mathematical kernel](./mathematical-kernel).

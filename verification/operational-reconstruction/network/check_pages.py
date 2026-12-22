@@ -6,7 +6,8 @@ import os
 import re
 
 SITE=Path(__file__).resolve().parents[3]/'website'
-PAGES=('core/foundations/first-event', 'core/foundations/continuation-goal', 'core/foundations/axiom-septicity',
+PAGES=('core/foundations/law-selection', 'core/foundations/from-action-to-physics', 'reference/premises',
+       'core/foundations/first-event', 'core/foundations/continuation-goal', 'core/foundations/axiom-septicity',
        'core/dynamics/viability', *('core/structure/dimension-' + axis for axis in 'asdleou'),
        'proofs/gap/fano-channel', 'proofs/gap/triple-stability', 'core/foundations/selective-symmetry', 'consciousness/overview',
        'applied/coherence-cybernetics/axiomatics', 'applied/coherence-cybernetics/introduction', 'applied/coherence-cybernetics/sensorimotor',

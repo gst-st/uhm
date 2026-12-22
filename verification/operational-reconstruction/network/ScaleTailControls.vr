@@ -1,0 +1,84 @@
+// Two coordinates. Command false duplicates the left bit, true the right.
+type Pair is ZZ | ZO | OZ | OO;
+fn left(x:Pair)->Bool {
+    match x { Pair.OZ=>true,Pair.OO=>true,_=>false }
+}
+fn right(x:Pair)->Bool {
+    match x { Pair.ZO=>true,Pair.OO=>true,_=>false }
+}
+fn same(x:Pair,y:Pair)->Bool {
+    match x {
+        Pair.ZZ=>match y { Pair.ZZ=>true,_=>false },
+        Pair.ZO=>match y { Pair.ZO=>true,_=>false },
+        Pair.OZ=>match y { Pair.OZ=>true,_=>false },
+        Pair.OO=>match y { Pair.OO=>true,_=>false }
+    }
+}
+fn act(a:Bool,x:Pair)->Pair {
+    let bit = if a { right(x) } else { left(x) };
+    if bit { Pair.OO } else { Pair.ZZ }
+}
+fn merges(a:Bool,x:Pair,y:Pair)->Bool {
+    same(act(a,x),act(a,y))
+}
+
+// Each generator fixes both diagonal states and has no other outputs.
+// Appending any generator leaves that map unchanged, so the two maps
+// exhaust all nonempty words. Even the empty word fixes ZZ and OO.
+fn scale_pair_rank(a:Bool,b:Bool,x:Pair)->Bool
+    ensures result
+{
+    let u = act(a,x);
+    let lo = act(a,Pair.ZZ);
+    let hi = act(a,Pair.OO);
+    same(lo,Pair.ZZ)&&same(hi,Pair.OO)&&(!same(lo,hi))&&
+        (same(u,lo)||same(u,hi))&&same(act(b,u),u)
+}
+
+// Both first letters occur at every positive length. Their kernels
+// intersect in E and their union is C (already containing the diagonal).
+fn scale_pair_relations(x:Pair,y:Pair)->Bool
+    ensures result
+{
+    let l = merges(false,x,y);
+    let r = merges(true,x,y);
+    let e = l&&r;
+    let c = l||r;
+    (l==(left(x)==left(y)))&&(r==(right(x)==right(y)))&&
+        (e==same(x,y))&&(c==((left(x)==left(y))||(right(x)==right(y))))
+}
+
+// ZZ and OO cannot merge. Either off-diagonal state supplies a bridge
+// via two different kernels. Swapping the two commands changes the map.
+fn scale_pair_bridge(a:Bool)->Bool
+    ensures result
+{
+    let x = Pair.ZZ;
+    let y = if a { Pair.OZ } else { Pair.ZO };
+    let z = Pair.OO;
+    merges(a,x,y)&&merges(!a,y,z)&&(!merges(!a,x,y))&&
+        (!merges(false,x,z))&&(!merges(true,x,z))&&
+        same(act(!a,act(a,y)),x)&&same(act(a,act(!a,y)),z)
+}
+
+// All pairs of maps on one bit, including permutations and constants.
+// The only distinct unordered pair either merges or stays that pair.
+// A constant letter suffices for C. For E both must be constant since
+// a separating letter can repeat indefinitely. Test reflection at both.
+fn image(x:Bool,u:Bool,v:Bool)->Bool {
+    if x { v } else { u }
+}
+fn scale_two_maps(a0:Bool,a1:Bool,b0:Bool,b1:Bool)->Bool
+    ensures result
+{
+    let e = (a0==a1)&&(b0==b1);
+    let c = (a0==a1)||(b0==b1);
+    let aa = image(a0,a0,a1)==image(a1,a0,a1);
+    let ab = image(a0,b0,b1)==image(a1,b0,b1);
+    let ba = image(b0,a0,a1)==image(b1,a0,a1);
+    let bb = image(b0,b0,b1)==image(b1,b0,b1);
+    let afterA = aa&&ab;
+    let afterB = ba&&bb;
+    let reflect = ((!afterA)||e)&&((!afterB)||e);
+    ((afterA&&afterB)==e)&&((aa||ab||ba||bb)==c)&&((e==c)==reflect)
+}

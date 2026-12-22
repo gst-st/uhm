@@ -11,6 +11,12 @@ Each pair of sites has a clock. Connect two pairs without changing the rule at e
 
 [T] Every command sequence projects to a path of classes. Each such path can be executed from any representative of its starting class. Count one event exactly when the class changes. A lamp may stay dark while a change takes place if a later test can reveal it. The order of application and the choice of elementary commands are inputs. No physical duration has been assigned.
 
+### Which differences survive a long history? {#persistent}
+
+[T] Counting an event and identifying its enduring consequences require different comparisons. Two states can give different readings now and become identical under every sufficiently long continuation. The [common partition test](./law-selection#finite-test) determines when the surviving distinctions are independent of the order of future actions. Under its finite hypotheses the remaining actions permute the classes. The permutation can keep moving even after the partition has stabilized.
+
+[P] Before reading a physical clock from this quotient, check whether the grouping of steps retained its phase. Observing a toggle only every second step loses every tick although the two initial settings remain distinct. [Scale tests](./law-selection#scale-transport)
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.

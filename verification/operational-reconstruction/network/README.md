@@ -2,6 +2,21 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Does composition select one partition of the starting states?
+
+[ScaleTail](ScaleTail.lean) separates merger under some word from merger under every sufficiently long word. [ScaleDepth](ScaleDepth.lean) counts the successive classes and [ScaleWitness](ScaleWitness.lean) proves optimality of the N−1 threshold and correctness of the executable decision. [ScaleImage](ScaleImage.lean) constructs minimum-rank words and inverses on moving images. [ScaleLimit](ScaleLimit.lean) derives the permutation criterion. Its `at_scale` characterizes a proposed horizon on arbitrary carriers without enumerating the states. [ScaleBlocks](ScaleBlocks.lean) separates grouping time from grouping states, including conjugacy for exact changes of description.
+
+[ActicaScaleLaw](../ActicaScaleLaw.lean) connects both argument positions and the selected update to the interval of congruences. [ActicaScaleExamples](../ActicaScaleExamples.lean) checks the actual paid payload, opposite verdicts with the same update, and unbounded delay. [Verum](ScaleTail.vr) checks five transport, cancellation and kernel arguments. [Finite controls](ScaleTailControls.vr) check the two-bit example and composition. The depth bound and the two-sided quotient theorem are in Lean.
+
+From this directory, run the full labelled two-command census on two and three states with the project's Lean toolchain.
+
+```bash
+set -o pipefail
+lake env lean -DwarningAsError=true --run checks/ScaleCensus.lean | python3 -B check_scale_census.py
+```
+
+Build `lake build +ScaleWitness` first on a fresh checkout. The second calculation follows the sets of all maps at each word length until the whole set repeats, including cycles of length greater than one. Missing or surplus verdicts fail the comparison.
+
 ## Which physical distinctions must survive?
 
 * [TraceDelay](../ActicaTraceDelay.lean) gives the exact local test for total actions and constructs a uniform translation at finite operational capacity. [TraceShield](../ActicaTraceShield.lean) derives persistence of common successful probes from a morphism realizing the actual update. The eraser and extra-display controls distinguish the roles of transport and separation.

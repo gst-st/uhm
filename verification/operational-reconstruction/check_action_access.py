@@ -32,6 +32,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance',
                 '+InquiryBranching', '+InquiryReserve', '+InquiryCarrierLoop', '+CarrierWidth', '+EffectSchedule', '+PairAmbiguity',
                 '+LayerRenewal', '+PortChart', '+TraceBoundary', '+TraceSimple',
+                '+ScaleTail', '+ScaleDepth', '+ScaleBlocks', '+ScaleImage', '+ScaleLimit', '+ScaleWitness',
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -171,7 +172,8 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaEffectChannels', 'ActicaRenewalLift', 'ActicaRepertoire',
            'ActicaRepertoireRank', 'ActicaRepertoireCost', 'ActicaRepertoireTape',
            'ActicaRepertoireExamples', 'ActicaTraceDelay', 'ActicaTraceShield',
-           'ActicaTraceWindow', 'ActicaTraceWheel', 'ActicaTracePort', 'ActicaTraceCost')
+           'ActicaTraceWindow', 'ActicaTraceWheel', 'ActicaTracePort', 'ActicaTraceCost',
+           'ActicaScaleLaw', 'ActicaScaleExamples')
 if len(modules) != len(set(modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -229,6 +231,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
           f'{len(public)} public theorems. Allowed axioms: propext, Quot.sound', flush=True)
     if args.replay_kernels:
         # Include the constructive realizations as well as the theorem inventory.
+        public.update(('UHM.ScaleTail.Menu.verdict', 'UHM.ScaleImage.backward',
+                       'UHM.ActicaScale.Realization.cell', 'UHM.ActicaScale.extend'))
         public.update(('UHM.TraceShield.Control.erase', 'UHM.TraceDelay.common',
                        'UHM.TraceWheel.cell', 'UHM.TracePort.port'))
         public.update(('UHM.ActicaRenewalLift.Lawful.hom', 'UHM.ActicaRepertoire.Coherent.store',

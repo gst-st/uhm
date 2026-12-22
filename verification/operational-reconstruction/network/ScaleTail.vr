@@ -1,0 +1,92 @@
+// Long(n,w) means n <= length(w). E is the existence of a threshold n
+// above which every word merges the pair. A witness for C is a single
+// word and a path between its two results. Existentials are eliminated
+// by passing their witnesses to a continuation with arbitrary target R.
+
+// E implies C. For a nonempty alphabet use n copies of one letter.
+// The proof only needs a supply of words meeting each threshold.
+public theorem scale_tail_witness(
+    X:Type,W:Type,N:Type,E:fn(X,X)->Type,run:fn(W,X)->X,Long:fn(N,W)->Type,
+    unpack:fn<i:meta X,j:meta X,R:meta Type>(E(i,j),
+        fn<n:meta N>(fn<w:meta W>(Long(n,w))->Path<X>(run(w,i),run(w,j)))->R)->R,
+    fill:fn(N)->W,enough:fn<n:meta N>()->Long(n,fill(n)),
+    x:X,y:X,tied:E(x,y),R:Type,accept:fn<w:meta W>(Path<X>(run(w,x),run(w,y)))->R):R
+proof = unpack(x,y,R,tied,
+    |n:N| |tail:fn<w:meta W>(Long(n,w))->Path<X>(run(w,x),run(w,y))|
+    accept(fill(n),tail(fill(n),enough(n))));
+
+// E descends through every fixed prefix p with the same threshold.
+// cat(p,w) executes p first. The composition equation is supplied as
+// transport in any predicate, once for each of the two inputs.
+public theorem scale_tail_preserve(
+    X:Type,W:Type,N:Type,E:fn(X,X)->Type,run:fn(W,X)->X,Long:fn(N,W)->Type,
+    unpack:fn<i:meta X,j:meta X,R:meta Type>(E(i,j),
+        fn<n:meta N>(fn<w:meta W>(Long(n,w))->Path<X>(run(w,i),run(w,j)))->R)->R,
+    pack:fn<i:meta X,j:meta X,n:meta N>(
+        fn<w:meta W>(Long(n,w))->Path<X>(run(w,i),run(w,j)))->E(i,j),
+    cat:fn(W,W)->W,p:W,
+    longer:fn<n:meta N,w:meta W>(Long(n,w))->Long(n,cat(p,w)),
+    compose:fn<w:meta W,i:meta X,P:meta fn(X)->Type>(P(run(cat(p,w),i)))->P(run(w,run(p,i))),
+    x:X,y:X,tied:E(x,y)):E(run(p,x),run(p,y))
+proof = unpack(x,y,E(run(p,x),run(p,y)),tied,
+    |n:N| |tail:fn<w:meta W>(Long(n,w))->Path<X>(run(w,x),run(w,y))|
+    pack(run(p,x),run(p,y),n,|w:W| |late:Long(n,w)|
+        compose(w,y,|z:X| run(w,run(p,x))==z,
+            compose(w,x,|z:X| z==run(cat(p,w),y),
+                tail(cat(p,w),longer(n,w,late))))));
+
+// If C implies E then each letter reflects E. Pick a merging suffix
+// by scale_tail_witness and put the letter before it on both inputs.
+public theorem scale_tail_reflect(
+    X:Type,W:Type,A:Type,E:fn(X,X)->Type,run:fn(W,X)->X,
+    f:fn(A,X)->X,cons:fn(A,W)->W,
+    first:fn<a:meta A,w:meta W,i:meta X,P:meta fn(X)->Type>(
+        P(run(w,f(a,i))))->P(run(cons(a,w),i)),
+    pick:fn<i:meta X,j:meta X,R:meta Type>(E(i,j),
+        fn<w:meta W>(Path<X>(run(w,i),run(w,j)))->R)->R,
+    common:fn<i:meta X,j:meta X,w:meta W>(Path<X>(run(w,i),run(w,j)))->E(i,j),
+    x:X,y:X,b:A,merged:E(f(b,x),f(b,y))):E(x,y)
+proof = pick(f(b,x),f(b,y),E(x,y),merged,
+    |w:W| |hit:Path<X>(run(w,f(b,x)),run(w,f(b,y)))|
+    common(x,y,cons(b,w),
+        first(b,w,y,|z:X| run(cons(b,w),x)==z,
+            first(b,w,x,|z:X| z==run(w,f(b,y)),hit))));
+
+// Conversely, reflect E along a common execution from (x,y).
+// The fold is independent of E and includes the empty word. Its motive
+// says that agreement at the current pair implies agreement at (x,y).
+// At the endpoint, determinism gives a threshold of zero.
+public theorem scale_tail_fold(
+    X:Type,W:Type,A:Type,N:Type,E:fn(X,X)->Type,run:fn(W,X)->X,f:fn(A,X)->X,
+    Long:fn(N,W)->Type,zero:N,
+    pack:fn<i:meta X,j:meta X,n:meta N>(
+        fn<w:meta W>(Long(n,w))->Path<X>(run(w,i),run(w,j)))->E(i,j),
+    push:fn<v:meta W,i:meta X,j:meta X>(Path<X>(i,j))->Path<X>(run(v,i),run(v,j)),
+    reflect:fn<a:meta A,i:meta X,j:meta X>(E(f(a,i),f(a,j)))->E(i,j),
+    x:X,y:X,w:W,
+    word:fn<M:meta fn(X,X)->Type>(M(x,y),
+        fn<a:meta A,i:meta X,j:meta X>(M(i,j))->M(f(a,i),f(a,j)))->M(run(w,x),run(w,y)),
+    hit:Path<X>(run(w,x),run(w,y))):E(x,y)
+proof = word(|i:X| |j:X| forall h:E(i,j). E(x,y),
+    |h:E(x,y)| h,
+    |a:A| |i:X| |j:X| |ih:fn(E(i,j))->E(x,y)| |h:E(f(a,i),f(a,j))|
+        ih(reflect(a,i,j,h)),
+    pack(run(w,x),run(w,y),zero,|v:W| |late:Long(zero,v)|
+        push(v,run(w,x),run(w,y),hit)));
+
+// Let m have an image on which all continuations are injective (safe).
+// For finite states, a minimum-rank word has this property. Assuming
+// C implies E, any collision belongs to ker(m). Taking w and m in
+// either order therefore identifies all such kernels.
+public theorem scale_tail_kernel(
+    X:Type,W:Type,E:fn(X,X)->Type,run:fn(W,X)->X,
+    pick:fn<i:meta X,j:meta X,R:meta Type>(E(i,j),
+        fn<w:meta W>(Path<X>(run(w,i),run(w,j)))->R)->R,
+    common:fn<i:meta X,j:meta X,w:meta W>(Path<X>(run(w,i),run(w,j)))->E(i,j),
+    preserve:fn<p:meta W,i:meta X,j:meta X>(E(i,j))->E(run(p,i),run(p,j)),
+    m:W,safe:fn<v:meta W,i:meta X,j:meta X>(
+        Path<X>(run(v,run(m,i)),run(v,run(m,j))))->Path<X>(run(m,i),run(m,j)),
+    x:X,y:X,w:W,collision:Path<X>(run(w,x),run(w,y))):run(m,x)==run(m,y)
+proof = pick(run(m,x),run(m,y),run(m,x)==run(m,y),
+    preserve(m,x,y,common(x,y,w,collision)),
+    |v:W| |hit:Path<X>(run(v,run(m,x)),run(v,run(m,y)))| safe(v,x,y,hit));

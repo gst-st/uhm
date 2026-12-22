@@ -288,6 +288,21 @@ Fix the commands, channel, starting preparation, admissible writes and their pri
 
 In the [computational control](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/DimensionSweep.lean) the instrument saw scalar responses only for words of length at most two. For 625 pairs of integer grid displacements an independent determinant and search through four steps gave one point, 128 lines and 496 planes. Another 63 instruments matched short calibration and departed on the first step past their respective marks. These are constructed examples.
 
+## Is the same information left after different histories? {#scale-census}
+
+[P] Declare the carrier, the total commands, every admissible order and the equality test for final states. Compare each pair of preparations under the **same** word. Two words with equally many outputs can disagree about which pair merged. If equality is inferred from readings, first justify [separation](../core/foundations/retention#trace-paid).
+
+[T] For a complete finite table with $N$ states, a pair merged by one word of length at least $N-1$ and separated by another of at least that length refutes [common convergence](../core/foundations/law-selection#finite-test). To decide the positive case use the recursion and cancellation test. Agreement on a sample of long words does not establish it.
+
+**Independent enumeration.** For two labelled commands, enumerate every ordered pair of maps on the same labelled set, including identical maps. The [Lean program](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/ScaleCensus.lean) uses the proven [finite test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleWitness.lean). A [second computation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_scale_census.py) starts with the identity, composes all current maps with each command and continues to exact repetition of the entire set of maps. The repeating part describes every remaining length. It uses no cutoff from the theorem. The two decisions agreed on every table.
+
+| States | Tables | Same partition | Same count only | Neither |
+|---|---|---|---|---|
+| 2 | 16 | 8 | 0 | 8 |
+| 3 | 729 | 141 | 24 | 564 |
+
+These counts describe labelled tables. They assign no probability to physical sources. Restricting the order or keeping only repeated copies of one command changes the question.
+
 ## Testing composition {#composition-test}
 
 Before recording observations, freeze the [commands, undo sequences, settings and units](../core/foundations/composition-and-geometry). Separate interventions, calibration and held-out tests.

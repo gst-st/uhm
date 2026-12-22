@@ -554,6 +554,80 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def scale_tail(name):
+        e, run, long, f = map(op, ('E', 'run', 'Long', 'f'))
+        a, b, m, n, p, v, w, x, y = 'abmnpvwxy'
+        word = [(w, 'W')]
+        world = [('X', universe), ('W', universe)]
+        execution = [('E', rel), ('run', arity('W', 'X', 'X'))]
+        actions = [*execution, ('f', arity('A', 'X', 'X'))]
+
+        def eq(u, z):
+            return 'id', 'X', u, z
+
+        def hit(t, u, z):
+            return eq(run(t, u), run(t, z))
+
+        def accept(u, z):
+            return quantify(word, arity(hit(w, u, z), 'R'))
+
+        def transport(binders, u, z):
+            return quantify([*binders, ('P', arity('X', universe))],
+                            arity(app('P', u), app('P', z)))
+
+        # E eliminates to one uniform threshold, C to one common word.
+        def eliminate(witness):
+            return quantify([*xs('ij'), ('R', universe)], arity(e(i, j), witness, 'R'))
+
+        tail = quantify(word, arity(long(n, w), hit(w, i, j)))
+        unpack = eliminate(quantify([(n, 'N')], arity(tail, 'R')))
+        pack = quantify([*xs('ij'), (n, 'N')], arity(tail, e(i, j)))
+        length = ('Long', arity('N', 'W', universe))
+        thresholds = [*world, ('N', universe), *execution, length, ('unpack', unpack)]
+        tied = [*xs('xy'), ('tied', e(x, y))]
+        if name == 'witness':
+            enough = quantify([(n, 'N')], long(n, app('fill', n)))
+            return telescope([
+                *thresholds, ('fill', arity('N', 'W')), ('enough', enough),
+                *tied, ('R', universe), ('accept', accept(x, y))], 'R')
+        if name == 'preserve':
+            cat = app('cat', p, w)
+            longer = quantify([(n, 'N'), *word], arity(long(n, w), long(n, cat)))
+            compose = transport([*word, (i, 'X')], run(cat, i), run(w, run(p, i)))
+            return telescope([
+                *thresholds, ('pack', pack), ('cat', arity('W', 'W', 'W')), (p, 'W'),
+                ('longer', longer), ('compose', compose), *tied], e(run(p, x), run(p, y)))
+
+        pick = eliminate(accept(i, j))
+        common = quantify([*xs('ij'), *word], arity(hit(w, i, j), e(i, j)))
+        if name == 'reflect':
+            first = transport([(a, 'A'), *word, (i, 'X')],
+                              run(w, f(a, i)), run(app('cons', a, w), i))
+            return telescope([
+                *world, ('A', universe), *actions, ('cons', arity('A', 'W', 'W')), ('first', first),
+                ('pick', pick), ('common', common), *xs('xy'), (b, 'A'),
+                ('merged', e(f(b, x), f(b, y)))], e(x, y))
+        if name == 'fold':
+            pred = op('M')
+            step = [(a, 'A'), *xs('ij')]
+            push = quantify([(v, 'W'), *xs('ij')], arity(eq(i, j), hit(v, i, j)))
+            reflect = quantify(step, arity(e(f(a, i), f(a, j)), e(i, j)))
+            advance = quantify(step, arity(pred(i, j), pred(f(a, i), f(a, j))))
+            fold = quantify([('M', rel)], arity(pred(x, y), advance, pred(run(w, x), run(w, y))))
+            return telescope([
+                *world, ('A', universe), ('N', universe), *actions, length, ('zero', 'N'),
+                ('pack', pack), ('push', push), ('reflect', reflect),
+                *xs('xy'), *word, ('word', fold), ('hit', hit(w, x, y))], e(x, y))
+        if name == 'kernel':
+            preserve = quantify([(p, 'W'), *xs('ij')], arity(e(i, j), e(run(p, i), run(p, j))))
+            safe = quantify([(v, 'W'), *xs('ij')],
+                            arity(hit(v, run(m, i), run(m, j)), hit(m, i, j)))
+            return telescope([
+                *world, *execution, ('pick', pick), ('common', common), ('preserve', preserve),
+                (m, 'W'), ('safe', safe), *xs('xy'), *word, ('collision', hit(w, x, y))],
+                hit(m, x, y))
+        raise ValueError(name)
+
     def trace_local():
         e, d, step, send, run = map(op, ('E', 'D', 'step', 'send', 'run'))
         a, b, w, x, y = 'abwxy'
@@ -706,7 +780,9 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'trace_local': trace_local, 'trace_reflect': trace_reflect,
+    return {**{'scale_tail_' + name: (lambda key=name: scale_tail(key))
+               for name in ('witness', 'preserve', 'reflect', 'fold', 'kernel')},
+            'trace_local': trace_local, 'trace_reflect': trace_reflect,
             'trace_paid': trace_paid, 'trace_cut': trace_cut,
             'repert_branch': repert_branch, 'repert_inside': repert_inside,
             'repert_pulse': repert_pulse, 'effect_return': effect_return, 'effect_probe': effect_probe, 'effect_stop': effect_stop,
@@ -780,6 +856,24 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('ScaleTail.vr', 'pi-id', 'scale_tail_witness', None,
+         'tied:E(x,y),R:Type', 'tied:E(x,x),R:Type'),
+        ('ScaleTail.vr', 'pi-id', 'scale_tail_preserve', None,
+         'Long(n,cat(p,w))', 'Long(n,cat(w,p))'),
+        ('ScaleTail.vr', 'pi-id', 'scale_tail_reflect', None,
+         'P(run(cons(a,w),i))', 'P(run(cons(a,w),f(a,i)))'),
+        ('ScaleTail.vr', 'pi-id', 'scale_tail_fold', None,
+         'M(f(a,i),f(a,j))', 'M(f(a,i),j)'),
+        ('ScaleTail.vr', 'pi-id', 'scale_tail_kernel', None,
+         'Path<X>(run(v,run(m,i)),run(v,run(m,j)))', 'Path<X>(run(m,run(v,i)),run(m,run(v,j)))'),
+        ('ScaleTailControls.vr', 'finite', 'scale_pair_rank', 16,
+         'same(act(b,u),u)', 'same(act(b,x),u)'),
+        ('ScaleTailControls.vr', 'finite', 'scale_pair_relations', 16,
+         'let e = l&&r', 'let e = l||r'),
+        ('ScaleTailControls.vr', 'finite', 'scale_pair_bridge', 2,
+         'merges(!a,y,z)', 'merges(a,y,z)'),
+        ('ScaleTailControls.vr', 'finite', 'scale_two_maps', 16,
+         '(!afterA)||e', '(!afterA)||c'),
         ('TraceDelay.vr', 'pi-id', 'trace_local', None,
          'E(run(send(a),D(i)),D(step(a,i)))', 'E(run(send(a),D(i)),step(a,D(i)))'),
         ('TraceDelay.vr', 'pi-id', 'trace_reflect', None,

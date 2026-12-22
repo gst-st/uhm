@@ -9,6 +9,8 @@ There are three different tests. Can we forget a distinction without losing a fu
 
 For an arbitrary action table, [where does a threshold come from?](./source-selection) The same question determines which instruments can distinguish two sources while keeping them running.
 
+[Convergence across orders](#common-limit) · [Changes of scale](#scale-transport) · [Limiting algebra](#latin)
+
 ## Which distinctions must survive? {#interval}
 
 [T] Take the action $m(a,x)$ of [Actica](./first-event#pair) and the update $d(x)$ actually selected by [Autogeny](./selective-symmetry#production). Keep them separate. A resource can realize a successor other than the diagonal $m(x,x)$. Specify which pairs $E$ a proposed description must identify and which readings must remain predictable. This choice defines the question.
@@ -24,6 +26,88 @@ $$
 [T] When the required pairs include production versus update and update versus diagonal, the witnessed resource implements self-application on classes. Two successive quotients by nested admissible relations give the same class as the direct projection. For distinct carriers, comparing just their generators suffices for all expressions if both maps into a common system preserve action and update. Dropping either input role or the selected update can hide a failure.
 
 For example, let one operation copy a hidden bit into an instruction register and another expose the register. Repeating either operation alone may leave the two initial reports identical. Executing the instruction and then exposing it separates them. This is how a mixed experiment removes a candidate law.
+
+## Do different orders leave the same distinctions? {#common-limit}
+
+Two switches control a pair of bits. One copies the first bit to both positions. The other copies the second. After any nonempty sequence the possible outputs are exactly $00$ and $11$. Yet one first switch keeps $01$ apart from $00$ and the other merges them. Even **the same set of final states** can encode different facts about the past.
+
+[P] Fix a nonempty family of total deterministic actions on a nonempty carrier. Every finite sequence must be available. Choose the states before the comparison. They may already be [classes of future responses](#interval). For a word $w$, let $wx$ denote its result on $x$. Compare the partition of **initial** states induced by equality of results. Convergence here means that all sufficiently long words induce exactly the same partition. The actual outputs may continue to move.
+
+Distinguish two relations.
+
+$$
+C(x,y)\iff\exists w\; wx=wy,\qquad
+E(x,y)\iff\exists n\;\forall w,\ |w|\ge n\Rightarrow wx=wy.
+$$
+
+$C$ asks whether one experiment can erase a difference. $E$ asks whether every sufficiently long experiment must erase it. The switches show that $C$ can even fail transitivity. The pairs $00,01$ and $01,11$ can merge, but $00,11$ cannot. In contrast, $E$ is always an equivalence preserved by each action.
+
+### Exact finite criterion {#finite-test}
+
+**[T]** For $N$ states and a finite menu the following conditions are equivalent.
+
+1. All sufficiently long words induce the same partition.
+2. $C=E$.
+3. Every action permutes the classes of $E$.
+
+When they hold, the common partition is $E$ and every word of length at least $N-1$ already induces it. This is the best general bound.
+
+**Proof.** Write $E_n$ for agreement after all words of length at least $n$. Start with equality. To obtain $E_{n+1}$, require the two successors under each possible first command to agree under $E_n$. Each strict change merges classes. Equality of consecutive partitions ends the recursion, so $E_{N-1}=E$. The chain of $N$ states with one command taking each state down one level until it reaches zero attains the bound.
+
+If all long words agree on a partition, any collision can be extended into that range. Thus $C\subseteq E$. Conversely, this inclusion makes every collision a pair in $E$, and beyond the bound every pair in $E$ collides. Equivalently, if applying the same action puts two states in one class, they were already in one class. This is cancellation on classes. Iterating cancellation removes a whole word. On a finite set an injective action is a permutation.
+
+The [executable test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleWitness.lean) checks cancellation at the [stabilization depth](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleDepth.lean). The [proof on classes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleTail.lean) gives a further constraint. Every exact change of description with injective target actions must identify every pair in $E$. When the criterion holds, the quotient by $E$ retains the most information among all such descriptions.
+
+**Two limits of the statement.** One repeatable injective command, including an idle command, makes $E$ equality. Then a single merging command precludes convergence. On an infinite carrier, subtract one down to zero on the natural numbers. Every pair eventually agrees, yet no finite depth works for all inputs. [Controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaScaleExamples.lean)
+
+### A local test even on an infinite carrier {#arbitrary-scale}
+
+**[T]** Fix a proposed depth $n$ and retain the nonempty action menu. A single law decides whether all words of length at least $n$ already induce the same partition.
+
+$$
+\forall a,x,y,\qquad E_n(ax,ay)\ \Longrightarrow\ E_n(x,y).
+$$
+
+This checks every command separately. Merely finding $E_n=E_{n+1}$ is weaker. It checks whether **all** commands together lose a pair. A single command could still erase what another keeps.
+
+To prove sufficiency, once a word merges a pair, remove its commands from the end using the displayed implication. The starting pair belongs to $E_n$, so every word of length at least $n$ merges it. For necessity, compare a word beginning with $a$ and followed by $n$ actions with any word of length at least $n$. The common partition gives the implication. This [equivalence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleLimit.lean) requires no size bound. On an infinite domain the quantified check may itself require a proof.
+
+### What survives without convergence? {#least-image}
+
+**[T]** The rank of a word counts its distinct outputs. On a finite carrier choose a word of least rank. Prefixing and appending arbitrary words cannot increase this rank. No continuation can merge two members of the resulting image, since the rank would drop below the minimum. Each continuation therefore gives a bijection from the current image onto the next. This is the [minimum-rank argument from synchronization theory](https://arxiv.org/pdf/1511.03184#page=32).
+
+The [construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleImage.lean) supplies an inverse between the two images. It need not be an executable reverse command. A history can avoid all minimum-rank words. If the [common partition exists](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleLimit.lean), every minimum-rank word already induces it. Indeed, any pair in $E$ left distinct in its image would have to merge under a continuation.
+
+### Two kinds of scale change {#scale-transport}
+
+**[T] Grouping actions.** Replace commands by nonempty blocks of length at most $k$. Require every string of at least $k$ commands to begin with some allowed block. Parsing need not be unique. Both $C$ and $E$ are unchanged. A merging word can be padded to a block boundary. A word of length at least $kn$ admits at least $n$ successive blocks. Thus a uniform merger after $n$ blocks persists at the finer scale. The converse uses the positive block lengths. All blocks of a fixed positive length also preserve minimum rank. The clock phase can still disappear. A flip and an idle command look identical at two steps.
+
+**[T] Grouping states.** Let $q$ be onto and satisfy $q(ax)=a'(q(x))$ for each declared command, keeping its label. For the finite system, the exact test is
+
+$$
+q(x)=q(y)\quad\Longrightarrow\quad E(x,y).
+$$
+
+Under this condition and only then, the induced map on persistent classes is bijective and intertwines every action. If the coarse outputs agree eventually, append at most $N-1$ more steps to erase the remaining difference in each fibre. In the other direction every fine agreement projects. [Time and state proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleBlocks.lean)
+
+### The action can itself be an input {#latin}
+
+[P] In the [object-level interface](/docs/reference/premises#scale-scope), admit all three kinds of contexts $m(a,-)$, $m(-,x)$ and the supplied update $d$. A physical source must justify the availability of both input roles and the resources for the update.
+
+**[T]** On a finite nonempty carrier the common partition exists precisely when on the classes of $E$ the product is a **quasigroup** and the update is a permutation. Given any two of command, operand and result, there is exactly one value of the third. This follows by applying the permutation criterion to rows and columns. Substituting in the two positions successively makes the product well defined on classes. Every map preserving both operations into such a system factors uniquely through the projection. [Proof and factorization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaScaleLaw.lean)
+
+**A family with the same limit.** Take any such product and update on $Y$. Attach a nonempty register $H$. On pairs use
+
+$$
+((a,i),(x,j))\mapsto(m(a,x),p(a,x)),\qquad
+(x,j)\mapsto(d(x),r(x)).
+$$
+
+Every choice of the register and the two writing rules gives the same persistent dynamics on $Y$. One step removes the old register value in every context. The first component separates all different initial values of $Y$ forever. This construction allows arbitrary rewrites, but rules out feedback from the old register. A register that can affect the first component has to pass the general test.
+
+**What the foundations leave open.** With the same identity update and the same organizational reading of one bit, exclusive OR passes and conjunction fails. Both products have [paid realizations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaScaleExamples.lean) in the strict interface. The comparison uses the indicated payload sector. The full implementation also has depth and control data. Even requiring self-application as update leaves several widths. The [nonzero-address operation](./retention#trace-paid) has bijective rows and columns and fixes its diagonal at every positive binary width. Neither a particular dimension nor an associative product follows.
+
+[Independent composition test](/docs/reference/falsifiability#scale-census) · [Verum proofs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleTail.vr) · [Finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ScaleTailControls.vr)
 
 ## Let the source choose the large-scale table {#exact}
 
