@@ -1,0 +1,30 @@
+// A hidden state cannot be shared by branches with distinct addresses
+// just before injective production. State and address are different types.
+public theorem repert_branch(
+    X:Type,A:Type,R:fn(X,X)->Type,E:fn(A,A)->Type,Void:Type,
+    step:fn(X)->X,port:fn(X)->A,
+    keep:fn<i:meta X,j:meta X>(R(step(i),step(j)))->R(i,j),
+    read:fn<i:meta X,j:meta X>(R(i,j))->E(port(i),port(j)),
+    x:X,y:X,apart:fn(E(port(x),port(y)))->Void,hit:R(step(x),step(y))):Void
+proof = apart(read(x,y,keep(x,y,hit)));
+
+// With shared input address, undo production first and then the
+// within-fibre rerouting. Both reflecting laws are required.
+public theorem repert_inside(
+    X:Type,R:fn(X,X)->Type,T:fn(X)->X,D:fn(X)->X,
+    step:fn<i:meta X,j:meta X>(R(D(i),D(j)))->R(i,j),
+    route:fn<i:meta X,j:meta X>(R(T(i),T(j)))->R(i,j),
+    x:X,y:X,hit:R(D(T(x)),D(T(y)))):R(x,y)
+proof = route(x,y,step(T(x),T(y),hit));
+
+// An observation p is preserved by the reproduction square at the
+// origin and at d. A difference in p forbids collapse of d into zero.
+public theorem repert_pulse(
+    X:Type,Y:Type,E:fn(X,X)->Type,H:fn(Y,Y)->Type,Void:Type,
+    F:fn(X)->X,p:fn(X)->Y,
+    read:fn<i:meta X,j:meta X>(E(i,j))->H(p(i),p(j)),
+    chain:fn<u:meta Y,v:meta Y,w:meta Y>(H(u,v),H(v,w))->H(u,w),
+    x:X,z:X,left:H(p(x),p(F(x))),right:H(p(F(z)),p(z)),
+    apart:fn(H(p(x),p(z)))->Void,hit:E(F(x),F(z))):Void
+proof = apart(chain(p(x),p(F(x)),p(z),left,
+    chain(p(F(x)),p(F(z)),p(z),read(F(x),F(z),hit),right)));

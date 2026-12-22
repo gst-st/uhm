@@ -61,6 +61,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 
 A finite set of successful trials cannot establish completeness for all future words. In a finite model the local relation test can establish it. For noisy readings, a tolerance by itself does not define an equivalence relation. Check a stable partition or specify a separate statistical model.
 
+## Can two working switches hide a loss? {#repertoire-test}
+
+[P] Declare the finite address set, the polarity reference, the one-step production protocol, the supply and the observation boundary before measuring which successors actually occur. Do not count the ability to set an address from outside as evidence that the source regenerates it.
+
+1. On independent preparations check [unordered completeness](#effect-test) and the [two orders of interaction](/docs/core/foundations/hypermathematics#repertoire-rank). Reject this model if either test fails. These checks make no demand on the number of different successors.
+2. On fresh trials record the polarity for every displacement applied to itself. Predict that two addresses have the same successor exactly when the reading for their sum is zero. Test the predicted classes and whether a second production step merges any further classes. A new merger contradicts the joint assumptions. Use the two-bit parity device as a control. Its two single-bit toggles both flip polarity, yet their sum has the same successor as idle.
+3. To test physical retention, start each run from the same preparation and choose one of two merging inputs in each of three rounds. Check intervention and production separately for erasure. If both preserve the required differences, the eight histories end at one address in eight distinct physical states. To reject this account one needs an independently established upper bound below eight, including the environment. Failure to read a hidden state does not establish that bound.
+
+[The two sharp controls in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/LayerRenewal.lean) · [Finite tests in Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RepertoireControls.vr) · [Premises](/docs/reference/premises#repertoire-scope)
+
 ## What can a later observer read? {#retention}
 
 [P] Fix the preparation, the system boundary, the event and the readout before collecting data. Keep a separate execution log inaccessible to the decoder. The experiments have different rejection conditions.

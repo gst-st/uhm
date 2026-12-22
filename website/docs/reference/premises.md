@@ -50,6 +50,12 @@ The first equality counts a partition. The second inequality counts addresses. T
 
 [P] In the two-carrier test the mode, the preparations and the unordered pair exhaust the information available for later tests. The [renewal criterion](/docs/core/foundations/hypermathematics#effect-renewal) also requires one update across contexts and the entire finite repertoire among possible successors. Persistence of a single lineage does not imply renewal of the repertoire.
 
+### Does every action have a predecessor? {#repertoire-scope}
+
+[P] Distinguish the set of external interventions, the set of outputs of autonomous production and the trace of one trajectory. For a finite address set the [capacity argument](/docs/core/foundations/retention#repertoire-cost) derives renewal from injectivity of physical production, executable preparations that preserve differences within one address, and an upper bound on hidden storage after the chosen window. The first condition is independent of injectivity of the Actica realization map. None of the three is guaranteed by a reproduction certificate.
+
+[P] The [reduced width](/docs/core/foundations/hypermathematics#repertoire-rank) instead uses completeness of the unordered pair and transport of the interaction. These conditions admit partial loss. The complete channel here concerns the specified address and polarity experiments. The lower bound counts the entire physical state. A hidden tape can realize the bound only if later probes in that channel cannot use it to distinguish merged inputs. If they can, repeat the completeness test with the larger interface.
+
 ## Physical identifications {#гипотезы-отождествления}
 
 <a id="мостовые-посылки"></a>

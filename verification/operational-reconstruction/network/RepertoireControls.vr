@@ -1,0 +1,28 @@
+// A two-bit address enters an interaction through its parity. The
+// first coordinate carries the entire successor, the other is zero.
+// An order-free pair gives one rectangle test per translated input.
+fn repert_parity(a:Bool,b:Bool,c:Bool,d:Bool,u:Bool,v:Bool)->Bool
+    ensures result
+{
+    let i = a!=b;
+    let j = c!=d;
+    let x = u!=v;
+    let r = ((a!=u)!=(b!=v));
+    let s = ((c!=u)!=(d!=v));
+    let miss = ((i&&r)!=(j&&r))==((i&&s)!=(j&&s));
+    let word = (a!=c)!=(b!=d);
+    let square = ((i!=x)==r)&&((j!=x)==s);
+    square&&(miss==(i==j))&&(miss==(!word))
+}
+
+// The hidden cell stores offset from the common representative (i,0).
+// Check distinction of every pair before and after the update.
+fn repert_cell(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let i = a!=b;
+    let j = c!=d;
+    let old = (a==c)&&(b==d);
+    let next = (i==j)&&(b==d);
+    old==next
+}

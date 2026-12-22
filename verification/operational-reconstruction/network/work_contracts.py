@@ -554,6 +554,37 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def repert_branch():
+        r, e, step, port = map(op, ('R', 'E', 'step', 'port'))
+        return telescope([
+            ('X', universe), ('A', universe), ('R', rel), ('E', arity('A', 'A', universe)),
+            ('Void', universe), ('step', arity('X', 'X')), ('port', arity('X', 'A')),
+            ('keep', quantify(xs('ij'), arity(r(step(i), step(j)), r(i, j)))),
+            ('read', quantify(xs('ij'), arity(r(i, j), e(port(i), port(j))))),
+            *xs('xy'), ('apart', arity(e(port('x'), port('y')), 'Void')),
+            ('hit', r(step('x'), step('y')))], 'Void')
+
+    def repert_inside():
+        r, t, d = map(op, ('R', 'T', 'D'))
+        def reflects(f):
+            return quantify(xs('ij'), arity(r(f(i), f(j)), r(i, j)))
+        return telescope([
+            ('X', universe), ('R', rel), ('T', arity('X', 'X')), ('D', arity('X', 'X')),
+            ('step', reflects(d)), ('route', reflects(t)), *xs('xy'),
+            ('hit', r(d(t('x')), d(t('y'))))], r('x', 'y'))
+
+    def repert_pulse():
+        e, hrel, f, p = map(op, ('E', 'H', 'F', 'p'))
+        chain = quantify([(s, 'Y') for s in 'uvw'],
+                         arity(hrel('u', 'v'), hrel('v', 'w'), hrel('u', 'w')))
+        return telescope([
+            ('X', universe), ('Y', universe), ('E', rel), ('H', arity('Y', 'Y', universe)),
+            ('Void', universe), ('F', arity('X', 'X')), ('p', arity('X', 'Y')),
+            ('read', quantify(xs('ij'), arity(e(i, j), hrel(p(i), p(j))))),
+            ('chain', chain), *xs('xz'), ('left', hrel(p('x'), p(f('x')))),
+            ('right', hrel(p(f('z')), p('z'))), ('apart', arity(hrel(p('x'), p('z')), 'Void')),
+            ('hit', e(f('x'), f('z')))], 'Void')
+
     def effect_return():
         r, p, q = map(op, ('R', 'P', 'Q'))
         x, y = 'xy'
@@ -598,7 +629,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'effect_return': effect_return, 'effect_probe': effect_probe, 'effect_stop': effect_stop,
+    return {'repert_branch': repert_branch, 'repert_inside': repert_inside,
+            'repert_pulse': repert_pulse, 'effect_return': effect_return, 'effect_probe': effect_probe, 'effect_stop': effect_stop,
             'aim_separation': aim_separation, 'aim_reserve': aim_reserve,
             'principle_retract': principle_retract, 'principle_chain': principle_chain,
             'criterion_extend': criterion_extend, 'criterion_apart': criterion_apart,
@@ -669,6 +701,11 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('Repertoire.vr', 'pi-id', 'repert_branch', None, 'hit:R(step(x),step(y))', 'hit:R(step(x),step(x))'),
+        ('Repertoire.vr', 'pi-id', 'repert_inside', None, 'hit:R(D(T(x)),D(T(y)))', 'hit:R(D(T(x)),T(D(y)))'),
+        ('Repertoire.vr', 'pi-id', 'repert_pulse', None, 'right:H(p(F(z)),p(z))', 'right:H(p(F(z)),p(x))'),
+        ('RepertoireControls.vr', 'finite', 'repert_parity', 64, 'let s = ((c!=u)!=(d!=v));', 'let s = ((c!=u)!=(b!=v));'),
+        ('RepertoireControls.vr', 'finite', 'repert_cell', 16, 'let next = (i==j)&&(b==d);', 'let next = i==j;'),
         ('EffectReturn.vr', 'pi-id', 'effect_return', None, 'second:R(Q(x),Q(y))', 'second:R(Q(x),Q(x))'),
         ('EffectReturn.vr', 'pi-id', 'effect_stop', None, 'tied:Seen(x,y)', 'tied:Seen(x,x)'),
         ('EffectReturn.vr', 'pi-id', 'effect_probe', None, 'b:H(g(y),right)', 'b:H(g(x),right)'),

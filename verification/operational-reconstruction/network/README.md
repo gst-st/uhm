@@ -2,6 +2,15 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## What forces the full repertoire to recur?
+
+* [LayerRenewal](LayerRenewal.lean) counts actual traces from one seed. Repeatedly merging r inputs without physical erasure needs at least rⁿ hidden states in one fibre by round n. The tape attains equality. A second source allows every external address but erases earlier distinctions on intervention.
+* [ActicaRenewalLift](../ActicaRenewalLift.lean) tests the paid interaction before and after reproduction. It constructs a zero-drift AutRealHom1 with the actual state and command maps. [ActicaRepertoire](../ActicaRepertoire.lean) combines that test with completeness of unordered pairs. Measuring the diagonal on all displacements identifies the entire kernel. [ActicaRepertoireRank](../ActicaRepertoireRank.lean) constructs the surviving chart and proves its width is at most three.
+* [ActicaRepertoireCost](../ActicaRepertoireCost.lean) derives the sign test from finite hidden capacity without requiring the interaction square. With the square it counts the null directions. [ActicaRepertoireTape](../ActicaRepertoireTape.lean) achieves the exact minimum at the address interface. The construction specifies its own supply of blank cells. [ActicaRepertoireExamples](../ActicaRepertoireExamples.lean) realizes every allowed effective width, including an example where testing only the two generators misses a collapse.
+* [Verum](Repertoire.vr) checks the two branch separation steps and the transport of a pulse contrast. [Finite controls](RepertoireControls.vr) check the parity quotient and its hidden cell, with statement bindings and negative tests in [work_contracts.py](work_contracts.py). The quantified counting and sharpness theorems are checked in Lean.
+
+Run `python3 check_repertoire.py` in this directory for a separate two-bit census. It directly compares unordered presentations and the two physical orders of interaction on every normalized table and deterministic update, then checks predictions of the diagonal and second-step tests on admitted models.
+
 ## Which effects survive a complete transfer?
 
 * [EffectRetention](EffectRetention.lean) applies the recurrence lemma to a complete message channel. A repeat in each history suffices to reflect current experimental distinctions. Only the message alphabet needs to be finite for a uniform deadline. [EffectReplay](EffectReplay.lean) implements first-return replay and proves the wheel lower bound for physical return when the message is visible in the profile.

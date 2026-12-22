@@ -9,7 +9,7 @@ A switch changes position twice. The switch, its controller and the available su
 
 [T] The strict conditions admit **any specified deterministic update on an equality-decidable carrier** under self-application, even at a unique anchor. A separate [transport law](#pilot) links that update to the growing activation and gives an internal test for each completed stage.
 
-[Which effects survive](#effect-retention) · [Sharp loss boundary](#effect-return) · [Detecting hidden channels](#effect-channels)
+[Which effects survive](#effect-retention) · [Sharp loss boundary](#effect-return) · [Detecting hidden channels](#effect-channels) · [When the repertoire persists](#repertoire)
 
 ## What the foundations require {#scope}
 
@@ -88,6 +88,30 @@ For example, $M=4$ gives the same first four messages on both wheels. The short 
 [T] A certified production call takes a state, a description and a resource. For two different organizations, replace these arguments in that order, one at a time. If both intermediate calls are admissible and return valid states, at least one replacement changes the output organization. If the state and resource replacements leave it unchanged, the description must carry the difference. Any compression preserving the organization on every admissible successful call must then separate the two descriptions at the common state and resource. The attribution can depend on the order of replacement.
 
 Three machines can have the same display and price yet carry the distinction respectively in the state, the description or the supplied resource. A forbidden substitution and a permitted call with no result are separate outcomes. Neither gives two organizations to compare. The [channel controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEffectChannels.lean) and [experiment](/docs/reference/falsifiability#effect-test) distinguish these cases. For two unlabelled carriers the same question determines [when signs become necessary](/docs/core/foundations/hypermathematics#effect-renewal).
+
+## Can a source keep reproducing while losing its repertoire? {#repertoire}
+
+Imagine a device that accepts any command. Every time it makes a successor, the successor starts in the same setting. The buttons still work. What disappeared is the ability to pass on different settings.
+
+[P] Fix a finite set of addresses and one deterministic rule $F$ for the address produced from a prepared address. **Full renewal** means every address is a possible output of $F$. A single uninterrupted history need not visit every address. Even the identity rule renews the full set.
+
+All thirteen Actica conditions and a reproduction certificate allow the [reset device](/docs/core/foundations/hypermathematics#effect-renewal). Actica distinguishes realizations of actions. The certificate preserves the specified organization. Neither requires the production step to distinguish every pair of inputs. What would make a reset impossible?
+
+### Where would the lost information fit? {#repertoire-cost}
+
+[P] Start with one preparation. A round consists of an intervention followed by production. Count every physical difference that can survive to the next round, including any record in the environment. Different rounds may have different spaces of states. Check three conditions.
+
+1. Two distinct prepared states at the same stage never produce the same complete physical state. This local injectivity is an extra hypothesis. Actica's injectivity test for the map assigning actions to objects concerns a different map.
+2. Each requested address can be set by one available command on the entire starting address class. Within that class the command preserves differences. The command can depend on the stage and the two addresses. It cannot depend on a private reading of the old state.
+3. The output address follows $F$ on every prepared state. A separate copy of the request must be counted if it affects the physical result.
+
+[T] Suppose $r$ distinct settings have the same successor address. After $n\ge 1$ rounds at least $r^n$ distinct physical states are reachable **at that one address**. Indeed, prepare each of the $r$ settings in turn on separate runs from each earlier possibility. Old differences survive within a choice. Different choices have distinct addresses just before production. The production step preserves all these differences. Its visible output is always the same. Repetition multiplies the count by $r$ at every round. Only the initial and the common return address need to allow these particular interventions.
+
+**A finite test for full renewal.** If, at the end of even one such window, fewer than $2^n$ states fit at each address and all the interventions above are available, no two settings can merge. On a finite set injectivity gives full renewal. This argument uses neither a sign law nor an instruction to preserve the repertoire.
+
+Two devices show what the bound costs. A blank tape can store the previous setting at every reset. With $r$ choices this gives exactly $r^n$ possible records. Supplying the tape is part of the model. Alternatively, let the intervention itself erase the old index. A [counter with just five states after three rounds](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/LayerRenewal.lean) can then reset while accepting either button and keeping production injective. An experiment must test the intervention too.
+
+This is a count of distinct physical possibilities at a fixed stage, with no probability law, entropy production or energy scale assumed. An unobserved reservoir prevents the inference from visible storage alone. See the [exact cost for signed actions](/docs/core/foundations/hypermathematics#repertoire-rank) and the [branching experiment](/docs/reference/falsifiability#repertoire-test).
 
 ## A two-object test of A-8 {#absorber}
 

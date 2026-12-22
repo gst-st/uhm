@@ -132,9 +132,49 @@ Instead of asking the receiver to identify a command, let the source change it. 
 
 Suppose every switch occurs again as a possible successor. This means $F$ is onto. On a finite set a merger would leave at least one switch without a predecessor. The graph therefore has no edges. By the [crossed-output test](#carrier-law) the rectangle sums must all be odd. Conversely, if they are odd, **any permutation** of the switches works. Their names need not stay fixed. This gives exactly the sixteen tables at three bits and none at four within this model.
 
-Two controls delimit the claim. For unsigned shifts, commands $i,j$ give the same unordered outputs on the two positive inputs at $i,j$. Every pair conflicts. Only a constant update works. Such a reset preserves the independent mode, advances the depth and can run indefinitely with continued supply. It loses the repertoire. More generally the [return theorem](/docs/core/foundations/retention#effect-return) gives the separation test even without an update defined on switch names, if each tested phase is reached after a repeat and a common experiment measures the displacement.
+Two controls delimit the claim. For unsigned shifts, commands $i,j$ give the same unordered outputs on the two positive inputs at $i,j$. Every pair conflicts. Only a constant update works. Such a reset preserves the independent mode, advances the depth and can run indefinitely with continued supply. Only one setting is passed on. External controls can still select every address. More generally the [return theorem](/docs/core/foundations/retention#effect-return) gives the separation test even without an update defined on switch names, if each tested phase is reached after a repeat and a common experiment measures the displacement.
 
 **How much extra information changes the conclusion?** Given input ports $u,v$, a received pair leaves at most two candidate switches, $i$ and $i+u+v$. One bit saying whether the true switch is the smaller candidate suffices in a fixed ordering of addresses. The sender needs the input gap $u+v$. A tag computed from the command alone must separate every edge of the conflict graph. For unsigned shifts this requires a different tag for every command. [Lean, the tag and its decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PairAmbiguity.lean) · [Verum, finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EffectControls.vr)
+
+### What survives when some switches disappear? {#repertoire-rank}
+
+There are two ways to investigate renewal. With a [closed account of physical storage](/docs/core/foundations/retention#repertoire-cost), a shortage of hidden states rules out mergers. Together with completeness of the unordered pair this already forces the rectangle test. If storage is unknown, the interactions themselves can reveal exactly which addresses merge.
+
+**[P] Transport of an interaction.** Keep the complete unordered channel above. Apply command $i$ to port $x$ with both polarities positive, then reproduce the result. In a second trial reproduce the two inputs separately, then let the resulting command act on the resulting port. Use the same reference preparations and supply at each call. Compare the final address and polarity. Agreement for all $i,x$ gives precisely
+
+$$
+F(i+x)=F(i)+F(x),\qquad f(i,x)=f(F(i),F(x)).
+$$
+
+In this device the equations extend to both polarities and give a morphism of Autogeny with zero drift. The state map is actual reproduction. The command map changes its address by $F$ and keeps its depth increment. Conversely such a morphism with these maps gives the test. The reproduction certificate alone says nothing about this comparison.
+
+**[T] A test of the entire repertoire from self-application.** Put $H=\{d:f(d,d)=0\}$. Then
+
+$$
+F(i)=F(j)\quad\Longleftrightarrow\quad i+j\in H.
+$$
+
+Indeed, if $f(d,d)=0$, the pulse $d$ swaps the positive inputs at $0,d$ while the idle command leaves them in place. Without output order the two messages agree. Completeness forces $F(d)=F(0)$. In the opposite direction the interaction test gives $F(0)=0$ and carries the diagonal reading to the successor. A direction sent to zero must therefore give zero on the diagonal. Additivity now proves the equivalence.
+
+Thus $H$ is a subgroup measured by a physical test. Shifting either input by a member of $H$ leaves the whole sign table unchanged. Outside $H$, the preparation at zero already witnesses a change. Full renewal is equivalent to every nonzero displacement having an observable effect on polarity in at least one context. **Checking just the generating switches can miss a loss.** In a two-bit device let $p$ be parity, $F(x)=(p(x),0)$ and $f(i,x)=p(i)p(x)$. Both generators flip the mode on self-application, yet their sum disappears. The device passes both tests.
+
+**[T] One reduction, followed by a permutation.** The diagonal test gives the same answer before and after reproduction. Consequently $F^2(i)=F^2(j)$ implies $F(i)=F(j)$. The restriction of $F$ to its finite image is a permutation. Scanning this image by the [binary chart construction](#carrier-law) gives its width $d$. Two different addresses in the image cannot have an unordered collision, since completeness would merge them on the next step. The rectangle bound applies on this image. For a device with $k$ address bits the possible widths are exactly
+
+$$
+0\le d\le\min(k,3).
+$$
+
+For existence, restrict a valid three-bit table to $d$ independent coordinates. Read both arguments through a projection onto these coordinates and use zero extension to put the result of the projection back into the original address space. The interaction test commutes with this projection. An unordered collision projects to a collision on the smaller table and therefore gives the same successor. A large address space can thus coexist with a small repertoire.
+
+**[T] Exact storage cost.** There are $2^{k-d}$ null displacements. Every address is the sum of one address in the image and one null displacement, uniquely, since the image maps bijectively to itself. If these null inputs can be prepared repeatedly without erasure and production preserves full physical differences, the zero address must accommodate at least
+
+$$
+2^{n(k-d)}
+$$
+
+states after $n\ge 1$ rounds. This is sharp at the address interface. For each output choose the first preimage in a fixed scan. Store just the offset between the actual input and this representative in a fresh cell. The output together with the cell recovers the input. Address shifts leave earlier cells intact. This construction supplies blank storage explicitly. It does not charge that storage to a fixed budget or assume that a physical source provides it.
+
+[Interaction test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRenewalLift.lean) · [Null directions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoire.lean) · [Surviving chart](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireRank.lean) · [Width spectrum and controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireExamples.lean) · [Lower bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireCost.lean) · [Matching storage](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRepertoireTape.lean) · [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/Repertoire.vr) · [Experiment](/docs/reference/falsifiability#repertoire-test)
 
 ### Why one calibration suffices at three bits {#единственность-калибровки}
 
