@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "prebuild": "npm run test:canon",
+    "prebuild": "npm run test:canon && python3 -B ../verification/operational-reconstruction/network/check_pages.py --sources-only .",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",

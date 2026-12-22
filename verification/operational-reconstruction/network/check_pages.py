@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+import argparse
 import os
 import re
 
@@ -13,7 +14,11 @@ PAGES=('core/foundations/bond-genesis', 'core/foundations/law-selection', 'core/
        'applied/coherence-cybernetics/axiomatics', 'applied/coherence-cybernetics/introduction', 'applied/coherence-cybernetics/sensorimotor',
        'applied/coherence-cybernetics/model-theory', 'consciousness/foundations/phenomenal-distinction','networks/reference-comparison','proofs/physics/physics-correspondence','core/foundations/operational-processes','physics/overview','networks/three-node-transport','geometry/response-metric','reference/network-results',
        'consciousness/empirical/practice-and-report','networks/cycle-observations','geometry/network-scales','geometry/common-limit',
-       'consciousness/empirical/breath-observers','consciousness/empirical/practice-models')
+       'consciousness/empirical/breath-observers','consciousness/empirical/practice-models',
+       'reference/falsifiability')
+
+# The surrounding chapters also contain independently localized material.
+SECTIONS = {'proofs/gap/fano-channel': 'two-inputs', 'reference/falsifiability': 'contact-trial'}
 
 class Page(HTMLParser):
     def __init__(self):
@@ -109,20 +114,29 @@ def check_document_links(build):
     print(len(routes), 'articles,', total, 'internal links verified')
 
 
-def main():
-    check_document_links(Path(os.environ.get('UHM_BUILD_DIR', SITE/'build')))
+def check_sources(site=SITE):
+    pairs = {}
     for name in PAGES:
         pair=[]
-        for locale,docs in [('',SITE/'docs'),('ru',SITE/'i18n/ru/docusaurus-plugin-content-docs/current')]:
+        for locale,docs in [('',site/'docs'),('ru',site/'i18n/ru/docusaurus-plugin-content-docs/current')]:
             src=(docs/(name+'.md')).read_text()
-            if name == 'proofs/gap/fano-channel':
-                # The paired theorem has a stable anchor inside two longer chapters.
-                marker = '{#two-inputs}'
+            if name in SECTIONS:
+                marker = '{#' + SECTIONS[name] + '}'
                 if src.count(marker) != 1:
-                    raise ValueError(f'{locale}/{name}: missing or duplicate theorem')
+                    raise ValueError(f'{locale}/{name}: missing or duplicate {marker}')
                 src = marker + src.split(marker)[1].split('\n## ')[0]
-            spec=scope(src)
-            pair.append(spec)
+            pair.append(scope(src))
+        if pair[0]!=pair[1]:
+            raise ValueError('localization differs in mathematics, anchors, links or declaration names: '+name)
+        pairs[name] = pair[0]
+    return pairs
+
+
+def main():
+    pairs = check_sources()
+    check_document_links(Path(os.environ.get('UHM_BUILD_DIR', SITE/'build')))
+    for name, spec in pairs.items():
+        for locale in ('', 'ru'):
             build=Path(os.environ.get('UHM_BUILD_DIR', SITE/'build'))/locale/'docs'
             html=build/(name+'.html')
             if not html.is_file():
@@ -131,9 +145,14 @@ def main():
             view.feed(html.read_text())
             if not view.headings or not set(spec[0])<=view.ids:
                 raise ValueError((html,spec[0],view.headings))
-        if pair[0]!=pair[1]:
-            raise ValueError('localization differs in mathematics, anchors, links or declaration names: '+name)
         print(name,'EN/RU verified')
     print(len(PAGES),'verified source/rendered locale pairs')
 if __name__=='__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sources-only', type=Path, metavar='WEBSITE',
+                        help='check the ordered EN/RU sources before rendering')
+    args = parser.parse_args()
+    if args.sources_only is None:
+        main()
+    else:
+        print(len(check_sources(args.sources_only)), 'verified source locale pairs')

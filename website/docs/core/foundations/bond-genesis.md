@@ -41,7 +41,7 @@ These criteria depend on the actual repertoire. A cell here is a persistent phys
 
 [P] Identify what a participant $a$ does by its response $L_a(x)$ on every admissible probe $x$. Several participants can act alike. Start with two participants. A recipe uses either one or brings the results of two earlier recipes into contact. Every finite recipe is allowed. This defines the least closed repertoire. Its physical realization requires access to the operands and the ability to combine them.
 
-[T] Suppose each response is reversible and the pair preserves its [effect on outside probes](./law-selection#contact-law) when one participant passes the other. Write $A=L_a$ and $B=L_b$. The resulting participant acts as $ABA^{-1}$ when $a$ acts on $b$. Test the two orders on the same input.
+[T] Suppose each response is reversible and the pair preserves its [effect on outside probes](./law-selection#contact-law) when one participant passes the other. Write $A=L_a$ and $B=L_b$. When $a$ acts on $b$, the resulting participant acts as $ABA^{-1}$. Test the two orders on the same input.
 
 * If $AB=BA$, **no finite recipe** built from this pair can give a third action. At each contact the acted-on response survives unchanged.
 * If $AB\ne BA$, one contact already produces an action distinct from both. Equality with $B$ would imply commutation. Equality with $A$ would imply $B=A$.
