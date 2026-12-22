@@ -21,6 +21,43 @@ We can therefore ask a sharper question. For what contact laws does every prepar
 
 On a tree, using each edge once works in every order. Cutting the first edge separates two parts. Later contacts cannot return a particle across that cut. A fixed filling must therefore have matched values at the two ends. Remove this ineffective exchange and repeat. [Proof by conservation across cuts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBondTree.lean). Connectivity alone fails. On the triangle the order $(0,1),(1,2),(2,0)$ takes a particle at zero right back to zero. [Occupation theorem and counterexamples](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBondActivation.lean).
 
+## A clock in the distribution of marks {#memory-clock}
+
+Mark one end of a line of three sites. Exchange the first two contents, then the last two. The new state is $(y,z,x)$. Viewed from the first site the mark vanishes, stays out of view and returns. It waited in the other two sites. No cell was added to remember it. What makes the signal come back on a line with no circular track?
+
+[P] A contact acts on two bits alone, preserves the number of occupied sites and keeps the two placements of a single mark distinguishable. Empty and full pairs are forced. On the remaining two inputs there are exactly two permutations. Thus any **active** such contact must exchange the bits. The identity obeys both preservation laws too. The [contact classification](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousCells.lean) isolates the extra assumption of activity.
+
+[T] Choose any ordering of the edges of a nonempty tree with $N$ sites. Repeat that same pass with one active contact per edge. The [single cycle of the sites](https://arxiv.org/abs/2010.14902) has two operational consequences.
+
+* **Memory.** At any one site, $N$ successive readings recover the entire filling. If all binary fillings are available, no shorter history always determines the next reading. Even given the current bit, an exact predictor must distinguish at least $2^{N-1}$ records. Every assignment to the other sites gives a different continuation. Those sites also suffice. [Readout and lower bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousTour.lean).
+* **Rhythm.** Fix the total number of marks $K$. A clock with $m>0$ phases is a function of the filling that advances by one cyclic step per pass on **every** filling with that stock. Such a function exists exactly when
+
+$$
+m\mid \frac{N}{\gcd(N,K)}.
+$$
+
+Indeed, if a filling returns after $p$ passes, count occupied readings over $Np$ steps in two ways. With $a$ marks seen in the first $p$ steps one gets $pK=Na$. Hence every return is a multiple of the reduced denominator. Repeat a block of length $N/\gcd(N,K)$ containing $K/\gcd(N,K)$ marks to attain the bound. A phase can be assigned around each orbit exactly when its length is divisible by $m$. [Counting proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousCount.lean) · [clock construction on the actual fillings](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousStock.lean).
+
+On six sites with two marks, occupancies **100100** and **110000** in transport order have periods three and six. Three phases work across the whole sector. Six fail on the first filling. Include an empty filling and only one phase works across all starts. Different orbits can choose different zeros. Reading that phase may require the whole state.
+
+### When a site chooses the direction {#memory-direction}
+
+[P] Give one site a switch. Occupied means the forward pass $F$, empty means its inverse, the same contacts in reverse order. The choice is made once at the start of each pass. This changes neither the inventory of contacts nor the stock of marks.
+
+[T] **Every mixed filling settles into an exact two-cycle within $N-2$ passes.** Until the controlling bit changes, the state keeps moving in the same direction. A contrasting bit must arrive within $N-1$ steps. At the first change the next pass undoes the last one. The same pair of states now repeats, with the controlling bit alternating. On a uniform filling the state stays still. The proof works for [any reversible orbit with a varying binary reading](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousTurn.lean).
+
+This rhythm can destroy information. Write $b$ for the switch reading. The controlled update is injective precisely if $b(x)=1$ always implies $b(F^2x)=1$. Otherwise $x$ moves forward and $F^2x$ backward to the same $Fx$. With at least three sites, a lone mark at the switch gives this collision on every tree. Retaining the previous direction suffices to undo one step. Every exact inverse needs a record separating the two predecessors. This says nothing about the cost of repeatedly clearing that record.
+
+The [Actica and Autogeny realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEndogenous.lean) uses the actual updates and the same conserved count. It admits rest, transport and direction switching. The switch is an explicit coupling. The two-cycle follows from it. Its duration in seconds, a power supply and the existence of such sites in nature remain independent physical questions. [Tests and interventions](/docs/reference/falsifiability#memory-test).
+
+### How much of the path must be stored? {#memory-ledger}
+
+[T] Suppose the number of steps $t$ and the contact order are known. To undo the whole controlled run, count the forward decisions $c$. Starting from the final state $y$, apply $F$ exactly $t$ times and then its inverse $2c$ times. This works because the displacement from start to finish is $2c-t$. The counter records the run without influencing it.
+
+**The $t+1$ counter values are necessary in the worst case whenever $N\ge 2t+1$.** Prepare a transport word starting with $t+1$ occupied sites and then $t$ vacancies. From this preparation $x$ take the equally charged starts $F^{2j}x$ for $0\le j\le t$. Each pass moves the exponent towards the boundary between $t$ and $t+1$. At the boundary it bounces. After $t$ passes all starts coincide at $F^t x$. They were distinct, so even a reader of the entire final state needs at least $t+1$ different records to undo them. [Construction and sharp bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousLedger.lean).
+
+For example, a five-site transport word **11100** yields three different starts that merge in two steps. This is a bound on distinguishable side information for a known duration. It does not supply blank hardware, estimate energy loss or imply unlimited memory growth at fixed network size.
+
 ## How a periodic motion forces an aperiodic response {#pulse}
 
 [T] A repeated pass on a finite network is periodic. Now specify a different organization of those same exchanges. At each contact, read the oldest pending signal and place the results of the forward and reverse passes behind the remaining signals, in that order. Start with the single signal $s$. This is the [two-return source](./self-renewing-distinctions#source).

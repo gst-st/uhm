@@ -160,6 +160,22 @@ A return of the phase after merger forces a closed walk of length $p$ on the rin
 
 **Where memory is powerless.** Two orders can protect a distinction that the individual commands need not respect. No controller confined to these rounds can remove it. The [finite tests](/docs/reference/falsifiability#order-census) include this failure, successful switching, and a frozen phase control. The [strict realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrderLoop.lean) checks the cost and organization of the two pulses. [Scope](/docs/reference/premises#order-scope)
 
+### Does the observed dynamics itself require feedback? {#endogenous-feedback}
+
+[T] Start with a deterministic update $F$ on a finite nonempty state space $X$ and a reading $h$. No controller or clock is given. Discard $|X|-1$ steps, enough for every start to lie on a cycle. Include all starts. Let $d$ be the least positive window length for which equal windows always give equal next readings. One can find it by comparing the attainable words, with $d\le |X|$.
+
+Write two such words followed by their next symbols as $aub$ and $a'ub'$ with the same middle $u$ of length $d-1$. Then
+
+$$
+a=a'\quad\Longleftrightarrow\quad b=b'.
+$$
+
+Forward prediction gives one implication. For the converse, the shift on attained windows is onto because each has a predecessor on a cycle. It is therefore one-to-one. If $d>1$, minimality forces an actual pair with different first and last symbols. With binary readings the [return law](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousFeedback.lean) becomes $b=a\oplus g(u)$. Even when only one value of the oldest bit occurs, its observed successor fixes the correction on that middle. No prediction is certified for a missing combination.
+
+At a fixed current reading, an exact predictive record must distinguish precisely the different attainable pasts of length $d-1$ or refine that partition. A shorter past can merge distinct futures. The [memory criterion and binary correction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousCarrier.lean) concern the recurrent part. A transient can erase information before any such return.
+
+**What actually controls the actions?** Give two independently executable commands and compare both orders with $F$ on each state. A stationary switch using $h$ realizes $F$ exactly when each state permits at least one order and no two states with equal readings demand opposite orders. Feedback is necessary within this menu only if some states force each direction. The [construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousCells.lean) leaves the true implementation unidentified where both orders agree. A return law alone does not establish a switch. [Physical test with the same contacts](./bond-genesis#memory-direction).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.

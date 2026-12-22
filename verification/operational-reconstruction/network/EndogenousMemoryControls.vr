@@ -1,0 +1,120 @@
+// Each endpoint of a contacted pair receives the other endpoint's
+// old value. First contact x with y, then the updated y with z.
+fn receive(a:Bool,b:Bool)->Bool { b }
+fn x1(x:Bool,y:Bool,z:Bool)->Bool { receive(x,y) }
+fn y1(x:Bool,y:Bool,z:Bool)->Bool { receive(receive(y,x),z) }
+fn z1(x:Bool,y:Bool,z:Bool)->Bool { receive(z,receive(y,x)) }
+fn x2(x:Bool,y:Bool,z:Bool)->Bool { x1(x1(x,y,z),y1(x,y,z),z1(x,y,z)) }
+fn y2(x:Bool,y:Bool,z:Bool)->Bool { y1(x1(x,y,z),y1(x,y,z),z1(x,y,z)) }
+fn z2(x:Bool,y:Bool,z:Bool)->Bool { z1(x1(x,y,z),y1(x,y,z),z1(x,y,z)) }
+
+fn endogenous_memory_round(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    (x1(x,y,z)==y)&&(y1(x,y,z)==z)&&(z1(x,y,z)==x)
+}
+
+// A return of the whole state is stronger than a repeated output.
+fn endogenous_memory_period(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let a = x2(x,y,z);
+    let b = y2(x,y,z);
+    let c = z2(x,y,z);
+    let one = (x1(x,y,z)==x)&&(y1(x,y,z)==y)&&(z1(x,y,z)==z);
+    let two = (a==x)&&(b==y)&&(c==z);
+    let three = (x1(a,b,c)==x)&&(y1(a,b,c)==y)&&(z1(a,b,c)==z);
+    let constant = (x==y)&&(y==z);
+    three&&(one==constant)&&(two==constant)
+}
+
+// All pairs, including simultaneous changes of any cells. Bind the
+// two delays separately to prevent a reversed readout passing as exact.
+fn endogenous_memory_pairs(x:Bool,y:Bool,z:Bool,u:Bool,v:Bool,w:Bool)->Bool
+    ensures result
+{
+    let first = x1(x,y,z)==x1(u,v,w);
+    let second = x2(x,y,z)==x2(u,v,w);
+    let same = (x==u)&&(y==v)&&(z==w);
+    (first==(y==v))&&(second==(z==w))&&(((x==u)&&first&&second)==same)
+}
+
+// Fix the visible bit. The two possible values of one hidden bit
+// may select either of two arbitrary forecast pairs (a,b) and (c,d).
+fn covered(x:Bool,y:Bool,z:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool {
+    let p = x1(x,y,z);
+    let q = x2(x,y,z);
+    ((p==a)&&(q==b))||((p==c)&&(q==d))
+}
+fn endogenous_memory_one_bit(x:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    !(covered(x,false,false,a,b,c,d)&&covered(x,false,true,a,b,c,d)&&
+      covered(x,true,false,a,b,c,d)&&covered(x,true,true,a,b,c,d))
+}
+
+// Reverse only x. Its contrast travels through z then y while both
+// outputs coincide, and reappears at the output in round three.
+fn endogenous_memory_trace(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let a = x1(x,y,z);
+    let b = y1(x,y,z);
+    let c = z1(x,y,z);
+    let u = x1(!x,y,z);
+    let v = y1(!x,y,z);
+    let w = z1(!x,y,z);
+    (a==u)&&(b==v)&&(c!=w)&&(x1(a,b,c)==x1(u,v,w))&&
+    (y1(a,b,c)!=y1(u,v,w))&&(z1(a,b,c)==z1(u,v,w))&&(x2(a,b,c)!=x2(u,v,w))
+}
+
+// Intervene once. Clamp the incoming write to k after round one,
+// or clamp the carrier to k after round two. Compare with the untouched
+// run at the same time. A matching clamp makes no difference.
+fn endogenous_memory_clamp(x:Bool,y:Bool,z:Bool,k:Bool)->Bool
+    ensures result
+{
+    let a = x1(x,y,z);
+    let b = y1(x,y,z);
+    let c = z1(x,y,z);
+    let normal = x2(a,b,c);
+    let lost = x2(a,b,k);
+    let forced = x1(x2(x,y,z),k,z2(x,y,z));
+    (x1(a,b,k)==x1(a,b,c))&&(lost==k)&&(forced==k)&&
+    ((normal!=lost)==(x!=k))&&((normal!=forced)==(x!=k))
+}
+
+// Cut exactly one of the first two contacts, then resume normal
+// rounds. Omitting the left contact leaves (x,z,y), omitting the
+// right leaves (y,x,z). Test both the immediate and delayed outputs.
+fn endogenous_memory_cut(x:Bool,y:Bool,z:Bool,left:Bool)->Bool
+    ensures result
+{
+    let a = if left { x } else { receive(x,y) };
+    let b = if left { receive(y,z) } else { receive(y,x) };
+    let c = if left { receive(z,y) } else { z };
+    let now = a!=x1(x,y,z);
+    let later = x1(a,b,c)!=x2(x,y,z);
+    let back = x2(a,b,c)!=x2(x1(x,y,z),y1(x,y,z),z1(x,y,z));
+    (now==(left&&(x!=y)))&&(later==(!left&&(x!=z)))&&
+    (back==(if left { x!=y } else { x!=z }))
+}
+
+// The very same contacts, in the order selected by x.
+fn choose(x:Bool,a:Bool,b:Bool)->Bool { (x&&a)||((!x)&&b) }
+fn turnX(x:Bool,y:Bool,z:Bool)->Bool { choose(x,x1(x,y,z),x2(x,y,z)) }
+fn turnY(x:Bool,y:Bool,z:Bool)->Bool { choose(x,y1(x,y,z),y2(x,y,z)) }
+fn turnZ(x:Bool,y:Bool,z:Bool)->Bool { choose(x,z1(x,y,z),z2(x,y,z)) }
+
+fn endogenous_memory_rhythm(x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let a = turnX(x,y,z);
+    let b = turnY(x,y,z);
+    let c = turnZ(x,y,z);
+    let u = turnX(a,b,c);
+    let v = turnY(a,b,c);
+    let w = turnZ(a,b,c);
+    let flip = (a!=u);
+    (flip==((x!=y)||(y!=z)))&&(turnX(u,v,w)==a)&&(turnY(u,v,w)==b)&&(turnZ(u,v,w)==c)
+}

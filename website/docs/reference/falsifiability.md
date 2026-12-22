@@ -321,6 +321,18 @@ The [Lean enumeration](https://github.com/gst-st/uhm/blob/main/verification/oper
 
 For four states use $A=(2,3,1,0)$ and $B=(3,0,2,1)$ as **lists of images**. Interchange identifies 1 with 2. Applying $A$ identifies 3 with 1. Yet each complete order fixes 3 and permutes its complement. The full command algebra can identify states that no schedule of the allowed rounds can bring together. [Proof for every controller](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderPhase.lean)
 
+## Where does the mark go? {#memory-test}
+
+[P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.
+
+1. With the left contact first, then the right, expect $x,y,z,x$. Flip just the initial $x$. The contrast must return at the third pass and be absent at the first two. Overwrite the right site after pass one or the middle site after pass two with $k$. The third return must now equal $k$. A failed clamp prediction rejects this transport model even when the free trace is periodic.
+2. Freeze the opposite order and expect $x,z,y,x$. Then let the initial reading of each pass select forward on one and reverse on zero. From **100** and **010** the first outcome must be **001**. The mixed starts must alternate at the probe from pass one onwards. The two uniform starts must stay fixed. An unrecorded controller state invalidates the closed three-site interpretation.
+3. On larger trees check [the two laws](/docs/core/foundations/bond-genesis#memory-clock) separately. Under fixed order a return $p$ violating $N\mid pK$ rejects the transport assumptions. Under switch control, a mixed state still outside an exact two-cycle after $N-2$ passes rejects the proposed coupling if the isolated contacts pass calibration.
+
+[T] [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/EndogenousCensus.lean) and [independent enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_endogenous.py) agree on period, shortest predictive window and binary correction for 4,330 tables with binary probes on one to four labelled states. Among 157,722 tests of two commands, a target table and a binary sensor on up to three states, 4,728 require a sensor-dependent order and admit one. The control also executes both protocols on 97,590 fillings across 3,104 ordered labelled trees through five sites. All 91,382 mixed starts lock. There are 24,396 merged predecessor pairs, counted within each protocol with a fixed control site. These are exhaustive finite calculations, not laboratory data.
+
+[Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousMemory.vr) checks the transport identities, distinguishability of records, reversal and merger. [Finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousMemoryControls.vr) include interventions. The general bounds use Lean.
+
 ## Testing composition {#composition-test}
 
 Before recording observations, freeze the [commands, undo sequences, settings and units](../core/foundations/composition-and-geometry). Separate interventions, calibration and held-out tests.

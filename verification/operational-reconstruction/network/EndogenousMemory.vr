@@ -1,0 +1,115 @@
+// One round may be implemented by the same exchange on adjacent pairs,
+// left first. The order of contacts is part of the model.
+public theorem endogenous_memory_exchange(
+    X:Type,B:Type,pack:fn(B,B,B)->X,L:fn(X)->X,R:fn(X)->X,
+    left:fn<i:meta B,j:meta B,k:meta B>()->Path<X>(L(pack(i,j,k)),pack(j,i,k)),
+    right:fn<i:meta B,j:meta B,k:meta B>()->Path<X>(R(pack(i,j,k)),pack(i,k,j)),
+    a:B,b:B,c:B):R(L(pack(a,b,c)))==pack(b,c,a)
+proof by rewrite(left(a,b,c)); exact(right(b,a,c));
+
+// Work over an arbitrary alphabet. The three coordinates determine
+// the state (eta). Read and relay alone suffice to reconstruct it from
+// three outputs, even if the incoming write is lost.
+public theorem endogenous_memory_window(
+    X:Type,B:Type,F:fn(X)->X,x:fn(X)->B,y:fn(X)->B,z:fn(X)->B,
+    pack:fn(B,B,B)->X,eta:fn<i:meta X>()->Path<X>(i,pack(x(i),y(i),z(i))),
+    read:fn<i:meta X>()->Path<B>(x(F(i)),y(i)),
+    relay:fn<i:meta X>()->Path<B>(y(F(i)),z(i)),
+    s:X):s==pack(x(s),x(F(s)),x(F(F(s))))
+proof by rewrite(read(s)); rewrite(read(F(s))); rewrite(relay(s)); exact(eta(s));
+
+// A proposed memory q can also use the current output x for free.
+// Exact forecasts at both delays force q to separate each x-fibre.
+// No assumption about the write channel or the dynamics of q is needed.
+public theorem endogenous_memory_fibre(
+    X:Type,B:Type,F:fn(X)->X,x:fn(X)->B,y:fn(X)->B,z:fn(X)->B,
+    pack:fn(B,B,B)->X,eta:fn<i:meta X>()->Path<X>(i,pack(x(i),y(i),z(i))),
+    read:fn<i:meta X>()->Path<B>(x(F(i)),y(i)),
+    relay:fn<i:meta X>()->Path<B>(y(F(i)),z(i)),
+    Q:Type,q:fn(X)->Q,u:fn(B,Q)->B,v:fn(B,Q)->B,
+    first:fn<i:meta X>()->Path<B>(x(F(i)),u(x(i),q(i))),
+    second:fn<i:meta X>()->Path<B>(x(F(F(i))),v(x(i),q(i))),
+    s:X,t:X,present:Path<B>(x(s),x(t)),tied:Path<Q>(q(s),q(t))):s==t
+proof by rewrite(eta(s)); rewrite(eta(t)); rewrite < read(s); rewrite < read(t);
+    rewrite < relay(s); rewrite < relay(t); rewrite < read(F(s)); rewrite < read(F(t));
+    rewrite(first(s)); rewrite(first(t)); rewrite(second(s)); rewrite(second(t));
+    rewrite(present); rewrite(tied); reflexivity;
+
+// After one step the former x is off the output. If q then merges
+// two states having the same new output, even just the second forecast
+// forces the two original x's to agree. No initial blank is assumed.
+public theorem endogenous_memory_write(
+    X:Type,B:Type,F:fn(X)->X,x:fn(X)->B,y:fn(X)->B,z:fn(X)->B,
+    read:fn<i:meta X>()->Path<B>(x(F(i)),y(i)),
+    relay:fn<i:meta X>()->Path<B>(y(F(i)),z(i)),
+    write:fn<i:meta X>()->Path<B>(z(F(i)),x(i)),
+    Q:Type,q:fn(X)->Q,v:fn(B,Q)->B,
+    late:fn<i:meta X>()->Path<B>(x(F(F(i))),v(x(i),q(i))),
+    s:X,t:X,seen:Path<B>(x(F(s)),x(F(t))),lost:Path<Q>(q(F(s)),q(F(t)))):x(s)==x(t)
+proof by rewrite < write(s); rewrite < write(t); rewrite < relay(F(s)); rewrite < relay(F(t));
+    rewrite < read(F(F(s))); rewrite < read(F(F(t))); rewrite(late(F(s))); rewrite(late(F(t)));
+    rewrite(seen); rewrite(lost); reflexivity;
+
+// The write closes the three-step loop. This is a return time, which
+// need not be the first positive return time.
+public theorem endogenous_memory_return(
+    X:Type,B:Type,F:fn(X)->X,x:fn(X)->B,y:fn(X)->B,z:fn(X)->B,
+    pack:fn(B,B,B)->X,eta:fn<i:meta X>()->Path<X>(i,pack(x(i),y(i),z(i))),
+    read:fn<i:meta X>()->Path<B>(x(F(i)),y(i)),
+    relay:fn<i:meta X>()->Path<B>(y(F(i)),z(i)),
+    write:fn<i:meta X>()->Path<B>(z(F(i)),x(i)),s:X):s==F(F(F(s)))
+proof by rewrite(eta(F(F(F(s))))); rewrite(read(F(F(s)))); rewrite(relay(F(F(s))));
+    rewrite(write(F(F(s)))); rewrite(read(F(s))); rewrite(relay(F(s))); rewrite(write(F(s)));
+    rewrite(read(s)); rewrite(relay(s)); rewrite(write(s)); exact(eta(s));
+
+public theorem endogenous_memory_steady(
+    X:Type,B:Type,F:fn(X)->X,x:fn(X)->B,y:fn(X)->B,z:fn(X)->B,
+    pack:fn(B,B,B)->X,eta:fn<i:meta X>()->Path<X>(i,pack(x(i),y(i),z(i))),
+    read:fn<i:meta X>()->Path<B>(x(F(i)),y(i)),
+    relay:fn<i:meta X>()->Path<B>(y(F(i)),z(i)),
+    write:fn<i:meta X>()->Path<B>(z(F(i)),x(i)),
+    s:X,xy:Path<B>(x(s),y(s)),yz:Path<B>(y(s),z(s))):s==F(s)
+proof {
+    have aligned: pack(y(s),z(s),x(s))==pack(x(s),y(s),z(s))
+        by rewrite(xy), rewrite(yz), reflexivity;
+    rewrite(eta(F(s))); rewrite(read(s)); rewrite(relay(s)); rewrite(write(s));
+    rewrite(aligned); exact(eta(s));
+}
+
+// For a nonconstant profile the preceding return is minimal. Pick
+// either putative shorter period. A two-step return together with
+// the three-step return would already give a fixed point.
+public theorem endogenous_memory_mixed(
+    X:Type,B:Type,F:fn(X)->X,x:fn(X)->B,y:fn(X)->B,z:fn(X)->B,
+    read:fn<i:meta X>()->Path<B>(x(F(i)),y(i)),
+    relay:fn<i:meta X>()->Path<B>(y(F(i)),z(i)),
+    s:X,third:Path<X>(s,F(F(F(s)))),Void:Type,
+    mixed:fn(Path<B>(x(s),y(s)),Path<B>(y(s),z(s)))->Void,
+    early:fn(fn(Path<X>(s,F(s)))->Void,fn(Path<X>(s,F(F(s))))->Void)->Void):Void
+proof {
+    have xy: forall h:Path<X>(s,F(s)). x(s)==y(s)
+        by intro(h), rewrite < read(s), rewrite < h, reflexivity;
+    have yz: forall h:Path<X>(s,F(s)). y(s)==z(s)
+        by intro(h), rewrite < relay(s), rewrite < h, reflexivity;
+    have next: forall h:Path<X>(s,F(F(s))). F(F(F(s)))==F(s)
+        by intro(h), rewrite < h, reflexivity;
+    have reduce: forall h:Path<X>(s,F(F(s))). s==F(s)
+        by intro(h), rewrite < next(h), exact(third);
+    have one: forall h:Path<X>(s,F(s)). Void
+        by intro(h), exact(mixed(xy(h),yz(h)));
+    exact(early(one,|h:Path<X>(s,F(F(s)))| one(reduce(h))));
+}
+
+// At a reversal the two adjacent states form a closed pair.
+public theorem endogenous_memory_lock(
+    X:Type,F:fn(X)->X,G:fn(X)->X,D:fn(X)->X,
+    inverse:fn<i:meta X>()->Path<X>(G(F(i)),i),
+    s:X,go:Path<X>(D(s),F(s)),back:Path<X>(D(F(s)),G(F(s)))):D(D(s))==s
+proof by rewrite(go); rewrite(back); exact(inverse(s));
+
+// The reverse of a forward step meets its forward neighbour.
+public theorem endogenous_memory_merge(
+    X:Type,F:fn(X)->X,G:fn(X)->X,D:fn(X)->X,
+    inverse:fn<i:meta X>()->Path<X>(G(F(i)),i),
+    s:X,go:Path<X>(D(s),F(s)),back:Path<X>(D(F(F(s))),G(F(F(s))))):D(F(F(s)))==D(s)
+proof by rewrite(back); rewrite(go); exact(inverse(F(s)));

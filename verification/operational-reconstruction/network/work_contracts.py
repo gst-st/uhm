@@ -554,6 +554,77 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def endogenous_memory(name):
+        s, t = 'st'
+        f, x, y, z, pack = map(op, ('F', 'x', 'y', 'z', 'pack'))
+        world = [('X', universe), ('B', universe)]
+        endo = arity('X', 'X')
+        cells = ('pack', arity('B', 'B', 'B', 'X'))
+
+        def state(l, r):
+            return 'id', 'X', l, r
+
+        def bit(l, r):
+            return 'id', 'B', l, r
+
+        if name in ('lock', 'merge'):
+            g, d = map(op, ('G', 'D'))
+            target = f(s) if name == 'lock' else f(f(s))
+            return telescope([
+                ('X', universe), ('F', endo), ('G', endo), ('D', endo),
+                ('inverse', quantify(xs(i), state(g(f(i)), i))),
+                (s, 'X'), ('go', state(d(s), f(s))), ('back', state(d(target), g(target)))],
+                state(d(d(s)), s) if name == 'lock' else state(d(target), d(s)))
+        if name == 'exchange':
+            left, right = map(op, ('L', 'R'))
+            triple = [(v, 'B') for v in 'ijk']
+            a, b, c = 'abc'
+            return telescope([
+                *world, cells, ('L', endo), ('R', endo),
+                ('left', quantify(triple, state(left(pack(i, j, k)), pack(j, i, k)))),
+                ('right', quantify(triple, state(right(pack(i, j, k)), pack(i, k, j)))),
+                (a, 'B'), (b, 'B'), (c, 'B')], state(right(left(pack(a, b, c))), pack(b, c, a)))
+
+        system = [*world, ('F', endo), *((v, arity('X', 'B')) for v in 'xyz')]
+        coords = [cells, ('eta', quantify(xs(i), state(i, pack(x(i), y(i), z(i)))))]
+        reading = [('read', quantify(xs(i), bit(x(f(i)), y(i)))),
+                   ('relay', quantify(xs(i), bit(y(f(i)), z(i))))]
+        write = ('write', quantify(xs(i), bit(z(f(i)), x(i))))
+        observed = [*system, *coords, *reading]
+        closed = [*observed, write, (s, 'X')]
+        triple_return = state(s, f(f(f(s))))
+        fixed = state(s, f(s))
+        xy = bit(x(s), y(s))
+        yz = bit(y(s), z(s))
+        if name == 'return':
+            return telescope(closed, triple_return)
+        if name == 'steady':
+            return telescope([*closed, ('xy', xy), ('yz', yz)], fixed)
+        if name == 'mixed':
+            early = arity(arity(fixed, 'Void'), arity(state(s, f(f(s))), 'Void'), 'Void')
+            return telescope([
+                *system, *reading, (s, 'X'), ('third', triple_return), ('Void', universe),
+                ('mixed', arity(xy, yz, 'Void')), ('early', early)], 'Void')
+        if name == 'window':
+            return telescope([*observed, (s, 'X')], state(s, pack(x(s), x(f(s)), x(f(f(s))))))
+
+        q, u, v = map(op, ('q', 'u', 'v'))
+        memory = [('Q', universe), ('q', arity('X', 'Q'))]
+        forecast = arity('B', 'Q', 'B')
+        first = quantify(xs(i), bit(x(f(i)), u(x(i), q(i))))
+        second = quantify(xs(i), bit(x(f(f(i))), v(x(i), q(i))))
+        if name == 'fibre':
+            return telescope([
+                *observed, *memory, ('u', forecast), ('v', forecast),
+                ('first', first), ('second', second), *xs('st'),
+                ('present', bit(x(s), x(t))), ('tied', ('id', 'Q', q(s), q(t)))], state(s, t))
+        if name == 'write':
+            return telescope([
+                *system, *reading, write, *memory, ('v', forecast), ('late', second), *xs('st'),
+                ('seen', bit(x(f(s)), x(f(t)))), ('lost', ('id', 'Q', q(f(s)), q(f(t))))],
+                bit(x(s), x(t)))
+        raise ValueError(name)
+
     def feedback_order(name):
         x, y, t, n, z, u, v, o = 'xytnzuvo'
         q, f, g, run = map(op, ('q', 'F', 'g', 'run'))
@@ -862,7 +933,9 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {**{'feedback_order_' + name: (lambda key=name: feedback_order(key))
+    return {**{'endogenous_memory_' + name: (lambda key=name: endogenous_memory(key))
+               for name in ('exchange', 'window', 'fibre', 'write', 'return', 'steady', 'mixed', 'lock', 'merge')},
+            **{'feedback_order_' + name: (lambda key=name: feedback_order(key))
                for name in ('project', 'fibre', 'choice', 'conflict', 'merge')},
             **{'scale_tail_' + name: (lambda key=name: scale_tail(key))
                for name in ('witness', 'preserve', 'reflect', 'fold', 'kernel')},
@@ -940,6 +1013,40 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_exchange', None,
+         'R(pack(i,j,k)),pack(i,k,j)', 'R(pack(i,j,k)),pack(i,j,k)'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_window', None,
+         'pack(x(s),x(F(s)),x(F(F(s))))', 'pack(x(s),x(F(s)),x(F(s)))'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_fibre', None,
+         'second:fn<i:meta X>()->Path<B>(x(F(F(i))),', 'second:fn<i:meta X>()->Path<B>(x(F(i)),'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_write', None,
+         'lost:Path<Q>(q(F(s)),q(F(t)))', 'lost:Path<Q>(q(s),q(t))'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_return', None,
+         'z(F(i)),x(i)),s:X):s==F(F(F(s)))', 'z(F(i)),z(i)),s:X):s==F(F(F(s)))'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_steady', None,
+         'yz:Path<B>(y(s),z(s))', 'yz:Path<B>(y(s),y(s))'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_mixed', None,
+         'third:Path<X>(s,F(F(F(s))))', 'third:Path<X>(s,s)'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_lock', None,
+         'D(D(s))==s', 'D(D(s))==F(s)'),
+        ('EndogenousMemory.vr', 'pi-id', 'endogenous_memory_merge', None,
+         'D(F(F(s)))==D(s)', 'D(F(F(s)))==s'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_rhythm', 8,
+         'choose(x,x1(x,y,z),x2(x,y,z))', 'choose(true,x1(x,y,z),x2(x,y,z))'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_round', 8,
+         'receive(z,receive(y,x))', 'receive(z,receive(x,y))'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_period', 8,
+         'constant = (x==y)&&(y==z)', 'constant = false'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_pairs', 64,
+         '(x==u)&&first&&second', '(x==u)&&first'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_one_bit', 32,
+         '((p==a)&&(q==b))||((p==c)&&(q==d))', '(p==a)||(p==c)'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_trace', 8,
+         'w = z1(!x,y,z)', 'w = z1(x,y,z)'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_clamp', 16,
+         'lost = x2(a,b,k)', 'lost = x2(a,k,c)'),
+        ('EndogenousMemoryControls.vr', 'finite', 'endogenous_memory_cut', 16,
+         'now==(left&&(x!=y))', 'now==(x!=y)'),
         ('FeedbackOrder.vr', 'pi-id', 'feedback_order_project', None,
          'a(b(t)),b(a(t))', 'a(b(t)),a(b(t))'),
         ('FeedbackOrder.vr', 'pi-id', 'feedback_order_fibre', None,

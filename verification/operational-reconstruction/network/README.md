@@ -2,6 +2,38 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## From a recurrence to a physical record
+
+[Phase](EndogenousPhase.lean) tests a common period of observable tails.
+[Clock](EndogenousClock.lean) constructs a ticking state coordinate precisely for
+divisors of all state returns. [Feedback](EndogenousFeedback.lean) and
+[Carrier](EndogenousCarrier.lean) reconstruct the least closed observation window,
+its return law and the exact memory partition. [Path](EndogenousPath.lean) requires
+an independent write chart to localize a returning intervention.
+[Cells](EndogenousCells.lean) distinguishes forced control from a choice that
+is invisible to the experiment.
+
+[Tour](EndogenousTour.lean), [Count](EndogenousCount.lean) and [Stock](EndogenousStock.lean)
+derive the full memory bound and fixed-stock phase spectrum. [Turn](EndogenousTurn.lean)
+derives two-cycle capture, the injectivity criterion and the record for a reverse
+step. [Ledger](EndogenousLedger.lean) gives a sharp counter bound at a known
+horizon t. The number of forward passes suffices to undo the entire run.
+On every tree with at least 2t+1 sites, t+1 same-stock preparations can reach
+the same final filling, so every lossless record needs that many values.
+[ActicaEndogenous](../ActicaEndogenous.lean) connects both protocols to the
+actual tree sweep, Actica and the Autogeny certificate. These are conditional
+finite results. A switch and an independently actuated contact are distinct inputs.
+
+[Verum](EndogenousMemory.vr) checks nine parametric statements and
+[the finite suite](EndogenousMemoryControls.vr) checks 160 cases in eight
+obligations. Include the bridge with `check_action_access.py --origins-sweep`.
+To compare the Lean computations to the independent controls directly, run
+
+```sh
+lake build +EndogenousCarrier
+lake env lean -DwarningAsError=true --run checks/EndogenousCensus.lean | python3 -B check_endogenous.py
+```
+
 ## Can internal ordering realize the commuting quotient?
 
 [OrderQuotient](OrderQuotient.lean) imposes interchange in every primitive context.

@@ -31,6 +31,14 @@ Actica supplies evaluations. Autogeny adds a specified form of reproduction. To 
 
 [T] In the [Actica realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrderLoop.lean), a description selects a two-pulse word from the current payload. The round costs two units of the specified word-length tariff. Its two constituent evaluations cost one each. Only a complete reproductive step increases depth. A reproduction certificate exists exactly when the designated organization is preserved at round boundaries. The initial depth remains a separate coordinate in the exact comparison. The model supplies the tariff and the available resource. It does not derive a source of energy or an obligation to install this controller.
 
+## What a returning signal presupposes {#memory-premises}
+
+[P] For [predictive memory](/docs/core/foundations/law-selection#endogenous-feedback), supply a closed deterministic table, all possible starts and a probe. For [localization](/docs/core/foundations/from-action-to-physics#return-clock), also supply complete coordinates and independent interventions. A missing environment can imitate a hidden internal carrier.
+
+[P] For [the tree experiment](/docs/core/foundations/bond-genesis#memory-clock), supply binary sites, active conservative contacts separating the two single-mark inputs, a tree and a repeated pass boundary. The fixed-stock clock uses all fillings with that stock. The full memory lower bound uses all fillings without a stock restriction. Direction control additionally connects the sampled bit to a choice between the pass and its inverse.
+
+[T] The same conserved count admits a passive update. Neither the existence of matter, an energy supply, the passage of physical time nor the adoption of a particular control law follows from self-application and conservation alone.
+
 ## Starting from a laboratory {#как-читать}
 
 A laboratory supplies typed preparations and processes, sequential and parallel wiring, and records for closed experiments. In the specified test class two preparations are operationally equivalent exactly when every allowed intervention gives the same record. Saying that a record is a probability distribution adds structure. A classical fair-coin laboratory with one fixed pointer can distinguish $n$ symbols for every finite $n$. The composition rules alone therefore determine neither complex amplitudes nor a seven-point alphabet. [Operational results](./network-results) · [Mathematical kernel](./mathematical-kernel).

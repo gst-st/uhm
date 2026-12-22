@@ -21,6 +21,16 @@ Each pair of sites has a clock. Connect two pairs without changing the rule at e
 
 [T] The order of two actions can carry information about a transient state. On a [ring of five positions](./law-selection#order-period), the two orders advance by one or two sites. A controller that retains a periodic phase and removes the initial position within each phase needs at least three phases. A two-step return could advance at most four sites. Three phases suffice, with a return along the route $0\to2\to4\to0$. The bound measures the internal period required for this task. It supplies no unit of physical duration.
 
+### A rhythm, a clock and a place to remember {#return-clock}
+
+[T] Suppose one preparation cycles in two steps and another in three. A probe separating all the phases repeats across the experiment after six steps. Yet **no nontrivial clock can tick on both trajectories**. Its number of phases must divide both two and three.
+
+The distinction is general for a finite deterministic source. Two delays are observationally identical on the tail if and only if they agree modulo the least common period of the readings. This period exceeds one exactly when the probe detects a change somewhere on a cycle. [Observed phase](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousPhase.lean). A clock computed from the full state, ticking even during transients, exists exactly when its size divides every state return time. One assigns an origin on each cycle and extends the phase backwards along the incoming paths. [State clock](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousClock.lean). Neither test measures elapsed seconds.
+
+**Where did a difference go while the reading was silent?** Assume the state is completely described by a finite set of independently writable ports. Change just one port at the start. If the two runs later agree everywhere visible and still later disagree again at the original port, at the quiet instant there must be a differing hidden port on a route out and back. Every space-time cut blocking all such routes must carry a difference. The [path theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EndogenousPath.lean) traces actual differences. A one-step dependency may be witnessed in another context. A loop in a diagram alone is insufficient, since two identical XOR outputs cancel on the next step.
+
+The [contact experiment](./bond-genesis#memory-clock) realizes all three tests. A fixed pass stores a history in other sites. Letting a site choose direction produces a faster rhythm in long orbits and can erase the distinction between two pasts. [What the readings alone force](./law-selection#endogenous-feedback).
+
 ## How much history survives in the present? {#clock}
 
 [T] Suppose every class is reachable from a common start. A clock of period $p$ reads the current class and advances by one per event. It exists exactly when any two histories from the start ending in the same class have equal lengths modulo $p$. Use $p=0$ for an exact count and $p=1$ for a vacuous reading.
