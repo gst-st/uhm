@@ -49,7 +49,7 @@ There are three equivalent ways to detect a switch.
 
 Indeed, if the permission varies, move between two backgrounds one pulse at a time. Somewhere one step reverses permission. Hold everything else fixed. On that three-site slice the third bit selects exchange or rest, with a polarity inferred from the two outcomes. At mixed payloads the original difference survives and **both** data sites acquire a difference. Conversely, a fixed exchange preserves all distances. [Equivalence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseSwitch.lean) · [transport to the original action table](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PulseMechanism.lean).
 
-The controlled exchange is familiar from [Fredkin and Toffoli's conservative logic](https://dspace.mit.edu/entities/publication/19826ace-4422-4f48-b134-5be130d5bcf5). Here the test recovers its location and polarity on a slice. Several controls can participate globally. A one-pulse contrast growing to three need not indicate a physical coupling if the two measurements used different delays. [Matched-delay control](/docs/reference/falsifiability#pulse-test).
+The controlled exchange is familiar from [Fredkin and Toffoli's conservative logic](https://dspace.mit.edu/entities/publication/19826ace-4422-4f48-b134-5be130d5bcf5). Here the test recovers its location and polarity on a slice. Several controls can participate globally. A one-pulse contrast growing to three need not indicate a physical coupling if the two measurements used different delays. [Matched-delay control](/docs/reference/falsifiability#contact-sampling).
 
 ## How much history survives in the present? {#clock}
 

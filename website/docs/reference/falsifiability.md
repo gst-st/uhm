@@ -321,7 +321,7 @@ The [Lean enumeration](https://github.com/gst-st/uhm/blob/main/verification/oper
 
 For four states use $A=(2,3,1,0)$ and $B=(3,0,2,1)$ as **lists of images**. Interchange identifies 1 with 2. Applying $A$ identifies 3 with 1. Yet each complete order fixes 3 and permutes its complement. The full command algebra can identify states that no schedule of the allowed rounds can bring together. [Proof for every controller](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/OrderPhase.lean)
 
-## A switch or a sampling effect? {#pulse-test}
+## A switch or a sampling effect? {#contact-sampling}
 
 [P] Declare the state boundary, accessible preparations, reference, direction of the pulses and sampling rule before comparing outcomes. For the [cell test](/docs/core/foundations/bond-genesis#pulse-origin), publish a path to and from each state. Require that every inferred reading advances on its own pulse and stays unchanged on every other one. Test on further words with no recalibration. A violation rejects the proposed reading or the closed table. With incomplete coverage the inferred capacity remains provisional.
 

@@ -1,4 +1,4 @@
-"""Keep explicit edition logs and archival panels out of both published corpora.
+"""Check both corpora for edition logs, ambiguous anchors and broken proof links.
 
 Domain history, counterexamples and negative results are scientific material.
 Only unambiguous edition-log constructs are rejected here; a status tag is
@@ -10,6 +10,7 @@ import sys
 
 SITE = Path(__file__).resolve().parents[1]
 ROOTS = (SITE/'docs', SITE/'i18n/ru/docusaurus-plugin-content-docs/current')
+HEADING_ID = re.compile(r'^ {0,3}#{1,6}[ \t]+.*\{#([^\s{}]+)\}[ \t]*$')
 RETIRED = re.compile(r'website/research(?:/|\b)|/docs/(?:applied/)?research(?:[/#?)\s]|$)')
 PROOF = re.compile(
     r'https://github\.com/gst-st/uhm/(blob|tree)/main/'
@@ -36,6 +37,7 @@ for root in ROOTS:
             continue
         pages += 1
         fence = None
+        anchors = {}
         for n, line in enumerate(path.read_text().splitlines(), 1):
             marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
             if fence:
@@ -43,6 +45,11 @@ for root in ROOTS:
                     fence = None
             elif marker:
                 fence = marker[1]
+            elif heading := HEADING_ID.match(line):
+                anchor = heading[1]
+                first = anchors.setdefault(anchor, n)
+                if first != n:
+                    errors.append(f'{path.relative_to(SITE)}:{n}: duplicate #{anchor} (first at {first})')
             elif line.strip() == '$':
                 errors.append(f'{path.relative_to(SITE)}:{n}: use $$ for display math')
             if EDITION.search(line):

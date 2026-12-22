@@ -35,7 +35,7 @@ There is a [finite test](https://github.com/gst-st/uhm/blob/main/verification/op
 
 For a counterexample, let a dial have four positions. One command advances it by one, another by two. The first has a private parity bit. The second has no private memory because it can be replaced by two advances. The bit merges opposite positions. A laboratory that can only read that bit cannot certify that it sees the entire state.
 
-These criteria depend on the actual repertoire. A cell here is a persistent physical distinction **if** the stated interventions are physically executable and the states distinguishable. They give no location in space or constituent material. [Testing the reading](/docs/reference/falsifiability#pulse-test).
+These criteria depend on the actual repertoire. A cell here is a persistent physical distinction **if** the stated interventions are physically executable and the states distinguishable. They give no location in space or constituent material. [Testing the reading](/docs/reference/falsifiability#contact-sampling).
 
 ## A test on the whole network {#sweep}
 
