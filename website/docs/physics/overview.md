@@ -50,6 +50,24 @@ A pair of carriers has an output level that advances during recovery. A switch d
 
 Use independent pairs with separate inputs, no repair, exchanges or replacements. To answer $k$ successive binary questions and retain at least $b$ live pairs on every branch requires exactly **$b+k$ initially live pairs** at minimum. Allow up to three steps per question, with a common deadline for its two replies. Now let the sender announce when to read. One ready pair can signal by completing one or two cycles and end ready either way. Changing the timing channel changes the bound. [Proof and control](../core/foundations/continuation-goal#reserve)
 
+## What can a single check really restore? {#phase-channel}
+
+A pulse returns to its starting port. The device may have finished a cycle, or a switch may have sent a spare pulse to the exit. Here is a way to tell these mechanisms apart on a bench.
+
+[P] Use a switch with seven labelled ports. In one setting route a pulse at $x$ to $2x-s$ and in the other to $2s-x$, modulo seven, with $s$ the actuator setting. Check every entry of both tables before the test. Each port acting as $s$ has a different response even on the probe $0$, so in this device restoring the port restores the full response. From port $1$, successive pulses of action $s=0$ give
+
+$$
+1\to2\to4\to1,\qquad 1\to6\to1.
+$$
+
+[These two laws](../core/foundations/law-selection#return-family) share the same ports. The number seven here serves only to construct a control.
+
+Interrupt the run after a change but before the return. Send the same start signal to the controller each time. Fix the sequence of switch settings before choosing the interruption. In a second set of trials inject each changed port directly at a common launch time with the same pulse shape. Check independently that this reproduces the response and breaks any dependence detectable by the declared tests on the preceding trial. Hidden records beyond those tests remain possible. Record every refusal, loss and extra pulse. Only the experimenter sees the port label at the final check.
+
+[T] In the short cycle one more pulse suffices. In the long cycle **no fixed sequence works on both changed ports**. Every composition of these switches permutes the ports. For example, one pulse at $s=0$ sends $4$ home but sends $2$ to $4$. With a second check allowed, stop at the first hit and otherwise apply one more pulse. Both inputs now succeed. [General recovery bound](../core/foundations/from-action-to-physics#repair-capacity)
+
+Try a different control. Exchange the input with a spare prepared at $1$. Both inputs now give the same visible success in one operation. Read the spare afterwards. It holds $2$ or $4$. The joint exchange is reversible and the discarded port contains the missing distinction. This violates the assumption that a fixed action is injective **on the observed responses**. A one-check success on both inputs therefore calls for testing the timing channel, the controller's record and the spare before inferring a short cycle. [Experimental conditions](../reference/falsifiability#return-test)
+
 ## How to distinguish competing models {#cross-doc}
 
 | Experiment | Calibrate independently | Reserve for the test |
@@ -57,7 +75,7 @@ Use independent pairs with separate inputs, no repair, exchanges or replacements
 | [Common phase](../core/foundations/common-history#experiment) | Verify the repeating signal and the offset convention. | Replace offset 3 by 2. The pair $0,2$ occurs, the triple $0,1,2$ never does. Letting each offset choose its own start restores both. |
 | [Exchange of records](../core/foundations/continuation-goal#experiment) | Run two copies from zero with full erasure for 14 steps, using sensors 2 and 3 on one and 3 and 4 on the other. Both reach level 4, with records 5 and 3. | Use identical sensors from now on and exchange only the records. Test threshold 5 immediately. The receiver continues in the copy now holding 5, the original in the one holding 3. Waiting for readiness and hiding the labels erases the distinction. |
 | [CHSH correlations](./quantum-mechanics/measurement#bell) | Check the integer response laws and the replay of each pair of signs. | Compare a sequence of two right buttons across preparations. Equal single-button frequencies alone allow $S=4$. |
-| [Travel time](./gravity/emergent-geometry#probes) | Set clock units, detector thresholds and the rule for registering a missed arrival. | Compare two probes on a different route. A discrepancy beyond the stated uncertainty rules out the proposed common distance. |
+| [Travel time](./gravity/emergent-geometry#probes) | Fix the clock unit, thresholds and relay delays for every pair of probes. | [Exchange the probes](./gravity/emergent-geometry#clock-exchange) on the return leg. Two identical round trips can hide different one-way times. |
 
 ## Which physics requires additional assumptions? {#nav-map}
 

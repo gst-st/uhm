@@ -194,7 +194,8 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaBranchExamples', 'ActicaContactClock', 'ActicaContactScale',
            'ActicaReturnControls', 'ActicaReturnFamily', 'ActicaReturnInvariant',
            'ActicaReturnLineage', 'ActicaReturnRepair', 'ActicaReturnSource', 'ActicaReturnGate',
-           'ActicaReturnPace')
+           'ActicaReturnPace', 'ActicaMixedClock', 'ActicaControlCut', 'ActicaPhaseRecord',
+           'ActicaSharedContact', 'ActicaPhaseWeights', 'ActicaPhaseSchedule')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -220,6 +221,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             subprocess.run(['python3', '-B', str(network / control), *flags], check=True, input=tables.stdout)
         subprocess.run(['python3', '-B', str(network / 'check_contact_scale.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_response_return.py')], check=True)
+        subprocess.run(['python3', '-B', str(network / 'check_shared_contact.py')], check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / 'checks/OrbitCensus.lean'), *flags],
@@ -309,11 +311,33 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ActicaReturnLineage.Fades', 'UHM.ActicaReturnLineage.Cycle',
                        'UHM.ActicaReturnLineage.delay', 'UHM.ActicaReturnRepair.play',
                        'UHM.ActicaReturnRepair.Hits', 'UHM.ActicaReturnRepair.Repair',
-                       'UHM.ActicaReturnRepair.scan', 'UHM.ActicaReturnSource.pulse',
+                       'UHM.ActicaReturnRepair.checkpoints', 'UHM.ActicaReturnRepair.scan',
+                       'UHM.ActicaReturnSource.pulse',
                        'UHM.ActicaReturnSource.initial', 'UHM.ActicaReturnGate.Blind',
                        'UHM.ActicaReturnGate.Resistant',
                        'UHM.ActicaReturnPace.matchesBy', 'UHM.ActicaReturnPace.Ahead',
                        'UHM.ActicaReturnPace.Dwindles'))
+        public.update(('UHM.ActicaMixedClock.PositiveLegs', 'UHM.ActicaMixedClock.Within',
+                       'UHM.ActicaControlCut.Circuit', 'UHM.ActicaControlCut.Reached',
+                       'UHM.ActicaControlCut.output', 'UHM.ActicaControlCut.Emits',
+                       'UHM.ActicaControlCut.Cut', 'UHM.ActicaControlCut.writer',
+                       'UHM.ActicaControlCut.joint', 'UHM.ActicaControlCut.Covers',
+                       'UHM.ActicaControlCut.Fits', 'UHM.ActicaControlCut.Possible',
+                       'UHM.ActicaControlCut.feedback', 'UHM.ActicaPhaseRecord.Lossless',
+                       'UHM.ActicaPhaseRecord.record', 'UHM.ActicaPhaseRecord.trials',
+                       'UHM.ActicaPhaseRecord.archive', 'UHM.ActicaPhaseRecord.Affordable',
+                       'UHM.ActicaPhaseRecord.exchange', 'UHM.ActicaSharedContact.Admissible',
+                       'UHM.ActicaSharedContact.accept', 'UHM.ActicaSharedContact.count',
+                       'UHM.ActicaSharedContact.demand', 'UHM.ActicaSharedContact.admitAt',
+                       'UHM.ActicaSharedContact.Period', 'UHM.ActicaSharedContact.Site.useOne',
+                       'UHM.ActicaSharedContact.Site.logbook', 'UHM.ActicaPhaseWeights.mass',
+                       'UHM.ActicaPhaseWeights.select', 'UHM.ActicaPhaseWeights.score',
+                       'UHM.ActicaPhaseWeights.Dial.phases',
+                       'UHM.ActicaPhaseWeights.Dial.coin', 'UHM.ActicaPhaseWeights.Dial.pair',
+                       'UHM.ActicaPhaseWeights.Dial.middle',
+                       'UHM.ActicaPhaseWeights.Dial.counts',
+                       'UHM.ActicaPhaseWeights.Dial.profile', 'UHM.ActicaPhaseWeights.support',
+                       'UHM.ActicaPhaseSchedule.plan'))
         public.update(('UHM.PulseOrigin.modulus', 'UHM.PulseCounter.joint', 'UHM.PulseCube.bits',
                        'UHM.PulseContact.selector', 'UHM.PulseMetric.readProbe',
                        'UHM.PulseMechanism.Bench.load', 'UHM.PulseMechanism.Bench.action',

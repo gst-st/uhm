@@ -100,6 +100,48 @@ Start by grouping equal readings. Split each group by the groups reached under e
 
 **[T] A distinction can be needed for prediction alone.** A clock advances around $1100$ and reports its current bit. Phases 0 and 1 both show 1 and both allow the advance. One step later they show 1 and 0. The clock can run safely on a constant policy if all phases are allowed. Predicting the bit after arbitrary waiting requires four classes. [How to test a noisy clock](./measurement-protocol#phase-record)
 
+## What is a phase signal worth? {#phase-information}
+
+Two controllers each receive one bit. Both see as many zeros as ones. Both restore the original response on half the trials. Would a second check help them equally?
+
+[P] Use the [interrupted return experiment](/docs/core/foundations/from-action-to-physics#repair-capacity) with known first period $p\ge 2$. The response has changed. The receiver gets one symbol $r$ from a fixed finite channel. Let $w_{ir}$ be the known joint probability of interruption at phase $i\in\{1,\ldots,p-1\}$ and reception of $r$. This includes any noise in the symbol. Subsequent checks are exact and leave the response intact. Each reports only whether the original response has returned. Success requires a checked match, which stops the run. The receiver can issue arbitrary finite words of reversible actions obeying transport, including repeats of the original pulse. No other input carries phase information.
+
+[T] Sort each column of joint probabilities in descending order as $w_{(1)r},w_{(2)r},\ldots$. The maximum probability of recovery with at most $q$ checks is
+
+$$
+S_q=\sum_r\sum_{j=1}^{\min(q,p-1)}w_{(j)r}.
+$$
+
+**Proof.** Fix the symbol and any independent random choices. Until the first match there is just one sequence of failures. At each check the accumulated word acts injectively on responses, so at most one initial phase can match there. The total mass captured for this symbol cannot exceed the sum of its $q$ largest entries, or the entire column if it is shorter. Averaging over random choices preserves the bound. For each symbol take the phases contributing to that sum. Sort their return times $p-i$ in increasing order. Repeat the original pulse and check at those cumulative times. This attains the bound.
+
+Recovery is guaranteed across all cases of positive probability exactly when **each received symbol leaves at most $q$ possible phases**. Thus a single check suffices precisely when the signal determines the phase on this support. Without any phase information, if every changed phase can occur, a single check requires period two. The [capacity bound](/docs/core/foundations/from-action-to-physics#repair-capacity) allows the encoder to choose the partition. A fixed sensor can leave overlapping sets of possibilities.
+
+[T] Each additional check adds the next largest entry from every column, counting missing entries as zero. Hence
+
+$$
+S_{q+1}-S_q=\sum_r w_{(q+1)r}\ge S_{q+2}-S_{q+1}.
+$$
+
+This diminishing gain applies to optimal plans on the same distribution. A learner might discover a useful strategy only on the third try.
+
+For four equally likely changed phases of a five-pulse cycle, give the probability of receiving zero at phases one through four. The other symbol is one.
+
+| Sensor | $\Pr(r=0\mid i)$ | $S_1$ | $S_2$ |
+|---|---|---|---|
+| Independent coin | $(1/2,1/2,1/2,1/2)$ | $1/4$ | $1/2$ |
+| Exact pair | $(1,1,0,0)$ | $1/2$ | $1$ |
+| Ambiguous middle | $(1,1/2,1/2,0)$ | $1/2$ | $3/4$ |
+
+All three sensors send each symbol half the time. The last two agree at the first check and differ at the second. In the last row the second check adds just $1/8$ from each column. [How to separate a stored trace from a second check](/docs/consciousness/foundations/phenomenal-distinction#phase-report).
+
+**Measurement limit.** Suppose calibration and test distributions $w,w'$ on the same phases and symbols have total variation distance at most $\delta$, so $\tfrac12\sum_{i,r}|w_{ir}-w'_{ir}|\le\delta$. Any fixed deterministic plan succeeds on a set of pairs. The change in its probability is bounded by the sum of the positive mass changes, equal to the total variation distance. Maximizing over the same plans in both directions gives $|S_q(w')-S_q(w)|\le\delta$.
+
+The gain from one more check also shifts by at most $\delta$. In each column, no entry increases by more than the sum of all positive changes in that column. Sorting preserves this coordinatewise upper bound, even if phases exchange ranks. Apply it at rank $q+1$, sum over columns and exchange the two distributions. The bound is sharp. With one symbol and two phases, start at $(1,0)$ and shift mass $0<\delta\le 1/2$ from the first phase to the second. The gain from a second check rises from zero to $\delta$.
+
+Obtain a bound on the distribution shift independently. Compare a lower confidence limit on held-out success with the upper calibration limit plus the shift allowance, accounting for uncertainty jointly. A phase absent from a finite sample may still be possible.
+
+Lean proves [separation of phases and cancellation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnRepair.lean), [realisation by a schedule](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseSchedule.lean) and [optimality, the support criterion and diminishing gains for integer counts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseWeights.lean). The three examples use eight equally weighted cases each, with two coin outcomes per phase. Dividing counts by their common total gives the probabilities above. The real-weight and calibration bounds use the finite sum proofs on this page. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ResponseReturn.vr) checks the uniqueness of a phase at a successful check for a given message.
+
 ## Action and optimisation {#теорема-оптимальное-действие}
 
 An action $u\in\mathcal U$ selects an admissible channel $\Lambda_u$, or a specified evolution segment. For a declared loss $\ell$,

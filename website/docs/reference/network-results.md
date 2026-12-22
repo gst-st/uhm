@@ -7,6 +7,11 @@ Each row states what is fixed before deriving its conclusion. Follow the experim
 
 | Result | Premises and witness | Checked conclusion |
 |---|---|---|
+| [Commands and stopping](../core/foundations/bond-genesis#control-cut) [T] | Reversible transport, generating pair with an order effect, every changed response reachable. | Substitution without a causal path from varying inputs to commands or stop is possible exactly at period two. Feedback at the stop alone allows every finite period. |
+| [Price of recovery](../core/foundations/bond-genesis#history-capacity) [T] | Jointly injective interaction, common public reply, all sequences of changed phases. | At horizon $n$ the sharp residual record count is $(p-1)^n$. Deterministic preparation needs as many distinct inputs. |
+| [Shared carrier](../core/foundations/law-selection#supply-order) [T] | One temporary carrier, symmetric two-bit decision, synchronized cycles. | Weak dominance at every schedule and horizon is equivalent to $p\mid q$. |
+| [Mixed paths](../physics/gravity/emergent-geometry#clock-exchange) [T] | Full finite table of integer travel times with calibrated exchange of the probe. | Equal rectangle sums and at least two ticks per trip are necessary and sufficient for positive directional times. |
+| [Phase cue](../applied/coherence-cybernetics/sensorimotor#phase-information) [T] | Specified joint weights, full equality test, arbitrary word length. | The sum of the largest masses per symbol up to the test budget is attainable. Additional tests have nonincreasing marginal gain. |
 | [Accessible actions](../core/foundations/common-history#outcome) [T] | Identity, a distinguishing evaluation and a naming map. | Incompatible outcome requirements exist. Even with injective naming and certified reproduction the moving operation may have no internal name. |
 | [First control bit](../core/foundations/first-bit#start) [T] | Two sources on four positions, one swap conditioned on another mark. | Matching traces from one start leave feedback undecided. The off-path intervention separates the responses. |
 | [Common history](../core/foundations/common-history#count) [T] | One periodic binary observation with $r$ ones in $n$ slots and a single starting phase per request set. | Equal-size requests with different feasibility exist exactly for $2\le r\le n-2$. |

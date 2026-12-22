@@ -41,7 +41,7 @@ theorem cancelWord (law : Law L) (w : List X) {x y : X}
     apply law.cancel s
     rw [← law.moves s x z, ← law.moves s y z, step]
 
-private theorem repeatActor (n : Nat) (x : X) :
+theorem repeatActor (n : Nat) (x : X) :
     play L (List.replicate n a) x = run (L a) n x := by
   induction n generalizing x with
   | zero => rfl
@@ -65,16 +65,16 @@ theorem distinct (law : Law L) (first : First L a b p) :
   · exact False.elim (apart _ _ gt (by omega) eq.symm)
 
 /-- Cumulative words along the path of misses, one per test. -/
-private def checkpoints : List (List X) → List (List X)
+def checkpoints : List (List X) → List (List X)
   | [] => []
   | w :: ws => w :: (checkpoints ws).map (w ++ ·)
 
-private theorem count (ws : List (List X)) : (checkpoints ws).length = ws.length := by
+theorem count (ws : List (List X)) : (checkpoints ws).length = ws.length := by
   induction ws with
   | nil => rfl
   | cons w ws ih => rw [checkpoints, List.length_cons, List.length_map, ih, List.length_cons]
 
-private theorem covered {ws : List (List X)} {x : X} (h : Hits L b ws x) :
+theorem covered {ws : List (List X)} {x : X} (h : Hits L b ws x) :
     ∃ w ∈ checkpoints ws, L (play L w x) = L b := by
   induction ws generalizing x with
   | nil => exact False.elim h
@@ -89,7 +89,7 @@ private theorem covered {ws : List (List X)} {x : X} (h : Hits L b ws x) :
 
 /-- Delete one used checkpoint per phase. This needs neither an
 equality test on functions nor a simultaneous choice of witnesses. -/
-private theorem capacity {I W : Type} (R : I → W → Prop)
+theorem capacity {I W : Type} (R : I → W → Prop)
     (unique : ∀ i j w, R i w → R j w → i = j)
     (phases : List I) (words : List W) (nd : phases.Nodup)
     (hit : ∀ i ∈ phases, ∃ w ∈ words, R i w) :

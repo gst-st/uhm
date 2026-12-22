@@ -1,0 +1,53 @@
+// An exported response and the rest of the output together decode
+// a history. If every public reply is fixed, the rest separates it.
+public theorem shared_retains(
+    I:Type,R:Type,Y:Type,rest:fn(I)->R,seen:fn(I)->Y,decode:fn(R,Y)->I,
+    read:fn<i:meta I>()->Path<I>(decode(rest(i),seen(i)),i),
+    home:Y,fixed:fn<i:meta I>()->Path<Y>(seen(i),home),
+    i:I,j:I,same:Path<R>(rest(i),rest(j))):i==j
+proof {
+    have h: decode(rest(i),seen(i))==decode(rest(j),seen(j))
+        by rewrite(same), rewrite(fixed(i)), rewrite(fixed(j)), reflexivity;
+    have answer: i==j by rewrite < read(i), rewrite < read(j), exact(h);
+    exact(answer);
+}
+
+// Substitution into the same cancellable downstream contact reflects
+// the original response pointwise, even after two different delays.
+public theorem shared_context(
+    X:Type,t:fn(X)->X,f:fn(X)->X,g:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(t(i),t(j)))->Path<X>(i,j),
+    same:fn<i:meta X>()->Path<X>(t(f(i)),t(g(i))),x:X):f(x)==g(x)
+proof {
+    exact(cancel(f(x),g(x),same(x)));
+}
+
+// Occupied slots on each side plus blocked requests yield demand.
+// The same number blocked on each side cancels in the comparison.
+public theorem shared_balance(
+    X:Type,add:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(add(add(i,j),k),add(i,add(j,k))),
+    swap:fn<i:meta X,j:meta X>()->Path<X>(add(i,j),add(j,i)),
+    u:X,v:X,a:X,b:X,h:X,left:Path<X>(u,add(a,h)),right:Path<X>(v,add(b,h))):
+    add(a,v)==add(b,u)
+proof {
+    have answer: add(a,v)==add(b,u) by rewrite(right), rewrite(left), rewrite < assoc(a,b,h),
+        rewrite(swap(a,b)), exact(assoc(b,a,h));
+    exact(answer);
+}
+
+// In an additive clock model mixed and ordinary readings give
+// the same sum. The crossed measurements use the same calibration.
+public theorem shared_rectangle(
+    X:Type,add:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(add(add(i,j),k),add(i,add(j,k))),
+    swap:fn<i:meta X,j:meta X>()->Path<X>(add(i,j),add(j,i)),
+    a:X,b:X,c:X,d:X):add(add(a,b),add(c,d))==add(add(a,d),add(c,b))
+proof {
+    have shifted: add(b,add(c,d))==add(d,add(c,b))
+        by rewrite(swap(c,d)), rewrite < assoc(b,d,c), rewrite(swap(b,d)),
+           rewrite(assoc(d,b,c)), rewrite(swap(b,c)), reflexivity;
+    have answer: add(add(a,b),add(c,d))==add(add(a,d),add(c,b))
+        by rewrite(assoc(a,b,add(c,d))), rewrite(shifted), rewrite(assoc(a,d,add(c,b))), reflexivity;
+    exact(answer);
+}

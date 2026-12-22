@@ -1,12 +1,43 @@
 ---
 sidebar_position: 8
-title: "The epistemic vertical: dependencies and limits"
-description: Theory levels with explicit premises instead of a global closure claim
+title: "UHM roadmap and limits of inference"
+description: "From action dynamics to physics, control and consciousness. Discriminating experiments and requirements for transferring results."
 ---
 
-# The Epistemic Vertical
+# UHM roadmap
 
 A result transfers when the comparison preserves the actions and observations used in the argument. The [kernel](/docs/reference/mathematical-kernel#operational-kernel) specifies the tests. The [premises](/docs/reference/premises) identify the extra inputs.
+
+## What would count as progress? {#programme}
+
+[Pr] Three steps organize this programme. First build two sources that agree on familiar observations and differ on a new intervention. Then perform that intervention with the controls fixed in advance. Finally test whether the same law predicts an outcome on another system or scale, allowing only independently calibrated unit changes. The physics, control and experience experiments can begin in parallel. Their results have different meanings.
+
+**A stopping rule for derivations.** Two fully checked sources satisfying the same premises and giving opposite answers settle a question of necessity. Record both. Reopen it only with an independently testable distinction between sources or a stronger invariant that holds for both. In particular the [return family](../core/foundations/law-selection#return-family) ends the search for an unconditional shortest period under those premises.
+
+### First experiments {#first-experiments}
+
+Each row names a result one could actually obtain. Experiments involving equipment or participants below are proposals.
+
+| Question and mathematical starting point | Next measurement | Result that changes the inference |
+|---|---|---|
+| **What controls recovery?** The [causal cut](../core/foundations/bond-genesis#control-cut) includes stopping. | Run a [switch with a spare carrier](../physics/overview#phase-channel). Independently disconnect selection and stopping. Read the spare and exit time. | The same public answer with different residual records identifies a transfer of information. A phase-dependent change in command count points to feedback. |
+| **Can a source propagate?** [Shared openings](../core/foundations/law-selection#shared-place) and independent growth use different resources. | Keep the contenders fixed. Change only the availability schedule. Track grants, released sites and surviving copies separately. | A reversal of grants with unchanged survival would rule out using admissions as a measure of inherited growth. |
+| **Do probes share a clock?** [Mixed journeys](../physics/gravity/emergent-geometry#clock-exchange) separate outward and return contributions up to a common offset. | Calibrate the relay separately. Reserve a mixed journey and a second route for prediction, with error intervals. | Equal round trips can hide different one-way delays. A failed rectangle test excludes the stationary additive description on that route. |
+| **What can an agent use?** [The mass of recoverable phases](../applied/coherence-cybernetics/sensorimotor#phase-information) depends on the whole sensor. | Keep the marginal cue frequencies and first-check success fixed. Predict second-check performance before revealing more feedback. | A score above the calibrated ceiling demands an audit of side information, reset or sampling. A lower score may be an inefficient policy. |
+| **What does a subject retain and report?** [The dial protocol](../consciousness/foundations/phenomenal-distinction#phase-report) separates recall, action and report. | Independently vary the initial display, cue, automatic stop and request for a report. Test unannounced transfer. | Improvement confined to automatic stopping gives no evidence of a lasting internal distinction. Successful transfer still needs a separate account of felt experience. |
+
+### Which theories must follow? {#programme-dependencies}
+
+* **Actions, networks and time.** Derive which controls one source can build out of its own contacts. Start from [feedback](../core/foundations/feedback-and-identification), [records](../core/foundations/origins-of-records) and [local order](../core/foundations/local-arrows). Track preparation, entropy exported by erasure and access to fresh inputs in the same experiment. The count of records alone supplies no energy scale.
+* **Space and gravity.** Extend the clock test to overlapping loops. Establish [noncollapse and a common limit](../geometry/common-limit#criterion) under refinement, then examine the causal cone and measured dimension separately. Change the source on one route and predict delay changes elsewhere. A [metric variation with supplied action](../physics/gravity/einstein-equations) leaves this response law open.
+* **Quantum composition and matter.** Identify what excludes competing joint response laws in [correlation tests](../core/foundations/bell-limit#bound). Derive or distinguish the probability law, state update and [composition of instruments](../physics/quantum-mechanics/measurement). Identify persistent excitations, their statistics and interaction rates before assigning particle names. Keep the choice of seven axes independent of the physical test.
+* **Fields and cosmology.** Carry independently fixed couplings across scales. Test the same candidate against dynamics, light propagation and structure formation. A new fit to each observable defeats the comparison. The [ledger](./frontier-ledger) lists conditional tests and the inputs each requires.
+* **Coherent control and values.** Test the same learned distinction after a [change of objective](../applied/coherence-cybernetics/introduction#objective). Verify continued access to future tests after an apparently successful move. In a shared environment record separately who gains, loses or can reverse an action. A survival advantage alone supplies no ethical ranking.
+* **Consciousness and practice.** Compare the transfer and report predictions against an explicit attention-and-memory model. Use [practice comparisons](../consciousness/empirical/practice-and-report#experiment) with independent sessions, masking of scoring and a predeclared null result. A claim about subjective experience requires a further prediction distinguishing it from the same behaviour with a different interpretation.
+
+### When may the branches be joined? {#joint-test}
+
+Before collecting data, state the competing models, the intervention on which they differ, permitted calibrations, uncertainty and an exclusion criterion. Retain failed trials. Use independent runs for the final comparison. A common mathematical form earns physical content when measurements on one branch constrain predictions on another without a new free parameter for each outcome. The [register of open questions](#регистр-дыр) separates the remaining assumptions.
 
 ## Three application domains {#этажи}
 
@@ -28,7 +59,7 @@ A transfer requires:
 4. A distinction between isomorphism, embedding, reduction, and selected aggregation.
 5. Independent verification of the physical or phenomenal bridge.
 
-The joint space of two seven-axis holons has dimension 49; a seven-dimensional aggregate discards information. A higher hierarchy is not determined by a finite matrix or attenuation factor. Perfect single-error binary diagnosis gives a conditional bound $N\ge7$, permits length 15, and does not imply a normed division algebra.
+Two seven-dimensional spaces have tensor product dimension 49. A linear map to a seven-dimensional aggregate loses distinctions on the full domain. A single matrix or attenuation factor does not determine the number of levels. For a [perfect binary single-error-correcting code](./premises#посылка-сигма6), the bound $N\ge7$ requires **more than two codewords**. With just two words, $000$ and $111$ already work at length three. Length 15 is possible too. A code does not imply a normed division algebra.
 
 ## Open obligations {#регистр-дыр}
 
@@ -44,7 +75,7 @@ The joint space of two seven-axis holons has dimension 49; a seven-dimensional a
 
 ## Numerical agreements {#резонансы}
 
-An agreement of seven, attenuation $1/3$, a score ceiling, or a group dimension becomes structural only through an explicit map of derivations. Twenty-one complex matrix pairs are not automatically twenty-one independent addresses, $\dim G_2=14$ is not automatically fourteen control degrees of freedom, and two values of three do not identify their hierarchies.
+Agreement on $N=7$, attenuation $1/3$, a score ceiling or a group dimension becomes structural only through an explicit map of derivations. The $21$ complex matrix pairs are not automatically twenty-one independent addresses, $\dim G_2=14$ is not automatically fourteen control degrees of freedom, and two values of three do not identify their hierarchies.
 
 ## Independent inputs {#края}
 

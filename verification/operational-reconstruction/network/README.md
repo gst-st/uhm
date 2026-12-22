@@ -2,6 +2,24 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## What can force recovery and competition?
+
+* [Control paths](../ActicaControlCut.lean) include stopping and timing.
+  [Records](../ActicaPhaseRecord.lean) count distinct possible histories,
+  including correlated inputs, at fixed public output under injective evolution.
+* [Phase weights](../ActicaPhaseWeights.lean) bound success for each sensor
+  message. [Schedules](../ActicaPhaseSchedule.lean) realize the bound using
+  equality checks on the transported response. The formal weights are counts.
+* [Shared contacts](../ActicaSharedContact.lean) derive competition for one
+  temporary carrier and characterize dominance across supply schedules.
+  Counting grants alone gives no population law.
+* [Mixed clocks](../ActicaMixedClock.lean) test whether different probes
+  admit one directional delay after clock adjustment.
+* Run `python3 check_shared_contact.py` for independent finite controls.
+  [Records](SharedRecord.vr) and [shared contacts](SharedContact.vr) supply
+  the corresponding Verum contracts. The experimental protocols in the
+  corpus remain proposals.
+
 ## Selection of the first response return
 
 Start with an acting participant and a receiver. In a pulse the actor

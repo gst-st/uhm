@@ -653,6 +653,36 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
         raise ValueError(name)
 
+    def shared(name):
+        def eq(l, r, ty='X'):
+            return 'id', ty, l, r
+
+        if name == 'retains':
+            rest, seen, decode = map(op, ('rest', 'seen', 'decode'))
+            ij = [('i', 'I'), ('j', 'I')]
+            return telescope([
+                *[(z, universe) for z in 'IRY'], ('rest', arity('I', 'R')), ('seen', arity('I', 'Y')),
+                ('decode', arity('R', 'Y', 'I')),
+                ('read', quantify(ij[:1], eq(decode(rest(i), seen(i)), i, 'I'))),
+                ('home', 'Y'), ('fixed', quantify(ij[:1], eq(seen(i), 'home', 'Y'))), *ij,
+                ('same', eq(rest(i), rest(j), 'R'))], eq(i, j, 'I'))
+        if name == 'context':
+            t, f, g = map(op, 'tfg')
+            return telescope([('X', universe), *[(z, arity('X', 'X')) for z in 'tfg'],
+                ('cancel', quantify(xs('ij'), arity(eq(t(i), t(j)), eq(i, j)))),
+                ('same', quantify(xs(i), eq(t(f(i)), t(g(i))))), *xs('x')], eq(f('x'), g('x')))
+        add = op('add')
+        a, b, c, d = 'abcd'
+        args = [('X', universe), ('add', arity('X', 'X', 'X')),
+                ('assoc', quantify(xs('ijk'), eq(add(add(i, j), k), add(i, add(j, k))))),
+                ('swap', quantify(xs('ij'), eq(add(i, j), add(j, i))))]
+        if name == 'balance':
+            return telescope([*args, *xs('uvabh'), ('left', eq('u', add(a, h))),
+                              ('right', eq('v', add(b, h)))], eq(add(a, 'v'), add(b, 'u')))
+        if name == 'rectangle':
+            return telescope([*args, *xs('abcd')], eq(add(add(a, b), add(c, d)), add(add(a, d), add(c, b))))
+        raise ValueError(name)
+
     def response_return(name):
         endo = arity('X', 'X')
         a, b, c, d, f, p, r, t, u, v, w = map(op, 'abcdfprtuvw')
@@ -1505,6 +1535,8 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'shared_' + name: (lambda key=name: shared(key))
+               for name in ('retains', 'context', 'balance', 'rectangle')},
             **{'response_return_' + name: (lambda key=name: response_return(key))
                for name in ('renewal', 'power', 'cancel', 'blind', 'slot', 'product')},
             **{'contact_scale_' + name: (lambda key=name: contact_scale(key))
@@ -1636,6 +1668,18 @@ def install(app, arity, quantify, telescope, universe):
          'common||single||pair||separate', 'common||single||separate'),
         ('ContactTransportControls.vr', 'finite', 'contact_transport_counter', 9,
          'Point.A=>Row.Id,Point.B=>Row.FlipB', 'Point.A=>Row.FlipA,Point.B=>Row.FlipB'),
+        ('SharedRecord.vr', 'pi-id', 'shared_retains', None,
+         'Path<R>(rest(i),rest(j))', 'Path<R>(rest(i),rest(i))'),
+        ('SharedRecord.vr', 'pi-id', 'shared_context', None,
+         't(f(i)),t(g(i))', 't(f(i)),t(f(i))'),
+        ('SharedRecord.vr', 'pi-id', 'shared_balance', None,
+         'v,add(b,h)', 'v,add(a,h)'),
+        ('SharedRecord.vr', 'pi-id', 'shared_rectangle', None,
+         'add(add(a,d),add(c,b))\nproof', 'add(add(a,d),add(c,c))\nproof'),
+        ('SharedContact.vr', 'finite', 'shared_grant', 16,
+         'let serve = c;', 'let serve = true;'),
+        ('SharedContact.vr', 'finite', 'shared_block', 8,
+         'let tie = s&&x&&y;', 'let tie = s&&x;'),
         ('ResponseReturn.vr', 'pi-id', 'response_return_renewal', None,
          'f(c(i)),c(f(i))', 'f(c(i)),f(c(i))'),
         ('ResponseReturn.vr', 'pi-id', 'response_return_power', None,

@@ -133,6 +133,38 @@ No experiment here requires measuring the graph to set a period. The two selecti
 
 [Equivalence in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnGate.lean) · [Information and recovery](./from-action-to-physics#repair-capacity).
 
+## Who decides when to stop? {#control-cut}
+
+A lamp lights when a receiver is ready. An engineer disconnects the wire that chooses the next command. The machine still recovers from every interruption. There may be a second wire from the lamp to the switch that **stops** the machine. The same command repeated a different number of times gives a different physical action.
+
+[P] Fix the public preparation and the signal that an interruption changed the response. A circuit is a set of events with a well-founded causal order on each run. Mark every direct source of variation across runs, including phase, timing, random choices and private signals. At every unmarked event the values of its actual parents must determine its output across runs. A change of routing must itself have a cause. Each receiver transition is accounted for by the issued word. Every changed response is reachable at these settings.
+
+[T] Suppose that on **one** terminating run no path from a marked event reaches a command or the decision to hand off the receiver, up to and including the stop. Inducting backwards through actual parents gives the same value at each of those ports on every run. Thus the whole executed word is fixed. Internal comparisons can be arbitrarily numerous.
+
+Now put the repaired participant and the reference in turn into a contact with the same partner. After any numbers of certified renewals of the two pairs the comparison still tests $L_c L_{\rm out}=L_c L_b$. Injectivity of the partner's action cancels $L_c$. With the generation, order effect and reversible transport above, successful substitution by such a circuit is possible **exactly at period two**. One more pulse suffices. No rule makes a physical device perform exactly one measurement.
+
+[T] Connect only the equality bit to the stop. Repeat the same action until the bit signals agreement. Every changed input of period $p$ now recovers within $p-1$ comparisons. The controller is never given the period or the phase. The [same class of sources](./law-selection#return-family) permits both wirings. A self-reproduction certificate specifies a valid successor. It leaves the wires to the stop port open.
+
+[Local circuits and counterexample in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlCut.lean) · [Test the wiring](/docs/physics/overview#phase-channel).
+
+### How much must the surroundings remember? {#history-capacity}
+
+[P] Draw a boundary around a repair apparatus. Include in its remaining state everything that can distinguish histories after repair, including timing, outgoing records, the bath, correlations and differences between carriers with the same public response. Start it in the same state. Assume that each completed interaction preserves distinctions jointly in the reply and that remaining state. This reversibility of the **whole operation** needs its own test. Reversibility of a contact on the receiver alone does not prove it.
+
+[T] Let $H_n$ be the set of admissible input words of length $n$. Require one common public output history. If the remaining state can take $K_n$ distinguishable values, then
+
+$$
+|H_n|\le K_n.
+$$
+
+Indeed, equal outputs and equal remainders reconstruct equal last inputs and equal preceding states. Iterate backwards. The bound is sharp as a count of possible final records. Exchange each input with a fresh prepared blank and retain the occupied prefix. Realizing this construction needs the blanks and the exchange operation. It gives no estimate of their energy cost.
+
+If any changed phase can follow **every** past history, cancellation distinguishes all $p-1$ inputs and $|H_n|=(p-1)^n$. A fixed bound on $K_n$ at every horizon then forces $p=2$ for a nontrivial response. This derivation even permits internal feedback. If the phase repeats from one interruption to the next, the same marginal range can give only $p-1$ histories. A persistent reference can then control a reversible swap of its own value with the target at every round.
+
+**Where do the inputs come from?** A deterministic source with $M$ possible initial conditions, including its schedule, also satisfies $|H_n|\le M$. Hence a closed finite source cannot generate unrestricted phase words forever when $p>2$. Assuming those words for free would already exclude the longer periods upstream. In an open experiment measure separately the variability supplied at the input and the records carried away. For restricted histories use their actual count.
+
+[Counting, construction and source bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseRecord.lean) · [Noisy phase information](/docs/applied/coherence-cybernetics/sensorimotor#phase-information) · [Supply and competition](./law-selection#shared-place).
+
 ## A test on the whole network {#sweep}
 
 [T] Each site is empty or occupied. A pass $F$ exchanges the contents at the endpoints of each contact in a given list, in order. The reverse list realizes $F^{-1}$. Start with the names of the sites and perform one pass. The resulting list tells us where each final value came from. Follow these names around their cycles.

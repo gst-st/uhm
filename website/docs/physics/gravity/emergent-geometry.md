@@ -19,6 +19,41 @@ Interference can hide an arrival. Reverse the sign of the amplitude on one arm a
 
 With a complete catalogue of transfers, attainable finite costs and relay composition, minimum costs satisfy the directed triangle inequality. Zero cost exactly for coincident stations and reciprocity give a metric. A partial catalogue yields only upper bounds. Comparing resolutions requires testing paths from the actual entry ports and bounding cumulative error under refinement. [Change of scale](../../geometry/network-scales) · [Limiting metric](../../geometry/common-limit)
 
+## Exchange the probes on the return leg {#clock-exchange}
+
+Consider two ways to traverse the same link. Probe $P$ takes $(2,2)$ ticks on the outward and return legs. Probe $Q$ takes $(3,1)$. Both come back in four ticks. Even repeating either round trip indefinitely conceals the discrepancy. At the far end, let the arriving pulse trigger a pulse of the **other** kind. After subtracting the relay delay, one timer at the origin now reads **three ticks in one order and five in the other**. [Directed example in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CycleDelays.lean)
+
+[P] For a bench test use two pulse channels on a fixed route. Launch at A, relay at B and read at A. Calibrate the launch, detection and turnaround delays separately for every channel combination on reference paths. Fix a common tick, thresholds, pulse shapes and the time window before opening the test route. Interleave the four combinations in random order. Report late arrivals and misses separately. If a required reading is missing, the four-time test is incomplete. A delay depending on the previous trial, a changing route or an unknown conversion latency can spoil the test.
+
+Denote the corrected times by $T_{ij}$, with $i$ on the outward leg and $j$ on the return. The model assigns positive integer times $F_i,R_j$ to the two legs, independent of the choice on the other leg. It predicts
+
+$$
+T_{ij}=F_i+R_j,\qquad
+T_{PP}+T_{QQ}=T_{PQ}+T_{QP}.
+$$
+
+**Reserve one mixed reading for the test.** If $T_{PP}=T_{QQ}=4$ and $T_{PQ}=3$, the model predicts $T_{QP}=5$. If the two pure times agree, agreement of just one mixed time with them is equivalent, under the model, to $F_P=F_Q$ and $R_P=R_Q$. Subtracting readings in the same column isolates the outward difference. Subtracting within a row isolates the return difference.
+
+### A criterion with calibrated error {#mixed-bounds}
+
+[T] For any nonempty finite family of probes and integer readings of at least two ticks, a split into positive leg times exists exactly when, for one reference probe $r$, every pair satisfies
+
+$$
+T_{ij}+T_{rr}=T_{ir}+T_{rj}.
+$$
+
+Choose $k$ minimizing $T_{kr}$. Set $F_i=T_{ir}-T_{kr}+1$ and $R_j=T_{kj}-1$. The identities give the required split. Every other split shifts all outward times by one common offset and all return times by its opposite, preserving positivity.
+
+For two probes, give each corrected reading an independently specified interval of allowed integer ticks $I_{ij}$, with lower end at least two. Allow every combination within those intervals. The positive split is compatible with the data exactly when
+
+$$
+(I_{PP}+I_{QQ})\cap(I_{PQ}+I_{QP})\ne\varnothing.
+$$
+
+The sum of two integer intervals contains every integer between the sums of their endpoints. Choose any common sum and split it separately on the two sides. A split with probe-independent times on each leg exists exactly when **all four intervals share an integer**. For shared calibration errors these tests on outer intervals can still rule out a model. A positive fit must also respect the joint error constraints. [Exact criteria and offset ambiguity in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMixedClock.lean)
+
+This measures directional differences between probes on the tested route. It leaves the outward and return split sensitive to clock synchronization. Both probes can share a local anisotropy, and opposite changes on successive segments can cancel. Move the relay to intermediate stations, change direction and repeat at finer resolutions. Inferring a common metric tensor would additionally require a local law relating delays to displacements, enough independent directions to identify its coefficients and evidence of a [stable limit](../../geometry/common-limit#criterion).
+
 ## When do two instruments agree on three directions? {#directions}
 
 Count distinguishable preparations reached by programs of increasing length. Give both instruments the same complete finite command alphabet and fix the units before adding their readings. Each integer channel must satisfy [exchange and restoration](../../core/foundations/selection-and-observers#exchange), admit a reachable minimum and see a nonzero direction. For each command one program must restore both instruments at their respective starts. If the sum obeys the [deflection laws](../../core/foundations/selection-and-observers#turn) with a live perpendicular pair, [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and both counts grow cubically.

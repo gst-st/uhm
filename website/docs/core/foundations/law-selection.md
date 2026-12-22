@@ -309,6 +309,38 @@ The first response return and the [least length at which all blocks commute](#bl
 
 [Self-contact and register](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnSource.lean) · [Invariant](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnInvariant.lean) · [All periods](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReturnFamily.lean) · [Selection](./bond-genesis#return-selection).
 
+## Where does competition begin? {#shared-place}
+
+A successor can preserve its organization without leaving a second copy. Even two sources that can each make a copy need not compete. The [independent population comparison](/docs/reference/premises#growth-premises) gives them separate resources. Here the same temporary carrier can be used by either source.
+
+[T] In the [reserve dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/InquiryReserve.lean) a copy consumes one blank, recycling frees one. With no supply or recycling inside one contact, either request fits alone and the two fail together **exactly when one blank remains**. With zero blanks the obstacle is present even in isolation. With two blanks the two requests can coexist. The sources must still reach the same blank during overlapping occupancy. A count alone says nothing about contact.
+
+[P] At a common opportunity each of two templates can use the place if its present response can replace its reference in every probe continuation behind the same injective partner. This requirement reduces by cancellation to a full response match. Assume that the comparison is implemented, its results arrive together, and the local device has only two request bits. It is deterministic, treats the two ports interchangeably, never grants an absent request or two simultaneous copies, and serves a sole request. A successful copy occupies the blank until release before the next opportunity. Copies do not enter the next contest.
+
+[T] On a double request swapping the ports leaves the input fixed. Symmetry forces equal decisions. Exclusivity then forces both to wait. Serving a tie requires some additional distinction, for instance an earlier arrival, a persistent turn bit or a random input. Recycling permits the site to repeat this operation with one blank. Its total number of uses can grow while the number of live copies at the end of each round stays fixed.
+
+### What protects a line against every supply pattern? {#supply-order}
+
+Start the clocks together at a return and count pulses from one. Let $x_i,y_i$ indicate agreement of the two responses and $s_i$ the availability of the site. At a tie the two lose one opportunity each. Thus the difference between the counts of actual grants by pulse $n$ is exactly
+
+$$
+G_x(n)-G_y(n)=\sum_{i=1}^n s_i(x_i-y_i).
+$$
+
+This identity needs no independence or periodicity. With first return periods $p,q$, and a third contact of period $d$ opening the site on its own returns, it becomes
+
+$$
+G_x(n)-G_y(n)=
+\left\lfloor\frac{n}{\operatorname{lcm}(d,p)}\right\rfloor-
+\left\lfloor\frac{n}{\operatorname{lcm}(d,q)}\right\rfloor .
+$$
+
+[T] The first source never falls behind **at any horizon under any availability pattern** exactly when $p$ divides $q$. Then every opportunity for the second is also one for the first. If divisibility fails, use a separate copy of the second clock as the gate. The first can never win alone and the second wins by pulse $q$. The [family of sources](#return-family) realizes $q=p+1$ for every $p\ge 2$. Consequently no first period enjoys universal protection.
+
+For periods two and three over six pulses a continuously available site gives two grants against one. Opening it only on returns of the third-pulse clock gives zero against one. These are counts of **temporary uses**. Inferring differential population growth requires following which copies survive and obtain resources next. Changing the relative starting phases, storing denied requests or resolving ties in another way changes the experiment.
+
+[Lean derivation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSharedContact.lean) · [Experimental controls](/docs/reference/falsifiability#shared-test) · [Causal access to the stop](./bond-genesis#control-cut).
+
 ## Let the source choose the large-scale table {#exact}
 
 [T] Work inside the [threshold family](./selective-symmetry#family). For **every** function $p:\mathbb Z\to\mathbb Z$ the extended source satisfies the thirteen strict Actica conditions and injective naming. Its interior has the following operation.

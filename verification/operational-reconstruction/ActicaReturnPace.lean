@@ -77,8 +77,9 @@ theorem count (full : ∀ x, x ∈ xs) (law : Law L) (first : First L a b p) (k 
   exact Nat.le_antisymm (Nat.le_of_not_gt (fun h => (Nat.ne_of_lt (mono h)) e.symm))
     (Nat.le_of_not_gt (fun h => (Nat.ne_of_lt (mono h)) e))
 
-theorem count_all (full : ∀ x, x ∈ xs) (law : Law L) (first : First L a b p) (k : Nat) :
-    matchesBy xs L a b k = k / p := by
+omit [DecidableEq X] in
+theorem shifted (law : Law L) (first : First L a b p) (u j : Nat) :
+    L (run (L a) (p*u+j) b) = L (run (L a) j b) := by
   have returns (j : Nat) : L (run (L a) (p+j) b) = L (run (L a) j b) := by
     induction j with
     | zero => exact first.2.1
@@ -89,10 +90,25 @@ theorem count_all (full : ∀ x, x ∈ xs) (law : Law L) (first : First L a b p)
       intro x
       change L (L a (run (L a) (p+j) b)) (L a x) = _
       rw [law.moves,ih]
-  have multiple (u j : Nat) : L (run (L a) (p*u+j) b) = L (run (L a) j b) := by
-    induction u with
-    | zero => rw [Nat.mul_zero,Nat.zero_add]
-    | succ u ih => rw [Nat.mul_succ,Nat.add_comm (p*u),Nat.add_assoc,returns,ih]
+  induction u with
+  | zero => rw [Nat.mul_zero,Nat.zero_add]
+  | succ u ih => rw [Nat.mul_succ,Nat.add_comm (p*u),Nat.add_assoc,returns,ih]
+
+theorem due (full : ∀ x, x ∈ xs) (law : Law L) (first : First L a b p) (i : Nat) :
+    matchAt xs L a b i = true ↔ p ∣ (i+1) := by
+  rw [readback full, Nat.dvd_iff_mod_eq_zero]
+  have eq := shifted law first ((i+1)/p) ((i+1)%p)
+  rw [Nat.div_add_mod] at eq
+  rw [eq]
+  constructor
+  · intro back
+    exact Nat.eq_zero_of_not_pos (fun pos => first.2.2 _ pos (Nat.mod_lt _ first.1) back)
+  · intro h
+    rw [h]
+    rfl
+
+theorem count_all (full : ∀ x, x ∈ xs) (law : Law L) (first : First L a b p) (k : Nat) :
+    matchesBy xs L a b k = k / p := by
   have rest (j : Nat) (lt : j < p) :
       matchesBy xs L a b (p*(k/p)+j) = k/p := by
     induction j with
@@ -104,7 +120,7 @@ theorem count_all (full : ∀ x, x ∈ xs) (law : Law L) (first : First L a b p)
         intro hit
         have h := (readback full).mp hit
         unfold i at h
-        rw [Nat.add_assoc,multiple] at h
+        rw [Nat.add_assoc,shifted law first] at h
         exact first.2.2 (j+1) (Nat.succ_pos _) lt h
       change matchesBy xs L a b (i+1) = _
       have prior : matchesBy xs L a b i = k/p := ih (by omega)

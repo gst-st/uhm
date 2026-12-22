@@ -1,0 +1,20 @@
+// All 16 deterministic local rules. a,b,c,d are the left decisions
+// for 00,01,10,11. The right decision swaps the two inputs.
+fn shared_grant(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let eligible = !a&&!b;
+    let exclusive = !a&&!(b&&c)&&!d;
+    let serve = c;
+    (eligible&&exclusive&&serve)==(!a&&!b&&c&&!d)
+}
+
+// Compare a single shared gate to both independent demands.
+fn shared_block(s:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let a = s&&x&&!y;
+    let b = s&&y&&!x;
+    let tie = s&&x&&y;
+    ((a||tie)==(s&&x))&&((b||tie)==(s&&y))&&!(a&&b)&&!(a&&tie)&&!(b&&tie)
+}
