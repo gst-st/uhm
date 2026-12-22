@@ -34,18 +34,48 @@ run_cmd
 """
 
 
+def require_export_roots(export, roots):
+    """Check the declarations themselves, not just references in the name table."""
+    missing = {tuple(root.split('.')) for root in roots}
+    if not missing:
+        raise ValueError('no Lean roots requested')
+    names = {0: ()}
+    with export.open('rb') as data:
+        for line in data:
+            item = json.loads(line)
+            if 'in' in item:
+                part = item['str'] if 'str' in item else item['num']
+                names[item['in']] = names[part['pre']] + (part.get('str', part.get('i')),)
+            elif 'inductive' in item:
+                for kind in ('types', 'ctors', 'recs'):
+                    for decl in item['inductive'][kind]:
+                        missing.discard(names[decl['name']])
+            else:
+                for kind in ('thm', 'def', 'opaque', 'axiom', 'quot'):
+                    if kind in item:
+                        missing.discard(names[item[kind]['name']])
+                        break
+    if missing:
+        absent = sorted('.'.join(parts) for parts in missing)
+        raise RuntimeError(f'incomplete Lean export: {len(absent)} missing roots, including {absent[:10]}')
+
+
 def replay(command, tmp, cwd):
     """Export the named proofs with their transitive dependencies and require all checkers."""
     export = Path(tmp) / 'proofs.ndjson'
     # Batch the exporter's small writes on external storage. Closing
     # the pipe on I/O failure also unblocks the producer.
+    roots = command[command.index('--', command.index('leanexport')) + 1:]
     with export.open('wb') as out, subprocess.Popen(
-            command, cwd=cwd, stdout=subprocess.PIPE) as producer:
+            command, cwd=cwd, stdout=subprocess.PIPE,
+            env={**os.environ, 'LEAN_ABORT_ON_PANIC': '1'}) as producer:
         with producer.stdout as stream:
             shutil.copyfileobj(stream, out, length=1024 * 1024)
         status = producer.wait()
         if status:
             raise subprocess.CalledProcessError(status, command)
+    require_export_roots(export, roots)
+    print(f'{len(set(roots))} requested declarations present in Lean export', flush=True)
     prefix = subprocess.check_output(['lake', 'env', 'lean', '--print-prefix'],
                                      cwd=cwd, text=True).strip()
     binaries = Path(prefix) / 'bin'

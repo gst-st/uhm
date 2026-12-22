@@ -16,6 +16,7 @@ parser.add_argument('--origins-sweep', action='store_true',
                     help='check clocks, distance, influence and composition against independent finite controls')
 args = parser.parse_args()
 network = ROOT / 'network'
+scale_modules = ('ScaleTail', 'ScaleDepth', 'ScaleBlocks', 'ScaleImage', 'ScaleLimit', 'ScaleWitness')
 order_modules = ('OrderFeedback', 'OrderBands', 'OrderReach', 'OrderQuotient',
                  'OrderDynamics', 'OrderLab', 'OrderPhase', 'OrderRotor')
 endogenous_modules = ('EndogenousPhase', 'EndogenousClock', 'EndogenousFeedback',
@@ -47,8 +48,7 @@ subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+
                 '+LawRescaling', '+LawEmergence', '+SourceOrigin', '+SourceSurvey', '+InquiryInheritance', '+InquiryFixed', '+InquiryLineage',
                 '+InquiryBranching', '+InquiryReserve', '+InquiryCarrierLoop', '+CarrierWidth', '+EffectSchedule', '+PairAmbiguity',
                 '+LayerRenewal', '+PortChart', '+TraceBoundary', '+TraceSimple',
-                '+ScaleTail', '+ScaleDepth', '+ScaleBlocks', '+ScaleImage', '+ScaleLimit', '+ScaleWitness',
-                *('+' + name for name in order_modules + endogenous_modules + pulse_modules + contact_modules),
+                *('+' + name for name in scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules),
                 *(['+InquirySeed', '+InquirySynchrony', '+InquiryDuality', '+BellForkSharp', '+ObserverCalibration', '+InteractionBound', '+DimensionMeter', '+TurnModel', '+FiniteEcho',
                    '+ActicaSearch', '+ActicaSeparation', '+ActicaResolutionCases', '+ActicaDepth'] if args.origins_sweep else [])],
                cwd=network, check=True)
@@ -195,7 +195,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaReturnControls', 'ActicaReturnFamily', 'ActicaReturnInvariant',
            'ActicaReturnLineage', 'ActicaReturnRepair', 'ActicaReturnSource', 'ActicaReturnGate',
            'ActicaReturnPace')
-audit_modules = modules + order_modules + endogenous_modules + pulse_modules + contact_modules
+audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -267,7 +267,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             public.add(line.removeprefix('EXPORT '))
     if set(summary) != set(audit_modules) or not public:
         raise RuntimeError('incomplete action bridge inventory')
-    print(f'{sum(summary.values())} theorem closures in {len(modules)} bridge, {len(order_modules)} order '
+    print(f'{sum(summary.values())} theorem closures in {len(modules)} bridge, {len(scale_modules)} scale, {len(order_modules)} order '
           f'{len(endogenous_modules)} endogenous, {len(pulse_modules)} pulse and {len(contact_modules)} contact modules, '
           f'{len(public)} public theorems. Allowed axioms: propext, Quot.sound', flush=True)
     if args.replay_kernels:
