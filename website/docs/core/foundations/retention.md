@@ -9,6 +9,8 @@ A switch changes position twice. The switch, its controller and the available su
 
 [T] The strict conditions admit **any specified deterministic update on an equality-decidable carrier** under self-application, even at a unique anchor. A separate [transport law](#pilot) links that update to the growing activation and gives an internal test for each completed stage.
 
+[Which effects survive](#effect-retention) · [Sharp loss boundary](#effect-return) · [Detecting hidden channels](#effect-channels)
+
 ## What the foundations require {#scope}
 
 [P] In *Foundations of Mathematics*, chapter 2, §2.5, fixation 2.2 requires an articulation to leave something available for a subsequent act, possibly erasure. Fixation 2.3 distinguishes the occurrence of an act from the fate of its mark. Fixation 2.4 concerns possible continuations. Using these conditions to recognize a mathematical articulation already presupposes retention. Applying them to every physical interaction would require a separate argument.
@@ -28,6 +30,64 @@ $$
 [T] Even after different numbers of certified calls, a difference in initial organization survives. The same invariant makes the age of a single lineage unreadable from its organization. Already the initial state and its first successor have the same value. A record of age must distinguish states **within** one organizational class. The certificate specifies a suitable input at each stage. It does not supply that input.
 
 [T] The switch can be realized in the full interface. Use a pair of bits $(u,v)$ and let each address exchange itself and $(u,1-v)$ in the [construction below](#root). The current state supplies the address. The first bit gives two different organizations. The second flips on every self-application. Each operation with fixed address is its own inverse. Debit one unit and return it after each success. The state and balance after two calls coincide with the initial pair. No Boolean test on that pair can distinguish zero calls from two. This comparison covers the complete modeled carrier and balance. A witness outside the system changes the experiment.
+
+## Which consequences can a source afford to forget? {#effect-retention}
+
+A controller discards the name of the last action. The next receiver inherits a message and starts work. Could two actions with different consequences have left the same message? On the first transfer they can. Once both histories have returned, the answer depends on whether another channel also carried information.
+
+### What counts as a consequence? {#effect-profile}
+
+[P] Fix the valid states, the readout, the interventions and a rule for supplying resources. Write $D$ for one actual production step with the certified description and resource. An experiment is a finite word of interventions and production steps. Include the empty word. The **response profile** of $x$ gives the reading after each word. Write $x\sim y$ for equality of profiles. This is the action closure of Autogeny. Prefixing a word by a step proves that $x\sim y$ implies $Dx\sim Dy$. The organization label need not distinguish these states or even be observable.
+
+Let $q(x)$ be everything passed through the channel at the current step. Call the record complete for the chosen experiments if
+
+$$
+q(x)=q(y)\quad\Longrightarrow\quad Dx\sim Dy.
+$$
+
+This concerns the **next** state. It allows the current readings to disagree. A local test suffices. Exhibit a relation containing the successor pairs of equal messages. Related states must give the same reading and remain related under each intervention and production. Induction on words proves completeness. Conversely, equality of profiles is such a relation. A reused environment, a private clock or an informative resource can invalidate the test.
+
+### A sharp boundary without a clock {#effect-return}
+
+[T] Follow two production histories, starting from arbitrary valid states. Their ages may differ. If **each history has already repeated some message within its own prefix**, equal current messages imply equal current response profiles. If the entire channel admits at most $M$ messages, the conclusion holds after $M$ steps on each history, even for an infinite state space.
+
+**Proof.** Suppose the same message appears at $i<j$. Completeness gives $x_{i+1}\sim x_{j+1}$. Further calls preserve equivalence, so the profile recurs with period $j-i$ starting at $i+1$. In particular the current phase, at or after $j$, recurs. If the two current messages agree, the two profiles agree after every common positive number of further calls. Take the product of the two return periods. Both profiles have returned to their starting values and therefore agreed there already. Among $M+1$ messages there is a repeat. This argument requires neither a common starting time nor an assumption that different effects must be saved.
+
+The result specifies the minimum information at those phases. The profile itself suffices as an abstract record, and every complete record must distinguish different profiles. Microstates with identical profiles may still merge. No finite implementation of the entire profile is presumed.
+
+**Why the initial interval matters.** For $M\ge1$ take a nonnegative counter, with the counter itself observable. Each call increases a separate depth and sets the new counter to the transmitted value
+
+$$
+q(u)=\min(M-1,\max(0,u-1)).
+$$
+
+From $M$ and $0$ the counters are $1$ and $0$ after $M-1$ calls. Both now send zero and reach the very same state. The full Actica signature and the reproduction certificate hold. The organizational label in this example is constant. Remove the upper cap and every counter value has a predecessor, yet for each $n$ the seeds $n+1$ and $0$ lose a distinction at age $n$. No finite uniform deadline survives. These are different seeds for different ages.
+
+[Repeat and reflection](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EffectRetention.lean) · [First return and sharp cost](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EffectReplay.lean) · [Autogeny and experiments](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEffect.lean) · [Strict source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEffectSource.lean) · [Boundary cases](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEffectBoundary.lean) · [Verum, two periods](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EffectReturn.vr)
+
+### How long must the receiver run? {#effect-schedule}
+
+**A message determined by the reading.** Suppose the current phase has already been reached after a repeat and there are at most $M$ messages. If the message is a fixed function of the experimental reading and equality is decidable, store the current message. Run production until that message first reappears. The returned state has the original profile. At most $M$ steps including the transfer suffice. A wheel with $M$ distinct readings takes all $M$ steps to return.
+
+**A message with extra tags.** The channel may attach a one-use tag invisible to the experimental probes. Even if the profile returns, waiting for that exact tag could take forever. Give the receiver the alphabet size and the stream of messages starting at transfer. It can keep a local count and store messages. It has no earlier history, model, access to other probes or copy of the carrier to rewind.
+
+[T] The least uniform bound on the number of positive production steps to recover the starting profile under these conditions is
+
+$$
+T(M)=\max(M,2M-2),\qquad M\ge1.
+$$
+
+Read the messages at steps $0,\ldots,M$. Take any equal pair at $i<j$ and put $p=j-i$. The profiles at $i+1$ and $j+1$ agree. On returning phases the same number of steps can be cancelled on both sides, so the profiles at $0$ and $p$ agree. Stop at the first multiple of $p$ at or above $M$. If $p=M$ we are already there. Otherwise this takes at most $M+p-1\le 2M-2$ steps in all.
+
+**Why no earlier guarantee works.** For $M\ge2$ compare two wheels of periods $M$ and $M-1$. Both begin the handoff in phase zero. The long wheel sends its phase. On the short one, zero normally sends $M-1$ and sends $0$ just once, at handoff. Every other phase sends its index. In each machine the message determines the successor phase. Both send the same prefix $0,1,\ldots,M-1$. Stopping before step $M$ would fail on the long wheel. A rule using only messages seen so far must also pass up the short wheel's first return. Its next chance is step $2M-2$. For $M=1$ the transfer itself takes one step.
+
+For example, $M=4$ gives the same first four messages on both wheels. The short wheel returns at steps three and six. At step four it sends $1$ again, certifying period three. The receiver can stop at six. This is a bound on **physical replay**. Prediction can be faster. Each executed step still needs its supply. [Algorithm, causality and lower bound in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EffectSchedule.lean) · [Stopping test in Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EffectReturn.vr)
+
+### Where did the surviving information travel? {#effect-channels}
+
+[T] A certified production call takes a state, a description and a resource. For two different organizations, replace these arguments in that order, one at a time. If both intermediate calls are admissible and return valid states, at least one replacement changes the output organization. If the state and resource replacements leave it unchanged, the description must carry the difference. Any compression preserving the organization on every admissible successful call must then separate the two descriptions at the common state and resource. The attribution can depend on the order of replacement.
+
+Three machines can have the same display and price yet carry the distinction respectively in the state, the description or the supplied resource. A forbidden substitution and a permitted call with no result are separate outcomes. Neither gives two organizations to compare. The [channel controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEffectChannels.lean) and [experiment](/docs/reference/falsifiability#effect-test) distinguish these cases. For two unlabelled carriers the same question determines [when signs become necessary](/docs/core/foundations/hypermathematics#effect-renewal).
 
 ## A two-object test of A-8 {#absorber}
 
@@ -61,7 +121,7 @@ $$
 
 ## When a distinction survives {#transfer}
 
-[T] Let $p:X'\to X$ carry a record $f:X\to Y$ forward to $f\circ p$. Distinct records with the same target remain distinct for every target exactly when $p$ is an epimorphism. We use equality of 1-arrows here. The analogous problem modulo invertible 2-cells requires a separate test.
+[T] Let $p:X'\to X$ carry a record $f:X\to Y$ forward by $f\mapsto f\circ p$. Distinct records with the same target remain distinct for every target exactly when $p$ is an epimorphism. We use equality of 1-arrows here. The analogous problem modulo invertible 2-cells requires a separate test.
 
 [T] If $p$ is epic, the identity of $X'$ is a new record exactly when $p$ has no strict inverse. Indeed, $f\circ p=1_{X'}$ gives $(p\circ f)\circ p=p$. Cancellation gives $p\circ f=1_X$. With every subsequent transfer epic, no later finite composition can merge the image of this new record with an old one. In the two-object example $z$ fails this test. Its identity is new for one transfer and loses this distinction on the next.
 

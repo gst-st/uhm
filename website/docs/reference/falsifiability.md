@@ -51,6 +51,16 @@ On a network with two coherent arrival paths, two contributions at the same time
 
 [P] In the [mirror test](../core/foundations/selective-symmetry#selection), reverse the supplied resource while holding the initial blank fixed. Check the full output, separately from the organizational bit. A fixed side under repeated trials calls for an audit of the selector and reference frame. A symmetric distribution alone cannot establish a symmetric deterministic choice.
 
+## Can the receiver distinguish two identical messages? {#effect-test}
+
+[P] Register the production rule, input supply, channel boundary, intervention alphabet, readout and tolerance before collecting histories. Use independent preparations to measure the old profiles. The receiver gets no trial identifiers. Count resources, time and access to the previous carrier as possible signals. Distinguish a repeat within a history from the first match between two histories.
+
+1. Find two histories ending in equal messages. After transfer, apply the same preselected sequence of interventions to both successors. A reproducible difference already rejects completeness for these experiments. Test the state, the description and the resource by the [crossed calls](/docs/core/foundations/retention#effect-channels).
+2. If each history already contains a repeat, test the old preparations with a common probe. A reproducible difference contradicts [the joint assumptions](/docs/core/foundations/retention#effect-return), even if the two earlier repeats involved different messages. With $M$ possible messages, test first return within $M$ calls if the reading determines the message. With extra tags use [replay from the repeat gap](/docs/core/foundations/retention#effect-schedule). Test the profile. The original tag may be gone forever.
+3. As a control, compare counters starting at $3$ and $0$ with a cap of $2$. At age $2$ the old readings differ and the transferred zeros agree. At age $3$ the old readings agree. Distinguishing these cases checks the timing of the measurement.
+
+A finite set of successful trials cannot establish completeness for all future words. In a finite model the local relation test can establish it. For noisy readings, a tolerance by itself does not define an equivalence relation. Check a stable partition or specify a separate statistical model.
+
 ## What can a later observer read? {#retention}
 
 [P] Fix the preparation, the system boundary, the event and the readout before collecting data. Keep a separate execution log inaccessible to the decoder. The experiments have different rejection conditions.

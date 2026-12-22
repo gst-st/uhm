@@ -124,6 +124,18 @@ Any table with zero axes works. At resource one the self-description $(1,0,0)$ a
 
 [Switches](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PortChart.lean) · [Polarity and recovery](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionPolarity.lean) · [Strict source and reproduction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaCarrier.lean) · [Verum, local identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CarrierLaw.vr)
 
+### When renewal forces the signs {#effect-renewal}
+
+Instead of asking the receiver to identify a command, let the source change it. Under reproduction a switch $i$ becomes $F(i)$. An independent mode bit is preserved as the organization. Test each command on the same known pair of inputs. Keep the mode and the two outputs without their order. The update $F$ is deterministic and common to all pairs. No other record influences later tests.
+
+**[T]** Join two switches when some input pair gives the same unordered outputs. In the [strict source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaEffectPair.lean) the record is complete for all later experiments exactly when $F$ takes the same value at both ends of every such edge. Indeed the next port reads $F(i)$ directly. Conversely that port together with the mode determines every later response. Hence $F$ is constant on each connected component of this graph.
+
+Suppose every switch occurs again as a possible successor. This means $F$ is onto. On a finite set a merger would leave at least one switch without a predecessor. The graph therefore has no edges. By the [crossed-output test](#carrier-law) the rectangle sums must all be odd. Conversely, if they are odd, **any permutation** of the switches works. Their names need not stay fixed. This gives exactly the sixteen tables at three bits and none at four within this model.
+
+Two controls delimit the claim. For unsigned shifts, commands $i,j$ give the same unordered outputs on the two positive inputs at $i,j$. Every pair conflicts. Only a constant update works. Such a reset preserves the independent mode, advances the depth and can run indefinitely with continued supply. It loses the repertoire. More generally the [return theorem](/docs/core/foundations/retention#effect-return) gives the separation test even without an update defined on switch names, if each tested phase is reached after a repeat and a common experiment measures the displacement.
+
+**How much extra information changes the conclusion?** Given input ports $u,v$, a received pair leaves at most two candidate switches, $i$ and $i+u+v$. One bit saying whether the true switch is the smaller candidate suffices in a fixed ordering of addresses. The sender needs the input gap $u+v$. A tag computed from the command alone must separate every edge of the conflict graph. For unsigned shifts this requires a different tag for every command. [Lean, the tag and its decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PairAmbiguity.lean) · [Verum, finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/EffectControls.vr)
+
 ### Why one calibration suffices at three bits {#единственность-калибровки}
 
 **T-281.** Fix a unit $e_0$. For distinct rows $i,j$ and columns $u,v$ satisfying $u+v=i+j$, require

@@ -1,0 +1,39 @@
+// P and Q are return iterates for x and y. After one shared message
+// every positive iterate agrees on the two histories. Here we need
+// only these two comparisons and one commutation square.
+public theorem effect_return(
+    X:Type,R:fn(X,X)->Type,P:fn(X)->X,Q:fn(X)->X,
+    chain:fn<i:meta X,j:meta X,k:meta X>(R(i,j),R(j,k))->R(i,k),
+    rev:fn<i:meta X,j:meta X>(R(i,j))->R(j,i),
+    push:fn<i:meta X,j:meta X>(R(i,j))->R(P(i),P(j)),
+    step:fn<i:meta X,j:meta X>(R(i,j))->R(Q(i),Q(j)),
+    x:X,y:X,left:R(x,P(x)),right:R(y,Q(y)),
+    first:R(P(x),P(y)),second:R(Q(x),Q(y)),square:R(P(Q(y)),Q(P(y)))):R(x,y)
+proof = chain(x,P(x),y,left,
+    chain(P(x),P(y),y,first,
+    chain(P(y),P(Q(y)),y,push(y,Q(y),right),
+    chain(P(Q(y)),Q(P(y)),y,square,
+    chain(Q(P(y)),Q(P(x)),y,step(P(y),P(x),rev(P(x),P(y),first)),
+    chain(Q(P(x)),Q(x),y,step(P(x),x,rev(x,P(x),left)),
+    chain(Q(x),Q(y),y,second,rev(y,Q(y),right))))))));
+
+// A single probe g can identify an effect only when the surviving
+// relation is preserved by that probe. Erasing a message then conflicts
+// with a measured difference, even if organizational labels coincide.
+public theorem effect_probe(
+    X:Type,Y:Type,R:fn(X,X)->Type,H:fn(Y,Y)->Type,Void:Type,g:fn(X)->Y,
+    read:fn<i:meta X,j:meta X>(R(i,j))->H(g(i),g(j)),
+    x:X,y:X,left:Y,right:Y,
+    join:fn<u:meta Y,v:meta Y,w:meta Y>(H(u,v),H(v,w))->H(u,w),
+    a:H(left,g(x)),b:H(g(y),right),apart:fn(H(left,right))->Void,
+    matchState:R(x,y)):Void
+proof = apart(join(left,g(x),right,a,join(g(x),g(y),right,read(x,y,matchState),b)));
+
+// An early stop on a short wheel must also occur on the long wheel
+// if their transmitted prefixes coincide through that step.
+public theorem effect_stop(
+    X:Type,Seen:fn(X,X)->Type,Stop:fn(X)->Type,Back:fn(X)->Type,Void:Type,
+    causal:fn<i:meta X,j:meta X>(Seen(i,j),Stop(i))->Stop(j),
+    valid:fn<i:meta X>(Stop(i))->Back(i),
+    x:X,y:X,tied:Seen(x,y),miss:fn(Back(y))->Void,early:Stop(x)):Void
+proof = miss(valid(y,causal(x,y,tied,early)));

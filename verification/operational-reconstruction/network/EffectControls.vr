@@ -1,0 +1,46 @@
+// All two-command update and reporting tables. Include both collapsed
+// and renewed repertoires and check two distinct input commands.
+fn effect_modes(f0:Bool,f1:Bool,r0:Bool,r1:Bool)->Bool
+    ensures result
+{
+    let renewed = (f0||f1)&&(!f0||!f1);
+    let one = (r0==r1);
+    let full = (!one)||(f0==f1);
+    (full&&renewed)==((r0!=r1)&&(f0!=f1))
+}
+
+// For admitted comparisons with valid results, the first
+// change between variable calls can be in any of three argument slots.
+fn effect_paths(a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let state = a!=b;
+    let program = b!=c;
+    let resource = c!=d;
+    let total = (state!=program)!=resource;
+    (total==(a!=d))&&((a==d)||((state||program)||resource))
+}
+
+// On a two-bit address the larger of the two candidates is predicted
+// by the high differing bit. The tag uses the command and input gap.
+fn effect_tag(i:Bool,j:Bool,a:Bool,b:Bool,c:Bool,d:Bool)->Bool
+    ensures result
+{
+    let altHi = i!=(a!=c);
+    let altLo = j!=(b!=d);
+    let rank = ((!i)&&altHi)||((i==altHi)&&(!j&&altLo));
+    // Deliver the two outputs in reversed order.
+    let x = i!=c;
+    let y = j!=d;
+    let u = i!=a;
+    let v = j!=b;
+    // The receiver has no access to the original command.
+    let r = x!=a;
+    let s = y!=b;
+    let t = u!=a;
+    let w = v!=b;
+    let before = ((!r)&&t)||((r==t)&&(!s&&w));
+    let hi = if before==rank { r } else { t };
+    let lo = if before==rank { s } else { w };
+    (hi==i)&&(lo==j)
+}

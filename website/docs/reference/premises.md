@@ -44,6 +44,12 @@ The first equality counts a partition. The second inequality counts addresses. T
 
 [P] A separate route requires two testable properties of one device. The receiver must reproduce distinct effects from two outputs with their order erased. Two calibrations must be distinguishable by signs even under persistent inversion of one line. [The passage from switches to signs](/docs/core/foundations/hypermathematics#carrier-law) uses finiteness, the full return test, separating levels, transport of betweenness and two initial preparations. [Selection of three bits](/docs/core/foundations/hypermathematics#repeat-test) allows retries. Corrupting one reply while leaving its line intact gives a different task. Repeating a query can then be informative.
 
+### What must pass through the channel? {#effect-channel}
+
+[P] A reproduction certificate preserves its specified organization under the supplied conditions. It permits other distinctions to disappear. For a deterministic source, test whether the message determines all subsequent responses under the declared experiments. On [phases reached after repeats](/docs/core/foundations/retention#effect-return) this forces preservation of all present experimental distinctions, even with a constant organization label. A bound on the observed sample of messages is insufficient to infer a bound on the alphabet.
+
+[P] In the two-carrier test the mode, the preparations and the unordered pair exhaust the information available for later tests. The [renewal criterion](/docs/core/foundations/hypermathematics#effect-renewal) also requires one update across contexts and the entire finite repertoire among possible successors. Persistence of a single lineage does not imply renewal of the repertoire.
+
 ## Physical identifications {#гипотезы-отождествления}
 
 <a id="мостовые-посылки"></a>

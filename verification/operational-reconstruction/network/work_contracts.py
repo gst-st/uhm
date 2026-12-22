@@ -554,6 +554,40 @@ def install(app, arity, quantify, telescope, universe):
             ('r', e(add('x', 'c'), 'w')), ('s', e(add('w', 'd'), 'z'))],
             e(add('a', 'b'), add('c', 'd')))
 
+    def effect_return():
+        r, p, q = map(op, ('R', 'P', 'Q'))
+        x, y = 'xy'
+        step = lambda f: quantify(xs('ij'), arity(r(i,j), r(f(i),f(j))))
+        return telescope([
+            ('X', universe), ('R', rel), ('P', arity('X', 'X')), ('Q', arity('X', 'X')),
+            ('chain', quantify(xs('ijk'), arity(r(i,j),r(j,k),r(i,k)))),
+            ('rev', quantify(xs('ij'), arity(r(i,j),r(j,i)))),
+            ('push', step(p)), ('step', step(q)), *xs('xy'),
+            ('left', r(x,p(x))), ('right', r(y,q(y))), ('first', r(p(x),p(y))),
+            ('second', r(q(x),q(y))), ('square', r(p(q(y)),q(p(y))))], r(x,y))
+
+    def effect_stop():
+        seen, stop, back = map(op, ('Seen', 'Stop', 'Back'))
+        return telescope([
+            ('X', universe), ('Seen', rel), ('Stop', arity('X', universe)),
+            ('Back', arity('X', universe)), ('Void', universe),
+            ('causal', quantify(xs('ij'), arity(seen(i,j), stop(i), stop(j)))),
+            ('valid', quantify(xs('i'), arity(stop(i), back(i)))),
+            *xs('xy'), ('tied', seen('x','y')), ('miss', arity(back('y'),'Void')),
+            ('early', stop('x'))], 'Void')
+
+    def effect_probe():
+        r, a, g = map(op, ('R', 'H', 'g'))
+        join = quantify([(s,'Y') for s in 'uvw'],
+                        arity(a('u','v'),a('v','w'),a('u','w')))
+        return telescope([
+            ('X', universe), ('Y', universe), ('R', rel), ('H', arity('Y', 'Y', universe)),
+            ('Void', universe), ('g', arity('X', 'Y')),
+            ('read', quantify(xs('ij'), arity(r(i,j),a(g(i),g(j))))),
+            *xs('xy'), ('left','Y'), ('right','Y'), ('join',join),
+            ('a',a('left',g('x'))), ('b',a(g('y'),'right')),
+            ('apart',arity(a('left','right'),'Void')), ('matchState',r('x','y'))], 'Void')
+
     def owner_split():
         e, hrel, f, see = map(op, ('E', 'H', 'f', 'see'))
         step = quantify(xs('ij'), arity(e(i, j), e(f(i), f(j))))
@@ -564,7 +598,8 @@ def install(app, arity, quantify, telescope, universe):
             ('step', step), ('read', read), *xs('xy'),
             ('apart', arity(hrel(see(f('x')), see(f('y'))), 'Void')), ('same', e('x', 'y'))], 'Void')
 
-    return {'aim_separation': aim_separation, 'aim_reserve': aim_reserve,
+    return {'effect_return': effect_return, 'effect_probe': effect_probe, 'effect_stop': effect_stop,
+            'aim_separation': aim_separation, 'aim_reserve': aim_reserve,
             'principle_retract': principle_retract, 'principle_chain': principle_chain,
             'criterion_extend': criterion_extend, 'criterion_apart': criterion_apart,
             'priority_turn': priority_turn, 'priority_blind': priority_blind,
@@ -634,6 +669,12 @@ def install(app, arity, quantify, telescope, universe):
         ('NeedOrigin.vr', 'pi-id', 'origin_order', None, 'high:L(u,w)', 'high:L(u,v)'),
         ('NeedOriginControls.vr', 'finite', 'origin_meet', 64, '(zero&&c)', '(zero&&b)'),
         ('NeedOriginControls.vr', 'finite', 'origin_scale', 64, '(a==c)&&(b==d)', '(a==c)'),
+        ('EffectReturn.vr', 'pi-id', 'effect_return', None, 'second:R(Q(x),Q(y))', 'second:R(Q(x),Q(x))'),
+        ('EffectReturn.vr', 'pi-id', 'effect_stop', None, 'tied:Seen(x,y)', 'tied:Seen(x,x)'),
+        ('EffectReturn.vr', 'pi-id', 'effect_probe', None, 'b:H(g(y),right)', 'b:H(g(x),right)'),
+        ('EffectControls.vr', 'finite', 'effect_modes', 16, '(!one)||(f0==f1)', 'one||(f0==f1)'),
+        ('EffectControls.vr', 'finite', 'effect_paths', 16, '(state!=program)!=resource', '(state!=program)!=state'),
+        ('EffectControls.vr', 'finite', 'effect_tag', 64, 'let r = x!=a', 'let r = y!=a'),
         ('CarrierNeed.vr', 'pi-id', 'need_return', None, 'near:L(n,h)', 'near:L(h,n)'),
         ('CarrierNeed.vr', 'pi-id', 'need_separation', None, 'gap:L(t(i),j)', 'gap:L(t(j),i)'),
         ('CarrierNeedControls.vr', 'finite', 'need_window', 32, 'same||(h&&second)', 'same||second'),
