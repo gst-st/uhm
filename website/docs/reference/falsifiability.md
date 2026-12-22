@@ -410,6 +410,26 @@ The [least admissible length](/docs/core/foundations/law-selection#block-order) 
 
 The [independent enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_shared_contact.py) checks 18 612 ordered recovery plans on 2 550 generating pairs. It compares 36 864 combinations of a pair of observed periods and a twelve-pulse mask, and 324 prefixes driven by a third contact. It also checks 81 binary channels and 50 625 tables of clock intervals. These are finite model checks. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SharedRecord.vr) checks reconstruction from residual records, cancellation in context, the balance of blocked requests and the mixed clock sum. Its [finite controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SharedContact.vr) cover all sixteen anonymous local rules and eight input triples. The general dynamics and the counting bounds are proved in Lean.
 
+### Can a closed path predict an open decision? {#arrival-test}
+
+[Pr] In the [triangle experiment](/docs/physics/gravity/emergent-geometry#triangle-forecast), compare a model using only pair returns with a model using the oriented circuit and a retained record. Keep the same writer, clock units, detector placement and memory test when changing the network. A rule using only the unchanged return distances must give the same guarantee in both.
+
+1. **Calibrate without the target packet.** Measure $L,G$ with forced relays and a baseline difference $u$ from a launch at $B$. Do not feed a free launch at $A$ to the writer during calibration. Fix the two predicted centres $u$ and $u+L-G$ and use the nearer centre with a fixed tie rule. Exclude amplitude, multiplicity of arrivals, launch markers, waiting time, dropouts and route identifiers as sources of information. Log losses separately and count them as failed trials.
+2. **Budget uncertainty.** With an exact baseline, independently established bounds $L_-,L_+,G_-,G_+$ guarantee separation if $L_{-}-G_{+}>4e$ and rule out guaranteed separation if $L_{+}-G_{-}\le4e$. For the instrument use the permitted intervals themselves for classification. Widen both intervals by the uncertainty of the baseline and include differential drift. Treat shared systematic errors jointly. An overlap caused only by loose external bounds is inconclusive.
+3. **Intervene independently.** Randomize the hidden launch and the later button mapping. First compare receivers $B,C$ on the two networks. Move only the receiver at $C$ to $A$ and recalibrate the baseline. Separately overwrite the stored bit before announcing the mapping. Replay identical error pairs under each launch. Under equal launch frequencies the zero-gap condition predicts half correct for a difference-only reader with identical noise laws.
+4. **Locate a failure.** A wrong held-out timing centre beyond the error budget challenges the propagation or calibration model. An incorrect action with a certified packet and an intact readable bit tests the particular writer and reader. A higher score with zero separation requires testing clock leakage, unequal noise, history and the sampling law. For a [human version](/docs/consciousness/foundations/phenomenal-distinction#late-report), establish a separate baseline for perception and memory.
+
+**Executable control.** The [event simulation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_arrival.py) propagated pulses in all 4,096 labelled three-station networks with 6 directed links of 1 to 4 ticks. Full enumeration agreed with the bounds in 258,048 sensor cases and 73,728 ordered circuit predictions, including 7,704 equalities at the threshold. All 16 binary transition relations were checked against explicit encoders and readers.
+
+For the two specified devices each cell below includes two origins, nine error pairs and two button mappings. Counts describe the program on a finite grid, with no participants or laboratory measurements.
+
+| Link times | Receivers | Bit retained | Bit erased |
+|---|---|---|---|
+| 6 and 6 | $B,C$ | 36/36 | 18/36 |
+| 4 and 8 | $B,C$ | 18/36 | 18/36 |
+| 6 and 6 | $B,A$ | 36/36 | 18/36 |
+| 4 and 8 | $B,A$ | 36/36 | 18/36 |
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.

@@ -20,6 +20,8 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[UHM roadmap](/docs/reference/epistemic-vertical#programme)** · Compare what the theory proves with what a bench experiment, a controller or a participant could establish. The first tests ask [who stops the motion](/docs/core/foundations/bond-genesis#control-cut), [who gets a shared resource](/docs/core/foundations/law-selection#shared-place) and [who remembers the starting position](/docs/consciousness/foundations/phenomenal-distinction#phase-report).
 
+**[Two networks, one distance, different decisions](/docs/physics/gravity/emergent-geometry#triangle-forecast)** · Each pair return takes 12 ticks. Why can an observer always locate the signal in one network and lose the distinction in the other? [See the experiment](/docs/reference/falsifiability#arrival-test).
+
 ## When a source changes its own goal {#choices}
 
 Two pairs of devices are equally ready to act. Each has enough resources to keep itself going or to start a different pair. One continues, the other hands over. **Exchange only their records of the conditions that brought them here and the decisions trade places.** Wait for recovery and check only whether a pair is running, and the difference disappears from view.

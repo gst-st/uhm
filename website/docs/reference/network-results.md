@@ -7,6 +7,9 @@ Each row states what is fixed before deriving its conclusion. Follow the experim
 
 | Result | Premises and witness | Checked conclusion |
 |---|---|---|
+| [Arrival table](../geometry/network-scales#arrival-reconstruction) [T] | Integer ticks, stable offsets, composable first trips, zero times allowed. | Nonnegative detours characterize realizability. Rooted returns and oriented triangles determine the table up to offsets. |
+| [Delayed decision](../physics/gravity/emergent-geometry#triangle-forecast) [T] | Hidden launch, two receivers, stamp error at most $e$, decidable reachability through unobserved waits. | The guarantee is equivalent to $L-G>4e$ together with two disjoint reachable sets. |
+| [Threshold and geometry](../geometry/common-limit#threshold-limit) [T] | Working memory, receiver coverage error vanishing in common units, one Cauchy series. | Four times the threshold yields the same limiting pseudometric as round trips. |
 | [Commands and stopping](../core/foundations/bond-genesis#control-cut) [T] | Reversible transport, generating pair with an order effect, every changed response reachable. | Substitution without a causal path from varying inputs to commands or stop is possible exactly at period two. Feedback at the stop alone allows every finite period. |
 | [Price of recovery](../core/foundations/bond-genesis#history-capacity) [T] | Jointly injective interaction, common public reply, all sequences of changed phases. | At horizon $n$ the sharp residual record count is $(p-1)^n$. Deterministic preparation needs as many distinct inputs. |
 | [Shared carrier](../core/foundations/law-selection#supply-order) [T] | One temporary carrier, symmetric two-bit decision, synchronized cycles. | Weak dominance at every schedule and horizon is equivalent to $p\mid q$. |

@@ -1,0 +1,10 @@
+// Arbitrary private steps on a bit. A wait of zero is legal. The two
+// writes require opposite commands after a late random reversal.
+fn arrival_wait(aa:Bool,ab:Bool,ba:Bool,bb:Bool,flip:Bool)->Bool
+    ensures result
+{
+    let left = flip;
+    let right = !flip;
+    let ok = (!aa||left==flip)&&(!ab||right==flip)&&(!ba||left==!flip)&&(!bb||right==!flip);
+    ok==(!ab&&!ba)
+}

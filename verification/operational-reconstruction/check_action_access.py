@@ -32,7 +32,7 @@ contact_modules = ('OpenContact', 'ContactTransport', 'ContactOrbit', 'ContactCh
                    'OrbitSupport', 'OrbitImage', 'OrbitReturn', 'OrbitRigidity',
                    'OrbitReach', 'OrbitConverse', 'OrbitCriterion', 'OrbitSeparation',
                    'ContactScale', 'ContactPhase', 'ContactDegree', 'ContactBlocks')
-subprocess.run(['lake', 'build', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
+subprocess.run(['lake', 'build', '+DynamicRefinement', '+CommonGeometry', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionCharge', '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
                 '+ActicaOrigin', '+ActicaAlarm', '+ActicaWireExperiment', '+ActicaOrientation',
@@ -195,7 +195,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaReturnControls', 'ActicaReturnFamily', 'ActicaReturnInvariant',
            'ActicaReturnLineage', 'ActicaReturnRepair', 'ActicaReturnSource', 'ActicaReturnGate',
            'ActicaReturnPace', 'ActicaMixedClock', 'ActicaControlCut', 'ActicaPhaseRecord',
-           'ActicaSharedContact', 'ActicaPhaseWeights', 'ActicaPhaseSchedule')
+           'ActicaSharedContact', 'ActicaPhaseWeights', 'ActicaPhaseSchedule',
+           'ActicaArrivalGeometry', 'ActicaArrivalDecision', 'ActicaArrivalTrial',
+           'ActicaArrivalScale', 'ActicaArrivalMemory')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -222,6 +224,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run(['python3', '-B', str(network / 'check_contact_scale.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_response_return.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_shared_contact.py')], check=True)
+        subprocess.run(['python3', '-B', str(network / 'check_arrival.py')], check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / 'checks/OrbitCensus.lean'), *flags],
@@ -317,6 +320,14 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ActicaReturnGate.Resistant',
                        'UHM.ActicaReturnPace.matchesBy', 'UHM.ActicaReturnPace.Ahead',
                        'UHM.ActicaReturnPace.Dwindles'))
+        public.update(('UHM.Arrival.Fits', 'UHM.Arrival.detour', 'UHM.Arrival.contrast', 'UHM.Arrival.loop',
+                       'UHM.Arrival.circuit', 'UHM.Arrival.complete', 'UHM.Arrival.Band', 'UHM.Arrival.accepts',
+                       'UHM.Arrival.sample', 'UHM.Arrival.Confusable', 'UHM.Arrival.estimate',
+                       'UHM.Arrival.CanAct', 'UHM.Arrival.CanStore', 'UHM.Arrival.pair', 'UHM.Arrival.late',
+                       'UHM.Arrival.Triangle.travel', 'UHM.Arrival.Triangle.trial', 'UHM.Arrival.maxCost',
+                       'UHM.Arrival.width', 'UHM.Arrival.stopError', 'UHM.Arrival.roundTrip',
+                       'UHM.Arrival.distance', 'UHM.Arrival.geometryLimit', 'UHM.Arrival.Wait',
+                       'UHM.Arrival.Survives', 'UHM.Arrival.Delayed'))
         public.update(('UHM.ActicaMixedClock.PositiveLegs', 'UHM.ActicaMixedClock.Within',
                        'UHM.ActicaControlCut.Circuit', 'UHM.ActicaControlCut.Reached',
                        'UHM.ActicaControlCut.output', 'UHM.ActicaControlCut.Emits',

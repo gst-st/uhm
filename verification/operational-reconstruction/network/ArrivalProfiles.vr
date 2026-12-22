@@ -1,0 +1,39 @@
+// A detour a+b=d+h changes a closed trip by the same h when
+// both routes are followed by the same return c.
+public theorem arrival_route(
+    X:Type,add:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(add(add(i,j),k),add(i,add(j,k))),
+    swap:fn<i:meta X,j:meta X>()->Path<X>(add(i,j),add(j,i)),
+    a:X,b:X,c:X,d:X,h:X,via:Path<X>(add(a,b),add(d,h))):
+    add(add(a,b),c)==add(add(d,c),h)
+proof {
+    have route: add(add(a,b),c)==add(add(d,c),h)
+        by rewrite(via), rewrite(assoc(d,h,c)), rewrite(swap(h,c)), rewrite < assoc(d,c,h), reflexivity;
+    exact(route);
+}
+
+// Two valid waits from different writes may reach the same readable
+// state. A correct decoder then gives the same answer to every late query.
+public theorem arrival_merge(
+    M:Type,Q:Type,A:Type,read:fn(M,Q)->A,f:fn(Q)->A,g:fn(Q)->A,
+    r:M,s:M,same:Path<M>(r,s),
+    first:fn<i:meta Q>()->Path<A>(read(r,i),f(i)),
+    second:fn<i:meta Q>()->Path<A>(read(s,i),g(i)),q:Q):f(q)==g(q)
+proof {
+    have eq: f(q)==g(q) by rewrite < first(q), rewrite(same), exact(second(q));
+    exact(eq);
+}
+
+// A common readout fixes the whole task profile. The witness is a
+// choice of consistent candidate for each actual sensor record.
+public theorem arrival_writer(
+    X:Type,W:Type,Q:Type,A:Type,M:Type,
+    pick:fn(W)->X,code:fn(X)->M,read:fn(M,Q)->A,goal:fn(X,Q)->A,
+    works:fn<i:meta X,j:meta Q>()->Path<A>(read(code(i),j),goal(i,j)),
+    x:X,w:W,agree:fn<j:meta Q>()->Path<A>(goal(pick(w),j),goal(x,j)),
+    q:Q):read(code(pick(w)),q)==goal(x,q)
+proof {
+    have answer: read(code(pick(w)),q)==goal(x,q)
+        by rewrite(works(pick(w),q)), exact(agree(q));
+    exact(answer);
+}

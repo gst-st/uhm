@@ -2,6 +2,24 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## From first arrivals to a delayed action
+
+Start with [the timing table](../ActicaArrivalGeometry.lean). Compare
+closures at a common root before attributing any directional difference
+to a clock. [Packet overlap](../ActicaArrivalDecision.lean) separates
+the sensor and task conditions. [The triangle](../ActicaArrivalTrial.lean)
+uses a forced route to predict the effect of moving one receiver.
+[Refinement](../ActicaArrivalScale.lean) bounds distortion from incomplete
+coverage. [The joint theorem](../ActicaArrivalMemory.lean) tests the
+observer through arbitrary unannounced waits.
+
+Run `python3 check_arrival.py` to compare these predictions with event
+propagation and explicit controllers. [Verum](ArrivalProfiles.vr) checks
+the additive path identity, the obstruction at a merged readout and the
+consistent-template writer, with a [finite control](ArrivalControls.vr)
+for binary waits. The order, scale and general reachability proofs are in
+Lean. A physical trial still needs independent calibration.
+
 ## What can force recovery and competition?
 
 * [Control paths](../ActicaControlCut.lean) include stopping and timing.

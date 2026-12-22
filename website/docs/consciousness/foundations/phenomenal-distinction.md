@@ -68,6 +68,16 @@ Let a mark be $m\in\{0,1\}$ and an independent, equally likely key be $k$. Recor
 
 [H] Test the claim that the participant uses only the cue on action trials. With the coin, a reproducible gain above $1/4$ on the **first** choice for the informative display, exceeding the matched random display by a prespecified margin, challenges this claim. An advantage on the random display calls for an audit of timing, sequence prediction and unintended signals. Fix sample size, tolerances, missing-response rules and inference across participants before testing a fresh cohort. Compare position reports separately. A report may draw on a different trace. Even a reliable difference between action and report leaves the presence and quality of experience open.
 
+## What did the observer keep? {#late-report}
+
+[Pr] In the [three-station test](/docs/physics/gravity/emergent-geometry#triangle-forecast) a circuit with a stable bit can answer perfectly after the sensors go blank. The same success in a person admits several explanations. A listener might remember the signed interval between two clicks, retain only a decision about the origin, or rely on a response cue left by the apparatus.
+
+Present the two events on distinguishable channels with a randomized common delay, calibrated channel latencies and independent masking. Fix perceptual discriminability on separate trials. After a blank interval randomly request the origin, a comparison with a newly supplied time interval, or a confidence report. Reveal the response mapping only then. Disable automatic stopping. Keep the experimenter's timestamps inaccessible to the listener.
+
+[T] Use several distinguishable intervals within each origin. Balance two interval values within each origin on the comparison trials. Choose a reference strictly between them after the presentation, independently of which one occurred. A memory containing only the **true origin** then permits exactly chance performance on the comparison. A rule retaining the measured difference can answer correctly if both margins exceed the calibrated error. An imperfect binary decision can leak interval information through its error rate. Measure that dependence before using the chance prediction.
+
+[H] Predict both tasks from independently measured sensory errors and delay-dependent recall. Test on held-out routes with the [sensor move and erasure controls](/docs/reference/falsifiability#arrival-test). Successful interval transfer beyond the prespecified origin-only prediction supports a more detailed usable record. If ordinary attention and memory explain the result, this experiment supplies no additional evidence for a theory of subjective experience.
+
 ## What survives a change of vocabulary {#translation}
 
 Take two catalogues describing the **same episodes**. Each name has a recorded example. Suppose two episodes receive the same name in the first catalogue exactly when they receive the same name in the second. Then there is one and only one translation compatible with all the paired examples; its inverse exists. To translate a name, take its example and read the other catalogue. The agreement condition makes the result independent of which example was selected (`sameDistinctions`). A single pair grouped together on one side and distinguished on the other refutes exact translation.

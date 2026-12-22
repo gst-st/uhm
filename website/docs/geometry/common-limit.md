@@ -41,6 +41,27 @@ Choose a destination, require a visit there, then measure the earliest return to
 
 On a strongly connected shared support, supply access and return paths to a root. Agreement of both probes on each access/return loop and the rooted loop for each actual link gives agreement on every directed closed trip. For an open trip any remaining timing difference then depends only on its endpoints. For the example with outward/return times $(2,2)$ and $(3,1)$, repeating this difference in macroscopic units gives identical closed-trip times and different one-way readings at every resolution. A separate failure occurs when probes agree only on one complete turn: two rings with quarter times $(2,2,2,2)$ and $(1,1,3,3)$ have the same circumference and incompatible distances even though both are reciprocal. [Cycle clocks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CycleDelays.lean) · [Ring counterexample](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PeriodicLimit.lean)
 
+## Measuring geometry by the failure of an action {#threshold-limit}
+
+Consider the [late choice of a button](/docs/applied/coherence-cybernetics/sensorimotor#late-question) for two different launches. First verify that the memory can retain the bit. In a calibrated test inject all admissible timing errors or certify the response to the full set mathematically. A single subject's first error cannot measure the threshold below.
+
+[T] Write $k_B(x,y)$ for the **smallest** integer error radius for which even the best rule loses its guarantee. For the receiver set $B$, the signal width $W_B$ gives
+$$
+k_B=\left\lceil W_B/4\right\rceil.
+$$
+At the same resolution let $G$ be the [first return through the other station](./network-scales#arrival-equivalence). For receivers $b,c$ put $v_i=T_{xi}-T_{yi}$. The precise cost of looking only there is
+$$
+G(x,y)-(v_b-v_c)=H(x,y,b)+H(y,x,c).
+$$
+Each term is a detour excess. Thus a pair of receivers sees the entire return precisely when both relays are fastest paths, ties allowed. Co-location with the endpoints suffices. It is unnecessary if shortest paths extend beyond them. The triangle inequality bounds the two terms by the returns from the respective endpoints to the receivers. Consequently
+$$
+G(x,y)-G(y,b)-G(x,c)\le 4k_B(x,y)\le G(x,y)+3.
+$$
+
+[T] At resolution $n$ let the common unit contain $2^n$ ticks. The receivers may move. Suppose each endpoint has an accessible receiver whose round-trip time divided by $2^n$ tends to zero. The bound forces $4k_B/2^n$ and $G/2^n$ to approach each other. Given the [Cauchy test](#criterion) for one return sequence, two such observers recover the same limiting pseudometric exactly when their calibrated failure thresholds agree asymptotically on every pair. Separation of distinct labels still requires a positive limiting gap. No reciprocal one-way time or spatial dimension follows from this result.
+
+At zero noise in undirected graphs the separation test is related to [doubly resolving sets](https://arxiv.org/abs/math/0507527). [Distance difference representations](https://arxiv.org/abs/1806.05257) also arise in inverse geometry on Riemannian manifolds. Here the operational link uses directed first arrivals, an unknown launch, bounded errors and a separately tested memory. [Finite bound and transfer at the limit in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalScale.lean)
+
 ## A continuum built from pulses {#models}
 
 Use $N$ cells with the same total time per cell and permit different interior delays for each probe, cell and resolution. Between rational angular labels the normalized error from the shorter circular arc is at most $2/N$, uniformly over labels. The arc formula follows from the two physically available directions and a lower bound on every walk including repeated turns. For four-tick cells the construction extends to all infinite binary addresses. It identifies the two expansions of a dyadic cut and the two sides of the seam. Antipodes are positively separated. The station specified by the first $p$ digits is at most $2^{-p}$ away in the resulting metric. [From links to the observed arc](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/PeriodicLimit.lean) · [Infinite addresses and dense stations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/CircleLimit.lean)

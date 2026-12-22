@@ -653,6 +653,39 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
         raise ValueError(name)
 
+    def arrival(name):
+        def eq(l, r, ty='X'):
+            return 'id', ty, l, r
+
+        if name == 'route':
+            add = op('add')
+            a, b, c, d, h = 'abcdh'
+            return telescope([
+                ('X', universe), ('add', arity('X', 'X', 'X')),
+                ('assoc', quantify(xs('ijk'), eq(add(add(i, j), k), add(i, add(j, k))))),
+                ('swap', quantify(xs('ij'), eq(add(i, j), add(j, i)))),
+                *xs('abcdh'), ('via', eq(add(a, b), add(d, h)))], eq(add(add(a, b), c), add(add(d, c), h)))
+        read = op('read')
+        if name == 'merge':
+            f, g = map(op, 'fg')
+            return telescope([
+                *[(t, universe) for t in 'MQA'], ('read', arity('M', 'Q', 'A')),
+                ('f', arity('Q', 'A')), ('g', arity('Q', 'A')), ('r', 'M'), ('s', 'M'),
+                ('same', eq('r', 's', 'M')),
+                ('first', quantify([(i, 'Q')], eq(read('r', i), f(i), 'A'))),
+                ('second', quantify([(i, 'Q')], eq(read('s', i), g(i), 'A'))), ('q', 'Q')],
+                eq(f('q'), g('q'), 'A'))
+        if name == 'writer':
+            pick, code, goal = map(op, ('pick', 'code', 'goal'))
+            return telescope([
+                *[(t, universe) for t in 'XWQAM'], ('pick', arity('W', 'X')), ('code', arity('X', 'M')),
+                ('read', arity('M', 'Q', 'A')), ('goal', arity('X', 'Q', 'A')),
+                ('works', quantify([(i, 'X'), (j, 'Q')], eq(read(code(i), j), goal(i, j), 'A'))),
+                ('x', 'X'), ('w', 'W'),
+                ('agree', quantify([(j, 'Q')], eq(goal(pick('w'), j), goal('x', j), 'A'))), ('q', 'Q')],
+                eq(read(code(pick('w')), 'q'), goal('x', 'q'), 'A'))
+        raise ValueError(name)
+
     def shared(name):
         def eq(l, r, ty='X'):
             return 'id', ty, l, r
@@ -1535,6 +1568,8 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'arrival_' + name: (lambda key=name: arrival(key))
+               for name in ('route', 'merge', 'writer')},
             **{'shared_' + name: (lambda key=name: shared(key))
                for name in ('retains', 'context', 'balance', 'rectangle')},
             **{'response_return_' + name: (lambda key=name: response_return(key))
@@ -1668,6 +1703,14 @@ def install(app, arity, quantify, telescope, universe):
          'common||single||pair||separate', 'common||single||separate'),
         ('ContactTransportControls.vr', 'finite', 'contact_transport_counter', 9,
          'Point.A=>Row.Id,Point.B=>Row.FlipB', 'Point.A=>Row.FlipA,Point.B=>Row.FlipB'),
+        ('ArrivalProfiles.vr', 'pi-id', 'arrival_route', None,
+         'via:Path<X>(add(a,b),add(d,h))', 'via:Path<X>(add(a,b),add(a,h))'),
+        ('ArrivalProfiles.vr', 'pi-id', 'arrival_merge', None,
+         'same:Path<M>(r,s)', 'same:Path<M>(r,r)'),
+        ('ArrivalProfiles.vr', 'pi-id', 'arrival_writer', None,
+         'goal(pick(w),j),goal(x,j)', 'goal(pick(w),j),goal(pick(w),j)'),
+        ('ArrivalControls.vr', 'finite', 'arrival_wait', 32,
+         'ok==(!ab&&!ba)', 'ok==(!ab||!ba)'),
         ('SharedRecord.vr', 'pi-id', 'shared_retains', None,
          'Path<R>(rest(i),rest(j))', 'Path<R>(rest(i),rest(i))'),
         ('SharedRecord.vr', 'pi-id', 'shared_context', None,

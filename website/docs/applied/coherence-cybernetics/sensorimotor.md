@@ -100,6 +100,33 @@ Start by grouping equal readings. Split each group by the groups reached under e
 
 **[T] A distinction can be needed for prediction alone.** A clock advances around $1100$ and reports its current bit. Phases 0 and 1 both show 1 and both allow the advance. One step later they show 1 and 0. The clock can run safely on a constant policy if all phases are allowed. Predicting the bit after arbitrary waiting requires four classes. [How to test a noisy clock](./measurement-protocol#phase-record)
 
+## What must survive until the question? {#late-question}
+
+A source must act on a past signal. Which property will matter is revealed only **after** the signal disappears. A good record can discard every detail that leaves all admissible answers unchanged.
+
+[P] Fix finite candidate launches and receiver labels $B$. The calibrated template for launch $x$ is the row $T_{xb}$ of [arrival readings](/docs/geometry/network-scales#arrival-reconstruction) restricted to these receivers. In a new trial the entire row may shift by any integer. Each stamp may also change by up to $e$ ticks, with every combination allowed. No event marker, absolute timeout or other channel reaches the controller. Allow any deterministic writer and reader of the specified types.
+
+For two launches put $v_b=T_{xb}-T_{yb}$ and
+$$
+W_B(x,y)=\max_{b,c\in B}(v_b-v_c).
+$$
+Set the width to zero without receivers. A common launch offset cancels, as do fixed receiver origins. The width is a pseudometric even for arbitrary templates. Reversing the pair exchanges the maximizers. For any fixed pair of receivers the contrast adds along an intermediate launch, so taking maxima gives the triangle inequality.
+
+[T] **A packet can come from either launch exactly when $W_B(x,y)\le4e$.** To make the two packets agree, shift one template by a common integer until each discrepancy is at most $2e$. This is possible precisely when the intervals of radius $2e$ around all $v_b$ intersect. Then select any tick in the overlap of the two allowed windows at each receiver. This also proves sharpness at equality.
+
+Let $g(x,q)$ be the required answer to a later question $q$. Suppose the written state undergoes a fixed map $h$ during storage. Correct action for all trials is possible exactly when
+
+* any two launches with overlapping packets agree for every question,
+* there are codes $m_x$ and a reader $r$ such that $r(h(m_x),q)=g(x,q)$ for all launches and questions.
+
+For necessity use the same packet from either launch, then encode each clean template. For sufficiency scan the templates in any fixed order. A template fits if the spread of packet minus template is at most $2e$. Write the code of the first fit. All fits prescribe the same answers. A packet outside the model should flag a failed calibration. The proof gives a guarantee only on admitted packets.
+
+### When can internal motion erase a distinction? {#arrival-memory}
+
+[T] Now allow an unknown number of steps of a fixed internal transition relation, including zero. In the [binary experiment](/docs/physics/gravity/emergent-geometry#triangle-forecast), the exact memory requirement is two writable states with **disjoint reachable sets**, assuming membership can be decided. A common successor leaves the reader one state and the same question with two incompatible required answers. With disjoint sets, testing membership recovers the bit. Even a reversible flip fails if either zero or one hidden flip may occur. A readable parity counter changes this conclusion and belongs inside the state boundary.
+
+[Packet and task proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalDecision.lean) · [Waiting dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalMemory.lean) · [From error tolerance to distance](/docs/geometry/common-limit#threshold-limit)
+
 ## What is a phase signal worth? {#phase-information}
 
 Two controllers each receive one bit. Both see as many zeros as ones. Both restore the original response on half the trials. Would a second check help them equally?

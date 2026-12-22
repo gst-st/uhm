@@ -54,6 +54,38 @@ The sum of two integer intervals contains every integer between the sums of thei
 
 This measures directional differences between probes on the tested route. It leaves the outward and return split sensitive to clock synchronization. Both probes can share a local anisotropy, and opposite changes on successive segments can cancel. Move the relay to intermediate stations, change direction and repeat at finer resolutions. Inferring a common metric tensor would additionally require a local law relating delays to displacements, enough independent directions to identify its coefficients and evidence of a [stable limit](../../geometry/common-limit#criterion).
 
+## The same distances, different actions {#triangle-forecast}
+
+Two devices return a pulse in 12 ticks between **every** pair of distinct stations. In one of them a receiver can always tell where a fresh signal started. In the other, the very same pair of sensors can lose that information completely.
+
+[P] Use stations $A,B,C$. A hidden launch at $A$ or $B$ produces two local first-arrival stamps, at $B,C$. The writer sees only their difference. After both stamps disappear, an independent bit selects which button means $A$. The internal state may undergo an unknown finite sequence of allowed moves before that question. The reader gets the resulting state and the button mapping. Neither the waiting sequence nor the launch clock is supplied.
+
+### Predict the action before showing a signal from A {#held-out-launch}
+
+Measure the first travel times around $A\to B\to C\to A$ and $A\to C\to A$ by forced consecutive legs. Use an explicit local marker at each relay and independently remove its processing delay. Check stationarity, reset and the ability to concatenate first trips. Denote the totals by $L$ and $G$ in the [arrival model](../../geometry/network-scales#arrival-reconstruction). Calibrate the difference of the two sensor stamps once on a reference launch at $B$. Keep the $A$ record on the free network sealed.
+
+[T] Relative to this baseline the predicted difference for $A$ is
+$$
+\Delta=L-G=d(A,B)+d(B,C)-d(A,C)\ge 0.
+$$
+The shared return leg cancels. The same quantity is the difference between the two sensor contrasts, since $d(B,B)=0$. This prediction needs no estimate of the unknown launch time.
+
+With exact calibration and any integer error up to $e$ ticks in each stamp, all combinations allowed, **guaranteed action after waiting is possible exactly when**
+
+1. $L>G+4e$.
+2. The controller can write two states whose [possible successors never overlap](../../applied/coherence-cybernetics/sensorimotor#arrival-memory) during the wait.
+
+The two candidate intervals for the difference have radius $2e$ each. Equality lets them touch. When disjoint, classify by interval, store the corresponding state and read the late mapping. We assume that the possible successors are decidable and that the controller can implement this write and read.
+
+| Network in ticks | $G$ | $L$ | $\Delta$ | Guarantee with $e=1$ and a stable bit |
+|---|---|---|---|---|
+| 6 on every link | 12 | 18 | 6 | Yes |
+| 4 around the triangle, 8 in reverse | 12 | 12 | 0 | No, even with perfect timing |
+
+In the second network a signal taking the direct link from $A$ to $C$ ties a signal going through $B$. Only the first time is available. Move the receiver at $C$ to $A$ and keep the wiring otherwise unchanged. Now the separation is the pair return of 12 in **both** networks. Erase the controller's bit during the wait and both guarantees disappear.
+
+[Blind test and negative controls](/docs/reference/falsifiability#arrival-test) · [Finite examples in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalTrial.lean) · [Joint theorem with internal dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalMemory.lean)
+
 ## When do two instruments agree on three directions? {#directions}
 
 Count distinguishable preparations reached by programs of increasing length. Give both instruments the same complete finite command alphabet and fix the units before adding their readings. Each integer channel must satisfy [exchange and restoration](../../core/foundations/selection-and-observers#exchange), admit a reachable minimum and see a nonzero direction. For each command one program must restore both instruments at their respective starts. If the sum obeys the [deflection laws](../../core/foundations/selection-and-observers#turn) with a live perpendicular pair, [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and both counts grow cubically.

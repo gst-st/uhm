@@ -9,6 +9,38 @@ Number six stations around a ring A–P–Q–C–R–S–A and give every link 
 
 In a synchronous directed network, inject a Boolean pulse and let each station emit on the next tick whenever one of its incoming links was active. Each link has unit delay, each station has finitely many inputs, and there is no cancellation or congestion. Lean derives registration at tick $t$ exactly when a physical walk of that length exists. If there is an arrival in the observation window, the first registered tick is the global minimum. Silence through the last tick gives only a lower bound on any future arrival. This works with cycles, parallel links and disconnected stations. A finite distance on every ordered pair additionally requires reachability. A symmetric metric requires reciprocal minima and separation. [Detector and proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/SignalNetwork.lean) · [Definition of the response metric](./response-metric)
 
+## Can the clocks disagree about zero? {#arrival-reconstruction}
+
+A station fires once. Several receivers stamp the first arrival of the **same** signal. Repeat with a launch from each station, including a local reading at the sender. Can the resulting square table come from propagation on one network?
+
+[P] Use one calibrated tick rate. Allow an arbitrary launch time $s_x$ per row and a fixed clock offset $c_b$ per receiver. Independently correct the processing delays, including those at the launch port. A trip may wait zero ticks. Leg costs add, and a first trip can be continued by another first trip without changing the medium. Denote the minimum attainable travel time by $d(x,b)$. No assumption of reciprocity is needed.
+
+$$
+T_{xb}=s_x+c_b+d(x,b),\qquad
+H(x,y,z)=T_{xy}+T_{yz}-T_{yy}-T_{xz}.
+$$
+
+[T] **A table of integer readings admits such a realization exactly when every $H(x,y,z)\ge 0$.** The launch times and offsets cancel. Going via $y$ costs at least as much as the first arrival at $z$. Conversely pick any reference $r$ and set
+
+$$
+d_r(x,y)=H(r,x,y),\quad s_x=T_{xx}-T_{rx},\quad c_y=T_{ry}.
+$$
+
+The new costs are nonnegative and vanish on the diagonal. The excess $d_r(x,y)+d_r(y,z)-d_r(x,z)$ is exactly $H(x,y,z)$. Give each ordered pair a direct link at that cost. By induction on the number of links no itinerary beats it. This constructs a witness. Its zero-cost links from $r$ show why one cannot infer the actual topology or strictly positive local times from compatibility alone.
+
+### What is common to two observers? {#arrival-equivalence}
+
+Define two closed readings, correcting for local registrations,
+
+$$
+G(x,y)=T_{xy}+T_{yx}-T_{xx}-T_{yy},\qquad
+L(x,y,z)=T_{xy}+T_{yz}+T_{zx}-T_{xx}-T_{yy}-T_{zz}.
+$$
+
+[T] The first is $d(x,y)+d(y,x)$, a pseudometric. It becomes a metric on classes of zero return time. The second retains orientation. Two tables $T,U$ differ only by row and column shifts exactly when their $G(r,x)$ and $L(r,x,y)$ agree for all labels at **one fixed reference**. Indeed $H(r,x,y)=L(r,x,y)-G(r,y)$ recovers the same representative in both. For a physical interpretation test realizability first. Equal pair returns alone leave different [predictions for action](../physics/gravity/emergent-geometry#triangle-forecast).
+
+[Construction and proof in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaArrivalGeometry.lean)
+
 ## Hiding a station {#terminals}
 
 Retain named terminals. Make a coarse passage for each physical trip from one terminal to the next with only hidden stations in its interior, keeping its complete cost. [T] Splitting any finite trip at its successive terminals and expanding each coarse passage back to its physical trip preserves **every attainable total cost** between terminals, even when trips revisit hidden stations. Keeping the cheapest such passages is enough for first delivery with nonnegative additive costs. Different polarisations can still take different routes. If their original delivery metrics agreed, their terminal metrics still agree. The theorem for attainable costs concerns the existence of trips. Coherent amplitudes also depend on which routes can interfere. [Exact reduction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/TerminalNetwork.lean) · [Work on exact terminal distances](https://arxiv.org/abs/1202.5675)
