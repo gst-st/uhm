@@ -1,4 +1,5 @@
 import ActicaBranchSampling
+import MathFoundations.Autogeny.ActionTransfer
 set_option autoImplicit false
 
 /-! A local transfer balance suffices even if no state ever recurs.
@@ -12,27 +13,12 @@ variable {X : Type u} (D : X → X) (E : X → Bool) (V : X → Nat)
 variable (a b : Nat) (x : X)
 
 /-- A positive report pays a units. Its complement returns b units. -/
-def Transfer := ∀ i : Nat,
-  let y := Nat.repeat D i x
-  if E y then V (D y)+a = V y else V (D y) = V y+b
+def Transfer := ActionTransfer.Realizes D E a b x V
 
 theorem account (law : Transfer D E V a b x) (i n : Nat) :
     V (Nat.repeat D (i+n) x) + (a+b)*hits D E (Nat.repeat D i x) n =
-      V (Nat.repeat D i x) + n*b := by
-  induction n with
-  | zero => simp [hits]
-  | succ n ih =>
-    have eq := law (i+n)
-    dsimp only at eq
-    have f : Nat.repeat D n (Nat.repeat D i x) = Nat.repeat D (i+n) x := by
-      clear eq ih
-      induction n with
-      | zero => rfl
-      | succ n h => exact congrArg D h
-    rw [ActionFrequency.append D E _ n 1,f,hits,hits,Nat.add_zero,Nat.mul_add,
-        Nat.succ_mul,Nat.add_succ,Nat.repeat.eq_2]
-    cases w : E (Nat.repeat D (i+n) x) <;>
-      simp only [w,Bool.false_eq_true,↓reduceIte] at eq ⊢ <;> omega
+      V (Nat.repeat D i x) + n*b :=
+  ActionTransfer.balance D E a b x law i n
 
 /-- Uniform sublinear stock drift. Neither stationarity nor a
 finite state space nor any law on initial states is assumed. -/

@@ -913,6 +913,153 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def born(name):
+        """Generation, closed transfer and unique response on a generated ray."""
+        c, d, e, i, j, k, n, o, r, t, u, v, w, x, y, z = 'cdeijknortuvwxyz'
+        pred, act, flip, orient, emit = map(op, ('M', 'act', 'J', 's', 'b'))
+        add, mul, edge, way, height, tally, stock = map(op, ('a', 'mul', 'Edge', 'way', 'h', 'L', 'H'))
+        succ, plus, minus, readout, amplitude = map(op, ('succ', 'plus', 'minus', 'q', 'p'))
+
+        def eq(domain, first, second):
+            return 'id', domain, first, second
+
+        def same(first, second):
+            return eq('R', first, second)
+
+        def types(names):
+            return [(symbol, universe) for symbol in names]
+
+        def vals(*names):
+            return [(symbol, 'R') for symbol in names]
+
+        def ray(names, body):
+            return quantify([(symbol, 'N') for symbol in names], body)
+
+        def numeric(names, body):
+            return quantify(vals(*names), body)
+
+        def cancel_left(prefix):
+            return numeric('uv', arity(same(add(prefix, u), add(prefix, v)), same(u, v)))
+
+        if name == 'origin':
+            seed = 'seed'
+            step = quantify(xs('ij'), arity(pred(i), pred(j), pred(act(i, j))))
+            made = quantify([('M', arity('X', universe))], arity(pred(seed), step, pred(x)))
+            move = quantify(xs('ij'), eq('X', flip(act(i, j)), act(flip(i), flip(j))))
+            observe = quantify(xs('i'), eq('A', emit(flip(i)), orient(emit(i))))
+            return telescope([
+                *types('XA'), ('J', arity('X', 'X')), ('s', arity('A', 'A')), ('b', arity('X', 'A')),
+                ('act', arity('X', 'X', 'X')), (seed, 'X'), ('initial', eq('X', flip(seed), seed)),
+                ('equivar', move), ('emit', observe), (x, 'X'), ('made', made)],
+                eq('A', emit(x), orient(emit(x))))
+
+        add_type = ('a', arity('R', 'R', 'R'))
+        mul_type = ('mul', arity('R', 'R', 'R'))
+        assoc = ('assoc', numeric('uvw', same(add(add(u, v), w), add(u, add(v, w)))))
+        path_type = arity('X', 'X', 'R', universe)
+        potential = ('h', arity('X', 'R'))
+        if name == 'flow':
+            local = quantify([*xs('ij'), (r, 'R')], arity(edge(i, j, r), same(add(height(i), r), height(j))))
+            step = quantify([*xs('ij'), *vals(r, t)], arity(pred(i, r), edge(i, j, t), pred(j, add(r, t))))
+            loop = quantify([('M', arity('X', 'R', universe))], arity(pred(x, e), step, pred(x, c)))
+            return telescope([
+                *types('XR'), add_type, (e, 'R'), potential, ('Edge', path_type), ('transfer', local), assoc,
+                (x, 'X'), ('unit', same(add(height(x), e), height(x))), ('cancel', cancel_left(height(x))),
+                (c, 'R'), ('loops', loop)], same(c, e))
+        if name == 'potential':
+            join = quantify([*xs('ijk'), *vals(r, t)], arity(
+                way(i, j, r), way(j, k, t), way(i, k, add(r, t))))
+            flat = numeric('t', arity(way(o, o, t), same(t, e)))
+            cancel = numeric('uvw', arity(same(add(u, w), add(v, w)), same(u, v)))
+            return telescope([
+                *types('XR'), add_type, (e, 'R'), ('way', path_type), (o, 'X'), potential,
+                ('b', arity('X', 'R')), ('join', join), ('paths', quantify(xs('i'), way(o, i, height(i)))),
+                ('back', quantify(xs('i'), way(i, o, emit(i)))), ('flat', flat), ('cancel', cancel),
+                *xs('xy'), (r, 'R'), ('leg', way(x, y, r))], same(add(height(x), r), height(y)))
+
+        next_type = ('succ', arity('N', 'N'))
+        length = [(z, 'N'), next_type]
+        if name == 'return':
+            front, out = 'IO'
+            swap = numeric('uvw', same(add(add(u, v), w), add(add(u, w), v)))
+            count = quantify([(t, 'N'), (u, 'R')], same(tally(succ(t), u), add(tally(t, u), u)))
+            book = ray('t', same(add(stock(succ(t)), out), add(stock(t), front)))
+            steps = quantify([('M', arity('N', universe))], arity(
+                pred(z), ray('t', arity(pred(t), pred(succ(t)))), pred(n)))
+            repeat = numeric('uv', arity(same(tally(n, u), tally(n, v)), same(u, v)))
+            return telescope([
+                *types('NR'), add_type, (e, 'R'), *length, ('H', arity('N', 'R')), ('L', arity('N', 'R', 'R')),
+                *vals(front, out), assoc, ('swap', swap), ('empty', numeric('u', same(tally(z, u), e))),
+                ('tally', count), ('book', book), ('cancel', cancel_left(stock(z))), (n, 'N'), ('steps', steps),
+                ('back', same(stock(n), stock(z))), ('faithful', repeat)], same(out, front))
+
+        pair_ops = [('plus', arity('X', 'X', 'X')), ('minus', arity('X', 'X', 'X'))]
+        q_type = ('q', arity('X', 'R'))
+
+        def total(left, right):
+            return add(readout(left), readout(right))
+
+        def mixed(left, right):
+            return total(plus(left, right), minus(left, right))
+
+        def twice(amount):
+            return add(amount, amount)
+
+        if name == 'gain':
+            return telescope([
+                *types('XR'), add_type, mul_type, (k, 'R'), q_type, *pair_ops, *xs('xz'),
+                ('high', eq('X', plus(x, z), x)), ('low', eq('X', minus(x, z), x)),
+                ('dark', same(total(x, z), readout(x))), ('unit', same(mul(k, readout(x)), k)),
+                ('balance', same(mixed(x, z), mul(k, total(x, z))))], same(k, total(x, x)))
+        if name == 'channel':
+            pair, mix, read = map(op, ('pair', 'mix', 'read'))
+            channels = quantify(xs('ij'), eq('Y', mix(pair(i, j)), pair(plus(i, j), minus(i, j))))
+            dist = numeric('uvw', same(mul(add(u, v), w), add(mul(u, w), mul(v, w))))
+            return telescope([
+                *types('XYR'), add_type, mul_type, *vals(k, d), *pair_ops, ('pair', arity('X', 'X', 'Y')),
+                ('mix', arity('Y', 'Y')), q_type, ('read', arity('Y', 'R')), ('channels', channels),
+                ('separate', quantify(xs('ij'), same(read(pair(i, j)), total(i, j)))),
+                ('unit', numeric('u', same(mul(d, u), u))), ('dist', dist), ('gain', same(k, twice(d))),
+                *xs('xy'), ('balance', same(read(mix(pair(x, y))), mul(k, read(pair(x, y)))))],
+                same(mixed(x, y), twice(total(x, y))))
+        if name == 'even':
+            return telescope([
+                *types('XR'), add_type, (e, 'R'), *pair_ops, q_type, *xs('zx'),
+                ('left', eq('X', plus(z, x), x)), ('zero', same(readout(z), e)),
+                ('unit', same(add(e, readout(x)), readout(x))), ('cancel', cancel_left(readout(x))),
+                ('para', same(mixed(z, x), twice(total(z, x))))], same(readout(minus(z, x)), readout(x)))
+        if name == 'recursion':
+            up = ray('t', eq('X', plus(amplitude(t), v), amplitude(succ(t))))
+            down = ray('t', eq('X', minus(amplitude(succ(t)), v), amplitude(t)))
+            para = ray('t', same(mixed(amplitude(t), v), twice(total(amplitude(t), v))))
+            return telescope([
+                *types('XRN'), add_type, *pair_ops, q_type, ('p', arity('N', 'X')), next_type, (v, 'X'),
+                ('up', up), ('down', down), ('para', para), (n, 'N')],
+                same(total(amplitude(succ(succ(n))), amplitude(n)), twice(total(amplitude(succ(n)), v))))
+        if name == 'square':
+            line, grid, measure = map(op, ('v', 'g', 'F'))
+            vv = 'vv'
+            triple = [u, vv, w]
+            med = same(add(add(u, vv), add(w, r)), add(add(u, w), add(vv, r)))
+            cut = arity(same(add(u, w), add(vv, w)), same(u, vv))
+            row = ray('ij', same(grid(succ(i), j), add(grid(i, j), line(j))))
+            col = ray('ij', same(grid(i, succ(j)), add(grid(i, j), line(i))))
+            rec = ray('i', same(add(measure(succ(succ(i))), measure(i)), twice(add(measure(succ(i)), d))))
+            step = ray('i', arity(pred(i), pred(succ(i)), pred(succ(succ(i)))))
+            made = quantify([('M', arity('N', universe))], arity(pred(z), pred(succ(z)), step, pred(n)))
+            return telescope([
+                *types('NR'), add_type, (e, 'R'), *length, (d, 'R'), ('v', arity('N', 'R')),
+                ('g', arity('N', 'N', 'R')), ('F', arity('N', 'R')),
+                ('assoc', numeric(triple, same(add(add(u, vv), w), add(u, add(vv, w))))),
+                ('comm', numeric([u, vv], same(add(u, vv), add(vv, u)))),
+                ('medial', numeric([*triple, r], med)), ('cancel', numeric(triple, cut)),
+                ('unit', numeric('u', same(add(e, u), u))), ('empty', same(line(z), e)),
+                ('inc', ray('i', same(line(succ(i)), add(line(i), d)))),
+                ('base', ray('j', same(grid(z, j), e))), ('row', row), ('col', col),
+                ('zero', same(measure(z), e)), ('one', same(measure(succ(z)), d)), ('recur', rec),
+                (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
+        raise ValueError(name)
+
     def branch(name):
         """Phase update, generated runs and rotation of conditional counts."""
         a, b, e, i, j, n, r, t, x, y, z = 'abeijnrtxyz'
@@ -2587,6 +2734,9 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('program', 'conflict', 'section', 'mirror', 'null')},
             **{'symmetry_' + name: (lambda key=name: symmetry(key))
                for name in ('word', 'pair', 'run', 'transport', 'retained', 'break')},
+            **{'born_' + name: (lambda key=name: born(key))
+               for name in ('origin', 'flow', 'potential', 'return', 'gain', 'channel',
+                            'even', 'recursion', 'square')},
             **{'branch_' + name: (lambda key=name: branch(key))
                for name in ('update', 'fixed', 'emit', 'window', 'cycle', 'balance')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
@@ -2917,6 +3067,33 @@ def install(app, arity, quantify, telescope, universe):
         # With d=id the reflected phase lies outside the observed orbit.
         ('ActionBranchLaw.vr', 'pi-id', 'branch_balance', None,
          'shift:Path<R>(P(n,J(x)),P(n,x))', 'shift:Path<R>(P(n,J(J(x))),P(n,x))'),
+        # A reflected seed can produce an oriented reading even for a projection.
+        ('ActionBornLaw.vr', 'pi-id', 'born_origin', None,
+         'initial:Path<X>(J(seed),seed)', 'initial:Path<X>(J(J(seed)),seed)'),
+        # On a one-vertex loop a constant potential absorbs no nonzero increment.
+        ('ActionBornLaw.vr', 'pi-id', 'born_flow', None,
+         'Path<R>(a(h(i),r),h(j))', 'Path<R>(a(h(i),r),a(h(j),r))'),
+        # Take every path weight as available, including nonzero loop weights.
+        ('ActionBornLaw.vr', 'pi-id', 'born_potential', None,
+         'way(o,o,t))->Path<R>(t,e)', 'way(o,o,t))->Path<R>(e,e)'),
+        # A store increasing by one per step covers unequal flow for any finite run.
+        ('ActionBornLaw.vr', 'pi-id', 'born_return', None,
+         'back:Path<R>(H(n),H(z))', 'back:Path<R>(H(n),H(n))'),
+        # One dark calibration output gives unit gain.
+        ('ActionBornLaw.vr', 'pi-id', 'born_gain', None,
+         'low:Path<X>(minus(x,z),x)', 'low:Path<X>(minus(x,z),z)'),
+        # A mixer copying its first input can balance two copies of that input.
+        ('ActionBornLaw.vr', 'pi-id', 'born_channel', None,
+         'mul(k,read(pair(x,y)))', 'mul(k,read(pair(x,x)))'),
+        # At unit input and unit background the second output may read three.
+        ('ActionBornLaw.vr', 'pi-id', 'born_even', None,
+         'zero:Path<R>(q(z),e)', 'zero:Path<R>(q(z),q(x))'),
+        # With v outside the ray, q(v)=1 and q(p(t))=2t satisfy the altered mixer.
+        ('ActionBornLaw.vr', 'pi-id', 'born_recursion', None,
+         'Path<X>(minus(p(succ(t)),v),p(t))', 'Path<X>(minus(p(succ(t)),v),p(succ(t)))'),
+        # F(n) = n(n-1) satisfies the same second difference with altered slope.
+        ('ActionBornLaw.vr', 'pi-id', 'born_square', None,
+         'one:Path<R>(F(succ(z)),d)', 'one:Path<R>(F(succ(z)),e)'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

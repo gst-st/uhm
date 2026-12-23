@@ -525,6 +525,16 @@ With unequal stocks, even $H$ and $2r=H$, keep a continuous log of the winning p
 
 Separately start trials every $2H$ ticks instead of every $2H+1$. Expect one repeating phase. A change in frequencies after rescheduling alone does not establish a change in the device. For noisy observations fix the registration rule and error model in advance. The [executable check](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/BranchDynamics.lean) uses exact arithmetic.
 
+### Does the meter predict the event counts? {#born-trial}
+
+[P] Freeze the [signed combiner](../physics/quantum-mechanics/measurement#born-transfer), the pulse unit, two ports, the clock, packet size, loss policy, buffer bounds and error intervals before looking at events. Measure deposits without using event counts. Include silent and multiple reports as violations of the one-report condition.
+
+1. Check darkness and the reference pair $(1,0)$. Then apply two unit pulses to the same axis. The predicted output sum in reference units is $4$, versus $16$ for a fourth-power meter. A quarter turn of a single pulse predicts $1$, versus $2$ for the anisotropic control. Test further mixed directions held out from calibration. A finite scan cannot certify the whole grid.
+2. Feed distinct ports with amplitudes $1,2$. The predicted first share is $1/5$, versus $1/17$ if the squared response is squared again. Exchange the ports. If the initial and final states agree, test each equality $qH_i=Nr_i$. For an open window with independently certified bounds on changes of the port reserves, test $|qH_i-Nr_i|\le B_i$ including metering uncertainty. A total-only bound is insufficient.
+3. For the [returning switch](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBornSource.lean) with deposits $1,4$, count every step, then sample only the initial phase every five steps. The first share changes from $1/5$ to $1$. Both schedules interrogate the same mechanism. This is a prediction for the specified switch. Other stationary processes with the same shares can have different temporal correlations.
+
+[T] [Executable controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/BornDynamics.lean) check the mechanism, including negative controls. A failure with independently verified settings refutes their joint description. Agreement of the shares alone does not identify a microscopic mechanism or imply independent quantum trials.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

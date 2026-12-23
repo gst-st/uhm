@@ -38,6 +38,35 @@ What a detector counts remains open. The same outputs $8,32$ at $(1,2)$ yield sh
 
 [Splitter](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSwitchSplitter.lean) · [Counts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSwitchDetection.lean)
 
+### From one reference pulse to Born frequencies {#born-transfer}
+
+What can be predicted before looking at counts? Take two signed controls $z=(x,y)\in\mathbb Z^2$ and a reference $e=(1,0)$. Let $w(z)$ be a repeatable integer reading on a separate meter. The meter need not measure a squared amplitude by definition. Keep it distinct from the register of individual events.
+
+**[P] Calibration.** Zero input reads zero, $c=w(e)>0$, and a quarter turn leaves the reading unchanged. A two-port circuit adds and subtracts the controls. Readings of separated ports add. Test $(e,0)$, then $(z,e)$, with one common gain $m/n$, $n>0$. Each setting can run indefinitely with a bounded buffer and no unmetered loss or supply. If the input and output sums are $I,O$, the buffer changes by $mI-nO$ each time. Both the circuit and the repeated-run condition are physical hypotheses.
+
+**[T] Why a square?** Repetition forces the increment to vanish. The reference sends one pulse to each output, so $m=2n$. Writing $f_y(x)=w(x,y)$ gives
+
+$$
+f_y(x+1)-2f_y(x)+f_y(x-1)=2c.
+$$
+
+On the first axis the initial readings are $0,c$. The recurrence fixes the whole axis, including negative inputs. Rotation fixes the other axis. At $(0,1)$ the two neighbouring values coincide by rotation, so $w(1,1)=2c$. This fixes the adjacent row, its rotated column and then every row. The result is exactly $w(x,y)=c(x^2+y^2)$. Conversely this law passes the whole calibration, even with an arbitrary second pulse. Without rotation $x^2+2y^2$ passes the balance test. Without balance $(x^2+y^2)^2$ passes rotation. [Equivalence and counterexamples](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBornChannel.lean)
+
+**[P] Register.** During each step port $i$ receives the independently measured amount $r_i=w(z_i)$. Exactly one port reports, with the same measured debit $q$ for every report. Bound the accumulated discrepancy of **each** port over all returns, including repetitions. Bounding only the grand total would let one port pay for another indefinitely.
+
+**[T] Counts.** On any return of length $N>0$, with $H_i$ reports, [transfer](../../core/foundations/selection-of-dynamics#transfer-origin) forces $qH_i=Nr_i$. Summing determines the previously unspecified debit. For nonzero total input,
+
+$$
+q=\sum_j r_j,\qquad
+\frac{H_i}{N}=\frac{|z_i|^2}{\sum_j |z_j|^2}.
+$$
+
+Every additive, shift-invariant evaluation supported on this orbit gives these same shares after normalization. [A returning switch](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBornSource.lean) implements the law as an Actica action. For deposits $a,b$ it adds $b$ modulo $a+b$ and reports the second port on wraparound. Sampling every $a+b$ steps from zero misses every such report when $a>0$. A rule for choosing a phase is indispensable for interpreting one trial. [Sampling test](../../reference/falsifiability#born-trial)
+
+**What this covers.** A specified circuit may form $z_i=\sum_k\overline{v_k}u_{ik}$ before metering. Separate preparation and effect components add **after** metering. This yields the [mixed-state ratio and the seven-level readout bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBornReadout.lean) when the total output is calibrated. The pure port theorem allows any finite number of ports. A common denominator cancels in rational ratios. Arbitrary complex amplitudes require a further extension, for instance continuity of normalized readings away from zero total input. The choice of analysis circuit, phase symmetry and physical validity of the balances remain open to experiment. [Verum proofs of the structural steps](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionBornLaw.vr)
+
+The [effect-space theorem of Busch](https://arxiv.org/abs/quant-ph/9909073) starts with a probability assignment on quantum effects. Here the starting data are a circuit and repeated readings. The conclusion concerns that particular class of instruments. The general instrument model below still takes the probability rule as input.
+
 ## 3. The Born rule {#3-правило-борна}
 
 The trace pairing is the probability postulate used here. Positivity and completeness of the projectors give $p_k\ge0$ and $\sum_kp_k=1$. For a pure state and $P_k=|a_k\rangle\langle a_k|$ this gives $|\langle a_k|\psi\rangle|^2$. Gleason’s theorem starts with a normalized, noncontextual, orthogonally additive probability assignment on the projectors of a complex Hilbert space of finite dimension at least three. Each such assignment has a unique representing density operator. Identifying the projectors with available tests and the representing operator with the preparation are physical premises. The topology of the state space supplies neither measurement frequencies nor the trace pairing.

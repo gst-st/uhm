@@ -34,7 +34,7 @@ contact_modules = ('OpenContact', 'ContactTransport', 'ContactOrbit', 'ContactCh
                    'OrbitSupport', 'OrbitImage', 'OrbitReturn', 'OrbitRigidity',
                    'OrbitReach', 'OrbitConverse', 'OrbitCriterion', 'OrbitSeparation',
                    'ContactScale', 'ContactPhase', 'ContactDegree', 'ContactBlocks')
-subprocess.run(['lake', 'build', '+DynamicRefinement', '+CommonGeometry', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
+subprocess.run(['lake', 'build', '+DynamicRefinement', '+CommonGeometry', '+PhenomenalAccess', '+SevenClassification', '+SevenReadout', '+ScaleOfActions', '+JointMotion',
                 '+ActionCharge', '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
                 '+ActicaOrigin', '+ActicaAlarm', '+ActicaWireExperiment', '+ActicaOrientation', '+BellLimit',
@@ -245,9 +245,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaContactSelection', 'ActicaContactSource', 'ActicaContactSpectrum',
            'ActicaContactSymmetry', 'ActicaBranchDriver', 'ActicaBranchExecution',
            'ActicaBranchCounts', 'ActicaBranchLaw', 'ActicaBranchSampling',
-           'ActicaBranchFlux', 'ActicaBranchClass')
+           'ActicaBranchFlux', 'ActicaBranchClass', 'ActicaBornChannel', 'ActicaBornTransfer',
+           'ActicaBornReadout', 'ActicaBornSource', 'ActicaBornLimit')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
-audit_modules += ('MathFoundations.Autogeny.ActionFrequency',)
+audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
+                  'SevenReadout')
 if args.diakrisis:
     audit_modules += ('ActicaSymmetry', 'BranchInterface')
 if len(audit_modules) != len(set(audit_modules)):
@@ -302,6 +304,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/ContactDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/BranchDynamics.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/BornDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -461,7 +465,20 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update(('UHM.BranchSampling.stride', 'UHM.BranchClass.word'))
         public.update('MathFoundations.Autogeny.ActionFrequency.' + name for name in (
             'hits', 'Limit', 'Stationary', 'copies', 'tally'))
+        public.update('MathFoundations.Autogeny.ActionTransfer.' + name for name in (
+            'Realizes', 'capacity', 'Walk', 'Routes', 'Closed', 'Bounded', 'Potential',
+            'reserve', 'LocalTest', 'splitEdge'))
+        public.update('UHM.BornChannel.' + name for name in (
+            'Buffered', 'turn', 'unit', 'plus', 'minus', 'Sweep', 'Tests', 'diagonal', 'fourth'))
+        public.update('UHM.BornTransfer.' + name for name in (
+            'Recorder', 'bit', 'count', 'edge', 'Repeatable', 'Ports'))
+        public.update('UHM.BornReadout.' + name for name in ('amplitude', 'raw', 'Complete'))
+        public.update('UHM.BornSource.' + name for name in ('drum', 'fee', 'meter', 'pulse'))
+        public.update('UHM.BornLimit.' + name for name in ('Above', 'reports', 'norm'))
         if args.diakrisis:
+            public.update('UHM.FirstDistinction.' + name for name in ('gate', 'probe'))
+            public.update('Diakrisis.ActicaSymmetry.Genesis.' + name for name in (
+                'Term', 'height', 'eval', 'sensor', 'plug', 'Separates', 'Placement', 'Stage', 'gate', 'lamp'))
             public.update('UHM.BranchInterface.' + name for name in ('sense', 'query', 'signal'))
             public.update('Diakrisis.ActicaSymmetry.Branch.' + name for name in ('log', 'first', 'Selects'))
         public.update('UHM.GeometryFloor.' + name for name in ('energy',))

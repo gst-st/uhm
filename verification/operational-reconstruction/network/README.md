@@ -25,7 +25,7 @@ The kernel replay command below includes these modules. Add
 against independent signatures and rejected mutations. The count optimum
 and response construction are checked in Lean.
 
-Build `MathFoundations.Autogeny.ActionFrequency` in the supplied
+Build `MathFoundations.Autogeny.ActionTransfer` (including `ActionFrequency`) in the supplied
 `lean4-mf-kernel` first. [Signed words](../ActicaGeometryWords.lean)
 reduce every finite erasure program on one row to three integers.
 The [lattice bound](../ActicaGeometryFloor.lean) and [gap theorem](../ActicaGeometryGap.lean)
@@ -81,6 +81,58 @@ and includes both modules in the axiom audit and `--replay-kernels`.
 [Verum](ActionBranchLaw.vr) checks equivariant emission, the fixed
 phase obstruction, transport over multiple steps and count invariance
 on a common orbit. The numerical law and its hypotheses are checked in Lean.
+
+## Can the source determine a first difference and Born frequencies?
+
+The [Actica bridge](checks/BranchInterface.lean) uses the same realized
+source for a fixed and a moving seed. Both commands are active and move a
+common test object. The full-system probe only tests whether a command
+left its input unchanged. In `anchor` even the designated mathematical
+anchor stays fixed under every expression generated from itself, while
+one activation witnessing A-6, A-7 and A-8 changes that anchor up to
+inequivalence of realizations. Access to this activation cannot be
+deduced from the one-input closure. Use Diakrisis with the `Genesis` namespace.
+
+* [Calibration](../ActicaBornChannel.lean) characterizes the square on the
+  signed two-coordinate grid by a dark input, a positive reference,
+  quarter-turn symmetry and repeatable mixing against one fixed pulse.
+  The gain is unknown. Anisotropic and fourth-power controls separate the tests.
+* [Transfer](../ActicaBornTransfer.lean) uses the actual orbit and an
+  independently measured discrepancy at each port. Bounded discrepancies
+  on all returns imply the common debit and exact counts on every lap.
+  A window identity uses the potential constructed from return paths.
+  Reconstructing a reserve from counts alone has no predictive force.
+* [Readout](../ActicaBornReadout.lean) derives port ratios and the scaled
+  stationary identity. In the seven-level circuit the signed overlap is
+  built before detection. Separated mixtures and effects pool after it.
+  Comparing measured output sums with input sums discharges normalization
+  and yields the eight-label bound without a separate Born assumption.
+* [Realization](../ActicaBornSource.lean) implements a two-port recorder
+  in the thirteen-condition source. `aggregate` proves that the same
+  total permits every integer split if channel balances are ignored.
+  `prediction` takes two metered inputs and constructs the counts.
+  `errorBound` bounds the error strictly below one report in every
+  consecutive window, independently of the phase. Run
+  [BornDynamics](checks/BornDynamics.lean) with `--origins-sweep` to exercise
+  the realized action and refusal probe over every non-empty split up to
+  32 units per side and the calibration over a signed grid.
+* [Changing resolution](../ActicaBornLimit.lean) allows an arbitrary new
+  grid input, calibrated meter and starting phase for each window length
+  n. Write H for the second count, B for its squared amplitude, Q for the
+  sum of squares. The strict bound |HQ − nB| < Q preserves every eventual
+  strict rational lower bound with a positive margin in both directions.
+  The same comparison applied to the negatives gives the upper bounds.
+  Thus if B/Q converges, H/n has the same limit even when the period grows
+  faster than n. The Lean statement concerns the cuts. It does not posit
+  convergence or identify arbitrary real controls with grid limits.
+
+[Verum](ActionBornLaw.vr) checks the symmetry obstruction, path and potential
+implications, exact buffer return, gain, parallelogram, evenness and the
+second-order recurrence with its square solution on a natural ray. Lean
+also checks bounded buffers, the full integer grid, the measurement
+circuit and the executable source. Neither proof assumes a detector
+exponent. Neither establishes that every physical source admits these
+controls, returns, measurements or sampling protocol.
 
 ## Can a proposed memory and a reachability order coexist?
 

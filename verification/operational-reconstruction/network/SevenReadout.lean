@@ -13,19 +13,19 @@ deriving DecidableEq
 
 def total {X : Type} (xs : List X) (f : X → Int) := (xs.map f).sum
 
-private theorem sumAdd {X : Type} (xs : List X) (f g : X → Int) :
+theorem sumAdd {X : Type} (xs : List X) (f g : X → Int) :
     total xs (fun x => f x + g x) = total xs f + total xs g := by
   induction xs with
   | nil => rfl
   | cons x xs ih => simp only [total,List.map_cons,List.sum_cons] at *; omega
 
-private theorem sumScale {X : Type} (xs : List X) (k : Int) (f : X → Int) :
+theorem sumScale {X : Type} (xs : List X) (k : Int) (f : X → Int) :
     total xs (fun x => k*f x) = k*total xs f := by
   induction xs with
   | nil => simp [total]
   | cons x xs ih => simp only [total,List.map_cons,List.sum_cons,Int.mul_add] at *; omega
 
-private theorem sumScaleRight {X : Type} (xs : List X) (f : X → Int) (k : Int) :
+theorem sumScaleRight {X : Type} (xs : List X) (f : X → Int) (k : Int) :
     total xs (fun x => f x*k) = total xs f*k := by
   simpa only [Int.mul_comm k] using sumScale xs k f
 
@@ -40,7 +40,7 @@ private theorem sumZero {X : Type} (xs : List X) : total xs (fun _ => 0) = 0 := 
   | nil => rfl
   | cons x xs ih => simpa only [total,List.map_cons,List.sum_cons,Int.zero_add] using ih
 
-private theorem exchange {X Y : Type} (xs : List X) (ys : List Y) (f : X → Y → Int) :
+theorem exchange {X Y : Type} (xs : List X) (ys : List Y) (f : X → Y → Int) :
     total xs (fun x => total ys (f x)) = total ys (fun y => total xs (fun x => f x y)) := by
   induction xs with
   | nil => exact (sumZero ys).symm
