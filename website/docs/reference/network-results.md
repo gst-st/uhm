@@ -7,6 +7,8 @@ Each row states what is fixed before deriving its conclusion. Follow the experim
 
 | Result | Premises and witness | Checked conclusion |
 |---|---|---|
+| [New questions](../applied/coherence-cybernetics/sensorimotor#question-search) [T] | Involutive transport, a marked point, ordered writes, stored traces, return paths and spare capacity. | The controller preserves old reports and reaches the exact partition by actions on the accessible orbit when that orbit and the archive are finite. |
+| [Limit of discovery](../core/foundations/bond-genesis#image-obstruction) [T] | Every retained action sends the initial probe to the same state. | No nested contact can separate them through their actions on the generated orbit. [Three traces](./falsifiability#echo-trial) can suffice when one prepares a different point. |
 | [Memory cost](../core/foundations/bond-genesis#route-cost) [T] | Single sensitive point, reversible rows, spanning drive of period $n$, two involutive references. | Exactly $\lfloor n/2\rfloor$ retained routes for discrimination and $\lceil n/2\rceil$ for a positive response everywhere. A separate reader builds both without the period as input. |
 | [Reference placement](../physics/gravity/emergent-geometry#reference-orbit) [T] | Transport by bijections, both involutive references on one drive orbit. | For $n>1$ the index $i$ of the second satisfies $2i=n+1$. A spanning orbit gives an injective input probe. |
 | [Replacement](../applied/coherence-cybernetics/sensorimotor#reverse-witness) [T] | Bijective rows, involutive constituents on discarded routes and one marked point. | Two reverse probes per removed route suffice to preserve prior distinctions. The survey alone cannot exclude a [silent extension](./falsifiability#hidden-trial). |

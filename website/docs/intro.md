@@ -26,6 +26,8 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[When does forgetting cost nothing?](/docs/core/foundations/bond-genesis#route-cost)** Recognize six sounds and you can identify the seventh by elimination. What happens when an unfamiliar eighth sound arrives? An observer can [generate its own test before letting a memory go](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness).
 
+**[When two actions look identical](/docs/core/foundations/bond-genesis#prepared-question)** Two switches leave a resting instrument in exactly the same state. No magnification of the reading can separate them. What if an earlier contact can move the instrument first? The [four-state test](/docs/reference/falsifiability#echo-trial) shows how the source finds this experiment on its own.
+
 ## When a source changes its own goal {#choices}
 
 Two pairs of devices are equally ready to act. Each has enough resources to keep itself going or to start a different pair. One continues, the other hands over. **Exchange only their records of the conditions that brought them here and the decisions trade places.** Wait for recovery and check only whether a pair is running, and the difference disappears from view.

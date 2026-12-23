@@ -29,6 +29,35 @@ input pairs certify strict gains. [Verum](ReportDecoder.vr) checks the
 two-input truth table. The independent simulation compares the decoder
 with pairwise separation on every detector mask on the tested rings.
 
+## Constructing questions from recorded events
+
+The [echo](../ActicaContactEcho.lean) compares preparations by a return
+to a single marker. [Expansion](../ActicaContactFrontier.lean) keeps a
+representative path per reached point and [saturation](../ActicaContactExhaustion.lean)
+tests closure. [Question selection](../ActicaContactDiscovery.lean)
+and the [learner](../ActicaContactApprentice.lean) operate on actual
+imprints. [Classification](../ActicaContactRepertoire.lean) and
+[substitution](../ActicaContactSubstitution.lean) identify the limit
+of observation through these actions, including nested compounds.
+See the [paired experiment](../ActicaContactContrast.lean), the
+[one-image obstruction](../ActicaContactDiversity.lean) and the
+[test for an enlarged orbit](../ActicaContactAperture.lean).
+
+Run `python3 -B check_contact_echo.py` here. The independent examiner uses
+the transition table only after the controller has received the contacts.
+It checks the learned partition, held-out actions and a family requiring
+increasing preparation depth. Add `--check-lean` with the compiled bridge
+on `LEAN_PATH` to compare the [executable controller](checks/ContactEcho.lean)
+on each round, including readings on the unseen inputs. This is part
+of `check_action_access.py --origins-sweep`. [Verum](ContactEcho.vr) checks five
+parametric contact identities. The recursive controller proofs are in Lean.
+
+For the separate transfer test run `python3 -B check_contact_echo.py --size 5`.
+The 962 labelled laws give 149,110 archives. Of these, 2,340 acquire
+questions and 1,080 separate an initially identical probe pair. Of 360,750
+held-out event additions, 39,720 expand the orbit. These are counts of
+finite configurations under this enumeration, with no physical prior.
+
 ## From contact to a reusable way of observing
 
 Start with the [paid two-contact write](../ActicaContactTrace.lean). The

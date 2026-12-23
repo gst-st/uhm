@@ -653,6 +653,46 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
         raise ValueError(name)
 
+    def echo(name):
+        def eq(u, v):
+            return 'id', 'X', u, v
+
+        a, x, y, z = 'axyz'
+        if name in ('compound', 'span', 'unmask'):
+            row = op('L')
+            transport = quantify(xs('ijk'), eq(row(row(i, j), row(i, k)), row(i, row(j, k))))
+            flip = quantify(xs('ij'), eq(row(i, row(i, j)), j))
+            stem = [('X', universe), ('L', arity('X', 'X', 'X')), ('transport', transport)]
+
+            def forward(r, t):
+                return row(r, row(a, t))
+
+            def back(r, t):
+                return row(a, row(r, t))
+
+            def agree(t):
+                return eq(row(x, t), row(y, t))
+
+            if name == 'span':
+                return telescope([*stem, *xs('xyuv'), ('left', agree('u')), ('right', agree('v'))],
+                                 agree(row('u', 'v')))
+            if name == 'unmask':
+                return telescope([*stem, ('flip', flip), *xs('axy'), ('same', agree(row(a, a)))],
+                                 agree(a))
+            return telescope([*stem, ('flip', flip), *xs('axyz')],
+                             eq(forward(row(x, y), z), forward(x, back(y, forward(x, z)))))
+        p, b, u, v = map(op, 'PBUV')
+        args = [('X', universe), ('P', arity('X', 'X')), ('B', arity('X', 'X'))]
+        undo = ('undo', quantify(xs(i), eq(p(b(i)), i)))
+        if name == 'hit':
+            return telescope([*args, undo, *xs('az'), ('hit', eq(b(z), a))], eq(p(a), z))
+        if name == 'extend':
+            return telescope([*args, ('U', arity('X', 'X')), ('V', arity('X', 'X')), undo,
+                              ('first', quantify(xs(i), eq(u(u(i)), i))),
+                              ('second', quantify(xs(i), eq(v(v(i)), i))), (z, 'X')],
+                             eq(v(u(p(b(u(v(z)))))), z))
+        raise ValueError(name)
+
     def retained(name):
         def eq(u, v):
             return 'id', 'X', u, v
@@ -1633,6 +1673,7 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'echo_' + name: (lambda key=name: echo(key)) for name in ('hit', 'extend', 'compound', 'unmask', 'span')},
             **{'retained_' + name: (lambda key=name: retained(key)) for name in ('relay', 'orbit', 'inverse', 'unique')},
             **{'moving_' + name: (lambda key=name: moving(key))
                for name in ('step', 'force', 'keep', 'fresh')},
@@ -1783,6 +1824,16 @@ def install(app, arity, quantify, telescope, universe):
          '!(many&&loss)', '!loss'),
         ('RetainedControls.vr', 'finite', 'retained_stop', 8,
          '!first||demand', '!second||demand'),
+        ('ContactEcho.vr', 'pi-id', 'echo_hit', None,
+         'hit:Path<X>(B(z),a)', 'hit:Path<X>(P(z),a)'),
+        ('ContactEcho.vr', 'pi-id', 'echo_extend', None,
+         'z:X):V(U(P(B(U(V(z))))))', 'z:X):V(U(P(B(V(U(z))))))'),
+        ('ContactEcho.vr', 'pi-id', 'echo_compound', None,
+         'a:X,x:X,y:X,z:X):\n    L(L(x,y)', 'a:X,x:X,y:X,z:X):\n    L(L(y,x)'),
+        ('ContactEcho.vr', 'pi-id', 'echo_unmask', None,
+         'same:Path<X>(L(x,L(a,a)),L(y,L(a,a)))', 'same:Path<X>(L(x,L(a,a)),L(y,a))'),
+        ('ContactEcho.vr', 'pi-id', 'echo_span', None,
+         'right:Path<X>(L(x,v),L(y,v))', 'right:Path<X>(L(x,u),L(y,u))'),
         ('ReportDecoder.vr', 'finite', 'report_decoder', 64,
          'if (a==c)&&(b==d)', 'if (a==c)||(b==d)'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,

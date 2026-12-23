@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "0199bc9a61e861ca089661d5c1e6ae6476a575aa59e329448d1a753348893f50",
+  "work_contracts_sha256": "1d40d613a844cb6cef6a99a8adf3dd4bc479d9389ae184958ac02d7b5d95c302",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4925,6 +4925,51 @@
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "44e10bac2a2edfa48a576c9293e95bf471e8525f554d27e73e08a6788d0e7eb5",
       "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "echo_hit",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "5ee42c3fa535f8342c5f653d1f8550d81ae1d62aa08d09d78a57119e496f81e5",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "8101e885e2f6f875b04946eed129e217c4a2c8a7e4061604a5ffe4b74c61f1e3",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "echo_extend",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "5ee42c3fa535f8342c5f653d1f8550d81ae1d62aa08d09d78a57119e496f81e5",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "546865e70553ef247ddc914871ce4edad08925b94b8723e630e8fc1c4e915688",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "echo_compound",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "5ee42c3fa535f8342c5f653d1f8550d81ae1d62aa08d09d78a57119e496f81e5",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "229890a75fe09e0878aab494d0e9a4e1942d798e2ea0e76a62da1ab3c2aefb8b",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "echo_unmask",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "5ee42c3fa535f8342c5f653d1f8550d81ae1d62aa08d09d78a57119e496f81e5",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "d48778d22902dc7852820c2a24796d1bc1048efdc79fc726883c5fd4fec8f8ab",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "echo_span",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "5ee42c3fa535f8342c5f653d1f8550d81ae1d62aa08d09d78a57119e496f81e5",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "41e7418ae4f755f9bac7ef9a0aeee2fff1c8286f1c40c430ff8cc3679849df9d",
+      "mutation_rejected": "ill_typed_source"
     },
     {
       "name": "report_decoder",

@@ -226,6 +226,34 @@ A sound may activate several receptors. A device that still responds to every so
 
 [General proof and executable decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactDecoder.lean) · [Five positions](/docs/reference/falsifiability#overlap-trial)
 
+## Finding a question that changes what the source can see {#question-search}
+
+A useful memory can be a way to prepare the next observation. Imagine pressing two keys on an instrument at rest. Both leave it entirely unchanged. Now let a third key set it vibrating. If one of the first two keys reverses the motion and the other lets it continue, the previous silence hid a difference in what they do.
+
+[P] Use the [reversible contact experiment](/docs/core/foundations/bond-genesis#prepared-question). Retain the actions of a finite sequence of events, including those whose readings coincided. A path is an ordered use of these traces in either direction. Begin with the empty path and the old panel. No list of state names, target pairs or winning paths is supplied.
+
+1. For each stored preparation and each recorded event, use the event as a reference for a return test. If two recorded events still have equal full reports but the test separates them, store this question. Keep the old answers. Run the comparison again with the finer reports.
+2. If there is no split, try every one-step continuation of every retained preparation. The same return test recognizes duplicates. Keep one path to each new point even when the path has no immediate benefit.
+3. Stop only if both checks fail to add anything. Running out of time, copies or carriers gives an unfinished search.
+
+[T] A question is executable on a fresh trace. Its stored path and reference determine the response. The old report is a projection of the enlarged report for **every** future input. With a fixed archive the search through depth $k$ finds a split exactly when some allowed path of length at most $k$ splits two currently tied events. Two paths ending at the same point have identical continuations. Equality of their current lamp readings alone would be unsafe for pruning.
+
+Let $M$ bound the number of reachable preparations and let $C$ count ordered pairs of recorded occurrences with equal initial reports, including self-pairs. Starting from the empty path the controller reaches rest within $M-1+C$ rounds. Each expansion adds a point and each accepted question removes at least one collision. These numbers occur only in the proof. A round may need many comparisons and temporary copies. The bound is on rounds, with perfect contacts and sufficient resources.
+
+### What exhaustion means {#question-limit}
+
+[T] At rest, two archived traces have identical reports exactly when their actions agree on every reachable preparation. For any newly formed contact, transport and reversal imply
+
+$$
+E_{L_x y}=E_x E_y^{-1} E_x.
+$$
+
+Thus substituting either of two such events into any nested contact expression built from the archive and the reference gives the same action on this orbit. This limits observation through the specified interface. It does not identify the actors outside the orbit.
+
+[T] When a fresh trace arrives, apply it and its reverse to every representative path. The old orbit stays exactly the same if and only if all results are recognized. A new point reopens the search. An unchanged orbit can still receive a new action on its existing points. When restarting, retain the questions and compare the enlarged set of events. Discarding an old trace just because its report matched another can destroy a future discovery.
+
+[Path generation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactFrontier.lean) · [Closure](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactExhaustion.lean) · [Selection](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactDiscovery.lean) · [Learning cycle](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactApprentice.lean) · [Classification](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRepertoire.lean) · [Substitution](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSubstitution.lean) · [New contacts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactAperture.lean)
+
 ## What is a phase signal worth? {#phase-information}
 
 Two controllers each receive one bit. Both see as many zeros as ones. Both restore the original response on half the trials. Would a second check help them equally?

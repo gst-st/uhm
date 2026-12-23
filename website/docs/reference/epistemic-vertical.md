@@ -38,6 +38,12 @@ The [record](/docs/core/foundations/bond-genesis#moving-record) holds an action 
 
 A return to the marker establishes a period. It leaves the size of the unvisited domain open. The [storage theorem](/docs/core/foundations/bond-genesis#route-cost) gives the exact cost of separating a complete orbit. The [reverse probes](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness) certify a stricter edit without requiring a map of the world. The [hidden sector](/docs/reference/falsifiability#hidden-trial) distinguishes these guarantees. An independent source of new inputs is needed to test an observer's claim to completeness.
 
+### A boundary the observer can test {#observer-boundary}
+
+Keep separate the events retained as actions, the preparations they can generate, and the reports that are actually read. A [complete search](/docs/applied/coherence-cybernetics/sensorimotor#question-limit) can establish agreement on every accessible preparation while leaving different responses elsewhere. A new trace may change the boundary. [The paired experiment](./falsifiability#echo-trial) asks whether the source retained enough of its history to take advantage of the change.
+
+[Pr] Test the cost of preserving a trace against the future loss from merging it. In a physical device, measure false returns, carrier consumption and the cost of reversing a path before comparing discovery rates. The exact comparator leaves these quantities open.
+
 ### Which theories must follow? {#programme-dependencies}
 
 * **Actions, networks and time.** Derive which controls one source can build out of its own contacts. Start from [feedback](../core/foundations/feedback-and-identification), [records](../core/foundations/origins-of-records) and [local order](../core/foundations/local-arrows). Track preparation, entropy exported by erasure and access to fresh inputs in the same experiment. The count of records alone supplies no energy scale.

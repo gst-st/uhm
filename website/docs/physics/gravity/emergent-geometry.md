@@ -130,6 +130,12 @@ Thus the position of the second reference is forced and the period is odd. Doubl
 
 [Placement and raw signals in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactParity.lean) · [Realizations and failure case](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactBench.lean)
 
+### Which distances can the source measure for itself? {#probe-ball}
+
+[T] In the [contact experiment](/docs/applied/coherence-cybernetics/sensorimotor#question-search), keep the anchor and the recorded events fixed. Count one use of a trace or its inverse as one step. The list after $k$ expansions contains exactly one path to each point reachable in at most $k$ steps. Its length is the size of the ball about the anchor in the graph of preparations. The first layer containing a point gives its shortest distance from that anchor. The source measures coincidence by return. It needs no coordinates.
+
+[P] This distance counts operations in the specified alphabet. Retaining a composite as a new unit can shorten distances without adding points. A larger set of reachable preparations and a faster traversal of the same set are experimentally different claims. Agreement on this count alone cannot establish a common physical metric or spatial dimension.
+
 ## When do two instruments agree on three directions? {#directions}
 
 Count distinguishable preparations reached by programs of increasing length. Give both instruments the same complete finite command alphabet and fix the units before adding their readings. Each integer channel must satisfy [exchange and restoration](../../core/foundations/selection-and-observers#exchange), admit a reachable minimum and see a nonzero direction. For each command one program must restore both instruments at their respective starts. If the sum obeys the [deflection laws](../../core/foundations/selection-and-observers#turn) with a live perpendicular pair, [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and both counts grow cubically.

@@ -185,6 +185,33 @@ The retained routes test consecutive positions starting at zero. A full orbit th
 
 [Lower bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactCapacity.lean) · [Orbit](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTour.lean) · [Physical transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRelay.lean) · [Attainment](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRack.lean) · [When does the orbit cover the source?](/docs/physics/gravity/emergent-geometry#reference-orbit)
 
+## How a memory becomes a question {#prepared-question}
+
+A trace can preserve how an event **would act on a different preparation**. A list of past readings can lose this information before learning begins.
+
+[P] Use the contact realization above. Each row $L_x$ is an involution and the transport law $L_{L_x y}L_x=L_xL_y$ holds. A single detector recognizes the reference $a$ exactly. The source has ordered writes, reusable traces and carriers for temporary copies. It can route a probe through a sequence of pairs and compare the resulting bits. These are conditions on the organization of this source. Actica alone does not impose this organization.
+
+[T] Two contacts with $a,x$ retain $E_x=L_x L_a$ through any number of subsequent renewals. If $E_x a=E_y a$, **every** fixed panel receiving just that probe produces the same report. Repeating that reading gives no advantage. A retained trace $u$ changes the experiment. First prepare $z=E_u a$, then let the next event act on $z$. The difference can now be real even when the original probes coincided.
+
+How can the source detect a difference without inspecting $z$? Prepare by a path $W$ of stored actions or their inverses. Compare the incoming trace $y$ with a retained $x$ by testing
+
+$$
+D\big(W^{-1} E_x^{-1} E_y W a\big)=1
+\quad\Longleftrightarrow\quad E_x(Wa)=E_y(Wa).
+$$
+
+Here $D$ fires only at $a$. The return path is built by reversing the order of the pairs and the two actions in each pair. Two successive emissions written in reverse order on a spare realize the reversed pair. No reversal of the source's history is required. Forward and return paths can have different renewal counts between completed writes.
+
+### Why another kind of trace is sometimes necessary {#image-obstruction}
+
+[T] Suppose **all** retained traces give the same state on the initial probe. Then even contacts nested to arbitrary depth cannot separate those actions on any preparation generated from that stock.
+
+To see why, write $d(z)=L_z z$. Transport gives $d(L_x z)=L_x d(z)$ and $d(d(z))=z$ using the involutions. Hence $E_x a=d(L_x a)$ and all $L_x a$ equal one value $b$. Every retained row sends $a$ to $b$ and $b$ to $a$. Transport propagates agreement to every expression formed by contacting these two values. Every forward or reverse preparation stays inside this closure, which may contain more than the two starting points. This argument also covers $b=a$ and requires no identity $L_x x=x$.
+
+For two events with the same initial probe a third trace with a different initial probe is therefore necessary in this interface. It suffices if its preparation exposes a difference. [Three traces can attain the bound](/docs/reference/falsifiability#echo-trial). Equal detector bits alone do not imply equal probe states.
+
+[Echo proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactEcho.lean) · [One-image obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactDiversity.lean) · [How the experiment is found](/docs/applied/coherence-cybernetics/sensorimotor#question-search)
+
 ## Who decides when to stop? {#control-cut}
 
 A lamp lights when a receiver is ready. An engineer disconnects the wire that chooses the next command. The machine still recovers from every interruption. There may be a second wire from the lamp to the switch that **stops** the machine. The same command repeated a different number of times gives a different physical action.

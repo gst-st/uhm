@@ -204,7 +204,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaContactCapacity', 'ActicaContactTour', 'ActicaContactRelay',
            'ActicaContactRack', 'ActicaContactMonitor', 'ActicaContactExchange',
            'ActicaContactParity', 'ActicaContactBench', 'ActicaContactHidden',
-           'ActicaContactReverse', 'ActicaContactWitness', 'ActicaContactDecoder')
+           'ActicaContactReverse', 'ActicaContactWitness', 'ActicaContactDecoder',
+           'ActicaContactEcho', 'ActicaContactFrontier', 'ActicaContactExhaustion',
+           'ActicaContactDiscovery', 'ActicaContactApprentice', 'ActicaContactRepertoire',
+           'ActicaContactSubstitution', 'ActicaContactContrast', 'ActicaContactDiversity',
+           'ActicaContactAperture')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -234,6 +238,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run(['python3', '-B', str(network / 'check_arrival.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_moving_record.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_retention_limit.py')], check=True)
+        subprocess.run([*launch, 'python3', '-B', str(network / 'check_contact_echo.py'), '--check-lean'],
+                       cwd=args.kernel.resolve(), check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / 'checks/OrbitCensus.lean'), *flags],
@@ -371,6 +377,15 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.ContactTrace.Panel.Echo.' + name for name in (
+            'Path', 'Bench', 'capture', 'bank', 'play', 'undo',
+            'back', 'point', 'echo', 'knows', 'insert', 'extend',
+            'expand', 'layer', 'closed', 'Legal', 'Has', 'Accessible',
+            'Limit', 'Question', 'answer', 'read', 'ask', 'discover',
+            'Split', 'Memory', 'initial', 'propose', 'step', 'tick', 'Rest',
+            'learner', 'collisions', 'forward', 'backward', 'Together', 'Related',
+            'Term', 'eval', 'Contrast.Site', 'Contrast.act', 'Contrast.lampAt', 'Contrast.fixture',
+            'Contrast.stream', 'Span', 'contained', 'reopen'))
         public.update(('UHM.Arrival.Fits', 'UHM.Arrival.detour', 'UHM.Arrival.contrast', 'UHM.Arrival.loop',
                        'UHM.Arrival.circuit', 'UHM.Arrival.complete', 'UHM.Arrival.Band', 'UHM.Arrival.accepts',
                        'UHM.Arrival.sample', 'UHM.Arrival.Confusable', 'UHM.Arrival.estimate',

@@ -473,6 +473,24 @@ The [decoder](/docs/applied/coherence-cybernetics/sensorimotor#report-decoder) r
 
 [Verum check for two inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReportDecoder.vr) · [Independent comparison](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_retention_limit.py)
 
+### Three events and a fixed detector {#echo-trial}
+
+[T] Use four sites. The three numbered sites act on one another by $L_i j=2i-j\bmod 3$ and fix the fourth site $\ast$. The action of $\ast$ leaves every site unchanged. At anchor zero the detector recognizes zero alone. Write the archive once, then disconnect the input. The controller receives no information about which events should separate.
+
+| Archive | Anchor | Reachable preparations | New questions |
+|---|---|---|---|
+| $0,\ast$ | $0$ | 1 | 0 |
+| $0,\ast,1$ | $0$ | 3 | 1 |
+| $0,\ast,1$ | $\ast$ | 1 | 0 |
+
+The first two traces both leave zero at zero. The third can prepare two. On that preparation the first trace leaves two fixed, while the second sends it to one. The controller also tries the inverse path. In the order shown it selects the inverse first, which prepares one and interchanges the two outcomes. In the last control every path fixes the anchor. Each run uses the same detector rule, firing at its own anchor.
+
+[Pr] Randomize the event order and the delays between completed writes. Test fresh recordings after learning. Compare the intact archive against a control that merges the first two traces before the third arrives. Use independent instruments to check the write order, return test and absence of input during search. A split in the fixed-anchor control or a persistent failure to split in the middle run, once the stated conditions and adequate supply are confirmed, contradicts the model.
+
+**Independent finite check.** We enumerated all labelled involutive transport laws on one through four sites, each anchor and each nonempty subset of events in canonical order. The examiner directly computed the reachable orbit and compared action tables on it. Of 4,684 archives, 78 gained questions over the original marker reading. In 36 a pair had even produced identical initial probe states. Of 8,593 withheld event additions, 1,026 enlarged the orbit. Every decision agreed with the examiner. In one separate control a single question split two classes at once, taking the total from three to five. In a separate family of adjacent swaps the terminal pair first separated at depths one through ten. These are simulations, with no estimate of frequencies in nature.
+
+[Formal example and obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactContrast.lean) · [Independent simulation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_contact_echo.py) · [Parametric identities in Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactEcho.vr)
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.

@@ -1,0 +1,64 @@
+// Forward and return paths consist of independently retained pairs.
+// A reversal followed by the same preparation identifies a probe.
+public theorem echo_hit(X:Type,P:fn(X)->X,B:fn(X)->X,
+    undo:fn<i:meta X>()->Path<X>(P(B(i)),i),
+    a:X,z:X,hit:Path<X>(B(z),a)):P(a)==z
+proof {
+    have conclusion: P(a)==z by rewrite < hit, exact(undo(z));
+    exact(conclusion);
+}
+
+// Equal probes at the anchor imply equal first images even for
+// non-idempotent rows. Transfer the equality back by D(z)=L(z,z).
+public theorem echo_unmask(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(L(i,L(i,j)),j),
+    a:X,x:X,y:X,same:Path<X>(L(x,L(a,a)),L(y,L(a,a)))):L(x,a)==L(y,a)
+proof {
+    have back: forall t:X. L(L(t,t),L(t,t))==t
+        by intro(t), rewrite(transport(t,t,t)), exact(flip(t,t));
+    have common: L(L(x,a),L(x,a))==L(L(y,a),L(y,a))
+        by rewrite(transport(x,a,a)), rewrite(transport(y,a,a)), exact(same);
+    have descend: forall u:X. forall v:X. forall eq:Path<X>(L(u,u),L(v,v)). u==v
+        by intro(u), intro(v), intro(eq), rewrite < back(u), rewrite(eq), exact(back(v));
+    exact(descend(L(x,a),L(y,a),common));
+}
+
+// Propagation of agreement to a generated preparation.
+public theorem echo_span(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    x:X,y:X,u:X,v:X,left:Path<X>(L(x,u),L(y,u)),right:Path<X>(L(x,v),L(y,v))):
+    L(x,L(u,v))==L(y,L(u,v))
+proof {
+    have fused: L(x,L(u,v))==L(y,L(u,v))
+        by rewrite < transport(x,u,v), rewrite(left), rewrite(right), exact(transport(y,u,v));
+    exact(fused);
+}
+
+// Extend a prepared path by the pair of involutions (U,V).
+// Backward order is forced by the physical contacts.
+public theorem echo_extend(X:Type,P:fn(X)->X,B:fn(X)->X,U:fn(X)->X,V:fn(X)->X,
+    undo:fn<i:meta X>()->Path<X>(P(B(i)),i),
+    first:fn<i:meta X>()->Path<X>(U(U(i)),i),
+    second:fn<i:meta X>()->Path<X>(V(V(i)),i),
+    z:X):V(U(P(B(U(V(z))))))==z
+proof {
+    have conclusion: V(U(P(B(U(V(z))))))==z
+        by rewrite(undo(U(V(z)))), rewrite(first(V(z))), exact(second(z));
+    exact(conclusion);
+}
+
+// At the reference a, a contact-generated actor has the same effect
+// as playing the first trace, reversing the second, then playing the first.
+public theorem echo_compound(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(L(i,L(i,j)),j),
+    a:X,x:X,y:X,z:X):
+    L(L(x,y),L(a,z))==L(x,L(a,L(a,L(y,L(x,L(a,z))))))
+proof {
+    have carry: L(L(x,y),L(a,z))==L(x,L(y,L(x,L(a,z))))
+        by rewrite < transport(x,y,L(x,L(a,z))), rewrite(flip(x,L(a,z))), reflexivity;
+    have conclusion: L(L(x,y),L(a,z))==L(x,L(a,L(a,L(y,L(x,L(a,z))))))
+        by rewrite(flip(a,L(y,L(x,L(a,z))))), exact(carry);
+    exact(conclusion);
+}

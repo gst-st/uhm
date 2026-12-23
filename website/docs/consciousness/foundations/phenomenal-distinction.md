@@ -94,6 +94,12 @@ A listener can learn to name seven sounds by recognizing six and giving the rema
 
 [Pr] Reserve novel sounds and a response for an unfamiliar item from the start. Match duration, intensity and recording conditions. Test the original examples and new renditions after a delay, with confidence and a separate account of what the listener noticed. Check whether false recognition of new items concentrates on one learned answer. Compare against response bias and independently estimated sensory confusion. This protocol tests reliance on elimination. A particular error pattern alone cannot establish the quality of an experience.
 
+### Learning how to listen {#listening-probe}
+
+A musician may learn to play a short phrase before listening for a difference in resonance. The [contact model](/docs/core/foundations/bond-genesis#prepared-question) suggests separating three contributions. The instrument may respond differently after the phrase. The listener may remember the earlier sound. The listener may also have learned when to choose that phrase.
+
+[Pr] Compare a listener choosing a preparation with another hearing the same sequence in the same order. Record the physical output. Include trials with the instrument reset between preparation and test, fresh instruments and tests of the old distinctions. Make the first test on a new instrument count before giving feedback. Score the choice of preparation, discrimination and the account of what was heard separately. A gain that survives a physical reset calls for an explanation beyond a changed state of the instrument. None of these scores alone identifies a subjective quality.
+
 ## What survives a change of vocabulary {#translation}
 
 Take two catalogues describing the **same episodes**. Each name has a recorded example. Suppose two episodes receive the same name in the first catalogue exactly when they receive the same name in the second. Then there is one and only one translation compatible with all the paired examples; its inverse exists. To translate a name, take its example and read the other catalogue. The agreement condition makes the result independent of which example was selected (`sameDistinctions`). A single pair grouped together on one side and distinguished on the other refutes exact translation.
