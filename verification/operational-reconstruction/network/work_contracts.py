@@ -653,6 +653,47 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*iteration, ('odd', quantify(xs(i), odd(i))), (x, 'X')], same(x))
         raise ValueError(name)
 
+    def retained(name):
+        def eq(u, v):
+            return 'id', 'X', u, v
+
+        if name == 'relay':
+            row = op('L')
+            u, v, x = 'uvx'
+            transport = quantify(xs('ijk'), eq(row(row(i, j), row(i, k)), row(i, row(j, k))))
+            return telescope([('X', universe), ('L', arity('X', 'X', 'X')), ('law', transport),
+                              *xs('uvx')], eq(row(row(row(v, u), v), row(row(v, u), x)), row(v, row(u, x))))
+        if name in ('inverse', 'unique'):
+            first, second = map(op, 'AB')
+            a, x = 'ax'
+            endo = arity('X', 'X')
+            args = [('X', universe), ('A', endo), ('B', endo),
+                    ('aa', quantify(xs(i), eq(first(first(i)), i))),
+                    ('bb', quantify(xs(i), eq(second(second(i)), i))), (a, 'X')]
+            if name == 'inverse':
+                return telescope(args, eq(second(first(first(second(a)))), a))
+            return telescope([*args, (x, 'X'), ('hit', eq(second(first(x)), a))], eq(x, first(second(a))))
+        if name != 'orbit':
+            raise ValueError(name)
+        a, p, successor, f, r, motive = map(op, 'APsFRH')
+        t, o, n, x = 'tonx'
+        endo = arity('X', 'X')
+        onto = quantify([(i, 'X'), ('V', universe)],
+                        arity(quantify(xs(j), arity(eq(p(j), i), 'V')), 'V'))
+        power = arity('N', 'X', 'X')
+        ti = [(t, 'N'), (i, 'X')]
+        every = quantify([(t, 'N')], motive(t))
+        step = quantify([(t, 'N')], arity(motive(t), motive(successor(t))))
+        induction = quantify([('H', arity('N', universe))], arity(motive(o), step, every))
+        return telescope([('X', universe), ('A', endo), ('P', endo),
+                          ('reverse', quantify(xs(i), eq(p(a(p(i))), a(i)))), ('onto', onto),
+                          ('N', universe), (o, 'N'), ('s', arity('N', 'N')), ('F', power), ('R', power),
+                          ('first', quantify(xs(i), eq(f(o, i), i))),
+                          ('advance', quantify(ti, eq(f(successor(t), i), p(p(f(t, i)))))),
+                          ('start', quantify(xs(i), eq(r(o, i), a(i)))),
+                          ('carry', quantify(ti, eq(r(successor(t), p(i)), p(r(t, i))))),
+                          ('steps', induction), (n, 'N'), (x, 'X')], eq(r(n, x), f(n, a(x))))
+
     def moving(name):
         def eq(l, r):
             return 'id', 'X', l, r
@@ -1592,6 +1633,7 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('commute', 'row', 'rigid', 'twice', 'undo', 'redo', 'unique')},
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
+            **{'retained_' + name: (lambda key=name: retained(key)) for name in ('relay', 'orbit', 'inverse', 'unique')},
             **{'moving_' + name: (lambda key=name: moving(key))
                for name in ('step', 'force', 'keep', 'fresh')},
             **{'arrival_' + name: (lambda key=name: arrival(key))
@@ -1729,6 +1771,18 @@ def install(app, arity, quantify, telescope, universe):
          'common||single||pair||separate', 'common||single||separate'),
         ('ContactTransportControls.vr', 'finite', 'contact_transport_counter', 9,
          'Point.A=>Row.Id,Point.B=>Row.FlipB', 'Point.A=>Row.FlipA,Point.B=>Row.FlipB'),
+        ('RetainedRoute.vr', 'pi-id', 'retained_relay', None,
+         'L(i,L(j,k))', 'L(i,L(k,j))'),
+        ('RetainedRoute.vr', 'pi-id', 'retained_orbit', None,
+         'R(s(t),P(i)),P(R(t,i))', 'R(s(t),P(i)),R(t,P(i))'),
+        ('RetainedRoute.vr', 'pi-id', 'retained_inverse', None,
+         'a:X):B(A(A(B(a))))', 'a:X):B(A(B(A(a))))'),
+        ('RetainedRoute.vr', 'pi-id', 'retained_unique', None,
+         'hit:Path<X>(B(A(x)),a)', 'hit:Path<X>(A(B(x)),a)'),
+        ('RetainedControls.vr', 'finite', 'retained_gate', 64,
+         '!(many&&loss)', '!loss'),
+        ('RetainedControls.vr', 'finite', 'retained_stop', 8,
+         '!first||demand', '!second||demand'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,
          'x:X):h(x)==p(p(b(x)))', 'x:X):h(x)==p(b(x))'),
         ('MovingRecord.vr', 'pi-id', 'moving_force', None,

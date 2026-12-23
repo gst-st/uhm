@@ -7,6 +7,9 @@ Each row states what is fixed before deriving its conclusion. Follow the experim
 
 | Result | Premises and witness | Checked conclusion |
 |---|---|---|
+| [Memory cost](../core/foundations/bond-genesis#route-cost) [T] | Single sensitive point, reversible rows, spanning drive of period $n$, two involutive references. | Exactly $\lfloor n/2\rfloor$ retained routes for discrimination and $\lceil n/2\rceil$ for a positive response everywhere. A separate reader builds both without the period as input. |
+| [Reference placement](../physics/gravity/emergent-geometry#reference-orbit) [T] | Transport by bijections, both involutive references on one drive orbit. | For $n>1$ the index $i$ of the second satisfies $2i=n+1$. A spanning orbit gives an injective input probe. |
+| [Replacement](../applied/coherence-cybernetics/sensorimotor#reverse-witness) [T] | Bijective rows, involutive constituents on discarded routes and one marked point. | Two reverse probes per removed route suffice to preserve prior distinctions. The survey alone cannot exclude a [silent extension](./falsifiability#hidden-trial). |
 | [Moving record](../core/foundations/bond-genesis#moving-record) [T] | Consecutive writes under transport. | Two contacts prepare the same response for every prior state. Its action survives all ordinary renewals. |
 | [Acquired observation](../applied/coherence-cybernetics/sensorimotor#retained-views) [T] | Bijective rows, two involutive references, a single sensitive point, spare routes. | Fresh probes give the same report exactly for equal probe values or two wholly dark readings. Appending a route preserves prior distinctions. |
 | [Circuit and observer](../physics/gravity/emergent-geometry#moving-geometry) [T] | Stable offset, exact residue on an odd ring, sufficient rounds. | The trained path merges the two launches exactly when $n$ divides $L-G$. |

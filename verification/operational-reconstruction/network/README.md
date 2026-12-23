@@ -2,6 +2,26 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Retention with limited storage
+
+Run `python3 -B check_retention_limit.py` to compare the physical relay,
+pilot stopping, online comparison and reverse probes with independent
+pairwise tests. [Capacity](../ActicaContactCapacity.lean) and
+[first return](../ActicaContactTour.lean) give two sharp resource bounds.
+[Emission](../ActicaContactRelay.lean) and [construction](../ActicaContactRack.lean)
+attain them. [Reference placement](../ActicaContactParity.lean) explains
+why a spanning orbit must be odd. The [examples](../ActicaContactBench.lean)
+include an incomplete survey.
+
+The [monitor](../ActicaContactMonitor.lean) and [exchange theorem](../ActicaContactExchange.lean)
+use the actual drive to compare reports. Compare their coverage assumption
+with the [undetected extension](../ActicaContactHidden.lean).
+[Inherited involutions](../ActicaContactReverse.lean) supply [reverse
+witnesses](../ActicaContactWitness.lean) for the stronger requirement of
+retaining positive responses. [Verum](RetainedRoute.vr) checks relay,
+iteration and inversion, with [finite tests](RetainedControls.vr) for the
+stop decision and three-probe comparison.
+
 ## From contact to a reusable way of observing
 
 Start with the [paid two-contact write](../ActicaContactTrace.lean). The

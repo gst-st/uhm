@@ -34,6 +34,10 @@ The [closed circuit](/docs/physics/gravity/emergent-geometry#triangle-forecast) 
 
 The [record](/docs/core/foundations/bond-genesis#moving-record) holds an action through renewal. A failed probe changes the path of the next one. The [circuit prediction](/docs/physics/gravity/emergent-geometry#moving-geometry) identifies distinctions lost even to this controller. [Keeping earlier routes](/docs/applied/coherence-cybernetics/sensorimotor#retained-views) yields a finer or equal partition at a material cost. Test [transfer](/docs/consciousness/foundations/phenomenal-distinction#view-transfer) separately from recall. The open physical question is which contacts supply the reference, spare carriers and selective connection in an unprepared source.
 
+### How can a source check its own limits? {#retention-limit}
+
+A return to the marker establishes a period. It leaves the size of the unvisited domain open. The [storage theorem](/docs/core/foundations/bond-genesis#route-cost) gives the exact cost of separating a complete orbit. The [reverse probes](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness) certify a stricter edit without requiring a map of the world. The [hidden sector](/docs/reference/falsifiability#hidden-trial) distinguishes these guarantees. An independent source of new inputs is needed to test an observer's claim to completeness.
+
 ### Which theories must follow? {#programme-dependencies}
 
 * **Actions, networks and time.** Derive which controls one source can build out of its own contacts. Start from [feedback](../core/foundations/feedback-and-identification), [records](../core/foundations/origins-of-records) and [local order](../core/foundations/local-arrows). Track preparation, entropy exported by erasure and access to fresh inputs in the same experiment. The count of records alone supplies no energy scale.

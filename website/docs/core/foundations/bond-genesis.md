@@ -159,6 +159,32 @@ The identity table $L_v u=u$ admits transport and renewal but records no input i
 
 [Writing, retention and interrupted writes in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTrace.lean)
 
+## How many routes must the source keep? {#route-cost}
+
+Imagine seven sounds. Each lamp can single out one sound. With three pairs of lamps, six sounds have a positive signature. If you know that there are exactly seven, you can recognize the seventh by silence. Now let an eighth sound enter. Silence has lost its unique meaning.
+
+[T] Take the [two-tap observer](/docs/applied/coherence-cybernetics/sensorimotor#moving-reader) with bijective rows and a detector sensitive at just one point. Each tap therefore lights on at most one probe. With $r$ retained routes at most $2r$ values can light anything. Every other value gives the same all-dark report. Thus separating $n$ different probe values needs at least $\lfloor n/2\rfloor$ routes. Lighting every value needs at least $\lceil n/2\rceil$. Both bounds apply to **any** choice of such routes. They count retained routes, not bits of arbitrary memory.
+
+### A source that stops at the bound {#pilot-stop}
+
+[P] The two reference actions square to the identity. Set $P=L_b L_a$. The detector lights exactly at $a$. Suppose the first return of $a$ under this drive occurs after $n$ steps. Only the proof knows $n$. To extend the conclusion to the whole domain, establish separately that the orbit visits all probe values.
+
+1. Prepare the working reader with the second reference $b$ as its signal. The trace therefore supplies $P a$. No sample of a future test input is needed.
+2. Read the two taps. At stage $i$, the reading head acts as $P^{2i}$. The pilot tests for return to $a$ at positions $2i+1,2i+2$. The same route applied to an ordinary probe tests positions $2i,2i+1$.
+3. If the first pilot tap lights, only one new position remains. Stop without storing the route for discrimination alone. Store it and stop if every probe needs a positive response. If only the second tap lights, store and stop in either task. Otherwise store, advance by feedback and continue while a recipient is available.
+
+**How does the source store a route?** A component pair $(u,v)$ emits its current description $v$, renews, then emits $L_v u$ and renews again. An arbitrary recipient taking these two contacts reaches the donor's new state. The donor keeps moving. Applying this to the three pairs copies the route with six incoming contacts, in addition to the donor's renewals. Contact supply, ordered delivery, independent recipients and a separate working reader are explicit costs. The construction requires no initial blank state.
+
+[T] With $s$ available recipients, the stored counts for the two tasks are exactly
+
+$$
+\min(s,\lfloor n/2\rfloor),\qquad \min(s,\lceil n/2\rceil).
+$$
+
+The retained routes test consecutive positions starting at zero. A full orbit therefore attains the lower bounds. All but at most one probe light in the first task, all light in the second. The proof permits unrelated renewal counts between complete rounds. It does not authorize interruption between the two contacts of a write.
+
+[Lower bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactCapacity.lean) · [Orbit](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTour.lean) · [Physical transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRelay.lean) · [Attainment](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRack.lean) · [When does the orbit cover the source?](/docs/physics/gravity/emergent-geometry#reference-orbit)
+
 ## Who decides when to stop? {#control-cut}
 
 A lamp lights when a receiver is ready. An engineer disconnects the wire that chooses the next command. The machine still recovers from every interruption. There may be a second wire from the lamp to the switch that **stops** the machine. The same command repeated a different number of times gives a different physical action.

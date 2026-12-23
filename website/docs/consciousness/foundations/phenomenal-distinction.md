@@ -88,6 +88,12 @@ Imagine that two rhythms sound identical to you. After working with one rhythm, 
 
 A gain confined to the original recording supports an item-specific account. Improvement on fresh examples accompanied by loss on the other contrast is compatible with a shift of attention. Measuring both contrasts again after new training tests retention. Interference in a person does not certify erasure of a trace. This [device experiment](/docs/reference/falsifiability#moving-test) alone settles neither the human mechanism nor the presence of subjective experience.
 
+### When silence looks like knowledge {#silence-transfer}
+
+A listener can learn to name seven sounds by recognizing six and giving the remaining answer whenever nothing feels familiar. A perfect score on that list cannot tell us how the seventh sound was represented. The [hidden sector experiment](/docs/reference/falsifiability#hidden-trial) gives a precise model of this ambiguity.
+
+[Pr] Reserve novel sounds and a response for an unfamiliar item from the start. Match duration, intensity and recording conditions. Test the original examples and new renditions after a delay, with confidence and a separate account of what the listener noticed. Check whether false recognition of new items concentrates on one learned answer. Compare against response bias and independently estimated sensory confusion. This protocol tests reliance on elimination. A particular error pattern alone cannot establish the quality of an experience.
+
 ## What survives a change of vocabulary {#translation}
 
 Take two catalogues describing the **same episodes**. Each name has a recorded example. Suppose two episodes receive the same name in the first catalogue exactly when they receive the same name in the second. Then there is one and only one translation compatible with all the paired examples; its inverse exists. To translate a name, take its example and read the other catalogue. The agreement condition makes the result independent of which example was selected (`sameDistinctions`). A single pair grouped together on one side and distinguished on the other refutes exact translation.

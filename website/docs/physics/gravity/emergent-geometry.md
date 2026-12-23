@@ -108,6 +108,28 @@ Indeed the path separates the trained probe from every different value. Multipli
 
 [Sharp cost in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSweep.lean) · [Circuit criterion in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTriangle.lean) · [Discriminating test](/docs/reference/falsifiability#moving-test)
 
+### What the placement of the two references forces {#reference-orbit}
+
+[T] The [memory bound](/docs/core/foundations/bond-genesis#pilot-stop) counts points on an orbit. Can we deduce anything about the orbit itself? Assume bijective contact rows, transport and two involutive references. Let $P=L_b L_a$ and suppose the drive first returns $a$ at step $n$. At this stage no ring coordinates, reflection formula or parity have been specified.
+
+Transport gives $L_{P x}P=P L_x$. The reference relation $P L_a P=L_a$ then gives, by induction,
+
+$$
+L_{P^i a}=P^{2i}L_a,\qquad z_{P^i a}=L_{P^i a}(L_a a)=P^{2i}a.
+$$
+
+If $b=P^i a$ with $0\le i<n$, then $P=P^{2i}$. At $i=0$ the period is one. Otherwise $2i-1$ is a positive return strictly below $2n$. The only such return is $n$, so
+
+$$
+2i=n+1.
+$$
+
+Thus the position of the second reference is forced and the period is odd. Doubling the index separates all indices on this orbit. When the orbit spans the domain, the minimal reader distinguishes the **original inputs**, including inputs absent during construction. The observation law has been derived for this organization. Selecting a particular odd size would need further evidence.
+
+**Check the coverage premise.** On nine sites with $L_s(t)=2s-t\bmod 9$, choose references $0,3$. The drive visits $0,6,3$ and returns to zero. A controller can check this cycle perfectly while losing a distinction between $1$ and $7$ elsewhere. Even returns are also possible on a partial orbit when the second reference is outside it. [Test for a hidden sector](/docs/reference/falsifiability#hidden-trial).
+
+[Placement and raw signals in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactParity.lean) · [Realizations and failure case](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactBench.lean)
+
 ## When do two instruments agree on three directions? {#directions}
 
 Count distinguishable preparations reached by programs of increasing length. Give both instruments the same complete finite command alphabet and fix the units before adding their readings. Each integer channel must satisfy [exchange and restoration](../../core/foundations/selection-and-observers#exchange), admit a reachable minimum and see a nonzero direction. For each command one program must restore both instruments at their respective starts. If the sum obeys the [deflection laws](../../core/foundations/selection-and-observers#turn) with a live perpendicular pair, [five measurements](../../core/foundations/selection-and-observers#five) on one instrument decide whether squared distances are proportional on every history and both counts grow cubically.

@@ -1,0 +1,72 @@
+// Two successive descriptions v, L(v,u) are sent to a spare.
+// Transport alone preserves the full response after both emissions.
+public theorem retained_relay(
+    X:Type,L:fn(X,X)->X,
+    law:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    u:X,v:X,x:X):
+    L(L(L(v,u),v),L(L(v,u),x))==L(v,L(u,x))
+proof {
+    have emitted: L(L(L(v,u),v),L(L(v,u),x))==L(v,L(u,x))
+        by rewrite(law(L(v,u),v,x)), exact(law(v,u,x));
+    exact(emitted);
+}
+
+// R is transported along the drive P by R(t+1) P = P R(t).
+// F is the independent double-step iterator. The reversal invariant
+// must be established at every t before cancelling P on the right.
+public theorem retained_orbit(
+    X:Type,A:fn(X)->X,P:fn(X)->X,
+    reverse:fn<i:meta X>()->Path<X>(P(A(P(i))),A(i)),
+    onto:fn<i:meta X,V:meta Type>(fn<j:meta X>(Path<X>(P(j),i))->V)->V,
+    N:Type,o:N,s:fn(N)->N,F:fn(N,X)->X,R:fn(N,X)->X,
+    first:fn<i:meta X>()->Path<X>(F(o,i),i),
+    advance:fn<t:meta N,i:meta X>()->Path<X>(F(s(t),i),P(P(F(t,i)))),
+    start:fn<i:meta X>()->Path<X>(R(o,i),A(i)),
+    carry:fn<t:meta N,i:meta X>()->Path<X>(R(s(t),P(i)),P(R(t,i))),
+    steps:fn<H:meta fn(N)->Type>(H(o),fn<t:meta N>(H(t))->H(s(t)))->fn<t:meta N>()->H(t),
+    n:N,x:X):R(n,x)==F(n,A(x))
+proof {
+    have base: forall z:X. P(F(o,A(P(z))))==F(o,A(z))
+        by intro(z), rewrite(first(A(P(z)))), rewrite(first(A(z))), exact(reverse(z));
+    have push: forall t:N. forall ih:fn<j:meta X>()->Path<X>(P(F(t,A(P(j)))),F(t,A(j))).
+            forall z:X. P(F(s(t),A(P(z))))==F(s(t),A(z))
+        by intro(t), intro(ih), intro(z), rewrite(advance(t,A(P(z)))),
+            rewrite(advance(t,A(z))), rewrite(ih(z)), reflexivity;
+    have flip: forall t:N. forall z:X. P(F(t,A(P(z))))==F(t,A(z))
+        by exact(steps(|t:N| forall j:X. P(F(t,A(P(j))))==F(t,A(j)),base,push));
+    have initial: forall z:X. R(o,z)==F(o,A(z))
+        by intro(z), rewrite(first(A(z))), exact(start(z));
+    have atImage: forall t:N. forall ih:fn<j:meta X>()->Path<X>(R(t,j),F(t,A(j))).
+            forall z:X. forall y:X. forall e:Path<X>(P(y),z).
+            R(s(t),z)==F(s(t),A(z))
+        by intro(t), intro(ih), intro(z), intro(y), intro(e), rewrite < e,
+            rewrite(carry(t,y)), rewrite(ih(y)), rewrite(advance(t,A(P(y)))),
+            rewrite(flip(t,y)), reflexivity;
+    have next: forall t:N. forall ih:fn<j:meta X>()->Path<X>(R(t,j),F(t,A(j))).
+            forall z:X. R(s(t),z)==F(s(t),A(z))
+        by intro(t), intro(ih), intro(z), exact(onto(z,R(s(t),z)==F(s(t),A(z)),atImage(t,ih,z)));
+    exact(steps(|t:N| forall j:X. R(t,j)==F(t,A(j)),initial,next,n,x));
+}
+
+// Feed the head's two addresses in reverse order. Equality at the
+// marker characterizes the exact probe even if there are infinitely
+// many other possible inputs.
+public theorem retained_inverse(
+    X:Type,A:fn(X)->X,B:fn(X)->X,
+    aa:fn<i:meta X>()->Path<X>(A(A(i)),i),
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    a:X):B(A(A(B(a))))==a
+proof {
+    have restore: B(A(A(B(a))))==a by rewrite(aa(B(a))), exact(bb(a));
+    exact(restore);
+}
+
+public theorem retained_unique(
+    X:Type,A:fn(X)->X,B:fn(X)->X,
+    aa:fn<i:meta X>()->Path<X>(A(A(i)),i),
+    bb:fn<i:meta X>()->Path<X>(B(B(i)),i),
+    a:X,x:X,hit:Path<X>(B(A(x)),a)):x==A(B(a))
+proof {
+    have identify: x==A(B(a)) by rewrite < hit, rewrite(bb(A(x))), rewrite(aa(x)), reflexivity;
+    exact(identify);
+}

@@ -24,6 +24,8 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[Can a source learn to notice a difference?](/docs/applied/coherence-cybernetics/sensorimotor#moving-reader)** Two signals leave both lamps dark. After a single exposure the source changes the path of a probe. Now one signal lights the first lamp and the other lights the second. [Replace the sample and see what survives](/docs/reference/falsifiability#moving-test).
 
+**[When does forgetting cost nothing?](/docs/core/foundations/bond-genesis#route-cost)** Recognize six sounds and you can identify the seventh by elimination. What happens when an unfamiliar eighth sound arrives? An observer can [generate its own test before letting a memory go](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness).
+
 ## When a source changes its own goal {#choices}
 
 Two pairs of devices are equally ready to act. Each has enough resources to keep itself going or to start a different pair. One continues, the other hands over. **Exchange only their records of the conditions that brought them here and the decisions trade places.** Wait for recovery and check only whether a pair is running, and the difference disappears from view.

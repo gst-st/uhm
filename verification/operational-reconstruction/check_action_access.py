@@ -200,7 +200,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaArrivalScale', 'ActicaArrivalMemory',
            'ActicaContactTrace', 'ActicaContactRewire', 'ActicaContactLoop',
            'ActicaContactSearch', 'ActicaContactTransfer', 'ActicaContactSweep',
-           'ActicaContactTriangle', 'ActicaContactPanel')
+           'ActicaContactTriangle', 'ActicaContactPanel',
+           'ActicaContactCapacity', 'ActicaContactTour', 'ActicaContactRelay',
+           'ActicaContactRack', 'ActicaContactMonitor', 'ActicaContactExchange',
+           'ActicaContactParity', 'ActicaContactBench', 'ActicaContactHidden',
+           'ActicaContactReverse', 'ActicaContactWitness')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -229,6 +233,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run(['python3', '-B', str(network / 'check_shared_contact.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_arrival.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_moving_record.py')], check=True)
+        subprocess.run(['python3', '-B', str(network / 'check_retention_limit.py')], check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / 'checks/OrbitCensus.lean'), *flags],
@@ -339,6 +344,25 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.lit', 'UHM.ContactTrace.Panel.report',
                        'UHM.ContactTrace.Panel.Trial', 'UHM.ContactTrace.Panel.add',
                        'UHM.ContactTrace.Panel.train', 'UHM.ContactTrace.Panel.Covered'))
+        public.update(('UHM.ContactTrace.Panel.visible', 'UHM.ContactTrace.Panel.Keeps',
+                       'UHM.ContactTrace.Panel.tally', 'UHM.ContactTrace.Panel.Tour',
+                       'UHM.ContactTrace.Panel.walk', 'UHM.ContactTrace.Panel.Spans',
+                       'UHM.ContactTrace.Panel.send', 'UHM.ContactTrace.Panel.emit',
+                       'UHM.ContactTrace.Panel.pairTime', 'UHM.ContactTrace.Panel.pilot',
+                       'UHM.ContactTrace.Panel.store', 'UHM.ContactTrace.Panel.Block',
+                       'UHM.ContactTrace.Panel.need', 'UHM.ContactTrace.Panel.prepare',
+                       'UHM.ContactTrace.Panel.Flags', 'UHM.ContactTrace.Panel.note',
+                       'UHM.ContactTrace.Panel.accept', 'UHM.ContactTrace.Panel.Cursor',
+                       'UHM.ContactTrace.Panel.tick', 'UHM.ContactTrace.Panel.initial',
+                       'UHM.ContactTrace.Panel.judge', 'UHM.ContactTrace.Panel.summary',
+                       'UHM.ContactTrace.Panel.census',
+                       'UHM.ContactTrace.Panel.Hidden.act', 'UHM.ContactTrace.Panel.Hidden.source',
+                       'UHM.ContactTrace.Panel.Hidden.detector', 'UHM.ContactTrace.Panel.Hidden.liftPair',
+                       'UHM.ContactTrace.Panel.Hidden.liftRoute', 'UHM.ContactTrace.Panel.Hidden.extend',
+                       'UHM.ContactTrace.Panel.Mirror', 'UHM.ContactTrace.Panel.Reversible',
+                       'UHM.ContactTrace.Panel.Ready', 'UHM.ContactTrace.Panel.leftProbe',
+                       'UHM.ContactTrace.Panel.rightProbe', 'UHM.ContactTrace.Panel.challenge',
+                       'UHM.ContactTrace.Panel.audit'))
         public.update(('UHM.Arrival.Fits', 'UHM.Arrival.detour', 'UHM.Arrival.contrast', 'UHM.Arrival.loop',
                        'UHM.Arrival.circuit', 'UHM.Arrival.complete', 'UHM.Arrival.Band', 'UHM.Arrival.accepts',
                        'UHM.Arrival.sample', 'UHM.Arrival.Confusable', 'UHM.Arrival.estimate',

@@ -172,9 +172,43 @@ A single retuned head can lose distinctions. Keep its working route and let a ne
 
 [T] **Two reports coincide exactly when the probe values coincide or every tap stays dark on both.** Each positive tap singles out one probe value. Two completely dark reports coincide component by component. Appending a route preserves every earlier distinction. The partition strictly improves precisely if the new route lights some member of a previously dark class containing at least two distinct probe values. Every arrival covered within its search budget remains distinguishable from every different probe value through all later additions. Its copies may renew independently.
 
-This uses an expandable supply of devices, distribution of a common probe and ordered outputs. It proves no growth of storage at fixed material cost. With limited space, deciding which routes to discard is a separate problem.
+This uses an expandable supply of devices, distribution of a common probe and ordered outputs. It proves no growth of storage at fixed material cost. With limited space, the [sharp route bound](/docs/core/foundations/bond-genesis#route-cost) matters.
 
 [Accumulation and exact partition in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactPanel.lean) · [Test with fresh signals](/docs/reference/falsifiability#moving-test)
+
+## Which memories may be discarded? {#safe-exchange}
+
+Let $p$ be the existing set of routes and $q$ its proposed replacement. Write $B(p)$ for the set of probe values for which all outputs of $p$ are dark. We require that every pair previously distinguished remains distinguishable. The new answer may have different bits. A downstream decoder tied to their old positions must be checked separately.
+
+[T] With the single sensitive point and bijective rows above, the exact criterion is
+
+$$
+|B(q)|\le 1\quad\lor\quad B(q)\subseteq B(p).
+$$
+
+Indeed a lost distinction requires two different values dark after the change, at least one of which used to light a tap. This also explains a curious exception. A single previously recognized value may go dark without losing any distinction, provided nothing else is dark.
+
+**A check by the source itself.** Drive a probe from the marker to its first return. For each position, compare the two arrangements before advancing. Remember whether the candidate has given a dark reading, whether this has happened twice, and whether any dark reading used to light a tap. Reject exactly when the last two flags are set. Stop before counting the marker twice. If the supply ends early, return no verdict. The [coverage requirement](/docs/physics/gravity/emergent-geometry#reference-orbit) matters. Without it the verdict concerns the visited orbit.
+
+[Monitor](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactMonitor.lean) · [Decision theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactExchange.lean)
+
+### Two probes per removed route {#reverse-witness}
+
+Suppose we cannot establish the size of the world. Can we still replace a route safely? The source can ask the old route to produce the very inputs that would expose a loss.
+
+[P] The source can route a probe through the drive and head in reverse order, reverse the order of the two constituent actions of each pair, and present the resulting probe to the proposed reader. To realize a reversed pair on a spare, retain the first emitted address until the second arrives, then write them in reverse order. This needs temporary storage, ordered contacts and a stable comparison window.
+
+[T] The two initial references are involutions. Transport carries this property to each component of every retained head and drive produced by the [pilot construction](/docs/core/foundations/bond-genesis#pilot-stop). For a head $Q$ and drive $P$, the old route can therefore generate
+
+$$
+u=Q^{-1}a,\qquad v=Q^{-1}P^{-1}a.
+$$
+
+These are exactly the values that light the two taps. Feed both into $q$. Require at least one positive output on each, possibly at different taps. Repeat only for the routes being removed. If untouched routes remain, passing this check preserves every earlier distinction, even on an infinite domain. For a comparison of entire panels it is equivalent to preserving all previously positive values. Two probes per route are sufficient. They can coincide. The amount of work for each probe still depends on the proposed reader.
+
+**Why pay for this stricter test?** An extra [silent sector](/docs/reference/falsifiability#hidden-trial) can leave every internal comparison unchanged. There a newly dark value collides with a fresh input. Preserving the positive responses is necessary and sufficient for safety in that extension. This conclusion relies on a single sensitive point. A broad detector with many preimages requires a different certificate.
+
+[Inherited reversibility](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactReverse.lean) · [Replacement proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactWitness.lean)
 
 ## What is a phase signal worth? {#phase-information}
 

@@ -445,6 +445,26 @@ On seven positions each fixed route separates $22$ of $42$ ordered distinct pair
 
 [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/MovingRecord.vr) checks the two directions of the transported row identity, preservation of reversal and cancellation at a fresh positive tap. [Finite checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/MovingRecordControls.vr) cover two inspections and the effect of appending a route. Lean handles iteration and the link to the circuit.
 
+### Can an observer know that its survey was complete? {#hidden-trial}
+
+[T] Take any source with a [single sensitive point](/docs/applied/coherence-cybernetics/sensorimotor#safe-exchange). Give each value a second coordinate in a three-position ring. Let contact act independently on the two coordinates,
+
+$$
+\widetilde L_{(u,i)}(v,j)=(L_u v,\,2i-j\bmod 3).
+$$
+
+Embed all existing addresses at coordinate zero. The new lamp lights only at the old marker with second coordinate zero. The extension preserves transport, reversible reference actions and even distinctness of rows when present. All internal drive probes stay at zero in the new coordinate. Their reports and the comparison verdict agree for **every** fuel budget in both worlds. Yet a fresh raw input with coordinate one sends its probe to coordinate two, dark on every embedded route. A previously positive probe that goes dark now loses a distinction. This constructs two possible worlds for this specific interface. A different independent channel could tell them apart.
+
+[Pr] **Blind trial.** Before constructing the reader, choose between a seven-site ring and its 21-site extension. Use the same reference preparation, address sequence, contact budgets and comparison protocol. Hide the second coordinate from the controller. Reserve the extra inputs for a separate challenge after the change.
+
+1. Build the four routes for positive coverage. Compare each single removal by the internal tour and by [reverse challenges](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness). Randomize subsequent renewals. Pass the same reference signal to the old and proposed readers.
+2. A complete survey of the seven sites permits dropping the first or the last route separately. In the larger source the survey returns exactly those verdicts. The reverse check rejects both removals and must allow dropping an exact duplicate when the original remains.
+3. After removing the last route, supply $(1,0)$ and $(1,1)$ in the extended source. The original outputs differ. The modified ones coincide. Verify raw delivery and reset on independent instruments before interpreting a deviation.
+
+**Executable controls.** [Independent simulation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_retention_limit.py) compares 256 ordered replacements among subsets of the four routes. Of these, 97 preserve discrimination on seven sites and 81 survive the extension. The reverse test recovers exactly the latter 81. A pairwise examiner also checks 17,476 pairs of illumination masks on odd sizes through seven, including incomplete surveys. Enumeration of 1,371 reference pairs on all labelled permutation transport laws of sizes two through four checks 2,802 generated witnesses. These are mathematical controls, with no physical observations assumed.
+
+[Hidden sector in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactHidden.lean) · [Verum proofs of transmission, iteration and reverse probes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RetainedRoute.vr) · [Finite Verum controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RetainedControls.vr)
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.

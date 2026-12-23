@@ -1,0 +1,29 @@
+// Three distinct positions. Old and proposed panels each have one
+// possible non-singleton class, consisting of their unlit positions.
+fn retained_gate(a:Bool,b:Bool,c:Bool,x:Bool,y:Bool,z:Bool)->Bool
+    ensures result
+{
+    let first = !x;
+    let dropA = first&&a;
+    let two = first&&!y;
+    let seen = first||!y;
+    let lost = dropA||(!y&&b);
+    let many = two||(seen&&!z);
+    let loss = lost||(!z&&c);
+    let allow = !(many&&loss);
+    let ab = x||y||(!a&&!b);
+    let ac = x||z||(!a&&!c);
+    let bc = y||z||(!b&&!c);
+    allow==(ab&&ac&&bc)
+}
+
+// Two flags on a pilot. The first positive tap means a one-probe
+// remainder. Stopping there can still leave this probe unlit.
+fn retained_stop(first:Bool,second:Bool,demand:Bool)->Bool
+    ensures result
+{
+    let save = !first||demand;
+    let progress = !(first||second);
+    let extra = save&&!progress;
+    (extra==((first&&demand)||(!first&&second)))&&(!progress||save)
+}
