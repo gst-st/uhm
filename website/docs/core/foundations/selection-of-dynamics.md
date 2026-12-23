@@ -317,6 +317,23 @@ In this device $V=Z$ during a left surplus and $V=R-L$ during a right surplus. A
 
 On a periodic record with event cost $a$ and recovery $b$ on a miss, the least nonnegative reserve is the greatest prefix deficit over one lap, including the empty prefix. If $H_j$ counts hits and $p$ is the return length, it is $\max_{0\le j\le p}((a+b)H_j-jb)$. Changing the starting phase gives the register at each subsequent step. This [reconstruction](https://github.com/old8man/math-foundations/blob/main/lean4-mf-kernel/MathFoundations/Autogeny/ActionTransfer.lean) also works backwards from a measured ratio. In that use it cannot predict that ratio. A predictive test needs an independent physical calibration of costs. The [two-output experiment](/docs/physics/quantum-mechanics/measurement#born-transfer) supplies one.
 
+### Can one comparison generate a mixer? {#contact-origin}
+
+**[P]** Supply a blank $0$ and one action $D$. Either input may hold the current register. Side preparations can be reproduced, wires retained and outputs fed back. Two results count as equal if **every** subsequent word of comparisons gives the same readings. The [Actica realization and Autogeny test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOneContact.lean) use precisely these commands. Assume three observable laws.
+
+$$
+D(x,0)=x,\quad D(x,x)=0,\quad
+D(D(a,b),D(c,d))=D(D(a,c),D(b,d)).
+$$
+
+The last test compares rows first or columns first. On two states each test can fail alone. With blank zero the constant zero map fails the first, the first projection fails the second and $x\land\neg y$ fails the third.
+
+**[T]** Set $Nx=D(0,x)$. The array $(x,x;0,x)$ gives $N(Nx)=x$. Define $x+y=D(x,Ny)$. The same interchange passes to this operation. Its two-sided unit lets us interchange the middle inputs with blanks to get commutativity and associativity. Also $x+Nx=0$. Thus the [observable classes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactObservation.lean) form an abelian group and $D(x,y)=x-y$. Conversely every abelian group passes. Presenting groups by subtraction has [classical precedents](https://ftp.mcs.anl.gov/pub/tech_reports/reports/P617.pdf). Here the point is to identify the experiments and prove that adding the compiled operations gives no extra distinguishing power.
+
+With two retained registers, read $M(x,y)=(x+y,x-y)$. To turn a pair, replace the first register by its difference with the second, add the new first to the second, then repeat the first instruction. This produces $J(x,y)=(-y,x)$. [Two passes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactAlgebra.lean) give $M^2(x,y)=(2x,2y)$. Hence the mixer is invertible exactly when doubling is bijective. Even $J^4=1$ allows $J^2=1$ on binary signals.
+
+**Limit of necessity.** In [models of the same thirteen conditions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseFreedom.lean), reversible local commands preserve a single occupied channel under every word. Even a refusal test separates all reachable results from the split output. One model lacks a quarter turn, a second implements it invisibly, a third exposes it by a reflection while keeping the total reading. The base laws therefore do not supply the comparator or identify phase blindness with conservation. [What forces a particular meter to be invariant?](/docs/physics/quantum-mechanics/measurement#phase-origin)
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

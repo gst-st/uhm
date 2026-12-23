@@ -1,0 +1,251 @@
+// The primitive experiment has just F and z. The two derived
+// expressions for reversal and batching are F(z,x) and F(x,F(z,y)).
+// Statements use the expanded terms, with no extra operations assumed.
+public theorem phase_reflect(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<t:meta X>()->Path<X>(F(t,z),t),dark:fn<t:meta X>()->Path<X>(F(t,t),z),
+    med:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(F(i,j),F(u,v)),F(F(i,u),F(j,v))),
+    x:X):F(z,F(z,x))==x
+proof {
+    have h: F(F(x,x),F(z,x))==x
+        by rewrite(med(x,x,z,x)), rewrite(low(x)), rewrite(dark(x)), exact(low(x));
+    have e: F(F(x,x),F(z,x))==F(z,F(z,x)) by rewrite(dark(x)), reflexivity;
+    rewrite < e; exact(h);
+}
+
+public theorem phase_through(
+    X:Type,z:X,F:fn(X,X)->X,
+    dark:fn<t:meta X>()->Path<X>(F(t,t),z),
+    med:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(F(i,j),F(u,v)),F(F(i,u),F(j,v))),
+    x:X,y:X):F(z,F(x,y))==F(F(z,x),F(z,y))
+proof {
+    have e: F(F(z,z),F(x,y))==F(z,F(x,y)) by rewrite(dark(z)), reflexivity;
+    rewrite < e; exact(med(z,z,x,y));
+}
+
+public theorem phase_idle(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<t:meta X>()->Path<X>(F(t,z),t),
+    x:X):F(x,F(z,z))==x
+proof {
+    rewrite(low(z)); exact(low(x));
+}
+
+public theorem phase_compare(
+    X:Type,z:X,F:fn(X,X)->X,
+    dark:fn<t:meta X>()->Path<X>(F(t,t),z),
+    med:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(F(i,j),F(u,v)),F(F(i,u),F(j,v))),
+    x:X,y:X,u:X,v:X):
+        F(F(x,F(z,u)),F(y,F(z,v)))==F(F(x,y),F(z,F(u,v)))
+proof {
+    have e: F(F(z,z),F(u,v))==F(z,F(u,v)) by rewrite(dark(z)), reflexivity;
+    have sign: F(z,F(u,v))==F(F(z,u),F(z,v)) by rewrite < e, exact(med(z,z,u,v));
+    rewrite(sign); exact(med(x,F(z,u),y,F(z,v)));
+}
+
+public theorem phase_batch(
+    X:Type,z:X,F:fn(X,X)->X,
+    dark:fn<t:meta X>()->Path<X>(F(t,t),z),
+    med:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(F(i,j),F(u,v)),F(F(i,u),F(j,v))),
+    x:X,y:X,u:X,v:X):
+        F(F(x,F(z,u)),F(z,F(y,F(z,v))))==F(F(x,F(z,y)),F(z,F(u,F(z,v))))
+proof {
+    have e: forall t:X. F(F(z,z),F(t,F(z,v)))==F(z,F(t,F(z,v)))
+        by intro(t), rewrite(dark(z)), reflexivity;
+    have shifted: forall t:X. F(z,F(t,F(z,v)))==F(F(z,t),F(z,F(z,v)))
+        by intro(t), rewrite < e(t), exact(med(z,z,t,F(z,v)));
+    rewrite(shifted(y)); rewrite(shifted(u)); exact(med(x,F(z,u),F(z,y),F(z,F(z,v))));
+}
+
+// Back in the two-response presentation, the same circuit
+// reconstructs the old composition by difference and reversal.
+public theorem phase_recover(
+    X:Type,z:X,F:fn(X,X)->X,a:fn(X,X)->X,x:X,y:X,
+    diff:fn<i:meta X,j:meta X>()->Path<X>(F(i,j),a(i,F(z,j))),
+    rev:Path<X>(F(z,F(z,y)),y)
+    ):F(x,F(z,y))==a(x,y)
+proof {
+    rewrite(diff(x,F(z,y))); rewrite(rev); reflexivity;
+}
+
+// Prepared pairs compose componentwise by a, with a common idle z.
+// No group, sign, metric or probability in the contact calibration.
+// F and H denote two responses to the same pair of drives.
+
+// Duplicate the single left pulse. The second pass extinguishes F.
+// This forces compensation without assuming commutativity.
+public theorem phase_compensate(
+    X:Type,z:X,a:fn(X,X)->X,F:fn(X,X)->X,H:fn(X,X)->X,
+    l:fn<t:meta X>()->Path<X>(a(z,t),t),r:fn<t:meta X>()->Path<X>(a(t,z),t),
+    join:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(a(i,u),a(j,v)),a(F(i,j),F(u,v))),
+    low:fn<t:meta X>()->Path<X>(F(t,z),t),x:X,y:X,
+    high:Path<X>(H(y,z),y),dark:Path<X>(F(H(y,z),F(y,z)),z)
+    ):a(y,F(x,y))==x
+proof {
+    have e: F(H(y,z),F(y,z))==F(y,y)
+        by rewrite(high), rewrite(low(y)), reflexivity;
+    have zero: F(y,y)==z by rewrite < e, exact(dark);
+    have u: F(a(y,x),a(z,y))==a(y,F(x,y))
+        by rewrite(join(y,z,x,y)), rewrite(low(y)), reflexivity;
+    have v: F(a(y,x),a(y,z))==x
+        by rewrite(join(y,y,x,z)), rewrite(zero), rewrite(low(x)), exact(l(x));
+    have left: F(a(y,x),y)==a(y,F(x,y))
+        by rewrite < u, rewrite(l(y)), reflexivity;
+    have eq: F(a(y,x),a(y,z))==F(a(y,x),y) by rewrite(r(y)), reflexivity;
+    have right: F(a(y,x),y)==x by rewrite < eq, exact(v);
+    rewrite < left; exact(right);
+}
+
+// Additional one-sided calibration. The other output of the second
+// pass reproduces the two input units. Use F itself to cancel an
+// unknown contribution. No response of H to the right input is supplied.
+public theorem phase_common(
+    X:Type,z:X,a:fn(X,X)->X,F:fn(X,X)->X,H:fn(X,X)->X,
+    l:fn<t:meta X>()->Path<X>(a(z,t),t),r:fn<t:meta X>()->Path<X>(a(t,z),t),
+    join:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(a(i,u),a(j,v)),a(F(i,j),F(u,v))),
+    pool:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(H(a(i,u),a(j,v)),a(H(i,j),H(u,v))),
+    low:fn<t:meta X>()->Path<X>(F(t,z),t),high:fn<t:meta X>()->Path<X>(H(t,z),t),
+    x:X,y:X,dark:Path<X>(F(H(y,z),F(y,z)),z),
+    twin:Path<X>(H(H(y,z),F(y,z)),a(y,y))
+    ):H(x,y)==a(x,y)
+proof {
+    have e: F(H(y,z),F(y,z))==F(y,y) by rewrite(high(y)), rewrite(low(y)), reflexivity;
+    have zero: F(y,y)==z by rewrite < e, exact(dark);
+    have b: H(H(y,z),F(y,z))==H(y,y) by rewrite(high(y)), rewrite(low(y)), reflexivity;
+    have both: H(y,y)==a(y,y) by rewrite < b, exact(twin);
+    have ports: forall i:X. forall j:X. H(a(i,z),a(z,j))==a(i,H(z,j))
+        by intro(i), intro(j), rewrite(pool(i,z,z,j)), rewrite(high(i)), reflexivity;
+    have decompose: forall i:X. forall j:X. H(i,j)==a(i,H(z,j))
+        by intro(i), intro(j), rewrite < ports(i,j), rewrite(r(i)), rewrite(l(j)), reflexivity;
+    have test: forall t:X. F(a(y,t),a(y,z))==t
+        by intro(t), rewrite(join(y,y,t,z)), rewrite(zero), rewrite(low(t)), exact(l(t));
+    have drop: forall t:X. F(a(y,t),a(y,z))==F(a(y,t),y)
+        by intro(t), rewrite(r(y)), reflexivity;
+    have restore: forall t:X. F(a(y,t),y)==t
+        by intro(t), rewrite < drop(t), exact(test(t));
+    have single: H(z,y)==y
+        by rewrite < restore(H(z,y)), rewrite < decompose(y,y), rewrite(both), exact(restore(y));
+    rewrite(decompose(x,y)); rewrite(single); reflexivity;
+}
+
+// The right contribution is F(z,y). Its identification as the
+// inverse of y uses phase_compensate at x=z.
+public theorem phase_difference(
+    X:Type,z:X,a:fn(X,X)->X,F:fn(X,X)->X,
+    l:fn<t:meta X>()->Path<X>(a(z,t),t),r:fn<t:meta X>()->Path<X>(a(t,z),t),
+    join:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(a(i,u),a(j,v)),a(F(i,j),F(u,v))),
+    low:fn<t:meta X>()->Path<X>(F(t,z),t),x:X,y:X
+    ):F(x,y)==a(x,F(z,y))
+proof {
+    have part: F(a(x,z),a(z,y))==a(x,F(z,y))
+        by rewrite(join(x,z,z,y)), rewrite(low(x)), reflexivity;
+    rewrite < part; rewrite(r(x)); rewrite(l(y)); reflexivity;
+}
+
+// Substitute the common response back into composition. The resulting
+// interchange law, specialized at idle inputs, forces the next two laws.
+public theorem phase_swap(
+    X:Type,z:X,a:fn(X,X)->X,H:fn(X,X)->X,
+    l:fn<t:meta X>()->Path<X>(a(z,t),t),r:fn<t:meta X>()->Path<X>(a(t,z),t),
+    pool:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(H(a(i,u),a(j,v)),a(H(i,j),H(u,v))),
+    shared:fn<i:meta X,j:meta X>()->Path<X>(H(i,j),a(i,j)),x:X,y:X
+    ):a(x,y)==a(y,x)
+proof {
+    have one: H(a(z,x),a(y,z))==a(x,y)
+        by rewrite(l(x)), rewrite(r(y)), exact(shared(x,y));
+    rewrite < one; rewrite(pool(z,y,x,z)); rewrite(shared(z,y)); rewrite(shared(x,z));
+    rewrite(l(y)); rewrite(r(x)); reflexivity;
+}
+
+public theorem phase_assoc(
+    X:Type,z:X,a:fn(X,X)->X,H:fn(X,X)->X,
+    l:fn<t:meta X>()->Path<X>(a(z,t),t),r:fn<t:meta X>()->Path<X>(a(t,z),t),
+    pool:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(H(a(i,u),a(j,v)),a(H(i,j),H(u,v))),
+    shared:fn<i:meta X,j:meta X>()->Path<X>(H(i,j),a(i,j)),x:X,y:X,w:X
+    ):a(a(x,y),w)==a(x,a(y,w))
+proof {
+    have one: H(a(x,y),a(z,w))==a(a(x,y),w)
+        by rewrite(l(w)), exact(shared(a(x,y),w));
+    rewrite < one; rewrite(pool(x,z,y,w)); rewrite(shared(x,z)); rewrite(r(x)); rewrite(shared(y,w)); reflexivity;
+}
+
+// Putting x=z in compensation gives a(y,F(z,y))=z. Transfer through a
+// second dark pair therefore recovers the original signal.
+public theorem phase_reverse(
+    X:Type,z:X,a:fn(X,X)->X,F:fn(X,X)->X,
+    l:fn<t:meta X>()->Path<X>(a(z,t),t),r:fn<t:meta X>()->Path<X>(a(t,z),t),
+    join:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(a(i,u),a(j,v)),a(F(i,j),F(u,v))),
+    low:fn<t:meta X>()->Path<X>(F(t,z),t),
+    dark:fn<t:meta X>()->Path<X>(F(t,t),z),y:X,
+    undo:Path<X>(a(y,F(z,y)),z)
+    ):F(z,F(z,y))==y
+proof {
+    have e: F(a(y,F(z,y)),a(z,F(z,y)))==y
+        by rewrite(join(y,z,F(z,y),F(z,y))), rewrite(dark(F(z,y))),
+           rewrite(low(y)), exact(r(y));
+    have remove: F(a(y,F(z,y)),a(z,F(z,y)))==F(z,F(z,y))
+        by rewrite(undo), rewrite(l(F(z,y))), reflexivity;
+    rewrite < remove; exact(e);
+}
+
+// Two directed updates are implemented by the same pair responses.
+// The full three-contact word exchanges the controls with a sign.
+public theorem phase_word(
+    X:Type,z:X,a:fn(X,X)->X,F:fn(X,X)->X,
+    l:fn<t:meta X>()->Path<X>(a(z,t),t),r:fn<t:meta X>()->Path<X>(a(t,z),t),
+    join:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(a(i,u),a(j,v)),a(F(i,j),F(u,v))),
+    dark:fn<t:meta X>()->Path<X>(F(t,t),z),
+    Y:Type,p:fn(X,X)->Y,U:fn(Y)->Y,V:fn(Y)->Y,
+    first:fn<i:meta X,j:meta X>()->Path<Y>(U(p(i,j)),p(F(i,j),j)),
+    second:fn<i:meta X,j:meta X>()->Path<Y>(V(p(i,j)),p(i,a(j,i))),
+    x:X,y:X,undo:Path<X>(a(y,F(x,y)),x)
+    ):U(V(U(p(x,y))))==p(F(z,y),x)
+proof {
+    have split: forall t:X. F(a(z,t),a(y,t))==F(z,y)
+        by intro(t), rewrite(join(z,y,t,t)), rewrite(dark(t)), exact(r(F(z,y)));
+    have last: forall t:X. F(t,a(y,t))==F(z,y)
+        by intro(t), rewrite < split(t), rewrite(l(t)), reflexivity;
+    rewrite(first(x,y)); rewrite(second(F(x,y),y)); rewrite(first(F(x,y),a(y,F(x,y))));
+    rewrite(last(F(x,y))); rewrite(undo); reflexivity;
+}
+
+// The meter need only be non-increasing on the whole word, never
+// on the intermediate contacts. The order need not be total.
+public theorem phase_passive(
+    X:Type,Y:Type,R:Type,p:fn(X,X)->Y,n:fn(X)->X,J:fn(Y)->Y,q:fn(Y)->R,
+    L:fn(R,R)->Type,
+    turn:fn<i:meta X,j:meta X>()->Path<Y>(J(p(i,j)),p(n(j),i)),
+    twice:fn<i:meta X>()->Path<X>(n(n(i)),i),
+    passive:fn<i:meta X,j:meta X>()->L(q(J(p(i,j))),q(p(i,j))),
+    trans:fn<i:meta R,j:meta R,k:meta R>(L(i,j),L(j,k))->L(i,k),
+    anti:fn<i:meta R,j:meta R>(L(i,j),L(j,i))->Path<R>(i,j),
+    x:X,y:X):q(J(p(x,y)))==q(p(x,y))
+proof {
+    have next: forall i:X. forall j:X. L(q(p(n(j),i)),q(p(i,j)))
+        by intro(i), intro(j), rewrite < turn(i,j), exact(passive(i,j));
+    have t3: J(p(n(x),n(y)))==p(y,n(x))
+        by rewrite(turn(n(x),n(y))), rewrite(twice(y)), reflexivity;
+    have t4: J(p(y,n(x)))==p(x,y)
+        by rewrite(turn(y,n(x))), rewrite(twice(x)), reflexivity;
+    have back: L(q(p(x,y)),q(p(y,n(x))))
+        by rewrite < t4, exact(passive(y,n(x)));
+    have mid: L(q(p(y,n(x))),q(p(n(x),n(y))))
+        by rewrite < t3, exact(passive(n(x),n(y)));
+    have three: L(q(p(x,y)),q(p(n(x),n(y))))
+        by exact(trans(q(p(x,y)),q(p(y,n(x))),q(p(n(x),n(y))),back,mid));
+    have two: L(q(p(x,y)),q(p(n(y),x)))
+        by exact(trans(q(p(x,y)),q(p(n(x),n(y))),q(p(n(y),x)),three,next(n(y),x)));
+    rewrite(turn(x,y)); exact(anti(q(p(n(y),x)),q(p(x,y)),next(x,y),two));
+}

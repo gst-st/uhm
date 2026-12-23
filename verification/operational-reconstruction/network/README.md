@@ -134,6 +134,54 @@ circuit and the executable source. Neither proof assumes a detector
 exponent. Neither establishes that every physical source admits these
 controls, returns, measurements or sampling protocol.
 
+## When does a comparison force phase-independent readings?
+
+* [One comparison](../ActicaOneContact.lean) takes a blank, an arbitrary
+  side preparation in either position, and three identities on future
+  readings. Comparing equal signals erases them. Comparing against a
+  blank preserves the signal. Comparing the rows of a square and then
+  the results agrees with doing the columns first. Each identity fails
+  independently on two states. Compiling the remaining gates preserves
+  and reflects every distinction of the primitive command set.
+* [Experimental equivalence](../ActicaContactObservation.lean) descends
+  to a congruence. [The algebra](../ActicaContactAlgebra.lean) recovers
+  an abelian group, a two-output mixer and a signed exchange. A reversible
+  exchange need not have order four. [Countermodels](../ActicaPhaseFreedom.lean)
+  satisfy the thirteen conditions and separate local reversibility, the
+  existence of a splitter, availability of a turn, its visibility to
+  refusal probes and invariance of a single meter.
+* [Pulse words](../ActicaPhaseWord.lean) use the same contact for the
+  two outputs and for comparing pairs. The [two-axis test](../ActicaPhaseMeter.lean)
+  resolves both defects by four independently routed unit inputs. Its
+  error bound requires exact axial scans. For integer readings with
+  unit reference on each axis and positive diagonal responses,
+  `alternatives`, `hidden` and `withheld` classify all three solutions
+  of the external tests. A single pair distinguishes them with the
+  same total, return length and debit. [Calibration](../ActicaPhaseFrame.lean)
+  forces integer pulse counts to embed faithfully and the turn to have
+  order four on every nonzero generated pair.
+* [The one-axis alternative](../ActicaPhaseEcho.lean) needs two direct
+  passes on a single occupied input, then forward and backward polarity
+  tests on the first output pair, at every signed amplitude. The same gain
+  applies to the external and internal contacts. The polarity operation
+  has unit gain. Four explicit controls defeat the respective omissions.
+  Both protocols characterize the positive square law on this grid.
+* [Registration](../ActicaPhaseExperiment.lean) gives the count identity
+  for arbitrary finite ports under the independent per-port ledger and
+  return conditions. An explicit one-comparison source meets the meter
+  hypotheses. Its chosen square meter witnesses consistency only.
+  [PhaseDynamics](checks/PhaseDynamics.lean) compares both presentations
+  exhaustively up to three states, executes a turn with the embedded
+  comparison, and checks the two count predictions and negative controls.
+  Run with `--origins-sweep`.
+
+[Verum](ActionInterference.vr) checks the symbolic comparison, contact,
+exchange and passive-cycle implications. The quotient, integer
+recurrences, calibration equivalences, independence results and
+registration bridge are checked in Lean. These conditional results do
+not imply that a particular physical source supplies the commands,
+reproduces the pulses or has a common passive accounting system.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

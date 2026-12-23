@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "ba89354cf2ee0f1a148c27a82d455e3d9e37be231fe2c6b3e2e79b57580e272f",
+  "work_contracts_sha256": "1b6eb82a82599f933c849479b45267c2b4f09be2fe673238b21a762f915fa5d1",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -5455,6 +5455,132 @@
       "source_sha256": "d1eeb3464d854e2543c0455a5dbaf248504787045f9a342cea49b0419b7dc774",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "2df93a1b097ae32c8fc9a4a6ac46615ffbe62432f9d7d491caa201cb96b0ac83",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_reflect",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "fe83ce90ffb19aa1a4182a7f142d75e91a69a28aeb20aab0ea10db245b6b2f29",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_through",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "3aa222767488cfc8ae00aaf19c3379c32d5006b1d22366b0bdadeff8e570c9f2",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_idle",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "79ec4c17af2b4fe7797739294ea61ed8563135c37fe4f564775c4223569ff2d8",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_compare",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "fe5bb15874d82bd80c42c3d0d426db661b67489227d55fcdc8ea95582ab23572",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_batch",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "f82bcd65e0a796ee53f305b66d24f9b1b56092c175adfd121bb72dcc7729b5cf",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_recover",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "badc55976a3b1f67e09fcb7cfee74190c21b5ba4e9b5c89245408c38621e7c16",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_compensate",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "8768b25fcab2ea00eb4abc73ca41dcf72d5fdd0ceca09467d0bfeb41f6af1c26",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_common",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "5963817e1ffc626ccba9248259341fa51def024c8bb1bfe3a3d6f02bc43c1bfd",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_difference",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "d8a0cbb0f1a6af2e5648b6005bd96fcdd245b231207d0d53781d894d82138fac",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_swap",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "fdcf1819fe3425f1c21400f32f7414d69118a7fd29d5b0e48ff8b64b00623990",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_assoc",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "d6541a570d48fe3c4950f6f00783091fbcc88d8e26a8a6560a0b8a5e51c9c7b7",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_reverse",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "014cac26d975fa4bbdb22bddb8eca75c9fe4b953cbf0cf1c62f61cd56a0a43ed",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_word",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "4b7c2696c71ba839dff510e7364f9757c75bc59979365f40ff39a3dfe51a779f",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "phase_passive",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "e68bb4d6cb993799beeefae105b48d2f64bf42a202787215e2d7beda769c7348",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "7d8f150f42f2cac446bf683c1d914396d9e6aae16c467e47852a60042abed8c6",
       "mutation_rejected": "ill_typed_source"
     },
     {

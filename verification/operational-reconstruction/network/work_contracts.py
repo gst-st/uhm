@@ -1060,6 +1060,104 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def phase(name):
+        """Contact responses, inversion and the passive signed exchange."""
+        i, j, k, t, u, v, w, x, y, z = 'ijktuvwxyz'
+        a, low, high, pair, left, right = map(op, ('a', 'F', 'H', 'p', 'U', 'V'))
+        step, neg, q, le = map(op, ('J', 'n', 'q', 'L'))
+
+        def eq(first, second, domain='X'):
+            return 'id', domain, first, second
+
+        def law(symbol):
+            return quantify(xs('ijuv'), eq(symbol(a(i, u), a(j, v)),
+                                            a(symbol(i, j), symbol(u, v))))
+
+        binary = arity('X', 'X', 'X')
+        carrier = [('X', universe), (z, 'X'), ('a', binary)]
+        idle = [('l', quantify(xs(t), eq(a(z, t), t))),
+                ('r', quantify(xs(t), eq(a(t, z), t)))]
+        common = [('H', binary)]
+        response = [('F', binary)]
+        low_axis = ('low', quantify(xs(t), eq(low(t, z), t)))
+        dark = ('dark', quantify(xs(t), eq(low(t, t), z)))
+        if name in ('reflect', 'through', 'idle', 'compare', 'batch', 'recover'):
+            def inv(arg):
+                return low(z, arg)
+
+            def batch(first, second):
+                return low(first, inv(second))
+
+            primitive = [('X', universe), (z, 'X'), *response]
+            med = ('med', quantify(xs('ijuv'), eq(low(low(i, j), low(u, v)),
+                                                  low(low(i, u), low(j, v)))))
+            if name == 'reflect':
+                return telescope([*primitive, low_axis, dark, med, (x, 'X')], eq(inv(inv(x)), x))
+            if name == 'through':
+                return telescope([*primitive, dark, med, *xs('xy')], eq(inv(low(x, y)), low(inv(x), inv(y))))
+            if name == 'idle':
+                return telescope([*primitive, low_axis, (x, 'X')], eq(batch(x, z), x))
+            if name == 'recover':
+                diff = ('diff', quantify(xs('ij'), eq(low(i, j), a(i, inv(j)))))
+                return telescope([*primitive, ('a', binary), *xs('xy'), diff,
+                                  ('rev', eq(inv(inv(y)), y))], eq(batch(x, y), a(x, y)))
+            outer = low if name == 'compare' else batch
+            return telescope([*primitive, dark, med, *xs('xyuv')],
+                             eq(outer(batch(x, u), batch(y, v)), batch(outer(x, y), outer(u, v))))
+        join = ('join', law(low))
+        pool = ('pool', law(high))
+        if name in ('compensate', 'common'):
+            front = [*carrier, *response, *common, *idle, join]
+            silent = ('dark', eq(low(high(y, z), low(y, z)), z))
+            if name == 'compensate':
+                return telescope([
+                    *front, low_axis, *xs('xy'), ('high', eq(high(y, z), y)), silent],
+                    eq(a(y, low(x, y)), x))
+            return telescope([
+                *front, pool, low_axis, ('high', quantify(xs(t), eq(high(t, z), t))),
+                *xs('xy'), silent, ('twin', eq(high(high(y, z), low(y, z)), a(y, y)))],
+                eq(high(x, y), a(x, y)))
+        if name in ('swap', 'assoc'):
+            shared = ('shared', quantify(xs('ij'), eq(high(i, j), a(i, j))))
+            args = [*carrier, *common, *idle, pool, shared, *xs('xy')]
+            if name == 'swap':
+                return telescope(args, eq(a(x, y), a(y, x)))
+            return telescope([*args, (w, 'X')], eq(a(a(x, y), w), a(x, a(y, w))))
+
+        args = [*carrier, *response, *idle, join]
+        if name == 'difference':
+            return telescope([*args, low_axis, *xs('xy')], eq(low(x, y), a(x, low(z, y))))
+        if name == 'reverse':
+            return telescope([*args, low_axis, dark, (y, 'X'), ('undo', eq(a(y, low(z, y)), z))],
+                             eq(low(z, low(z, y)), y))
+
+        pack = ('p', arity('X', 'X', 'Y'))
+        if name == 'word':
+            update = arity('Y', 'Y')
+            first = eq(left(pair(i, j)), pair(low(i, j), j), 'Y')
+            second = eq(right(pair(i, j)), pair(i, a(j, i)), 'Y')
+            return telescope([
+                *args, dark, ('Y', universe), pack, ('U', update), ('V', update),
+                ('first', quantify(xs('ij'), first)), ('second', quantify(xs('ij'), second)),
+                *xs('xy'), ('undo', eq(a(y, low(x, y)), x))],
+                eq(left(right(left(pair(x, y)))), pair(low(z, y), x), 'Y'))
+        if name == 'passive':
+            def ords(names, value):
+                return quantify([(s, 'R') for s in names], value)
+
+            trans = ords('ijk', arity(le(i, j), le(j, k), le(i, k)))
+            anti = ords('ij', arity(le(i, j), le(j, i), eq(i, j, 'R')))
+            turn = quantify(xs('ij'), eq(step(pair(i, j)), pair(neg(j), i), 'Y'))
+            passive = quantify(xs('ij'), le(q(step(pair(i, j))), q(pair(i, j))))
+            return telescope([
+                ('X', universe), ('Y', universe), ('R', universe), pack,
+                ('n', arity('X', 'X')), ('J', arity('Y', 'Y')),
+                ('q', arity('Y', 'R')), ('L', arity('R', 'R', universe)), ('turn', turn),
+                ('twice', quantify(xs(i), eq(neg(neg(i)), i))), ('passive', passive),
+                ('trans', trans), ('anti', anti), *xs('xy')],
+                eq(q(step(pair(x, y))), q(pair(x, y)), 'R'))
+        raise ValueError(name)
+
     def branch(name):
         """Phase update, generated runs and rotation of conditional counts."""
         a, b, e, i, j, n, r, t, x, y, z = 'abeijnrtxyz'
@@ -2737,6 +2835,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'born_' + name: (lambda key=name: born(key))
                for name in ('origin', 'flow', 'potential', 'return', 'gain', 'channel',
                             'even', 'recursion', 'square')},
+            **{'phase_' + name: (lambda key=name: phase(key))
+               for name in ('reflect', 'through', 'idle', 'compare', 'batch', 'recover',
+                            'compensate', 'common', 'difference', 'swap', 'assoc', 'reverse', 'word', 'passive')},
             **{'branch_' + name: (lambda key=name: branch(key))
                for name in ('update', 'fixed', 'emit', 'window', 'cycle', 'balance')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
@@ -3094,6 +3195,51 @@ def install(app, arity, quantify, telescope, universe):
         # F(n) = n(n-1) satisfies the same second difference with altered slope.
         ('ActionBornLaw.vr', 'pi-id', 'born_square', None,
          'one:Path<R>(F(succ(z)),d)', 'one:Path<R>(F(succ(z)),e)'),
+        # Integer subtraction with z=0 refutes each altered one-contact
+        # circuit below. In particular, reverting a wire changes its sign.
+        ('ActionInterference.vr', 'pi-id', 'phase_reflect', None,
+         'x:X):F(z,F(z,x))==x', 'x:X):F(z,F(z,x))==z'),
+        ('ActionInterference.vr', 'pi-id', 'phase_through', None,
+         'x:X,y:X):F(z,F(x,y))==F(F(z,x),F(z,y))', 'x:X,y:X):F(z,F(x,y))==F(F(z,y),F(z,x))'),
+        ('ActionInterference.vr', 'pi-id', 'phase_idle', None,
+         'x:X):F(x,F(z,z))==x', 'x:X):F(F(z,z),x)==x'),
+        ('ActionInterference.vr', 'pi-id', 'phase_compare', None,
+         'F(F(x,F(z,u)),F(y,F(z,v)))==F(F(x,y),F(z,F(u,v)))',
+         'F(F(x,F(z,u)),F(y,F(z,v)))==F(F(x,y),F(z,F(v,u)))'),
+        ('ActionInterference.vr', 'pi-id', 'phase_batch', None,
+         '==F(F(x,F(z,y)),F(z,F(u,F(z,v))))', '==F(F(x,F(z,y)),F(z,F(u,F(v,z))))'),
+        ('ActionInterference.vr', 'pi-id', 'phase_recover', None,
+         '):F(x,F(z,y))==a(x,y)', '):F(x,F(y,z))==a(x,y)'),
+        # With both readers projecting their first input the revised second
+        # pass is legal, yet y+F(x,y)=x fails for y=1 on integer addition.
+        ('ActionInterference.vr', 'pi-id', 'phase_compensate', None,
+         'high:Path<X>(H(y,z),y),dark:Path<X>(F(H(y,z),F(y,z)),z)',
+         'high:Path<X>(H(y,z),y),dark:Path<X>(F(H(y,z),F(y,z)),y)'),
+        # F subtracts but H projects the first input. A single copy is
+        # reproduced and the right input no longer contributes to H.
+        ('ActionInterference.vr', 'pi-id', 'phase_common', None,
+         'twin:Path<X>(H(H(y,z),F(y,z)),a(y,y))', 'twin:Path<X>(H(H(y,z),F(y,z)),y)'),
+        # A constant zero F ignores its left input.
+        ('ActionInterference.vr', 'pi-id', 'phase_difference', None,
+         'F(t,z),t),x:X,y:X\n    ):F(x,y)', 'F(t,z),z),x:X,y:X\n    ):F(x,y)'),
+        # Making H a projection preserves composition on arbitrary carriers,
+        # including the noncommutative free monoid and nonassociative
+        # unital binary trees respectively.
+        ('ActionInterference.vr', 'pi-id', 'phase_swap', None,
+         'H(i,j),a(i,j)),x:X,y:X\n    ):a(x,y)', 'H(i,j),i),x:X,y:X\n    ):a(x,y)'),
+        ('ActionInterference.vr', 'pi-id', 'phase_assoc', None,
+         'H(i,j),a(i,j)),x:X,y:X,w:X', 'H(i,j),i),x:X,y:X,w:X'),
+        # A single sign flip does not reproduce the signal 1 over integers.
+        ('ActionInterference.vr', 'pi-id', 'phase_reverse', None,
+         '):F(z,F(z,y))==y', '):F(z,y)==y'),
+        # Feed the difference into both contacts. The input (1,0)
+        # now produces (2,-1) rather than (0,1).
+        ('ActionInterference.vr', 'pi-id', 'phase_word', None,
+         'V(p(i,j)),p(i,a(j,i))', 'V(p(i,j)),p(i,F(j,i))'),
+        # The reading x^2 is unchanged under a half turn, but changes
+        # under one signed interchange on the pair (1,0).
+        ('ActionInterference.vr', 'pi-id', 'phase_passive', None,
+         'L(q(J(p(i,j))),q(p(i,j)))', 'L(q(J(J(p(i,j)))),q(p(i,j)))'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

@@ -63,9 +63,28 @@ $$
 
 Every additive, shift-invariant evaluation supported on this orbit gives these same shares after normalization. [A returning switch](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBornSource.lean) implements the law as an Actica action. For deposits $a,b$ it adds $b$ modulo $a+b$ and reports the second port on wraparound. Sampling every $a+b$ steps from zero misses every such report when $a>0$. A rule for choosing a phase is indispensable for interpreting one trial. [Sampling test](../../reference/falsifiability#born-trial)
 
-**What this covers.** A specified circuit may form $z_i=\sum_k\overline{v_k}u_{ik}$ before metering. Separate preparation and effect components add **after** metering. This yields the [mixed-state ratio and the seven-level readout bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBornReadout.lean) when the total output is calibrated. The pure port theorem allows any finite number of ports. A common denominator cancels in rational ratios. Arbitrary complex amplitudes require a further extension, for instance continuity of normalized readings away from zero total input. The choice of analysis circuit, phase symmetry and physical validity of the balances remain open to experiment. [Verum proofs of the structural steps](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionBornLaw.vr)
+**What this covers.** A specified circuit may form $z_i=\sum_k\overline{v_k}u_{ik}$ before metering. Separate preparation and effect components add **after** metering. This yields the [mixed-state ratio and the seven-level readout bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBornReadout.lean) when the total output is calibrated. The pure port theorem allows any finite number of ports. A common denominator cancels in rational ratios. Arbitrary complex amplitudes require a further extension, for instance continuity of normalized readings away from zero total input. The following experiment replaces the assumed turn symmetry with tests of the circuit and its balances. [Verum proofs of the structural steps](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionBornLaw.vr)
 
 The [effect-space theorem of Busch](https://arxiv.org/abs/quant-ph/9909073) starts with a probability assignment on quantum effects. Here the starting data are a circuit and repeated readings. The conclusion concerns that particular class of instruments. The general instrument model below still takes the probability rule as input.
+
+### Can the meter acquire phase symmetry from feedback? {#phase-origin}
+
+Build the [two outputs from one comparison](/docs/core/foundations/selection-of-dynamics#contact-origin). Choose a reproducible pulse. Repetitions and comparison with the blank implement [signed pulse counts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseWord.lean). Neither infinite order of the pulse nor distinct phases are assumed. The meter must give the same answer for preparations that are indistinguishable under all the declared comparisons.
+
+**[P] One device, two connections.** Keep the zero, positive reference, separated-port additivity and bounded buffer above. Two contacts in parallel compare two pairs component by component. Inside a single pair one contact instead acts on its two entries. Use the same measured gain in both connections. The reference run with one blank input fixes this gain at $2$. For a passive leg with charged input $I$ and output $O$, demand $kO\le B+kI$ for every repetition count $k$, with some finite reserve $B$ for that setting. This permits losses and excludes a continuing unmetered supply. The response must repeat identically and any reset cost must be included.
+
+**[T] A single reference direction suffices.** Omit the rotation assumption. The external scan against $e$ still fixes the second difference of every row. Consequently $w(x,y)-c(x^2+y^2)=a_y+b_y x$. On the first axis this residual vanishes at zero and one, hence everywhere. Now feed the two outputs of the internal contact straight back.
+
+$$
+(t,0)\longrightarrow(t,t)\longrightarrow(2t,0),\qquad
+4ct^2\le 2w(t,t)\le 4ct^2.
+$$
+
+The two bounds follow from passivity of the second and first passes respectively. Change the sign of the first entry by comparing with the blank, retaining the second entry. Require passivity of this operation in both directions at unit gain. It forces $w(-t,t)=w(t,t)$. Each row $y=t\ne0$ now has two distinct zeros of its affine residual. Thus $w(z)=c|z|^2$ and $w(-y,x)=w(x,y)$. Conversely the square passes every leg. [One-axis proof and independent controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseEcho.lean)
+
+This also forces [distinct pulse counts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseFrame.lean). If two counts coincided, their nonzero difference would read zero on the first axis. Every nonzero generated pair has period four under the constructed turn. A finite register cannot pass the exact unbounded protocol. The conclusion is restricted to the generated signals.
+
+[The event-count theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseExperiment.lean) combines these tests with the independent register conditions above. The square alone says nothing about which port reports next. The result fixes a reading on a lattice. A continuously tunable physical phase, the availability of the contacts in nature and the coupling to single events each need independent evidence. [Alternative experiment and rejection criteria](/docs/reference/falsifiability#address-trial)
 
 ## 3. The Born rule {#3-правило-борна}
 

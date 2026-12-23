@@ -52,29 +52,28 @@ def Sweep : Prop := ∃ m n : Int, 0 < n ∧
 
 def Tests : Prop := w ⟨0,0⟩ = 0 ∧ 0 < w unit ∧ (∀ z, w (turn z) = w z) ∧ Sweep w
 
-theorem scan (h : Tests w) (x y : Int) :
-    w ⟨x+1,y⟩ + w ⟨x-1,y⟩ = w ⟨x,y⟩ + w ⟨x,y⟩ + (w unit + w unit) := by
-  obtain ⟨zero,pos,_,m,n,hn,ref,s⟩ := h
+theorem gain {m n : Int} (zero : w ⟨0,0⟩ = 0) (pos : 0 < w unit)
+    (ref : Buffered (m*(w unit + w ⟨0,0⟩)) (n*(w unit + w unit))) : m = n+n := by
   have cal := (noLeak _ _).mp ref
   rw [zero,Int.add_zero,Int.mul_add,← Int.add_mul] at cal
-  have gain := Int.eq_of_mul_eq_mul_right (Int.ne_of_gt pos) cal
+  exact Int.eq_of_mul_eq_mul_right (Int.ne_of_gt pos) cal
+
+theorem row (zero : w ⟨0,0⟩ = 0) (pos : 0 < w unit) (sweep : Sweep w) (x y : Int) :
+    w ⟨x+1,y⟩ + w ⟨x-1,y⟩ = w ⟨x,y⟩ + w ⟨x,y⟩ + (w unit + w unit) := by
+  obtain ⟨m,n,hn,ref,s⟩ := sweep
   have eq := (noLeak _ _).mp (s ⟨x,y⟩)
   simp only [unit,plus,minus,Int.add_zero,Int.sub_zero] at eq
-  rw [gain, Int.add_mul, ← Int.mul_add] at eq
+  rw [gain w zero pos ref, Int.add_mul, ← Int.mul_add] at eq
   have f := Int.eq_of_mul_eq_mul_left (Int.ne_of_gt hn) eq
   unfold unit
   omega
 
-private theorem extend (h : Tests w) (y : Int)
-    (zero : w ⟨0,y⟩ = w unit * (y*y))
-    (one : w ⟨1,y⟩ = w unit * (1+y*y)) (x : Int) :
-    w ⟨x,y⟩ = w unit * (x*x+y*y) := by
-  let P (k : Int) := w ⟨k,y⟩ = w unit * (k*k+y*y)
-  have base : P 0 ∧ P 1 := by simpa [P] using And.intro zero one
-  have step (k : Int) (mid : P k) : P (k-1) ↔ P (k+1) := by
-    have f := scan w h k y
-    simp only [P,Int.sub_mul,Int.mul_sub,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one] at mid ⊢
-    constructor <;> intro g <;> omega
+theorem scan (h : Tests w) (x y : Int) :
+    w ⟨x+1,y⟩ + w ⟨x-1,y⟩ = w ⟨x,y⟩ + w ⟨x,y⟩ + (w unit + w unit) :=
+  row w h.1 h.2.1 h.2.2.2 x y
+
+theorem propagate (P : Int → Prop) (base : P 0 ∧ P 1)
+    (step : ∀ k, P k → (P (k-1) ↔ P (k+1))) (x : Int) : P x := by
   have up (n : Nat) : P n ∧ P (n+1) := by
     induction n with
     | zero => exact base
@@ -90,6 +89,17 @@ private theorem extend (h : Tests w) (y : Int)
   cases x with
   | ofNat n => exact (up n).1
   | negSucc n => exact (down (n+1)).1
+
+private theorem extend (h : Tests w) (y : Int)
+    (zero : w ⟨0,y⟩ = w unit * (y*y))
+    (one : w ⟨1,y⟩ = w unit * (1+y*y)) (x : Int) :
+    w ⟨x,y⟩ = w unit * (x*x+y*y) := by
+  let P (k : Int) := w ⟨k,y⟩ = w unit * (k*k+y*y)
+  refine propagate P (by simpa [P] using And.intro zero one) ?_ x
+  intro k mid
+  have f := scan w h k y
+  simp only [P,Int.sub_mul,Int.mul_sub,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one] at mid ⊢
+  constructor <;> intro g <;> omega
 
 theorem square (h : Tests w) (z : G) : w z = w unit * sq z := by
   have rot (x y : Int) : w ⟨-y,x⟩ = w ⟨x,y⟩ := h.2.2.1 ⟨x,y⟩

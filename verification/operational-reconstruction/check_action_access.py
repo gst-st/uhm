@@ -246,7 +246,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaContactSymmetry', 'ActicaBranchDriver', 'ActicaBranchExecution',
            'ActicaBranchCounts', 'ActicaBranchLaw', 'ActicaBranchSampling',
            'ActicaBranchFlux', 'ActicaBranchClass', 'ActicaBornChannel', 'ActicaBornTransfer',
-           'ActicaBornReadout', 'ActicaBornSource', 'ActicaBornLimit')
+           'ActicaBornReadout', 'ActicaBornSource', 'ActicaBornLimit',
+           'ActicaContactAlgebra', 'ActicaContactObservation', 'ActicaOneContact',
+           'ActicaPhaseFreedom', 'ActicaPhaseMeter', 'ActicaPhaseWord', 'ActicaPhaseFrame',
+           'ActicaPhaseEcho', 'ActicaPhaseExperiment')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'SevenReadout')
@@ -306,6 +309,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/BranchDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/BornDynamics.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/PhaseDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -475,6 +480,27 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.BornReadout.' + name for name in ('amplitude', 'raw', 'Complete'))
         public.update('UHM.BornSource.' + name for name in ('drum', 'fee', 'meter', 'pulse'))
         public.update('UHM.BornLimit.' + name for name in ('Above', 'reports', 'norm'))
+        public.add('UHM.ContactAlgebra.Contact')
+        public.update('UHM.ContactAlgebra.Contact.' + name for name in ('inv', 'spin', 'mix', 'ofGroup'))
+        public.update('UHM.ContactObservation.' + name for name in (
+            'Gate', 'Lab', 'Cmd', 'device', 'transition', 'put', 'control', 'listen', 'physical',
+            'same', 'Signal', 'prepare', 'port', 'Tested', 'contact'))
+        public.update('UHM.PhaseFreedom.' + name for name in (
+            'Mode', 'Key', 'Signal', 'Cell', 'Address', 'origin', 'opposite', 'reflect', 'both',
+            'drive', 'step', 'key', 'place', 'localLab', 'lab', 'total', 'single', 'solitary',
+            'split', 'turned'))
+        public.update('UHM.PhaseMeter.' + name for name in (
+            'transverse', 'axis', 'pair', 'form', 'excess', 'Lines', 'Passive', 'Checks',
+            'size', 'deficit', 'Matched', 'omitRoute'))
+        public.update('UHM.PhaseWord.' + name for name in ('copies', 'multiples', 'send', 'parallel'))
+        public.update('UHM.PhaseFrame.' + name for name in (
+            'reading', 'load', 'Balance', 'Address', 'Calibrated'))
+        public.update('UHM.OneContact.' + name for name in (
+            'Test', 'inv', 'op', 'Test.contact', 'Source', 'Source.primitive', 'Source.lab',
+            'Source.expand', 'Source.actual', 'Source.Tested', 'Source.contact'))
+        public.update('UHM.PhaseEcho.' + name for name in (
+            'residual', 'direct', 'twin', 'reverse', 'Echo', 'leg', 'control', 'flip', 'Cycle', 'Protocol'))
+        public.update('UHM.PhaseExperiment.' + name for name in ('source', 'value', 'sample'))
         if args.diakrisis:
             public.update('UHM.FirstDistinction.' + name for name in ('gate', 'probe'))
             public.update('Diakrisis.ActicaSymmetry.Genesis.' + name for name in (
