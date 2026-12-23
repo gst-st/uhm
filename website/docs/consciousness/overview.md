@@ -24,6 +24,10 @@ These distinctions describe access from different positions. A person can make a
 
 [T] In the [two-site example](/docs/core/foundations/possible-futures#joint), a comparison with a fixed reference separates the two states. Reversing every outcome, including those of all references, preserves the entire action law. An observer can use the distinction while that law alone provides no invariant way to call one side positive. This concerns the orientation of labels. Inferring how either side feels requires [independent evidence about experience](https://arxiv.org/abs/2004.03541).
 
+## Can I see more than I can predict? {#visible-now}
+
+[T] Yes. In the [two-slot source](/docs/core/foundations/selection-of-dynamics#observer), a reference separates 25 present records. When an unobserved resource can change at each step, the finest description with a guaranteed next value retains nine classes. Reusing the same resource twice restores the full record. Intervene on resource reuse before interpreting a failed prediction as erasure of memory.
+
 ## Which information reaches a decision? {#access}
 
 Consider two histories followed by the same inhalation, one after four completed exhalations and one after five. Present phase answers the question “in or out?” Both histories look the same to this reader. The correct parity answers differ. A remembered bit toggled at every completion suffices for the second question if it was initialized correctly, every completion was counted and there were no extra toggles. [Counting and following](./empirical/breath-observers) uses this contrast to separate a current reading from retained history.

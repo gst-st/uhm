@@ -11,6 +11,8 @@ Two observers each have two buttons and see a plus or a minus. Can the answers a
 
 [T] The [same space of records](/docs/core/foundations/possible-futures#joint) admits strictly positive rational assignments with any rational score $-4<S<4$ and identical uniform marginals. Even a completely known order of completion cannot exclude $S=3$. What must be tested is the connection between observed counts, responses to repeated actions and a common comparison across settings. The [global assignment problem](https://arxiv.org/abs/1102.0264) concerns an additional consistency condition across contexts.
 
+[T] For the symmetric family the [converse construction](./selection-of-dynamics#interval) gives every possible common mixed response. At $S=8/3$ with total mass 12 the two right programs together can read 22, 24 or 26 in integer units. Matching the original table leaves all three open.
+
 ## Which readings count as evidence? {#data}
 
 [P] For each setting pair $i,j\in\{0,1\}$ use four nonnegative integer masses $c_{ij}^{++},c_{ij}^{+-},c_{ij}^{-+},c_{ij}^{--}$ with the same total $D>0$. This includes rational probabilities after clearing denominators. Write $H_{ij}$ for the mass of agreements. The usual signed correlation and CHSH score are

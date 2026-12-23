@@ -509,6 +509,10 @@ The erased copy abstained 328 times. No new instruction was allowed on that copy
 
 [Lean instrument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Accumulation.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_accumulation.py) · [Verum identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactGrowth.vr)
 
+### Can one law explain the whole table and the hidden reading? {#selection-overlap}
+
+[P] In the [paired probe protocol](/docs/core/foundations/selection-of-dynamics#experiment) keep the right-only sequence out of calibration. Register the reading unit and uncertainty first. For the exact table with weights 5 and 1 the two rows must return the same value, one of 22, 24 and 26. Also compare acting before and after assembly on all partial records where the operation can be replayed. Identical frequencies on the two sides alone cannot certify composition.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

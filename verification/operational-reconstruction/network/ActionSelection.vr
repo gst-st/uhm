@@ -1,0 +1,220 @@
+// W carries the joint run. p and q send its labelled inputs and
+// binary operation to the two factors. The result z belongs to the
+// generated part of W, expressed by induction over arbitrary families.
+public theorem selection_graph(
+    I:Type,T:Type,X:Type,W:Type,
+    leaf:fn(I)->T,node:fn(T,T)->T,seed:fn(I)->X,act:fn(X,X)->X,
+    start:fn(I)->W,pair:fn(W,W)->W,p:fn(W)->T,q:fn(W)->X,ev:fn(T)->X,
+    first:fn<i:meta I>()->Path<T>(p(start(i)),leaf(i)),
+    second:fn<i:meta I>()->Path<X>(q(start(i)),seed(i)),
+    fst:fn<u:meta W,v:meta W>()->Path<T>(p(pair(u,v)),node(p(u),p(v))),
+    snd:fn<u:meta W,v:meta W>()->Path<X>(q(pair(u,v)),act(q(u),q(v))),
+    init:fn<i:meta I>()->Path<X>(ev(leaf(i)),seed(i)),
+    step:fn<s:meta T,t:meta T>()->Path<X>(ev(node(s,t)),act(ev(s),ev(t))),
+    z:W,generated:fn<M:meta fn(W)->Type>(
+      fn<i:meta I>()->M(start(i)),fn<u:meta W,v:meta W>(M(u),M(v))->M(pair(u,v))
+    )->M(z)):q(z)==ev(p(z))
+proof {
+    have base: forall i:I. q(start(i))==ev(p(start(i)))
+        by intro(i), rewrite(first(i)), rewrite(init(i)), exact(second(i));
+    have combine: forall u:W. forall v:W. forall h:Path<X>(q(u),ev(p(u))).
+         forall k:Path<X>(q(v),ev(p(v))). q(pair(u,v))==ev(p(pair(u,v)))
+        by intro(u), intro(v), intro(h), intro(k), rewrite(fst(u,v)), rewrite(snd(u,v)),
+          rewrite(step(p(u),p(v))), rewrite(h), rewrite(k), reflexivity;
+    exact(generated(|w:W| q(w)==ev(p(w)),base,combine));
+}
+
+// The carrier, inputs, operation and chosen result can all depend on r.
+// Only the first projection is tied to a single free result t. The
+// joint derivation for each r need not have a common syntactic witness.
+public theorem selection_uniform(
+    I:Type,T:Type,A:Type,X:fn(A)->Type,leaf:fn(I)->T,node:fn(T,T)->T,
+    seed:fn<r:meta A>(I)->X(r),act:fn<r:meta A>(X(r),X(r))->X(r),
+    ev:fn<r:meta A>(T)->X(r),
+    init:fn<r:meta A,i:meta I>()->Path<X(r)>(ev(r,leaf(i)),seed(r,i)),
+    step:fn<r:meta A,u:meta T,v:meta T>()->Path<X(r)>(ev(r,node(u,v)),act(r,ev(r,u),ev(r,v))),
+    t:T,chosen:fn<r:meta A>()->X(r),p:fn(A)->T,q:fn<r:meta A>()->X(r),
+    left:fn<r:meta A>()->Path<T>(p(r),t),
+    right:fn<r:meta A>()->Path<X(r)>(q(r),chosen(r)),
+    joint:fn<r:meta A,M:meta fn(T,X(r))->Type>(
+      fn<i:meta I>()->M(leaf(i),seed(r,i)),
+      fn<u:meta T,v:meta T,x:meta X(r),y:meta X(r)>(M(u,x),M(v,y))->M(node(u,v),act(r,x,y))
+    )->M(p(r),q(r)),
+    k:A):chosen(k)==ev(k,t)
+proof {
+    have base: forall i:I. seed(k,i)==ev(k,leaf(i))
+        by intro(i), rewrite(init(k,i)), reflexivity;
+    have combine: forall u:T. forall v:T. forall x:X(k). forall y:X(k).
+          forall h:Path<X(k)>(x,ev(k,u)). forall g:Path<X(k)>(y,ev(k,v)).
+          act(k,x,y)==ev(k,node(u,v))
+        by intro(u), intro(v), intro(x), intro(y), intro(h), intro(g),
+          rewrite(h), rewrite(g), rewrite(step(k,u,v)), reflexivity;
+    rewrite < right(k);
+    rewrite < left(k);
+    exact(joint(k,|u:T| |x:X(k)| x==ev(k,u),base,combine));
+}
+
+// Conversely any one tree evaluated in two systems lands inside every
+// relation containing the paired inputs and closed under paired action.
+public theorem selection_transport(
+    I:Type,T:Type,X:Type,Y:Type,leaf:fn(I)->T,node:fn(T,T)->T,
+    a:fn(X,X)->X,b:fn(Y,Y)->Y,f:fn(T)->X,g:fn(T)->Y,R:fn(X,Y)->Type,
+    left:fn<u:meta T,v:meta T>()->Path<X>(f(node(u,v)),a(f(u),f(v))),
+    right:fn<u:meta T,v:meta T>()->Path<Y>(g(node(u,v)),b(g(u),g(v))),
+    base:fn<i:meta I>()->R(f(leaf(i)),g(leaf(i))),
+    closed:fn<x:meta X,y:meta Y,p:meta X,q:meta Y>(R(x,y),R(p,q))->R(a(x,p),b(y,q)),
+    t:T,tree:fn<M:meta fn(T)->Type>(
+      fn<i:meta I>()->M(leaf(i)),fn<u:meta T,v:meta T>(M(u),M(v))->M(node(u,v))
+    )->M(t)):R(f(t),g(t))
+proof {
+    have step: forall u:T. forall v:T. forall h:R(f(u),g(u)). forall k:R(f(v),g(v)).
+          R(f(node(u,v)),g(node(u,v)))
+        by intro(u), intro(v), intro(h), intro(k), rewrite(left(u,v)), rewrite(right(u,v)),
+          exact(closed(f(u),g(u),f(v),g(v),h,k));
+    exact(tree(|u:T| R(f(u),g(u)),base,step));
+}
+
+// Uniqueness is tested in the free source itself. No premise says its
+// evaluator is injective or acts as the identity on arbitrary trees.
+public theorem selection_unique(
+    I:Type,T:Type,leaf:fn(I)->T,node:fn(T,T)->T,ev:fn(T)->T,
+    init:fn<i:meta I>()->Path<T>(ev(leaf(i)),leaf(i)),
+    step:fn<u:meta T,v:meta T>()->Path<T>(ev(node(u,v)),node(ev(u),ev(v))),
+    s:T,t:T,
+    first:fn<M:meta fn(T)->Type>(
+      fn<i:meta I>()->M(leaf(i)),fn<u:meta T,v:meta T>(M(u),M(v))->M(node(u,v))
+    )->M(s),
+    second:fn<M:meta fn(T)->Type>(
+      fn<i:meta I>()->M(leaf(i)),fn<u:meta T,v:meta T>(M(u),M(v))->M(node(u,v))
+    )->M(t),same:Path<T>(ev(s),ev(t))):s==t
+proof {
+    have combine: forall u:T. forall v:T. forall h:Path<T>(ev(u),u).
+        forall k:Path<T>(ev(v),v). ev(node(u,v))==node(u,v)
+        by intro(u), intro(v), intro(h), intro(k), rewrite(step(u,v)),
+           rewrite(h), rewrite(k), reflexivity;
+    have atS: ev(s)==s by exact(first(|u:T| ev(u)==u,init,combine));
+    have atT: ev(t)==t by exact(second(|u:T| ev(u)==u,init,combine));
+    rewrite < atS;
+    rewrite < atT;
+    exact(same);
+}
+
+// Even when only records agree on inputs, an action that descends
+// through the records preserves the diagonal on all joint results.
+public theorem selection_diagonal(
+    I:Type,X:Type,Y:Type,f:fn(I)->X,g:fn(I)->X,act:fn(X,X)->X,
+    mark:fn(X)->Y,combine:fn(Y,Y)->Y,
+    agree:fn<i:meta I>()->Path<Y>(mark(f(i)),mark(g(i))),
+    factor:fn<u:meta X,v:meta X>()->Path<Y>(mark(act(u,v)),combine(mark(u),mark(v))),
+    a:X,b:X,joint:fn<M:meta fn(X,X)->Type>(
+      fn<i:meta I>()->M(f(i),g(i)),
+      fn<u:meta X,v:meta X,x:meta X,y:meta X>(M(u,v),M(x,y))->M(act(u,x),act(v,y))
+    )->M(a,b)):mark(a)==mark(b)
+proof {
+    have step: forall u:X. forall v:X. forall x:X. forall y:X.
+          forall h:Path<Y>(mark(u),mark(v)). forall k:Path<Y>(mark(x),mark(y)).
+          mark(act(u,x))==mark(act(v,y))
+        by intro(u), intro(v), intro(x), intro(y), intro(h), intro(k),
+          rewrite(factor(u,x)), rewrite(factor(v,y)), rewrite(h), rewrite(k), reflexivity;
+    exact(joint(|u:X| |v:X| mark(u)==mark(v),agree,step));
+}
+
+// If every pair in the support could be jointly generated from diagonal
+// inputs, any two supported results would have to agree.
+public theorem selection_rectangle(
+    I:Type,X:Type,seed:fn(I)->X,act:fn(X,X)->X,S:fn(X)->Type,
+    rectangle:fn<a:meta X,b:meta X,M:meta fn(X,X)->Type>(
+      S(a),S(b),fn<i:meta I>()->M(seed(i),seed(i)),
+      fn<u:meta X,v:meta X,x:meta X,y:meta X>(M(u,v),M(x,y))->M(act(u,x),act(v,y))
+    )->M(a,b),
+    s:X,t:X,first:S(s),second:S(t)):s==t
+proof {
+    have base: forall i:I. seed(i)==seed(i) by intro(i), reflexivity;
+    have step: forall u:X. forall v:X. forall x:X. forall y:X.
+          forall h:Path<X>(u,v). forall k:Path<X>(x,y). act(u,x)==act(v,y)
+        by intro(u), intro(v), intro(x), intro(y), intro(h), intro(k), rewrite(h), rewrite(k),
+          reflexivity;
+    exact(rectangle(s,t,|u:X| |v:X| u==v,first,second,base,step));
+}
+
+// Only the baseline d has a declared record update. At each node of a
+// mixed run any actual successor may be taken, even between binary
+// applications. The projected value remains determined throughout.
+public theorem selection_successor(
+    X:Type,Y:Type,P:fn(X,X)->Type,q:fn(X)->Y,d:fn(X)->X,next:fn(Y)->Y,
+    m:fn(X,X)->X,combine:fn(Y,Y)->Y,
+    baseline:fn<i:meta X>()->P(i,d(i)),
+    advance:fn<i:meta X>()->Path<Y>(next(q(i)),q(d(i))),
+    merge:fn<i:meta X,j:meta X,k:meta X>(P(i,j),P(i,k))->Path<Y>(q(j),q(k)),
+    project:fn<i:meta X,j:meta X>()->Path<Y>(q(m(i,j)),combine(q(i),q(j))),
+    x:X,y:Y,mixed:fn<M:meta fn(X,Y)->Type>(
+      fn<i:meta X>()->M(i,q(i)),
+      fn<i:meta X,j:meta X,u:meta Y,v:meta Y>(M(i,u),M(j,v))->M(m(i,j),combine(u,v)),
+      fn<i:meta X,j:meta X,u:meta Y>(M(i,u),P(i,j))->M(j,next(u))
+    )->M(x,y)):y==q(x)
+proof {
+    have base: forall i:X. q(i)==q(i) by intro(i), reflexivity;
+    have join: forall i:X. forall j:X. forall u:Y. forall v:Y.
+          forall a:Path<Y>(u,q(i)). forall b:Path<Y>(v,q(j)). combine(u,v)==q(m(i,j))
+        by intro(i), intro(j), intro(u), intro(v), intro(a), intro(b),
+          rewrite(project(i,j)), rewrite(a), rewrite(b), reflexivity;
+    have step: forall i:X. forall j:X. forall u:Y.
+          forall a:Path<Y>(u,q(i)). forall b:P(i,j). next(u)==q(j)
+        by intro(i), intro(j), intro(u), intro(a), intro(b), rewrite(a),
+          rewrite(advance(i)), exact(merge(i,d(i),j,baseline(i),b));
+    exact(mixed(|i:X| |u:Y| u==q(i),base,join,step));
+}
+
+// Reconstruct all three splice laws from the separating coordinates.
+// The left and right coordinate carriers may be unrelated. The consumer
+// takes the three laws simultaneously at arbitrary inputs.
+public theorem selection_splice(
+    X:Type,L:Type,D:Type,l:fn(X)->L,d:fn(X)->D,m:fn(X,X)->X,r:fn(X,X)->X,
+    separate:fn<i:meta X,j:meta X>(Path<L>(l(i),l(j)),Path<D>(d(i),d(j)))->Path<X>(i,j),
+    left:fn<i:meta X,j:meta X>()->Path<L>(l(r(i,j)),l(i)),
+    right:fn<i:meta X,j:meta X>()->Path<D>(d(r(i,j)),d(j)),
+    stableL:fn<i:meta X,j:meta X,u:meta X,v:meta X>(
+      Path<L>(l(i),l(j)),Path<L>(l(u),l(v)))->Path<L>(l(m(i,u)),l(m(j,v))),
+    stableD:fn<i:meta X,j:meta X,u:meta X,v:meta X>(
+      Path<D>(d(i),d(j)),Path<D>(d(u),d(v)))->Path<D>(d(m(i,u)),d(m(j,v))),
+    x:X,a:X,b:X,c:X,e:X,K:Type,
+    use:fn(Path<X>(r(x,x),x),Path<X>(r(r(a,b),r(c,e)),r(a,e)),
+           Path<X>(m(r(a,b),r(c,e)),r(m(a,c),m(b,e))))->K):K
+proof {
+    have first: l(r(r(a,b),r(c,e)))==l(r(a,e))
+        by rewrite(left(r(a,b),r(c,e))), rewrite(left(a,b)), rewrite(left(a,e)), reflexivity;
+    have second: d(r(r(a,b),r(c,e)))==d(r(a,e))
+        by rewrite(right(r(a,b),r(c,e))), rewrite(right(c,e)), rewrite(right(a,e)), reflexivity;
+    have horizontal: l(m(r(a,b),r(c,e)))==l(r(m(a,c),m(b,e)))
+        by rewrite(left(m(a,c),m(b,e))),
+          exact(stableL(r(a,b),a,r(c,e),c,left(a,b),left(c,e)));
+    have vertical: d(m(r(a,b),r(c,e)))==d(r(m(a,c),m(b,e)))
+        by rewrite(right(m(a,c),m(b,e))),
+          exact(stableD(r(a,b),b,r(c,e),e,right(a,b),right(c,e)));
+    exact(use(separate(r(x,x),x,left(x,x),right(x,x)),
+        separate(r(r(a,b),r(c,e)),r(a,e),first,second),
+        separate(m(r(a,b),r(c,e)),r(m(a,c),m(b,e)),horizontal,vertical)));
+}
+
+// Propagate a single interchange law through arbitrary trees. f and g
+// evaluate the separate inputs, h evaluates the recombined ones.
+public theorem selection_factors(
+    I:Type,T:Type,X:Type,leaf:fn(I)->T,node:fn(T,T)->T,m:fn(X,X)->X,r:fn(X,X)->X,
+    f:fn(T)->X,g:fn(T)->X,h:fn(T)->X,
+    exchange:fn<a:meta X,b:meta X,c:meta X,e:meta X>()->
+      Path<X>(m(r(a,b),r(c,e)),r(m(a,c),m(b,e))),
+    left:fn<u:meta T,v:meta T>()->Path<X>(f(node(u,v)),m(f(u),f(v))),
+    right:fn<u:meta T,v:meta T>()->Path<X>(g(node(u,v)),m(g(u),g(v))),
+    both:fn<u:meta T,v:meta T>()->Path<X>(h(node(u,v)),m(h(u),h(v))),
+    base:fn<i:meta I>()->Path<X>(h(leaf(i)),r(f(leaf(i)),g(leaf(i)))),
+    t:T,tree:fn<M:meta fn(T)->Type>(
+      fn<i:meta I>()->M(leaf(i)),fn<u:meta T,v:meta T>(M(u),M(v))->M(node(u,v))
+    )->M(t)):h(t)==r(f(t),g(t))
+proof {
+    have step: forall u:T. forall v:T. forall p:Path<X>(h(u),r(f(u),g(u))).
+          forall q:Path<X>(h(v),r(f(v),g(v))). h(node(u,v))==r(f(node(u,v)),g(node(u,v)))
+        by intro(u), intro(v), intro(p), intro(q), rewrite(both(u,v)),
+          rewrite(left(u,v)), rewrite(right(u,v)), rewrite(p), rewrite(q),
+          exact(exchange(f(u),g(u),f(v),g(v)));
+    exact(tree(|u:T| h(u)==r(f(u),g(u)),base,step));
+}

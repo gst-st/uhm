@@ -913,6 +913,158 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def selection(name):
+        """Induction principles for joint generation and single-tree selection."""
+        i, u, v, x, y, r = 'iuvxyr'
+        s, t, a, b = 'stab'
+        leaf, node, seed, act, ev, pred = map(op, ('leaf', 'node', 'seed', 'act', 'ev', 'M'))
+
+        def eq(domain, left, right):
+            return 'id', domain, left, right
+
+        def over(domain, names, body):
+            return quantify([(n, domain) for n in names], body)
+
+        def binary(domain):
+            return arity(domain, domain, domain)
+
+        def types(names):
+            return [(n, universe) for n in names]
+
+        def tree(carrier, var, join, end):
+            return over(arity(carrier, universe), ['M'], arity(
+                over('I', i, pred(var(i))),
+                over(carrier, 'uv', arity(pred(u), pred(v), pred(join(u, v)))), pred(end)))
+
+        syntax = [('leaf', arity('I', 'T')), ('node', binary('T'))]
+        if name == 'graph':
+            start, pair, p, q = map(op, ('start', 'pair', 'p', 'q'))
+            return telescope([
+                *types('ITXW'), *syntax, ('seed', arity('I', 'X')), ('act', binary('X')),
+                ('start', arity('I', 'W')), ('pair', binary('W')), ('p', arity('W', 'T')),
+                ('q', arity('W', 'X')), ('ev', arity('T', 'X')),
+                ('first', over('I', i, eq('T', p(start(i)), leaf(i)))),
+                ('second', over('I', i, eq('X', q(start(i)), seed(i)))),
+                ('fst', over('W', 'uv', eq('T', p(pair(u, v)), node(p(u), p(v))))),
+                ('snd', over('W', 'uv', eq('X', q(pair(u, v)), act(q(u), q(v))))),
+                ('init', over('I', i, eq('X', ev(leaf(i)), seed(i)))),
+                ('step', over('T', 'st', eq('X', ev(node(s, t)), act(ev(s), ev(t))))),
+                ('z', 'W'), ('generated', tree('W', start, pair, 'z'))], eq('X', q('z'), ev(p('z'))))
+        if name == 'uniform':
+            carrier, chosen, p, q = map(op, ('X', 'chosen', 'p', 'q'))
+            domain = carrier(r)
+
+            def family(body):
+                return over('A', r, body)
+
+            base = over('I', i, eq(domain, ev(r, leaf(i)), seed(r, i)))
+            step = over('T', 'uv', eq(domain, ev(r, node(u, v)), act(r, ev(r, u), ev(r, v))))
+            combine = over('T', 'uv', over(domain, 'xy', arity(
+                pred(u, x), pred(v, y), pred(node(u, v), act(r, x, y)))))
+            joint = over(arity('T', domain, universe), ['M'], arity(
+                over('I', i, pred(leaf(i), seed(r, i))), combine, pred(p(r), q(r))))
+            return telescope([
+                *types('ITA'), ('X', arity('A', universe)), *syntax,
+                ('seed', family(arity('I', domain))), ('act', family(binary(domain))),
+                ('ev', family(arity('T', domain))), ('init', family(base)), ('step', family(step)),
+                ('t', 'T'), ('chosen', family(domain)), ('p', arity('A', 'T')), ('q', family(domain)),
+                ('left', family(eq('T', p(r), t))), ('right', family(eq(domain, q(r), chosen(r)))),
+                ('joint', family(joint)), ('k', 'A')], eq(carrier('k'), chosen('k'), ev('k', t)))
+        f, g = map(op, 'fg')
+        if name == 'transport':
+            first, second, link = map(op, 'abR')
+            left = over('T', 'uv', eq('X', f(node(u, v)), first(f(u), f(v))))
+            right = over('T', 'uv', eq('Y', g(node(u, v)), second(g(u), g(v))))
+            base = over('I', i, link(f(leaf(i)), g(leaf(i))))
+            closed = quantify([(x, 'X'), (y, 'Y'), ('p', 'X'), ('q', 'Y')], arity(
+                link(x, y), link('p', 'q'), link(first(x, 'p'), second(y, 'q'))))
+            return telescope([
+                *types('ITXY'), *syntax, (a, binary('X')), (b, binary('Y')), ('f', arity('T', 'X')),
+                ('g', arity('T', 'Y')), ('R', arity('X', 'Y', universe)), ('left', left),
+                ('right', right), ('base', base), ('closed', closed), (t, 'T'),
+                ('tree', tree('T', leaf, node, t))], link(f(t), g(t)))
+        if name == 'unique':
+            return telescope([
+                *types('IT'), *syntax, ('ev', arity('T', 'T')),
+                ('init', over('I', i, eq('T', ev(leaf(i)), leaf(i)))),
+                ('step', over('T', 'uv', eq('T', ev(node(u, v)), node(ev(u), ev(v))))),
+                (s, 'T'), (t, 'T'), ('first', tree('T', leaf, node, s)),
+                ('second', tree('T', leaf, node, t)), ('same', eq('T', ev(s), ev(t)))],
+                eq('T', s, t))
+        combine = quantify(xs('uvxy'), arity(pred(u, v), pred(x, y), pred(act(u, x), act(v, y))))
+        if name == 'diagonal':
+            mark, join = map(op, ('mark', 'combine'))
+            agree = over('I', i, eq('Y', mark(f(i)), mark(g(i))))
+            factor = quantify(xs('uv'), eq('Y', mark(act(u, v)), join(mark(u), mark(v))))
+            joint = over(rel, ['M'], arity(over('I', i, pred(f(i), g(i))), combine, pred(a, b)))
+            return telescope([
+                *types('IXY'), ('f', arity('I', 'X')), ('g', arity('I', 'X')), ('act', binary('X')),
+                ('mark', arity('X', 'Y')), ('combine', binary('Y')), ('agree', agree), ('factor', factor),
+                *xs('ab'), ('joint', joint)], eq('Y', mark(a), mark(b)))
+        if name == 'rectangle':
+            supp = op('S')
+            rectangle = quantify([*xs('ab'), ('M', rel)], arity(
+                supp(a), supp(b), over('I', i, pred(seed(i), seed(i))), combine, pred(a, b)))
+            return telescope([
+                *types('IX'), ('seed', arity('I', 'X')), ('act', binary('X')), ('S', arity('X', universe)),
+                ('rectangle', rectangle), *xs('st'), ('first', supp(s)), ('second', supp(t))],
+                eq('X', s, t))
+        m, splice = map(op, 'mr')
+        if name == 'successor':
+            p, q, d, advance, join = map(op, ('P', 'q', 'd', 'next', 'combine'))
+            merge = quantify(xs('ijk'), arity(p(i, j), p(i, k), eq('Y', q(j), q(k))))
+            project = quantify(xs('ij'), eq('Y', q(m(i, j)), join(q(i), q(j))))
+            pair = quantify(xs('ij'), over('Y', 'uv', arity(
+                pred(i, u), pred(j, v), pred(m(i, j), join(u, v)))))
+            step = quantify([*xs('ij'), (u, 'Y')], arity(
+                pred(i, u), p(i, j), pred(j, advance(u))))
+            mixed = over(arity('X', 'Y', universe), ['M'], arity(
+                quantify(xs(i), pred(i, q(i))), pair, step, pred(x, y)))
+            return telescope([
+                *types('XY'), ('P', rel), ('q', arity('X', 'Y')), ('d', arity('X', 'X')),
+                ('next', arity('Y', 'Y')), ('m', binary('X')), ('combine', binary('Y')),
+                ('baseline', quantify(xs(i), p(i, d(i)))),
+                ('advance', quantify(xs(i), eq('Y', advance(q(i)), q(d(i))))),
+                ('merge', merge), ('project', project), (x, 'X'), (y, 'Y'), ('mixed', mixed)],
+                eq('Y', y, q(x)))
+        c, e = 'ce'
+        exchange = eq('X', m(splice(a, b), splice(c, e)), splice(m(a, c), m(b, e)))
+        if name == 'splice':
+            left, right = map(op, 'ld')
+
+            def stable(domain, coord):
+                return quantify(xs('ijuv'), arity(
+                    eq(domain, coord(i), coord(j)), eq(domain, coord(u), coord(v)),
+                    eq(domain, coord(m(i, u)), coord(m(j, v)))))
+
+            separate = quantify(xs('ij'), arity(
+                eq('L', left(i), left(j)), eq('D', right(i), right(j)), eq('X', i, j)))
+            rectangle = eq('X', splice(splice(a, b), splice(c, e)), splice(a, e))
+            use = arity(eq('X', splice(x, x), x), rectangle, exchange, 'K')
+            return telescope([
+                *types('XLD'), ('l', arity('X', 'L')), ('d', arity('X', 'D')),
+                ('m', binary('X')), ('r', binary('X')), ('separate', separate),
+                ('left', quantify(xs('ij'), eq('L', left(splice(i, j)), left(i)))),
+                ('right', quantify(xs('ij'), eq('D', right(splice(i, j)), right(j)))),
+                ('stableL', stable('L', left)), ('stableD', stable('D', right)),
+                *xs('xabce'), ('K', universe), ('use', use)], 'K')
+        if name == 'factors':
+            h = op('h')
+
+            def value(eval_tree):
+                return over('T', 'uv', eq('X', eval_tree(node(u, v)), m(eval_tree(u), eval_tree(v))))
+
+            def factors_at(term):
+                return eq('X', h(term), splice(f(term), g(term)))
+
+            return telescope([
+                *types('ITX'), *syntax, ('m', binary('X')), ('r', binary('X')),
+                *((n, arity('T', 'X')) for n in 'fgh'), ('exchange', quantify(xs('abce'), exchange)),
+                ('left', value(f)), ('right', value(g)), ('both', value(h)),
+                ('base', over('I', i, factors_at(leaf(i)))), (t, 'T'),
+                ('tree', tree('T', leaf, node, t))], factors_at(t))
+        raise ValueError(name)
+
     def composition(name):
         """Ground equation closure, lift of classes and obstruction to a record."""
         i, j, k, l, z = 'ijklz'
@@ -2183,6 +2335,9 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('scan', 'match', 'replace', 'expand', 'need')},
             **{'composition_' + name: (lambda key=name: composition(key))
                for name in ('derivation', 'embedding', 'exclude', 'related', 'lift', 'obstacle')},
+            **{'selection_' + name: (lambda key=name: selection(key))
+               for name in ('graph', 'uniform', 'transport', 'unique', 'diagonal', 'rectangle',
+                            'successor', 'splice', 'factors')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
                for name in ('skew', 'norm', 'square', 'orthogonal', 'intervene', 'transport',
                             'triple_skew', 'triple_square', 'central_s', 'central_t', 'central_u')},
@@ -2443,6 +2598,43 @@ def install(app, arity, quantify, telescope, universe):
         ('ContactOrganization.vr', 'pi-id', 'organize_need', None,
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,t),y))->T',
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,y),y))->T'),
+        # Reverse just the first projection. Pair two distinct leaves, with
+        # X the two labels and act returning the first operand.
+        ('ActionSelection.vr', 'pi-id', 'selection_graph', None,
+         'p(pair(u,v)),node(p(u),p(v))', 'p(pair(u,v)),node(p(v),p(u))'),
+        # Let different runs choose different leaves, with the same two
+        # labelled inputs in each. Local generation alone cannot fix t.
+        ('ActionSelection.vr', 'pi-id', 'selection_uniform', None,
+         'Path<T>(p(r),t)', 'Path<T>(p(r),p(r))'),
+        # Opposite projections on two letters preserve the reversed
+        # version of the equality relation. They disagree at node(0,1).
+        ('ActionSelection.vr', 'pi-id', 'selection_transport', None,
+         'R(a(x,p),b(y,q))', 'R(a(x,p),b(q,y))'),
+        # Every evaluator obeys its step rule, including at distinct leaves.
+        ('ActionSelection.vr', 'pi-id', 'selection_unique', None,
+         'same:Path<T>(ev(s),ev(t))', 'same:Path<T>(ev(node(s,t)),node(ev(s),ev(t)))'),
+        # Identify 0 with 1. Return the first operand except that 1 acting
+        # on 0 gives 2. Self-applications miss this off-diagonal failure.
+        ('ActionSelection.vr', 'pi-id', 'selection_diagonal', None,
+         'mark(act(u,v)),combine(mark(u),mark(v))', 'mark(act(u,u)),combine(mark(u),mark(u))'),
+        # With two distinct inputs each result is individually available
+        # on the diagonal. This does not generate their cross pair.
+        ('ActionSelection.vr', 'pi-id', 'selection_rectangle', None,
+         ')->M(a,b),\n    s:X,t:X', ')->M(a,a),\n    s:X,t:X'),
+        # On a three-cycle P steps backward but d and next step forward.
+        # With q identity and equal binary operations, one step separates them.
+        ('ActionSelection.vr', 'pi-id', 'selection_successor', None,
+         'baseline:fn<i:meta X>()->P(i,d(i))', 'baseline:fn<i:meta X>()->P(d(i),i)'),
+        # Take r((a,b),(c,e))=(a,e), m the first projection, and inputs
+        # b,e with different right coordinates. Reversing that pair fails.
+        ('ActionSelection.vr', 'pi-id', 'selection_splice', None,
+         'r(m(a,c),m(b,e))))->K', 'r(m(a,c),m(e,b))))->K'),
+        # With the same r but m returning the transpose of its first input,
+        # testing exchange only on identical arms misses the mixed input
+        # obtained by combining (0,0) and (1,1). A two-leaf term suffices.
+        ('ActionSelection.vr', 'pi-id', 'selection_factors', None,
+         'Path<X>(m(r(a,b),r(c,e)),r(m(a,c),m(b,e))),\n    left:fn<u:meta T',
+         'Path<X>(m(r(a,a),r(c,c)),r(m(a,c),m(a,c))),\n    left:fn<u:meta T'),
         # Two distinct leaves with no initial equations refute a diagonal-only
         # derivation. Opposite projections on two letters refute a reversed embedding.
         ('ActionCongruence.vr', 'pi-id', 'composition_derivation', None,

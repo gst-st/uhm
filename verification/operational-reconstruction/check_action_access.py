@@ -233,7 +233,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaSwitchCompletion', 'ActicaSwitchDouble', 'ActicaSwitchFour',
            'ActicaSwitchSphere', 'ActicaSwitchSplitter', 'ActicaSwitchDetection',
            'ActicaFreeLaw', 'ActicaRouting', 'ActicaSelfContext', 'ActicaExtension',
-           'ActicaFutureLaw', 'ActicaCommonLaw', 'ActicaRecordOrder', 'ActicaRecordWeights')
+           'ActicaFutureLaw', 'ActicaCommonLaw', 'ActicaRecordOrder', 'ActicaRecordWeights',
+           'ActicaUniformRule', 'ActicaRuleLimits', 'ActicaFiniteRule', 'ActicaRegionLaw',
+           'ActicaRuleMass', 'ActicaRuleBell', 'ActicaSelectionView', 'ActicaSelectionCost',
+           'ActicaRecordRule', 'ActicaRecordObserver', 'ActicaRecordTrial', 'ActicaResponseChoice')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -273,6 +276,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_organization.py')],
                        cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/RecordChoice.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -413,6 +418,31 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.Uniform.' + name for name in (
+            'Op', 'Rule', 'parallel', 'zip', 'GeneratedHere', 'Internal', 'Coherent', 'program',
+            'code'))
+        public.update('UHM.FiniteRule.' + name for name in (
+            'step', 'travel', 'Point', 'search', 'parallel', 'program', 'chain', 'depth'))
+        public.update('UHM.RegionLaw.' + name for name in (
+            'Laws', 'Stable', 'Coordinates', 'splice', 'full'))
+        public.update('UHM.RuleMass.' + name for name in (
+            'Batch', 'Inside', 'Margins', 'freeBatch', 'Represents', 'run', 'outcome', 'inputs',
+            'Measured'))
+        public.update('UHM.SelectionView.' + name for name in (
+            'Single', 'Forced', 'core', 'Law', 'View', 'advance', 'Path'))
+        public.update('UHM.SelectionCost.' + name for name in (
+            'Below', 'LocalPortion', 'Strategy', 'strategy', 'block', 'tickets', 'hits',
+            'Realizes'))
+        public.update('UHM.RecordRule.' + name for name in (
+            'label', 'key', 'turn', 'change', 'Preserves', 'bit', 'decoder', 'coupled'))
+        public.update('UHM.RecordObserver.' + name for name in (
+            'Resource', 'source', 'V', 'valid', 'act', 'supply', 'same', 'visible'))
+        public.update('UHM.RecordTrial.' + name for name in (
+            'Trial', 'play', 'Composes', 'clean', 'depend', 'crossRead', 'result', 'cells',
+            'extra', 'table'))
+        public.update('UHM.ResponseChoice.' + name for name in (
+            'Command', 'plus', 'pos', 'square', 'energy', 'cost', 'q', 'Interval', 'axis', 'row',
+            'Admits', 'Minimum', 'Reading'))
         public.update('UHM.FreeLaw.' + name for name in (
             'Tree', 'eval', 'Congruence', 'Common', 'Joint', 'lift', 'embed',
             'Congruence.relation', 'Congruence.op', 'Congruence.input', 'Generated'))

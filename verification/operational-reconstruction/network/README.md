@@ -2,6 +2,29 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Which dynamics survive a joint experiment?
+
+[Uniform rules](../ActicaUniformRule.lean), [diagonal tests](../ActicaRuleLimits.lean)
+and [integer laws](../ActicaRuleMass.lean) use the free marked sector.
+[Finite selection](../ActicaFiniteRule.lean) shows why finite experiments alone
+do not force a single finite term. A [factorisation](../ActicaRegionLaw.lean)
+with separated preparations and readings gives [local strategies](../ActicaRuleBell.lean).
+
+The [resource quotient](../ActicaSelectionView.lean) works directly with
+Autogeny certificates. On the [record sector](../ActicaRecordRule.lean)
+the [source](../ActicaRecordObserver.lean) has nine robust classes.
+The [optimal fraction](../ActicaSelectionCost.lean) is attained by actual
+[certificate schedules](../ActicaRecordTrial.lean). An independent
+[response condition](../ActicaResponseChoice.lean) gives the exact
+compatibility interval for the symmetric family. These are different
+interfaces on the same data. No sampling policy is inferred from a fit.
+
+The kernel replay command below includes these modules. Add
+`--origins-sweep` for the [raw production and counter checks](checks/RecordChoice.lean).
+[Verum](ActionSelection.vr) checks nine parametric structural implications
+against independent signatures and rejected mutations. The count optimum
+and response construction are checked in Lean.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

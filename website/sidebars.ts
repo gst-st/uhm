@@ -17,6 +17,7 @@ const sidebars: SidebarsConfig = {
         'core/foundations/operational-processes',
         'core/foundations/from-action-to-physics',
         'core/foundations/possible-futures',
+        'core/foundations/selection-of-dynamics',
         'core/foundations/phase-and-access',
         'core/foundations/composition-and-geometry',
         'core/foundations/dimension-and-causality',

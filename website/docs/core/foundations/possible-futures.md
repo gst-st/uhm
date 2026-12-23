@@ -59,6 +59,8 @@ The condition is the familiar back condition for a quotient of a [relational fra
 
 [Construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRouting.lean) · [Equivalence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaFutureLaw.lean) · [Exhaustive test](/docs/reference/falsifiability#future-law)
 
+[T] A different question is whether a single rule works across **all** such sectors. Requiring generated outputs and consistent projections in paired runs [determines the form of that rule](./selection-of-dynamics#law). On finite sectors alone there are further possibilities.
+
 ## What this leaves free {#order}
 
 [T] **Every decidable preorder**, including infinite ones, occurs with complete discrimination. The identical action table on the part also admits a surrounding source in which every point of that part has the same record. This follows by going directly to an available target and staying otherwise. Both equality and the one-class relation respect that operation.

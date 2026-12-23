@@ -18,6 +18,8 @@ A proposed principle of interaction should face three tests together.
 2. Assign weights to alternatives using the interaction law. Exclude the [equal-marginal example](/docs/core/foundations/possible-futures#joint) above the quantum bound without putting that bound in the premises.
 3. Specify a physically available internal reference and predict which difference in an observer's reports or choices changes when it is reversed. State separately how the report supports an attribution of experience.
 
+[T] The [selection test](/docs/core/foundations/selection-of-dynamics#cost) gives a quantitative constraint for the second task. In a symmetric family the minimum fraction of failures of composition restricts the possible response geometry. The same observer can have identical robust records throughout the family. A physical proposal must explain why a particular response and resource policy occur together.
+
 ## What would count as progress? {#programme}
 
 [Pr] Three steps organize this programme. First build two sources that agree on familiar observations and differ on a new intervention. Then perform that intervention with the controls fixed in advance. Finally test whether the same law predicts an outcome on another system or scale, allowing only independently calibrated unit changes. The physics, control and experience experiments can begin in parallel. Their results have different meanings.
