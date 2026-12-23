@@ -226,7 +226,12 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaOrganizationService', 'ActicaOrganizationRhythm', 'ActicaOrganizationCapacity',
            'ActicaOrganizationLimit', 'ActicaTourMotion', 'ActicaTourCycle',
            'ActicaTourCover', 'ActicaTourLamp', 'ActicaOrganizationContact',
-           'ActicaOrganizationSource', 'ActicaOrganizationReserve')
+           'ActicaOrganizationSource', 'ActicaOrganizationReserve',
+           'ActicaSwitchCalibration', 'ActicaSwitchOrder', 'ActicaSwitchBound',
+           'ActicaSwitchGeometry', 'ActicaSwitchAccess', 'ActicaSwitchControl',
+           'ActicaSwitchSource', 'ActicaSwitchWitness', 'ActicaSwitchPhase',
+           'ActicaSwitchCompletion', 'ActicaSwitchDouble', 'ActicaSwitchFour',
+           'ActicaSwitchSphere', 'ActicaSwitchSplitter', 'ActicaSwitchDetection')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -265,6 +270,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_accumulation.py')],
                        cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_organization.py')],
+                       cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'python3', '-B', str(network / 'check_switch.py')],
                        cwd=args.kernel.resolve(), check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
@@ -403,6 +410,12 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.Switch.' + name for name in (
+            'wire', 'SwitchTest', 'Independent', 'Opposite', 'Quarter', 'observe', 'Disk',
+            'pair', 'reader', 'Antipodes', 'Blind', 'Steer', 'bit', 'loop', 'chain', 'Phase',
+            'Shares', 'Flips', 'Split', 'mirror', 'swap', 'thin', 'line', 'other',
+            'Double.board₂', 'Double.read', 'Double.lab', 'Double.s₁', 'Double.s₂',
+            'Double.turn', 'Double.s₃'))
         public.update('UHM.Organization.' + name for name in (
             'Period', 'bell', 'offers', 'shelf', 'choices', 'seek', 'Load', 'pulse', 'windows',
             'Timely', 'serves', 'pilot', 'test', 'Meets', 'arrange', 'Fit', 'unionLine', 'plan',

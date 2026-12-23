@@ -913,6 +913,111 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def response_switch(name):
+        def eq(left, right):
+            return 'id', 'R', left, right
+
+        def pair(left, right):
+            return quantify([(i, 'W'), (j, 'W')], eq(left, right))
+
+        b, s, t, u, neg = map(op, ('B', 'S', 'T', 'U', 'neg'))
+
+        def st(z):
+            return s(t(z))
+
+        def stu(z):
+            return st(u(z))
+
+        def adj(label):
+            f = op(label)
+            return 'adj' + label, pair(b(f(i), j), b(i, f(j)))
+
+        def exchange(labels):
+            f, g = map(op, labels)
+            return 'swap' + labels, pair(b(f(g(i)), j), neg(b(g(f(i)), j)))
+
+        def keep(label):
+            f = op(label)
+            return 'keep' + label, pair(b(f(i), f(j)), b(i, j))
+
+        x, y = 'xy'
+        probes = [(x, 'W'), (y, 'W')]
+        args = [('W', universe), ('R', universe), ('B', arity('W', 'W', 'R')),
+                ('S', arity('W', 'W')), ('T', arity('W', 'W'))]
+        sign = ('neg', arity('R', 'R'))
+        if name in ('transport', 'triple_skew', 'triple_square', 'central_s', 'central_t', 'central_u'):
+            args.extend([('U', arity('W', 'W')), sign])
+            if name == 'transport':
+                return telescope([*args, adj('S'), exchange('TU'), *probes],
+                                 eq(b(stu(x), y), neg(b(s(u(t(x))), y))))
+            args.append(('undo', quantify([('r', 'R')], eq(neg(neg('r')), 'r'))))
+            pairs = ('ST', 'SU', 'TU')
+            if name.startswith('central_'):
+                label = name[-1].upper()
+                f = op(label)
+                args.extend(adj(key) for key in ('S' if label == 'U' else 'ST'))
+                args.extend(exchange(key) for key in pairs if label in key)
+                return telescope([*args, *probes], eq(b(stu(f(x)), y), b(f(stu(x)), y)))
+            args.extend(map(adj, 'STU'))
+            args.extend(map(exchange, pairs))
+            if name == 'triple_skew':
+                return telescope([*args, *probes], eq(b(stu(x), y), neg(b(x, stu(y)))))
+            return telescope([*args, *map(keep, 'STU'), *probes], eq(b(stu(stu(x)), y), neg(b(x, y))))
+        if name == 'norm':
+            return telescope([*args, keep('S'), keep('T'), (x, 'W')], eq(b(st(x), st(x)), b(x, x)))
+        args.append(sign)
+        if name == 'intervene':
+            return telescope([*args, exchange('ST'), keep('T'), *probes],
+                             eq(b(st(t(x)), t(y)), neg(b(st(x), y))))
+        args.extend([adj('S'), adj('T'), exchange('ST')])
+        if name == 'skew':
+            return telescope([*args, *probes], eq(b(st(x), y), neg(b(x, st(y)))))
+        if name == 'square':
+            return telescope([*args, keep('S'), keep('T'), *probes], eq(b(st(st(x)), y), neg(b(x, y))))
+        if name == 'orthogonal':
+            fixed = quantify([('r', 'R')], arity(eq('r', neg('r')), eq('r', 'zero')))
+            return telescope([*args, ('sym', pair(b(i, j), b(j, i))),
+                              ('zero', 'R'), ('fixed', fixed), (x, 'W')], eq(b(st(x), x), 'zero'))
+        raise ValueError(name)
+
+    def response_splitter(name):
+        def eq(left, right):
+            return 'id', 'R', left, right
+
+        def pair(left, right):
+            return quantify([(i, 'W'), (j, 'W')], eq(left, right))
+
+        def scalar(names, left, right):
+            return quantify([(v, 'R') for v in names], eq(left, right))
+
+        read, p, n, s, add, neg = map(op, ('B', 'P', 'N', 'S', 'add', 'neg'))
+        x, y = 'xy'
+        probes = [(x, 'W'), (y, 'W')]
+        forms = [(f, arity('W', 'W', 'R')) for f in 'BPN']
+        args = [('W', universe), ('R', universe), *forms, ('S', arity('W', 'W')),
+                ('add', arity('R', 'R', 'R')), ('neg', arity('R', 'R')),
+                ('split', pair(read(i, j), add(p(i, j), n(i, j)))),
+                ('stable', pair(p(s(i), j), p(i, j))),
+                ('reverse', pair(n(s(i), j), neg(n(i, j))))]
+        if name == 'read':
+            return telescope([*args, *probes], eq(read(s(x), y), add(p(x, y), neg(n(x, y)))))
+        if name == 'double':
+            a, b, c = 'abc'
+            assoc = scalar('abc', add(add(a, b), c), add(a, add(b, c)))
+            comm = scalar('ab', add(a, b), add(b, a))
+            inverse = scalar(a, add(a, neg(a)), 'zero')
+            unit = scalar(a, add(a, 'zero'), a)
+            return telescope([*args, ('zero', 'R'), ('assoc', assoc), ('comm', comm),
+                              ('inverse', inverse), ('unit', unit), *probes],
+                             eq(add(p(x, y), p(x, y)), add(read(x, y), read(s(x), y))))
+        args.extend([('symP', pair(p(i, j), p(j, i))), ('symN', pair(n(i, j), n(j, i)))])
+        if name == 'adjoint':
+            return telescope([*args, *probes], eq(read(s(x), y), read(x, s(y))))
+        if name == 'preserve':
+            undo = scalar('r', neg(neg('r')), 'r')
+            return telescope([*args, ('undo', undo), *probes], eq(read(s(x), s(y)), read(x, y)))
+        raise ValueError(name)
+
     def organize(name):
         def eq(left, right):
             return 'id', 'X', left, right
@@ -1987,6 +2092,11 @@ def install(app, arity, quantify, telescope, universe):
                ('acquire', 'factor', 'keep', 'separate', 'erase', 'exchange', 'commute', 'track', 'compact')},
             **{'organize_' + name: (lambda key=name: organize(key))
                for name in ('scan', 'match', 'replace', 'expand', 'need')},
+            **{'response_switch_' + name: (lambda key=name: response_switch(key))
+               for name in ('skew', 'norm', 'square', 'orthogonal', 'intervene', 'transport',
+                            'triple_skew', 'triple_square', 'central_s', 'central_t', 'central_u')},
+            **{'response_splitter_' + name: (lambda key=name: response_splitter(key))
+               for name in ('read', 'adjoint', 'preserve', 'double')},
             **{'retained_' + name: (lambda key=name: retained(key)) for name in ('relay', 'orbit', 'inverse', 'unique')},
             **{'moving_' + name: (lambda key=name: moving(key))
                for name in ('step', 'force', 'keep', 'fresh')},
@@ -2242,6 +2352,43 @@ def install(app, arity, quantify, telescope, universe):
         ('ContactOrganization.vr', 'pi-id', 'organize_need', None,
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,t),y))->T',
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,y),y))->T'),
+        # Dot product on Z^2 with S(a,b)=(a,-b), T(a,b)=(b,a) refutes
+        # each alteration. Take x=(1,0), y=(0,1) except y=x for square.
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_skew', None,
+         '==neg(B(x,S(T(y))))', '==B(x,S(T(y)))'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_norm', None,
+         'B(S(T(x)),S(T(x)))==B(x,x)', 'B(S(T(x)),T(S(x)))==B(x,x)'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_square', None,
+         'B(S(T(S(T(x)))),y)==neg(B(x,y))', 'B(S(T(S(T(x)))),y)==B(x,y)'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_orthogonal', None,
+         'x:W):B(S(T(x)),x)==zero', 'x:W):B(S(x),x)==zero'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_intervene', None,
+         'B(S(T(T(x))),T(y))==', 'B(S(T(x)),T(y))=='),
+        # Dot product on Z^4 with S(a,b,c,d)=(a,b,-c,-d),
+        # T(a,b,c,d)=(c,-d,a,-b), U(a,b,c,d)=(d,c,b,a).
+        # Choose x=e1 and y=e2,e2,e1,e2,e4,e3 respectively.
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_transport', None,
+         '==neg(B(S(U(T(x))),y))', '==B(S(U(T(x))),y)'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_triple_skew', None,
+         '==neg(B(x,S(T(U(y)))))', '==B(x,S(T(U(y))))'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_triple_square', None,
+         'B(S(T(U(S(T(U(x)))))),y)==neg(B(x,y))', 'B(S(T(U(S(T(U(x)))))),y)==B(x,y)'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_central_s', None,
+         '==B(S(S(T(U(x)))),y)', '==neg(B(S(S(T(U(x)))),y))'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_central_t', None,
+         '==B(T(S(T(U(x)))),y)', '==neg(B(T(S(T(U(x)))),y))'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_switch_central_u', None,
+         '==B(U(S(T(U(x)))),y)', '==neg(B(U(S(T(U(x)))),y))'),
+        # Dot product on Z^2 split into coordinate products P and N.
+        # For S(a,b)=(a,-b), x=y=(1,1) gives B=2, B(Sx,y)=0, 2P=2.
+        ('ResponseSwitch.vr', 'pi-id', 'response_splitter_read', None,
+         '==add(P(x,y),neg(N(x,y)))', '==add(P(x,y),N(x,y))'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_splitter_adjoint', None,
+         'B(S(x),y)==B(x,S(y))', 'B(S(x),y)==B(x,y)'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_splitter_preserve', None,
+         'B(S(x),S(y))==B(x,y)', 'B(S(x),y)==B(x,y)'),
+        ('ResponseSwitch.vr', 'pi-id', 'response_splitter_double', None,
+         '==add(B(x,y),B(S(x),y))', '==add(B(x,y),B(x,y))'),
         ('ReportDecoder.vr', 'finite', 'report_decoder', 64,
          'if (a==c)&&(b==d)', 'if (a==c)||(b==d)'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,

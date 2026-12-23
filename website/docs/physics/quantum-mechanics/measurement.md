@@ -28,6 +28,16 @@ Cyclicity of the trace and $P_k^2=P_k$ give $\mathrm{Tr}\,\mathcal I_k(\Gamma)=p
 
 Test the difference on a qubit. Prepare $|0\rangle$ and read the computational basis twice. A Lüders instrument gives $00$ with certainty. Apply a bit flip after each readout and the first result stays zero while the second becomes one. This tests the state update using exactly the same first-outcome statistics.
 
+## Does a split response determine frequencies? {#split-response}
+
+[P] Require the total and both outputs to satisfy the [response laws](/docs/core/foundations/phase-and-access#port). For every command pair impose $B_+(a,b)+B_-(a,b)=B(a,b)$. For every command $a$ test $d_+^2(a,Sa)=0$ and $N_-(a\,Sa)=0$.
+
+[T] The two zeros give $B_\pm(Sx,y)=\pm B_\pm(x,y)$ by additivity. Thus $S$ preserves the total pairing and can be moved between its arguments. The two strengths are fixed by $2N_\pm(x)=N(x)\pm D_S(x)$.
+
+What a detector counts remains open. The same outputs $8,32$ at $(1,2)$ yield shares $1/5$ and $1/17$ for linear and squared counts respectively. A common register $g:\mathbb N\to\mathbb N$ with $g(1)>0$ preserves all active ratios if independent batches pool by $g(a+b)=g(a)+g(b)$, since induction gives $g(a)=a\,g(1)$. This extra condition still leaves the individual outcome and its sampling law unspecified.
+
+[Splitter](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSwitchSplitter.lean) · [Counts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSwitchDetection.lean)
+
 ## 3. The Born rule {#3-правило-борна}
 
 The trace pairing is the probability postulate used here. Positivity and completeness of the projectors give $p_k\ge0$ and $\sum_kp_k=1$. For a pure state and $P_k=|a_k\rangle\langle a_k|$ this gives $|\langle a_k|\psi\rangle|^2$. Gleason’s theorem starts with a normalized, noncontextual, orthogonally additive probability assignment on the projectors of a complex Hilbert space of finite dimension at least three. Each such assignment has a unique representing density operator. Identifying the projectors with available tests and the representing operator with the preparation are physical premises. The topology of the state space supplies neither measurement frequencies nor the trace pairing.

@@ -36,6 +36,12 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[When two actions look identical](/docs/core/foundations/bond-genesis#prepared-question)** Two switches leave a resting instrument in exactly the same state. No magnification of the reading can separate them. What if an earlier contact can move the instrument first? The [four-state test](/docs/reference/falsifiability#echo-trial) shows how the source finds this experiment on its own.
 
+## What can we derive without choosing an observer? {#source-invariants}
+
+Keep every action fixed and change only the reading. [One source admits two answers](/docs/core/foundations/phase-and-access#witness) about the existence of a phase. The same comparison shows why a distance between preparations needs a physical link to spatial separation, why a response strength needs a law of registration, and why acting on a difference leaves its subjective quality open.
+
+The central question is which interactions make records available to another source under composition. Any proposed law must explain which differences survive independent changes of the two observers and identify a measurement that could refute it.
+
 ## When a source changes its own goal {#choices}
 
 Two pairs of devices are equally ready to act. Each has enough resources to keep itself going or to start a different pair. One continues, the other hands over. **Exchange only their records of the conditions that brought them here and the decisions trade places.** Wait for recovery and check only whether a pair is running, and the difference disappears from view.

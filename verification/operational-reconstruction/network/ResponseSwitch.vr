@@ -1,0 +1,288 @@
+// B measures a pair of preparations. R may be the integers with negation.
+// All signs refer to readings. No negation or equality test on W is needed.
+// ST means T first, then S.
+public theorem response_switch_skew(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,neg:fn(R)->R,
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    adjT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),j),B(i,T(j))),
+    swap:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    x:W,y:W):B(S(T(x)),y)==neg(B(x,S(T(y))))
+proof {
+    rewrite(swap(x,y));
+    rewrite(adjT(S(x),y));
+    rewrite(adjS(x,T(y)));
+    reflexivity;
+}
+
+// Conservation on the diagonal needs no test of the order.
+public theorem response_switch_norm(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,
+    keepS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),S(j)),B(i,j)),
+    keepT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),T(j)),B(i,j)),
+    x:W):B(S(T(x)),S(T(x)))==B(x,x)
+proof {
+    rewrite(keepS(T(x),T(x)));
+    exact(keepT(x,x));
+}
+
+// Move the outer pair to the probe, then remove the two common switches.
+public theorem response_switch_square(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,neg:fn(R)->R,
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    adjT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),j),B(i,T(j))),
+    swap:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    keepS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),S(j)),B(i,j)),
+    keepT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),T(j)),B(i,j)),
+    x:W,y:W):B(S(T(S(T(x)))),y)==neg(B(x,y))
+proof {
+    rewrite(swap(S(T(x)),y));
+    rewrite(adjT(S(S(T(x))),y));
+    rewrite(adjS(S(T(x)),T(y)));
+    rewrite(keepS(T(x),T(y)));
+    rewrite(keepT(x,y));
+    reflexivity;
+}
+
+// Only this conclusion needs symmetry and the scalar law r = -r implies r = 0.
+public theorem response_switch_orthogonal(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,neg:fn(R)->R,
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    adjT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),j),B(i,T(j))),
+    swap:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    sym:fn<i:meta W,j:meta W>()->Path<R>(B(i,j),B(j,i)),
+    zero:R,fixed:fn<r:meta R>(Path<R>(r,neg(r)))->Path<R>(r,zero),
+    x:W):B(S(T(x)),x)==zero
+proof {
+    have equal: B(T(S(x)),x)==B(S(T(x)),x)
+        by rewrite(adjT(S(x),x)), rewrite(adjS(x,T(x))), exact(sym(x,S(T(x))));
+    have cancel: forall h:Path<R>(B(S(T(x)),x),neg(B(T(S(x)),x))). B(S(T(x)),x)==zero
+        by rewrite(equal), intro(h), exact(fixed(B(S(T(x)),x),h));
+    exact(cancel(swap(x,x)));
+}
+
+// Apply T to both preparations. The unmodified pairing is preserved,
+// while the reading with ST inserted on the first arm changes sign.
+public theorem response_switch_intervene(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,neg:fn(R)->R,
+    swap:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    keepT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),T(j)),B(i,j)),
+    x:W,y:W):B(S(T(T(x))),T(y))==neg(B(S(T(x)),y))
+proof {
+    rewrite(swap(T(x),T(y)));
+    rewrite(keepT(S(T(x)),y));
+    reflexivity;
+}
+
+// A measured sign can pass through a common outer switch. Move S
+// to the probe before exchanging T and U inside the word.
+public theorem response_switch_transport(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,U:fn(W)->W,neg:fn(R)->R,
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    swapTU:fn<i:meta W,j:meta W>()->Path<R>(B(T(U(i)),j),neg(B(U(T(i)),j))),
+    x:W,y:W):B(S(T(U(x))),y)==neg(B(S(U(T(x))),y))
+proof {
+    rewrite(adjS(T(U(x)),y));
+    rewrite(adjS(U(T(x)),y));
+    exact(swapTU(x,S(y)));
+}
+
+// Reversing I = STU costs three measured exchanges. For the middle
+// exchange the probe must first cross T, then cross back.
+public theorem response_switch_triple_skew(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,U:fn(W)->W,neg:fn(R)->R,
+    undo:fn<r:meta R>()->Path<R>(neg(neg(r)),r),
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    adjT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),j),B(i,T(j))),
+    adjU:fn<i:meta W,j:meta W>()->Path<R>(B(U(i),j),B(i,U(j))),
+    swapST:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    swapSU:fn<i:meta W,j:meta W>()->Path<R>(B(S(U(i)),j),neg(B(U(S(i)),j))),
+    swapTU:fn<i:meta W,j:meta W>()->Path<R>(B(T(U(i)),j),neg(B(U(T(i)),j))),
+    x:W,y:W):B(S(T(U(x))),y)==neg(B(x,S(T(U(y)))))
+proof {
+    rewrite(swapST(U(x),y));
+    rewrite(adjT(S(U(x)),y));
+    rewrite(swapSU(x,T(y)));
+    rewrite(undo(B(U(S(x)),T(y))));
+    rewrite < adjT(U(S(x)),y);
+    rewrite(swapTU(S(x),y));
+    rewrite(adjU(T(S(x)),y));
+    rewrite(adjT(S(x),U(y)));
+    rewrite(adjS(x,T(U(y))));
+    reflexivity;
+}
+
+// Reconstruct skewness at every input before specializing to Ix.
+// The three conservation laws then remove the common word.
+public theorem response_switch_triple_square(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,U:fn(W)->W,neg:fn(R)->R,
+    undo:fn<r:meta R>()->Path<R>(neg(neg(r)),r),
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    adjT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),j),B(i,T(j))),
+    adjU:fn<i:meta W,j:meta W>()->Path<R>(B(U(i),j),B(i,U(j))),
+    swapST:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    swapSU:fn<i:meta W,j:meta W>()->Path<R>(B(S(U(i)),j),neg(B(U(S(i)),j))),
+    swapTU:fn<i:meta W,j:meta W>()->Path<R>(B(T(U(i)),j),neg(B(U(T(i)),j))),
+    keepS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),S(j)),B(i,j)),
+    keepT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),T(j)),B(i,j)),
+    keepU:fn<i:meta W,j:meta W>()->Path<R>(B(U(i),U(j)),B(i,j)),
+    x:W,y:W):B(S(T(U(S(T(U(x)))))),y)==neg(B(x,y))
+proof {
+    have skew: forall z:W. B(S(T(U(z))),y)==neg(B(z,S(T(U(y)))))
+        by intro(z), rewrite(swapST(U(z),y)), rewrite(adjT(S(U(z)),y)),
+            rewrite(swapSU(z,T(y))), rewrite(undo(B(U(S(z)),T(y)))),
+            rewrite < adjT(U(S(z)),y), rewrite(swapTU(S(z),y)),
+            rewrite(adjU(T(S(z)),y)), rewrite(adjT(S(z),U(y))),
+            rewrite(adjS(z,T(U(y)))), reflexivity;
+    rewrite(skew(S(T(U(x)))));
+    rewrite(keepS(T(U(x)),T(U(y))));
+    rewrite(keepT(U(x),U(y)));
+    rewrite(keepU(x,y));
+    reflexivity;
+}
+
+// SI and IS have equal rows. Passing S across T and U costs two
+// signs. This argument never cancels S on states or uses the TU test.
+public theorem response_switch_central_s(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,U:fn(W)->W,neg:fn(R)->R,
+    undo:fn<r:meta R>()->Path<R>(neg(neg(r)),r),
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    adjT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),j),B(i,T(j))),
+    swapST:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    swapSU:fn<i:meta W,j:meta W>()->Path<R>(B(S(U(i)),j),neg(B(U(S(i)),j))),
+    x:W,y:W):B(S(T(U(S(x)))),y)==B(S(S(T(U(x)))),y)
+proof {
+    rewrite(adjS(T(U(S(x))),y));
+    rewrite(adjS(S(T(U(x))),y));
+    rewrite(swapST(U(x),S(y)));
+    rewrite(adjT(S(U(x)),S(y)));
+    rewrite(swapSU(x,T(S(y))));
+    rewrite(undo(B(U(S(x)),T(S(y)))));
+    exact(adjT(U(S(x)),S(y)));
+}
+
+// To compare IT and TI, first reverse the ST test at input TUx.
+// The remaining TU exchange is under both S and T.
+public theorem response_switch_central_t(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,U:fn(W)->W,neg:fn(R)->R,
+    undo:fn<r:meta R>()->Path<R>(neg(neg(r)),r),
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    adjT:fn<i:meta W,j:meta W>()->Path<R>(B(T(i),j),B(i,T(j))),
+    swapST:fn<i:meta W,j:meta W>()->Path<R>(B(S(T(i)),j),neg(B(T(S(i)),j))),
+    swapTU:fn<i:meta W,j:meta W>()->Path<R>(B(T(U(i)),j),neg(B(U(T(i)),j))),
+    x:W,y:W):B(S(T(U(T(x)))),y)==B(T(S(T(U(x)))),y)
+proof {
+    rewrite < undo(B(T(S(T(U(x)))),y));
+    rewrite < swapST(T(U(x)),y);
+    rewrite(adjS(T(T(U(x))),y));
+    rewrite(adjT(T(U(x)),S(y)));
+    rewrite(swapTU(x,T(S(y))));
+    rewrite(undo(B(U(T(x)),T(S(y)))));
+    rewrite(adjS(T(U(T(x))),y));
+    exact(adjT(U(T(x)),S(y)));
+}
+
+// For IU, exchanging TU under S exposes the final SU test.
+public theorem response_switch_central_u(
+    W:Type,R:Type,B:fn(W,W)->R,S:fn(W)->W,T:fn(W)->W,U:fn(W)->W,neg:fn(R)->R,
+    undo:fn<r:meta R>()->Path<R>(neg(neg(r)),r),
+    adjS:fn<i:meta W,j:meta W>()->Path<R>(B(S(i),j),B(i,S(j))),
+    swapSU:fn<i:meta W,j:meta W>()->Path<R>(B(S(U(i)),j),neg(B(U(S(i)),j))),
+    swapTU:fn<i:meta W,j:meta W>()->Path<R>(B(T(U(i)),j),neg(B(U(T(i)),j))),
+    x:W,y:W):B(S(T(U(U(x)))),y)==B(U(S(T(U(x)))),y)
+proof {
+    rewrite(adjS(T(U(U(x))),y));
+    rewrite(swapTU(U(x),S(y)));
+    rewrite < adjS(U(T(U(x))),y);
+    rewrite(swapSU(T(U(x)),y));
+    exact(undo(B(U(S(T(U(x)))),y)));
+}
+
+// The two measured ports determine the signed reading of one switch.
+public theorem response_splitter_read(
+    W:Type,R:Type,B:fn(W,W)->R,P:fn(W,W)->R,N:fn(W,W)->R,
+    S:fn(W)->W,add:fn(R,R)->R,neg:fn(R)->R,
+    split:fn<i:meta W,j:meta W>()->Path<R>(B(i,j),add(P(i,j),N(i,j))),
+    stable:fn<i:meta W,j:meta W>()->Path<R>(P(S(i),j),P(i,j)),
+    reverse:fn<i:meta W,j:meta W>()->Path<R>(N(S(i),j),neg(N(i,j))),
+    x:W,y:W):B(S(x),y)==add(P(x,y),neg(N(x,y)))
+proof {
+    rewrite(split(S(x),y));
+    rewrite(stable(x,y));
+    rewrite(reverse(x,y));
+    reflexivity;
+}
+
+// Symmetry of each port transfers the switch to the other preparation.
+public theorem response_splitter_adjoint(
+    W:Type,R:Type,B:fn(W,W)->R,P:fn(W,W)->R,N:fn(W,W)->R,
+    S:fn(W)->W,add:fn(R,R)->R,neg:fn(R)->R,
+    split:fn<i:meta W,j:meta W>()->Path<R>(B(i,j),add(P(i,j),N(i,j))),
+    stable:fn<i:meta W,j:meta W>()->Path<R>(P(S(i),j),P(i,j)),
+    reverse:fn<i:meta W,j:meta W>()->Path<R>(N(S(i),j),neg(N(i,j))),
+    symP:fn<i:meta W,j:meta W>()->Path<R>(P(i,j),P(j,i)),
+    symN:fn<i:meta W,j:meta W>()->Path<R>(N(i,j),N(j,i)),
+    x:W,y:W):B(S(x),y)==B(x,S(y))
+proof {
+    rewrite(split(S(x),y));
+    rewrite(stable(x,y));
+    rewrite(reverse(x,y));
+    rewrite(split(x,S(y)));
+    rewrite(symP(x,S(y)));
+    rewrite(stable(y,x));
+    rewrite(symP(y,x));
+    rewrite(symN(x,S(y)));
+    rewrite(reverse(y,x));
+    rewrite(symN(y,x));
+    reflexivity;
+}
+
+// Two switches on opposite arms undo both signs at the negative port.
+public theorem response_splitter_preserve(
+    W:Type,R:Type,B:fn(W,W)->R,P:fn(W,W)->R,N:fn(W,W)->R,
+    S:fn(W)->W,add:fn(R,R)->R,neg:fn(R)->R,
+    split:fn<i:meta W,j:meta W>()->Path<R>(B(i,j),add(P(i,j),N(i,j))),
+    stable:fn<i:meta W,j:meta W>()->Path<R>(P(S(i),j),P(i,j)),
+    reverse:fn<i:meta W,j:meta W>()->Path<R>(N(S(i),j),neg(N(i,j))),
+    symP:fn<i:meta W,j:meta W>()->Path<R>(P(i,j),P(j,i)),
+    symN:fn<i:meta W,j:meta W>()->Path<R>(N(i,j),N(j,i)),
+    undo:fn<r:meta R>()->Path<R>(neg(neg(r)),r),
+    x:W,y:W):B(S(x),S(y))==B(x,y)
+proof {
+    rewrite(split(S(x),S(y)));
+    rewrite(stable(x,S(y)));
+    rewrite(reverse(x,S(y)));
+    rewrite(symP(x,S(y)));
+    rewrite(stable(y,x));
+    rewrite(symP(y,x));
+    rewrite(symN(x,S(y)));
+    rewrite(reverse(y,x));
+    rewrite(symN(y,x));
+    rewrite(undo(N(x,y)));
+    rewrite(split(x,y));
+    reflexivity;
+}
+
+// Recover twice the stable port without assuming that division by two exists.
+public theorem response_splitter_double(
+    W:Type,R:Type,B:fn(W,W)->R,P:fn(W,W)->R,N:fn(W,W)->R,
+    S:fn(W)->W,add:fn(R,R)->R,neg:fn(R)->R,
+    split:fn<i:meta W,j:meta W>()->Path<R>(B(i,j),add(P(i,j),N(i,j))),
+    stable:fn<i:meta W,j:meta W>()->Path<R>(P(S(i),j),P(i,j)),
+    reverse:fn<i:meta W,j:meta W>()->Path<R>(N(S(i),j),neg(N(i,j))),
+    zero:R,
+    assoc:fn<a:meta R,b:meta R,c:meta R>()->Path<R>(add(add(a,b),c),add(a,add(b,c))),
+    comm:fn<a:meta R,b:meta R>()->Path<R>(add(a,b),add(b,a)),
+    inverse:fn<a:meta R>()->Path<R>(add(a,neg(a)),zero),
+    unit:fn<a:meta R>()->Path<R>(add(a,zero),a),
+    x:W,y:W):add(P(x,y),P(x,y))==add(B(x,y),B(S(x),y))
+proof {
+    have cancel: forall a:R. forall b:R. add(a,a)==add(add(a,b),add(a,neg(b)))
+        by intro(a), intro(b), rewrite(assoc(a,b,add(a,neg(b)))),
+            rewrite < assoc(b,a,neg(b)), rewrite(comm(b,a)), rewrite(assoc(a,b,neg(b))),
+            rewrite(inverse(b)), rewrite(unit(a)), reflexivity;
+    rewrite(split(x,y));
+    rewrite(split(S(x),y));
+    rewrite(stable(x,y));
+    rewrite(reverse(x,y));
+    exact(cancel(P(x,y),N(x,y)));
+}

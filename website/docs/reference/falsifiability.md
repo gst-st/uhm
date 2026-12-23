@@ -509,6 +509,14 @@ The erased copy abstained 328 times. No new instruction was allowed on that copy
 
 [Lean instrument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Accumulation.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_accumulation.py) · [Verum identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactGrowth.vr)
 
+### What would separate the two counting laws? {#phase-test}
+
+[T] Fix the orientation before testing the [doubled source](/docs/core/foundations/phase-and-access#shared-phase). At $x=(1,0,0,\pm1)$ both preparations give $N=16$ and $D_S=D_T=0$, yet $D_U=\pm16$. Replay both orders on $\{-2,-1,0,1,2\}^4$, including the null preparation. Of 76 reciprocal signed permutations in four dimensions, eight pass the axis tests and two also pass the pair tests. In two dimensions none passes both. These are synthetic controls.
+
+[P] For a physical test of the [counting laws](/docs/physics/quantum-mechanics/measurement#split-response), calibrate raw strengths, batch size, saturation and loss reporting independently. Freeze them before collecting held-out batches with strengths $8,32$. Compare the first share against $1/5$ and $1/17$. Report uncertainty and allow rejection of both. This tests registration only.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Switch.lean) · [Independent replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_switch.py)
+
 ### When does compression make the next answer late? {#organization-trial}
 
 [P] In each of four relabelled cycles of sizes $3,5,7,9$, start with no retained corrections. Present a quiet round, an identity cue, two rounds asking for every displacement with one forward step per call, silence for a round, then another urgent round. Change the initial readings between rounds. Keep the reference fixed within each session. The [controller](../applied/coherence-cybernetics/sensorimotor#self-timed-search) receives the contacts and silence. Each score below uses the memory **entering** that round, before incorporating its cues.

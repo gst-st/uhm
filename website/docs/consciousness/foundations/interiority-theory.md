@@ -13,6 +13,16 @@ Thomas Nagel’s question invites us to separate a bat’s ability to distinguis
 
 The [two-aspect interpretation](./two-aspect-monism) motivates a model [I]. We choose a register, describe its state and ask whether those data predict independent judgements. In a study with human participants these might include which sound seems louder and which two sounds seem most alike. The first mathematical question is whether our measurements even determine the proposed register.
 
+## Which differences can the observer use? {#inner-test}
+
+[T] Take the [two preparations](/docs/core/foundations/phase-and-access#observer) $u=STx$ and $v=TSx$ of equal positive size. An observer who reads size after appending available probes is blind to the order for **all** probe sequences exactly when $B(u,z)=0$ for each available probe $z$. Reversing the reference along with the preparation also erases the contrast.
+
+Suppose the source can instead read the raw register and apply $u$ and $vv$. Starting from unknown $w\in\{u,v\}$, append $u$. If $q(wu)-q(w)>q(u)$ append $vv$, otherwise stop. The comparison succeeds only on the first branch. Every future reading then agrees with the baseline in both cases. Hidden states need not coincide.
+
+This is a test for access through action. An extra bit with no effect on any present or future response admits no decoder from these observations. To interpret access as felt experience one must supply independent grounds for the attribution.
+
+[Proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSwitchSource.lean)
+
 ## Reduced Matrix of Experience {#редуцированная-матрица-опыта}
 
 In the $7\times7$ state $\Gamma$, E is one labelled axis. A partial trace requires a tensor product. Reading one population and six coherences does not supply that product.

@@ -2,6 +2,23 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Which claims survive a change of readout?
+
+[Two readouts](../ActicaSwitchWitness.lean) of the same Actica model
+disagree about the existence of complementary switches.
+[The source theorem](../ActicaSwitchSource.lean) tracks the port laws,
+the order of substitutions and the reader's access. See the
+[shared phase criterion](../ActicaSwitchCompletion.lean) and the
+[counting counterexample](../ActicaSwitchDetection.lean) for the limits
+of this reconstruction. No spacetime or first-person axiom is used.
+
+With the bridge modules built and on `LEAN_PATH`, run
+`python3 -B network/check_switch.py` from the parent directory.
+It compares [Lean outputs](checks/Switch.lean) with independently
+calculated integers and checks the finite signed permutation examples.
+[Verum](ResponseSwitch.vr) checks selected algebraic implications
+and their controls. The full source and witness proofs are in Lean.
+
 ## Which instructions stay in memory after the traffic changes?
 
 The [source theorem](../ActicaOrganizationSource.lean) starts at the

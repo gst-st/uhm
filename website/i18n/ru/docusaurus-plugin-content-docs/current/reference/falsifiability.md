@@ -510,6 +510,14 @@ $$
 
 [Прибор в Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Accumulation.lean) · [Независимая проверка](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_accumulation.py) · [Тождества в Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactGrowth.vr)
 
+### Как различить два закона счёта? {#phase-test}
+
+[Т] Зафиксируем ориентацию до проверки [удвоенного источника](/docs/core/foundations/phase-and-access#shared-phase). При $x=(1,0,0,\pm1)$ оба приготовления дают $N=16$ и $D_S=D_T=0$, но $D_U=\pm16$. Проверим оба порядка на $\{-2,-1,0,1,2\}^4$, включая нулевое приготовление. Из 76 самобратимых знаковых перестановок четырёх осей восемь проходят проверку на осях и две также проходят проверку на парах. На двух осях обе проверки не проходит ни одна. Это контроль на синтетических данных.
+
+[П] Для физической проверки [законов счёта](/docs/physics/quantum-mechanics/measurement#split-response) независимо откалибруем исходные отклики, размер партий, насыщение и учёт потерь. Зафиксируем их до сбора контрольных партий с откликами $8,32$. Сопоставим долю первого выхода с $1/5$ и $1/17$. Укажем неопределённость и допустим отклонение обеих гипотез. Опыт проверяет только регистрацию.
+
+[Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Switch.lean) · [Независимая проверка](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_switch.py)
+
 ### Когда сжатие приводит к опозданию? {#organization-trial}
 
 [П] На каждом из четырёх циклов с перемешанными метками размеров $3,5,7,9$ начнём без сохранённых поправок. Дадим тихий круг, запрос тождественного действия, затем два круга со всеми сдвигами и сроком в один прямой шаг на запрос. После круга тишины снова предъявим срочные запросы. Между кругами изменим начальные показания. Внутри сеанса сохраним опорную среду. [Управляющее устройство](../applied/coherence-cybernetics/sensorimotor#self-timed-search) получает контакты и тишину. В таблице проверяется память **на входе** в круг, до усвоения его сигналов.
