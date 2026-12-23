@@ -1,0 +1,12 @@
+// First-match decoder. Rows are silence, the first input, the second
+// input. The two new bits may overlap arbitrarily on the inputs.
+fn report_decoder(a:Bool,b:Bool,c:Bool,d:Bool,x:Bool,y:Bool)->Bool
+    ensures result
+{
+    let left = if a||b { x } else { false };
+    let next = if (a==c)&&(b==d) { x } else { y };
+    let right = if c||d { next } else { false };
+    let recovered = (left==x)&&(right==y);
+    let separated = (a!=c)||(b!=d)||(x==y);
+    recovered==(separated&&(a||b||!x)&&(c||d||!y))
+}

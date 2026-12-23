@@ -40,16 +40,16 @@ def swap_via_contacts(b, pair, blank):
     return b.contact(b.contact(blank, second), first)
 
 
-def probes(b, route):
+def probes(b, route, site):
     def back(pair, value):
         inverse = swap_via_contacts(b, pair, route.trace)
         return b.pass_through(inverse, value)
 
-    return back(route.head, b.anchor), back(route.head, back(route.drive, b.anchor))
+    return back(route.head, site), back(route.head, back(route.drive, site))
 
 
 def protected(b, changed, new):
-    return all(any(map(any, new(z))) for route in changed for z in probes(b, route))
+    return all(any(map(any, new(z))) for route in changed for z in probes(b, route, b.anchor))
 
 
 def approval(bench, drive, old, new, supply):
@@ -121,7 +121,7 @@ def all_small():
                     assert len(routes) == (m+int(want))//2
                     assert len({retained(bench, routes)(x) for x in orbit}) == m
                 for s in routes:
-                    for port, z in enumerate(probes(bench, s)):
+                    for port, z in enumerate(probes(bench, s, bench.anchor)):
                         assert [x for x in xs if bench.read(s, x)[port]] == [z]
                         witnesses += 1
                 if b in orbit:
@@ -151,6 +151,61 @@ def exhaustive_gate():
             assert decided == reference(old, new, xs)
             count += 1
     print(count, "pairs of masks with independent decisions and budget checks")
+
+
+def decoder(bench, cover, old, new):
+    """Synthesize from reverse contacts only. Reserve the silent report."""
+    before, after = retained(bench, old), retained(bench, new)
+    off = ((False, False),)
+    table = {off * len(new): off * len(old)}
+    for route in old + new:
+        for site in cover:
+            for z in probes(bench, route, site):
+                previous = before(z)
+                if table.setdefault(after(z), previous) != previous:
+                    return None
+    return table
+
+
+def overlapping():
+    count = rejected = coverage_only = 0
+    for n in (1, 3, 5, 7):
+        bench = ring(n)
+        seed = spare(n) if n > 1 else Device(*([(0, 0)] * 3))
+        fixed = prepare(bench, seed, stock(seed, n), True)
+        panels = [[s for s, keep in zip(fixed, mask) if keep]
+                  for mask in product((False, True), repeat=len(fixed))]
+        for mask in product((False, True), repeat=n):
+            bench.lamp = mask.__getitem__
+            cover = [i for i in range(n) if mask[i]]
+            values = [[retained(bench, p)(x) for x in range(n)]
+                      + [((False, False),) * len(p)] for p in panels]
+            for (p, u), (q, v) in product(zip(panels, values), repeat=2):
+                count += 1
+                d = decoder(bench, cover, p, q)
+                expected = reference(u.__getitem__, v.__getitem__, range(n+1))
+                assert (d is not None) == expected
+                if d is not None:
+                    assert [d[key] for key in v] == u
+                else:
+                    rejected += 1
+                    coverage_only += all(not any(map(any, a)) or any(map(any, b))
+                                         for a, b in zip(u, v, strict=True))
+        if n == 5:
+            bench.lamp = (0, 1).__contains__
+            short = fixed[::2]
+            for p in (fixed, short):
+                assert all(any(map(any, retained(bench, p)(x))) for x in range(n))
+            assert retained(bench, fixed)(0) != retained(bench, fixed)(1)
+            assert retained(bench, short)(0) == retained(bench, short)(1)
+            assert decoder(bench, [0, 1], fixed, short) is None
+            assert decoder(bench, range(n), fixed, short) is None
+            back = decoder(bench, [0, 1], short, fixed)
+            assert raw(bench, short, 0) == raw(bench, short, 3)
+            assert raw(bench, fixed, 0) != raw(bench, fixed, 3)
+            assert all(back[raw(bench, fixed, x)] == raw(bench, short, x) for x in range(n))
+    print(count, "decoder comparisons,", rejected, "rejected,",
+          coverage_only, "would be missed by coverage alone")
 
 
 def two_worlds():
@@ -223,3 +278,4 @@ if __name__ == "__main__":
     exhaustive_gate()
     short_cycle()
     two_worlds()
+    overlapping()

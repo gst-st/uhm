@@ -1783,6 +1783,8 @@ def install(app, arity, quantify, telescope, universe):
          '!(many&&loss)', '!loss'),
         ('RetainedControls.vr', 'finite', 'retained_stop', 8,
          '!first||demand', '!second||demand'),
+        ('ReportDecoder.vr', 'finite', 'report_decoder', 64,
+         'if (a==c)&&(b==d)', 'if (a==c)||(b==d)'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,
          'x:X):h(x)==p(p(b(x)))', 'x:X):h(x)==p(b(x))'),
         ('MovingRecord.vr', 'pi-id', 'moving_force', None,

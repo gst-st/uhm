@@ -22,6 +22,13 @@ retaining positive responses. [Verum](RetainedRoute.vr) checks relay,
 iteration and inversion, with [finite tests](RetainedControls.vr) for the
 stop decision and three-probe comparison.
 
+For overlapping detector responses the [report decoder](../ActicaContactDecoder.lean)
+generates a finite table from both panels and checks recovery of the entire
+previous report. A reserved silent row covers the hidden sector. Actual
+input pairs certify strict gains. [Verum](ReportDecoder.vr) checks the
+two-input truth table. The independent simulation compares the decoder
+with pairwise separation on every detector mask on the tested rings.
+
 ## From contact to a reusable way of observing
 
 Start with the [paid two-contact write](../ActicaContactTrace.lean). The

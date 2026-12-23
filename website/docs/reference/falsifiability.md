@@ -465,6 +465,14 @@ Embed all existing addresses at coordinate zero. The new lamp lights only at the
 
 [Hidden sector in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactHidden.lean) · [Verum proofs of transmission, iteration and reverse probes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RetainedRoute.vr) · [Finite Verum controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/RetainedControls.vr)
 
+### Every signal still triggers a response. What was lost? {#overlap-trial}
+
+[T] On the five-position ring with $L_i z=2i-z$ modulo five, use a detector that fires at positions zero and one. The three routes read the detector at offsets $(0,2)$, $(4,1)$ and $(3,0)$ from the probe. At reference zero, raw signals zero and three produce probes zero and one. The full reports are `10 01 01` and `10 10 01`. Remove the middle route. The reports now coincide although all five probes still light at least one output. Restoring the route preserves the previous reports and separates this pair.
+
+The [decoder](/docs/applied/coherence-cybernetics/sensorimotor#report-decoder) rejected the deletion. For rings of sizes one, three, five and seven we fixed the routes produced with one sensitive site, then varied the detector over all subsets and compared all ordered pairs of subpanels. The examiner compared probe pairs directly, including a silent input. All 34,952 decisions agreed. Of 16,948 rejected changes, 6,232 preserved positive coverage. These counts describe the enumerated family only.
+
+[Verum check for two inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReportDecoder.vr) · [Independent comparison](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_retention_limit.py)
+
 ## Where does the mark go? {#memory-test}
 
 [P] Fix the contact order, probe and observation boundary before collecting data. Use a line of three independently writable sites. Check the two neighbouring exchanges separately on all four pair inputs. Read the left site before each pass. Run all eight initial fillings. Do not discard homogeneous trials or select a phase after seeing the outcome.

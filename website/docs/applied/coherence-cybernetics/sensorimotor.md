@@ -210,6 +210,22 @@ These are exactly the values that light the two taps. Feed both into $q$. Requir
 
 [Inherited reversibility](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactReverse.lean) · [Replacement proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactWitness.lean)
 
+### Recovering the old report when responses overlap {#report-decoder}
+
+A sound may activate several receptors. A device that still responds to every sound can lose the ability to tell two sounds apart. We can test for this loss by trying to read the previous report from the new one.
+
+[P] The detector is the same in both panels. A finite list of $m$ accessible sites includes every site where it fires. Extra sites are harmless. Each constituent action of both panels is its own inverse. The transport law still holds. The list needs separate justification. Returning to a reference does not establish its completeness.
+
+1. Run the two paths of every old and new route backwards from each listed site. For $r$ routes counted across the two panels this gives $2mr$ probes before removing duplicates. This counts probes only. The work of reading both panels and storing reports is additional.
+2. For every probe, record the **complete ordered pair of reports**, new followed by old. Reserve one entry mapping an all-dark new report to an all-dark old one. This represents the [silent sector](/docs/reference/falsifiability#hidden-trial).
+3. Look up the first entry for each new report. If the returned old report disagrees with any entry under the same key, reject the change. Otherwise keep the table as a decoder.
+
+[T] This test accepts exactly the changes preserving all distinctions in that extension, even for an infinite probe space. Every probe that lights a single output on either panel occurs in the list by inversion. All remaining probes give the reserved pair. Every table entry is realized in the extension. Hence a conflicting key witnesses a loss and an accepted table reconstructs every old report. A missing key at run time signals a violation of the model or the test conditions.
+
+**What has the source gained?** Require a pair of supplied signals with equal old reports and different new ones in addition to a successful test. Feed both signals through the input contacts. A reserved row cannot count as an observation. With this rule a permutation of the outputs earns no gain. The test certifies a proposed change. It does not guarantee that the source can find one.
+
+[General proof and executable decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactDecoder.lean) · [Five positions](/docs/reference/falsifiability#overlap-trial)
+
 ## What is a phase signal worth? {#phase-information}
 
 Two controllers each receive one bit. Both see as many zeros as ones. Both restore the original response on half the trials. Would a second check help them equally?

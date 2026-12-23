@@ -204,7 +204,7 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaContactCapacity', 'ActicaContactTour', 'ActicaContactRelay',
            'ActicaContactRack', 'ActicaContactMonitor', 'ActicaContactExchange',
            'ActicaContactParity', 'ActicaContactBench', 'ActicaContactHidden',
-           'ActicaContactReverse', 'ActicaContactWitness')
+           'ActicaContactReverse', 'ActicaContactWitness', 'ActicaContactDecoder')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -362,7 +362,15 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Mirror', 'UHM.ContactTrace.Panel.Reversible',
                        'UHM.ContactTrace.Panel.Ready', 'UHM.ContactTrace.Panel.leftProbe',
                        'UHM.ContactTrace.Panel.rightProbe', 'UHM.ContactTrace.Panel.challenge',
-                       'UHM.ContactTrace.Panel.audit'))
+                       'UHM.ContactTrace.Panel.audit',
+                       'UHM.ContactTrace.Panel.Decoder.Code',
+                       'UHM.ContactTrace.Panel.Decoder.lookup',
+                       'UHM.ContactTrace.Panel.Decoder.valid',
+                       'UHM.ContactTrace.Panel.Decoder.probes',
+                       'UHM.ContactTrace.Panel.Decoder.silence',
+                       'UHM.ContactTrace.Panel.Decoder.table',
+                       'UHM.ContactTrace.Panel.Decoder.observe',
+                       'UHM.ContactTrace.Panel.Decoder.gain'))
         public.update(('UHM.Arrival.Fits', 'UHM.Arrival.detour', 'UHM.Arrival.contrast', 'UHM.Arrival.loop',
                        'UHM.Arrival.circuit', 'UHM.Arrival.complete', 'UHM.Arrival.Band', 'UHM.Arrival.accepts',
                        'UHM.Arrival.sample', 'UHM.Arrival.Confusable', 'UHM.Arrival.estimate',

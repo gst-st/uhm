@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "13018027d333593515a5b8781648f6c85524cfe868367d7cdb55e5dcaec84651",
+  "work_contracts_sha256": "0199bc9a61e861ca089661d5c1e6ae6476a575aa59e329448d1a753348893f50",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -4924,6 +4924,15 @@
       "source_sha256": "49af4eac08eccc6c140eb6d2353e532f69cc2e35d9a7eac9e0db497049f4fd10",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "44e10bac2a2edfa48a576c9293e95bf471e8525f554d27e73e08a6788d0e7eb5",
+      "mutation_rejected": "type_mismatch"
+    },
+    {
+      "name": "report_decoder",
+      "profile": "finite",
+      "cases": 64,
+      "source_sha256": "848306927646044846605c2e83f64d679bf1903e38041d337a6615bef12cde37",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "ee60e96b472373b8f26538d058beb68a966167c7bff5c8de624c3d2de77544d6",
       "mutation_rejected": "type_mismatch"
     },
     {
