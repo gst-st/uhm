@@ -7,7 +7,7 @@ description: A common action law, its exact cost in a two-site experiment and th
 
 Two labs record the same probabilities for every pair of settings. They even agree on which records a source can reliably carry forward. Can they infer how far apart the two probes are?
 
-**There is an extra experiment.** In the model below the ordinary tests give the same numbers in both labs. Apply both right-hand probes in sequence and repeat the sequence. In a fixed integer unit the only possible readings are **22, 24 and 26**. We can construct a working counter for each. The distinction is invisible in the original table, however accurately it is measured.
+**Two yes-or-no comparisons can predict the answer.** Each asks whether a left command can be compensated to a prescribed accuracy. In the model below the ordinary tests give the same numbers in both labs. Apply both right-hand probes in sequence and repeat the sequence. In a fixed integer unit the only possible readings are **22, 24 and 26**. We can construct a working counter for each. The distinction is invisible in the original table, however accurately it is measured.
 
 This calculation separates three meanings of selection. A rule can be independent of the system on which it runs. An observation can be independent of which resource the source uses. A response can be compatible with all the measured frequencies. Each requirement has different consequences.
 
@@ -107,9 +107,63 @@ Multiplying by $4L$ gives the sum of $4(Lx+K(a+c))^2$, $4(Ly+K(a-c))^2$ and the 
 
 [Proof of both directions and the joint bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaResponseChoice.lean)
 
+## What distinguishes the three geometries? {#gap}
+
+[T] **The same actions from the same preparation can give all three.** Set $u=5,v=1$, so $D=12$ and $S=8/3$. The bound above permits the integers $h=-1,0,1$. In the [three realizations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaGeometrySelection.lean) even the transition functions coincide. They append commands in a source satisfying the thirteen object-level Actica clauses. Only the reading of an accumulated history varies. No rule using only those transitions and outcome tables can select the physical value.
+
+There is an observable distinction. How nearly can the right commands cancel a left command? A minus sign means applying a verified eraser. In row $i$, form
+
+$$
+V_i=A_i-B_0,\qquad W_i=A_i-B_0-(-1)^i B_1.
+$$
+
+Use the same preparation for each fresh run. Ask just one question per row. **Does the repeated response of the doubled program equal the reference reading?** More explicitly, test $Q(W_iW_i)=Q(V_i)$. The reference is 8. The response law gives $Q(W_iW_i)=4Q(W_i)$.
+
+| Row 0 matches | Row 1 matches | Minimum readings $(g_0,g_1)$ | Predicted $Q(B_0B_1)$ |
+|---|---|---|---:|
+| Yes | No | $(2,6)$ | 22 |
+| No | No | $(4,4)$ | 24 |
+| No | Yes | $(6,2)$ | 26 |
+| Yes | Yes | Incompatible | — |
+
+The decoder needs only equality within each row. Any injective recoding of the **computed** $Q$ preserves these bits. The integer unit and the calibration of the underlying experiment still matter. One binary answer cannot distinguish three possibilities. Two suffice in the worst case for this exact protocol.
+
+**Why a longer program cannot do better.** Consider the least positive $Q$ among all programs generated within one row by concatenation and erasure, including repetitions. The [word laws](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaGeometryWords.lean) reduce each program to signed totals $xA_i-aB_0-(-1)^i bB_1$ in its mixed response against every continuation. All integer triples occur. With $t=(-1)^i h$,
+
+$$
+\begin{aligned}
+Q &=12(x^2+a^2+b^2)-16x(a+b)+2tab,\\
+6Q &=8(3x-2a-2b)^2+(4+3t)(a+b)^2+(36-3t)(a-b)^2.
+\end{aligned}
+$$
+
+For $a\ne b$, the last two terms sum to at least 40 if $a+b\ne0$. Otherwise $|a-b|\ge2$. Both bounds beat the trial $6Q(W_i)\le36$. For $a=b$, the remaining expression is $8(3x-4a)^2+4(4+3t)a^2$. At $|a|\ge2$ the second term alone exceeds $6Q(W_i)=24+12t$. For $a=0$ the least positive reading is 12. At $|a|=1$ the first square is smallest exactly when $x=a$. Thus only the two opposite profiles $\pm(1,1,1)$ attain the [positive minimum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaGeometryFloor.lean). Different words may realize them.
+
+[T] The [two minima](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaGeometryGap.lean) obey
+
+$$
+g_i=Q(W_i)=4+2(-1)^i h,\qquad g_0+g_1=8,\qquad g_0-g_1=4h.
+$$
+
+This also locates the blind spot exactly. For fixed row calibration and the same profile the difference of two readings is $2(-1)^i ab(h-h')$. No number of programs with $ab=0$ can discriminate the completions. A single exact numerical reading with $ab\ne0$ separates them. The two equality tests use this mixed information while withholding the right-only program. They test the consistency of the response law.
+
+## When can symmetry predict the middle geometry? {#reflection}
+
+[P] Now require both rows on one instrument. Exchange $A_0,A_1$, fix $B_0$ and exchange $B_1$ with its eraser. Use these five commands with the same preparation. Two histories represent the same observable state when every future command word gives the same reading, including the empty continuation.
+
+[T] The following are [equivalent](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaGeometrySymmetry.lean) in this experiment.
+
+* The two minima agree.
+* $h=0$.
+* There is a unique symmetry of reachable observable states that fixes the preparation, transports each step to its exchanged step and preserves $Q$.
+
+Indeed, the exchange sends the mixed response of the two right commands to its negative. Conversely, at zero all pair responses are invariant, including the unspecified left-left term by symmetry. Additivity then gives invariance on every word. In Autogeny the only possible symmetry sends the class of a history to the class of its exchanged word. It is well defined because every continuation can itself be exchanged.
+
+An independently established symmetry of the apparatus preserving the preparation and reading therefore predicts **24** before the comparison. A symmetry of the table alone does not. To lift the observed symmetry to reachable internal states, histories ending at the same internal state must still end together after exchange. With an explicit reaching word for each state, this is sufficient too. The general proofs are in `MathFoundations.Autogeny.ActionReflection.classification` and `Diakrisis.ActicaSymmetry.liftCriterion`.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
-[P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Now measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.
+[P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.
 
 | $h$ | $Q(B_0B_1)$ | $Q(B_0-B_1)$ |
 |---:|---:|---:|

@@ -1,0 +1,137 @@
+// R is stable under each common action, and related histories agree on
+// the basic probes. A generated reader may compose answers or choose
+// the next action from an earlier answer. No decidability of R is used.
+public theorem geometry_program(
+    X:Type,A:Type,O:Type,T:Type,V:Type,K:Type,R:fn(X,X)->Type,
+    step:fn(A,X)->X,seed:fn(O)->T,ev:fn(T,X)->V,
+    pre:fn(A,T)->T,join:fn(K,T,T)->T,follow:fn(K,T,T)->T,
+    merge:fn(K,V,V)->V,choose:fn(K,V)->A,
+    stable:fn<a:meta A,i:meta X,j:meta X>(R(i,j))->R(step(a,i),step(a,j)),
+    seen:fn<o:meta O,i:meta X,j:meta X>(R(i,j))->Path<V>(ev(seed(o),i),ev(seed(o),j)),
+    before:fn<a:meta A,p:meta T,i:meta X>()->Path<V>(ev(pre(a,p),i),ev(p,step(a,i))),
+    together:fn<k:meta K,p:meta T,q:meta T,i:meta X>()->
+      Path<V>(ev(join(k,p,q),i),merge(k,ev(p,i),ev(q,i))),
+    branch:fn<k:meta K,p:meta T,q:meta T,i:meta X>()->
+      Path<V>(ev(follow(k,p,q),i),ev(q,step(choose(k,ev(p,i)),i))),
+    t:T,generated:fn<M:meta fn(T)->Type>(
+      fn<o:meta O>()->M(seed(o)),
+      fn<a:meta A,p:meta T>(M(p))->M(pre(a,p)),
+      fn<k:meta K,p:meta T,q:meta T>(M(p),M(q))->M(join(k,p,q)),
+      fn<k:meta K,p:meta T,q:meta T>(M(p),M(q))->M(follow(k,p,q))
+    )->M(t),
+    x:X,y:X,same:R(x,y)):ev(t,x)==ev(t,y)
+proof {
+    have push: forall a:A. forall p:T.
+        forall h:fn<u:meta X,v:meta X>(R(u,v))->Path<V>(ev(p,u),ev(p,v)).
+        forall i:X. forall j:X. forall e:R(i,j). ev(pre(a,p),i)==ev(pre(a,p),j)
+        by intro(a), intro(p), intro(h), intro(i), intro(j), intro(e),
+           rewrite(before(a,p,i)), rewrite(before(a,p,j)),
+           exact(h(step(a,i),step(a,j),stable(a,i,j,e)));
+    have pair: forall k:K. forall p:T. forall q:T.
+        forall h:fn<u:meta X,v:meta X>(R(u,v))->Path<V>(ev(p,u),ev(p,v)).
+        forall g:fn<u:meta X,v:meta X>(R(u,v))->Path<V>(ev(q,u),ev(q,v)).
+        forall i:X. forall j:X. forall e:R(i,j). ev(join(k,p,q),i)==ev(join(k,p,q),j)
+        by intro(k), intro(p), intro(q), intro(h), intro(g), intro(i), intro(j), intro(e),
+           rewrite(together(k,p,q,i)), rewrite(together(k,p,q,j)),
+           rewrite(h(i,j,e)), rewrite(g(i,j,e)), reflexivity;
+    have adapt: forall k:K. forall p:T. forall q:T.
+        forall h:fn<u:meta X,v:meta X>(R(u,v))->Path<V>(ev(p,u),ev(p,v)).
+        forall g:fn<u:meta X,v:meta X>(R(u,v))->Path<V>(ev(q,u),ev(q,v)).
+        forall i:X. forall j:X. forall e:R(i,j). ev(follow(k,p,q),i)==ev(follow(k,p,q),j)
+        by intro(k), intro(p), intro(q), intro(h), intro(g), intro(i), intro(j), intro(e),
+           rewrite(branch(k,p,q,i)), rewrite(branch(k,p,q,j)), rewrite(h(i,j,e)),
+           exact(g(step(choose(k,ev(p,j)),i),step(choose(k,ev(p,j)),j),stable(choose(k,ev(p,j)),i,j,e)));
+    exact(generated(|p:T| forall i:X. forall j:X. forall e:R(i,j). ev(p,i)==ev(p,j),
+          seen,push,pair,adapt)(x,y,same));
+}
+
+// A conflict in one accessible fibre defeats every decoder of the
+// proposed quantity, even if its calibration is only local to x and y.
+public theorem geometry_conflict(
+    X:Type,K:Type,Y:Type,key:fn(X)->K,value:fn(X)->Y,
+    x:X,y:X,same:Path<K>(key(x),key(y)),Void:Type,
+    apart:fn(Path<Y>(value(x),value(y)))->Void,
+    decode:fn(K)->Y,left:Path<Y>(decode(key(x)),value(x)),
+    right:Path<Y>(decode(key(y)),value(y))):Void
+proof {
+    have forced: value(x)==value(y)
+        by rewrite < left, rewrite < right, rewrite(same), reflexivity;
+    exact(apart(forced));
+}
+
+// Conversely a supplied section need only return a representative
+// for keys that occur. Construct the decoder and prove uniqueness
+// on the image, without any claim about unattained keys.
+public theorem geometry_section(
+    X:Type,K:Type,Y:Type,key:fn(X)->K,value:fn(X)->Y,rep:fn(K)->X,
+    covered:fn<i:meta X>()->Path<K>(key(rep(key(i))),key(i)),
+    constant:fn<i:meta X,j:meta X>(Path<K>(key(i),key(j)))->Path<Y>(value(i),value(j)),
+    C:Type,use:fn<d:meta fn(K)->Y>(
+       fn<i:meta X>()->Path<Y>(d(key(i)),value(i)),
+       fn<f:meta fn(K)->Y,i:meta X>(Path<Y>(f(key(i)),value(i)))->Path<Y>(f(key(i)),d(key(i)))
+    )->C):C
+proof {
+    have correct: forall i:X. value(rep(key(i)))==value(i)
+        by intro(i), exact(constant(rep(key(i)),i,covered(i)));
+    have unique: forall f:fn(K)->Y. forall i:X. forall h:Path<Y>(f(key(i)),value(i)).
+          f(key(i))==value(rep(key(i)))
+        by intro(f), intro(i), intro(h), rewrite(correct(i)), exact(h);
+    exact(use(|k:K| value(rep(k)),correct,unique));
+}
+
+// B is computed from three raw readings by the same defect function.
+// A symmetry of the action preserving those readings also preserves B.
+// Fixing x and sending y to z therefore identifies the mixed responses.
+public theorem geometry_mirror(
+    W:Type,R:Type,m:fn(W,W)->W,q:fn(W)->R,B:fn(W,W)->R,defect:fn(R,R,R)->R,S:fn(W)->W,
+    polar:fn<i:meta W,j:meta W>()->Path<R>(B(i,j),defect(q(m(i,j)),q(i),q(j))),
+    transport:fn<i:meta W,j:meta W>()->Path<W>(m(S(i),S(j)),S(m(i,j))),
+    keep:fn<i:meta W>()->Path<R>(q(S(i)),q(i)),
+    x:W,y:W,z:W,fixed:Path<W>(S(x),x),sent:Path<W>(S(y),z)):B(x,z)==B(x,y)
+proof {
+    have turns: B(S(x),S(y))==B(x,y)
+        by rewrite(polar(S(x),S(y))), rewrite(transport(x,y)), rewrite(keep(m(x,y))),
+           rewrite(keep(x)), rewrite(keep(y)), rewrite(polar(x,y)), reflexivity;
+    have change: forall i:W. forall j:W. forall h:Path<W>(i,x). forall k:Path<W>(j,z).
+          forall e:Path<R>(B(i,j),B(x,y)). B(x,z)==B(x,y)
+        by intro(i), intro(j), intro(h), intro(k), rewrite(h), rewrite(k), intro(e), exact(e);
+    exact(change(S(x),S(y),fixed,sent,turns));
+}
+
+// A return pair need not be the empty word. Test its raw reading and
+// its effect after x. Derive the opposite sign by cancellation. The
+// final branch takes uniqueness of the fixed scalar as a separate input.
+public theorem geometry_null(
+    W:Type,R:Type,m:fn(W,W)->W,q:fn(W)->R,B:fn(W,W)->R,defect:fn(R,R,R)->R,S:fn(W)->W,
+    add:fn(R,R)->R,neg:fn(R)->R,zero:R,
+    polar:fn<i:meta W,j:meta W>()->Path<R>(B(i,j),defect(q(m(i,j)),q(i),q(j))),
+    transport:fn<i:meta W,j:meta W>()->Path<W>(m(S(i),S(j)),S(m(i,j))),
+    keep:fn<i:meta W>()->Path<R>(q(S(i)),q(i)),
+    neutral:fn<a:meta R>()->Path<R>(defect(a,a,zero),zero),
+    sum:fn<i:meta W,j:meta W,k:meta W>()->Path<R>(B(i,m(j,k)),add(B(i,j),B(i,k))),
+    inverse:fn<a:meta R>()->Path<R>(add(a,neg(a)),zero),
+    cancel:fn<a:meta R,b:meta R,c:meta R>(Path<R>(add(a,b),add(a,c)))->Path<R>(b,c),
+    x:W,y:W,z:W,fixed:Path<W>(S(x),x),sent:Path<W>(S(y),z),
+    empty:Path<R>(q(m(y,z)),zero),restore:Path<R>(q(m(x,m(y,z))),q(x)),
+    C:Type,use:fn(Path<R>(B(x,y),neg(B(x,y))),
+      fn(fn<a:meta R>(Path<R>(a,neg(a)))->Path<R>(a,zero))->Path<R>(B(x,y),zero))->C):C
+proof {
+    have turns: B(S(x),S(y))==B(x,y)
+        by rewrite(polar(S(x),S(y))), rewrite(transport(x,y)), rewrite(keep(m(x,y))),
+           rewrite(keep(x)), rewrite(keep(y)), rewrite(polar(x,y)), reflexivity;
+    have change: forall i:W. forall j:W. forall h:Path<W>(i,x). forall k:Path<W>(j,z).
+          forall e:Path<R>(B(i,j),B(x,y)). B(x,z)==B(x,y)
+        by intro(i), intro(j), intro(h), intro(k), rewrite(h), rewrite(k), intro(e), exact(e);
+    have same: B(x,z)==B(x,y) by exact(change(S(x),S(y),fixed,sent,turns));
+    have restorePair: add(B(x,y),B(x,z))==zero
+        by rewrite < sum(x,y,z), rewrite(polar(x,m(y,z))), rewrite(restore),
+           rewrite(empty), exact(neutral(q(x)));
+    have together: forall a:R. forall h:Path<R>(a,B(x,y)).
+          forall e:Path<R>(add(B(x,y),a),zero). add(B(x,y),B(x,y))==add(B(x,y),neg(B(x,y)))
+        by intro(a), intro(h), rewrite(h), intro(e), rewrite(inverse(B(x,y))), exact(e);
+    have balanced: add(B(x,y),B(x,y))==add(B(x,y),neg(B(x,y)))
+        by exact(together(B(x,z),same,restorePair));
+    have mirror: B(x,y)==neg(B(x,y))
+        by exact(cancel(B(x,y),B(x,y),neg(B(x,y)),balanced));
+    exact(use(mirror,|only:fn<a:meta R>(Path<R>(a,neg(a)))->Path<R>(a,zero)| only(B(x,y),mirror)));
+}

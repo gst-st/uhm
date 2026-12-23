@@ -913,6 +913,91 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def geometry(name):
+        """Observable programs, identification on fibres, and response under reflection."""
+        i, j, k, a, b, c, p, q, o, x, y, z = 'ijkabcpqoxyz'
+
+        def eq(domain, left, right):
+            return 'id', domain, left, right
+
+        def types(names):
+            return [(n, universe) for n in names]
+
+        def over(domain, names, body):
+            return quantify([(n, domain) for n in names], body)
+
+        if name == 'program':
+            step, seed, ev, pre, join, follow, merge, choose, link, pred = map(
+                op, ('step', 'seed', 'ev', 'pre', 'join', 'follow', 'merge', 'choose', 'R', 'M'))
+            stable = quantify([(a, 'A'), *xs('ij')], arity(link(i, j), link(step(a, i), step(a, j))))
+            seen = quantify([(o, 'O'), *xs('ij')], arity(
+                link(i, j), eq('V', ev(seed(o), i), ev(seed(o), j))))
+            ap = [(a, 'A'), (p, 'T')]
+            kpq = [(k, 'K'), (p, 'T'), (q, 'T')]
+            before = quantify([*ap, (i, 'X')], eq('V', ev(pre(a, p), i), ev(p, step(a, i))))
+            together = quantify([*kpq, (i, 'X')], eq(
+                'V', ev(join(k, p, q), i), merge(k, ev(p, i), ev(q, i))))
+            branch = quantify([*kpq, (i, 'X')], eq(
+                'V', ev(follow(k, p, q), i), ev(q, step(choose(k, ev(p, i)), i))))
+            generated = over(arity('T', universe), ['M'], arity(
+                over('O', o, pred(seed(o))),
+                quantify(ap, arity(pred(p), pred(pre(a, p)))),
+                quantify(kpq, arity(pred(p), pred(q), pred(join(k, p, q)))),
+                quantify(kpq, arity(pred(p), pred(q), pred(follow(k, p, q)))), pred('t')))
+            return telescope([
+                *types('XAOTVK'), ('R', rel), ('step', arity('A', 'X', 'X')), ('seed', arity('O', 'T')),
+                ('ev', arity('T', 'X', 'V')), ('pre', arity('A', 'T', 'T')),
+                ('join', arity('K', 'T', 'T', 'T')), ('follow', arity('K', 'T', 'T', 'T')),
+                ('merge', arity('K', 'V', 'V', 'V')), ('choose', arity('K', 'V', 'A')),
+                ('stable', stable), ('seen', seen), ('before', before), ('together', together),
+                ('branch', branch), ('t', 'T'), ('generated', generated), *xs('xy'), ('same', link(x, y))],
+                eq('V', ev('t', x), ev('t', y)))
+        if name in ('conflict', 'section'):
+            key, val, rep, decode, d, f = map(op, ('key', 'value', 'rep', 'decode', 'd', 'f'))
+            args = [*types('XKY'), ('key', arity('X', 'K')), ('value', arity('X', 'Y'))]
+            decoder = arity('K', 'Y')
+            if name == 'conflict':
+                return telescope([
+                    *args, *xs('xy'), ('same', eq('K', key(x), key(y))), ('Void', universe),
+                    ('apart', arity(eq('Y', val(x), val(y)), 'Void')), ('decode', decoder),
+                    ('left', eq('Y', decode(key(x)), val(x))), ('right', eq('Y', decode(key(y)), val(y)))],
+                    'Void')
+            covered = quantify(xs(i), eq('K', key(rep(key(i))), key(i)))
+            constant = quantify(xs('ij'), arity(eq('K', key(i), key(j)), eq('Y', val(i), val(j))))
+            exact = quantify(xs(i), eq('Y', d(key(i)), val(i)))
+            unique = quantify([('f', decoder), (i, 'X')], arity(
+                eq('Y', f(key(i)), val(i)), eq('Y', f(key(i)), d(key(i)))))
+            use = over(decoder, ['d'], arity(exact, unique, 'C'))
+            return telescope([*args, ('rep', arity('K', 'X')), ('covered', covered), ('constant', constant),
+                              ('C', universe), ('use', use)], 'C')
+        if name in ('mirror', 'null'):
+            m, raw, pair, defect, transform = map(op, ('m', 'q', 'B', 'defect', 'S'))
+            args = [*types('WR'), ('m', arity('W', 'W', 'W')), ('q', arity('W', 'R')),
+                    ('B', arity('W', 'W', 'R')), ('defect', arity('R', 'R', 'R', 'R')),
+                    ('S', arity('W', 'W'))]
+            polar = over('W', 'ij', eq('R', pair(i, j), defect(raw(m(i, j)), raw(i), raw(j))))
+            transport = over('W', 'ij', eq('W', m(transform(i), transform(j)), transform(m(i, j))))
+            keep = over('W', i, eq('R', raw(transform(i)), raw(i)))
+            symmetry = [('polar', polar), ('transport', transport), ('keep', keep)]
+            probes = [*((n, 'W') for n in 'xyz'),
+                      ('fixed', eq('W', transform(x), x)), ('sent', eq('W', transform(y), z))]
+            if name == 'mirror':
+                return telescope([*args, *symmetry, *probes], eq('R', pair(x, z), pair(x, y)))
+            add, neg = map(op, ('add', 'neg'))
+            neutral = over('R', a, eq('R', defect(a, a, 'zero'), 'zero'))
+            total = over('W', 'ijk', eq('R', pair(i, m(j, k)), add(pair(i, j), pair(i, k))))
+            inverse = over('R', a, eq('R', add(a, neg(a)), 'zero'))
+            cancel = over('R', 'abc', arity(eq('R', add(a, b), add(a, c)), eq('R', b, c)))
+            unique = over('R', a, arity(eq('R', a, neg(a)), eq('R', a, 'zero')))
+            value = pair(x, y)
+            use = arity(eq('R', value, neg(value)), arity(unique, eq('R', value, 'zero')), 'C')
+            return telescope([
+                *args, ('add', arity('R', 'R', 'R')), ('neg', arity('R', 'R')), ('zero', 'R'),
+                *symmetry, ('neutral', neutral), ('sum', total), ('inverse', inverse), ('cancel', cancel),
+                *probes, ('empty', eq('R', raw(m(y, z)), 'zero')),
+                ('restore', eq('R', raw(m(x, m(y, z))), raw(x))), ('C', universe), ('use', use)], 'C')
+        raise ValueError(name)
+
     def selection(name):
         """Induction principles for joint generation and single-tree selection."""
         i, u, v, x, y, r = 'iuvxyr'
@@ -2338,6 +2423,8 @@ def install(app, arity, quantify, telescope, universe):
             **{'selection_' + name: (lambda key=name: selection(key))
                for name in ('graph', 'uniform', 'transport', 'unique', 'diagonal', 'rectangle',
                             'successor', 'splice', 'factors')},
+            **{'geometry_' + name: (lambda key=name: geometry(key))
+               for name in ('program', 'conflict', 'section', 'mirror', 'null')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
                for name in ('skew', 'norm', 'square', 'orthogonal', 'intervene', 'transport',
                             'triple_skew', 'triple_square', 'central_s', 'central_t', 'central_u')},
@@ -2598,6 +2685,29 @@ def install(app, arity, quantify, telescope, universe):
         ('ContactOrganization.vr', 'pi-id', 'organize_need', None,
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,t),y))->T',
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,y),y))->T'),
+        # Swap histories 1 and 2. The basic probe merges 0 with 1. Two
+        # actions preserve this partition but one action can distinguish them.
+        ('ActionGeometry.vr', 'pi-id', 'geometry_program', None,
+         '(R(i,j))->R(step(a,i),step(a,j))', '(R(i,j))->R(step(a,step(a,i)),step(a,step(a,j)))'),
+        # Constant key and distinct values on two histories. A decoder
+        # calibrated on the first history alone need not cover the second.
+        ('ActionGeometry.vr', 'pi-id', 'geometry_conflict', None,
+         'right:Path<Y>(decode(key(y)),value(y))', 'right:Path<Y>(decode(key(y)),value(x))'),
+        # In that same model identical histories agree, whereas the
+        # two different histories in the unique fibre disagree.
+        ('ActionGeometry.vr', 'pi-id', 'geometry_section', None,
+         'constant:fn<i:meta X,j:meta X>(Path<K>(key(i),key(j)))',
+         'constant:fn<i:meta X,j:meta X>(Path<X>(i,j))'),
+        # With q(n)=n^2, S(n)=-n and x=z=1,y=-1, reversing both
+        # arguments only proves joint invariance, not equality with x fixed.
+        ('ActionGeometry.vr', 'pi-id', 'geometry_mirror', None,
+         'fixed:Path<W>(S(x),x),sent:Path<W>(S(y),z)):B(x,z)',
+         'fixed:Path<W>(S(x),y),sent:Path<W>(S(y),z)):B(x,z)'),
+        # In characteristic two take q(a,b)=ab, S identity, x=(1,0)
+        # and y=z=(0,1). B(x,y)=1=-1 so the fixed-scalar law is necessary.
+        ('ActionGeometry.vr', 'pi-id', 'geometry_null', None,
+         'fn(fn<a:meta R>(Path<R>(a,neg(a)))->Path<R>(a,zero))->Path<R>(B(x,y),zero)',
+         'Path<R>(B(x,y),zero)'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

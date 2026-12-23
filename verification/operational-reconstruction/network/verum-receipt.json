@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "8fb06d3b74a44632822425c6d3928c9f23a75848297ad94677b6236d66808a4e",
+  "work_contracts_sha256": "3628d80b9311cfbba2ac49d070a539c4049dd2dc927e22d97d832cd4beb2673d",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -5221,6 +5221,51 @@
       "source_sha256": "aa8b9b093771f91517981fde1be6e4937cd492c315db1e0898401253a9652c96",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "adaa5e0d31b09af2b3f6accc9e2732dc5f9e3cfd321a8904fde3cabfda129428",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "geometry_program",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "1d71a9b81a0eda35bf4c9866042d27cd15e573a94015e1e8efecdae79719104f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "773c87d42d72e33affcddb41c84f77d1245169db23205f2a12a0ef108cb3e07d",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "geometry_conflict",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "1d71a9b81a0eda35bf4c9866042d27cd15e573a94015e1e8efecdae79719104f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "fa22fa5a59d8c3b193713a0dc5d84e9191c75d062bca37f03f536797f6a0865f",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "geometry_section",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "1d71a9b81a0eda35bf4c9866042d27cd15e573a94015e1e8efecdae79719104f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "3128d762482031c197253f8d29db2b8856bda4511e00605e19cc10bfd604fdbe",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "geometry_mirror",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "1d71a9b81a0eda35bf4c9866042d27cd15e573a94015e1e8efecdae79719104f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "036c593f48d47dd0cfed0ea2639746c2b27ea1c36c04c5d2af2133afebbb9d08",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "geometry_null",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "1d71a9b81a0eda35bf4c9866042d27cd15e573a94015e1e8efecdae79719104f",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "a8738bc726e4bb9bcc82bf394f75c59b468ed32b75762c5c86f3ee8bf8ac4649",
       "mutation_rejected": "ill_typed_source"
     },
     {

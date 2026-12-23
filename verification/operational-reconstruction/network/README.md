@@ -25,6 +25,18 @@ The kernel replay command below includes these modules. Add
 against independent signatures and rejected mutations. The count optimum
 and response construction are checked in Lean.
 
+Build `MathFoundations.Autogeny.ActionReflection` in the supplied
+`lean4-mf-kernel` first. [Signed words](../ActicaGeometryWords.lean)
+reduce every finite erasure program on one row to three integers.
+The [lattice bound](../ActicaGeometryFloor.lean) and [gap theorem](../ActicaGeometryGap.lean)
+apply to independently implemented rows with the same right-hand reading.
+[Observable symmetry](../ActicaGeometrySymmetry.lean) uses one instrument.
+[Equality tests](../ActicaGeometrySelection.lean) predict the withheld
+response with two comparisons. The [executable check](checks/GeometryChoice.lean)
+uses the actual application on embedded commands, then the prepared reader.
+[Verum](ActionGeometry.vr) checks five structural implications for readers,
+decoders and reflection. The calibrated integer results are Lean theorems.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

@@ -236,7 +236,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaFutureLaw', 'ActicaCommonLaw', 'ActicaRecordOrder', 'ActicaRecordWeights',
            'ActicaUniformRule', 'ActicaRuleLimits', 'ActicaFiniteRule', 'ActicaRegionLaw',
            'ActicaRuleMass', 'ActicaRuleBell', 'ActicaSelectionView', 'ActicaSelectionCost',
-           'ActicaRecordRule', 'ActicaRecordObserver', 'ActicaRecordTrial', 'ActicaResponseChoice')
+           'ActicaRecordRule', 'ActicaRecordObserver', 'ActicaRecordTrial', 'ActicaResponseChoice',
+           'ActicaGeometryFloor', 'ActicaGeometryWords', 'ActicaGeometryGap',
+           'ActicaGeometrySymmetry', 'ActicaGeometrySelection')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -278,6 +280,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/RecordChoice.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/GeometryChoice.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -418,6 +422,13 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.GeometryFloor.' + name for name in ('energy',))
+        public.update('UHM.GeometryWords.' + name for name in (
+            'Reachable', 'Profile', 'panel', 'polarity', 'Gap', 'Paired',
+            'Trial', 'Trial.ref', 'Trial.test', 'Trial.Hit'))
+        public.update('UHM.GeometrySymmetry.' + name for name in (
+            'Key', 'mirror', 'Lab', 'Lab.side', 'Lab.word', 'Lab.Valid', 'add',
+            'source', 'system', 'start', 'Observable', 'counter'))
         public.update('UHM.Uniform.' + name for name in (
             'Op', 'Rule', 'parallel', 'zip', 'GeneratedHere', 'Internal', 'Coherent', 'program',
             'code'))
