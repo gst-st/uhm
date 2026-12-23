@@ -104,6 +104,12 @@ A musician who learns a second fingering may hesitate on a familiar phrase. A si
 
 [Pr] Before practice, fix old and new phrases, a short deadline and a second, longer one. Balance presentation order and include a group with equally long practice on the original fingering. After a delay, test the first attempt without feedback. Record the first movement, completion time, errors and the player's description separately. Recovery at the longer deadline is compatible with delayed access. It also admits other explanations, including a change in speed versus accuracy. Test spontaneous choice of phrases separately from prompted recall. This comparison gives no direct evidence about subjective continuity or the physical encoding used by a person.
 
+### The first urgent question after a pause {#urgent-recall}
+
+[Pr] Teach two equally accurate routines. Match total practice, test cues and session duration. In one condition place a quiet interval before a final block of rapid switches. In the other, put the same interval after that block. Add a condition with the same delay filled by an unrelated task. Counterbalance order. On the first surprise cue vary the allowed response interval across trials. Collect the initial choice, its latency and a separate report of familiarity before feedback. Use fresh cue instances and a simple motor control.
+
+The [contact instrument](/docs/reference/falsifiability#organization-trial) predicts a selective loss of immediate access after silence, with recovery at a longer allowance **without another teaching signal**. In a human study, matched slowing on the motor control or a difference that persists with ample time would count against this particular explanation. Many mechanisms could explain a timing difference. A report of familiarity can disagree with performance. The model derives neither that report nor a subjective experience from a route length.
+
 ### When the same event meets a changed observer {#observer-retune}
 
 A repeated sound may be heard differently after a pause. Was it the sound, the listener's state, or the way the listener now probes the sound? The [return experiment](/docs/applied/coherence-cybernetics/sensorimotor#self-scan) separates a returning probe from a changed means of testing it. It suggests a control for human studies. Repeat the same recorded stimulus, check for a change in discrimination on new examples and independently ask about any felt change. The contact theorem predicts neither the report nor subjective experience.

@@ -146,6 +146,16 @@ On nine positions, retain moves by three and by one. The candidate three places 
 
 Necessity follows by setting the budget to one. Conversely, each successful test supplies either the empty route or a replacement instruction. Equality at the marker propagates to the whole orbit. Substitute the replacements in any program. No substitution increases length. Consequently, a single pair cannot preserve all deadlines if two distinct nonidentity corrections were directly available. The [proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationBudget.lean) also shows that the count of strict acquisitions survives recoding.
 
+### A tour that uses every reading {#joint-tour}
+
+[P] Start at $(x,F(x))$ with $FD=RF$. Keep the [chosen commands](/docs/core/foundations/bond-genesis#memory-choice) fixed. Let $q$ generate the corrections and let an extra probe start at the marker. At each turn emit the current question and candidate answer. Advance the extra probe by $q$. When it returns, apply $(D,R)$ to the pair. Otherwise apply $q$ only to the candidate answer.
+
+[T] Suppose the scan has period $m$ and the correction has period $M$. Each question occurs in a block of $M$ readings. The first $M-1$ moves traverse the other candidates at that question. A scan then carries the last candidate into the next block. That block starts one correction behind the preceding block, relative to the reference. No reset is needed.
+
+After $m$ blocks this shift cancels. Indeed $q^m$ fixes every position because the corrections are translations of the same cycle. Both the pair and the extra probe return to their starting states. Exactly $mM$ distinct pairs were emitted, exhausting the [available interventions](/docs/core/foundations/bond-genesis#action-growth). One pair per turn makes this the shortest possible complete display. The switch reads only the return signal. It needs neither period. This is a geometry of tests the device can perform. Which candidate the environment confirms is a separate measurement.
+
+[Motion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTourMotion.lean) · [Return](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTourCycle.lean) · [Coverage and minimum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTourCover.lean) · [Switch](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaTourLamp.lean)
+
 ### An unchanged external response can hide a new internal probe {#hidden-probe}
 
 Assign two configurations distance zero whenever the complete device acts identically on all through-going probes. The [neighbouring contacts](/docs/core/foundations/bond-genesis#experimenter) then keep the entire trajectory at distance zero. Yet an internal participant can gain sensitivity. A distance built from the outer response alone cannot distinguish these internal configurations. To compare the geometries specify which local interventions are available to both observers.

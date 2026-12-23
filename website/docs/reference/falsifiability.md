@@ -509,6 +509,24 @@ The erased copy abstained 328 times. No new instruction was allowed on that copy
 
 [Lean instrument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Accumulation.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_accumulation.py) · [Verum identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactGrowth.vr)
 
+### When does compression make the next answer late? {#organization-trial}
+
+[P] In each of four relabelled cycles of sizes $3,5,7,9$, start with no retained corrections. Present a quiet round, an identity cue, two rounds asking for every displacement with one forward step per call, silence for a round, then another urgent round. Change the initial readings between rounds. Keep the reference fixed within each session. The [controller](../applied/coherence-cybernetics/sensorimotor#self-timed-search) receives the contacts and silence. Each score below uses the memory **entering** that round, before incorporating its cues.
+
+| One-step calls | On time | Missing route | Known but late |
+|---|---:|---:|---:|
+| First complete demand | 4/24 | 20 | 0 |
+| Repeated demand, new offsets | 24/24 | 0 | 0 |
+| First demand after silence | 8/24 | 0 | 16 |
+
+On nine positions the list lengths were $0,0,8,8,1,8$. After silence the identity and the remaining generator still fit one step. The other seven effects require longer programs. Allowing eight steps recovers all of them with the same list. The two fresh readings also suffice for a direct calculation outside the correction port. The test concerns access to retained commands.
+
+[Pr] Include longer windows on nine sites, a separate session that grows a subgroup from three to nine effects, and a session on fifteen sites that separates the cost of the single repeating command from the cost of answering urgent calls. The examiner independently computes positive path lengths and tests subsets by size. It checks the whole tour against the expected transitions, including restoration of both the starting pair and the moving probe.
+
+Across six synthetic sessions and 41 rounds there were 27 unavailable, 30 late and 58 timely calls before updating. On **replay** all 115 calls fit. All 2,153 joint positions matched. A separate check on nine sites examines all pairs of commands. With three steps the maximum coverage is eight, even though the [counting bound](../core/foundations/bond-genesis#unexpected-deadline) permits ten. A smaller admissible list, an incorrect prediction, a repeated pair before closure or an early marker return would refute the corresponding implementation claim.
+
+[Lean experiment](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Organization.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_organization.py) · [Verum contracts](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactOrganization.vr)
+
 ### Did the instrument cause the next response? {#experimenter-trial}
 
 [P] Before the run fix the contact table, the entire triple $(r,x,z)$, the order and the comparison on all subsequent probes. In the [four-contact passage](/docs/core/foundations/bond-genesis#three-contact) record the returned probe $s$ and the new middle actor $x'=L_s x$. At the fifth contact use independent copies of the returned configuration. On one copy hold the middle actor at $x$. On the other allow $x'$ to act. The test compares the actions of the two new receivers on the same complete set of probes. Changing the probe together with the instrument would confound the test.

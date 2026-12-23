@@ -913,6 +913,90 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def organize(name):
+        def eq(left, right):
+            return 'id', 'X', left, right
+
+        def pointwise(effect, value):
+            return quantify(xs(i), eq(app(effect, i), value))
+
+        unary = arity('X', 'X')
+
+        def maps(names):
+            return [(key, unary) for key in names]
+
+        a, b, s, t, u, v, x, y = 'abstuvxy'
+        act, d, e, f, g, m, p, q, w = map(op, ('act', 'd', 'e', 'f', 'g', 'M', 'P', 'q', 'w'))
+
+        def pair(first, last, value):
+            return act(last, act(first, value))
+
+        def orbit(pred, step, end, higher=False):
+            level = {'Universe': {'Concrete': 1}} if higher else universe
+            holds = op(pred)
+            advance = quantify(xs(i), arity(holds(i), holds(step)))
+            return quantify([(pred, arity('X', level))], arity(holds(t), advance, holds(end)))
+
+        table = [('X', universe), ('act', arity('X', 'X', 'X'))]
+        if name == 'scan':
+            transport = quantify(xs('ijk'), eq(act(act(i, j), act(i, k)), act(i, act(j, k))))
+            medial = quantify(xs('ijkh'), eq(act(act(i, j), act(k, h)), act(act(i, k), act(j, h))))
+            flip = quantify(xs('ij'), eq(act(i, act(i, j)), j))
+            once = pair(a, b, i)
+            visit = orbit('M', pair(a, b, once), y, higher=True)
+            reached = orbit('P', once, u)
+            use = quantify(xs(u), arity(reached, eq(pair(t, u, t), y), 'T'))
+            return telescope([*table, ('transport', transport), ('medial', medial), ('flip', flip),
+                              *xs('abty'), ('visit', visit), ('T', universe), ('use', use)], 'T')
+
+        family = arity(unary, universe)
+
+        def seed(pred):
+            return quantify(maps('f'), arity(pointwise('f', i), pred('f')))
+
+        def extend(pred, controls, image):
+            return quantify([*controls, *maps('fg')],
+                            arity(pred('f'), pointwise('g', image), pred('g')))
+
+        def program(result, *steps):
+            return quantify([('M', family)], arity(seed(m), *steps, m(result)))
+
+        if name == 'match':
+            cross = quantify(xs('abi'), eq(d(pair(a, b, i)), pair(a, b, d(i))))
+            word = program('w', extend(m, xs('ab'), pair(a, b, f(i))))
+            return telescope([*table, *maps('d'), ('cross', cross), *maps('w'), ('word', word),
+                              *xs('tux'), ('hit', eq(pair(t, u, t), w(t))),
+                              ('visit', orbit('M', d(i), x))], eq(pair(t, u, x), w(x)))
+        same = ('same', pointwise('q', w(i)))
+        if name == 'replace':
+            keep = quantify(maps('f'), m('f', 'f'))
+            # Compose both subtrees in execution order.
+            join = quantify(maps('fghkuv'), arity(m('f', 'g'), m('h', 'k'),
+                            pointwise('u', app('h', f(i))), pointwise('v', app('k', g(i))), m(u, v)))
+            tree = quantify([('M', arity(unary, unary, universe))],
+                            arity(m('w', 'q'), keep, join, m('old', 'newer')))
+            return telescope([('X', universe), *maps('wq'), same, *maps(['old', 'newer']),
+                              ('tree', tree), *xs(x)], eq(app('newer', x), app('old', x)))
+
+        bank = [('X', universe), ('K', universe), ('e', arity('K', 'X', 'X'))]
+        index = [(s, 'K')]
+        if name == 'expand':
+            step = extend(m, index, e(s, f(i)))
+            word = program('w', step)
+            run = program('out', step, extend(m, [], q(f(i))))
+            return telescope([*bank, *maps('wq'), same, ('word', word), ('out', unary),
+                              ('program', run), ('P', family), ('seed', seed(p)),
+                              ('add', extend(p, index, e(s, f(i)))), ('equal', extend(p, [], f(i)))],
+                             p('out'))
+        if name == 'need':
+            idle = quantify([('T', universe)], arity(eq(t, y), 'T'))
+            miss = quantify([*index, ('T', universe)], arity(eq(e(s, t), y), 'T'))
+            one = quantify([*index, *maps('f')], arity(pointwise('f', e(s, i)), m('f')))
+            choice = program('g', one, m('q'))
+            return telescope([*bank, *maps('q'), *xs('ty'), ('idle', idle), ('miss', miss),
+                              *maps('g'), ('choice', choice), ('hit', eq(g(t), y)), *xs(x)], eq(g(x), q(x)))
+        raise ValueError(name)
+
     def retained(name):
         def eq(u, v):
             return 'id', 'X', u, v
@@ -1901,6 +1985,8 @@ def install(app, arity, quantify, telescope, universe):
                 'correct')},
             **{'grow_' + name: (lambda key=name: grow(key)) for name in
                ('acquire', 'factor', 'keep', 'separate', 'erase', 'exchange', 'commute', 'track', 'compact')},
+            **{'organize_' + name: (lambda key=name: organize(key))
+               for name in ('scan', 'match', 'replace', 'expand', 'need')},
             **{'retained_' + name: (lambda key=name: retained(key)) for name in ('relay', 'orbit', 'inverse', 'unique')},
             **{'moving_' + name: (lambda key=name: moving(key))
                for name in ('step', 'force', 'keep', 'fresh')},
@@ -2136,6 +2222,26 @@ def install(app, arity, quantify, telescope, universe):
         # the closed singleton {(0,1)}, even though e and f fix t.
         ('ContactGrowth.vr', 'pi-id', 'grow_compact', None,
          'fn<i:meta X>(M(i))->M(g(i)))->M(j)', 'fn<i:meta X>(M(i))->M(g(i)))->M(t)'),
+        # In act(i,j)=2i-j mod 4 take a=t=0, b=1 and y=2. D visits 2,
+        # but both carriers in the orbit {0,2} give the pair image 0.
+        ('ContactOrganization.vr', 'pi-id', 'organize_scan', None,
+         'M(act(b,act(a,act(b,act(a,i)))))', 'M(act(b,act(a,i)))'),
+        # On three points only row 0 swaps 1 and 2. With d=w=id the
+        # pair (0,1) agrees at 0 but differs at the unvisited 1.
+        ('ContactOrganization.vr', 'pi-id', 'organize_match', None,
+         'fn<i:meta X>(M(i))->M(d(i)))->M(x)', 'fn<i:meta X>(M(i))->M(d(i)))->M(t)'),
+        # Translate by 2 then negate mod 5. Reordering gives 2 at 0 instead of 3.
+        ('ContactOrganization.vr', 'pi-id', 'organize_replace', None,
+         'Path<X>(v(i),k(g(i))))->M(u,v)', 'Path<X>(v(i),g(k(i))))->M(u,v)'),
+        # The bit flip squares to identity, yet adding it to an identity-only
+        # bank adds a new program effect.
+        ('ContactOrganization.vr', 'pi-id', 'organize_expand', None,
+         'Path<X>(q(i),w(i)),\n    word:', 'Path<X>(q(q(i)),w(i)),\n    word:'),
+        # Testing misses at y instead of t allows g=e_s to add 1 mod 3,
+        # with q=(01), t=0, y=1, x=2. Both hit 1 at 0 and differ at 2.
+        ('ContactOrganization.vr', 'pi-id', 'organize_need', None,
+         'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,t),y))->T',
+         'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,y),y))->T'),
         ('ReportDecoder.vr', 'finite', 'report_decoder', 64,
          'if (a==c)&&(b==d)', 'if (a==c)||(b==d)'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,

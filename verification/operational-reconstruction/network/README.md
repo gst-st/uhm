@@ -2,6 +2,52 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Which instructions stay in memory after the traffic changes?
+
+The [source theorem](../ActicaOrganizationSource.lean) starts at the
+finite observable contact branch, a marker and a matched reference. A
+[recording cycle](../ActicaOrganizationRhythm.lean) ends on the first
+return. [Windows](../ActicaOrganizationPressure.lean) start on an arrival
+and include subsequent quiet ticks up to the boundary. The port allows
+one forward correction per tick. The measured windows apply on replay.
+
+* The [catalogue](../ActicaOrganizationShelf.lean) sweeps a carrier.
+  [Replacement](../ActicaOrganizationRepresentation.lean) maps an
+  arbitrary admissible list to a sublist without increasing its size.
+  [Search](../ActicaOrganizationSearch.lean) tests subsets in increasing
+  cardinality. [Feasibility](../ActicaOrganizationFeasible.lean) and
+  [minimality](../ActicaOrganizationMinimum.lean) include the requirement
+  of one [repeated command](../ActicaOrganizationPilot.lean) generating
+  the repertoire. The identity alone uses no permanent slot.
+* [Service](../ActicaOrganizationService.lean) concerns word length.
+  [Transfer](../ActicaOrganizationContact.lean) needs a matched cue and
+  a contact-preserving response. The [counting bound](../ActicaOrganizationCapacity.lean)
+  is necessary for [unannounced demands](../ActicaOrganizationLimit.lean).
+  It can overcount when different multiplicities produce the same effect.
+* A [return switch](../ActicaTourLamp.lean) needs an extra moving probe.
+  A [complete tour](../ActicaTourCover.lean) presents every joint test
+  exactly once and restores the pair and probe. [Resource comparison](../ActicaOrganizationReserve.lean)
+  quantifies over stocks of interchangeable slots and output turns.
+  Search workspace, elementary contacts, reverse trials and installation
+  are separate costs. Enumeration can take exponential work.
+
+Run `python3 -B check_organization.py` with the compiled bridge on
+`LEAN_PATH`, or use `check_action_access.py --origins-sweep` with the
+kernel path. The [Lean stream](checks/Organization.lean) receives actual
+pairs or silence. The [examiner](check_organization.py) checks the old
+list before each revision, then the new list on replay. Allowing up to
+one less than the scan length on the unchanged old list recovers all
+30 late responses and none of the 27 unavailable ones. It independently
+enumerates smaller lists, computes directed distances and checks every
+transition of the tour. The synthetic six sessions span 41 rounds, 115
+calls and 2,153 joint positions. On 15 sites the one-command survey
+costs an extra slot. On nine sites the Lean finite control and the
+independent distance calculation both exclude coverage in three steps
+with two commands. [Native Verum](ContactOrganization.vr) checks
+parametric contracts for carrier acquisition, comparison, substitution,
+composition and one-step necessity. The full optimizer, counting proof
+and tour are Lean results.
+
 ## What can accumulate when the scan already covers every point?
 
 The [source theorem](../ActicaAccumulationEntry.lean) keeps the question

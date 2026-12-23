@@ -265,6 +265,25 @@ The exchange uses only adjacent contacts. The search also uses an ordered list, 
 
 [Exchange](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationRack.lean) · [Program replacement](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationAccess.lean) · [Admission](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationSweep.lean) · [Return to inquiry](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationPace.lean) · [Memory control](/docs/reference/falsifiability#growth-trial)
 
+## Let arrivals set the pace {#self-timed-search}
+
+Suppose the instrument has nine positions. All nine corrections are requested one after another. Then a full round goes by in silence. Should eight direct commands still occupy the memory?
+
+[P] Give the instrument a recording phase, a work area for trying programs, and a separate phase for the [joint tour](/docs/physics/gravity/emergent-geometry#joint-tour). The controller can advance the scan, test for return and overwrite a spare pair. There is no supplied calendar of future calls.
+
+1. Move a probe on every tick. On receiving $y,z$, write the discrepancy $L_zL_{R(y)}$ with a count of one. Silence extends the latest count. Ignore silence before the first call.
+2. At the first return, close the last window. Include the previous repertoire in the search. Compare programs by the return of the marker. A word that exists but takes too many forward corrections is a late route. An incomplete search cannot certify a missing route.
+3. Install a [smallest admissible list](/docs/core/foundations/bond-genesis#memory-choice). Retain its effects across rounds. Only the latest windows constrain speed. The instrument returns no answer through this port if no program fits the window.
+4. Hold the list fixed for a complete tour. Repeat with the new list as the next starting memory.
+
+[T] If the replies came from $H$ preserving contact, the chosen word $W$ implements the required correction on the whole orbit. From a fresh matched anchor $H(s)$ it gives $WR^2H(s)=H(D^2s)$. A cue still has to select the word. The two observations cannot establish the premise about $H$.
+
+**What does the source gain by freeing a slot?** Under interchangeable slots and output turns counted separately, ask which further experiments still fit. One plan preserves every extra experiment available under another plan, for every stock of resources, exactly when it uses no more of either resource. For necessity, take a stock just sufficient for the second plan. For sufficiency, add the same extra demands to both. The selected list and the tour jointly attain both minima under the stated requirements. No exchange rate between memory and observations enters the choice.
+
+This comparison charges permanent correction pairs and emitted pairs. It leaves out the working list, the extra moving probe, writes, reference moves, trial reversals and lookup. The exact search can examine exponentially many subsets. A deadline on elapsed time would require charging those operations too. The evidence for choosing the last round as the future workload is tested [separately](/docs/reference/falsifiability#organization-trial).
+
+[Clock](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrganizationRhythm.lean) · [Windows](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrganizationPressure.lean) · [Transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrganizationContact.lean) · [Remaining experiments](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrganizationReserve.lean)
+
 ## A probe that adjusts its own instrument {#self-scan}
 
 Place three carriers in a row and let adjacent pairs [renew in both directions](/docs/core/foundations/bond-genesis#experimenter). Start with any probe $r$ followed by the two ends $a,b$ of a generating bond. Watch the first contact after every second passage. The same probe keeps coming back. The participant it meets changes.

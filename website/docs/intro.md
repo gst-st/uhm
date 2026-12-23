@@ -26,6 +26,8 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[When does forgetting cost nothing?](/docs/core/foundations/bond-genesis#route-cost)** Recognize six sounds and you can identify the seventh by elimination. What happens when an unfamiliar eighth sound arrives? An observer can [generate its own test before letting a memory go](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness).
 
+**[Can you know an answer and still miss it?](/docs/core/foundations/bond-genesis#memory-choice)** After a pause, an instrument stores one command where it used to keep eight. Ask it to hurry and seven answers seem to vanish. [Give it time](/docs/reference/falsifiability#organization-trial) and they return without another lesson.
+
 **[How much of the past must a learner keep?](/docs/core/foundations/bond-genesis#action-growth)** A device can learn three new moves, store just one and still perform all three. The price becomes visible when we count the steps. [An experiment with memory erased](/docs/reference/falsifiability#growth-trial) shows why a perfect answer can hide the difference.
 
 **[Can a mistake become a new experiment?](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction)** A device expects two and gets three. Before it sees the next answer, it can use that discrepancy to correct its prediction. Under a stronger condition the record of answers can even take over the choice of questions.

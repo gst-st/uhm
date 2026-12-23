@@ -1,0 +1,171 @@
+// Search along D = L_b L_a with the first carrier t fixed. A visit
+// to the target y by D squared supplies a carrier u reached by D and
+// an exact hit by (t,u). No return time or coordinates enter the scan.
+public theorem organize_scan(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    medial:fn<i:meta X,j:meta X,k:meta X,h:meta X>()->Path<X>(act(act(i,j),act(k,h)),act(act(i,k),act(j,h))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    a:X,b:X,t:X,y:X,
+    visit:fn<M:meta fn(X)->Type(1)>(M(t),fn<i:meta X>(M(i))->M(act(b,act(a,act(b,act(a,i))))))->M(y),
+    T:Type,use:fn<u:meta X>(
+        fn<P:meta fn(X)->Type>(P(t),fn<i:meta X>(P(i))->P(act(b,act(a,i))))->P(u),
+        Path<X>(act(u,act(t,t)),y))->T):T
+proof {
+    have carry: forall i:X. forall j:X.
+            act(b,act(a,act(i,j)))==act(act(b,act(a,i)),act(b,act(a,j)))
+        by intro(i), intro(j), rewrite(transport(b,act(a,i),act(a,j))),
+            rewrite(transport(a,i,j)), reflexivity;
+    have mirror: forall i:X. forall j:X. act(act(i,a),act(act(i,b),j))==act(b,act(a,j))
+        by intro(i), intro(j), rewrite(medial(i,a,act(i,b),j)), rewrite(flip(i,b)), reflexivity;
+    have back: forall i:X. forall j:X. act(b,act(a,act(i,act(b,act(a,j)))))==act(i,j)
+        by intro(i), intro(j), rewrite < mirror(i,act(i,act(b,act(a,j)))),
+            rewrite(transport(i,b,act(b,act(a,j)))), rewrite(flip(b,act(a,j))),
+            rewrite(transport(i,a,act(a,j))), rewrite(flip(a,j)), reflexivity;
+    have advance: forall i:X. forall u:X. forall h:Path<X>(act(u,act(t,t)),i).
+            act(act(b,act(a,u)),act(t,t))==act(b,act(a,act(b,act(a,i))))
+        by intro(i), intro(u), intro(h), rewrite < h, rewrite(carry(u,act(t,t))),
+            rewrite(back(act(b,act(a,u)),act(t,t))), reflexivity;
+    exact(visit(
+        |i:X| forall send:fn<u:meta X>(
+            fn<P:meta fn(X)->Type>(P(t),fn<k:meta X>(P(k))->P(act(b,act(a,k))))->P(u),
+            Path<X>(act(u,act(t,t)),i))->T. T,
+        |send:fn<u:meta X>(fn<P:meta fn(X)->Type>(P(t),fn<k:meta X>(P(k))->P(act(b,act(a,k))))->P(u),
+            Path<X>(act(u,act(t,t)),t))->T|
+            send(t,|pred:fn(X)->Type| |seed:pred(t)|
+                |step:fn<k:meta X>(pred(k))->pred(act(b,act(a,k)))| seed,flip(t,t)),
+        |i:X| |ih:fn(fn<u:meta X>(
+            fn<P:meta fn(X)->Type>(P(t),fn<k:meta X>(P(k))->P(act(b,act(a,k))))->P(u),
+            Path<X>(act(u,act(t,t)),i))->T)->T|
+        |send:fn<u:meta X>(fn<P:meta fn(X)->Type>(P(t),fn<k:meta X>(P(k))->P(act(b,act(a,k))))->P(u),
+            Path<X>(act(u,act(t,t)),act(b,act(a,act(b,act(a,i))))))->T|
+            ih(|u:X| |path:fn<P:meta fn(X)->Type>(P(t),fn<k:meta X>(P(k))->P(act(b,act(a,k))))->P(u)|
+                |hit:Path<X>(act(u,act(t,t)),i)|
+                send(act(b,act(a,u)),|pred:fn(X)->Type| |seed:pred(t)|
+                    |step:fn<k:meta X>(pred(k))->pred(act(b,act(a,k)))|
+                    step(u,path(pred,seed,step)),advance(i,u,hit))),use));
+}
+
+// The test compares a candidate with an entire contact word at t.
+// Only pair generators have to commute with the sweep d. The first
+// induction lifts commutation to the word, the second lifts the hit
+// to every point visited by d from t.
+public theorem organize_match(X:Type,act:fn(X,X)->X,d:fn(X)->X,
+    cross:fn<a:meta X,b:meta X,i:meta X>()->Path<X>(d(act(b,act(a,i))),act(b,act(a,d(i)))),
+    w:fn(X)->X,
+    word:fn<M:meta fn(fn(X)->X)->Type>(
+        fn<f:meta fn(X)->X>(fn<i:meta X>()->Path<X>(f(i),i))->M(f),
+        fn<a:meta X,b:meta X,f:meta fn(X)->X,g:meta fn(X)->X>(
+            M(f),fn<i:meta X>()->Path<X>(g(i),act(b,act(a,f(i)))))->M(g))->M(w),
+    t:X,u:X,x:X,hit:Path<X>(act(u,act(t,t)),w(t)),
+    visit:fn<M:meta fn(X)->Type>(M(t),fn<i:meta X>(M(i))->M(d(i)))->M(x)):
+    act(u,act(t,x))==w(x)
+proof {
+    have seed: forall f:fn(X)->X. forall empty:fn<i:meta X>()->Path<X>(f(i),i).
+            forall i:X. d(f(i))==f(d(i))
+        by intro(f), intro(empty), intro(i), rewrite(empty(i)), rewrite(empty(d(i))), reflexivity;
+    have extend: forall a:X. forall b:X. forall f:fn(X)->X. forall g:fn(X)->X.
+            forall ih:fn<i:meta X>()->Path<X>(d(f(i)),f(d(i))).
+            forall last:fn<i:meta X>()->Path<X>(g(i),act(b,act(a,f(i)))).
+            forall i:X. d(g(i))==g(d(i))
+        by intro(a), intro(b), intro(f), intro(g), intro(ih), intro(last), intro(i),
+            rewrite(last(i)), rewrite(last(d(i))), rewrite(cross(a,b,f(i))), rewrite(ih(i)), reflexivity;
+    have commute: forall i:X. d(w(i))==w(d(i))
+        by exact(word(|f:fn(X)->X| forall i:X. d(f(i))==f(d(i)),seed,extend));
+    have step: forall i:X. forall h:Path<X>(act(u,act(t,i)),w(i)).
+            act(u,act(t,d(i)))==w(d(i))
+        by intro(i), intro(h), rewrite < cross(t,u,i), rewrite(h), exact(commute(i));
+    exact(visit(|i:X| act(u,act(t,i))==w(i),hit,step));
+}
+
+// Replace occurrences of w by q in a program. The two sides may
+// share arbitrary unchanged subprograms. Neither calls nor intervening
+// maps are reordered, and those maps need not be contact actions.
+public theorem organize_replace(X:Type,w:fn(X)->X,q:fn(X)->X,
+    same:fn<i:meta X>()->Path<X>(q(i),w(i)),old:fn(X)->X,newer:fn(X)->X,
+    tree:fn<M:meta fn(fn(X)->X,fn(X)->X)->Type>(
+        M(w,q),fn<f:meta fn(X)->X>()->M(f,f),
+        fn<f:meta fn(X)->X,g:meta fn(X)->X,h:meta fn(X)->X,k:meta fn(X)->X,
+           u:meta fn(X)->X,v:meta fn(X)->X>(M(f,g),M(h,k),
+            fn<i:meta X>()->Path<X>(u(i),h(f(i))),
+            fn<i:meta X>()->Path<X>(v(i),k(g(i))))->M(u,v))->M(old,newer),
+    x:X):newer(x)==old(x)
+proof {
+    have keep: forall f:fn(X)->X. forall i:X. f(i)==f(i) by intro(f), intro(i), reflexivity;
+    have join: forall f:fn(X)->X. forall g:fn(X)->X. forall h:fn(X)->X. forall k:fn(X)->X.
+            forall u:fn(X)->X. forall v:fn(X)->X.
+            forall first:fn<i:meta X>()->Path<X>(g(i),f(i)).
+            forall second:fn<i:meta X>()->Path<X>(k(i),h(i)).
+            forall left:fn<i:meta X>()->Path<X>(u(i),h(f(i))).
+            forall right:fn<i:meta X>()->Path<X>(v(i),k(g(i))). forall i:X. v(i)==u(i)
+        by intro(f), intro(g), intro(h), intro(k), intro(u), intro(v),
+            intro(first), intro(second), intro(left), intro(right), intro(i),
+            rewrite(right(i)), rewrite(first(i)), rewrite(second(f(i))), rewrite(left(i)), reflexivity;
+    exact(tree(|f:fn(X)->X| |g:fn(X)->X| forall i:X. g(i)==f(i),same,keep,join,x));
+}
+
+// Program effects are whole maps, identified pointwise. The old
+// instructions e_s already synthesize w. Allow the direct q in any
+// position and any number of times. Expanding each call proves that
+// the resulting map belongs to every old program closure P.
+public theorem organize_expand(X:Type,K:Type,e:fn(K,X)->X,w:fn(X)->X,q:fn(X)->X,
+    same:fn<i:meta X>()->Path<X>(q(i),w(i)),
+    word:fn<M:meta fn(fn(X)->X)->Type>(
+        fn<f:meta fn(X)->X>(fn<i:meta X>()->Path<X>(f(i),i))->M(f),
+        fn<s:meta K,f:meta fn(X)->X,g:meta fn(X)->X>(
+            M(f),fn<i:meta X>()->Path<X>(g(i),e(s,f(i))))->M(g))->M(w),
+    out:fn(X)->X,
+    program:fn<M:meta fn(fn(X)->X)->Type>(
+        fn<f:meta fn(X)->X>(fn<i:meta X>()->Path<X>(f(i),i))->M(f),
+        fn<s:meta K,f:meta fn(X)->X,g:meta fn(X)->X>(
+            M(f),fn<i:meta X>()->Path<X>(g(i),e(s,f(i))))->M(g),
+        fn<f:meta fn(X)->X,g:meta fn(X)->X>(
+            M(f),fn<i:meta X>()->Path<X>(g(i),q(f(i))))->M(g))->M(out),
+    P:fn(fn(X)->X)->Type,
+    seed:fn<f:meta fn(X)->X>(fn<i:meta X>()->Path<X>(f(i),i))->P(f),
+    add:fn<s:meta K,f:meta fn(X)->X,g:meta fn(X)->X>(
+        P(f),fn<i:meta X>()->Path<X>(g(i),e(s,f(i))))->P(g),
+    equal:fn<f:meta fn(X)->X,g:meta fn(X)->X>(
+        P(f),fn<i:meta X>()->Path<X>(g(i),f(i)))->P(g)):P(out)
+proof {
+    have append: forall p:fn(X)->X. forall prior:P(p). P(|i:X| w(p(i)))
+        by intro(p), intro(prior),
+            exact(word(|f:fn(X)->X| P(|i:X| f(p(i))),
+                |f:fn(X)->X| |empty:fn<i:meta X>()->Path<X>(f(i),i)|
+                    equal(p,|i:X| f(p(i)),prior,|i:X| empty(p(i))),
+                |s:K| |f:fn(X)->X| |g:fn(X)->X| |ih:P(|i:X| f(p(i)))|
+                |last:fn<i:meta X>()->Path<X>(g(i),e(s,f(i)))|
+                    add(s,|i:X| f(p(i)),|i:X| g(p(i)),ih,|i:X| last(p(i)))));
+    have unpack: forall f:fn(X)->X. forall g:fn(X)->X.
+            forall call:fn<i:meta X>()->Path<X>(g(i),q(f(i))). forall i:X. g(i)==w(f(i))
+        by intro(f), intro(g), intro(call), intro(i), rewrite(call(i)), exact(same(f(i)));
+    exact(program(P,seed,add,|f:fn(X)->X| |g:fn(X)->X| |prior:P(f)|
+        |call:fn<i:meta X>()->Path<X>(g(i),q(f(i)))|
+        equal(|i:X| w(f(i)),g,append(f,prior),unpack(f,g,call))));
+}
+
+// A single missed target y at the anchor t suffices to rule out
+// idling and every old instruction. If at most one step succeeds in
+// the enlarged bank, the chosen map must be the direct instruction q.
+public theorem organize_need(X:Type,K:Type,e:fn(K,X)->X,q:fn(X)->X,
+    t:X,y:X,idle:fn<T:meta Type>(Path<X>(t,y))->T,
+    miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,t),y))->T,
+    g:fn(X)->X,
+    choice:fn<M:meta fn(fn(X)->X)->Type>(
+        fn<f:meta fn(X)->X>(fn<i:meta X>()->Path<X>(f(i),i))->M(f),
+        fn<s:meta K,f:meta fn(X)->X>(fn<i:meta X>()->Path<X>(f(i),e(s,i)))->M(f),
+        M(q))->M(g),
+    hit:Path<X>(g(t),y),x:X):g(x)==q(x)
+proof {
+    have rest: forall f:fn(X)->X. forall stay:fn<i:meta X>()->Path<X>(f(i),i).
+            forall h:Path<X>(f(t),y). t==y
+        by intro(f), intro(stay), intro(h), rewrite < stay(t), exact(h);
+    have old: forall s:K. forall f:fn(X)->X.
+            forall one:fn<i:meta X>()->Path<X>(f(i),e(s,i)). forall h:Path<X>(f(t),y). e(s,t)==y
+        by intro(s), intro(f), intro(one), intro(h), rewrite < one(t), exact(h);
+    exact(choice(|f:fn(X)->X| forall h:Path<X>(f(t),y). f(x)==q(x),
+        |f:fn(X)->X| |stay:fn<i:meta X>()->Path<X>(f(i),i)| |h:Path<X>(f(t),y)|
+            idle(f(x)==q(x),rest(f,stay,h)),
+        |s:K| |f:fn(X)->X| |one:fn<i:meta X>()->Path<X>(f(i),e(s,i))| |h:Path<X>(f(t),y)|
+            miss(s,f(x)==q(x),old(s,f,one,h)),
+        |h:Path<X>(q(t),y)| @builtin_refl(q(x)),hit));
+}
