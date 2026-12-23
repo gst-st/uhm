@@ -208,7 +208,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaContactEcho', 'ActicaContactFrontier', 'ActicaContactExhaustion',
            'ActicaContactDiscovery', 'ActicaContactApprentice', 'ActicaContactRepertoire',
            'ActicaContactSubstitution', 'ActicaContactContrast', 'ActicaContactDiversity',
-           'ActicaContactAperture')
+           'ActicaContactAperture',
+           'ActicaExperimentOrigin', 'ActicaExperimentReturn', 'ActicaExperimentScan',
+           'ActicaExperimentInstrument', 'ActicaExperimentSource', 'ActicaExperimentOrder',
+           'ActicaExperimentOrders', 'ActicaExperimentBoundary', 'ActicaExperimentControls')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -239,6 +242,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run(['python3', '-B', str(network / 'check_moving_record.py')], check=True)
         subprocess.run(['python3', '-B', str(network / 'check_retention_limit.py')], check=True)
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_contact_echo.py'), '--check-lean'],
+                       cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'python3', '-B', str(network / 'check_experimenter.py')],
                        cwd=args.kernel.resolve(), check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
@@ -377,6 +382,11 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.SelfExperiment.' + name for name in (
+            'Quiet', 'Insulated', 'Rigid', 'Three', 'left', 'right', 'sweep', 'whole', 'Gain',
+            'Trigger', 'sample', 'Chart', 'setting', 'pulse', 'Scan', 'Tied', 'edge', 'actual',
+            'Order.touch', 'Order.play', 'Order.Starts', 'Order.Rich', 'Order.pass',
+            'Consequence', 'Controls.seed', 'Controls.alternating'))
         public.update('UHM.ContactTrace.Panel.Echo.' + name for name in (
             'Path', 'Bench', 'capture', 'bank', 'play', 'undo',
             'back', 'point', 'echo', 'knows', 'insert', 'extend',

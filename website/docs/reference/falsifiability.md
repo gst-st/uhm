@@ -473,6 +473,26 @@ The [decoder](/docs/applied/coherence-cybernetics/sensorimotor#report-decoder) r
 
 [Verum check for two inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReportDecoder.vr) · [Independent comparison](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_retention_limit.py)
 
+### Did the instrument cause the next response? {#experimenter-trial}
+
+[P] Before the run fix the contact table, the entire triple $(r,x,z)$, the order and the comparison on all subsequent probes. In the [four-contact passage](/docs/core/foundations/bond-genesis#three-contact) record the returned probe $s$ and the new middle actor $x'=L_s x$. At the fifth contact use independent copies of the returned configuration. On one copy hold the middle actor at $x$. On the other allow $x'$ to act. The test compares the actions of the two new receivers on the same complete set of probes. Changing the probe together with the instrument would confound the test.
+
+[T] For the cyclic control $L_i j=2i-j\bmod m$, an initially quiet contact satisfies $m\mid 4(x-r)$. Under this condition the first pair becomes sensitive exactly when $m\nmid 8(z-r)$. The intervention changes the subsequent action exactly when $m\nmid 16(z-r)$. Across all triples the first effect is possible exactly when $m\nmid 8$, the two together exactly when $m\nmid 16$.
+
+| Cycle | Ordered triples | Activations | Activations with a causal change |
+|---|---:|---:|---:|
+| 6 | 216 | 48 | 48 |
+| 8 | 512 | 0 | 0 |
+| 16 | 4096 | 512 | 0 |
+
+For $(0,0,1)$ on 16 positions the first passage gives $(2,4,3)$. The receivers at the next contact are 6 and 14. Their labels differ, yet their actions coincide everywhere. A label-only score would give a false positive.
+
+For the order control on five positions start at $(0,1,3)$. Alternating left and right perpetually misses the quiet encounter. Two complete passages give $(0,0,2)$. The next passage activates the pair and the intervention changes the next action.
+
+**Independent check.** All 1,838 labelled laws of transport by permutations on one through five states gave 221,164 ordered triples with repetitions. In 95 laws there were 1,014 activations. Every one passed the intervention. The larger controls refute extrapolation from that coincidence. The measurements are simulations. For a physical realization, first verify the contact table and reproducibility of preparations separately. A different result at fixed premises rejects the proposed realization.
+
+[General bounds](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentBoundary.lean) · [Order and size controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentControls.lean) · [Execution in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Experimenter.lean) · [Independent census](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_experimenter.py) · [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactExperimenter.vr)
+
 ### Three events and a fixed detector {#echo-trial}
 
 [T] Use four sites. The three numbered sites act on one another by $L_i j=2i-j\bmod 3$ and fix the fourth site $\ast$. The action of $\ast$ leaves every site unchanged. At anchor zero the detector recognizes zero alone. Write the archive once, then disconnect the input. The controller receives no information about which events should separate.

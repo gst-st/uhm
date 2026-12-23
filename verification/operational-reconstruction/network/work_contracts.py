@@ -693,6 +693,47 @@ def install(app, arity, quantify, telescope, universe):
                              eq(v(u(p(b(u(v(z)))))), z))
         raise ValueError(name)
 
+    def experiment(name):
+        def eq(u, v):
+            return 'id', 'X', u, v
+
+        act = op('L')
+        transport = quantify(xs('ijk'), eq(act(act(i, j), act(i, k)), act(i, act(j, k))))
+        stem = [('X', universe), ('L', arity('X', 'X', 'X')), ('transport', transport)]
+        cancel = ('cancel', quantify(xs('ijk'), arity(eq(act(i, j), act(i, k)), eq(j, k))))
+        r, x, y, z, t, s = 'rxyzts'
+        if name == 'total':
+            # Derive the output term from the four local renewals independently.
+            def response(chain):
+                value = t
+                for actor in chain:
+                    value = act(actor, value)
+                return value
+
+            start = [r, x, z]
+            chain = start.copy()
+            for edge in (0, 1, 1, 0):
+                a, b = chain[edge:edge+2]
+                chain[edge:edge+2] = [b, act(b, a)]
+            return telescope([*stem, *xs('rxzt')], eq(response(chain), response(start)))
+        if name == 'prepare':
+            preimage = quantify(xs(k), arity(eq(act(i, k), j), 'T'))
+            onto = quantify([*xs('ij'), ('T', universe)], arity(preimage, 'T'))
+            quiet = quantify(xs(i), eq(act(act(x, r), i), act(r, i)))
+            return telescope([*stem, ('onto', onto), *xs('rxzt'), ('quiet', quiet)],
+                             eq(act(act(z, act(x, r)), t), act(act(z, r), t)))
+        if name == 'pullback':
+            same = quantify(xs(i), eq(act(act(s, x), i), act(act(s, y), i)))
+            return telescope([*stem, cancel, *xs('sxyt'), ('same', same)], eq(act(x, t), act(y, t)))
+        updated = act(s, x)
+        quiet = eq(act(updated, act(s, t)), act(s, act(updated, t)))
+        unchanged = eq(act(x, t), act(updated, t))
+        if name == 'detect':
+            return telescope([*stem, cancel, *xs('sxt'), ('quiet', quiet)], unchanged)
+        if name == 'silent':
+            return telescope([*stem, *xs('sxt'), ('unchanged', unchanged)], quiet)
+        raise ValueError(name)
+
     def retained(name):
         def eq(u, v):
             return 'id', 'X', u, v
@@ -1674,6 +1715,8 @@ def install(app, arity, quantify, telescope, universe):
             **{'contact_exchange_' + name: (lambda key=name: contact_exchange(key))
                for name in ('forced', 'realize', 'closed', 'odd', 'same', 'order', 'reply')},
             **{'echo_' + name: (lambda key=name: echo(key)) for name in ('hit', 'extend', 'compound', 'unmask', 'span')},
+            **{'experiment_' + name: (lambda key=name: experiment(key))
+               for name in ('total', 'prepare', 'pullback', 'detect', 'silent')},
             **{'retained_' + name: (lambda key=name: retained(key)) for name in ('relay', 'orbit', 'inverse', 'unique')},
             **{'moving_' + name: (lambda key=name: moving(key))
                for name in ('step', 'force', 'keep', 'fresh')},
@@ -1834,6 +1877,22 @@ def install(app, arity, quantify, telescope, universe):
          'same:Path<X>(L(x,L(a,a)),L(y,L(a,a)))', 'same:Path<X>(L(x,L(a,a)),L(y,a))'),
         ('ContactEcho.vr', 'pi-id', 'echo_span', None,
          'right:Path<X>(L(x,v),L(y,v))', 'right:Path<X>(L(x,u),L(y,u))'),
+        # Counterexamples to each altered statement under L(a,b) = 2a-b mod 5.
+        # In declaration order the free data (omitting proof arguments) are
+        # (0,0,1,0), (0,1,1,0), (2,0,1,0), (2,0,0), (2,0,4), respectively.
+        ('ContactExperimenter.vr', 'pi-id', 'experiment_total', None,
+         't:X):\n    L(L(L(z,L(x,r)),z)', 't:X):\n    L(L(L(z,L(x,r)),x)'),
+        ('ContactExperimenter.vr', 'pi-id', 'experiment_prepare', None,
+         'quiet:fn<i:meta X>()->Path<X>(L(L(x,r),i),L(r,i))',
+         'quiet:fn<i:meta X>()->Path<X>(L(L(x,z),i),L(z,i))'),
+        ('ContactExperimenter.vr', 'pi-id', 'experiment_pullback', None,
+         'same:fn<i:meta X>()->Path<X>(L(L(s,x),i),L(L(s,y),i))',
+         'same:fn<i:meta X>()->Path<X>(L(L(s,x),i),L(L(x,y),i))'),
+        ('ContactExperimenter.vr', 'pi-id', 'experiment_detect', None,
+         'quiet:Path<X>(L(L(s,x),L(s,t)),L(s,L(L(s,x),t)))',
+         'quiet:Path<X>(L(L(s,x),L(s,t)),L(s,L(x,t)))'),
+        ('ContactExperimenter.vr', 'pi-id', 'experiment_silent', None,
+         'unchanged:Path<X>(L(x,t),L(L(s,x),t))', 'unchanged:Path<X>(L(x,t),L(L(s,x),s))'),
         ('ReportDecoder.vr', 'finite', 'report_decoder', 64,
          'if (a==c)&&(b==d)', 'if (a==c)||(b==d)'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,

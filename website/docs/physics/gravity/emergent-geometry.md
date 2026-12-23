@@ -130,6 +130,10 @@ Thus the position of the second reference is forced and the period is odd. Doubl
 
 [Placement and raw signals in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactParity.lean) · [Realizations and failure case](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactBench.lean)
 
+### An unchanged external response can hide a new internal probe {#hidden-probe}
+
+Assign two configurations distance zero whenever the complete device acts identically on all through-going probes. The [neighbouring contacts](/docs/core/foundations/bond-genesis#experimenter) then keep the entire trajectory at distance zero. Yet an internal participant can gain sensitivity. A distance built from the outer response alone cannot distinguish these internal configurations. To compare the geometries specify which local interventions are available to both observers.
+
 ### Which distances can the source measure for itself? {#probe-ball}
 
 [T] In the [contact experiment](/docs/applied/coherence-cybernetics/sensorimotor#question-search), keep the anchor and the recorded events fixed. Count one use of a trace or its inverse as one step. The list after $k$ expansions contains exactly one path to each point reachable in at most $k$ steps. Its length is the size of the ball about the anchor in the graph of preparations. The first layer containing a point gives its shortest distance from that anchor. The source measures coincidence by return. It needs no coordinates.

@@ -38,6 +38,10 @@ The [record](/docs/core/foundations/bond-genesis#moving-record) holds an action 
 
 A return to the marker establishes a period. It leaves the size of the unvisited domain open. The [storage theorem](/docs/core/foundations/bond-genesis#route-cost) gives the exact cost of separating a complete orbit. The [reverse probes](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness) certify a stricter edit without requiring a map of the world. The [hidden sector](/docs/reference/falsifiability#hidden-trial) distinguishes these guarantees. An independent source of new inputs is needed to test an observer's claim to completeness.
 
+### How to recognize a change of instrument {#observer-origin}
+
+Measure the response of the complete chain, the action of one internal participant and the effect of holding that participant fixed. The [three-carrier experiment](/docs/core/foundations/bond-genesis#experimenter) can keep the first measurement exactly constant while changing the second. Only the [intervention](/docs/reference/falsifiability#experimenter-trial) shows whether this change reaches the next operation. For evidence of learning, also test whether the source can recall a useful setting under new conditions. Periodic coverage alone leaves that question open.
+
 ### A boundary the observer can test {#observer-boundary}
 
 Keep separate the events retained as actions, the preparations they can generate, and the reports that are actually read. A [complete search](/docs/applied/coherence-cybernetics/sensorimotor#question-limit) can establish agreement on every accessible preparation while leaving different responses elsewhere. A new trace may change the boundary. [The paired experiment](./falsifiability#echo-trial) asks whether the source retained enough of its history to take advantage of the change.

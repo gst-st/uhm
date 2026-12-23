@@ -94,6 +94,10 @@ A listener can learn to name seven sounds by recognizing six and giving the rema
 
 [Pr] Reserve novel sounds and a response for an unfamiliar item from the start. Match duration, intensity and recording conditions. Test the original examples and new renditions after a delay, with confidence and a separate account of what the listener noticed. Check whether false recognition of new items concentrates on one learned answer. Compare against response bias and independently estimated sensory confusion. This protocol tests reliance on elimination. A particular error pattern alone cannot establish the quality of an experience.
 
+### When the same event meets a changed observer {#observer-retune}
+
+A repeated sound may be heard differently after a pause. Was it the sound, the listener's state, or the way the listener now probes the sound? The [return experiment](/docs/applied/coherence-cybernetics/sensorimotor#self-scan) separates a returning probe from a changed means of testing it. It suggests a control for human studies. Repeat the same recorded stimulus, check for a change in discrimination on new examples and independently ask about any felt change. The contact theorem predicts neither the report nor subjective experience.
+
 ### Learning how to listen {#listening-probe}
 
 A musician may learn to play a short phrase before listening for a difference in resonance. The [contact model](/docs/core/foundations/bond-genesis#prepared-question) suggests separating three contributions. The instrument may respond differently after the phrase. The listener may remember the earlier sound. The listener may also have learned when to choose that phrase.

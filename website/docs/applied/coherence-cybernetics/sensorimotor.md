@@ -226,6 +226,38 @@ A sound may activate several receptors. A device that still responds to every so
 
 [General proof and executable decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactDecoder.lean) · [Five positions](/docs/reference/falsifiability#overlap-trial)
 
+## A probe that adjusts its own instrument {#self-scan}
+
+Place three carriers in a row and let adjacent pairs [renew in both directions](/docs/core/foundations/bond-genesis#experimenter). Start with any probe $r$ followed by the two ends $a,b$ of a generating bond. Watch the first contact after every second passage. The same probe keeps coming back. The participant it meets changes.
+
+[P] The sufficient conditions concern the source. Its carrier set is finite. Every position in state space is reachable from every other, order can affect the result, and the [joint record](/docs/reference/premises#joint-record) reproduces. The graph obtained by transporting the distinct ends of the bond together is connected with at most two neighbours per vertex. The certificate concerns the comparison used to test the model. The local update only takes two participants. The physical placement and supply of contacts remain assumptions.
+
+[T] The [bond theorem](/docs/core/foundations/bond-genesis#pair-graph) gives a cyclic coordinate with an odd period $m$. In this coordinate $a=0$, $b=(m+1)/2$ and $L_i j=2i-j\bmod m$. The source runs without access to this coordinate. For an arbitrary triple the result of two passages is
+
+$$
+(r,x,z)\longmapsto(r,x-4(z-x),z-4(z-x)).
+$$
+
+Starting at the generating bond, the middle participant therefore takes the settings $-2k\bmod m$ after $2k$ passages. They cover every position once per period. For every initial probe there is a time when its neighbour has exactly the same value. The contact then leaves the probe unchanged. The return turns this quiet pair into a sensitive one. Holding the middle participant at its old setting now changes what the probe does next.
+
+### Which part of the observation is acquired? {#material-test}
+
+[T] Offer the current setting $x$ and an event $u$ to an ordinary pair. For **every** witness $t$ its action satisfies
+
+$$
+L_u(L_x t)=t\quad\Longleftrightarrow\quad u=x
+$$
+
+The stored pair retains this effect through any number of completed renewals. A mismatch physically moves the witness, which can participate in a further contact. There is no distinguished point or equality branch in the sweep.
+
+For an observer able to register just motion versus rest on repeated specimens, each of the first $m-1$ settings separates some inputs tied by all its predecessors. After those settings all inputs are separated. The last setting adds no distinction. This counts the information in the test sequence. Reading the bit, retaining the answers and choosing which procedure to keep each require a physical mechanism. The closed triple cycles and by itself stores no cumulative transcript.
+
+### Does the order have to be designed? {#order-diversity}
+
+[T] In a finite system of bijective contacts, suppose every finite sequence of left and right contacts occurs arbitrarily late. Then every such sequence occurs arbitrarily late **starting at the initial triple again**. This suffices for the activation and its next test. Each contact word permutes the finite state set. A block that missed the required start can be extended by a word returning from its actual end, followed by the desired experiment. Each failure eliminates at least one possible starting state for the enlarged block. This argument needs no assumption of independent sampling. It gives no waiting-time bound. Merely repeating both contacts can miss the experiment forever.
+
+[Scan](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentScan.lean) · [Distinctions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentInstrument.lean) · [Source conditions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentSource.lean) · [Return from a finite block](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentOrder.lean) · [Activation along a trajectory](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentOrders.lean) · [Controls](/docs/reference/falsifiability#experimenter-trial)
+
 ## Finding a question that changes what the source can see {#question-search}
 
 A useful memory can be a way to prepare the next observation. Imagine pressing two keys on an instrument at rest. Both leave it entirely unchanged. Now let a third key set it vibrating. If one of the first two keys reverses the motion and the other lets it continue, the previous silence hid a difference in what they do.

@@ -185,6 +185,42 @@ The retained routes test consecutive positions starting at zero. A full orbit th
 
 [Lower bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactCapacity.lean) · [Orbit](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactTour.lean) · [Physical transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRelay.lean) · [Attainment](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactRack.lean) · [When does the orbit cover the source?](/docs/physics/gravity/emergent-geometry#reference-orbit)
 
+## Where does the experimenter begin? {#experimenter}
+
+Imagine a probe crossing two parts of a device. On the way out they change the probe. On the return it changes both parts. Pass it through again. Would the device respond differently if we held just the first part at its former setting? This question has a precise answer before the device has a lamp, a score or a rule for choosing questions.
+
+[P] Use the [moving pair](#moving-record). The contact of neighbours replaces $(r,x)$ by $(x,L_x r)$. This is the successor forced by every certificate of the pair realization in Autogeny. Assume bijective actions with $L_{L_x r}L_x=L_xL_r$. A contact consumes its resource. The three positions and access to adjacent contacts are physical premises. We first let the contact run left, right, right, left. The same operation runs on both legs. No component tests equality.
+
+[T] Call a pair **quiet** when $L_{L_x r}=L_r$. Even a change of carrier label can be quiet. This is equivalent to $L_xL_r=L_rL_x$. A pair on its own keeps this property forever. With three positions one passage gives
+
+$$
+(r,x,z)\longmapsto(s,L_s x,L_s z),\qquad s=L_z(L_x r).
+$$
+
+The action of the entire device on any external probe stays $L_zL_xL_r$ after **each** adjacent contact. A single measurement through the whole device can therefore miss all its internal development.
+
+### When a quiet pair becomes sensitive {#three-contact}
+
+[T] Suppose the first pair is quiet. It becomes sensitive exactly when
+
+$$
+L_{L_x(L_z r)}\ne L_{L_z r}.
+$$
+
+The third participant must already interact effectively with both members. On the return the probe changes the action of the middle participant. At their next contact the middle participant changes the probe's action. This gives a physical feedback loop.
+
+This local test also decides a question about networks of arbitrary size. Suppose applying any third action to one member of a quiet pair always keeps it quiet. Applying an action to both members preserves and reflects quietness by transport. Together these facts let us undo the comparison one step at a time along either history. Thus **any two lineages** keep their original relation through arbitrary histories of these contacts. Conversely a single failure of the local condition supplies the three positions for the passage above. This is a minimum in carrier positions. It need not take three distinct values. A given network may lack the needed meetings.
+
+[T] To test whether the rewrite itself matters, keep the returned probe $s$ fixed and replace the new actor $L_s x$ by the old $x$ for the next contact. The two resulting actions differ exactly when
+
+$$
+L_{L_s(L_x s)}\ne L_{L_x s}.
+$$
+
+This is the activation criterion applied again, now to $(s,s,x)$. The second criterion can fail when the first succeeds. [The intervention and its controls](/docs/reference/falsifiability#experimenter-trial) distinguish the two.
+
+[Initial obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentOrigin.lean) · [Return and intervention](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentReturn.lean) · [Actual production](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentSource.lean) · [How an instrument scans its range](/docs/applied/coherence-cybernetics/sensorimotor#self-scan)
+
 ## How a memory becomes a question {#prepared-question}
 
 A trace can preserve how an event **would act on a different preparation**. A list of past readings can lose this information before learning begins.

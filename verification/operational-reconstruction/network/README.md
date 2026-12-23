@@ -2,6 +2,39 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## A change of instrument from adjacent renewals
+
+[Origin](../ActicaExperimentOrigin.lean) characterizes the obstruction for
+arbitrary histories of two lineages. [Return](../ActicaExperimentReturn.lean)
+uses three positions, the same local operation at every contact and a
+counterfactual that holds the rewritten actor fixed.
+[Scan](../ActicaExperimentScan.lean) computes the displacement after two
+passes. [Instrument](../ActicaExperimentInstrument.lean) proves separation
+for the motion/rest record on repeated specimens.
+[Source](../ActicaExperimentSource.lean) derives the coordinate and
+spontaneous activation from the operational bond conditions, for any
+initial probe. Each crossing is the actual certified pair update.
+[Order](../ActicaExperimentOrder.lean) and
+[Orders](../ActicaExperimentOrders.lean) show why a sufficiently rich
+sequence of crossings needs no feedback from an external observer.
+The order and availability of contacts are explicit premises.
+
+The [general cutoff](../ActicaExperimentBoundary.lean) and
+[controls](../ActicaExperimentControls.lean) distinguish a newly
+sensitive pair from a rewrite that changes its next response.
+Run `python3 -B check_experimenter.py` with the compiled bridge on
+`LEAN_PATH`, or use `check_action_access.py --origins-sweep` with
+the kernel path. Only contact tables go to the [Lean
+runner](checks/Experimenter.lean). The examiner tests both orders
+of action independently and compares frozen and live instruments.
+Across the 1,838 permutation transport laws through five states,
+all 1,014 activations passed the intervention. On the 16-state
+reflection table all 512 activations failed it.
+[Verum](ContactExperimenter.vr) checks five parametric identities
+for conservation, transport and detection. Lean checks the complete
+classification, trajectories and controls. A binary readout and a
+cumulative log of past trials are separate capabilities.
+
 ## Retention with limited storage
 
 Run `python3 -B check_retention_limit.py` to compare the physical relay,

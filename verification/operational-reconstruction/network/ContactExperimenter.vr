@@ -1,0 +1,64 @@
+// The four neighbouring renewals (left, right, right, left) send
+// (r,x,z) to (s,L(s,x),L(s,z)), with s=L(z,L(x,r)). Even if each
+// participant changes, the action of the whole chain is conserved.
+public theorem experiment_total(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    r:X,x:X,z:X,t:X):
+    L(L(L(z,L(x,r)),z),L(L(L(z,L(x,r)),x),L(L(z,L(x,r)),t)))==L(z,L(x,L(r,t)))
+proof {
+    have sweep: forall s:X. L(L(s,z),L(L(s,x),L(s,t)))==L(s,L(z,L(x,t)))
+        by intro(s), rewrite(transport(s,x,t)), exact(transport(s,z,L(x,t)));
+    have total: L(L(L(z,L(x,r)),z),L(L(L(z,L(x,r)),x),L(L(z,L(x,r)),t)))==L(z,L(x,L(r,t)))
+        by rewrite(sweep(L(z,L(x,r)))), rewrite(transport(z,L(x,r),L(x,t))),
+            rewrite(transport(x,r,t)), reflexivity;
+    exact(total);
+}
+
+// If the first contact preserves the response row of r, the response
+// row of the returning carrier is exactly the row of L(z,r).
+public theorem experiment_prepare(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    onto:fn<i:meta X,j:meta X,T:meta Type>(fn<k:meta X>(Path<X>(L(i,k),j))->T)->T,
+    r:X,x:X,z:X,t:X,quiet:fn<i:meta X>()->Path<X>(L(L(x,r),i),L(r,i))):
+    L(L(z,L(x,r)),t)==L(L(z,r),t)
+proof {
+    have image: forall u:X. forall e:Path<X>(L(z,u),t). L(L(z,L(x,r)),t)==L(L(z,r),t)
+        by intro(u), intro(e), rewrite < e, rewrite(transport(z,L(x,r),u)),
+            rewrite(quiet(u)), rewrite(transport(z,r,u)), reflexivity;
+    exact(onto(z,t,L(L(z,L(x,r)),t)==L(L(z,r),t),image));
+}
+
+// Common transport cannot hide a difference between two actions.
+public theorem experiment_pullback(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(L(i,j),L(i,k)))->Path<X>(j,k),
+    s:X,x:X,y:X,t:X,same:fn<i:meta X>()->Path<X>(L(L(s,x),i),L(L(s,y),i))):
+    L(x,t)==L(y,t)
+proof {
+    have carried: L(s,L(x,t))==L(s,L(y,t))
+        by rewrite < transport(s,x,t), rewrite < transport(s,y,t), exact(same(L(s,t)));
+    exact(cancel(s,L(x,t),L(y,t),carried));
+}
+
+// The rewritten action x' = L(s,x) commutes with s at t exactly when
+// it agrees with the old action x at t. Neither direction assumes s²=id.
+public theorem experiment_detect(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(L(i,j),L(i,k)))->Path<X>(j,k),
+    s:X,x:X,t:X,quiet:Path<X>(L(L(s,x),L(s,t)),L(s,L(L(s,x),t)))):
+    L(x,t)==L(L(s,x),t)
+proof {
+    have carried: L(s,L(x,t))==L(s,L(L(s,x),t))
+        by rewrite < transport(s,x,t), exact(quiet);
+    exact(cancel(s,L(x,t),L(L(s,x),t),carried));
+}
+
+public theorem experiment_silent(X:Type,L:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(L(L(i,j),L(i,k)),L(i,L(j,k))),
+    s:X,x:X,t:X,unchanged:Path<X>(L(x,t),L(L(s,x),t))):
+    L(L(s,x),L(s,t))==L(s,L(L(s,x),t))
+proof {
+    have order: L(L(s,x),L(s,t))==L(s,L(L(s,x),t))
+        by rewrite(transport(s,x,t)), rewrite(unchanged), reflexivity;
+    exact(order);
+}
