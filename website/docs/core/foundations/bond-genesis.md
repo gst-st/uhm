@@ -263,6 +263,54 @@ The orbit of $R$ **from the matched reply** is exactly the image of $F$. Thus th
 
 [Strategy proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionStrategy.lean) · [Correction by a measured error](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction) · [Discriminating trial](/docs/reference/falsifiability#learning-trial)
 
+## What has the source actually gained? {#action-growth}
+
+The scanner already reaches every question. Counting visited states would give it a perfect score before it learned anything. **Hold the question fixed. Which changes of the proposed answer can the source now perform?**
+
+[P] Keep the [two drives](#learned-law) and an initial matched reading. The reference environment $F$ preserves contact and $FD=RF$. A correction pair acts on the answer port alone. Its effects may be composed and repeated, including the empty program. This wiring specifies the available operations. Unrestricted access to arbitrary pairs would give the entire repertoire at the outset.
+
+[T] Write $B$ for the effects of programs made from the retained correction pairs. Start at $(x,F(x))$. A scan applies $(D,R)$ and a correction leaves the question in place. Any interleaving gives exactly the following set $A(u)$ of available answers at question $u$.
+
+$$
+A(u)=\{W(F(u)):W\in B\}.
+$$
+
+In the derived odd cycle each pair acts as a translation. Push each correction past all further scan steps. Conversely the scanner reaches $u$ and every listed program can then run. These are available interventions. At most one proposed answer equals the actual return for a fixed deterministic experiment.
+
+### A discrepancy that earns a place in memory {#useful-discrepancy}
+
+In the next contact-preserving environment $H$, expose $y=H(x)$ and $z=H(Dx)$. The discrepancy between the predicted and observed returns prepares $E=L_zL_{R(y)}$. The [correction identity](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction) gives
+
+$$
+ER^2=L_zL_y,\qquad H(D^2s)=ER^2H(s).
+$$
+
+[T] An old program $W\in B$ suffices on every matched start and for all repetitions exactly when $W=E$. One correct prediction on the doubled step already gives equality at one point. Both operations commute with the transitive scan, so equality spreads to the entire orbit. Thus three tests agree:
+
+1. The repertoire already predicts this transition law from any matched start.
+2. A program reaches $E(t)$ from one fixed marker $t$.
+3. Admitting the discrepancy would leave the joint possibilities unchanged at every question.
+
+If the tests fail, the joint possibilities grow at **every** question. The old programs still run. The same correction can serve environments with different initial readings. A new reading is needed to place the prediction, and two replies alone cannot establish that contact is preserved.
+
+[Joint actions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationPair.lean) · [Equivalence of tests](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationGrowth.lean) · [Transfer and retention](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationRevision.lean) · [Source theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationEntry.lean)
+
+### How much can grow and how little has to be kept? {#storage-bound}
+
+[T] On $m$ sites, let $k$ count strict admissions starting from the empty correction list, with all earlier operations retained. Then
+
+$$
+3^k\le m.
+$$
+
+Indeed the old reachable set $A$ at the marker and its images $EA,E^2A$ are pairwise disjoint on a strict admission. A collision would synthesize $E$ or $E^2$ from the old actions by running back along an old word. Every word has odd period, so its inverse is a positive power and even $E^2$ generates $E$. Each strict step therefore at least triples the reachable set. The factor is sharp. On $27$ sites adding displacements $9,3,1$ in that order gives $1,3,9,27$ possibilities. Reversing the order fills the orbit in one step.
+
+**A single retained correction pair suffices after recoding.** [T] Sweep one end of a pair along the question orbit. The pair $(t,D^it)$ acts as $D^{2i}$ everywhere. Find the first positive $i$ for which this effect can already be played by the old line. Such an index exists because the orbit returns. If the old line can realize $D^{2j}$ for $j\ge i$, it can also realize $D^{2(j-i)}$. Repeated subtraction leaves zero by minimality. Since $D^2$ visits every point, this exhausts the old operations. The selected pair generates exactly the same programs **up to their effects**.
+
+This separates the number of discoveries from the number of permanent records. Recoding preserves all predictions expressible before the change and all joint tests in both directions. It can lose the original history and short routes. One pair is minimal for a nonidentity repertoire on this port. The reference drives, marker, temporary pairs and search space are additional resources.
+
+[Odd period](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationOdd.lean) · [Growth bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationSize.lean) · [First return](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationStride.lean) · [Recoding](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationCompact.lean) · [Working instrument](/docs/applied/coherence-cybernetics/sensorimotor#experience-bank)
+
 ## How a memory becomes a question {#prepared-question}
 
 A trace can preserve how an event **would act on a different preparation**. A list of past readings can lose this information before learning begins.

@@ -2,6 +2,47 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## What can accumulate when the scan already covers every point?
+
+The [source theorem](../ActicaAccumulationEntry.lean) keeps the question
+and reference drives. At a fixed question it varies the proposed answer.
+[Joint reachability](../ActicaAccumulationPair.lean) factors through the
+stored correction programs. [Recognition](../ActicaAccumulationRevision.lean)
+uses a fresh pair of replies as a cue. It supplies no context ID and
+cannot recover an unknown initial offset from the program.
+
+* [Exchange](../ActicaAccumulationRack.lean) uses four adjacent renewals.
+  [Replacement](../ActicaAccumulationAccess.lean) distinguishes retaining
+  the individual instructions from retaining their effects through programs.
+* [Equality on a probe](../ActicaAccumulationGrowth.lean) and a single
+  return marker give [admission after closure](../ActicaAccumulationSweep.lean).
+  A partial miss defers the decision. A complete miss grows every response
+  fibre. [Odd periods](../ActicaAccumulationOdd.lean) give the
+  [threefold bound](../ActicaAccumulationSize.lean) per strict extension.
+* [First positive stride](../ActicaAccumulationStride.lean) and
+  [recoding](../ActicaAccumulationCompact.lean) reduce the permanent
+  correction list to one pair. [Deadlines](../ActicaAccumulationBudget.lean)
+  require more than equality of reachable sets. [Revisiting](../ActicaAccumulationPace.lean)
+  assumes completed finite surveys and a continuing reference drive.
+  Route storage, spare pairs, scheduling and marker access are explicit.
+
+Run `python3 -B check_accumulation.py` with the compiled bridge on
+`LEAN_PATH`, or use `check_action_access.py --origins-sweep` with the
+kernel path. The [Lean stream](checks/Accumulation.lean) receives a
+contact table, apparatus settings, reference readings and pairs of replies.
+The [examiner](check_accumulation.py) keeps all response tables, checks
+each trajectory, compares shortest positive-word lengths with an independent
+graph search, checks the survey and tests retrieval before admission.
+Its erased copy can abstain. The direct two-reply calculation checks
+whether accuracy would have required any retained correction.
+
+[Verum](ContactGrowth.vr) checks nine parametric judgments with separate
+[contracts and mutations](work_contracts.py). They cover transfer,
+factorization, exchange, commutation, preservation, separation, erasure,
+the doubled stride and replacement from one-point coverage. The concrete
+search, capacity, first-stride selection, deadline criterion and continuing
+survey are proved in Lean.
+
 ## When two replies can drive an inquiry
 
 The [source theorem](../ActicaInductionSource.lean) takes the first two

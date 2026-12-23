@@ -214,7 +214,12 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaExperimentOrders', 'ActicaExperimentBoundary', 'ActicaExperimentControls',
            'ActicaInductionPath', 'ActicaInductionCriterion', 'ActicaInductionStrategy',
            'ActicaInductionLimits', 'ActicaInductionMemory', 'ActicaInductionSource',
-           'ActicaInductionCorrection', 'ActicaInductionRevision', 'ActicaInductionArrival')
+           'ActicaInductionCorrection', 'ActicaInductionRevision', 'ActicaInductionArrival',
+           'ActicaAccumulationRack', 'ActicaAccumulationAccess', 'ActicaAccumulationGrowth',
+           'ActicaAccumulationPair', 'ActicaAccumulationRevision', 'ActicaAccumulationOdd',
+           'ActicaAccumulationSize', 'ActicaAccumulationSweep', 'ActicaAccumulationPace',
+           'ActicaAccumulationEntry', 'ActicaAccumulationStride', 'ActicaAccumulationCompact',
+           'ActicaAccumulationBudget')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -249,6 +254,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_experimenter.py')],
                        cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_learning.py')],
+                       cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'python3', '-B', str(network / 'check_accumulation.py')],
                        cwd=args.kernel.resolve(), check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
@@ -387,6 +394,11 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.Accumulation.' + name for name in (
+            'Flat', 'cross', 'thread', 'roll', 'advance', 'Includes', 'Simulates', 'Joint', 'twice',
+            'stride', 'earliest', 'compact', 'WithinSteps', 'Immediate',
+            'policy', 'Fits', 'Knows', 'Odd', 'History', 'lookup', 'admitPair',
+            'panel', 'survey', 'acquire'))
         public.update('UHM.ContactLearning.' + name for name in (
             'Preserves', 'run', 'Sends', 'Visits', 'store', 'read', 'trial',
             'residual', 'corrected', 'Within'))

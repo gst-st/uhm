@@ -44,7 +44,7 @@ Measure the response of the complete chain, the action of one internal participa
 
 ### How to recognize learning {#learning-boundary}
 
-Hold the instrument and its first reply fixed. Change the second reply. Measure the prediction on a hidden target, then the next question and the range of the subsequent inquiry. These tests separate retention, transfer and control. The [exact criterion](/docs/core/foundations/bond-genesis#learned-law) covers a repeatable contact system. [Revision](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction) requires a shared starting observation in the new context. Retaining a repertoire through repeated context changes and choosing when to revisit it remain separate questions.
+Hold the instrument and its first reply fixed. Change the second reply. Measure the prediction on a hidden target, then the next question and the range of the subsequent inquiry. These tests separate retention, transfer and control. The [exact criterion](/docs/core/foundations/bond-genesis#learned-law) covers a repeatable contact system. [Revision](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction) requires a shared starting observation in the new context. With a return marker and complete search, [retention and revisiting](/docs/applied/coherence-cybernetics/sensorimotor#experience-bank) follow for programs on this branch. [Erasing the corrections](/docs/reference/falsifiability#growth-trial) separates their reuse from direct computation on fresh data. Choosing the right program without a cue remains open.
 
 ### A boundary the observer can test {#observer-boundary}
 

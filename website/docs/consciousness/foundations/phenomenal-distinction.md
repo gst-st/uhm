@@ -98,6 +98,12 @@ A listener can learn to name seven sounds by recognizing six and giving the rema
 
 Suppose a listener makes fewer mistakes once free to select the next rhythm. Replay the old list in a concealed order, then let the listener choose again. Compare accuracy on the common list, the variety of choices and the listener's own account separately. In the [contact model](/docs/core/foundations/bond-genesis#crossed-inquiry) a record can predict every answer while the questions it generates shrink to a single point. This gives a control for selection effects. It leaves the quality of the experience open.
 
+### Forgetting or a longer route to the same answer? {#retrieval-time}
+
+A musician who learns a second fingering may hesitate on a familiar phrase. A single short test would count the hesitation as lost skill. In the [contact model](/docs/physics/gravity/emergent-geometry#program-distance) there is an exact example of preserved capability with slower access.
+
+[Pr] Before practice, fix old and new phrases, a short deadline and a second, longer one. Balance presentation order and include a group with equally long practice on the original fingering. After a delay, test the first attempt without feedback. Record the first movement, completion time, errors and the player's description separately. Recovery at the longer deadline is compatible with delayed access. It also admits other explanations, including a change in speed versus accuracy. Test spontaneous choice of phrases separately from prompted recall. This comparison gives no direct evidence about subjective continuity or the physical encoding used by a person.
+
 ### When the same event meets a changed observer {#observer-retune}
 
 A repeated sound may be heard differently after a pause. Was it the sound, the listener's state, or the way the listener now probes the sound? The [return experiment](/docs/applied/coherence-cybernetics/sensorimotor#self-scan) separates a returning probe from a changed means of testing it. It suggests a control for human studies. Repeat the same recorded stimulus, check for a change in discrimination on new examples and independently ask about any felt change. The contact theorem predicts neither the report nor subjective experience.

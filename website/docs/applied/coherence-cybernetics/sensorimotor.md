@@ -248,6 +248,23 @@ On the dial $E$ advances by two. Two old steps followed by this correction advan
 
 [Physical memory](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionMemory.lean) · [Error identity](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionCorrection.lean) · [New policy](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionRevision.lean) · [Test with hidden returns](/docs/reference/falsifiability#learning-trial)
 
+## Can experience grow without crowding out inquiry? {#experience-bank}
+
+A second mistake can be familiar even if it looks different from the first. Suppose a correction moves a dial three places. A later discrepancy calls for six. Running the same operation twice already does the job. Comparing the two records directly would have wasted a slot.
+
+**What the instrument needs.** [P] Use the [finite contact branch](/docs/core/foundations/bond-genesis#action-growth). Keep the question and reference drives available. Provide a spare pair, two uninterrupted writes per record, a return detector sensitive to one marked point, paths in both directions, working space for the search and access to the records. The instrument receives a fresh pair of replies to recognize a context. No label tells it which program to use.
+
+1. **Try before storing.** Prepare the discrepancy on the spare pair. Compare a route of retained operations with it by following one path and reversing the other. A return to the marker certifies equal action everywhere on this branch.
+2. **Distinguish failure from unfinished search.** Start with the empty route. Extend the known routes by each stored pair and keep one representative per effect. A match permits reuse immediately. A miss warrants a permanent write only when all one-step extensions are represented. Otherwise defer the decision. Each incomplete layer adds a new point and there are finitely many.
+3. **Move the records.** Four adjacent renewals pass one pair through another. If the actions are $P,Q$, the passing pair keeps its effect exactly when $PQ=QP$. The contact branch supplies this commutation. After a full lap all the effects are back in order. Their carriers may have changed. Independent renewal delays after writing preserve each action.
+4. **Keep testing.** At every completed round, advance along the reference scan. Try one representative of every reachable correction on the provisional answer, reversing each route before the next trial. Include the empty route. A line may be [recoded](/docs/core/foundations/bond-genesis#storage-bound) between rounds if its replacement can execute every old effect.
+
+[T] Any previously reachable joint test occurs again after any prescribed delay in completed rounds. The reference orbit revisits the question and a complete search offers the old intervention there, even if the program now has a different length. The theorem requires no random draw of a lucky record. It requires the rounds to continue. Cutting off long programs, exhausting the workspace or dropping the marker can break the guarantee.
+
+The exchange uses only adjacent contacts. The search also uses an ordered list, iteration and return wiring. Their autonomous construction from the contact law alone remains open.
+
+[Exchange](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationRack.lean) · [Program replacement](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationAccess.lean) · [Admission](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationSweep.lean) · [Return to inquiry](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationPace.lean) · [Memory control](/docs/reference/falsifiability#growth-trial)
+
 ## A probe that adjusts its own instrument {#self-scan}
 
 Place three carriers in a row and let adjacent pairs [renew in both directions](/docs/core/foundations/bond-genesis#experimenter). Start with any probe $r$ followed by the two ends $a,b$ of a generating bond. Watch the first contact after every second passage. The same probe keeps coming back. The participant it meets changes.

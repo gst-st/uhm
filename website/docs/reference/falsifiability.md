@@ -490,6 +490,25 @@ The examiner groups every possible completion by the same two replies. On five s
 
 [Executable source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Learning.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_learning.py) · [Verum identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactLearning.vr)
 
+### What can the instrument do before it writes again? {#growth-trial}
+
+[P] Use relabelled odd cycles of sizes 3 through 15 and 27. For each size compare a constant and a translating reference. Within **each** reference present the same affine laws in two orders. One order favours small generated subgroups first, the other starts with a generator. Reverse the order on the second pass and change the offset. All slopes occur on each pass. Only the examiner uses coordinates and divisibility.
+
+The [instrument](../applied/coherence-cybernetics/sensorimotor#experience-bank) sees two returns per episode. The doubled-step target is withheld in that episode. Positions may recur across episodes. Before any permanent write, use the temporary discrepancy only as a cue. Try to execute the required correction from retained instructions. Compare a growing line, a separate line recoded after each strict addition and a copy with corrections erased. The reference pair survives erasure. Record an unavailable program as an abstention.
+
+| Measurement on 32 synthetic sessions | Growing line | One retained pair | Erased corrections |
+|---|---:|---:|---:|
+| Successful retrievals before writing on the reverse pass | 360/360 | 360/360 | 32/360 |
+| Correct episode targets after acquisition | 720/720 | 720/720 | — |
+| Correct steps with the channel shut for a full orbit | 11,264/11,264 | 11,264/11,264 | — |
+| Total correction instructions for the first prediction per episode | 3,875 | 5,080 | — |
+
+The erased copy abstained 328 times. No new instruction was allowed on that copy. The growing line admitted 40 corrections. In 624 episodes a search restricted to the empty route correctly deferred judgment. Each route length was checked independently. On 27 sites with the translating reference, the order yielding three admissions took 157 correction instructions, or 624 after recoding. Starting with a generator took 702 on both lines. The count excludes searches, writes, the fixed drive and reverse wiring. It is not elapsed time.
+
+**Control for relearning.** Given both fresh replies, the direct expression $L_z(y)$ also passed all 720 first predictions without stored corrections. The comparison establishes availability under a specified instruction set. It supplies no evidence of fewer samples, unaided context recognition or improved accuracy over direct computation. A missing old route, a false admission, a failure to restore the reference after a trial, or a different repertoire after [recoding](../core/foundations/bond-genesis#storage-bound) would contradict the implementation contract.
+
+[Lean instrument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Accumulation.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_accumulation.py) · [Verum identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactGrowth.vr)
+
 ### Did the instrument cause the next response? {#experimenter-trial}
 
 [P] Before the run fix the contact table, the entire triple $(r,x,z)$, the order and the comparison on all subsequent probes. In the [four-contact passage](/docs/core/foundations/bond-genesis#three-contact) record the returned probe $s$ and the new middle actor $x'=L_s x$. At the fifth contact use independent copies of the returned configuration. On one copy hold the middle actor at $x$. On the other allow $x'$ to act. The test compares the actions of the two new receivers on the same complete set of probes. Changing the probe together with the instrument would confound the test.

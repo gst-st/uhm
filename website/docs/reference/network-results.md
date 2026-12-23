@@ -7,6 +7,8 @@ Each row states what is fixed before deriving its conclusion. Follow the experim
 
 | Result | Premises and witness | Checked conclusion |
 |---|---|---|
+| [Growth of the repertoire](../core/foundations/bond-genesis#action-growth) [T] | Finite thin contact branch, matched reference and new contact-preserving response, correction on the answer port. | Strict admission expands the choices at every question. On $m$ sites, $k$ strict additions with retention imply $3^k\le m$. |
+| [Recoding and continued inquiry](../applied/coherence-cybernetics/sensorimotor#experience-bank) [T] | Same orbit, single return marker, spare pair, complete searches and continuing rounds. | One correction pair can generate all old effects. Every previous joint test recurs. Program lengths can change. |
 | [Learning from two probes](../core/foundations/bond-genesis#learned-law) [T] | Finite active, order-sensitive source, reproducible joint record, connected thin bond, actual returns and matched anchor. | Full predictive transfer iff the response preserves contact. For such a response the records exchange roles iff its square commutes with the question step. |
 | [Revision after a discrepancy](../applied/coherence-cybernetics/sensorimotor#learned-correction) [T] | Same branch, any stale pair and two observations in the new contact-preserving context. | The error applied after two old steps predicts a fresh return. The revised question step still generates the entire orbit. |
 | [Birth of sensitivity](../core/foundations/bond-genesis#experimenter) [T] | Bijective transport and adjacent renewal. | Exact obstruction for arbitrary histories. A failure allows three carriers to open a quiet channel while preserving the total response. |

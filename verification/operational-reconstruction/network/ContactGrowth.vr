@@ -1,0 +1,256 @@
+// The old pair (u,v) predicts R y. Insert (R y,z) as a vertical
+// operation after two joint steps. The pair (a,b) witnessing H d = S H
+// occurs only in the proof, never in the route. The observation anchor
+// x and the start t of the repeated corrected route are independent.
+public theorem grow_acquire(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    medial:fn<i:meta X,j:meta X,k:meta X,h:meta X>()->Path<X>(act(act(i,j),act(k,h)),act(act(i,k),act(j,h))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    d:fn(X)->X,H:fn(X)->X,a:X,b:X,u:X,v:X,x:X,y:X,z:X,
+    law:fn<i:meta X>()->Path<X>(H(d(i)),act(b,act(a,H(i)))),
+    first:Path<X>(y,H(x)),second:Path<X>(z,H(d(x))),
+    t:X,p:X,q:X,
+    run:fn<M:meta fn(X,X)->Type>(M(t,H(t)),fn<i:meta X,j:meta X>(M(i,j))->
+        M(d(d(i)),act(z,act(act(v,act(u,y)),act(v,act(u,act(v,act(u,j))))))))->M(p,q)):
+    H(p)==q
+proof {
+    have mirror: forall c:X. forall f:X. forall m:X. forall n:X.
+            act(act(m,c),act(act(m,f),n))==act(f,act(c,n))
+        by intro(c), intro(f), intro(m), intro(n), rewrite(medial(m,c,act(m,f),n)),
+            rewrite(flip(m,f)), reflexivity;
+    have slide: forall c:X. forall f:X. forall m:X. forall n:X.
+            act(f,act(c,act(m,n)))==act(m,act(c,act(f,n)))
+        by intro(c), intro(f), intro(m), intro(n), rewrite < mirror(c,f,m,act(m,n)),
+            rewrite(transport(m,f,n)), exact(transport(m,c,act(f,n)));
+    have cancel: forall c:X. forall f:X. forall m:X. forall n:X.
+            act(act(f,act(c,m)),act(f,act(c,act(f,act(c,n)))))==act(m,n)
+        by intro(c), intro(f), intro(m), intro(n),
+            rewrite(transport(f,act(c,m),act(c,act(f,act(c,n))))),
+            rewrite(transport(c,m,act(f,act(c,n)))), rewrite(slide(c,f,m,act(f,act(c,n)))),
+            rewrite(flip(f,act(c,n))), rewrite(flip(c,n)), reflexivity;
+    have fresh: forall n:X. act(z,act(y,n))==act(b,act(a,act(b,act(a,n))))
+        by intro(n), rewrite(second), rewrite(first), rewrite(law(x)), rewrite < cancel(a,b,H(x),n),
+            exact(flip(act(b,act(a,H(x))),act(b,act(a,act(b,act(a,n))))));
+    have seed: H(t)==H(t) by reflexivity;
+    have step: forall i:X. forall j:X. forall h:Path<X>(H(i),j).
+            H(d(d(i)))==act(z,act(act(v,act(u,y)),act(v,act(u,act(v,act(u,j))))))
+        by intro(i), intro(j), intro(h), rewrite(cancel(u,v,y,j)), rewrite(fresh(j)),
+            rewrite(law(d(i))), rewrite(law(i)), rewrite(h), reflexivity;
+    exact(run(|i:X| |j:X| H(i)==j,seed,step));
+}
+
+// A mixed route consists of joint steps (d,r) and vertical steps
+// (id,e_s). B contains the base-only orbit. P contains B and is
+// closed under vertical steps. Membership in every such P gives
+// factorization into a base prefix and a vertical suffix. The
+// vertical operations need not commute with one another.
+public theorem grow_factor(X:Type,K:Type,d:fn(X)->X,r:fn(X)->X,e:fn(K,X)->X,
+    cross:fn<s:meta K,i:meta X>()->Path<X>(r(e(s,i)),e(s,r(i))),
+    x:X,y:X,u:X,v:X,
+    run:fn<M:meta fn(X,X)->Type(1)>(M(x,y),
+        fn<i:meta X,j:meta X>(M(i,j))->M(d(i),r(j)),
+        fn<s:meta K,i:meta X,j:meta X>(M(i,j))->M(i,e(s,j)))->M(u,v),
+    B:fn(X,X)->Type,seed:B(x,y),
+    base:fn<i:meta X,j:meta X>(B(i,j))->B(d(i),r(j)),
+    P:fn(X,X)->Type,begin:fn<i:meta X,j:meta X>(B(i,j))->P(i,j),
+    add:fn<s:meta K,i:meta X,j:meta X>(P(i,j))->P(i,e(s,j))):P(u,v)
+proof {
+    have carry: forall pred:fn(X,X)->Type.
+            forall put:fn<s:meta K,i:meta X,j:meta X>(pred(i,j))->pred(i,e(s,j)).
+            forall s:K. forall i:X. forall j:X. forall h:pred(d(i),r(j)). pred(d(i),r(e(s,j)))
+        by intro(pred), intro(put), intro(s), intro(i), intro(j), intro(h),
+            rewrite(cross(s,j)), exact(put(s,d(i),r(j),h));
+    exact(run(
+        |i:X| |j:X| forall pred:fn(X,X)->Type. forall start:fn<a:meta X,b:meta X>(B(a,b))->pred(a,b).
+            forall put:fn<s:meta K,a:meta X,b:meta X>(pred(a,b))->pred(a,e(s,b)). pred(i,j),
+        |pred:fn(X,X)->Type| |start:fn<a:meta X,b:meta X>(B(a,b))->pred(a,b)|
+            |put:fn<s:meta K,a:meta X,b:meta X>(pred(a,b))->pred(a,e(s,b))| start(x,y,seed),
+        |i:X| |j:X| |ih:fn<pred:meta fn(X,X)->Type>(
+            fn<a:meta X,b:meta X>(B(a,b))->pred(a,b),
+            fn<s:meta K,a:meta X,b:meta X>(pred(a,b))->pred(a,e(s,b)))->pred(i,j)|
+            |pred:fn(X,X)->Type| |start:fn<a:meta X,b:meta X>(B(a,b))->pred(a,b)|
+            |put:fn<s:meta K,a:meta X,b:meta X>(pred(a,b))->pred(a,e(s,b))|
+            ih(|a:X| |b:X| pred(d(a),r(b)),|a:X| |b:X| |h:B(a,b)| start(d(a),r(b),base(a,b,h)),carry(pred,put)),
+        |s:K| |i:X| |j:X| |ih:fn<pred:meta fn(X,X)->Type>(
+            fn<a:meta X,b:meta X>(B(a,b))->pred(a,b),
+            fn<k:meta K,a:meta X,b:meta X>(pred(a,b))->pred(a,e(k,b)))->pred(i,j)|
+            |pred:fn(X,X)->Type| |start:fn<a:meta X,b:meta X>(B(a,b))->pred(a,b)|
+            |put:fn<k:meta K,a:meta X,b:meta X>(pred(a,b))->pred(a,e(k,b))|
+            put(s,i,j,ih(pred,start,put)),P,begin,add));
+}
+
+// Replay the same schedule before and after inserting new operations.
+// Old names may move to different slots. Only equality of their effects
+// is required, with no assumptions about the additional operations.
+public theorem grow_keep(X:Type,K:Type,J:Type,d:fn(X)->X,r:fn(X)->X,
+    old:fn(K,X)->X,now:fn(J,X)->X,slot:fn(K)->J,
+    kept:fn<s:meta K,i:meta X>()->Path<X>(now(slot(s),i),old(s,i)),
+    x:X,y:X,u:X,v:X,w:X,
+    run:fn<M:meta fn(X,X,X)->Type>(M(x,y,y),
+        fn<i:meta X,j:meta X,k:meta X>(M(i,j,k))->M(d(i),r(j),r(k)),
+        fn<s:meta K,i:meta X,j:meta X,k:meta X>(M(i,j,k))->M(i,old(s,j),now(slot(s),k)))->M(u,v,w)):
+    v==w
+proof {
+    have seed: y==y by reflexivity;
+    have base: forall i:X. forall j:X. forall k:X. forall h:Path<X>(j,k). r(j)==r(k)
+        by intro(i), intro(j), intro(k), intro(h), rewrite(h), reflexivity;
+    have action: forall s:K. forall i:X. forall j:X. forall k:X. forall h:Path<X>(j,k).
+            old(s,j)==now(slot(s),k)
+        by intro(s), intro(i), intro(j), intro(k), intro(h), rewrite(kept(s,k)), rewrite(h), reflexivity;
+    exact(run(|i:X| |j:X| |k:X| j==k,seed,base,action));
+}
+
+// A sufficient witness of strict growth. If the added vertical f
+// changes a reading invariant under all old generators at an old
+// endpoint, the resulting state cannot be another old endpoint.
+public theorem grow_separate(X:Type,K:Type,Y:Type,d:fn(X)->X,r:fn(X)->X,e:fn(K,X)->X,
+    f:fn(X)->X,read:fn(X,X)->Y,
+    base:fn<i:meta X,j:meta X>()->Path<Y>(read(d(i),r(j)),read(i,j)),
+    stable:fn<s:meta K,i:meta X,j:meta X>()->Path<Y>(read(i,e(s,j)),read(i,j)),
+    x:X,y:X,u:X,v:X,
+    before:fn<M:meta fn(X,X)->Type>(M(x,y),
+        fn<i:meta X,j:meta X>(M(i,j))->M(d(i),r(j)),
+        fn<s:meta K,i:meta X,j:meta X>(M(i,j))->M(i,e(s,j)))->M(u,v),
+    also:fn<M:meta fn(X,X)->Type>(M(x,y),
+        fn<i:meta X,j:meta X>(M(i,j))->M(d(i),r(j)),
+        fn<s:meta K,i:meta X,j:meta X>(M(i,j))->M(i,e(s,j)))->M(u,f(v))):
+    read(u,f(v))==read(u,v)
+proof {
+    have seed: read(x,y)==read(x,y) by reflexivity;
+    have joint: forall i:X. forall j:X. forall h:Path<Y>(read(i,j),read(x,y)).
+            read(d(i),r(j))==read(x,y)
+        by intro(i), intro(j), intro(h), rewrite(base(i,j)), exact(h);
+    have vertical: forall s:K. forall i:X. forall j:X. forall h:Path<Y>(read(i,j),read(x,y)).
+            read(i,e(s,j))==read(x,y)
+        by intro(s), intro(i), intro(j), intro(h), rewrite(stable(s,i,j)), exact(h);
+    have prior: read(u,v)==read(x,y)
+        by exact(before(|i:X| |j:X| read(i,j)==read(x,y),seed,joint,vertical));
+    rewrite(prior); exact(also(|i:X| |j:X| read(i,j)==read(x,y),seed,joint,vertical));
+}
+
+// Delete just one vertical step at y. If the two final replies
+// coincide after the same injective suffix, this step already fixed y.
+public theorem grow_erase(X:Type,K:Type,r:fn(X)->X,e:fn(K,X)->X,
+    cancel:fn<i:meta X,j:meta X>(Path<X>(r(i),r(j)))->Path<X>(i,j),
+    undo:fn<s:meta K,i:meta X,j:meta X>(Path<X>(e(s,i),e(s,j)))->Path<X>(i,j),
+    a:K,y:X,u:X,v:X,
+    suffix:fn<M:meta fn(X,X)->Type>(M(e(a,y),y),
+        fn<i:meta X,j:meta X>(M(i,j))->M(r(i),r(j)),
+        fn<s:meta K,i:meta X,j:meta X>(M(i,j))->M(e(s,i),e(s,j)))->M(u,v),
+    same:Path<X>(u,v)):e(a,y)==y
+proof {
+    exact(suffix(|i:X| |j:X| forall h:Path<X>(i,j). e(a,y)==y,
+        |h:Path<X>(e(a,y),y)| h,
+        |i:X| |j:X| |ih:fn(Path<X>(i,j))->Path<X>(e(a,y),y)|
+            |h:Path<X>(r(i),r(j))| ih(cancel(i,j,h)),
+        |s:K| |i:X| |j:X| |ih:fn(Path<X>(i,j))->Path<X>(e(a,y),y)|
+            |h:Path<X>(e(s,i),e(s,j))| ih(undo(s,i,j,h)),same));
+}
+
+// The four adjacent renewals at edges 1,0,2,1 move (c,d) to the
+// front of (a,b,c,d), applying L_d L_c to a and b. Read both resulting
+// effects on independent probes s and t, in their new order.
+public theorem grow_exchange(X:Type,act:fn(X,X)->X,
+    medial:fn<i:meta X,j:meta X,k:meta X,h:meta X>()->Path<X>(act(act(i,j),act(k,h)),act(act(i,k),act(j,h))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    read:fn(X,X)->X,a:X,b:X,c:X,d:X,s:X,t:X):
+    read(act(d,act(c,s)),act(act(d,act(c,b)),act(act(d,act(c,a)),t)))==read(act(d,act(c,s)),act(b,act(a,t)))
+proof {
+    have mirror: forall i:X. forall j:X. forall k:X.
+            act(act(i,j),act(act(i,k),t))==act(k,act(j,t))
+        by intro(i), intro(j), intro(k), rewrite(medial(i,j,act(i,k),t)), rewrite(flip(i,k)), reflexivity;
+    rewrite(mirror(d,act(c,b),act(c,a))); rewrite(mirror(c,a,b)); reflexivity;
+}
+
+// Transport also gives the commutation used by grow_factor whenever
+// r and e_s are effects of stored pairs in the same table.
+public theorem grow_commute(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    medial:fn<i:meta X,j:meta X,k:meta X,h:meta X>()->Path<X>(act(act(i,j),act(k,h)),act(act(i,k),act(j,h))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    a:X,b:X,c:X,d:X,t:X):
+    act(d,act(c,act(b,act(a,t))))==act(b,act(a,act(d,act(c,t))))
+proof {
+    have mirror: forall i:X. forall j:X. forall k:X. forall n:X.
+            act(act(i,j),act(act(i,k),n))==act(k,act(j,n))
+        by intro(i), intro(j), intro(k), intro(n), rewrite(medial(i,j,act(i,k),n)),
+            rewrite(flip(i,k)), reflexivity;
+    have slide: forall i:X. forall j:X. forall k:X. forall n:X.
+            act(k,act(j,act(i,n)))==act(i,act(j,act(k,n)))
+        by intro(i), intro(j), intro(k), intro(n), rewrite < mirror(i,j,k,act(i,n)),
+            rewrite(transport(i,k,n)), exact(transport(i,j,act(k,n)));
+    rewrite(slide(b,c,d,act(a,t))); rewrite(slide(a,d,c,t)); reflexivity;
+}
+
+// Fix the first carrier t. Advance the second carrier once and the
+// independent input x twice by each chosen pair D. For a constant
+// pair this reads (t,D^n t) on x as (D^2)^n x. No orbit coverage,
+// parity of the period or equality of t and x is assumed.
+public theorem grow_track(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    medial:fn<i:meta X,j:meta X,k:meta X,h:meta X>()->Path<X>(act(act(i,j),act(k,h)),act(act(i,k),act(j,h))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    t:X,x:X,u:X,v:X,
+    run:fn<M:meta fn(X,X)->Type>(M(t,x),
+        fn<i:meta X,j:meta X,a:meta X,b:meta X>(M(i,j))->
+            M(act(b,act(a,i)),act(b,act(a,act(b,act(a,j))))))->M(u,v)):
+    act(u,act(t,x))==v
+proof {
+    have conjugate: forall i:X. forall j:X. forall n:X.
+            act(act(i,j),n)==act(i,act(j,act(i,n)))
+        by intro(i), intro(j), intro(n), rewrite < transport(i,j,act(i,n)),
+            rewrite(flip(i,n)), reflexivity;
+    have mirror: forall i:X. forall j:X. forall k:X. forall n:X.
+            act(act(i,j),act(act(i,k),n))==act(k,act(j,n))
+        by intro(i), intro(j), intro(k), intro(n), rewrite(medial(i,j,act(i,k),n)),
+            rewrite(flip(i,k)), reflexivity;
+    have slide: forall i:X. forall j:X. forall k:X. forall n:X.
+            act(k,act(j,act(i,n)))==act(i,act(j,act(k,n)))
+        by intro(i), intro(j), intro(k), intro(n), rewrite < mirror(i,j,k,act(i,n)),
+            rewrite(transport(i,k,n)), exact(transport(i,j,act(k,n)));
+    have step: forall i:X. forall j:X. forall a:X. forall b:X. forall h:Path<X>(act(i,act(t,x)),j).
+            act(act(b,act(a,i)),act(t,x))==act(b,act(a,act(b,act(a,j))))
+        by intro(i), intro(j), intro(a), intro(b), intro(h),
+            rewrite(conjugate(b,act(a,i),act(t,x))), rewrite(conjugate(a,i,act(b,act(t,x)))),
+            rewrite(slide(b,a,i,act(t,x))), rewrite(h), reflexivity;
+    exact(run(|i:X| |j:X| act(i,act(t,x))==j,flip(t,x),step));
+}
+
+// Compare two banks of vertical actions e and f at a single anchor.
+// Each e_s(t) must be reachable from t using f. Both banks commute
+// with a common sweep g visiting every reply from t. Every old joint
+// endpoint is then reachable using f. Take J a singleton to compress.
+// The opposite inclusion requires the opposite coverage assumption.
+public theorem grow_compact(X:Type,K:Type,J:Type,d:fn(X)->X,r:fn(X)->X,
+    e:fn(K,X)->X,f:fn(J,X)->X,g:fn(X)->X,t:X,
+    old:fn<s:meta K,i:meta X>()->Path<X>(g(e(s,i)),e(s,g(i))),
+    fresh:fn<l:meta J,i:meta X>()->Path<X>(g(f(l,i)),f(l,g(i))),
+    visit:fn<j:meta X,M:meta fn(X)->Type(1)>(M(t),fn<i:meta X>(M(i))->M(g(i)))->M(j),
+    cover:fn<s:meta K,M:meta fn(X)->Type>(M(t),fn<l:meta J,i:meta X>(M(i))->M(f(l,i)))->M(e(s,t)),
+    x:X,y:X,u:X,v:X,
+    run:fn<M:meta fn(X,X)->Type>(M(x,y),
+        fn<i:meta X,j:meta X>(M(i,j))->M(d(i),r(j)),
+        fn<s:meta K,i:meta X,j:meta X>(M(i,j))->M(i,e(s,j)))->M(u,v),
+    P:fn(X,X)->Type,seed:P(x,y),
+    base:fn<i:meta X,j:meta X>(P(i,j))->P(d(i),r(j)),
+    put:fn<l:meta J,i:meta X,j:meta X>(P(i,j))->P(i,f(l,j))):P(u,v)
+proof {
+    have carry: forall pred:fn(X)->Type.
+            forall add:fn<l:meta J,i:meta X>(pred(i))->pred(f(l,i)).
+            forall l:J. forall i:X. forall h:pred(g(i)). pred(g(f(l,i)))
+        by intro(pred), intro(add), intro(l), intro(i), intro(h),
+            rewrite(fresh(l,i)), exact(add(l,g(i),h));
+    have next: forall s:K. forall j:X.
+            forall ih:fn<pred:meta fn(X)->Type>(pred(j),
+                fn<l:meta J,i:meta X>(pred(i))->pred(f(l,i)))->pred(e(s,j)).
+            forall pred:fn(X)->Type. forall start:pred(g(j)).
+            forall add:fn<l:meta J,i:meta X>(pred(i))->pred(f(l,i)). pred(e(s,g(j)))
+        by intro(s), intro(j), intro(ih), intro(pred), intro(start), intro(add),
+            rewrite < old(s,j), exact(ih(|i:X| pred(g(i)),start,carry(pred,add)));
+    have replay: forall s:K. forall i:X. forall j:X. forall h:P(i,j). P(i,e(s,j))
+        by intro(s), intro(i), intro(j), intro(h),
+            exact(visit(j,|a:X| forall pred:fn(X)->Type. forall start:pred(a).
+                    forall add:fn<l:meta J,b:meta X>(pred(b))->pred(f(l,b)). pred(e(s,a)),
+                cover(s),next(s),|b:X| P(i,b),h,|l:J| |b:X| put(l,i,b)));
+    exact(run(P,seed,base,replay));
+}

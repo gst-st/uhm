@@ -794,6 +794,125 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*base, transport, flip, *args], eq(drive((q, p, *pair), t), t))
         raise ValueError(name)
 
+    def grow(name):
+        def eq(u, v, carrier='X'):
+            return 'id', carrier, u, v
+
+        a, b, c, s, t, u, v, x, y, z = 'abcstuvxyz'
+        d, r, e, f, response, read = map(op, ('d', 'r', 'e', 'f', 'H', 'read'))
+        unary = arity('X', 'X')
+        index = [(s, 'K')]
+
+        def route(start, end, joint, vertical=None, higher=False):
+            m = op('M')
+            state = 'ijk'[:len(start)]
+            level = {'Universe': {'Concrete': 1}} if higher else universe
+            pred = arity(*(['X'] * len(start)), level)
+            steps = [quantify(xs(state), arity(m(*state), m(*joint)))]
+            if vertical is not None:
+                steps.append(quantify([*index, *xs(state)], arity(m(*state), m(*vertical))))
+            return quantify([('M', pred)], arity(m(*start), *steps, m(*end)))
+
+        if name in ('acquire', 'exchange', 'commute', 'track'):
+            act = op('act')
+
+            def drive(rows, value):
+                for actor in rows:
+                    value = act(actor, value)
+                return value
+
+            table = [('X', universe), ('act', arity('X', 'X', 'X'))]
+            if name != 'exchange':
+                table.append(('transport', quantify(xs('ijk'),
+                              eq(act(act(i, j), act(i, k)), act(i, act(j, k))))))
+            table.extend([
+                ('medial', quantify(xs('ijkh'), eq(act(act(i, j), act(k, h)), act(act(i, k), act(j, h))))),
+                ('flip', quantify(xs('ij'), eq(act(i, act(i, j)), j)))])
+            if name == 'acquire':
+                law = quantify(xs(i), eq(response(d(i)), drive((a, b), response(i))))
+                old = (u, v)
+                residual = (drive(old, y), z)
+                corrected = drive(old + old + residual, j)
+                run = route((t, response(t)), 'pq', (d(d(i)), corrected))
+                return telescope([*table, ('d', unary), ('H', unary), *xs('abuvxyz'), ('law', law),
+                                  ('first', eq(y, response(x))), ('second', eq(z, response(d(x)))),
+                                  *xs('tpq'), ('run', run)], eq(response('p'), 'q'))
+            if name == 'commute':
+                return telescope([*table, *xs('abcdt')], eq(drive('abcd', t), drive('cdab', t)))
+            if name == 'track':
+                m = op('M')
+                pair = (a, b)
+                step = quantify(xs('ijab'), arity(m(i, j), m(drive(pair, i), drive(pair + pair, j))))
+                run = quantify([('M', rel)], arity(m(t, x), step, m(u, v)))
+                return telescope([*table, *xs('txuv'), ('run', run)], eq(drive((t, u), x), v))
+            # Execute four neighboring renewals independently of the closed expression.
+            rows = list('abcd')
+            for edge in (1, 0, 2, 1):
+                left, right = rows[edge:edge+2]
+                rows[edge:edge+2] = [right, act(right, left)]
+            after = read(drive(rows[:2], s), drive(rows[2:], t))
+            return telescope([*table, ('read', arity('X', 'X', 'X')), *xs('abcdst')],
+                             eq(after, read(drive('cd', s), drive('ab', t))))
+
+        args = [('X', universe), ('K', universe)]
+        if name == 'compact':
+            g, m, post = map(op, ('g', 'M', 'P'))
+            fresh = [('l', 'J')]
+            old_cross = quantify([*index, *xs(i)], eq(g(e(s, i)), e(s, g(i))))
+            new_cross = quantify([*fresh, *xs(i)], eq(g(f('l', i)), f('l', g(i))))
+            sweep = quantify(xs(i), arity(m(i), m(g(i))))
+            visit = quantify([*xs(j), ('M', arity('X', {'Universe': {'Concrete': 1}}))],
+                             arity(m(t), sweep, m(j)))
+            apply_new = quantify([*fresh, *xs(i)], arity(m(i), m(f('l', i))))
+            cover = quantify([*index, ('M', arity('X', universe))], arity(m(t), apply_new, m(e(s, t))))
+            run = route('xy', 'uv', (d(i), r(j)), (i, e(s, j)))
+            base = quantify(xs('ij'), arity(post(i, j), post(d(i), r(j))))
+            put = quantify([*fresh, *xs('ij')], arity(post(i, j), post(i, f('l', j))))
+            return telescope([*args, ('J', universe), ('d', unary), ('r', unary),
+                              ('e', arity('K', 'X', 'X')), ('f', arity('J', 'X', 'X')),
+                              ('g', unary), (t, 'X'), ('old', old_cross), ('fresh', new_cross),
+                              ('visit', visit), ('cover', cover), *xs('xyuv'), ('run', run),
+                              ('P', rel), ('seed', post(x, y)), ('base', base), ('put', put)], post(u, v))
+        if name == 'keep':
+            old, now, slot = map(op, ('old', 'now', 'slot'))
+            kept = quantify([*index, *xs(i)], eq(now(slot(s), i), old(s, i)))
+            replay = route((x, y, y), 'uvw', (d(i), r(j), r(k)), (i, old(s, j), now(slot(s), k)))
+            return telescope([*args, ('J', universe), ('d', unary), ('r', unary),
+                              ('old', arity('K', 'X', 'X')), ('now', arity('J', 'X', 'X')),
+                              ('slot', arity('K', 'J')), ('kept', kept), *xs('xyuvw'), ('run', replay)],
+                             eq(v, 'w'))
+        if name == 'separate':
+            args.append(('Y', universe))
+        if name != 'erase':
+            args.append(('d', unary))
+        args.extend([('r', unary), ('e', arity('K', 'X', 'X'))])
+        indexed = [*index, *xs('ij')]
+        if name == 'erase':
+            cancel = quantify(xs('ij'), arity(eq(r(i), r(j)), eq(i, j)))
+            undo = quantify(indexed, arity(eq(e(s, i), e(s, j)), eq(i, j)))
+            suffix = route((e(a, y), y), 'uv', (r(i), r(j)), (e(s, i), e(s, j)))
+            return telescope([*args, ('cancel', cancel), ('undo', undo), (a, 'K'), *xs('yuv'),
+                              ('suffix', suffix), ('same', eq(u, v))], eq(e(a, y), y))
+        joint, vertical = (d(i), r(j)), (i, e(s, j))
+        run = route('xy', 'uv', joint, vertical, higher=name == 'factor')
+        if name == 'factor':
+            base, post = map(op, 'BP')
+            cross = quantify([*index, *xs(i)], eq(r(e(s, i)), e(s, r(i))))
+            advance = quantify(xs('ij'), arity(base(i, j), base(*joint)))
+            begin = quantify(xs('ij'), arity(base(i, j), post(i, j)))
+            add = quantify(indexed, arity(post(i, j), post(*vertical)))
+            return telescope([*args, ('cross', cross), *xs('xyuv'), ('run', run),
+                              ('B', rel), ('seed', base(x, y)), ('base', advance),
+                              ('P', rel), ('begin', begin), ('add', add)], post(u, v))
+        if name == 'separate':
+            base = quantify(xs('ij'), eq(read(*joint), read(i, j), 'Y'))
+            stable = quantify(indexed, eq(read(*vertical), read(i, j), 'Y'))
+            also = route('xy', (u, f(v)), joint, vertical)
+            return telescope([*args, ('f', unary), ('read', arity('X', 'X', 'Y')),
+                              ('base', base), ('stable', stable), *xs('xyuv'), ('before', run),
+                              ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
+        raise ValueError(name)
+
     def retained(name):
         def eq(u, v):
             return 'id', 'X', u, v
@@ -1780,6 +1899,8 @@ def install(app, arity, quantify, telescope, universe):
             **{'learn_' + name: (lambda key=name: learn(key)) for name in
                ('rows', 'forward', 'word', 'retain', 'reverse', 'parity', 'swap_equal', 'swap_inverse',
                 'correct')},
+            **{'grow_' + name: (lambda key=name: grow(key)) for name in
+               ('acquire', 'factor', 'keep', 'separate', 'erase', 'exchange', 'commute', 'track', 'compact')},
             **{'retained_' + name: (lambda key=name: retained(key)) for name in ('relay', 'orbit', 'inverse', 'unique')},
             **{'moving_' + name: (lambda key=name: moving(key))
                for name in ('step', 'force', 'keep', 'fresh')},
@@ -1981,6 +2102,40 @@ def install(app, arity, quantify, telescope, universe):
         # (u,v,y,z,t)=(1,2,0,4,3) in the same reflection table.
         ('ContactLearning.vr', 'pi-id', 'learn_correct', None,
          'act(v,act(u,act(v,act(u,t))))', 'act(v,act(u,t))'),
+        # Erasing the correction in act(i,j)=2i-j mod 5 fails at the first block.
+        # Let H(i)=2i, d(i)=i+2, (a,b,u,v,x,y,z,t)=(0,2,1,2,0,0,4,1).
+        # The question reaches 0 with stale prediction 1 instead of 0.
+        ('ContactGrowth.vr', 'pi-id', 'grow_acquire', None,
+         'M(d(d(i)),act(z,act(act(v,act(u,y)),act(v,act(u,act(v,act(u,j)))))))',
+         'M(d(d(i)),act(v,act(u,act(v,act(u,j)))))'),
+        # Commuting with r squared does not suffice. On three points take
+        # d=id, r=(01), e=(12), B={(0,2)}, P=B union {(0,1)}. From (0,2)
+        # a vertical then a joint step reaches (0,0), outside P.
+        ('ContactGrowth.vr', 'pi-id', 'grow_factor', None,
+         'Path<X>(r(e(s,i)),e(s,r(i)))', 'Path<X>(r(r(e(s,i))),e(s,r(r(i))))'),
+        # On bits with identity joint step start at (0,0). Omit the sole
+        # flip on replay, mistake the old endpoint for the flipped one
+        # (identity old verticals, read second), or omit the initial flip
+        # before an empty common suffix, respectively.
+        ('ContactGrowth.vr', 'pi-id', 'grow_keep', None,
+         'M(i,old(s,j),now(slot(s),k))', 'M(i,old(s,j),k)'),
+        ('ContactGrowth.vr', 'pi-id', 'grow_separate', None, 'M(u,f(v))', 'M(u,v)'),
+        ('ContactGrowth.vr', 'pi-id', 'grow_erase', None, 'M(e(a,y),y)', 'M(y,y)'),
+        # Reverse a pair in the mod 5 table at (a,b,c,d,s,t)=(0,1,1,2,0,3).
+        # Reading the second component gives 0 vs 1. The joint actions give 2 vs 3.
+        ('ContactGrowth.vr', 'pi-id', 'grow_exchange', None,
+         '==read(act(d,act(c,s)),act(b,act(a,t)))', '==read(act(d,act(c,s)),act(a,act(b,t)))'),
+        ('ContactGrowth.vr', 'pi-id', 'grow_commute', None,
+         '==act(b,act(a,act(d,act(c,t))))', '==act(b,act(a,act(c,act(d,t))))'),
+        # In the same table choose (a,b,t,x)=(0,1,0,3). Advancing the
+        # input just once gives 0. The pair (0,2) sends 3 to 2.
+        ('ContactGrowth.vr', 'pi-id', 'grow_track', None,
+         'M(act(b,act(a,i)),act(b,act(a,act(b,act(a,j)))))', 'M(act(b,act(a,i)),act(b,act(a,j)))'),
+        # Coverage at t alone cannot replace a sweep. On three points let
+        # d=r=g=f=id, e=(12), t=0. From (0,1), e reaches (0,2) outside
+        # the closed singleton {(0,1)}, even though e and f fix t.
+        ('ContactGrowth.vr', 'pi-id', 'grow_compact', None,
+         'fn<i:meta X>(M(i))->M(g(i)))->M(j)', 'fn<i:meta X>(M(i))->M(g(i)))->M(t)'),
         ('ReportDecoder.vr', 'finite', 'report_decoder', 64,
          'if (a==c)&&(b==d)', 'if (a==c)||(b==d)'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,

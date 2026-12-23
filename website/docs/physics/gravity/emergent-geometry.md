@@ -136,6 +136,16 @@ Thus the position of the second reference is forced and the period is odd. Doubl
 
 [Bounded arrival proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionArrival.lean)
 
+### Same reachable states, different effort {#program-distance}
+
+Return to the same question. Count how many stored corrections have to run before a given candidate answer can be reached. Use positive repetitions, charge one unit per correction and allow the empty route. Concatenation gives the triangle inequality. The cost is directed since the return route can take more steps.
+
+On nine positions, retain moves by three and by one. The candidate three places ahead costs one move. Retain only the unit move and it costs three. All nine positions are still reachable. Thus [exact recoding](/docs/core/foundations/bond-genesis#storage-bound) can preserve every intervention and still remove some experiments from a short time window. The [paired trial](/docs/reference/falsifiability#growth-trial) checks the length of each returned route against a separate shortest-path calculation. Treating this cost as a spatial distance would require a calibration of the instrument.
+
+**An exact deadline test.** [T] Work on the same finite contact branch. Choose one marker. For each old correction, ask whether its image of the marker can be reproduced in at most one new correction. This finite test is necessary and sufficient to retain every reachable result at every starting point within every old step budget.
+
+Necessity follows by setting the budget to one. Conversely, each successful test supplies either the empty route or a replacement instruction. Equality at the marker propagates to the whole orbit. Substitute the replacements in any program. No substitution increases length. Consequently, a single pair cannot preserve all deadlines if two distinct nonidentity corrections were directly available. The [proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccumulationBudget.lean) also shows that the count of strict acquisitions survives recoding.
+
 ### An unchanged external response can hide a new internal probe {#hidden-probe}
 
 Assign two configurations distance zero whenever the complete device acts identically on all through-going probes. The [neighbouring contacts](/docs/core/foundations/bond-genesis#experimenter) then keep the entire trajectory at distance zero. Yet an internal participant can gain sensitivity. A distance built from the outer response alone cannot distinguish these internal configurations. To compare the geometries specify which local interventions are available to both observers.
