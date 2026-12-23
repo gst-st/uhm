@@ -2,6 +2,30 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## Can a proposed memory and a reachability order coexist?
+
+[Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)
+have the same consequence relation at a fixed tuple of inputs.
+[Self-stability](../ActicaSelfContext.lean) is a fixed logical question.
+The [extension](../ActicaExtension.lean) realizes exactly the compatible
+congruences. The [constructor](../ActicaRouting.lean) and
+[classification](../ActicaFutureLaw.lean) recover finite orders and
+records together. The scope of the converse is existence of an embedding.
+For a given implementation check the two substitutions on its actual transitions.
+
+[One action table](../ActicaRecordOrder.lean) separates order, accessibility
+and orientation. [The mass calculation](../ActicaRecordWeights.lean) assigns
+weights separately and checks them against the independent response bound.
+It makes no physical sampling claim.
+
+Run `python3 -B check_action_access.py /path/to/lean4-mf-kernel --replay-kernels`
+from the parent directory. The additional `--origins-sweep` option includes
+[the exhaustive check](check_future_law.py) of the operational constructor
+on three labelled points, in both enumeration orders.
+[Verum](ActionCongruence.vr) independently checks six implications
+about substitution, transport and lifting with semantic mutations.
+The full classification and the quantitative example are Lean proofs.
+
 ## Which claims survive a change of readout?
 
 [Two readouts](../ActicaSwitchWitness.lean) of the same Actica model

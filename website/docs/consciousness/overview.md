@@ -20,6 +20,10 @@ While reading a sentence you notice that your attention has wandered. You press 
 
 These distinctions describe access from different positions. A person can make a comparison for which the investigator has no channel. A recording can also preserve a difference the person can no longer use. Keep an unanswered question, a declared uncertainty and a lost signal separate in [the report protocol](./empirical/practice-and-report). The first change in a reading can occur long after the source started to change, even under [deterministic evolution](/docs/core/foundations/first-event#time).
 
+## Can a source tell two states apart without giving either an absolute name? {#orientation}
+
+[T] In the [two-site example](/docs/core/foundations/possible-futures#joint), a comparison with a fixed reference separates the two states. Reversing every outcome, including those of all references, preserves the entire action law. An observer can use the distinction while that law alone provides no invariant way to call one side positive. This concerns the orientation of labels. Inferring how either side feels requires [independent evidence about experience](https://arxiv.org/abs/2004.03541).
+
 ## Which information reaches a decision? {#access}
 
 Consider two histories followed by the same inhalation, one after four completed exhalations and one after five. Present phase answers the question “in or out?” Both histories look the same to this reader. The correct parity answers differ. A remembered bit toggled at every completion suffices for the second question if it was initialized correctly, every completion was counted and there were no extra toggles. [Counting and following](./empirical/breath-observers) uses this contrast to separate a current reading from retained history.

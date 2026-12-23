@@ -509,6 +509,14 @@ The erased copy abstained 328 times. No new instruction was allowed on that copy
 
 [Lean instrument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Accumulation.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_accumulation.py) · [Verum identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactGrowth.vr)
 
+### Which record would block future action? {#future-law}
+
+[T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.
+
+[P] In a specified deterministic source, test a proposed memory by replaying a common command word on two preparations with the same record. Two different later records refute sufficiency of that memory. Finding no match in a finite search only refutes reachability if the search is exhaustive.
+
+[Lean constructor call](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/FutureLaw.lean) · [Independent enumeration](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_future_law.py)
+
 ### What would separate the two counting laws? {#phase-test}
 
 [T] Fix the orientation before testing the [doubled source](/docs/core/foundations/phase-and-access#shared-phase). At $x=(1,0,0,\pm1)$ both preparations give $N=16$ and $D_S=D_T=0$, yet $D_U=\pm16$. Replay both orders on $\{-2,-1,0,1,2\}^4$, including the null preparation. Of 76 reciprocal signed permutations in four dimensions, eight pass the axis tests and two also pass the pair tests. In two dimensions none passes both. These are synthetic controls.

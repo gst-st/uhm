@@ -7,6 +7,10 @@ Two observers each have two buttons and see a plus or a minus. Can the answers a
 
 **A second question changes the answer.** Suppose we can replay the records as actions. Can the right observer still see the same response to a *sequence* of their own two buttons, whichever preparation was used on the left? With the response laws below, the answer for this example is no. The amount by which the two readings must differ can be calculated in advance.
 
+## Can the order of events alone enforce the bound? {#support}
+
+[T] The [same space of records](/docs/core/foundations/possible-futures#joint) admits strictly positive rational assignments with any rational score $-4<S<4$ and identical uniform marginals. Even a completely known order of completion cannot exclude $S=3$. What must be tested is the connection between observed counts, responses to repeated actions and a common comparison across settings. The [global assignment problem](https://arxiv.org/abs/1102.0264) concerns an additional consistency condition across contexts.
+
 ## Which readings count as evidence? {#data}
 
 [P] For each setting pair $i,j\in\{0,1\}$ use four nonnegative integer masses $c_{ij}^{++},c_{ij}^{+-},c_{ij}^{-+},c_{ij}^{--}$ with the same total $D>0$. This includes rational probabilities after clearing denominators. Write $H_{ij}$ for the mass of agreements. The usual signed correlation and CHSH score are

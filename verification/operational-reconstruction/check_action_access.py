@@ -35,7 +35,7 @@ contact_modules = ('OpenContact', 'ContactTransport', 'ContactOrbit', 'ContactCh
 subprocess.run(['lake', 'build', '+DynamicRefinement', '+CommonGeometry', '+PhenomenalAccess', '+SevenClassification', '+ScaleOfActions', '+JointMotion',
                 '+ActionCharge', '+ActionTime', '+ResponseOrder', '+ActionMeter', '+ResponseOrigin', '+CausalGrowth', '+SourceDescent', '+CommonTurn', '+EchoOrigin',
                 '+ActicaSelectionTest', '+ActicaExperiment', '+ActicaBasis', '+ActicaChains', '+ActicaRegister',
-                '+ActicaOrigin', '+ActicaAlarm', '+ActicaWireExperiment', '+ActicaOrientation',
+                '+ActicaOrigin', '+ActicaAlarm', '+ActicaWireExperiment', '+ActicaOrientation', '+BellLimit',
                 '+ActicaPhase', '+ActicaRepeat', '+ActicaEpochSensor', '+ActicaRetentionMemory', '+BellReadback',
                 '+BellBlindSpot', '+BellCycles', '+BellDrift', '+BellNormalize', '+BellAmplifier',
                 '+BellOrdinal', '+BellPhase', '+BellExposure', '+BellRotor', '+BellRecovery',
@@ -231,7 +231,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaSwitchGeometry', 'ActicaSwitchAccess', 'ActicaSwitchControl',
            'ActicaSwitchSource', 'ActicaSwitchWitness', 'ActicaSwitchPhase',
            'ActicaSwitchCompletion', 'ActicaSwitchDouble', 'ActicaSwitchFour',
-           'ActicaSwitchSphere', 'ActicaSwitchSplitter', 'ActicaSwitchDetection')
+           'ActicaSwitchSphere', 'ActicaSwitchSplitter', 'ActicaSwitchDetection',
+           'ActicaFreeLaw', 'ActicaRouting', 'ActicaSelfContext', 'ActicaExtension',
+           'ActicaFutureLaw', 'ActicaCommonLaw', 'ActicaRecordOrder', 'ActicaRecordWeights')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -271,8 +273,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_organization.py')],
                        cwd=args.kernel.resolve(), check=True)
-        subprocess.run([*launch, 'python3', '-B', str(network / 'check_switch.py')],
-                       cwd=args.kernel.resolve(), check=True)
+        for control in ('check_switch.py', 'check_future_law.py'):
+            subprocess.run([*launch, 'python3', '-B', str(network / control)],
+                           cwd=args.kernel.resolve(), check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                                      str(network / 'checks/OrbitCensus.lean'), *flags],
@@ -410,6 +413,20 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.FreeLaw.' + name for name in (
+            'Tree', 'eval', 'Congruence', 'Common', 'Joint', 'lift', 'embed',
+            'Congruence.relation', 'Congruence.op', 'Congruence.input', 'Generated'))
+        public.update('UHM.Routing.' + name for name in ('Lift', 'Good', 'select'))
+        public.update('UHM.SelfContext.' + name for name in (
+            'fixed', 'system', 'stable', 'indist', 'Part', 'Part.view', 'Cell',
+            'Extension.Node', 'Extension.Point', 'Extension.op', 'Extension.world',
+            'Extension.part', 'Extension.shadow', 'Extension.key', 'Extension.same',
+            'walk', 'reaches', 'Realized', 'sharp', 'blind'))
+        public.update('UHM.RecordOrder.' + name for name in (
+            'Entry', 'Slot', 'State', 'write', 'join', 'extendsSlot', 'before',
+            'left', 'right', 'done', 'blank', 'W', 'point', 'flipSlot', 'flip',
+            'perm', 'rename', 'reverseAll'))
+        public.update('UHM.RecordWeights.' + name for name in ('count', 'Fits', 'weights'))
         public.update('UHM.Switch.' + name for name in (
             'wire', 'SwitchTest', 'Independent', 'Opposite', 'Quarter', 'observe', 'Disk',
             'pair', 'reader', 'Antipodes', 'Blind', 'Steer', 'bit', 'loop', 'chain', 'Phase',

@@ -1,0 +1,121 @@
+// A Church derivation uses just the initial equations, reflexivity,
+// reversal, transitivity and application in both slots. Interpret it
+// in the kernel of a binary action at a fixed tuple of inputs.
+public theorem composition_derivation(
+    T:Type,X:Type,node:fn(T,T)->T,act:fn(X,X)->X,val:fn(T)->X,E:fn(T,T)->Type,
+    computes:fn<i:meta T,j:meta T>()->Path<X>(val(node(i,j)),act(val(i),val(j))),
+    premise:fn<i:meta T,j:meta T>(E(i,j))->Path<X>(val(i),val(j)),
+    s:T,t:T,
+    derive:fn<C:meta fn(T,T)->Type>(
+      fn<i:meta T,j:meta T>(E(i,j))->C(i,j),
+      fn<i:meta T>()->C(i,i),
+      fn<i:meta T,j:meta T>(C(i,j))->C(j,i),
+      fn<i:meta T,j:meta T,k:meta T>(C(i,j),C(j,k))->C(i,k),
+      fn<i:meta T,j:meta T,k:meta T,l:meta T>(C(i,j),C(k,l))->C(node(i,k),node(j,l))
+    )->C(s,t)):val(s)==val(t)
+proof {
+    have refl: forall i:T. val(i)==val(i) by intro(i), reflexivity;
+    have sym: forall i:T. forall j:T. forall h:Path<X>(val(i),val(j)). val(j)==val(i)
+        by intro(i), intro(j), intro(h), rewrite(h), reflexivity;
+    have trans: forall i:T. forall j:T. forall k:T. forall h:Path<X>(val(i),val(j)).
+          forall g:Path<X>(val(j),val(k)). val(i)==val(k)
+        by intro(i), intro(j), intro(k), intro(h), intro(g), rewrite(h), exact(g);
+    have both: forall i:T. forall j:T. forall k:T. forall l:T.
+          forall h:Path<X>(val(i),val(j)). forall g:Path<X>(val(k),val(l)).
+          val(node(i,k))==val(node(j,l))
+        by intro(i), intro(j), intro(k), intro(l), intro(h), intro(g),
+          rewrite(computes(i,k)), rewrite(computes(j,l)), rewrite(h), rewrite(g), reflexivity;
+    exact(derive(|u:T| |v:T| val(u)==val(v),premise,refl,sym,trans,both));
+}
+
+// The value in the larger source is the image of the value in the
+// smaller one for every input tree. No global inverse is assumed.
+public theorem composition_embedding(
+    I:Type,T:Type,X:Type,Y:Type,leaf:fn(I)->T,node:fn(T,T)->T,
+    a:fn(X,X)->X,b:fn(Y,Y)->Y,f:fn(T)->X,g:fn(T)->Y,embed:fn(X)->Y,
+    small:fn<i:meta T,j:meta T>()->Path<X>(f(node(i,j)),a(f(i),f(j))),
+    large:fn<i:meta T,j:meta T>()->Path<Y>(g(node(i,j)),b(g(i),g(j))),
+    preserve:fn<x:meta X,y:meta X>()->Path<Y>(embed(a(x,y)),b(embed(x),embed(y))),
+    base:fn<i:meta I>()->Path<Y>(g(leaf(i)),embed(f(leaf(i)))),
+    t:T,tree:fn<M:meta fn(T)->Type>(
+      fn<i:meta I>()->M(leaf(i)),fn<i:meta T,j:meta T>(M(i),M(j))->M(node(i,j))
+    )->M(t)):g(t)==embed(f(t))
+proof {
+    have combine: forall i:T. forall j:T. forall h:Path<Y>(g(i),embed(f(i))).
+           forall k:Path<Y>(g(j),embed(f(j))). g(node(i,j))==embed(f(node(i,j)))
+        by intro(i), intro(j), intro(h), intro(k), rewrite(large(i,j)), rewrite(small(i,j)),
+           rewrite(preserve(f(i),f(j))), rewrite(h), rewrite(k), reflexivity;
+    exact(tree(|u:T| g(u)==embed(f(u)),base,combine));
+}
+
+// A negative decision on the right would reject every representative
+// supplied by the lift of a hit on the left. The target can also change.
+public theorem composition_exclude(
+    X:Type,R:fn(X,X)->Type,P:fn(X,X)->Type,Void:Type,
+    sym:fn<i:meta X,j:meta X>(R(i,j))->R(j,i),
+    trans:fn<i:meta X,j:meta X,k:meta X>(R(i,j),R(j,k))->R(i,k),
+    carry:fn<i:meta X,j:meta X,k:meta X,C:meta Type>(
+      R(i,j),P(i,k),fn<l:meta X>(P(j,l),R(k,l))->C)->C,
+    a:X,b:X,x:X,y:X,u:X,ab:R(a,b),xy:R(x,y),allowed:P(x,u),hit:R(a,u),
+    miss:fn<z:meta X>(P(y,z),R(b,z))->Void):Void
+proof = carry(x,y,u,Void,xy,allowed,|z:X| |p:P(y,z)| |r:R(u,z)|
+    miss(z,p,trans(b,a,z,sym(a,b,ab),trans(a,u,z,hit,r))));
+
+// Good routes either hit the requested class or stay at the input
+// and refute every possible hit. The two enumerations may differ.
+public theorem composition_related(
+    X:Type,R:fn(X,X)->Type,P:fn(X,X)->Type,
+    sym:fn<i:meta X,j:meta X>(R(i,j))->R(j,i),
+    trans:fn<i:meta X,j:meta X,k:meta X>(R(i,j),R(j,k))->R(i,k),
+    carry:fn<i:meta X,j:meta X,k:meta X,C:meta Type>(
+      R(i,j),P(i,k),fn<l:meta X>(P(j,l),R(k,l))->C)->C,
+    a:X,b:X,x:X,y:X,u:X,v:X,ab:R(a,b),xy:R(x,y),first:P(x,u),second:P(y,v),
+    left:fn<C:meta Type>(fn(R(a,u))->C,
+      fn(R(u,x),fn<z:meta X>(P(x,z),R(a,z))->C)->C)->C,
+    right:fn<C:meta Type>(fn(R(b,v))->C,
+      fn(R(v,y),fn<z:meta X>(P(y,z),R(b,z))->C)->C)->C):R(u,v)
+proof = left(R(u,v),
+    |au:R(a,u)| right(R(u,v),
+      |bv:R(b,v)| trans(u,a,v,sym(a,u,au),trans(a,b,v,ab,bv)),
+      |vy:R(v,y)| |no:fn<z:meta X>(P(y,z),R(b,z))->R(u,v)|
+        carry(x,y,u,R(u,v),xy,first,|z:X| |p:P(y,z)| |r:R(u,z)|
+          no(z,p,trans(b,a,z,sym(a,b,ab),trans(a,u,z,au,r))))),
+    |ux:R(u,x)| |none:fn<z:meta X>(P(x,z),R(a,z))->R(u,v)| right(R(u,v),
+      |bv:R(b,v)| carry(y,x,v,R(u,v),sym(x,y,xy),second,|z:X| |p:P(x,z)| |r:R(v,z)|
+          none(z,p,trans(a,b,z,ab,trans(b,v,z,bv,r)))),
+      |vy:R(v,y)| |no:fn<z:meta X>(P(y,z),R(b,z))->R(u,v)|
+          trans(u,x,v,ux,trans(x,y,v,xy,sym(v,y,vy)))));
+
+// A reachable target at x gives a concrete witness at y. Only the
+// output class, not the exact target, needs to be preserved there.
+public theorem composition_lift(
+    X:Type,R:fn(X,X)->Type,P:fn(X,X)->Type,m:fn(X,X)->X,
+    refl:fn<i:meta X>()->R(i,i),
+    allowed:fn<i:meta X,j:meta X>()->P(j,m(i,j)),
+    direct:fn<i:meta X,j:meta X>(P(j,i))->Path<X>(m(i,j),i),
+    respect:fn<i:meta X,j:meta X,k:meta X,l:meta X>(R(i,j),R(k,l))->R(m(i,k),m(j,l)),
+    x:X,y:X,a:X,xy:R(x,y),target:P(x,a),C:Type,
+    accept:fn<z:meta X>(P(y,z),R(a,z))->C):C
+proof {
+    have carry: forall z:X. forall h:Path<X>(z,a). forall k:R(z,m(a,y)). R(a,m(a,y))
+        by intro(z), intro(h), rewrite(h), intro(k), exact(k);
+    exact(accept(m(a,y),allowed(a,y),carry(m(a,x),direct(a,x,target),respect(a,a,x,y,refl(a),xy))));
+}
+
+// If the same command updates a record from that record alone, two
+// equal records cannot have different reachable classes.
+public theorem composition_obstacle(
+    X:Type,Y:Type,P:fn(X,X)->Type,m:fn(X,X)->X,q:fn(X)->Y,tick:fn(X,Y)->Y,
+    allowed:fn<i:meta X,j:meta X>()->P(j,m(i,j)),
+    direct:fn<i:meta X,j:meta X>(P(j,i))->Path<X>(m(i,j),i),
+    valid:fn<i:meta X,j:meta X>()->Path<Y>(q(m(i,j)),tick(i,q(j))),
+    x:X,y:X,a:X,same:Path<Y>(q(x),q(y)),target:P(x,a),Void:Type,
+    absent:fn<z:meta X>(P(y,z),Path<Y>(q(a),q(z)))->Void):Void
+proof {
+    have mapped: q(m(a,x))==q(m(a,y))
+        by rewrite(valid(a,x)), rewrite(valid(a,y)), rewrite(same), reflexivity;
+    have finish: forall z:X. forall h:Path<X>(z,a). forall k:Path<Y>(q(z),q(m(a,y))).
+          q(a)==q(m(a,y))
+        by intro(z), intro(h), rewrite(h), intro(k), exact(k);
+    exact(absent(m(a,y),allowed(a,y),finish(m(a,x),direct(a,x,target),mapped)));
+}

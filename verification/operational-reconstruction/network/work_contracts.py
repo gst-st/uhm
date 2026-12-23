@@ -913,6 +913,95 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def composition(name):
+        """Ground equation closure, lift of classes and obstruction to a record."""
+        i, j, k, l, z = 'ijklz'
+        x, y, a, b, u, v = 'xyabuv'
+
+        def eq(domain, left, right):
+            return 'id', domain, left, right
+
+        def over(domain, names, body):
+            return quantify([(n, domain) for n in names], body)
+
+        def binary(domain):
+            return arity(domain, domain, domain)
+
+        node = op('node')
+        if name == 'derivation':
+            act, val, seed, c = map(op, ('act', 'val', 'E', 'C'))
+            ts = [('T', universe), ('X', universe), ('node', binary('T')),
+                  ('act', binary('X')), ('val', arity('T', 'X')), ('E', arity('T', 'T', universe))]
+            computes = over('T', 'ij', eq('X', val(node(i, j)), act(val(i), val(j))))
+            premise = over('T', 'ij', arity(seed(i, j), eq('X', val(i), val(j))))
+            rules = [
+                over('T', 'ij', arity(seed(i, j), c(i, j))),
+                over('T', 'i', c(i, i)),
+                over('T', 'ij', arity(c(i, j), c(j, i))),
+                over('T', 'ijk', arity(c(i, j), c(j, k), c(i, k))),
+                over('T', 'ijkl', arity(c(i, j), c(k, l), c(node(i, k), node(j, l))))]
+            fold = over(arity('T', 'T', universe), ['C'], arity(*rules, c('s', 't')))
+            return telescope([*ts, ('computes', computes), ('premise', premise), ('s', 'T'),
+                              ('t', 'T'), ('derive', fold)], eq('X', val('s'), val('t')))
+        if name == 'embedding':
+            leaf, first, second, f, g, embed, pred = map(op, ('leaf', a, b, 'f', 'g', 'embed', 'M'))
+            small = over('T', 'ij', eq('X', f(node(i, j)), first(f(i), f(j))))
+            large = over('T', 'ij', eq('Y', g(node(i, j)), second(g(i), g(j))))
+            morph = quantify(xs('xy'), eq('Y', embed(first(x, y)), second(embed(x), embed(y))))
+            base = over('I', 'i', eq('Y', g(leaf(i)), embed(f(leaf(i)))))
+            fold = over(arity('T', universe), ['M'], arity(
+                over('I', 'i', pred(leaf(i))),
+                over('T', 'ij', arity(pred(i), pred(j), pred(node(i, j)))), pred('t')))
+            return telescope([*((s, universe) for s in 'ITXY'), ('leaf', arity('I', 'T')),
+                              ('node', binary('T')), (a, binary('X')), (b, binary('Y')),
+                              ('f', arity('T', 'X')), ('g', arity('T', 'Y')),
+                              ('embed', arity('X', 'Y')), ('small', small), ('large', large),
+                              ('preserve', morph), ('base', base), ('t', 'T'), ('tree', fold)],
+                             eq('Y', g('t'), embed(f('t'))))
+
+        r, p, m, q, tick = map(op, ('R', 'P', 'm', 'q', 'tick'))
+        if name in ('exclude', 'related'):
+            sym = quantify(xs('ij'), arity(r(i, j), r(j, i)))
+            trans = quantify(xs('ijk'), arity(r(i, j), r(j, k), r(i, k)))
+            carry = quantify([*xs('ijk'), ('C', universe)], arity(
+                r(i, j), p(i, k), quantify(xs(l), arity(p(j, l), r(k, l), 'C')), 'C'))
+            args = [('X', universe), ('R', rel), ('P', rel)]
+            if name == 'exclude':
+                args.append(('Void', universe))
+            args += [('sym', sym), ('trans', trans), ('carry', carry),
+                     *xs('abxyu' if name == 'exclude' else 'abxyuv'),
+                     ('ab', r(a, b)), ('xy', r(x, y))]
+            if name == 'exclude':
+                miss = quantify(xs(z), arity(p(y, z), r(b, z), 'Void'))
+                return telescope([*args, ('allowed', p(x, u)), ('hit', r(a, u)), ('miss', miss)], 'Void')
+
+            def good(target, start, end):
+                refuse = quantify(xs(z), arity(p(start, z), r(target, z), 'C'))
+                return over(universe, ['C'], arity(
+                    arity(r(target, end), 'C'), arity(r(end, start), refuse, 'C'), 'C'))
+
+            return telescope([*args, ('first', p(x, u)), ('second', p(y, v)),
+                              ('left', good(a, x, u)), ('right', good(b, y, v))], r(u, v))
+        allowed = quantify(xs('ij'), p(j, m(i, j)))
+        direct = quantify(xs('ij'), arity(p(j, i), eq('X', m(i, j), i)))
+        if name == 'lift':
+            respect = quantify(xs('ijkl'), arity(r(i, j), r(k, l), r(m(i, k), m(j, l))))
+            accept = quantify(xs(z), arity(p(y, z), r(a, z), 'C'))
+            return telescope([('X', universe), ('R', rel), ('P', rel), ('m', binary('X')),
+                              ('refl', quantify(xs(i), r(i, i))), ('allowed', allowed),
+                              ('direct', direct), ('respect', respect), *xs('xya'),
+                              ('xy', r(x, y)), ('target', p(x, a)), ('C', universe), ('accept', accept)],
+                             'C')
+        if name == 'obstacle':
+            valid = quantify(xs('ij'), eq('Y', q(m(i, j)), tick(i, q(j))))
+            absent = quantify(xs(z), arity(p(y, z), eq('Y', q(a), q(z)), 'Void'))
+            return telescope([('X', universe), ('Y', universe), ('P', rel), ('m', binary('X')),
+                              ('q', arity('X', 'Y')), ('tick', arity('X', 'Y', 'Y')),
+                              ('allowed', allowed), ('direct', direct), ('valid', valid), *xs('xya'),
+                              ('same', eq('Y', q(x), q(y))), ('target', p(x, a)),
+                              ('Void', universe), ('absent', absent)], 'Void')
+        raise ValueError(name)
+
     def response_switch(name):
         def eq(left, right):
             return 'id', 'R', left, right
@@ -2092,6 +2181,8 @@ def install(app, arity, quantify, telescope, universe):
                ('acquire', 'factor', 'keep', 'separate', 'erase', 'exchange', 'commute', 'track', 'compact')},
             **{'organize_' + name: (lambda key=name: organize(key))
                for name in ('scan', 'match', 'replace', 'expand', 'need')},
+            **{'composition_' + name: (lambda key=name: composition(key))
+               for name in ('derivation', 'embedding', 'exclude', 'related', 'lift', 'obstacle')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
                for name in ('skew', 'norm', 'square', 'orthogonal', 'intervene', 'transport',
                             'triple_skew', 'triple_square', 'central_s', 'central_t', 'central_u')},
@@ -2352,6 +2443,23 @@ def install(app, arity, quantify, telescope, universe):
         ('ContactOrganization.vr', 'pi-id', 'organize_need', None,
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,t),y))->T',
          'miss:fn<s:meta K,T:meta Type>(Path<X>(e(s,y),y))->T'),
+        # Two distinct leaves with no initial equations refute a diagonal-only
+        # derivation. Opposite projections on two letters refute a reversed embedding.
+        ('ActionCongruence.vr', 'pi-id', 'composition_derivation', None,
+         ')->C(s,t)):val(s)==val(t)', ')->C(s,s)):val(s)==val(t)'),
+        ('ActionCongruence.vr', 'pi-id', 'composition_embedding', None,
+         'embed(a(x,y)),b(embed(x),embed(y))', 'embed(a(x,y)),b(embed(y),embed(x))'),
+        # With R equality and P the order 0 <= 1, choose x=y=0 and a=b=u=v=1.
+        # A forward transfer exists while the reverse fails. Both routes hit 1.
+        ('ActionCongruence.vr', 'pi-id', 'composition_exclude', None,
+         'miss:fn<z:meta X>(P(y,z),R(b,z))', 'miss:fn<z:meta X>(P(z,y),R(b,z))'),
+        ('ActionCongruence.vr', 'pi-id', 'composition_related', None,
+         ')->C)->C):R(u,v)', ')->C)->C):R(u,y)'),
+        ('ActionCongruence.vr', 'pi-id', 'composition_lift', None,
+         'accept:fn<z:meta X>(P(y,z),R(a,z))', 'accept:fn<z:meta X>(P(z,y),R(a,z))'),
+        # P equality, q identity, m and tick second projections. x=a=0 and y=1.
+        ('ActionCongruence.vr', 'pi-id', 'composition_obstacle', None,
+         'same:Path<Y>(q(x),q(y))', 'same:Path<Y>(q(x),q(x))'),
         # Dot product on Z^2 with S(a,b)=(a,-b), T(a,b)=(b,a) refutes
         # each alteration. Take x=(1,0), y=(0,1) except y=x for square.
         ('ResponseSwitch.vr', 'pi-id', 'response_switch_skew', None,

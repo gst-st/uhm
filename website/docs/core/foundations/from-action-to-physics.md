@@ -5,6 +5,10 @@ description: When a network admits a common phase, a bound on influence and a mo
 
 Each pair of sites has a clock. Connect two pairs without changing the rule at either one. One wiring preserves a common phase. In another wiring even a device reading the entire network cannot recover a nontrivial phase. What matters is the role of the shared site.
 
+## What can be inferred before a clock is chosen? {#reach-test}
+
+[T] A stable record must preserve the set of reachable record classes. For finite decidable data this requirement also suffices to construct a source. [The converse construction](/docs/core/foundations/possible-futures#lift) treats the acting object and its target in the same language. It does not determine a physical duration or identify the reachability of preparations with signal propagation.
+
 ## What counts as an event {#source}
 
 [P] Start with preparations, successive commands and binary questions. In a deterministic experiment with complete finite lists of commands and questions, identify two preparations if the answers agree **after every possible continuation**, including the empty one. The finite decision procedure needs a proven upper bound on the number of distinguishable states. This is a special case of [composing experiments](./operational-processes#composition).

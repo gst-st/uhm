@@ -36,6 +36,10 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[When two actions look identical](/docs/core/foundations/bond-genesis#prepared-question)** Two switches leave a resting instrument in exactly the same state. No magnification of the reading can separate them. What if an earlier contact can move the instrument first? The [four-state test](/docs/reference/falsifiability#echo-trial) shows how the source finds this experiment on its own.
 
+## When is it safe to forget a difference? {#action-criterion}
+
+If one memory stands for two pasts, the future of either must still be possible from the other at the level of records. [Which futures must agree?](/docs/core/foundations/possible-futures#lift) proves when one can build dynamics with this property. The [same example](/docs/core/foundations/possible-futures#joint) separates the order of events, their frequencies and the meaning an observer assigns to them.
+
 ## What can we derive without choosing an observer? {#source-invariants}
 
 Keep every action fixed and change only the reading. [One source admits two answers](/docs/core/foundations/phase-and-access#witness) about the existence of a phase. The same comparison shows why a distance between preparations needs a physical link to spatial separation, why a response strength needs a law of registration, and why acting on a difference leaves its subjective quality open.

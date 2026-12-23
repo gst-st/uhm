@@ -5,6 +5,10 @@ description: When independent probes measure the same travel-time metric, and ho
 
 Prepare one localized pulse. Record the first tick at which a receiver can distinguish its signal from the quiet baseline. Repeat with a second probe and in the reverse direction. This experiment measures a travel-time geometry relative to the available clocks, propagation and detection operations.
 
+## What the ordering of actions leaves undetermined {#preorder}
+
+[T] The [realization theorem](/docs/core/foundations/possible-futures#order) allows every decidable preorder on a closed part, even with completely distinguishable records. A claim about physical shape therefore needs an independently specified relation between this order, the motion of signals and distances. The response metric below measures differences between preparations.
+
 ## A metric from registered actions {#protocol}
 
 Start with stations and a decidable record of which transmission protocols can deliver a distinguishable signal in each integer number of ticks. For each ordered pair require one achievable budget. A bounded scan finds the minimum. A physical realization is a switch with an idle operation and a one-tick transfer to any distinct station. Relay closure means two registered transfers can be joined at a total cost at most the sum of their costs, including any reset or preparation at the relay.

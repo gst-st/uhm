@@ -16,6 +16,7 @@ PAGES=('intro', 'reference/epistemic-vertical', 'physics/gravity/emergent-geomet
        'applied/coherence-cybernetics/model-theory', 'consciousness/foundations/phenomenal-distinction','networks/reference-comparison','proofs/physics/physics-correspondence','core/foundations/operational-processes','physics/overview','networks/three-node-transport','geometry/response-metric','reference/network-results',
        'consciousness/empirical/practice-and-report','networks/cycle-observations','geometry/network-scales','geometry/common-limit',
        'consciousness/empirical/breath-observers','consciousness/empirical/practice-models',
+       'core/foundations/possible-futures', 'core/foundations/bell-limit',
        'core/foundations/phase-and-access', 'physics/quantum-mechanics/measurement',
        'consciousness/foundations/interiority-theory', 'reference/falsifiability')
 

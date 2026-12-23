@@ -8,6 +8,16 @@ description: "From action dynamics to physics, control and consciousness. Discri
 
 A result transfers when the comparison preserves the actions and observations used in the argument. The [kernel](/docs/reference/mathematical-kernel#operational-kernel) specifies the tests. The [premises](/docs/reference/premises) identify the extra inputs.
 
+## Which assumptions would select a physical law? {#selection-test}
+
+[T] The [completeness theorem](/docs/core/foundations/possible-futures#primitive) rules out extracting additional universal equations from pure applications. Even the self-application test with unrestricted contexts leaves room for [every decidable preorder](/docs/core/foundations/possible-futures#order).
+
+A proposed principle of interaction should face three tests together.
+
+1. Derive a restriction on accessible paths that survives independent changes of local records. Use it to predict propagation or clock comparisons at another scale.
+2. Assign weights to alternatives using the interaction law. Exclude the [equal-marginal example](/docs/core/foundations/possible-futures#joint) above the quantum bound without putting that bound in the premises.
+3. Specify a physically available internal reference and predict which difference in an observer's reports or choices changes when it is reversed. State separately how the report supports an attribution of experience.
+
 ## What would count as progress? {#programme}
 
 [Pr] Three steps organize this programme. First build two sources that agree on familiar observations and differ on a new intervention. Then perform that intervention with the controls fixed in advance. Finally test whether the same law predicts an outcome on another system or scale, allowing only independently calibrated unit changes. The physics, control and experience experiments can begin in parallel. Their results have different meanings.
