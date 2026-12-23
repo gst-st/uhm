@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('kernel', type=Path, help='math-foundations/lean4-mf-kernel checkout (built)')
+parser.add_argument('--diakrisis', type=Path,
+                    help='also check the cross-corpus selector using a diakrisis checkout')
 parser.add_argument('--replay-kernels', action='store_true',
                     help='replay the public theorems and their dependencies in three additional kernels')
 parser.add_argument('--selection-sweep', action='store_true',
@@ -241,8 +243,13 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaGeometrySymmetry', 'ActicaGeometrySelection', 'ActicaRouteGrid',
            'ActicaContactBalance', 'ActicaContactMeter', 'ActicaContactCalibration',
            'ActicaContactSelection', 'ActicaContactSource', 'ActicaContactSpectrum',
-           'ActicaContactSymmetry')
+           'ActicaContactSymmetry', 'ActicaBranchDriver', 'ActicaBranchExecution',
+           'ActicaBranchCounts', 'ActicaBranchLaw', 'ActicaBranchSampling',
+           'ActicaBranchFlux', 'ActicaBranchClass')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
+audit_modules += ('MathFoundations.Autogeny.ActionFrequency',)
+if args.diakrisis:
+    audit_modules += ('ActicaSymmetry', 'BranchInterface')
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
 with TemporaryDirectory(prefix='uhm-action-') as output:
@@ -254,6 +261,12 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         '-DwarningAsError=true', '-R', str(ROOT),
                         '-o', str(Path(output) / f'{source}.olean'), str(ROOT / f'{source}.lean')],
                        cwd=args.kernel.resolve(), check=True)
+    if args.diakrisis:
+        for folder, name in ((args.diakrisis.resolve() / 'verification', 'ActicaSymmetry'),
+                             (network / 'checks', 'BranchInterface')):
+            subprocess.run([*launch, 'lean', '-DwarningAsError=true', '-R', str(folder),
+                            '-o', str(Path(output) / f'{name}.olean'), str(folder / f'{name}.lean')],
+                           cwd=args.kernel.resolve(), check=True)
     if args.origins_sweep:
         for census, control in (('OrderCensus', 'check_feedback_order.py'),
                                 ('EndogenousCensus', 'check_endogenous.py'),
@@ -287,6 +300,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/GeometryChoice.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/ContactDynamics.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/BranchDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -436,6 +451,19 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             'cross', 'leftPulse', 'rightPulse', 'Measured', 'Fit', 'Whole', 'Universal', 'Possible'))
         public.update('UHM.ContactSource.' + name for name in (
             'Node', 'action', 'reflect', 'seen', 'engine', 'instrument'))
+        public.update('UHM.BranchDriver.' + name for name in (
+            'Stock', 'mirror', 'mass', 'floor', 'width', 'allowed', 'pick', 'debit', 'tick', 'advance', 'port'))
+        public.update('UHM.BranchExecution.' + name for name in (
+            'Chamber', 'resolve', 'source', 'self', 'terminal', 'read', 'observe', 'outcome', 'Scale', 'mixed'))
+        public.update('UHM.BranchCounts.' + name for name in ('weight', 'Realizes', 'total'))
+        public.update('UHM.BranchLaw.' + name for name in ('event', 'pairEvent', 'portEvent', 'Independent'))
+        public.update('UHM.BranchFlux.' + name for name in ('Transfer', 'NoDrift', 'credit', 'right'))
+        public.update(('UHM.BranchSampling.stride', 'UHM.BranchClass.word'))
+        public.update('MathFoundations.Autogeny.ActionFrequency.' + name for name in (
+            'hits', 'Limit', 'Stationary', 'copies', 'tally'))
+        if args.diakrisis:
+            public.update('UHM.BranchInterface.' + name for name in ('sense', 'query', 'signal'))
+            public.update('Diakrisis.ActicaSymmetry.Branch.' + name for name in ('log', 'first', 'Selects'))
         public.update('UHM.GeometryFloor.' + name for name in ('energy',))
         public.update('UHM.GeometryWords.' + name for name in (
             'Reachable', 'Profile', 'panel', 'polarity', 'Gap', 'Paired',

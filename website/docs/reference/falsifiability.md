@@ -517,6 +517,14 @@ The erased copy abstained 328 times. No new instruction was allowed on that copy
 
 [P] If the apparatus has [independently switchable connections](/docs/core/foundations/selection-of-dynamics#rigidity), record the load difference before examining any right pair. At the minimum scale compare two links of six units with weights three, three and six. Keep the total and gains fixed. Report every path, including fractional raw readings. Values 23 or 25 with unchanged baselines contradict the common integer model and are predicted by the refined device. A failure of the predicted load relation challenges that device itself.
 
+### How can we distinguish independence from memory? {#branch-sampling}
+
+[P] For the [two-port source](/docs/core/foundations/selection-of-dynamics#branch-test), record the port stocks, store, tick, delay and tolerances before collecting responses. Determine $H$ from the stocks. Check that the phase is never silently reset. Record every refusal separately. At equal stocks the model predicts no assignment.
+
+With unequal stocks, even $H$ and $2r=H$, keep a continuous log of the winning ports. In $2H$ starting positions each of the four pairs must appear $H/2$ times. In every triple at the same spacing the first and third answers must differ. One reliable match refutes the exact model. For independent fair choices the probability of seeing no matches in $m$ prespecified **disjoint** triples is $2^{-m}$. Overlapping tests require a joint count.
+
+Separately start trials every $2H$ ticks instead of every $2H+1$. Expect one repeating phase. A change in frequencies after rescheduling alone does not establish a change in the device. For noisy observations fix the registration rule and error model in advance. The [executable check](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/BranchDynamics.lean) uses exact arithmetic.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

@@ -1,0 +1,119 @@
+// The internal phase i emits b(i). Both reflected inputs are fed through
+// the same action table act. No freeness or traversal hypothesis here.
+public theorem branch_update(
+    X:Type,A:Type,J:fn(X)->X,s:fn(A)->A,b:fn(X)->A,act:fn(A,X)->X,
+    emit:fn<i:meta X>()->Path<A>(b(J(i)),s(b(i))),
+    transfer:fn<a:meta A,i:meta X>()->Path<X>(act(s(a),J(i)),J(act(a,i))),
+    x:X):act(b(J(x)),J(x))==J(act(b(x),x))
+proof {
+    rewrite(emit(x)); exact(transfer(b(x),x));
+}
+
+// A distinguished action cannot come from a fixed phase. Void is
+// arbitrary, so an explicit refutation can be transported constructively.
+public theorem branch_fixed(
+    X:Type,A:Type,J:fn(X)->X,s:fn(A)->A,b:fn(X)->A,x:X,
+    emit:Path<A>(b(J(x)),s(b(x))),Void:Type,
+    apart:fn(Path<A>(b(x),s(b(x))))->Void,same:Path<X>(J(x),x)):Void
+proof {
+    have merge: b(x)==s(b(x)) by rewrite < emit, rewrite(same), reflexivity;
+    exact(apart(merge));
+}
+
+// d is the closed phase step. u records its endpoint after a generated
+// length n. The first component also gives the commutation used below
+// by setting J=d (take b constant and s the identity for that instance).
+public theorem branch_emit(
+    X:Type,A:Type,N:Type,J:fn(X)->X,s:fn(A)->A,b:fn(X)->A,d:fn(X)->X,
+    z:N,succ:fn(N)->N,u:fn(N,X)->X,
+    emit:fn<i:meta X>()->Path<A>(b(J(i)),s(b(i))),
+    transfer:fn<i:meta X>()->Path<X>(d(J(i)),J(d(i))),
+    zero:fn<i:meta X>()->Path<X>(u(z,i),i),
+    step:fn<t:meta N,i:meta X>()->Path<X>(u(succ(t),i),u(t,d(i))),
+    n:N,steps:fn<M:meta fn(N)->Type>(M(z),fn<t:meta N>(M(t))->M(succ(t)))->M(n),
+    x:X,C:Type,use:fn(Path<X>(u(n,J(x)),J(u(n,x))),
+      Path<A>(b(u(n,J(x))),s(b(u(n,x)))))->C):C
+proof {
+    have start: forall i:X. u(z,J(i))==J(u(z,i))
+        by intro(i), rewrite(zero(J(i))), rewrite(zero(i)), reflexivity;
+    have grow: forall t:N. forall h:fn<i:meta X>()->Path<X>(u(t,J(i)),J(u(t,i))).
+          forall i:X. u(succ(t),J(i))==J(u(succ(t),i))
+        by intro(t), intro(h), intro(i), rewrite(step(t,J(i))), rewrite(transfer(i)),
+           rewrite(step(t,i)), exact(h(d(i)));
+    have lifted: u(n,J(x))==J(u(n,x))
+        by exact(steps(|t:N| forall i:X. u(t,J(i))==J(u(t,i)),start,grow)(x));
+    have output: b(u(n,J(x)))==s(b(u(n,x))) by rewrite(lifted), exact(emit(u(n,x)));
+    exact(use(lifted,output));
+}
+
+// Sliding a finite observation window by one step removes its first
+// phase and inserts its endpoint. k(r,i) can increment r by the
+// indicator of any event at i. Commuting increments suffice.
+public theorem branch_window(
+    X:Type,R:Type,N:Type,d:fn(X)->X,z:N,succ:fn(N)->N,u:fn(N,X)->X,
+    e:R,k:fn(R,X)->R,c:fn(N,X)->R,
+    swap:fn<r:meta R,i:meta X,j:meta X>()->Path<R>(k(k(r,i),j),k(k(r,j),i)),
+    zero:fn<i:meta X>()->Path<X>(u(z,i),i),
+    step:fn<t:meta N,i:meta X>()->Path<X>(u(succ(t),i),u(t,d(i))),
+    empty:fn<i:meta X>()->Path<R>(c(z,i),e),
+    count:fn<t:meta N,i:meta X>()->Path<R>(c(succ(t),i),k(c(t,d(i)),i)),
+    n:N,steps:fn<M:meta fn(N)->Type>(M(z),fn<t:meta N>(M(t))->M(succ(t)))->M(n),
+    x:X):k(c(n,d(x)),x)==k(c(n,x),u(n,x))
+proof {
+    have start: forall i:X. k(c(z,d(i)),i)==k(c(z,i),u(z,i))
+        by intro(i), rewrite(empty(d(i))), rewrite(empty(i)), rewrite(zero(i)), reflexivity;
+    have grow: forall t:N. forall h:fn<i:meta X>()->Path<R>(k(c(t,d(i)),i),k(c(t,i),u(t,i))).
+          forall i:X. k(c(succ(t),d(i)),i)==k(c(succ(t),i),u(succ(t),i))
+        by intro(t), intro(h), intro(i), rewrite(count(t,d(i))), rewrite(h(d(i))),
+           rewrite(swap(c(t,d(i)),u(t,d(i)),i)), rewrite(count(t,i)), rewrite(step(t,i)), reflexivity;
+    exact(steps(|t:N| forall i:X. k(c(t,d(i)),i)==k(c(t,i),u(t,i)),start,grow)(x));
+}
+
+// Restrict X to the component reachable from x. U and F denote the
+// endpoint and the count over one fixed window. A return at x suffices.
+// Neither external sampling weights nor the least period occur here.
+public theorem branch_cycle(
+    X:Type,R:Type,d:fn(X)->X,U:fn(X)->X,k:fn(R,X)->R,F:fn(X)->R,
+    commute:fn<i:meta X>()->Path<X>(U(d(i)),d(U(i))),
+    window:fn<i:meta X>()->Path<R>(k(F(d(i)),i),k(F(i),U(i))),
+    cancel:fn<a:meta R,b:meta R,i:meta X>(Path<R>(k(a,i),k(b,i)))->Path<R>(a,b),
+    x:X,back:Path<X>(U(x),x),
+    reach:fn<j:meta X,M:meta fn(X)->Type>(M(x),fn<i:meta X>(M(i))->M(d(i)))->M(j),
+    y:X):F(y)==F(x)
+proof {
+    have advance: forall i:X. forall h:Path<X>(U(i),i). U(d(i))==d(i)
+        by intro(i), intro(h), rewrite(commute(i)), rewrite(h), reflexivity;
+    have circuit: forall i:X. U(i)==i
+        by intro(i), exact(reach(i,|j:X| U(j)==j,back,advance));
+    have local: forall i:X. k(F(d(i)),i)==k(F(i),i)
+        by intro(i), rewrite(window(i)), rewrite(circuit(i)), reflexivity;
+    have keep: forall i:X. forall h:Path<R>(F(i),F(x)). F(d(i))==F(x)
+        by intro(i), intro(h), rewrite(cancel(F(d(i)),F(i),i,local(i))), exact(h);
+    have base: F(x)==F(x) by reflexivity;
+    exact(reach(y,|i:X| F(i)==F(x),base,keep));
+}
+
+// Q counts the mirror of the event counted by P. A common cycle gives
+// the final premise via branch_cycle with F=P(n,-), y=J(x). Different
+// mirror components need not have the same count in a single run.
+public theorem branch_balance(
+    X:Type,R:Type,N:Type,d:fn(X)->X,J:fn(X)->X,z:N,succ:fn(N)->N,
+    e:R,k:fn(R,X)->R,P:fn(N,X)->R,Q:fn(N,X)->R,
+    transfer:fn<i:meta X>()->Path<X>(d(J(i)),J(d(i))),
+    left:fn<i:meta X>()->Path<R>(P(z,i),e),
+    right:fn<i:meta X>()->Path<R>(Q(z,i),e),
+    count:fn<t:meta N,i:meta X>()->Path<R>(P(succ(t),i),k(P(t,d(i)),i)),
+    other:fn<t:meta N,i:meta X>()->Path<R>(Q(succ(t),i),k(Q(t,d(i)),J(i))),
+    n:N,steps:fn<M:meta fn(N)->Type>(M(z),fn<t:meta N>(M(t))->M(succ(t)))->M(n),
+    x:X,shift:Path<R>(P(n,J(x)),P(n,x))):Q(n,x)==P(n,x)
+proof {
+    have start: forall i:X. Q(z,i)==P(z,J(i))
+        by intro(i), rewrite(right(i)), rewrite(left(J(i))), reflexivity;
+    have grow: forall t:N. forall h:fn<i:meta X>()->Path<R>(Q(t,i),P(t,J(i))).
+          forall i:X. Q(succ(t),i)==P(succ(t),J(i))
+        by intro(t), intro(h), intro(i), rewrite(other(t,i)), rewrite(h(d(i))),
+           rewrite(count(t,J(i))), rewrite(transfer(i)), reflexivity;
+    have matchCount: Q(n,x)==P(n,J(x))
+        by exact(steps(|t:N| forall i:X. Q(t,i)==P(t,J(i)),start,grow)(x));
+    rewrite(matchCount); exact(shift);
+}

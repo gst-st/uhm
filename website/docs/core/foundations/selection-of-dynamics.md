@@ -231,6 +231,78 @@ For nonempty competition $c=12b$. Since $m^2=72b$ and 72 lies between consecutiv
 
 **A distinguishing intervention.** At that scale split the weights $(6,6)$ into $(3,3,6)$. Keep the original meter and all paths. The three calibration readings are unchanged. The [new outcomes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSymmetry.lean) include 23 and 25. For 25 the single raw reading of the right pair is $300/24=12.5$ in the declared unit. Rounding it would destroy the test. The [all-path check](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/ContactDynamics.lean) exercises the two equality comparisons and the independent mixed reading. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionSymmetryOrigin.vr) verifies the structural transport of words, paired runs and witnesses. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSelection.lean) checks the numerical classification. These are model predictions. The existence of independently routable physical links is an experimental question.
 
+## How does one branch occur? {#branch}
+
+Two lights flash equally often. Does the instrument toss a coin at each step? We can test that idea with the same meter and two equal connections. Start with the fate of one connection.
+
+**Actica.** Ask two mirror questions and record the answers as a pair. If exchange leaves the entire available record unchanged, a deterministic choice that reverses under exchange is impossible. Otherwise, use the first unequal pair in a predetermined order of tests. This criterion is exact for the specified access. A test for coincident endpoints of two histories is usable only if the source can compare them. Our [implementation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/BranchInterface.lean) needs just two successive readings without a reset.
+
+**Source mechanism.** Two ports hold stocks $L,R$ and share a store of $Z$ units. All three numbers are nonnegative integers. Each port asks whether its own stock exceeds the other. The port with the surplus gets the connection. At equality neither acts, even with a full store. Record that outcome too.
+
+Each internal tick moves one surplus unit into the store. When the surplus runs out, the entire store, including the last unit, passes to the other side. No external instruction names a winner. [Self-application](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchExecution.lean) applies the comparison to the next available connection. The same operator then acts on the updated preparation. The comparison, transfer rule and availability of the connection are explicit premises of this realization.
+
+[T] The [transition](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchDriver.lean) preserves $L+R+Z$ and $\min(L,R)$. For any unequal preparation put
+
+$$
+H=|L-R|+Z.
+$$
+
+After $H$ ticks the ports have exchanged roles. Another half turn restores the entire state. This holds even with a partially filled store. The internal difference determines the first grant. The rule leaves open how a perfectly symmetric world could first acquire such a difference.
+
+### When does frequency determine a unique probability? {#branch-law}
+
+**Autogeny.** Let $D$ be the internal step, $E$ a testable event and $C_E(i,n)$ its count over $n$ consecutive ticks starting at position $i$. Given a return $D^p x=x$, $p>0$, shifting a full window by one tick replaces the outgoing event by an identical one. Every window of length $p$ therefore contains $C_E(0,p)$ hits. The incomplete remainder gives, for $n>0$,
+
+$$
+\left|\frac{C_E(i,n)}{n}-\frac{C_E(0,p)}p\right|\le\frac pn.
+$$
+
+[T] For any additive average $\Lambda$ invariant under a single step and supported on the reachable orbit, summing the shifted indicators gives
+
+$$
+p\,\Lambda(1_E)=C_E(0,p)\,\Lambda(1).
+$$
+
+Under the usual normalization $\Lambda(1)=1$ this determines the unique stationary probability on that orbit. It equals the limiting frequency. No initial distribution of phases was specified. For the frequency of a single instrument, a return of its entire observable future suffices, even if microscopic states never recur. A mixture of different orbits also requires their weights.
+
+[T] **What symmetry determines.** Suppose exchange commutes with the step, complements the output and is reached on the same returning orbit. The joint probabilities at two times separated by a fixed delay take the form
+
+$$
+\frac{1}{2(A+B)}
+\begin{pmatrix} A&B\\ B&A \end{pmatrix},
+\qquad A,B\in\mathbb N,\quad A+B>0.
+$$
+
+Rows denote the first choice, columns the second. Exchange pairs opposite histories. It leaves $B$ free. The [classification is sharp](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchClass.lean). This device realizes every such table at $H=A+B$ with delay $r=B$. This is a statement about possibilities. A prediction requires both quantities in advance.
+
+### Two choices and a third test {#branch-test}
+
+Take the two equal connections and keep all calibration conditions of the preceding experiment. Separate the assignments by $0\le r\le H$ ticks. In each half turn the first $H-r$ starting positions give the same side twice. The last $r$ give a switch. The [count](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchCounts.lean) covers every phase. The original meter [then gives](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchLaw.lean)
+
+$$
+P(22)=P(26)=\frac{H-r}{2H},\qquad P(24)=\frac rH.
+$$
+
+For a one-tick delay, $H=2$ gives $26,24,22,24$ over one turn, while $H=3$ gives $26,26,24,22,22,24$ up to cyclic shift. Both devices have the same set of readings and the same single-port frequencies. The middle reading occurs at different rates.
+
+[T] Adjacent choices are independent exactly when $2r=H$. Yet **the third choice is always opposite to the first**. Read the side a third time at the same spacing in the event log. The calibration still uses only two connections. With three independent fair choices the two outer readings would differ half the time.
+
+**Sampling protocol.** Compare all overlapping pairs in a continuous log if observation leaves the source undisturbed. A [serial protocol](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchSampling.lean) restores only the contact plan. Two self-applications take $2r$ ticks. Allow the source to advance another $2H-2r+1$ ticks. Each trial now starts one phase later and all counts match the sliding windows. Drop the last tick and every trial samples the very same phase.
+
+### What survives without periodicity? {#branch-flux}
+
+[T] Suppose a stock $V$ loses $a$ units on one outcome and recovers $b$ on the other, with $a+b>0$. In any window with $C$ spending events,
+
+$$
+(a+b)C=nb+V_i-V_{i+n}.
+$$
+
+This gives an [exact criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaBranchFlux.lean). The frequency converges to $b/(a+b)$ uniformly over starting positions if and only if $\sup_i |V_{i+n}-V_i|/n\to0$. A bounded stock suffices. A store growing by a unit per tick can satisfy the local balance law with no spending events at all.
+
+In this device $V=Z$ during a left surplus and $V=R-L$ during a right surplus. A right choice decreases it by one, a left choice increases it by one. Thus $|2C-n|\le H$ in every window. This bound does not require counting cycles.
+
+[Testing the hypothesis](/docs/reference/falsifiability#branch-sampling) requires independent measurements of stocks and sampling times. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/BranchDynamics.lean) checks transitions and numerical predictions. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionBranchLaw.vr) checks choice transport, window shifts and symmetry of counts. Neither the Born rule nor the probability of the first event follows here from the mere possibility of action.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

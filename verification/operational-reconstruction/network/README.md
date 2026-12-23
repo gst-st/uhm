@@ -25,7 +25,7 @@ The kernel replay command below includes these modules. Add
 against independent signatures and rejected mutations. The count optimum
 and response construction are checked in Lean.
 
-Build `MathFoundations.Autogeny.ActionDynamics` in the supplied
+Build `MathFoundations.Autogeny.ActionFrequency` in the supplied
 `lean4-mf-kernel` first. [Signed words](../ActicaGeometryWords.lean)
 reduce every finite erasure program on one row to three integers.
 The [lattice bound](../ActicaGeometryFloor.lean) and [gap theorem](../ActicaGeometryGap.lean)
@@ -53,6 +53,34 @@ Run `--origins-sweep` for the [path comparison](checks/ContactDynamics.lean).
 The [Verum source](ActionSymmetryOrigin.vr) covers exchange of generated
 words, paired updates, history evaluation and the two directions of
 witness transport. Lean covers the arithmetic and the finite devices.
+
+## What determines an individual grant and the law of repeated grants?
+
+The [driver](../ActicaBranchDriver.lean) compares the two stocks and
+transfers one unit per tick. An exact tie stays unresolved. A
+[self-application](../ActicaBranchExecution.lean) feeds the result to
+the same grant operator and calibrated contact meter. No history of
+winners is passed in. The initial stock difference, availability of
+contacts and transfer rule are explicit inputs to this model.
+
+For unequal ports the excess plus store is the half-period H.
+[Phase counts](../ActicaBranchCounts.lean) and the [response law](../ActicaBranchLaw.lean)
+apply to any partial initial fill and any delay from 0 to H.
+[Classification](../ActicaBranchClass.lean) gives both the general
+constraint for mirrored returning sources and a realization of each
+rational table. [Sampling](../ActicaBranchSampling.lean) proves the
+stationary evaluation identity, the third-choice test and the difference
+between phase scanning and locking. [Transfer balance](../ActicaBranchFlux.lean)
+gives an exact drift criterion without recurrence.
+
+Use `--origins-sweep` for the [execution test](checks/BranchDynamics.lean).
+For the [direct selector identity](checks/BranchInterface.lean) pass
+`--diakrisis /path/to/diakrisis` to `check_action_access.py`. This builds
+the external `verification/ActicaSymmetry.lean` against the same kernel
+and includes both modules in the axiom audit and `--replay-kernels`.
+[Verum](ActionBranchLaw.vr) checks equivariant emission, the fixed
+phase obstruction, transport over multiple steps and count invariance
+on a common orbit. The numerical law and its hypotheses are checked in Lean.
 
 ## Can a proposed memory and a reachability order coexist?
 

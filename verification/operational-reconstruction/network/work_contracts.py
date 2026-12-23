@@ -913,6 +913,83 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def branch(name):
+        """Phase update, generated runs and rotation of conditional counts."""
+        a, b, e, i, j, n, r, t, x, y, z = 'abeijnrtxyz'
+        phase, flip, emit, act, step, succ, run, add, total, end, hits, left, right, pred = map(
+            op, ('J', 's', 'b', 'act', 'd', 'succ', 'u', 'k', 'c', 'U', 'F', 'P', 'Q', 'M'))
+
+        def eq(domain, l, r):
+            return 'id', domain, l, r
+
+        def types(names):
+            return [(v, universe) for v in names]
+
+        def each(statement):
+            return quantify(xs(i), statement)
+
+        def recur(statement):
+            return quantify([(t, 'N'), (i, 'X')], statement)
+
+        mirror = ('J', arity('X', 'X'))
+        advance = ('d', arity('X', 'X'))
+        transfer = ('transfer', each(eq('X', step(phase(i)), phase(step(i)))))
+        increment = ('k', arity('R', 'X', 'R'))
+        if name == 'cycle':
+            commute = each(eq('X', end(step(i)), step(end(i))))
+            window = each(eq('R', add(hits(step(i)), i), add(hits(i), end(i))))
+            cancel = quantify([(a, 'R'), (b, 'R'), (i, 'X')],
+                              arity(eq('R', add(a, i), add(b, i)), eq('R', a, b)))
+            reach = quantify([(j, 'X'), ('M', arity('X', universe))],
+                             arity(pred(x), each(arity(pred(i), pred(step(i)))), pred(j)))
+            return telescope([
+                *types('XR'), advance, ('U', arity('X', 'X')), increment, ('F', arity('X', 'R')),
+                ('commute', commute), ('window', window), ('cancel', cancel), (x, 'X'),
+                ('back', eq('X', end(x), x)), ('reach', reach), (y, 'X')], eq('R', hits(y), hits(x)))
+
+        steps = quantify([('M', arity('N', universe))], arity(
+            pred(z), quantify([(t, 'N')], arity(pred(t), pred(succ(t)))), pred(n)))
+        length = [(z, 'N'), ('succ', arity('N', 'N'))]
+        generated = [(n, 'N'), ('steps', steps), (x, 'X')]
+        endpoint = ('u', arity('N', 'X', 'X'))
+        equations = [('zero', each(eq('X', run(z, i), i))),
+                     ('step', recur(eq('X', run(succ(t), i), run(t, step(i)))))]
+        if name in ('fixed', 'update', 'emit'):
+            args = [*types('XAN' if name == 'emit' else 'XA'), mirror, ('s', arity('A', 'A')),
+                    ('b', arity('X', 'A'))]
+            if name == 'fixed':
+                gap = arity(eq('A', emit(x), flip(emit(x))), 'Void')
+                return telescope([*args, (x, 'X'), ('emit', eq('A', emit(phase(x)), flip(emit(x)))),
+                                  ('Void', universe), ('apart', gap), ('same', eq('X', phase(x), x))], 'Void')
+            event = ('emit', each(eq('A', emit(phase(i)), flip(emit(i)))))
+            if name == 'update':
+                move = quantify([(a, 'A'), (i, 'X')], eq('X', act(flip(a), phase(i)), phase(act(a, i))))
+                return telescope([*args, ('act', arity('A', 'X', 'X')), event, ('transfer', move), (x, 'X')],
+                                 eq('X', act(emit(phase(x)), phase(x)), phase(act(emit(x), x))))
+            use = arity(eq('X', run(n, phase(x)), phase(run(n, x))),
+                        eq('A', emit(run(n, phase(x))), flip(emit(run(n, x)))), 'C')
+            return telescope([*args, advance, *length, endpoint, event, transfer, *equations, *generated,
+                              ('C', universe), ('use', use)], 'C')
+
+        tally = arity('N', 'X', 'R')
+        start = [*types('XRN'), advance]
+        if name == 'window':
+            swap = quantify([(r, 'R'), *xs('ij')], eq('R', add(add(r, i), j), add(add(r, j), i)))
+            count = recur(eq('R', total(succ(t), i), add(total(t, step(i)), i)))
+            return telescope([
+                *start, *length, endpoint, (e, 'R'), increment, ('c', tally), ('swap', swap),
+                *equations, ('empty', each(eq('R', total(z, i), e))), ('count', count), *generated],
+                eq('R', add(total(n, step(x)), x), add(total(n, x), run(n, x))))
+        if name == 'balance':
+            count = recur(eq('R', left(succ(t), i), add(left(t, step(i)), i)))
+            other = recur(eq('R', right(succ(t), i), add(right(t, step(i)), phase(i))))
+            return telescope([
+                *start, mirror, *length, (e, 'R'), increment, ('P', tally), ('Q', tally), transfer,
+                ('left', each(eq('R', left(z, i), e))), ('right', each(eq('R', right(z, i), e))),
+                ('count', count), ('other', other), *generated,
+                ('shift', eq('R', left(n, phase(x)), left(n, x)))], eq('R', right(n, x), left(n, x)))
+        raise ValueError(name)
+
     def symmetry(name):
         """Command exchange, execution from a pair and tests after a prefix."""
         a, e, i, j, p, t, u, v, w, x, y, z = 'aeijptuvwxyz'
@@ -2510,6 +2587,8 @@ def install(app, arity, quantify, telescope, universe):
                for name in ('program', 'conflict', 'section', 'mirror', 'null')},
             **{'symmetry_' + name: (lambda key=name: symmetry(key))
                for name in ('word', 'pair', 'run', 'transport', 'retained', 'break')},
+            **{'branch_' + name: (lambda key=name: branch(key))
+               for name in ('update', 'fixed', 'emit', 'window', 'cycle', 'balance')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
                for name in ('skew', 'norm', 'square', 'orthogonal', 'intervene', 'transport',
                             'triple_skew', 'triple_square', 'central_s', 'central_t', 'central_u')},
@@ -2817,6 +2896,27 @@ def install(app, arity, quantify, telescope, universe):
         # 00 for the claimed endpoint 01 admits a spurious witness v=[0].
         ('ActionSymmetryOrigin.vr', 'pi-id', 'symmetry_break', None,
          'ev(m(u,t),z,z),ev(t,x,y)', 'ev(m(u,t),z,z),ev(t,z,z)'),
+        # For all six mutants use bits, x=0, J=not, emission the identity.
+        # Set s=id and act(a,i)=a XOR i. The double mirror test holds but
+        # act(1,1)=0 differs from the reflected act(0,0).
+        ('ActionBranchLaw.vr', 'pi-id', 'branch_update', None,
+         'b(J(i)),s(b(i))),\n    transfer:fn<a:', 'b(J(J(i))),s(b(i))),\n    transfer:fn<a:'),
+        # With s=not the phase has period two, yet its action changes.
+        ('ActionBranchLaw.vr', 'pi-id', 'branch_fixed', None,
+         'same:Path<X>(J(x),x)', 'same:Path<X>(J(J(x)),x)'),
+        # One step of d=s=not separates the first action from the next.
+        ('ActionBranchLaw.vr', 'pi-id', 'branch_emit', None,
+         's(b(u(n,x)))))->C', 's(b(x))))->C'),
+        # In each counting test take one step and k(r,i)=r+i. With d=not
+        # the shifted count is 1 and the unshifted count is 0.
+        ('ActionBranchLaw.vr', 'pi-id', 'branch_window', None,
+         'k(c(n,d(x)),x)==k(c(n,x),u(n,x))', 'k(c(n,d(x)),x)==k(c(n,x),x)'),
+        # The same shift with U=d and y=1 returns only after TWO windows.
+        ('ActionBranchLaw.vr', 'pi-id', 'branch_cycle', None,
+         'back:Path<X>(U(x),x)', 'back:Path<X>(U(U(x)),x)'),
+        # With d=id the reflected phase lies outside the observed orbit.
+        ('ActionBranchLaw.vr', 'pi-id', 'branch_balance', None,
+         'shift:Path<R>(P(n,J(x)),P(n,x))', 'shift:Path<R>(P(n,J(J(x))),P(n,x))'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,
