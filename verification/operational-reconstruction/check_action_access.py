@@ -211,7 +211,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaContactAperture',
            'ActicaExperimentOrigin', 'ActicaExperimentReturn', 'ActicaExperimentScan',
            'ActicaExperimentInstrument', 'ActicaExperimentSource', 'ActicaExperimentOrder',
-           'ActicaExperimentOrders', 'ActicaExperimentBoundary', 'ActicaExperimentControls')
+           'ActicaExperimentOrders', 'ActicaExperimentBoundary', 'ActicaExperimentControls',
+           'ActicaInductionPath', 'ActicaInductionCriterion', 'ActicaInductionStrategy',
+           'ActicaInductionLimits', 'ActicaInductionMemory', 'ActicaInductionSource',
+           'ActicaInductionCorrection', 'ActicaInductionRevision', 'ActicaInductionArrival')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -244,6 +247,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_contact_echo.py'), '--check-lean'],
                        cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'python3', '-B', str(network / 'check_experimenter.py')],
+                       cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'python3', '-B', str(network / 'check_learning.py')],
                        cwd=args.kernel.resolve(), check=True)
         for mode, flags in (('--lean', []), ('--motion', ['motion'])):
             stream = subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
@@ -382,6 +387,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.ContactLearning.' + name for name in (
+            'Preserves', 'run', 'Sends', 'Visits', 'store', 'read', 'trial',
+            'residual', 'corrected', 'Within'))
         public.update('UHM.SelfExperiment.' + name for name in (
             'Quiet', 'Insulated', 'Rigid', 'Three', 'left', 'right', 'sweep', 'whole', 'Gain',
             'Trigger', 'sample', 'Chart', 'setting', 'pulse', 'Scan', 'Tied', 'edge', 'actual',

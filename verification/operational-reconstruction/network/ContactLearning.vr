@@ -1,0 +1,133 @@
+// Write L_x(t) = act(x,t). Apply the same word of rows to x, y and their contact. Transport
+// makes every such word a contact-preserving map on the carrier.
+public theorem learn_rows(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    x:X,y:X,u:X,v:X,w:X,
+    word:fn<M:meta fn(X,X,X)->Type>(M(x,y,act(x,y)),
+        fn<i:meta X,j:meta X,k:meta X,s:meta X>(M(i,j,k))->M(act(s,i),act(s,j),act(s,k)))->M(u,v,w)):
+    w==act(u,v)
+proof {
+    have seed: act(x,y)==act(x,y) by reflexivity;
+    have step: forall i:X. forall j:X. forall k:X. forall s:X. forall h:Path<X>(k,act(i,j)).
+            act(s,k)==act(act(s,i),act(s,j))
+        by intro(i), intro(j), intro(k), intro(s), intro(h),
+            rewrite(h), rewrite(transport(s,i,j)), reflexivity;
+    exact(word(|i:X| |j:X| |k:X| k==act(i,j),seed,step));
+}
+
+// One question pair (a,c) gives D = L_c L_a. Its two replies give
+// R = L_(Fc) L_(Fa). No inverse of F is needed to predict F(D t).
+public theorem learn_forward(X:Type,act:fn(X,X)->X,F:fn(X)->X,
+    preserve:fn<i:meta X,j:meta X>()->Path<X>(F(act(i,j)),act(F(i),F(j))),
+    a:X,c:X,t:X):F(act(c,act(a,t)))==act(F(c),act(F(a),F(t)))
+proof {
+    rewrite(preserve(c,act(a,t))); rewrite(preserve(a,t)); reflexivity;
+}
+
+// Start with a single known reply. At every step the pair a,c can
+// change. The run carries the two physical outputs in source order.
+public theorem learn_word(X:Type,act:fn(X,X)->X,F:fn(X)->X,
+    preserve:fn<i:meta X,j:meta X>()->Path<X>(F(act(i,j)),act(F(i),F(j))),
+    t:X,u:X,v:X,
+    run:fn<M:meta fn(X,X)->Type>(M(t,F(t)),
+        fn<i:meta X,j:meta X,a:meta X,c:meta X>(M(i,j))->M(act(c,act(a,i)),act(F(c),act(F(a),j))))->M(u,v)):
+    F(u)==v
+proof {
+    have seed: F(t)==F(t) by reflexivity;
+    have step: forall i:X. forall j:X. forall a:X. forall c:X. forall h:Path<X>(F(i),j).
+            F(act(c,act(a,i)))==act(F(c),act(F(a),j))
+        by intro(i), intro(j), intro(a), intro(c), intro(h),
+            rewrite(preserve(c,act(a,i))), rewrite(preserve(a,i)), rewrite(h), reflexivity;
+    exact(run(|i:X| |j:X| F(i)==j,seed,step));
+}
+
+// Renew (a,c) to (c,act(c,a)) any number of times. The forward drive
+// is conserved by transport alone, for questions and replies alike.
+public theorem learn_retain(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    a:X,c:X,p:X,q:X,t:X,
+    renew:fn<M:meta fn(X,X)->Type>(M(a,c),fn<i:meta X,j:meta X>(M(i,j))->M(j,act(j,i)))->M(p,q)):
+    act(q,act(p,t))==act(c,act(a,t))
+proof {
+    have seed: act(c,act(a,t))==act(c,act(a,t)) by reflexivity;
+    have step: forall i:X. forall j:X. forall h:Path<X>(act(j,act(i,t)),act(c,act(a,t))).
+            act(act(j,i),act(j,t))==act(c,act(a,t))
+        by intro(i), intro(j), intro(h), rewrite(transport(j,i,t)), exact(h);
+    exact(renew(|i:X| |j:X| act(j,act(i,t))==act(c,act(a,t)),seed,step));
+}
+
+// With involutive rows, the reversed pair realizes the inverse.
+// The original drive here undoes the reversed renewed pair.
+public theorem learn_reverse(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    a:X,c:X,p:X,q:X,t:X,
+    renew:fn<M:meta fn(X,X)->Type>(M(a,c),fn<i:meta X,j:meta X>(M(i,j))->M(j,act(j,i)))->M(p,q)):
+    act(c,act(a,act(p,act(q,t))))==t
+proof {
+    have seed: act(c,act(a,act(a,act(c,t))))==t by rewrite(flip(a,act(c,t))), exact(flip(c,t));
+    have back: forall i:X. forall j:X. act(j,act(act(j,i),t))==act(i,act(j,t))
+        by intro(i), intro(j), rewrite < flip(j,act(i,act(j,t))),
+            rewrite < transport(j,i,act(j,t)), rewrite(flip(j,t)), reflexivity;
+    have step: forall i:X. forall j:X. forall h:Path<X>(act(c,act(a,act(i,act(j,t)))),t).
+            act(c,act(a,act(j,act(act(j,i),t))))==t
+        by intro(i), intro(j), intro(h), rewrite(back(i,j)), exact(h);
+    exact(renew(|i:X| |j:X| act(c,act(a,act(i,act(j,t))))==t,seed,step));
+}
+
+// In a medial involutive table, apply the same row to both actors
+// and exchange their order at each step. After a word F the endpoints
+// are (Fa,Fc) at even length and (Fc,Fa) at odd length. Thus the
+// reply drive is D in the first case and its inverse in the second.
+public theorem learn_parity(X:Type,act:fn(X,X)->X,
+    medial:fn<i:meta X,j:meta X,k:meta X,h:meta X>()->Path<X>(act(act(i,j),act(k,h)),act(act(i,k),act(j,h))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    a:X,c:X,u:X,v:X,t:X,
+    word:fn<M:meta fn(X,X)->Type>(M(a,c),
+        fn<i:meta X,j:meta X,s:meta X>(M(i,j))->M(act(s,j),act(s,i)))->M(u,v)):
+    act(v,act(u,t))==act(c,act(a,t))
+proof {
+    have seed: act(c,act(a,t))==act(c,act(a,t)) by reflexivity;
+    have step: forall i:X. forall j:X. forall s:X. forall h:Path<X>(act(j,act(i,t)),act(c,act(a,t))).
+            act(act(s,i),act(act(s,j),t))==act(c,act(a,t))
+        by intro(i), intro(j), intro(s), intro(h),
+            rewrite(medial(s,i,act(s,j),t)), rewrite(flip(s,j)), exact(h);
+    exact(word(|i:X| |j:X| act(j,act(i,t))==act(c,act(a,t)),seed,step));
+}
+
+// Swapping the physical drives. The two cases require only the
+// forward law and the indicated pointwise relation between drives.
+public theorem learn_swap_equal(X:Type,F:fn(X)->X,D:fn(X)->X,R:fn(X)->X,
+    forward:fn<i:meta X>()->Path<X>(F(D(i)),R(F(i))),
+    same:fn<i:meta X>()->Path<X>(R(i),D(i)),t:X):F(R(t))==D(F(t))
+proof {
+    rewrite(same(t)); rewrite(forward(t)); exact(same(F(t)));
+}
+
+public theorem learn_swap_inverse(X:Type,F:fn(X)->X,D:fn(X)->X,R:fn(X)->X,
+    forward:fn<i:meta X>()->Path<X>(F(D(i)),R(F(i))),
+    undo:fn<i:meta X>()->Path<X>(D(R(i)),i),t:X):F(R(t))==D(F(t))
+proof {
+    have back: R(F(R(t)))==F(t) by rewrite < forward(R(t)), rewrite(undo(t)), reflexivity;
+    rewrite < undo(F(R(t))); rewrite(back); reflexivity;
+}
+
+// An arbitrary old pair (u,v) drives R = L_v L_u. At anchor y it
+// predicts R y and receives z. The error pair (R y,z) following
+// two old drives acts exactly like (y,z) on every probe t.
+public theorem learn_correct(X:Type,act:fn(X,X)->X,
+    transport:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(act(act(i,j),act(i,k)),act(i,act(j,k))),
+    medial:fn<i:meta X,j:meta X,k:meta X,h:meta X>()->Path<X>(act(act(i,j),act(k,h)),act(act(i,k),act(j,h))),
+    flip:fn<i:meta X,j:meta X>()->Path<X>(act(i,act(i,j)),j),
+    u:X,v:X,y:X,z:X,t:X):
+    act(z,act(act(v,act(u,y)),act(v,act(u,act(v,act(u,t))))))==act(z,act(y,t))
+proof {
+    have mirror: forall r:X. act(act(y,u),act(act(y,v),r))==act(v,act(u,r))
+        by intro(r), rewrite(medial(y,u,act(y,v),r)), rewrite(flip(y,v)), reflexivity;
+    have slide: forall r:X. act(v,act(u,act(y,r)))==act(y,act(u,act(v,r)))
+        by intro(r), rewrite < mirror(act(y,r)), rewrite(transport(y,v,r)), exact(transport(y,u,act(v,r)));
+    have carry: forall r:X. act(act(v,act(u,y)),act(v,act(u,r)))==act(v,act(u,act(y,r)))
+        by intro(r), rewrite(transport(v,act(u,y),act(u,r))), rewrite(transport(u,y,r)), reflexivity;
+    rewrite(carry(act(v,act(u,t)))); rewrite(slide(act(v,act(u,t))));
+    rewrite(flip(v,act(u,t))); rewrite(flip(u,t)); reflexivity;
+}

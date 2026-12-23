@@ -473,6 +473,23 @@ The [decoder](/docs/applied/coherence-cybernetics/sensorimotor#report-decoder) r
 
 [Verum check for two inputs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ReportDecoder.vr) · [Independent comparison](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_retention_limit.py)
 
+### Can the record predict an unseen return and change the question? {#learning-trial}
+
+[P] Fix the contact table, initial bond and two-pass order **before** accessing replies. The first two settings $a,c$ come from the instrument. Withhold the response table from the learner. Present only the replies at those settings. Commit to the [ordinary and crossed paths](../core/foundations/bond-genesis#crossed-inquiry) before scoring. Repeat with independently aged records. Score ordinary predictions over the complete orbit, crossed predictions on their own questions, and the number of distinct questions separately.
+
+| Positions | All deterministic responses | Exact ordinary paths | Exact crossed paths among these | Exact ordinary paths with reduced reply image |
+|---|---:|---:|---:|---:|
+| 3 | 27 | 9 | 6 | 3 |
+| 5 | 3,125 | 25 | 10 | 5 |
+
+The examiner groups every possible completion by the same two replies. On five sites 2,500 completions already miss the first new prediction. To test the causal role of the second reply compare identity with reflection about the first setting. Their first replies agree. Replacing the second trace by the identity trace in the reflection world reverses the choice of question and spoils the ordinary forecast.
+
+**Change of context.** Use every ordered pair of old and new displacements on each odd size from 3 through 15. Run once with fresh records and once with unequal delays. In each run the new map is affine in the derived coordinate. The examiner gives the [correction circuit](../applied/coherence-cybernetics/sensorimotor#learned-correction) the starting response and the actual response one step later. The answer two steps later stays hidden. Of 1,358 runs, 1,232 disagreed at the first step. Omitting the correction failed on the next question in exactly those runs. All 1,358 corrected predictions passed. A separate eight-site control loses coverage. These are enumerated model checks. The counts give no frequency estimate for natural environments.
+
+**What would defeat the proposed realization?** Independently establish the contact and return laws, the completed writes and the port order. A reliable discrepancy on a fresh target, loss after a post-write delay, or equal next questions under the two controlled histories would rule out that implementation under these conditions. In a laboratory, specify noise tolerance and error rates before revealing the targets.
+
+[Executable source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Learning.lean) · [Independent examiner](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/check_learning.py) · [Verum identities](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ContactLearning.vr)
+
 ### Did the instrument cause the next response? {#experimenter-trial}
 
 [P] Before the run fix the contact table, the entire triple $(r,x,z)$, the order and the comparison on all subsequent probes. In the [four-contact passage](/docs/core/foundations/bond-genesis#three-contact) record the returned probe $s$ and the new middle actor $x'=L_s x$. At the fifth contact use independent copies of the returned configuration. On one copy hold the middle actor at $x$. On the other allow $x'$ to act. The test compares the actions of the two new receivers on the same complete set of probes. Changing the probe together with the instrument would confound the test.

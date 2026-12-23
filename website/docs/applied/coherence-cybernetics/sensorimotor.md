@@ -226,6 +226,28 @@ A sound may activate several receptors. A device that still responds to every so
 
 [General proof and executable decoder](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactDecoder.lean) · [Five positions](/docs/reference/falsifiability#overlap-trial)
 
+## How a wrong prediction changes the next experiment {#learned-correction}
+
+On a dial with five positions a device has learned to advance both its question and its answer by two. Starting at zero it asks about position two and commits to the answer two. The environment has reversed direction. The answer is three. What can the device do with the discrepancy before seeing the answer at four?
+
+**Keep a rule through a delay.** [T] Use the [question and reply pairs](/docs/core/foundations/bond-genesis#learned-law). Two successive writes of $u,v$ to a spare pair produce $(v,L_v u)$ with action $L_v L_u$. Each subsequent renewal preserves that action. Send an anchor through the two carriers by two adjacent contacts. Both carriers emerge intact and the anchor carries the result. Each record can wait a different number of renewals.
+
+[P] One write consumes one unit at the production interface. Preparing both pairs requires four successful writes. We need the two ports in order, a route back for repeated use, and a matching start $(x,H(x))$ in the new context. Acquisition costs and access to this anchor are separate. A renewal **between** writes can spoil the record. An unknown delay **after** the writes is harmless.
+
+**Use the error as an operation.** [T] Let $D$ be the question step and $R$ any stored reply step. Put $y=H(x)$, predict $Ry$, then observe $z=H(Dx)$. Write the prediction and the return, in that order. The resulting pair acts by $E=L_z L_{Ry}$. On every test point,
+
+$$
+ER^2=L_z L_y,\qquad D^2=L_{Dx} L_x.
+$$
+
+Indeed $R^2=L_{Ry}L_y$ by the derived reflection law and $L_{Ry}^2=1$. No threshold, loss function or flag decides whether to update. If the old prediction holds, the correction acts as the identity. If it fails, the correction moves every probe. The corrected operation is exactly what directly writing the two new responses would produce. Keeping the old rule and error separately allows an intervention on each. The algebra by itself gives no accumulation of independent past tasks.
+
+**The next test.** [T] Suppose $H$ preserves contacts. One correct step at any anchor then certifies the old step for every matched start and every future replay in that context. After either outcome the revised pair predicts $H(D^2x)$ before its disclosure. The new input differs from both $x$ and $Dx$. Squaring a generating step still reaches every point on this odd cycle, so the construction can repeat at every revision. For a fixed contact word the corrected response can itself [choose the next questions](/docs/core/foundations/bond-genesis#crossed-inquiry).
+
+On the dial $E$ advances by two. Two old steps followed by this correction advance the prediction by one. At four the new answer is one, exactly the response of $H(x)=-x\bmod 5$. Swapping the records now makes one the next **question**, with predicted answer four. Another environment can agree at zero and two and differ at four. The assumption on $H$ carries real experimental content.
+
+[Physical memory](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionMemory.lean) · [Error identity](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionCorrection.lean) · [New policy](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionRevision.lean) · [Test with hidden returns](/docs/reference/falsifiability#learning-trial)
+
 ## A probe that adjusts its own instrument {#self-scan}
 
 Place three carriers in a row and let adjacent pairs [renew in both directions](/docs/core/foundations/bond-genesis#experimenter). Start with any probe $r$ followed by the two ends $a,b$ of a generating bond. Watch the first contact after every second passage. The same probe keeps coming back. The participant it meets changes.

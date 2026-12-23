@@ -2,6 +2,41 @@
 
 The primitive data are distinguishable inputs and readouts, local changes of frame, and possible compositions with their measured costs. An exact signed-interference model adds coherent linear combination as a separate experimental premise. Reference: operational-canon blueprint, SHA-256 `6d9a758e1b344d08aba44b40c13c44126200990bd21650a3befa72ab96526934`. The general cost result can be used on a register with no amplitudes or preassigned spatial dimension.
 
+## When two replies can drive an inquiry
+
+The [source theorem](../ActicaInductionSource.lean) takes the first two
+settings of a self-adjusting instrument. The [memory](../ActicaInductionMemory.lean)
+stores their effects and the effects of their replies. A fresh anchor must
+be matched to its actual reply. Each record requires two uninterrupted
+writes. After that their ages may vary independently.
+
+[Path transfer](../ActicaInductionPath.lean) works even across two
+carrier types. The [converse](../ActicaInductionCriterion.lean) uses
+one generating input orbit. [Arrival](../ActicaInductionArrival.lean)
+tests every time budget, including zero. [Strategy](../ActicaInductionStrategy.lean)
+gives the additional condition for the records to exchange roles.
+[Controls](../ActicaInductionLimits.lean) cover a frozen reply trace,
+one-exposure ambiguity, arbitrary continuations and collapsed images.
+[Correction](../ActicaInductionCorrection.lean) derives the action of
+the prediction error. [Revision](../ActicaInductionRevision.lean) proves
+coverage, freshness and transfer after changing the step.
+
+Run `python3 -B check_learning.py` with the compiled bridge on `LEAN_PATH`,
+or use `check_action_access.py --origins-sweep` with the kernel path.
+The [Lean executable](checks/Learning.lean) sees the contact table and
+exposed replies. The [examiner](check_learning.py) keeps the hidden maps,
+enumerates all 27 and 3,125 continuations on three and five sites and
+tests each ordered displacement pair twice on odd sizes 3 through 15.
+All 1,358 fresh predictions after revision agree with the held-out
+answers. Removing the correction fails in the 1,232 cases where the
+old rule disagreed. These are deterministic controls.
+
+[Verum](ContactLearning.vr) independently checks nine parametric
+identities and inductions with altered statements as negative controls.
+Its correction proof assumes transport, mediality and involution. Lean
+derives the needed reflection law in the observable branch and checks
+the acquisition, converse, square test and coverage arguments.
+
 ## A change of instrument from adjacent renewals
 
 [Origin](../ActicaExperimentOrigin.lean) characterizes the obstruction for

@@ -94,6 +94,10 @@ A listener can learn to name seven sounds by recognizing six and giving the rema
 
 [Pr] Reserve novel sounds and a response for an unfamiliar item from the start. Match duration, intensity and recording conditions. Test the original examples and new renditions after a delay, with confidence and a separate account of what the listener noticed. Check whether false recognition of new items concentrates on one learned answer. Compare against response bias and independently estimated sensory confusion. This protocol tests reliance on elimination. A particular error pattern alone cannot establish the quality of an experience.
 
+### A better prediction or a narrower inquiry? {#learned-inquiry}
+
+Suppose a listener makes fewer mistakes once free to select the next rhythm. Replay the old list in a concealed order, then let the listener choose again. Compare accuracy on the common list, the variety of choices and the listener's own account separately. In the [contact model](/docs/core/foundations/bond-genesis#crossed-inquiry) a record can predict every answer while the questions it generates shrink to a single point. This gives a control for selection effects. It leaves the quality of the experience open.
+
 ### When the same event meets a changed observer {#observer-retune}
 
 A repeated sound may be heard differently after a pause. Was it the sound, the listener's state, or the way the listener now probes the sound? The [return experiment](/docs/applied/coherence-cybernetics/sensorimotor#self-scan) separates a returning probe from a changed means of testing it. It suggests a control for human studies. Repeat the same recorded stimulus, check for a change in discrimination on new examples and independently ask about any felt change. The contact theorem predicts neither the report nor subjective experience.

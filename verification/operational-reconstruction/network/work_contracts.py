@@ -734,6 +734,66 @@ def install(app, arity, quantify, telescope, universe):
             return telescope([*stem, *xs('sxt'), ('unchanged', unchanged)], quiet)
         raise ValueError(name)
 
+    def learn(name):
+        def eq(u, v):
+            return 'id', 'X', u, v
+
+        act, f, d, r, m = map(op, ('act', 'F', 'D', 'R', 'M'))
+        a, c, p, q, t, u, v, x, y, s = 'acpqtuvxys'
+        unary = arity('X', 'X')
+        if name in ('swap_equal', 'swap_inverse'):
+            forward = quantify(xs(i), eq(f(d(i)), r(f(i))))
+            relation = (('same', quantify(xs(i), eq(r(i), d(i)))) if name == 'swap_equal'
+                        else ('undo', quantify(xs(i), eq(d(r(i)), i))))
+            return telescope([('X', universe), ('F', unary), ('D', unary), ('R', unary),
+                              ('forward', forward), relation, *xs(t)], eq(f(r(t)), d(f(t))))
+
+        def drive(pair, value):
+            for row in pair:
+                value = act(row, value)
+            return value
+
+        def generated(start, controls, update, end):
+            # Induction over arbitrary finite runs starting from the supplied state.
+            state = 'ijk'[:len(start)]
+            pred = arity(*(['X'] * len(state)), universe)
+            step = quantify(xs(state + controls), arity(m(*state), m(*update)))
+            return quantify([('M', pred)], arity(m(*start), step, m(*end)))
+
+        base = [('X', universe), ('act', arity('X', 'X', 'X'))]
+        transport = ('transport', quantify(xs('ijk'), eq(act(act(i, j), act(i, k)), act(i, act(j, k)))))
+        flip = ('flip', quantify(xs('ij'), eq(act(i, act(i, j)), j)))
+        if name == 'rows':
+            word = generated((x, y, act(x, y)), s, [act(s, z) for z in 'ijk'], 'uvw')
+            return telescope([*base, transport, *xs('xyuvw'), ('word', word)], eq('w', act(u, v)))
+        pair = (a, c)
+        if name in ('forward', 'word'):
+            replies = tuple(map(f, pair))
+            preserve = quantify(xs('ij'), eq(f(act(i, j)), act(f(i), f(j))))
+            args = [*base, ('F', unary), ('preserve', preserve)]
+            if name == 'forward':
+                return telescope([*args, *xs('act')], eq(f(drive(pair, t)), drive(replies, f(t))))
+            run = generated((t, f(t)), 'ac', (drive(pair, i), drive(replies, j)), 'uv')
+            return telescope([*args, *xs('tuv'), ('run', run)], eq(f(u), v))
+        medial = ('medial', quantify(xs('ijkh'), eq(act(act(i, j), act(k, h)), act(act(i, k), act(j, h)))))
+        if name == 'parity':
+            word = generated(pair, s, (act(s, j), act(s, i)), 'uv')
+            return telescope([*base, medial, flip, *xs('acuvt'), ('word', word)],
+                             eq(drive((u, v), t), drive(pair, t)))
+        if name == 'correct':
+            old = (u, v)
+            error = (drive(old, y), 'z')
+            corrected = drive(error, drive(old, drive(old, t)))
+            return telescope([*base, transport, medial, flip, *xs('uvyzt')],
+                             eq(corrected, drive((y, 'z'), t)))
+        renew = generated(pair, '', (j, act(j, i)), 'pq')
+        args = [*xs('acpqt'), ('renew', renew)]
+        if name == 'retain':
+            return telescope([*base, transport, *args], eq(drive((p, q), t), drive(pair, t)))
+        if name == 'reverse':
+            return telescope([*base, transport, flip, *args], eq(drive((q, p, *pair), t), t))
+        raise ValueError(name)
+
     def retained(name):
         def eq(u, v):
             return 'id', 'X', u, v
@@ -1717,6 +1777,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'echo_' + name: (lambda key=name: echo(key)) for name in ('hit', 'extend', 'compound', 'unmask', 'span')},
             **{'experiment_' + name: (lambda key=name: experiment(key))
                for name in ('total', 'prepare', 'pullback', 'detect', 'silent')},
+            **{'learn_' + name: (lambda key=name: learn(key)) for name in
+               ('rows', 'forward', 'word', 'retain', 'reverse', 'parity', 'swap_equal', 'swap_inverse',
+                'correct')},
             **{'retained_' + name: (lambda key=name: retained(key)) for name in ('relay', 'orbit', 'inverse', 'unique')},
             **{'moving_' + name: (lambda key=name: moving(key))
                for name in ('step', 'force', 'keep', 'fresh')},
@@ -1893,6 +1956,31 @@ def install(app, arity, quantify, telescope, universe):
          'quiet:Path<X>(L(L(s,x),L(s,t)),L(s,L(x,t)))'),
         ('ContactExperimenter.vr', 'pi-id', 'experiment_silent', None,
          'unchanged:Path<X>(L(x,t),L(L(s,x),t))', 'unchanged:Path<X>(L(x,t),L(L(s,x),s))'),
+        # False variants in the reflection table act(x,y) = 2x-y mod 5.
+        # For rows use x=0, y=1 and the single row s=2. For the others use
+        # (a,c,t)=(1,2,0), F(x)=2x, one step of each run (s=0 for parity).
+        # Then D adds 2, R adds 4. The forward law holds and the drives
+        # commute, yet F(R(0))=3 and D(F(0))=2.
+        ('ContactLearning.vr', 'pi-id', 'learn_rows', None,
+         'w==act(u,v)', 'w==act(v,u)'),
+        ('ContactLearning.vr', 'pi-id', 'learn_forward', None,
+         '==act(F(c),act(F(a),F(t)))', '==act(F(c),act(a,F(t)))'),
+        ('ContactLearning.vr', 'pi-id', 'learn_word', None,
+         'M(act(c,act(a,i)),act(F(c),act(F(a),j)))', 'M(act(c,act(a,i)),act(F(a),act(F(c),j)))'),
+        ('ContactLearning.vr', 'pi-id', 'learn_retain', None,
+         'act(q,act(p,t))==act(c,act(a,t))', 'act(q,act(a,t))==act(c,act(a,t))'),
+        ('ContactLearning.vr', 'pi-id', 'learn_reverse', None,
+         'act(c,act(a,act(p,act(q,t))))==t', 'act(c,act(a,act(q,act(p,t))))==t'),
+        ('ContactLearning.vr', 'pi-id', 'learn_parity', None,
+         'M(act(s,j),act(s,i))', 'M(act(s,i),act(s,j))'),
+        ('ContactLearning.vr', 'pi-id', 'learn_swap_equal', None,
+         'Path<X>(R(i),D(i))', 'Path<X>(R(i),D(D(i)))'),
+        ('ContactLearning.vr', 'pi-id', 'learn_swap_inverse', None,
+         'Path<X>(D(R(i)),i)', 'Path<X>(D(R(i)),R(D(i)))'),
+        # One old drive before the error gives 4 instead of 1 for
+        # (u,v,y,z,t)=(1,2,0,4,3) in the same reflection table.
+        ('ContactLearning.vr', 'pi-id', 'learn_correct', None,
+         'act(v,act(u,act(v,act(u,t))))', 'act(v,act(u,t))'),
         ('ReportDecoder.vr', 'finite', 'report_decoder', 64,
          'if (a==c)&&(b==d)', 'if (a==c)||(b==d)'),
         ('MovingRecord.vr', 'pi-id', 'moving_step', None,

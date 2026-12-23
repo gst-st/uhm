@@ -130,6 +130,12 @@ Thus the position of the second reference is forced and the period is odd. Doubl
 
 [Placement and raw signals in Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactParity.lean) · [Realizations and failure case](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactBench.lean)
 
+### Which distances survive a learned change of probe? {#reply-distance}
+
+[T] Draw a directed edge from each setting to the next under $D$. Do the same for $R$ on the replies. Under [exact transfer](/docs/core/foundations/bond-genesis#learned-law) every path projects to a reply path of the same length. The shortest directed distance between the images can only decrease or stay fixed. All distances on the source cycle survive exactly when the response is injective. A collision sends positive distance to zero. Conversely, with injectivity the correspondence of the two orbits preserves every first arrival. This distance counts steps of an instrument. Identifying it with a physical length would require independent calibration.
+
+[Bounded arrival proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionArrival.lean)
+
 ### An unchanged external response can hide a new internal probe {#hidden-probe}
 
 Assign two configurations distance zero whenever the complete device acts identically on all through-going probes. The [neighbouring contacts](/docs/core/foundations/bond-genesis#experimenter) then keep the entire trajectory at distance zero. Yet an internal participant can gain sensitivity. A distance built from the outer response alone cannot distinguish these internal configurations. To compare the geometries specify which local interventions are available to both observers.

@@ -221,6 +221,48 @@ This is the activation criterion applied again, now to $(s,s,x)$. The second cri
 
 [Initial obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentOrigin.lean) · [Return and intervention](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentReturn.lean) · [Actual production](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExperimentSource.lean) · [How an instrument scans its range](/docs/applied/coherence-cybernetics/sensorimotor#self-scan)
 
+## When does a change of instrument count as learning? {#learned-law}
+
+A device can change after every encounter and still have nothing useful to say about the next one. Expose two settings, keep their effects, then close the channel to the environment. Can the device produce a question it has never asked and commit to the answer? Would a different experience change its next question?
+
+**What is supplied.** [P] Use the finite source of the [autonomous scan](/docs/applied/coherence-cybernetics/sensorimotor#self-scan). Its actions are transitive, order matters, the joint record can reproduce itself and the graph of a distinct bond is connected with at most two neighbours per vertex. Both settings and responses act by the same contact law. On exposure to $x$ a repeatable environment returns $F(x)$. We require access to both returns, two consecutive writes per pair and a matched starting point for replay. The initial reading can serve as that point if kept available. The existence of these connections is an additional premise.
+
+**Where the questions come from.** [T] Let $a,c$ be the first two settings of the same scanner, for any starting probe. In the derived cyclic coordinate they are $0,-2$. Put
+
+$$
+D=L_c L_a,\qquad R=L_{F(c)}L_{F(a)}.
+$$
+
+Then $D$ advances by $-4$ and visits every point since the period is odd. The first fresh question $Da$ differs from both exposures. The joint device submits $D^n a$ and predicts $R^n F(a)$. Only the examiner needs access to the later returns. Neither the coordinate nor the period enters replay.
+
+**Exactly what two readings teach.** [T] On this source, even allowing coincident answers,
+
+$$
+\bigl(\forall n\ge 0,\ F(D^n a)=R^n F(a)\bigr)
+\quad\Longleftrightarrow\quad
+\bigl(\forall x,y,\ F(L_x y)=L_{F(x)}F(y)\bigr).
+$$
+
+The contact identity gives $FD=RF$ by two substitutions. For the converse the complete orbit forces that same equation at every point. The two drives are reversible, so the correspondence extends to negative powers. On each orbit the contact of indices $i,j$ has index $2i-j$, including on the smaller response orbit. This proves the identity on every pair. In particular **any fixed finite sequence of the source's contacts** qualifies, by transport at each contact. The theorem also allows other responses.
+
+One reading cannot suffice even for contact sequences. The empty sequence and $L_a$ agree at $a$ and differ everywhere else. With unrestricted responses any unexposed value can change without changing the evidence. The criterion classifies the worlds where extrapolation works. Two samples alone cannot certify membership.
+
+[Path](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionPath.lean) · [Converse](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionCriterion.lean) · [Acquisition from the scan](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionSource.lean) · [Limits](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionLimits.lean)
+
+### What makes an answer a new question? {#crossed-inquiry}
+
+[T] Connect the retained reply pair to the question port and the original pair to the prediction port. Keep this wiring fixed across environments. For a contact-preserving response the crossed rule is correct exactly when
+
+$$
+FR=DF\quad\Longleftrightarrow\quad F^2D=DF^2.
+$$
+
+Combining the ordinary and crossed prediction laws gives $F^2D=F(RF)=(FR)F=DF^2$. Conversely, the square test makes the two candidate translations agree at $F^2(a)$. Translations agreeing at one point agree everywhere. This argument requires no inverse of $F$. Every contact word acts by a shift or reflection in the derived coordinate. Its square is a shift. In these worlds the two records can exchange roles without a third observation.
+
+The orbit of $R$ **from the matched reply** is exactly the image of $F$. Thus the new questions cover the common carrier exactly when every state can occur as a reply. The square test implies both full coverage and correct crossed predictions. A constant response admits perfect ordinary predictions and a stationary reply orbit. On five sites $F(x)=2x$ visits every site yet fails the square test. Coverage and accuracy have to be measured separately.
+
+[Strategy proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaInductionStrategy.lean) · [Correction by a measured error](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction) · [Discriminating trial](/docs/reference/falsifiability#learning-trial)
+
 ## How a memory becomes a question {#prepared-question}
 
 A trace can preserve how an event **would act on a different preparation**. A list of past readings can lose this information before learning begins.

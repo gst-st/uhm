@@ -26,6 +26,8 @@ UHM starts from this relation between **action, observation and purpose**. A sou
 
 **[When does forgetting cost nothing?](/docs/core/foundations/bond-genesis#route-cost)** Recognize six sounds and you can identify the seventh by elimination. What happens when an unfamiliar eighth sound arrives? An observer can [generate its own test before letting a memory go](/docs/applied/coherence-cybernetics/sensorimotor#reverse-witness).
 
+**[Can a mistake become a new experiment?](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction)** A device expects two and gets three. Before it sees the next answer, it can use that discrepancy to correct its prediction. Under a stronger condition the record of answers can even take over the choice of questions.
+
 **[Can the probe change the instrument?](/docs/core/foundations/bond-genesis#experimenter)** Put three participants in a row. After two passages, the same probe returns to a different instrument. Someone who measures only the response of the whole chain would see no change. [Try holding one part fixed](/docs/reference/falsifiability#experimenter-trial).
 
 **[When two actions look identical](/docs/core/foundations/bond-genesis#prepared-question)** Two switches leave a resting instrument in exactly the same state. No magnification of the reading can separate them. What if an earlier contact can move the instrument first? The [four-state test](/docs/reference/falsifiability#echo-trial) shows how the source finds this experiment on its own.

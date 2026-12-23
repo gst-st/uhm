@@ -42,6 +42,10 @@ A return to the marker establishes a period. It leaves the size of the unvisited
 
 Measure the response of the complete chain, the action of one internal participant and the effect of holding that participant fixed. The [three-carrier experiment](/docs/core/foundations/bond-genesis#experimenter) can keep the first measurement exactly constant while changing the second. Only the [intervention](/docs/reference/falsifiability#experimenter-trial) shows whether this change reaches the next operation. For evidence of learning, also test whether the source can recall a useful setting under new conditions. Periodic coverage alone leaves that question open.
 
+### How to recognize learning {#learning-boundary}
+
+Hold the instrument and its first reply fixed. Change the second reply. Measure the prediction on a hidden target, then the next question and the range of the subsequent inquiry. These tests separate retention, transfer and control. The [exact criterion](/docs/core/foundations/bond-genesis#learned-law) covers a repeatable contact system. [Revision](/docs/applied/coherence-cybernetics/sensorimotor#learned-correction) requires a shared starting observation in the new context. Retaining a repertoire through repeated context changes and choosing when to revisit it remain separate questions.
+
 ### A boundary the observer can test {#observer-boundary}
 
 Keep separate the events retained as actions, the preparations they can generate, and the reports that are actually read. A [complete search](/docs/applied/coherence-cybernetics/sensorimotor#question-limit) can establish agreement on every accessible preparation while leaving different responses elsewhere. A new trace may change the boundary. [The paired experiment](./falsifiability#echo-trial) asks whether the source retained enough of its history to take advantage of the change.
