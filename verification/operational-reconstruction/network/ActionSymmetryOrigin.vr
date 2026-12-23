@@ -1,0 +1,144 @@
+// e and cons generate the word being tested. m appends a suffix.
+// Exchanging commands preserves order and is its own inverse on words.
+public theorem symmetry_word(
+    A:Type,W:Type,e:W,cons:fn(A,W)->W,m:fn(W,W)->W,s:fn(A)->A,S:fn(W)->W,
+    undo:fn<a:meta A>()->Path<A>(s(s(a)),a),empty:Path<W>(S(e),e),
+    letter:fn<a:meta A,t:meta W>()->Path<W>(S(cons(a,t)),cons(s(a),S(t))),
+    unit:fn<p:meta W>()->Path<W>(m(e,p),p),
+    push:fn<a:meta A,t:meta W,p:meta W>()->Path<W>(m(cons(a,t),p),cons(a,m(t,p))),
+    w:W,word:fn<M:meta fn(W)->Type>(
+      M(e),fn<a:meta A,t:meta W>(M(t))->M(cons(a,t)))->M(w),
+    C:Type,use:fn(Path<W>(S(S(w)),w),
+      fn<p:meta W>()->Path<W>(S(m(w,p)),m(S(w),S(p))))->C):C
+proof {
+    have back: S(S(e))==e by rewrite(empty), exact(empty);
+    have cancel: forall a:A. forall t:W. forall h:Path<W>(S(S(t)),t).
+          S(S(cons(a,t)))==cons(a,t)
+        by intro(a), intro(t), intro(h), rewrite(letter(a,t)), rewrite(letter(s(a),S(t))),
+           rewrite(undo(a)), rewrite(h), reflexivity;
+    have start: forall p:W. S(m(e,p))==m(S(e),S(p))
+        by intro(p), rewrite(unit(p)), rewrite(empty), rewrite(unit(S(p))), reflexivity;
+    have extend: forall a:A. forall t:W.
+          forall h:fn<p:meta W>()->Path<W>(S(m(t,p)),m(S(t),S(p))).
+          forall p:W. S(m(cons(a,t),p))==m(S(cons(a,t)),S(p))
+        by intro(a), intro(t), intro(h), intro(p), rewrite(push(a,t,p)),
+           rewrite(letter(a,m(t,p))), rewrite(letter(a,t)), rewrite(push(s(a),S(t),S(p))),
+           rewrite(h(p)), reflexivity;
+    exact(use(word(|t:W| S(S(t))==t,back,cancel),
+              word(|t:W| forall p:W. S(m(t,p))==m(S(t),S(p)),start,extend)));
+}
+
+// Both updates read the old pair. The same local rule f runs in
+// opposite roles. Only the reading at the empty word is symmetric
+// by hypothesis. With x=y this yields invariance at the initial pair.
+public theorem symmetry_pair(
+    A:Type,W:Type,X:Type,R:Type,e:W,cons:fn(A,W)->W,s:fn(A)->A,S:fn(W)->W,
+    f:fn(A,X,X)->X,ev:fn(W,X,X)->R,
+    twice:fn<a:meta A>()->Path<A>(s(s(a)),a),empty:Path<W>(S(e),e),
+    letter:fn<a:meta A,t:meta W>()->Path<W>(S(cons(a,t)),cons(s(a),S(t))),
+    read:fn<i:meta X,j:meta X>()->Path<R>(ev(e,i,j),ev(e,j,i)),
+    step:fn<a:meta A,t:meta W,i:meta X,j:meta X>()->
+      Path<R>(ev(cons(a,t),i,j),ev(t,f(a,i,j),f(s(a),j,i))),
+    w:W,word:fn<M:meta fn(W)->Type>(
+      M(e),fn<a:meta A,t:meta W>(M(t))->M(cons(a,t)))->M(w),
+    x:X,y:X):ev(S(w),x,y)==ev(w,y,x)
+proof {
+    have base: forall i:X. forall j:X. ev(S(e),i,j)==ev(e,j,i)
+        by intro(i), intro(j), rewrite(empty), exact(read(i,j));
+    have next: forall a:A. forall t:W.
+          forall h:fn<i:meta X,j:meta X>()->Path<R>(ev(S(t),i,j),ev(t,j,i)).
+          forall i:X. forall j:X. ev(S(cons(a,t)),i,j)==ev(cons(a,t),j,i)
+        by intro(a), intro(t), intro(h), intro(i), intro(j), rewrite(letter(a,t)),
+           rewrite(step(s(a),S(t),i,j)), rewrite(twice(a)), rewrite(step(a,t,j,i)),
+           exact(h(f(s(a),i,j),f(a,j,i)));
+    exact(word(|t:W| forall i:X. forall j:X. ev(S(t),i,j)==ev(t,j,i),base,next)(x,y));
+}
+
+// A run from (z,z) to (x,y) is generated backwards from its actual
+// endpoint. Its certificate uses just the updates, with no observations
+// or exchange law. The continuation v can be chosen after the run.
+public theorem symmetry_run(
+    A:Type,W:Type,X:Type,R:Type,e:W,cons:fn(A,W)->W,m:fn(W,W)->W,s:fn(A)->A,
+    f:fn(A,X,X)->X,ev:fn(W,X,X)->R,
+    unit:fn<p:meta W>()->Path<W>(m(e,p),p),
+    push:fn<a:meta A,t:meta W,p:meta W>()->Path<W>(m(cons(a,t),p),cons(a,m(t,p))),
+    step:fn<a:meta A,t:meta W,i:meta X,j:meta X>()->
+      Path<R>(ev(cons(a,t),i,j),ev(t,f(a,i,j),f(s(a),j,i))),
+    z:X,x:X,y:X,u:W,run:fn<M:meta fn(W,X,X)->Type>(
+      M(e,x,y),fn<a:meta A,t:meta W,i:meta X,j:meta X>(
+        M(t,f(a,i,j),f(s(a),j,i)))->M(cons(a,t),i,j))->M(u,z,z),
+    v:W):ev(m(u,v),z,z)==ev(v,x,y)
+proof {
+    have base: ev(m(e,v),x,y)==ev(v,x,y) by rewrite(unit(v)), reflexivity;
+    have next: forall a:A. forall t:W. forall i:X. forall j:X.
+          forall h:Path<R>(ev(m(t,v),f(a,i,j),f(s(a),j,i)),ev(v,x,y)).
+          ev(m(cons(a,t),v),i,j)==ev(v,x,y)
+        by intro(a), intro(t), intro(i), intro(j), intro(h), rewrite(push(a,t,v)),
+           rewrite(step(a,m(t,v),i,j)), exact(h);
+    exact(run(|t:W| |i:X| |j:X| ev(m(t,v),i,j)==ev(v,x,y),base,next));
+}
+
+// For an arbitrary response F the following three premises are explicit.
+// For the pair, symmetry_word and symmetry_pair at (z,z) supply them.
+public theorem symmetry_transport(
+    W:Type,R:Type,m:fn(W,W)->W,S:fn(W)->W,F:fn(W)->R,
+    twice:fn<i:meta W>()->Path<W>(S(S(i)),i),
+    concat:fn<i:meta W,j:meta W>()->Path<W>(S(m(i,j)),m(S(i),S(j))),
+    keep:fn<i:meta W>()->Path<R>(F(S(i)),F(i)),
+    u:W,v:W):F(m(u,S(v)))==F(m(S(u),v))
+proof {
+    rewrite < keep(m(u,S(v)));
+    rewrite(concat(u,S(v)));
+    rewrite(twice(v));
+    reflexivity;
+}
+
+// The preceding transport identity makes retention at u equivalent
+// to agreement of u and S(u) on every common suffix. No test of
+// equality of the underlying states or of the words themselves is used.
+public theorem symmetry_retained(
+    W:Type,R:Type,m:fn(W,W)->W,S:fn(W)->W,F:fn(W)->R,u:W,
+    transport:fn<v:meta W>()->Path<R>(F(m(u,S(v))),F(m(S(u),v))),
+    C:Type,use:fn(
+      fn(fn<v:meta W>()->Path<R>(F(m(u,v)),F(m(u,S(v))))) ->
+        fn<v:meta W>()->Path<R>(F(m(u,v)),F(m(S(u),v))),
+      fn(fn<v:meta W>()->Path<R>(F(m(u,v)),F(m(S(u),v)))) ->
+        fn<v:meta W>()->Path<R>(F(m(u,v)),F(m(u,S(v))))
+    )->C):C
+proof {
+    have forward: forall h:fn<t:meta W>()->Path<R>(F(m(u,t)),F(m(u,S(t)))).
+          forall v:W. F(m(u,v))==F(m(S(u),v))
+        by intro(h), intro(v), rewrite < transport(v), exact(h(v));
+    have reverse: forall h:fn<t:meta W>()->Path<R>(F(m(u,t)),F(m(S(u),t))).
+          forall v:W. F(m(u,v))==F(m(u,S(v)))
+        by intro(h), intro(v), rewrite(transport(v)), exact(h(v));
+    exact(use(forward,reverse));
+}
+
+// Compose symmetry_run and symmetry_pair. Either refutation of equality
+// gives the other with the very same probe v. This does not assert that
+// an unequal pair is observable or that a distinguishing probe exists.
+public theorem symmetry_break(
+    W:Type,X:Type,R:Type,m:fn(W,W)->W,S:fn(W)->W,ev:fn(W,X,X)->R,
+    z:X,x:X,y:X,u:W,v:W,
+    run:fn<t:meta W>()->Path<R>(ev(m(u,t),z,z),ev(t,x,y)),
+    swap:Path<R>(ev(S(v),x,y),ev(v,y,x)),
+    Void:Type,C:Type,use:fn(
+      fn(fn(Path<R>(ev(v,x,y),ev(v,y,x)))->Void) ->
+        fn(Path<R>(ev(m(u,v),z,z),ev(m(u,S(v)),z,z)))->Void,
+      fn(fn(Path<R>(ev(m(u,v),z,z),ev(m(u,S(v)),z,z)))->Void) ->
+        fn(Path<R>(ev(v,x,y),ev(v,y,x)))->Void
+    )->C):C
+proof {
+    have local: forall h:Path<R>(ev(m(u,v),z,z),ev(m(u,S(v)),z,z)).
+          ev(v,x,y)==ev(v,y,x)
+        by intro(h), rewrite < run(v), rewrite < swap, rewrite < run(S(v)), exact(h);
+    have whole: forall h:Path<R>(ev(v,x,y),ev(v,y,x)).
+          ev(m(u,v),z,z)==ev(m(u,S(v)),z,z)
+        by intro(h), rewrite(run(v)), rewrite(run(S(v))), rewrite(swap), exact(h);
+    exact(use(
+      |gap:fn(Path<R>(ev(v,x,y),ev(v,y,x)))->Void|
+        |h:Path<R>(ev(m(u,v),z,z),ev(m(u,S(v)),z,z))| gap(local(h)),
+      |gap:fn(Path<R>(ev(m(u,v),z,z),ev(m(u,S(v)),z,z)))->Void|
+        |h:Path<R>(ev(v,x,y),ev(v,y,x))| gap(whole(h))));
+}

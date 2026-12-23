@@ -238,7 +238,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaRuleMass', 'ActicaRuleBell', 'ActicaSelectionView', 'ActicaSelectionCost',
            'ActicaRecordRule', 'ActicaRecordObserver', 'ActicaRecordTrial', 'ActicaResponseChoice',
            'ActicaGeometryFloor', 'ActicaGeometryWords', 'ActicaGeometryGap',
-           'ActicaGeometrySymmetry', 'ActicaGeometrySelection')
+           'ActicaGeometrySymmetry', 'ActicaGeometrySelection', 'ActicaRouteGrid',
+           'ActicaContactBalance', 'ActicaContactMeter', 'ActicaContactCalibration',
+           'ActicaContactSelection', 'ActicaContactSource', 'ActicaContactSpectrum',
+           'ActicaContactSymmetry')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 if len(audit_modules) != len(set(audit_modules)):
     raise RuntimeError('duplicate module in action bridge inventory')
@@ -282,6 +285,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/RecordChoice.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/GeometryChoice.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/ContactDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -422,6 +427,15 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                        'UHM.ContactTrace.Panel.Decoder.table',
                        'UHM.ContactTrace.Panel.Decoder.observe',
                        'UHM.ContactTrace.Panel.Decoder.gain'))
+        public.update('UHM.RouteGrid.' + name for name in (
+            'Routes', 'Positive', 'Grid', 'Shape'))
+        public.update('UHM.ContactBalance.' + name for name in (
+            'Plan', 'flip', 'grant', 'step', 'start'))
+        public.update('UHM.ContactMeter.' + name for name in (
+            'Cell', 'initial', 'turn', 'advance', 'load', 'meter', 'device', 'raw',
+            'cross', 'leftPulse', 'rightPulse', 'Measured', 'Fit', 'Whole', 'Universal', 'Possible'))
+        public.update('UHM.ContactSource.' + name for name in (
+            'Node', 'action', 'reflect', 'seen', 'engine', 'instrument'))
         public.update('UHM.GeometryFloor.' + name for name in ('energy',))
         public.update('UHM.GeometryWords.' + name for name in (
             'Reachable', 'Profile', 'panel', 'polarity', 'Gap', 'Paired',

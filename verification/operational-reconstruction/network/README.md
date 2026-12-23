@@ -25,7 +25,7 @@ The kernel replay command below includes these modules. Add
 against independent signatures and rejected mutations. The count optimum
 and response construction are checked in Lean.
 
-Build `MathFoundations.Autogeny.ActionReflection` in the supplied
+Build `MathFoundations.Autogeny.ActionDynamics` in the supplied
 `lean4-mf-kernel` first. [Signed words](../ActicaGeometryWords.lean)
 reduce every finite erasure program on one row to three integers.
 The [lattice bound](../ActicaGeometryFloor.lean) and [gap theorem](../ActicaGeometryGap.lean)
@@ -36,6 +36,23 @@ response with two comparisons. The [executable check](checks/GeometryChoice.lean
 uses the actual application on embedded commands, then the prepared reader.
 [Verum](ActionGeometry.vr) checks five structural implications for readers,
 decoders and reflection. The calibrated integer results are Lean theorems.
+
+## Where does the symmetry come from?
+
+The [internal competition](../ActicaContactBalance.lean) resolves the next
+indivisible connection on either side. Both sides use the same
+[local rule and meter](../ActicaContactMeter.lean). [Calibration](../ActicaContactCalibration.lean)
+uses three independent pulses. The [integer unit](../ActicaRouteGrid.lean)
+must work on every path. [Classification](../ActicaContactSelection.lean)
+and the [exact spectrum](../ActicaContactSpectrum.lean) require unrestricted
+independent assignments, positive integer weights and the stated device.
+[Actica execution](../ActicaContactSource.lean) and the
+[history test](../ActicaContactSymmetry.lean) check the actual operator and
+a refinement producing a fractional single reading.
+Run `--origins-sweep` for the [path comparison](checks/ContactDynamics.lean).
+The [Verum source](ActionSymmetryOrigin.vr) covers exchange of generated
+words, paired updates, history evaluation and the two directions of
+witness transport. Lean covers the arithmetic and the finite devices.
 
 ## Can a proposed memory and a reachability order coexist?
 

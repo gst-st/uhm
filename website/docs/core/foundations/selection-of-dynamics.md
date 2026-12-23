@@ -161,6 +161,76 @@ Indeed, the exchange sends the mixed response of the two right commands to its n
 
 An independently established symmetry of the apparatus preserving the preparation and reading therefore predicts **24** before the comparison. A symmetry of the table alone does not. To lift the observed symmetry to reachable internal states, histories ending at the same internal state must still end together after exchange. With an explicit reaching word for each state, this is sufficient too. The general proofs are in `MathFoundations.Autogeny.ActionReflection.classification` and `Diakrisis.ActicaSymmetry.liftCriterion`.
 
+## How can symmetric dynamics give an oriented result? {#origins}
+
+Imagine two identical receivers. A connection becomes available, and either receiver can take it. Exchanging the two names leaves the available interactions unchanged. Once the connection has been taken, repeating the exchange may change the next reading. A second connection can either cancel the imbalance or increase it.
+
+[T] **Where the choice enters.** For a deterministic update $D$ commuting with an exchange $J$, the condition $Js=s$ implies $JD^ns=D^ns$ at every finite step. For a relation with two possible successors the exchange can interchange the successors. A rule selecting just one of two exchanged, distinct successors at a fixed state cannot itself commute with the exchange. This locates the missing physical information. Permitting both outcomes assigns neither a winner nor a probability.
+
+**Actica.** Start with the endpoints of histories. Take all reversible renamings of commands that preserve readings and preserve and reflect equality of endpoints. These renamings form a group. After a history $u$, an old renaming $\sigma$ survives exactly when the states reached by $u$ and $\sigma u$ have the same profile. Compare both readings and coincidences of endpoints for every continuation. The states themselves can differ. This is the microscopic test in `Diakrisis.ActicaSymmetry.survives`.
+
+**Autogeny.** At the level of observable states the test is shorter. Write $F(w)$ for the reading after a word. For an initially invariant involution,
+
+$$
+F(u\,\sigma v)=F((\sigma u)v).
+$$
+
+Thus a continuation distinguishing the two preparations is exactly a witness against exchange symmetry after $u$. For two copies of an arbitrary local update $f$, apply the same rule with roles exchanged,
+
+$$
+D_a(x,y)=(f(a,x,y),f(\sigma a,y,x)).
+$$
+
+Exchanging components now transports every step. A symmetric reader gives an invariant experiment on the diagonal. This construction requires the stated wiring and simultaneous access to the old pair. It makes no symmetry assumption on an individual cell.
+
+[T] **Which internal choices can be forgotten?** Suppose the preparation relation is well founded in the direction of descent, and each state comes with either a stop certificate or an enabled step. All terminal results have the same observable future exactly when at every reachable fork the two successors have *some* completions with the same observable future. Induct down the relation. In each successor every completion agrees with the selected one, so the two selected completions link any two outcomes. If preparation starts on the diagonal and the exchange preserves the relation, this criterion forces symmetry in every terminal experiment. It is sufficient for symmetry. Different symmetric terminal states can still have different readings. See `MathFoundations.Autogeny.ActionDynamics.forkCriterion` and `settle`.
+
+## A fixed instrument with competing connections {#contacts}
+
+[P] Begin with $b\ge0$ local links on each side. Each positive integer weight $g_j$ in a finite list represents an indivisible connection. Each may independently go to either side, once. Both assignments are allowed after every prefix. If the resulting loads are $n_+,n_-$, put
+
+$$
+G=\sum_j g_j,\qquad N=n_++n_-=2b+G,\qquad d=n_+-n_-=\sum_j\epsilon_jg_j,\quad \epsilon_j\in\{-1,1\}.
+$$
+
+[Preparation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactBalance.lean) and [probing](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSource.lean) use the same binary application. The first probe freezes the allocation. The possible resolutions are internal events of the model. Replaying one resolution does not explain why that event occurred.
+
+[P] Each cell starts with two zero registers. For an input $(x,y,a,e)$ the first adds $mx+k(a+e)$ and $a+e$ to its registers. The second uses the same update with $(y,x,a,-e)$. The reader adds the squared first register and the squared second register weighted by local load, over both cells. With integer gains $m,k$, the [raw reading](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactMeter.lean) for any word, using its coordinate totals, is
+
+$$
+R=(mx+k(a+e))^2+(my+k(a-e))^2+n_+(a+e)^2+n_-(a-e)^2.
+$$
+
+[T] Exchange symmetry holds **exactly at equal load**. For opposite allocations the difference is $4dae$. A single right input is blind to the imbalance. Acting with both reveals it. This is a mechanism with a fixed reader. Its quadratic form is a premise about the instrument.
+
+Let $c>0$ be the integer unit. The raw repeat readings on $A_0,B_0,A_0B_0$ must be $12c,12c,40c$. [Expansion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactCalibration.lean) makes these equivalent to
+
+$$
+m^2=6c,\qquad 2k^2+N=6c,\qquad mk=4c.
+$$
+
+They force $3N=2c$. The held-out repeat reading in raw units is $24c+4d$. All words have an integral reading $R/c$ exactly when $c\mid 2d$. In that case the mixed coefficient in the preceding experiment is derived as $h=2d/c$.
+
+### How many independent decisions survive? {#rigidity}
+
+[T] Require the same unit on **every** allowed path. Align all connections on one side, then reverse each one separately. The necessary and sufficient [conditions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRouteGrid.lean) are
+
+$$
+c\mid 2G,\qquad c\mid 4g_j\quad\text{for every }j.
+$$
+
+Any other assignment subtracts a sum of these multiples from $2G$. Each positive weight satisfies $4g_j\ge c$. If there are $r$ independent choices, then $rc\le4G$. Here $G\le N=2c/3$. For a nonempty list, integrality forces $2G=c$, so there are at most two choices. In the two-choice case both weights are forced to be equal.
+
+| Independent weights | Possible $Q(B_0B_1)$ | Effect of resolving the competition |
+|---|---|---|
+| Empty | 24 | Symmetry remains |
+| $c/2$ | 22, 26 | Either resolution breaks it |
+| $c/4,c/4$ | 22, 24, 26 | Opposite assignments restore it |
+
+For nonempty competition $c=12b$. Since $m^2=72b$ and 72 lies between consecutive squares, $c\ge24$. [The bound is attained](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSpectrum.lean) at $m=12,k=8,c=24,b=2$. This minimum is specific to these integer registers and calibration.
+
+**A distinguishing intervention.** At that scale split the weights $(6,6)$ into $(3,3,6)$. Keep the original meter and all paths. The three calibration readings are unchanged. The [new outcomes](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSymmetry.lean) include 23 and 25. For 25 the single raw reading of the right pair is $300/24=12.5$ in the declared unit. Rounding it would destroy the test. The [all-path check](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/ContactDynamics.lean) exercises the two equality comparisons and the independent mixed reading. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionSymmetryOrigin.vr) verifies the structural transport of words, paired runs and witnesses. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaContactSelection.lean) checks the numerical classification. These are model predictions. The existence of independently routable physical links is an experimental question.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

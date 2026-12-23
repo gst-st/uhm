@@ -913,6 +913,89 @@ def install(app, arity, quantify, telescope, universe):
                               ('also', also)], eq(read(u, f(v)), read(u, v), 'Y'))
         raise ValueError(name)
 
+    def symmetry(name):
+        """Command exchange, execution from a pair and tests after a prefix."""
+        a, e, i, j, p, t, u, v, w, x, y, z = 'aeijptuvwxyz'
+        cons, cat, flip, reflect, read, update, ev, pred = map(
+            op, ('cons', 'm', 's', 'S', 'F', 'f', 'ev', 'M'))
+
+        def eq(domain, left, right):
+            return 'id', domain, left, right
+
+        def types(names):
+            return [(n, universe) for n in names]
+
+        def words(names, body):
+            return quantify([(n, 'W') for n in names], body)
+
+        join = ('m', arity('W', 'W', 'W'))
+        exchange = ('S', arity('W', 'W'))
+        evaluate = ('ev', arity('W', 'X', 'X', 'R'))
+        if name in ('word', 'pair', 'run'):
+            args = [*types('AW' if name == 'word' else 'AWXR'), (e, 'W'), ('cons', arity('A', 'W', 'W'))]
+            if name != 'pair':
+                args.append(join)
+            args.append(('s', arity('A', 'A')))
+            if name != 'run':
+                args.append(exchange)
+            if name != 'word':
+                args.extend([('f', arity('A', 'X', 'X', 'X')), evaluate])
+            front = [(a, 'A'), (t, 'W')]
+            if name != 'run':
+                twice = quantify([(a, 'A')], eq('A', flip(flip(a)), a))
+                letter = quantify(front, eq('W', reflect(cons(a, t)), cons(flip(a), reflect(t))))
+                args.extend([('twice', twice), ('empty', eq('W', reflect(e), e)), ('letter', letter)])
+            if name != 'pair':
+                push = quantify([*front, (p, 'W')], eq('W', cat(cons(a, t), p), cons(a, cat(t, p))))
+                args.extend([('unit', words(p, eq('W', cat(e, p), p))), ('push', push)])
+            if name == 'pair':
+                args.append(('read', quantify(xs('ij'), eq('R', ev(e, i, j), ev(e, j, i)))))
+            if name != 'word':
+                inputs = [*front, *xs('ij')]
+                pair = (update(a, i, j), update(flip(a), j, i))
+                args.append(('step', quantify(inputs, eq('R', ev(cons(a, t), i, j), ev(t, *pair)))))
+            if name == 'run':
+                prepend = quantify(inputs, arity(pred(t, *pair), pred(cons(a, t), i, j)))
+                run = quantify([('M', arity('W', 'X', 'X', universe))],
+                               arity(pred(e, x, y), prepend, pred(u, z, z)))
+                return telescope([*args, *xs('zxy'), (u, 'W'), ('run', run), (v, 'W')],
+                                 eq('R', ev(cat(u, v), z, z), ev(v, x, y)))
+            word = quantify([('M', arity('W', universe))], arity(
+                pred(e), quantify(front, arity(pred(t), pred(cons(a, t)))), pred(w)))
+            args.extend([(w, 'W'), ('word', word)])
+            if name == 'pair':
+                return telescope([*args, *xs('xy')], eq('R', ev(reflect(w), x, y), ev(w, y, x)))
+            concat = words(p, eq('W', reflect(cat(w, p)), cat(reflect(w), reflect(p))))
+            use = arity(eq('W', reflect(reflect(w)), w), concat, 'C')
+            return telescope([*args, ('C', universe), ('use', use)], 'C')
+        if name in ('transport', 'retained'):
+            args = [*types('WR'), join, exchange, ('F', arity('W', 'R'))]
+            direct = read(cat(u, v))
+            mirror = read(cat(u, reflect(v)))
+            other = read(cat(reflect(u), v))
+            transport = eq('R', mirror, other)
+            if name == 'transport':
+                twice = words(i, eq('W', reflect(reflect(i)), i))
+                concat = words('ij', eq('W', reflect(cat(i, j)), cat(reflect(i), reflect(j))))
+                keep = words(i, eq('R', read(reflect(i)), read(i)))
+                return telescope([*args, ('twice', twice), ('concat', concat), ('keep', keep),
+                                  (u, 'W'), (v, 'W')], transport)
+            retained = words(v, eq('R', direct, mirror))
+            indistinguishable = words(v, eq('R', direct, other))
+            use = arity(arity(retained, indistinguishable), arity(indistinguishable, retained), 'C')
+            return telescope([*args, (u, 'W'), ('transport', words(v, transport)),
+                              ('C', universe), ('use', use)], 'C')
+        if name == 'break':
+            run = words(t, eq('R', ev(cat(u, t), z, z), ev(t, x, y)))
+            swap = eq('R', ev(reflect(v), x, y), ev(v, y, x))
+            local = arity(eq('R', ev(v, x, y), ev(v, y, x)), 'Void')
+            whole = arity(eq('R', ev(cat(u, v), z, z), ev(cat(u, reflect(v)), z, z)), 'Void')
+            use = arity(arity(local, whole), arity(whole, local), 'C')
+            return telescope([*types('WXR'), join, exchange, evaluate, *xs('zxy'), (u, 'W'), (v, 'W'),
+                              ('run', run), ('swap', swap), ('Void', universe), ('C', universe),
+                              ('use', use)], 'C')
+        raise ValueError(name)
+
     def geometry(name):
         """Observable programs, identification on fibres, and response under reflection."""
         i, j, k, a, b, c, p, q, o, x, y, z = 'ijkabcpqoxyz'
@@ -2425,6 +2508,8 @@ def install(app, arity, quantify, telescope, universe):
                             'successor', 'splice', 'factors')},
             **{'geometry_' + name: (lambda key=name: geometry(key))
                for name in ('program', 'conflict', 'section', 'mirror', 'null')},
+            **{'symmetry_' + name: (lambda key=name: symmetry(key))
+               for name in ('word', 'pair', 'run', 'transport', 'retained', 'break')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
                for name in ('skew', 'norm', 'square', 'orthogonal', 'intervene', 'transport',
                             'triple_skew', 'triple_square', 'central_s', 'central_t', 'central_u')},
@@ -2708,6 +2793,30 @@ def install(app, arity, quantify, telescope, universe):
         ('ActionGeometry.vr', 'pi-id', 'geometry_null', None,
          'fn(fn<a:meta R>(Path<R>(a,neg(a)))->Path<R>(a,zero))->Path<R>(B(x,y),zero)',
          'Path<R>(B(x,y),zero)'),
+        # A three-cycle satisfies s^3=id and fails the conclusion on one letter.
+        ('ActionSymmetryOrigin.vr', 'pi-id', 'symmetry_word', None,
+         'undo:fn<a:meta A>()->Path<A>(s(s(a)),a)', 'undo:fn<a:meta A>()->Path<A>(s(s(s(a))),a)'),
+        # With f(a,i,j)=i, s=id and OR as reader, feeding both slots in
+        # the same order copies the first bit. One command separates 01 and 10.
+        ('ActionSymmetryOrigin.vr', 'pi-id', 'symmetry_pair', None,
+         'ev(t,f(a,i,j),f(s(a),j,i))),\n    w:W', 'ev(t,f(a,i,j),f(s(a),i,j))),\n    w:W'),
+        # Use bit complement, f(a,i,j)=i XOR a and AND as reader. Command 0
+        # takes 00 to 01. Repeating it from 01 gives 00, from 10 gives 11.
+        ('ActionSymmetryOrigin.vr', 'pi-id', 'symmetry_run', None,
+         'M(e,x,y),fn<a:meta A', 'M(e,y,x),fn<a:meta A'),
+        # A first-bit reader is invariant under double complementation
+        # and distinguishes u=[0] from its image even for the empty suffix.
+        ('ActionSymmetryOrigin.vr', 'pi-id', 'symmetry_transport', None,
+         'Path<R>(F(S(i)),F(i))', 'Path<R>(F(S(S(i))),F(i))'),
+        # With the empty history, testing the mirrored suffix on both sides
+        # is automatic. A first-bit reader still distinguishes [0] from [1].
+        ('ActionSymmetryOrigin.vr', 'pi-id', 'symmetry_retained', None,
+         'transport:fn<v:meta W>()->Path<R>(F(m(u,S(v))),F(m(S(u),v)))',
+         'transport:fn<v:meta W>()->Path<R>(F(m(u,S(v))),F(m(S(u),S(v))))'),
+        # In the XOR/AND example the empty history preserves 00. Substituting
+        # 00 for the claimed endpoint 01 admits a spurious witness v=[0].
+        ('ActionSymmetryOrigin.vr', 'pi-id', 'symmetry_break', None,
+         'ev(m(u,t),z,z),ev(t,x,y)', 'ev(m(u,t),z,z),ev(t,z,z)'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,
