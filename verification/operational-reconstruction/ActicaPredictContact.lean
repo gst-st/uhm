@@ -1,5 +1,4 @@
-import ActicaAccessDecision
-import ObservationDepth
+import ActicaPredictCover
 set_option autoImplicit false
 
 /-! Feedback of two action-observation systems. A joint command produces
@@ -165,36 +164,6 @@ theorem predictsIff : Predicts L R d o ↔ ∀ p q, code L R d o p = code L R d 
   rintro h _ _ ⟨p,rfl⟩ ⟨q,rfl⟩ t
   exact Quotient.exact (h p q ((codeIff _ _ _ _ _ _).mpr t))
 
-section Bound
-variable {K : Type} (S : System X C I V) (s : X) (key : List C → K)
-  (same : ∀ p q, key p = key q → atWord S s p = atWord S s q)
-
-private theorem suffix (p q w : List C) (e : atWord S s p = atWord S s q) :
-    atWord S s (p ++ w) = atWord S s (q ++ w) := by
-  induction w generalizing p q with
-  | nil => simpa only [List.append_nil] using e
-  | cons c w ih =>
-    rw [show p ++ c :: w = (p ++ [c]) ++ w by simp,
-      show q ++ c :: w = (q ++ [c]) ++ w by simp]
-    exact ih _ _ (congrArg (push S s c) e)
-
-include same in
-private theorem bound (slots : List K) (all : ∀ p, key p ∈ slots) (w : List C) :
-    ∃ v, v.length < slots.length ∧ atWord S s v = atWord S s w := by
-  generalize h : w.length = n
-  induction n using Nat.strongRecOn generalizing w with
-  | ind n ih =>
-    rcases Nat.lt_or_ge w.length slots.length with lt|long
-    · exact ⟨w,lt,rfl⟩
-    obtain ⟨u,v,t,rfl,pos,_,e⟩ := AccessProfile.cut key slots all w long
-    have lt : (u ++ t).length < n := by
-      simp only [List.length_append] at h ⊢
-      omega
-    obtain ⟨r,b,a⟩ := ih _ lt _ rfl
-    rw [← List.append_assoc]
-    exact ⟨r,b,a.trans (suffix S s u (u ++ v) t (same _ _ e))⟩
-end Bound
-
 variable (xs : List (Reach L o.1)) (ys : List (Reach R o.2))
   (left : ∀ p, atWord L o.1 p ∈ xs) (right : ∀ q, atWord R o.2 q ∈ ys)
 
@@ -218,7 +187,7 @@ theorem short (h : Predicts L R d o) (w : List C) :
       atWord (joint L R d) o v = atWord (joint L R d) o w := by
   obtain ⟨cells,len,all⟩ := grid L R d o xs ys left right
   rw [← len]
-  exact bound _ _ _ ((predictsIff L R d o).mp h) cells all w
+  exact PredictCover.bound _ _ _ ((predictsIff L R d o).mp h) cells all w
 
 include left right in
 /-- The product bounds any separated family, even with infinitely
@@ -227,14 +196,8 @@ theorem width (h : Predicts L R d o) (ps : List (List C))
     (apart : (ps.map (atWord (joint L R d) o)).Nodup) :
     ps.length ≤ xs.length * ys.length := by
   obtain ⟨cells,len,all⟩ := grid L R d o xs ys left right
-  have unique : (ps.map (code L R d o)).Nodup := by
-    simp only [List.Nodup,List.pairwise_map] at apart ⊢
-    exact apart.imp fun n e => n ((predictsIff L R d o).mp h _ _ e)
-  have sub : ps.map (code L R d o) ⊆ cells := by
-    intro y m
-    obtain ⟨p,_,rfl⟩ := List.mem_map.mp m
-    exact all p
-  simpa only [List.length_map,len] using ObservationDepth.lengthBound unique sub
+  rw [← len]
+  exact PredictCover.width _ _ _ ((predictsIff L R d o).mp h) cells all ps apart
 
 include left right in
 /-- An executable cover by genuine joint histories. The list can
@@ -246,53 +209,13 @@ theorem cover (h : Predicts L R d o) (cs : List C) (menu : ∀ c, c ∈ cs) :
   obtain ⟨v,lt,e⟩ := short L R d o xs ys left right h w
   exact List.mem_map.mpr ⟨v,(AccessDecision.listed cs menu _ v).mpr lt,e⟩
 
-/-- Finite collection in Prop. An unused cell can be padded with the
-empty history. This does not assert that all cells occur. -/
-private theorem pack {K : Type} (key : List C → K) (cells : List K) (ps : List (List C))
-    (all : ∀ p ∈ ps, key p ∈ cells) : ∃ qs : List (List C), qs.length = cells.length ∧
-      ∀ p ∈ ps, ∃ q ∈ qs, key q = key p := by
-  induction cells generalizing ps with
-  | nil => exact ⟨[],rfl,fun p m => False.elim (List.not_mem_nil (all p m))⟩
-  | cons k cells ih =>
-    have split : ∃ q, ∃ ts : List (List C), (∀ t ∈ ts, key t ∈ cells) ∧
-        ∀ p ∈ ps, (key p = k ∧ key q = k) ∨ p ∈ ts := by
-      induction ps with
-      | nil => exact ⟨[],[],by simp⟩
-      | cons p ps step =>
-        obtain ⟨q,ts,inside,rest⟩ := step (fun u m => all _ (List.mem_cons_of_mem _ m))
-        rcases List.mem_cons.mp (all p List.mem_cons_self) with e|m
-        · refine ⟨p,ts,inside,fun u hu => ?_⟩
-          rcases List.mem_cons.mp hu with rfl|a
-          · exact .inl ⟨e,e⟩
-          exact (rest _ a).imp_left fun b => ⟨b.1,e⟩
-        refine ⟨q,p::ts,?_,?_⟩
-        · intro u hu
-          rcases List.mem_cons.mp hu with rfl|a
-          · exact m
-          exact inside _ a
-        intro u hu
-        rcases List.mem_cons.mp hu with rfl|a
-        · exact .inr List.mem_cons_self
-        exact (rest _ a).imp_right (List.mem_cons_of_mem _)
-    obtain ⟨q,ts,inside,partition⟩ := split
-    obtain ⟨qs,size,rep⟩ := ih ts inside
-    refine ⟨q::qs,congrArg Nat.succ size,fun p hp => ?_⟩
-    rcases partition p hp with ⟨a,b⟩|m
-    · exact ⟨q,List.mem_cons_self,b.trans a.symm⟩
-    obtain ⟨t,ht,eq⟩ := rep p m
-    exact ⟨t,List.mem_cons_of_mem _ ht,eq⟩
-
 include left right in
 theorem productCover (h : Predicts L R d o) (cs : List C) (menu : ∀ c, c ∈ cs) :
     ∃ slots : List (Reach (joint L R d) o), slots.length = xs.length * ys.length ∧
       ∀ w, atWord (joint L R d) o w ∈ slots := by
   obtain ⟨cells,len,all⟩ := grid L R d o xs ys left right
-  obtain ⟨qs,size,rep⟩ := pack (code L R d o) cells (AccessDecision.words cs (xs.length * ys.length))
-    (fun p _ => all p)
-  refine ⟨qs.map (atWord (joint L R d) o),by rw [List.length_map,size,len],fun w => ?_⟩
-  obtain ⟨v,lt,e⟩ := short L R d o xs ys left right h w
-  obtain ⟨q,m,eq⟩ := rep v ((AccessDecision.listed cs menu _ v).mpr lt)
-  exact List.mem_map.mpr ⟨q,m,((predictsIff L R d o).mp h q v eq).trans e⟩
+  rw [← len]
+  exact PredictCover.list _ _ _ ((predictsIff L R d o).mp h) cells all cs menu
 
 include left right in
 theorem feedbackCover (f : C → (I → V) → (J → W) → A × B)

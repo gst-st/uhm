@@ -1060,6 +1060,206 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def channel(name):
+        """Shared physical outcomes, finite representative lists and hidden dependence."""
+        a, b, d, e, h, i, j, k, l, o, p, q, s, t, u, w, x, y, z = 'abdehijklopqstuwxyz'
+        step, real, move, pred, cons = map(op, ('step', 'R', 'N', 'M', 'cons'))
+
+        def eq(ty, left, right):
+            return 'id', ty, left, right
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def fold(domain, initial, growth, result):
+            return quantify([('M', arity(*domain, universe))], arity(initial, growth, result))
+
+        result = ('C', universe)
+        action = ('step', arity('A', 'X', 'X'))
+        link = ('R', arity('X', 'Z', universe))
+        physical = ('N', arity('A', 'Z', 'Z', universe))
+        aiz = [(a, 'A'), (i, 'X'), (z, 'Z')]
+        ijz = [*xs('ij'), (z, 'Z')]
+        at = [(a, 'A'), (t, 'W')]
+        grow = quantify(at, arity(pred(t), pred(cons(a, t))))
+        word = [(w, 'W'), ('word', fold('W', pred(e), grow, pred(w)))]
+        experiment = [(e, 'W'), ('cons', arity('A', 'W', 'W'))]
+        transfer = quantify([*aiz, (u, 'Z')], arity(real(i, z), move(a, z, u), real(step(a, i), u)))
+        shared = [*xs('xy'), (b, 'Z'), ('left', real(x, b)), ('right', real(y, b))]
+
+        if name in ('overlap', 'predict'):
+            live = quantify([*aiz, result], arity(real(i, z), over('Z', u, arity(move(a, z, u), 'C')), 'C'))
+            common = [action, link, physical, ('live', live), ('carry', transfer)]
+            if name == 'overlap':
+                advance = quantify([(a, 'A'), *xs('ij')], arity(pred(i, j), pred(step(a, i), step(a, j))))
+                use = over('Z', z, arity(real(p, z), real(q, z), 'C'))
+                return telescope([
+                    *bind(universe, 'XZA'), *common, *shared, *xs('pq'),
+                    ('path', fold('XX', pred(x, y), advance, pred(p, q))), result, ('use', use)], 'C')
+            reply, probe, see = map(op, ('reply', 'probe', 'see'))
+            first = quantify([(d, 'I'), *at, (i, 'X')], eq('Y', reply(d, cons(a, t), i), reply(d, t, step(a, i))))
+            diz = [(d, 'I'), (i, 'X'), (z, 'Z')]
+            ready = quantify([*diz, result], arity(real(i, z), over('O', o, arity(probe(d, z, o), 'C')), 'C'))
+            exact = quantify([*diz, (o, 'O')], arity(real(i, z), probe(d, z, o), eq('Y', reply(d, e, i), see(d, o))))
+            return telescope([
+                *bind(universe, 'XZAIWYO'), *common, *experiment, ('reply', arity('I', 'W', 'X', 'Y')),
+                ('first', first), ('probe', arity('I', 'Z', 'O', universe)), ('see', arity('I', 'O', 'Y')),
+                ('ready', ready), ('exactRead', exact), *shared, (d, 'I'), *word],
+                eq('Y', reply(d, w, x), reply(d, w, y)))
+
+        if name == 'cover':
+            reach, key, more, has, add, fits, hit = map(op, ('reach', 'key', 'more', 'has', 'add', 'Fits', 'hit'))
+            zs = [(z, 'Z'), (s, 'T')]
+            jl = [(j, 'X'), (l, 'L')]
+            agree = quantify(ijz, arity(real(i, z), real(j, z), eq('K', key(i), key(j))))
+            none = quantify([(u, 'Z'), result], arity(has(u, 'nil'), 'C'))
+            split = quantify([(u, 'Z'), *zs, result], arity(
+                has(u, more(z, s)), arity(eq('Z', u, z), 'C'), arity(has(u, s), 'C'), 'C'))
+            occupied = quantify([('B', universe)], arity(over('X', j, arity(reach(j), real(j, z), 'B')), 'B'))
+            insert = quantify(zs, arity(pred(s), occupied, pred(more(z, s))))
+            meets = quantify([(i, 'X'), result], arity(
+                reach(i), over('Z', u, arity(real(i, u), has(u, h), 'C')), 'C'))
+            extend = quantify([*zs, *jl], arity(fits(s, l), reach(j), real(j, z), fits(more(z, s), add(j, l))))
+            first = quantify(jl, hit(key(j), add(j, l)))
+            later = quantify([(k, 'K'), *jl], arity(hit(k, l), hit(k, add(j, l))))
+            use = over('L', l, arity(fits(h, l), over('X', i, arity(reach(i), hit(key(i), l))), 'C'))
+            return telescope([
+                *bind(universe, 'XZKTL'), link, ('reach', arity('X', universe)), ('key', arity('X', 'K')),
+                ('agree', agree), ('nil', 'T'), ('more', arity('Z', 'T', 'T')), ('has', arity('Z', 'T', universe)),
+                ('none', none), ('split', split), (h, 'T'), ('table', fold('T', pred('nil'), insert, pred(h))),
+                ('meets', meets), ('empty', 'L'), ('add', arity('X', 'L', 'L')),
+                ('Fits', arity('T', 'L', universe)), ('hit', arity('K', 'L', universe)), ('start', fits('nil', 'empty')),
+                ('extend', extend), ('first', first), ('later', later), result, ('use', use)], 'C')
+
+        if name == 'compose':
+            outer, actual = map(op, ('S', 'P'))
+            de = bind('D', 'de')
+            lift = quantify([(a, 'A'), (z, 'Z'), *de, result], arity(
+                outer(z, d), actual(a, d, e), over('Z', u, arity(move(a, z, u), outer(u, e), 'C')), 'C'))
+            advance = quantify([(a, 'A'), (i, 'X'), *de], arity(pred(i, d), actual(a, d, e), pred(step(a, i), e)))
+            use = over('Z', z, arity(real(y, z), outer(z, q), 'C'))
+            return telescope([
+                *bind(universe, 'XZDA'), action, link, ('S', arity('Z', 'D', universe)), physical,
+                ('P', arity('A', 'D', 'D', universe)), ('inner', transfer), ('outer', lift),
+                (x, 'X'), (b, 'Z'), (p, 'D'), ('high', real(x, b)), ('low', outer(b, p)), (y, 'X'), (q, 'D'),
+                ('path', fold('XD', pred(x, p), advance, pred(y, q))), result, ('use', use)], 'C')
+
+        if name == 'pack':
+            place, actual, allow = map(op, ('place', 'actual', 'allow'))
+            iq = [(i, 'I'), (q, 'Q')]
+            ready = quantify([*iq, result], arity(over('O', o, arity(actual(q, place(i), o), 'C')), 'C'))
+            valid = quantify([*iq, (o, 'O')], arity(actual(q, place(i), o), allow(i, q, o)))
+            identify = over('O', o, arity(allow(i, q, o), allow(j, q, o), eq('I', i, j)))
+            test = quantify([*bind('I', 'ij'), result], arity(over('Q', q, arity(identify, 'C')), 'C'))
+            return telescope([
+                *bind(universe, 'IZQO'), ('place', arity('I', 'Z')), ('actual', arity('Q', 'Z', 'O', universe)),
+                ('allow', arity('I', 'Q', 'O', universe)), ('ready', ready), ('valid', valid), ('test', test),
+                *bind('I', 'xy'), ('same', eq('Z', place(x), place(y)))], eq('I', x, y))
+
+        if name == 'bypass':
+            track, demand = map(op, ('track', 'D'))
+            current = track(cons(a, t), i, j, z)
+            left, right = move(a, i, z, u), move(a, j, z, u)
+            edge = [*at, *ijz, (u, 'Z')]
+            back = quantify([*at, (i, 'X'), (o, 'O')], arity(demand(t, step(a, i), o), demand(cons(a, t), i, o)))
+            both = over('O', o, arity(demand(e, i, o), demand(e, j, o), 'C'))
+            common = quantify([*ijz, result], arity(track(e, i, j, z), both, 'C'))
+            live = quantify([*at, *ijz, result], arity(current, over('Z', u, arity(left, 'C')), 'C'))
+            follow = quantify(edge, arity(current, left, right, track(t, step(a, i), step(a, j), u)))
+            forbidden = arity(right, 'Void')
+            decide = quantify([(a, 'A'), (j, 'X'), *bind('Z', 'zu'), result], arity(
+                arity(right, 'C'), arity(forbidden, 'C'), 'C'))
+            conflict = over('O', o, arity(demand(w, x, o), demand(w, y, o), 'Void'))
+            use = quantify(edge, arity(current, left, forbidden, 'C'))
+            return telescope([
+                *bind(universe, ['X', 'Z', 'A', 'W', 'O', 'Void']), action, *experiment,
+                ('N', arity('A', 'X', 'Z', 'Z', universe)), ('track', arity('W', 'X', 'X', 'Z', universe)),
+                ('D', arity('W', 'X', 'O', universe)), ('back', back), ('common', common), ('live', live),
+                ('follow', follow), ('decide', decide), *word, *xs('xy'), (b, 'Z'), ('start', track(w, x, y, b)),
+                ('conflict', conflict), result, ('absurd', arity('Void', 'C')), ('use', use)], 'C')
+
+        v, r, c = 'vrc'
+        key, le, twice = map(op, ('key', 'L', 'twice'))
+        order = ('L', arity('Q', 'Q', universe))
+        trans = ('trans', over('Q', 'uvr', arity(le(u, v), le(v, r), le(u, r))))
+        mono = ('mono', over('Q', 'uv', arity(le(u, v), le(twice(u), twice(v)))))
+        scale = [('twice', arity('Q', 'Q')), order]
+        projection = ('key', arity('X', 'K'))
+
+        def above(mark, floor):
+            return arity(le(mark, floor), 'Void')
+
+        if name == 'reduce':
+            value = op('c')
+
+            def band(state):
+                return above(u, value(state)), le(u, twice(value(state)))
+
+            agree = quantify([*xs('ij'), (u, 'Q')], arity(*band(i), *band(j), eq('K', key(i), key(j))))
+            compare = quantify([result], arity(
+                arity(le(value(o), value(x)), 'C'), arity(le(value(x), value(o)), 'C'), 'C'))
+            use = over('X', j, arity(eq('K', key(x), key(j)), le(value(o), value(j)), le(twice(value(j)), b), 'C'))
+            return telescope([
+                *bind(universe, ['X', 'Q', 'K', 'Void']), ('c', arity('X', 'Q')), projection, *scale,
+                ('refl', over('Q', u, le(u, u))), trans, mono, ('agree', agree), *xs('ox'), (b, 'Q'),
+                ('cap', over('X', i, le(twice(value(i)), b))), ('compare', compare), *bind('Q', 'zt'),
+                ('strict', above(z, value(x))), ('top', le(z, twice(value(x)))),
+                ('returned', above(t, value(o))), ('noGain', le(t, z)), result, ('use', use)], 'C')
+        if name == 'levels':
+            add, has = map(op, ('add', 'has'))
+            us = [(u, 'Q'), (s, 'T')]
+            first = quantify(us, has(u, add(u, s)))
+            later = quantify([*bind('Q', 'uv'), (s, 'T')], arity(has(u, s), has(u, add(v, s))))
+            grow = quantify(us, arity(pred(u, s), pred(twice(u), add(twice(u), s))))
+            decide = quantify([(u, 'Q'), result], arity(arity(le(u, c), 'C'), arity(above(u, c), 'C'), 'C'))
+            use = over('Q', z, arity(has(z, k), above(z, c), le(z, twice(c)), 'C'))
+            return telescope([
+                *bind(universe, ['Q', 'T', 'Void']), *scale, trans, mono,
+                ('nil', 'T'), ('add', arity('Q', 'T', 'T')), ('has', arity('Q', 'T', universe)),
+                ('first', first), ('later', later), *bind('Q', 'ah'), (k, 'T'),
+                ('ladder', fold('QT', pred(a, 'nil'), grow, pred(h, k))),
+                *bind('Q', 'bc'), ('low', le(a, c)), ('high', le(twice(c), b)),
+                ('cut', above(twice(h), b)), ('decide', decide), result,
+                ('absurd', arity('Void', 'C')), ('use', use)], 'C')
+        if name in ('return', 'lift'):
+            run, snoc, route, peak = map(op, ('run', 'snoc', 'route', 'peak'))
+            machine = [*bind(universe, 'XQAWK'), action, ('run', arity('W', 'X', 'X')),
+                       (e, 'W'), ('snoc', arity('W', 'A', 'W'))]
+            transition = ('N', arity('A', 'Q', 'Q', universe))
+            sa = [(s, 'W'), (a, 'A')]
+            aiz = [(a, 'A'), (i, 'X'), (z, 'Q')]
+            physical_edge = [*sa, *bind('Q', 'zu')]
+            empty = ('empty', eq('X', run(e, x), x))
+            last = ('last', quantify(sa, eq('X', run(snoc(s, a), x), step(a, run(s, x)))))
+            returned = eq('K', key(run(w, x)), key(o))
+            if name == 'return':
+                carry = quantify([*aiz, (u, 'Q')], arity(real(i, z), move(a, z, u), real(step(a, i), u)))
+                agree = quantify([*xs('ij'), (z, 'Q')], arity(real(i, z), real(j, z), eq('K', key(i), key(j))))
+                grow = quantify(physical_edge, arity(pred(s, z), move(a, z, u), pred(snoc(s, a), u)))
+                return telescope([
+                    *machine, ('R', arity('X', 'Q', universe)), transition, projection, ('carry', carry),
+                    ('agree', agree), *xs('xo'), *bind('Q', 'bt'), (w, 'W'), ('start', real(x, b)),
+                    ('finish', real(o, t)), empty, last,
+                    ('route', fold('WQ', pred(e, b), grow, pred(w, t)))], returned)
+            live = quantify([*aiz, result], arity(real(key(i), z), over('Q', u, arity(move(a, z, u), 'C')), 'C'))
+            carry = quantify([*aiz, (u, 'Q')], arity(real(key(i), z), move(a, z, u), real(key(step(a, i)), u)))
+            bound = quantify([(k, 'K'), (t, 'Q')], arity(real(k, t), le(t, peak(k))))
+            extend = quantify(physical_edge, arity(route(s, b, z), move(a, z, u), route(snoc(s, a), b, u)))
+            grow = quantify(sa, arity(pred(s), pred(snoc(s, a))))
+            use = over('Q', t, arity(route(w, b, t), real(key(o), t), le(t, b), 'C'))
+            return telescope([
+                *machine, projection, ('R', arity('K', 'Q', universe)), transition,
+                ('peak', arity('K', 'Q')), order, trans, ('live', live), ('carry', carry), ('bound', bound),
+                ('route', arity('W', 'Q', 'Q', universe)), *xs('xo'), (b, 'Q'),
+                ('origin', eq('Q', peak(key(x)), b)), ('present', real(key(x), b)),
+                ('ordered', le(peak(key(o)), peak(key(x)))), ('seed', route(e, b, b)), ('extend', extend),
+                empty, last, (w, 'W'), ('word', fold('W', pred(e), grow, pred(w))),
+                ('back', returned), result, ('use', use)], 'C')
+        raise ValueError(name)
+
     def predictive(name):
         """Finite experiments, paths of copies and coupled predictive classes."""
         a, b, d, e, g, h, i, j, k, l, o, p, q, r, s, t, u, v, w, x, y, z = 'abdeghijklopqrstuvwxyz'
@@ -3542,6 +3742,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'channel_' + name: (lambda key=name: channel(key))
+               for name in ('overlap', 'predict', 'cover', 'compose', 'pack', 'bypass',
+                            'return', 'reduce', 'levels', 'lift')},
             **{'predictive_' + name: (lambda key=name: predictive(key))
                for name in ('plateau', 'route', 'frozen', 'cone', 'capture', 'panel', 'exchange', 'leak',
                             'program', 'steer')},
@@ -4108,6 +4311,46 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # An idle physical step preserves the original occupants.
+        # The two logical successors can have disjoint private slots.
+        ('ActionNecessity.vr', 'pi-id', 'channel_overlap', None,
+         'N(a,z,u))->R(step(a,i),u),\n    x:X,y:X,b:Z', 'N(a,z,u))->R(i,u),\n    x:X,y:X,b:Z'),
+        # Two stable bits using a single physical slot and a constant
+        # probe can still disagree if logical replies ignore that probe.
+        ('ActionNecessity.vr', 'pi-id', 'channel_predict', None,
+         'Path<Y>(reply(d,e,i),see(d,o))', 'Path<Y>(reply(d,e,i),reply(d,e,i))'),
+        # A single listed slot holds both bits. One representative
+        # cannot cover both keys if the key is the hidden bit.
+        ('ActionNecessity.vr', 'pi-id', 'channel_cover', None,
+         'Path<K>(key(i),key(j)),\n    nil:T', 'Path<K>(key(i),key(i)),\n    nil:T'),
+        # Both upper layers are singletons. Only physical 0 realizes
+        # the intermediary. A flip to 1 preserves no such witness.
+        ('ActionNecessity.vr', 'pi-id', 'channel_compose', None,
+         '(N(a,z,u),S(u,e))->C', '(N(a,z,u),S(u,d))->C'),
+        # One slot and both physical outcomes. Each index allows just
+        # its own bit. Realizability of each demand does not suffice.
+        ('ActionNecessity.vr', 'pi-id', 'channel_pack', None,
+         '(actual(q,place(i),o))->allow(i,q,o)', '(allow(i,q,o))->actual(q,place(i),o)'),
+        # For a one-command conflict, only the right side can move.
+        # There is no shared completion and no left-only edge either.
+        ('ActionNecessity.vr', 'pi-id', 'channel_bypass', None,
+         'fn<u:meta Z>(N(a,i,z,u))->C', 'fn<u:meta Z>(N(a,j,z,u))->C'),
+        # Two distinct fixed keys with disjoint supports. The empty
+        # route from x ends at x without returning to the key of o.
+        ('ActionNecessity.vr', 'pi-id', 'channel_return', None,
+         'finish:R(o,t)', 'finish:R(x,t)'),
+        # c(x)=1, c(o)=2, b=4. Returning from z=2 to t=3 gains a
+        # unit. The two disjoint bands need not have the same key.
+        ('ActionNecessity.vr', 'pi-id', 'channel_reduce', None,
+         'noGain:L(t,z)', 'noGain:L(z,t)'),
+        # a=1, h=c=2, b=4. Stopping a level early records only 2,
+        # which lies exactly at the excluded lower endpoint.
+        ('ActionNecessity.vr', 'pi-id', 'channel_levels', None,
+         'cut:fn(L(twice(h),b))->Void', 'cut:fn(L(twice(twice(h)),b))->Void'),
+        # Each key admits only its peak. A reset from peak 1 to the
+        # initial peak 2 has a logical return but must gain physically.
+        ('ActionNecessity.vr', 'pi-id', 'channel_lift', None,
+         'ordered:L(peak(key(o)),peak(key(x)))', 'ordered:L(peak(key(x)),peak(key(o)))'),
         # Two panels containing only the empty word always agree, yet
         # a single shift can bring different hidden bits into view.
         ('ActionPredictive.vr', 'pi-id', 'predictive_plateau', None,

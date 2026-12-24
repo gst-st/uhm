@@ -264,10 +264,14 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaReachReturn', 'ActicaReturnWitness', 'ActicaAccessProfile', 'ActicaAccessLoop',
            'ActicaAccessReserve', 'ActicaAccessMinimum', 'ActicaAccessTour', 'ActicaAccessProbe',
            'ActicaAccessWitness', 'ActicaAccessLaw', 'ActicaAccessReconstruction', 'ActicaAccessDecision',
-           'ActicaPredictClosure', 'ActicaPredictContact', 'ActicaPredictWire', 'ActicaPredictPlan',
+           'ActicaPredictClosure', 'ActicaPredictCover', 'ActicaPredictContact',
+           'ActicaPredictWire', 'ActicaPredictPlan',
            'ActicaPredictScope', 'ActicaPredictCount', 'ActicaPredictReplay', 'ActicaPredictSource',
            'ActicaPredictDepth', 'ActicaPredictGate', 'ActicaPredictRenewal', 'ActicaPredictEntry',
-           'ActicaPredictPair', 'ActicaPredictFusion', 'ActicaPredictTrial')
+           'ActicaPredictPair', 'ActicaPredictFusion', 'ActicaPredictTrial',
+           'ActicaNecessityRelay', 'ActicaNecessityScale', 'ActicaNecessityTwin',
+           'ActicaNecessityBirth', 'ActicaNecessitySplit', 'ActicaNecessityMeeting',
+           'ActicaNecessityRelative', 'ActicaNecessityReturn', 'ActicaNecessitySelection')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -342,6 +346,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/ActionAccessBasis.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/Predictive.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/Necessity.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -608,6 +614,17 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             'reflect', 'localStep', 'move', 'together', 'read', 'lab', 'act', 'source', 'Aligned',
             'Simple', 'sender', 'shift'))
         public.update('UHM.PredictGate.' + name for name in ('line', 'hub'))
+        public.update('UHM.Necessity.' + name for name in (
+            'Device', 'Reliable', 'Touch', 'Hits', 'Size', 'label', 'row', 'Band', 'Limit',
+            'Admits', 'Both'))
+        public.update('UHM.NecessityTwin.' + name for name in (
+            'phase', 'port', 'fold', 'limit', 'inward', 'step', 'act', 'source', 'lab',
+            'instrument', 'Near'))
+        public.update('UHM.NecessityBirth.' + name for name in (
+            'Slots', 'initial', 'filled', 'contents', 'produce', 'device', 'child'))
+        public.update('UHM.NecessityMeeting.' + name for name in ('debt', 'peak'))
+        public.update('UHM.NecessityReturn.' + name for name in (
+            'tier', 'Levels', 'route', 'signal', 'Restores'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

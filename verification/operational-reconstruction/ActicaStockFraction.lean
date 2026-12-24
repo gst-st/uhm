@@ -163,4 +163,30 @@ theorem fractionFine : ArbitrarilyFine Fraction := by
   rw [addParts,← Nat.mul_two]
   exact expand a d 2 p q
 
+/-- A bounded stock still has infinitely many distinguishable exact amounts. -/
+theorem boundedFamily : ∃ c : Nat → Fraction, Function.Injective c ∧ ∀ n, Fits (c n) 1 := by
+  refine ⟨fun n => part 1 (n+1) (Nat.succ_pos _),?_,?_⟩
+  · intro m n e
+    have h : 1*(n+1) = 1*(m+1) := Quotient.exact e
+    simpa only [Nat.one_mul,Nat.succ.injEq] using h.symm
+  · intro n
+    refine ⟨part n (n+1) (Nat.succ_pos _),?_⟩
+    rw [addParts]
+    apply Quotient.sound
+    change 1 * (n+1) = (1+n)*1
+    rw [Nat.one_mul,Nat.mul_one,Nat.add_comm 1]
+
+/-- A single coherent sequence of halvings, constructed without
+selecting one split independently for each positive amount. -/
+theorem descendingFamily : ∃ f : Nat → Fraction, (∀ n, f n ≠ 0) ∧
+    f 0 + f 0 = 1 ∧ ∀ n, f (n+1) + f (n+1) = f n := by
+  have pos : 0 < 2 := Nat.succ_pos _
+  let unit (n : Nat) := part 1 (2^n) (Nat.pow_pos pos)
+  have twice (n : Nat) : unit (n+1) + unit (n+1) = unit n := by
+    unfold unit
+    rw [addParts]
+    exact (expand 1 (2^n) 2 (Nat.pow_pos pos) pos).symm
+  exact ⟨fun n => unit (n+1),fun _ => nonzeroPart.mpr Nat.zero_lt_one,
+    twice 0,fun n => twice (n+1)⟩
+
 end UHM.StockScale

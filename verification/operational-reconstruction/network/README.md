@@ -593,6 +593,61 @@ assumes persistent arrival and individual routes, and panel thinning
 assumes a single-coordinate thinning principle. Lean derives the setters
 and routes, the numerical bounds and the complete classifications.
 
+## What forces finite prediction at a physical boundary?
+
+The [two sources](../ActicaNecessityTwin.lean) have the same diagonal,
+two effective senders and full steering on the embedded ray. They pass
+Joint and SelfReproCert with universal viability. The [birth test](../ActicaNecessityBirth.lean)
+executes a separate production step with disjoint sites and checks
+future words on the newborn, without modifying the parent. A fixed
+resource per occupied site puts no bound on its contents. Even agreement
+through depth k + 1 for all preparations is compatible with k + 4 versus
+infinitely many predictive classes. The first separation is at k + 2.
+
+* [Relay](../ActicaNecessityRelay.lean) characterizes implementation by
+  a relation on physical records. At a shared record all histories need
+  a common successor for each command. All allowed physical outcomes
+  must work. [Cover](../ActicaPredictCover.lean) extracts short attained
+  representatives from a finite list of labels with an exhaustive command
+  menu. Size allows duplicates. No enumeration of the hidden states is used.
+* [Return](../ActicaNecessityReturn.lean) takes a divisible nominal
+  signal 2c, any split with unequal shares and only the larger share
+  available. After every history some actual path from a possible
+  residual must reach the initial band (a,2a] without a net increase.
+  The path may depend on the history and may amplify in between. For
+  0 < a ≤ B and 2^N a ≤ B < 2^(N+1) a, existence is equivalent to a
+  cover of size N and recoverability of the initial class. The converse
+  uses a finite probe panel with decidable equality of replies as well
+  as the command menu. The reference may be measured from the initial
+  signal. The scale need not be discrete. [Relative](../ActicaNecessityRelative.lean)
+  supplies a bounded rational countermodel when only the return of the
+  predictive class is required.
+* [Fixed loss](../ActicaNecessityScale.lean) instead diverts any amount
+  below u. The exact bound is the largest M with Mu ≤ B and needs no
+  return. [Complement](../ActicaNecessitySplit.lean) projects the same
+  split onto its first port, bounds finite tags and proves the separation
+  from access to the exact second port.
+* [Meeting](../ActicaNecessityMeeting.lean) computes the first handoff
+  from the largest excess of inward moves over outward moves in any
+  prefix. [Selection](../ActicaNecessitySelection.lean) proves uniqueness
+  of the doubling count and transfers the timing law to the receiver
+  with return, including arbitrary commands and the self-application orbit.
+
+[Independent controls](checks/Necessity.lean) run both children for
+57,205 comparisons, directly evolve the pair in 123,783 trials and
+maximize disjoint sets of outputs for 91 absolute budgets (each with
+and without the complement) and 144 relative budgets with the reference
+reserved. These finite controls do not measure a physical channel.
+
+[Verum](ActionNecessity.vr) checks ten separately typed implications and
+a rejected mutation per implication. The return path, reduction of low
+signals to the initial key, induction over the finite doubling table and
+construction of a path given ordered class peaks are explicit. The cover
+fold requires reachable representatives for occupied marks. Composition
+transports allowed paths and does not assert existence of a path.
+Lean constructs the bands and representatives and proves the complete
+equivalences on the ordered stock scale.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

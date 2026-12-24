@@ -489,6 +489,32 @@ After contact, self-application carries both marks outward forever. The coordina
 
 **[T]** For arbitrary coupling, the old codes update exactly when every tied pair of reachable states stays tied after each joint command. Predicting the joint readings alone can be easier. These two requirements coincide if each local command can be imposed on both states being compared by one common joint command, separately for each side. A hidden bit copied into a register may spoil the old update rule while all public answers still agree. Enabling a later read of that register can also break the prediction. The [feedback proof and counterexample](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictContact.lean) distinguish the two failures. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionPredictive.vr) separately checks the transport and composition rules under explicit local premises.
 
+## Can the source itself force finite prediction? {#necessity-twins}
+
+**[T] Two sources with identical self-application.** Prepare any nonnegative integer $x$. Read parity and whether $x=0$. A sender of matching parity advances the receiver to $x+1$. A sender of opposite parity moves it inward, reflecting zero to one. Compare two versions of that second interaction.
+
+* Keep the result as it is.
+* For a fixed $k\ge0$, leave results up to $k$ unchanged. Map each larger result to the member of $\{k+1,k+2\}$ of the same parity.
+
+Every command flips parity. Both senders occur during autonomous evolution from zero. Both systems can steer any position to any other. Under self-application they agree at **all** times, following $x+t$. The [two action laws](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityTwin.lean) satisfy the joint Actica conditions and the Autogeny reproduction test with the whole state space viable.
+
+The first system has infinitely many predictive classes. In the second, positions through $k+1$ have individual classes and all larger positions have just two, one per parity. That gives $k+4$. The difference survives every history. For any common preparation and every command sequence of length at most $k+1$, **all readings agree across the two versions**. From $k+4$, a sequence of length $k+2$ separates them. The claim ranges over a family indexed by $k$. Each fixed pair is distinguishable.
+
+Even [birth in a separate region](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityBirth.lean) preserves this contrast. Copy $x$ to a blank site and run the commands there, keeping the original unchanged. Counting one unit per occupied site gives $1+2=1+1+1$ including one unit spent on the operation. This accounting puts no price on the precision needed to hold $x$. Neither this balance nor the autonomous orbit selects finite prediction.
+
+### Which interaction becomes necessary at a deadline? {#necessity-selection}
+
+**[T]** Return to the [two marks](#predictive-pair). Ask when the future **from the new preparation** can be handed to the [receiver with return](./law-selection#necessity-division). Take $a>0$. The exact conditions are $B\ge4a$ and either coincidence or opposite parities. Both surviving classes can restore the initial phase. Below this budget even the alternating phase cannot be preserved. The [joint proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessitySelection.lean) also gives the same answer for [fixed absolute losses](./law-selection#necessity-loss) with $u=2a$ in this particular system.
+
+For distinct positions of equal parity put $d=\max(i,j)-1$. When the budget suffices, a command word $w$ permits handoff exactly when
+
+$$
+\max_{v\ \mathrm{prefix\ of}\ w}
+\bigl(\#\mathrm{in}(v)-\#\mathrm{out}(v)\bigr)\ge d .
+$$
+
+Before contact an inward step removes one unit of remaining distance and an outward step adds one. Once the marks coincide, no continuation separates them. This explains why the maximum over prefixes matters. At a deadline of $d$ steps the **only** successful word consists of $d$ inward steps. Self-application attains this time using only the coincidence reading. The [proof for all words](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityMeeting.lean) leaves the physical demand for a handoff explicit. A source allowed to keep moving outward can avoid it indefinitely. The earlier distinctions lost at contact cannot be recovered by returning the later two-class predictor.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

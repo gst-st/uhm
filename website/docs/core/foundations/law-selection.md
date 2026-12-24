@@ -583,6 +583,49 @@ The [binary action](https://github.com/gst-st/uhm/blob/main/verification/operati
 
 **[T] One edge changes the answer.** Put the input and reader at zero on $0\to1\leftrightarrow2\leftrightarrow\cdots$. There are two classes. Add $1\to0$. Each fixed depth still sees a finite segment, yet no depth suffices. In a bidirectional infinite star read and written at the centre, one step suffices but the rows have no finite cover. The [two obstructions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictGate.lean) coexist with the same self-application rule. See [which distinctions survive feedback](./selection-of-dynamics#predictive-renewal) and the [intervention](../../reference/falsifiability#predictive-return).
 
+## How many futures can a physical handoff preserve? {#necessity-return}
+
+Suppose two sources leave the same mark on a receiver. Could a later experiment reveal which source wrote it? The answer depends on what else crosses the boundary. A record of the discarded part of a signal can change the answer even when the signal itself is identical.
+
+**[P] What counts as a faithful handoff.** After a command history $p$, let $R_p$ be the nonempty set of all allowed physical records. The receiver has only its current record and the next command or query. Its response and update relations may have several outcomes. Each call must have an outcome and **every** allowed outcome must be correct. The ideal source has deterministic readings and updates. For the counting results below take exhaustive finite command and query lists and decidable equality of readings.
+
+**[T] Local criterion.** Such a receiver exists exactly when histories sharing a record agree on current readings and, for each occupied record $z$ and command $d$,
+
+$$
+\bigcap_{p\,:\,z\in R_p} R_{pd}\ne\varnothing .
+$$
+
+Indeed one actual successor must serve every possible origin of $z$. Conversely allow all such common successors. Induction over a continuation shows that a single shared record forces equality of the entire predictive class. This [argument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityRelay.lean) is where composition of actions meets the Autogeny criterion of identity by future effects. It needs no finite menu. Pairwise intersections of successor sets alone would miss a three-way conflict.
+
+### A bound set by the return itself {#necessity-division}
+
+**[P] A divisible signal.** Use the [ordered stock scale](#stock-origin) with addition, cancellation, total comparison and the Archimedean property. A signal of size $2c_p\le B$ splits into two parts. The receiver gets the strictly larger part. Every such split, including a zero complement, is possible. Ties are excluded. There is no second record. Hence $R_p=(c_p,2c_p]$. Write $a=c_{\varnothing}>0$. No smallest unit or common absolute error is assumed.
+
+Require one further interaction. After **each** history there must be **some** actual path of this receiver from an allowed $z\in R_p$ to a $t\in R_{\varnothing}$ with $t\le z$. The word and starting record can vary. Intermediate amplification is allowed. This compares endpoint amounts only. It says nothing about the total work spent or a return from every noise realization.
+
+**[T] Exact [return criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityReturn.lean).** For $a\le B$, take the unique $N$ satisfying
+
+$$
+2^N a\le B<2^{N+1}a .
+$$
+
+A faithful realization with this return exists **if and only if** the following two conditions hold.
+
+1. At most $N$ predictive classes are reachable.
+2. From each history a continuation can restore the initial predictive class.
+
+To see why, take the actual return. Its endpoint belongs to the final and initial record sets, so their futures coincide. Its starting amount satisfies $z\ge t>a$. If $c_p<a$, then $z\le 2c_p<2a$ and the starting class already equals the initial one. Otherwise the first doubling of $a$ strictly above $c_p$ lies in $(c_p,2c_p]$. There are only $N$ such marks. Each represents at most one class. Conversely assign the initial class index zero, give each other class a distinct index $i<N$ and use $(2^i a,2^{i+1}a]$. Starting at the upper endpoint, execute a restoring word. Every final record belongs to the initial band and fits within the starting amount. This constructs a relation, with no claim about the efficiency of manufacturing a decoder.
+
+For example, with $B=8a$ there is room for **three classes**. The number counts futures, not bits. Doubling the available stock permits one additional class in this model.
+
+**[T] Ordinary return leaves a loophole.** On the [unfolded ray](./selection-of-dynamics#necessity-twins), encode position $j$ by $(2^{-j-1},2^{-j}]$. A single bounded record survives every allowed split. Every position can return to the origin. The intervals shrink without a common positive lower bound, and there are infinitely many predictive classes. From sufficiently small records, return to the initial band requires net gain. The [counterexample](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityRelative.lean) uses exact rational amounts. The larger-part rule and the endpoint condition are independently testable physical hypotheses. Actica and Autogeny alone do not select them.
+
+### What if losses have a fixed absolute range? {#necessity-loss}
+
+**[P]** Let the nominal signal be $c_p+u\le B$ for fixed $u>0$. Any amount $0\le r<u$ may be diverted. Only the residual $z$ is recorded, so $R_p=(c_p,c_p+u]$.
+
+**[T]** A faithful receiver exists exactly when the number of predictive classes is at most $M$, where $Mu\le B<(M+1)u$. Every band contains one of $u,2u,\ldots,Mu$. Consecutive disjoint bands realize the converse. No return is required. With at most $m$ auxiliary labels the upper bound is $mM$ provided every residual remains possible with some label. With the **exact** complementary amount, $z+r$ recovers the nominal signal. Even at $B=2u$ a rational signal can then carry the infinite ray using $u=1$ and $c_j=1/(j+1)$. See the [capacity proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityScale.lean), [two-port control](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessitySplit.lean) and [experimental protocol](../../reference/falsifiability#necessity-trial).
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

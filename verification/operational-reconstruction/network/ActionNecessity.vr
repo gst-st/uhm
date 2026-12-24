@@ -1,0 +1,319 @@
+// R(i,z) says that physical state z can realize class i. Every
+// occupied z admits a successor. The transition relation N depends
+// only on the command and z. Every actual outcome must work for each
+// represented class. No selector, deterministic update or inverse.
+public theorem channel_overlap(
+    X:Type,Z:Type,A:Type,step:fn(A,X)->X,R:fn(X,Z)->Type,N:fn(A,Z,Z)->Type,
+    live:fn<a:meta A,i:meta X,z:meta Z,C:meta Type>(R(i,z),fn<u:meta Z>(N(a,z,u))->C)->C,
+    carry:fn<a:meta A,i:meta X,z:meta Z,u:meta Z>(R(i,z),N(a,z,u))->R(step(a,i),u),
+    x:X,y:X,b:Z,left:R(x,b),right:R(y,b),p:X,q:X,
+    path:fn<M:meta fn(X,X)->Type>(M(x,y),
+        fn<a:meta A,i:meta X,j:meta X>(M(i,j))->M(step(a,i),step(a,j)))->M(p,q),
+    C:Type,use:fn<z:meta Z>(R(p,z),R(q,z))->C):C
+proof {
+    have grow: forall a:A. forall i:X. forall j:X.
+          forall ih:fn(fn<z:meta Z>(R(i,z),R(j,z))->C)->C.
+          forall k:fn<u:meta Z>(R(step(a,i),u),R(step(a,j),u))->C. C
+        by intro(a), intro(i), intro(j), intro(ih), intro(k),
+           exact(ih(|z:Z| |l:R(i,z)| |r:R(j,z)| live(a,i,z,C,l,
+               |u:Z| |t:N(a,z,u)| k(u,carry(a,i,z,u,l,t),carry(a,j,z,u,r,t)))));
+    exact(path(|i:X,j:X| forall k:fn<z:meta Z>(R(i,z),R(j,z))->C. C,
+        |k:fn<z:meta Z>(R(x,z),R(y,z))->C| k(b,left,right),grow,use));
+}
+
+// A probe may itself have several physical outcomes, decoded by see.
+// Its enabled outcomes cannot depend on the hidden class either.
+// Compare every generated experiment without assuming a finite world,
+// finite alphabet, decidable equality or unique physical realization.
+public theorem channel_predict(
+    X:Type,Z:Type,A:Type,I:Type,W:Type,Y:Type,O:Type,
+    step:fn(A,X)->X,R:fn(X,Z)->Type,N:fn(A,Z,Z)->Type,
+    live:fn<a:meta A,i:meta X,z:meta Z,C:meta Type>(R(i,z),fn<u:meta Z>(N(a,z,u))->C)->C,
+    carry:fn<a:meta A,i:meta X,z:meta Z,u:meta Z>(R(i,z),N(a,z,u))->R(step(a,i),u),
+    e:W,cons:fn(A,W)->W,reply:fn(I,W,X)->Y,
+    first:fn<d:meta I,a:meta A,t:meta W,i:meta X>()->
+        Path<Y>(reply(d,cons(a,t),i),reply(d,t,step(a,i))),
+    probe:fn(I,Z,O)->Type,see:fn(I,O)->Y,
+    ready:fn<d:meta I,i:meta X,z:meta Z,C:meta Type>(R(i,z),fn<o:meta O>(probe(d,z,o))->C)->C,
+    exactRead:fn<d:meta I,i:meta X,z:meta Z,o:meta O>(R(i,z),probe(d,z,o))->
+        Path<Y>(reply(d,e,i),see(d,o)),
+    x:X,y:X,b:Z,left:R(x,b),right:R(y,b),d:I,w:W,
+    word:fn<M:meta fn(W)->Type>(M(e),fn<a:meta A,t:meta W>(M(t))->M(cons(a,t)))->M(w)
+    ):reply(d,w,x)==reply(d,w,y)
+proof {
+    have now: forall i:X. forall j:X. forall z:Z. forall l:R(i,z). forall r:R(j,z).
+          forall o:O. forall m:probe(d,z,o). reply(d,e,i)==reply(d,e,j)
+        by intro(i), intro(j), intro(z), intro(l), intro(r), intro(o), intro(m),
+           rewrite(exactRead(d,i,z,o,l,m)), rewrite(exactRead(d,j,z,o,r,m)), reflexivity;
+    have start: forall i:X. forall j:X. forall z:Z. forall l:R(i,z). forall r:R(j,z).
+          reply(d,e,i)==reply(d,e,j)
+        by intro(i), intro(j), intro(z), intro(l), intro(r),
+           exact(ready(d,i,z,reply(d,e,i)==reply(d,e,j),l,now(i,j,z,l,r)));
+    have grow: forall a:A. forall t:W.
+          forall ih:fn<i:meta X,j:meta X,z:meta Z>(R(i,z),R(j,z))->Path<Y>(reply(d,t,i),reply(d,t,j)).
+          forall i:X. forall j:X. forall z:Z. forall l:R(i,z). forall r:R(j,z).
+          reply(d,cons(a,t),i)==reply(d,cons(a,t),j)
+        by intro(a), intro(t), intro(ih), intro(i), intro(j), intro(z), intro(l), intro(r),
+           rewrite(first(d,a,t,i)), rewrite(first(d,a,t,j)),
+           exact(live(a,i,z,reply(d,t,step(a,i))==reply(d,t,step(a,j)),l,
+               |u:Z| |m:N(a,z,u)| ih(step(a,i),step(a,j),u,carry(a,i,z,u,l,m),carry(a,j,z,u,r,m))));
+    exact(word(|t:W| forall i:X. forall j:X. forall z:Z. forall l:R(i,z). forall r:R(j,z).
+        reply(d,t,i)==reply(d,t,j),start,grow,x,y,b,left,right));
+}
+
+// Fold over a finite list h of occupied physical slots meeting every
+// reachable class. Each listed slot supplies a reachable representative,
+// independently of earlier choices. L can be lists of representatives,
+// Fits(s,l) pointwise reachable realization of s by l (so equal lengths),
+// hit(k,l) membership in the projected list. key can be prediction class
+// once agreement under overlap has been proved. Duplicates are harmless.
+public theorem channel_cover(
+    X:Type,Z:Type,K:Type,T:Type,L:Type,R:fn(X,Z)->Type,reach:fn(X)->Type,key:fn(X)->K,
+    agree:fn<i:meta X,j:meta X,z:meta Z>(R(i,z),R(j,z))->Path<K>(key(i),key(j)),
+    nil:T,more:fn(Z,T)->T,has:fn(Z,T)->Type,
+    none:fn<u:meta Z,C:meta Type>(has(u,nil))->C,
+    split:fn<u:meta Z,z:meta Z,s:meta T,C:meta Type>(has(u,more(z,s)),
+        fn(Path<Z>(u,z))->C,fn(has(u,s))->C)->C,
+    h:T,table:fn<M:meta fn(T)->Type>(M(nil),fn<z:meta Z,s:meta T>(M(s),
+        fn<B:meta Type>(fn<j:meta X>(reach(j),R(j,z))->B)->B)->M(more(z,s)))->M(h),
+    meets:fn<i:meta X,C:meta Type>(reach(i),fn<u:meta Z>(R(i,u),has(u,h))->C)->C,
+    empty:L,add:fn(X,L)->L,Fits:fn(T,L)->Type,hit:fn(K,L)->Type,
+    start:Fits(nil,empty),
+    extend:fn<z:meta Z,s:meta T,j:meta X,l:meta L>(Fits(s,l),reach(j),R(j,z))->Fits(more(z,s),add(j,l)),
+    first:fn<j:meta X,l:meta L>()->hit(key(j),add(j,l)),
+    later:fn<k:meta K,j:meta X,l:meta L>(hit(k,l))->hit(k,add(j,l)),
+    C:Type,use:fn<l:meta L>(Fits(h,l),fn<i:meta X>(reach(i))->hit(key(i),l))->C):C
+proof {
+    have head: forall i:X. forall j:X. forall u:Z. forall z:Z. forall l:L.
+          forall r:R(i,u). forall e:Path<Z>(u,z). forall p:R(j,z). hit(key(i),add(j,l))
+        by intro(i), intro(j), intro(u), intro(z), intro(l), intro(r), intro(e),
+           rewrite < e, intro(p), rewrite(agree(i,j,u,r,p)), exact(first(j,l));
+    exact(table(|s:T| forall f:fn<l:meta L>(Fits(s,l),
+           fn<i:meta X,u:meta Z>(R(i,u),has(u,s))->hit(key(i),l))->C. C,
+        |f:fn<l:meta L>(Fits(nil,l),fn<i:meta X,u:meta Z>(R(i,u),has(u,nil))->hit(key(i),l))->C|
+        f(empty,start,|i:X| |u:Z| |r:R(i,u)| |m:has(u,nil)| none(u,hit(key(i),empty),m)),
+        |z:Z| |s:T| |ih:fn(fn<l:meta L>(Fits(s,l),fn<i:meta X,u:meta Z>(R(i,u),has(u,s))->hit(key(i),l))->C)->C|
+        |occupied:fn<B:meta Type>(fn<j:meta X>(reach(j),R(j,z))->B)->B|
+        |f:fn<l:meta L>(Fits(more(z,s),l),fn<i:meta X,u:meta Z>(R(i,u),has(u,more(z,s)))->hit(key(i),l))->C|
+        ih(|l:L| |fit:Fits(s,l)| |old:fn<i:meta X,u:meta Z>(R(i,u),has(u,s))->hit(key(i),l)|
+           occupied(C,|j:X| |a:reach(j)| |p:R(j,z)|
+             f(add(j,l),extend(z,s,j,l,fit,a,p),|i:X| |u:Z| |r:R(i,u)| |m:has(u,more(z,s))|
+               split(u,z,s,hit(key(i),add(j,l)),m,
+                 |e:Path<Z>(u,z)| head(i,j,u,z,l,r,e,p),
+                 |n:has(u,s)| later(key(i),j,l,old(i,u,r,n)))))),
+        |l:L| |fit:Fits(h,l)| |all:fn<i:meta X,u:meta Z>(R(i,u),has(u,h))->hit(key(i),l)|
+        use(l,fit,|i:X| |a:reach(i)| meets(i,hit(key(i),l),a,all(i)))));
+}
+
+// Compose two uncertain channels. A physical transition on D must
+// lift to SOME matching transition on Z for each current intermediary.
+// The inner channel accepts every such lift. Track the intermediary
+// along every actual physical trajectory, without choosing it globally.
+public theorem channel_compose(
+    X:Type,Z:Type,D:Type,A:Type,step:fn(A,X)->X,
+    R:fn(X,Z)->Type,S:fn(Z,D)->Type,N:fn(A,Z,Z)->Type,P:fn(A,D,D)->Type,
+    inner:fn<a:meta A,i:meta X,z:meta Z,u:meta Z>(R(i,z),N(a,z,u))->R(step(a,i),u),
+    outer:fn<a:meta A,z:meta Z,d:meta D,e:meta D,C:meta Type>(S(z,d),P(a,d,e),
+        fn<u:meta Z>(N(a,z,u),S(u,e))->C)->C,
+    x:X,b:Z,p:D,high:R(x,b),low:S(b,p),y:X,q:D,
+    path:fn<M:meta fn(X,D)->Type>(M(x,p),
+        fn<a:meta A,i:meta X,d:meta D,e:meta D>(M(i,d),P(a,d,e))->M(step(a,i),e))->M(y,q),
+    C:Type,use:fn<z:meta Z>(R(y,z),S(z,q))->C):C
+proof {
+    have grow: forall a:A. forall i:X. forall d:D. forall e:D.
+          forall ih:fn(fn<z:meta Z>(R(i,z),S(z,d))->C)->C. forall edge:P(a,d,e).
+          forall k:fn<u:meta Z>(R(step(a,i),u),S(u,e))->C. C
+        by intro(a), intro(i), intro(d), intro(e), intro(ih), intro(edge), intro(k),
+           exact(ih(|z:Z| |h:R(i,z)| |l:S(z,d)| outer(a,z,d,e,C,l,edge,
+               |u:Z| |t:N(a,z,u)| |r:S(u,e)| k(u,inner(a,i,z,u,h,t),r))));
+    exact(path(|i:X,d:D| forall k:fn<z:meta Z>(R(i,z),S(z,d))->C. C,
+        |k:fn<z:meta Z>(R(x,z),S(z,p))->C| k(b,high,low),grow,use));
+}
+
+// The separating challenge may be a whole block of contacts chosen
+// independently for each pair. Its execution has a nonempty set of
+// outcomes depending only on the physical realization. If a common
+// allowed outcome on the chosen challenge identifies the two indices,
+// any selection of one realization per index must be injective.
+public theorem channel_pack(
+    I:Type,Z:Type,Q:Type,O:Type,place:fn(I)->Z,actual:fn(Q,Z,O)->Type,allow:fn(I,Q,O)->Type,
+    ready:fn<i:meta I,q:meta Q,C:meta Type>(fn<o:meta O>(actual(q,place(i),o))->C)->C,
+    valid:fn<i:meta I,q:meta Q,o:meta O>(actual(q,place(i),o))->allow(i,q,o),
+    test:fn<i:meta I,j:meta I,C:meta Type>(fn<q:meta Q>(
+        fn<o:meta O>(allow(i,q,o),allow(j,q,o))->Path<I>(i,j))->C)->C,
+    x:I,y:I,same:Path<Z>(place(x),place(y))):x==y
+proof {
+    have share: forall q:Q. forall o:O. forall h:actual(q,place(x),o). actual(q,place(y),o)
+        by intro(q), intro(o), intro(h), rewrite < same, exact(h);
+    exact(test(x,y,x==y,|q:Q| |w:fn<o:meta O>(allow(x,q,o),allow(y,q,o))->Path<I>(x,y)|
+        ready(x,q,x==y,|o:O| |h:actual(q,place(x),o)| w(o,valid(x,q,o,h),valid(y,q,o,share(q,o,h))))));
+}
+
+// Localize a hidden dependence. track(t,i,j,z) can be the common
+// prefixes actually executable up to the remaining suffix t. Here
+// the physical transitions N ARE allowed to consult a hidden state.
+// If a common prefix can finish, some final observation must meet both
+// demands. A word with conflicting demands therefore exposes an edge
+// enabled on the left but forbidden on the right, at a common prefix.
+// Extracting the edge uses explicit decidability of physical admission.
+public theorem channel_bypass(
+    X:Type,Z:Type,A:Type,W:Type,O:Type,Void:Type,step:fn(A,X)->X,
+    e:W,cons:fn(A,W)->W,N:fn(A,X,Z,Z)->Type,track:fn(W,X,X,Z)->Type,D:fn(W,X,O)->Type,
+    back:fn<a:meta A,t:meta W,i:meta X,o:meta O>(D(t,step(a,i),o))->D(cons(a,t),i,o),
+    common:fn<i:meta X,j:meta X,z:meta Z,C:meta Type>(track(e,i,j,z),
+        fn<o:meta O>(D(e,i,o),D(e,j,o))->C)->C,
+    live:fn<a:meta A,t:meta W,i:meta X,j:meta X,z:meta Z,C:meta Type>(track(cons(a,t),i,j,z),
+        fn<u:meta Z>(N(a,i,z,u))->C)->C,
+    follow:fn<a:meta A,t:meta W,i:meta X,j:meta X,z:meta Z,u:meta Z>(
+        track(cons(a,t),i,j,z),N(a,i,z,u),N(a,j,z,u))->track(t,step(a,i),step(a,j),u),
+    decide:fn<a:meta A,j:meta X,z:meta Z,u:meta Z,C:meta Type>(
+        fn(N(a,j,z,u))->C,fn(fn(N(a,j,z,u))->Void)->C)->C,
+    w:W,word:fn<M:meta fn(W)->Type>(M(e),fn<a:meta A,t:meta W>(M(t))->M(cons(a,t)))->M(w),
+    x:X,y:X,b:Z,start:track(w,x,y,b),conflict:fn<o:meta O>(D(w,x,o),D(w,y,o))->Void,
+    C:Type,absurd:fn(Void)->C,
+    use:fn<a:meta A,t:meta W,i:meta X,j:meta X,z:meta Z,u:meta Z>(
+        track(cons(a,t),i,j,z),N(a,i,z,u),fn(N(a,j,z,u))->Void)->C):C
+proof {
+    have stop: forall i:X. forall j:X. forall z:Z. forall h:track(e,i,j,z).
+          forall no:fn<o:meta O>(D(e,i,o),D(e,j,o))->Void. C
+        by intro(i), intro(j), intro(z), intro(h), intro(no), exact(absurd(common(i,j,z,Void,h,no)));
+    have grow: forall a:A. forall t:W.
+          forall ih:fn<i:meta X,j:meta X,z:meta Z>(track(t,i,j,z),
+              fn<o:meta O>(D(t,i,o),D(t,j,o))->Void)->C.
+          forall i:X. forall j:X. forall z:Z. forall h:track(cons(a,t),i,j,z).
+          forall no:fn<o:meta O>(D(cons(a,t),i,o),D(cons(a,t),j,o))->Void. C
+        by intro(a), intro(t), intro(ih), intro(i), intro(j), intro(z), intro(h), intro(no),
+           exact(live(a,t,i,j,z,C,h,|u:Z| |p:N(a,i,z,u)| decide(a,j,z,u,C,
+               |q:N(a,j,z,u)| ih(step(a,i),step(a,j),u,follow(a,t,i,j,z,u,h,p,q),
+                 |o:O| |l:D(t,step(a,i),o)| |r:D(t,step(a,j),o)|
+                    no(o,back(a,t,i,o,l),back(a,t,j,o,r))),
+               |q:fn(N(a,j,z,u))->Void| use(a,t,i,j,z,u,h,p,q))));
+    exact(word(|t:W| forall i:X. forall j:X. forall z:Z. forall h:track(t,i,j,z).
+        forall no:fn<o:meta O>(D(t,i,o),D(t,j,o))->Void. C,stop,grow,x,y,b,start,conflict));
+}
+
+// The certificate is an actual trajectory of THIS receiver, with
+// each physical edge paired with the command on the logical source.
+// Ending in the original signal set suffices for return of its key.
+// There is no assumption of a reset of the microscopic state.
+public theorem channel_return(
+    X:Type,Q:Type,A:Type,W:Type,K:Type,step:fn(A,X)->X,run:fn(W,X)->X,e:W,snoc:fn(W,A)->W,
+    R:fn(X,Q)->Type,N:fn(A,Q,Q)->Type,key:fn(X)->K,
+    carry:fn<a:meta A,i:meta X,z:meta Q,u:meta Q>(R(i,z),N(a,z,u))->R(step(a,i),u),
+    agree:fn<i:meta X,j:meta X,z:meta Q>(R(i,z),R(j,z))->Path<K>(key(i),key(j)),
+    x:X,o:X,b:Q,t:Q,w:W,start:R(x,b),finish:R(o,t),empty:Path<X>(run(e,x),x),
+    last:fn<s:meta W,a:meta A>()->Path<X>(run(snoc(s,a),x),step(a,run(s,x))),
+    route:fn<M:meta fn(W,Q)->Type>(M(e,b),
+        fn<s:meta W,a:meta A,z:meta Q,u:meta Q>(M(s,z),N(a,z,u))->M(snoc(s,a),u))->M(w,t)
+    ):key(run(w,x))==key(o)
+proof {
+    have base: R(run(e,x),b) by rewrite(empty), exact(start);
+    have grow: forall s:W. forall a:A. forall z:Q. forall u:Q.
+          forall h:R(run(s,x),z). forall n:N(a,z,u). R(run(snoc(s,a),x),u)
+        by intro(s), intro(a), intro(z), intro(u), intro(h), intro(n),
+           rewrite(last(s,a)), exact(carry(a,run(s,x),z,u,h,n));
+    exact(agree(run(w,x),o,t,route(|s:W,z:Q| R(run(s,x),z),base,grow),finish));
+}
+
+// Signal at i occupies (c(i),twice(c(i))]. A successful physical
+// return starts at z in the current band and ends at t in the initial
+// band without gain. If c(x) is low, z itself lies in the initial
+// band, forcing equality of keys. If c(x) is high, use x unchanged.
+// The resulting representative is high enough for the ladder below.
+public theorem channel_reduce(
+    X:Type,Q:Type,K:Type,Void:Type,c:fn(X)->Q,key:fn(X)->K,twice:fn(Q)->Q,L:fn(Q,Q)->Type,
+    refl:fn<u:meta Q>()->L(u,u),
+    trans:fn<u:meta Q,v:meta Q,r:meta Q>(L(u,v),L(v,r))->L(u,r),
+    mono:fn<u:meta Q,v:meta Q>(L(u,v))->L(twice(u),twice(v)),
+    agree:fn<i:meta X,j:meta X,u:meta Q>(
+        fn(L(u,c(i)))->Void,L(u,twice(c(i))),fn(L(u,c(j)))->Void,L(u,twice(c(j))))
+        ->Path<K>(key(i),key(j)),
+    o:X,x:X,b:Q,cap:fn<i:meta X>()->L(twice(c(i)),b),
+    compare:fn<C:meta Type>(fn(L(c(o),c(x)))->C,fn(L(c(x),c(o)))->C)->C,
+    z:Q,t:Q,strict:fn(L(z,c(x)))->Void,top:L(z,twice(c(x))),
+    returned:fn(L(t,c(o)))->Void,noGain:L(t,z),
+    C:Type,use:fn<j:meta X>(Path<K>(key(x),key(j)),L(c(o),c(j)),L(twice(c(j)),b))->C):C
+proof {
+    have above: forall h:L(z,c(o)). Void
+        by intro(h), exact(returned(trans(t,z,c(o),noGain,h)));
+    have low: forall h:L(c(x),c(o)). key(x)==key(o)
+        by intro(h), exact(agree(x,o,z,strict,top,above,
+            trans(z,twice(c(x)),twice(c(o)),top,mono(c(x),c(o),h))));
+    exact(compare(C,|h:L(c(o),c(x))| use(x,@builtin_refl(key(x)),h,cap(x)),
+        |h:L(c(x),c(o))| use(o,low(h),refl(c(o)),cap(o))));
+}
+
+// Start at a and record each successive doubling, ending at h.
+// For a <= c and twice(c) <= b, some recorded mark lies in the
+// band (c,twice(c)]. The cut beyond the last level forces a
+// crossing. Only comparisons with c are needed along the ladder.
+public theorem channel_levels(
+    Q:Type,T:Type,Void:Type,twice:fn(Q)->Q,L:fn(Q,Q)->Type,
+    trans:fn<u:meta Q,v:meta Q,r:meta Q>(L(u,v),L(v,r))->L(u,r),
+    mono:fn<u:meta Q,v:meta Q>(L(u,v))->L(twice(u),twice(v)),
+    nil:T,add:fn(Q,T)->T,has:fn(Q,T)->Type,
+    first:fn<u:meta Q,s:meta T>()->has(u,add(u,s)),
+    later:fn<u:meta Q,v:meta Q,s:meta T>(has(u,s))->has(u,add(v,s)),
+    a:Q,h:Q,k:T,ladder:fn<M:meta fn(Q,T)->Type>(M(a,nil),
+        fn<u:meta Q,s:meta T>(M(u,s))->M(twice(u),add(twice(u),s)))->M(h,k),
+    b:Q,c:Q,low:L(a,c),high:L(twice(c),b),cut:fn(L(twice(h),b))->Void,
+    decide:fn<u:meta Q,C:meta Type>(fn(L(u,c))->C,fn(fn(L(u,c))->Void)->C)->C,
+    C:Type,absurd:fn(Void)->C,
+    use:fn<z:meta Q>(has(z,k),fn(L(z,c))->Void,L(z,twice(c)))->C):C
+proof {
+    have stop: forall r:L(h,c). Void
+        by intro(r), exact(cut(trans(twice(h),twice(c),b,mono(h,c,r),high)));
+    exact(ladder(|u:Q,s:T| forall no:fn(L(u,c))->Void.
+          forall f:fn<z:meta Q>(has(z,s),fn(L(z,c))->Void,L(z,twice(c)))->C. C,
+        |no:fn(L(a,c))->Void| |f:fn<z:meta Q>(has(z,nil),fn(L(z,c))->Void,L(z,twice(c)))->C|
+        absurd(no(low)),
+        |u:Q| |s:T|
+        |ih:fn(fn(L(u,c))->Void,fn<z:meta Q>(has(z,s),fn(L(z,c))->Void,L(z,twice(c)))->C)->C|
+        |no:fn(L(twice(u),c))->Void|
+        |f:fn<z:meta Q>(has(z,add(twice(u),s)),fn(L(z,c))->Void,L(z,twice(c)))->C|
+        decide(u,C,
+            |r:L(u,c)| f(twice(u),first(twice(u),s),no,mono(u,c,r)),
+            |n:fn(L(u,c))->Void| ih(n,|z:Q| |m:has(z,s)| |p:fn(L(z,c))->Void| |q:L(z,twice(c))|
+              f(z,later(z,twice(u),s,m),p,q))),
+        stop,use));
+}
+
+// Converse for a class-indexed receiver. Start at the admitted peak
+// of the current class. A logical return word admits an actual path.
+// The endpoint belongs to the initial class and is bounded by its
+// peak, hence no higher than the chosen start if the peaks are ordered.
+public theorem channel_lift(
+    X:Type,Q:Type,A:Type,W:Type,K:Type,step:fn(A,X)->X,run:fn(W,X)->X,e:W,snoc:fn(W,A)->W,
+    key:fn(X)->K,R:fn(K,Q)->Type,N:fn(A,Q,Q)->Type,peak:fn(K)->Q,L:fn(Q,Q)->Type,
+    trans:fn<u:meta Q,v:meta Q,r:meta Q>(L(u,v),L(v,r))->L(u,r),
+    live:fn<a:meta A,i:meta X,z:meta Q,C:meta Type>(R(key(i),z),fn<u:meta Q>(N(a,z,u))->C)->C,
+    carry:fn<a:meta A,i:meta X,z:meta Q,u:meta Q>(R(key(i),z),N(a,z,u))->R(key(step(a,i)),u),
+    bound:fn<k:meta K,t:meta Q>(R(k,t))->L(t,peak(k)),
+    route:fn(W,Q,Q)->Type,
+    x:X,o:X,b:Q,origin:Path<Q>(peak(key(x)),b),present:R(key(x),b),ordered:L(peak(key(o)),peak(key(x))),
+    seed:route(e,b,b),
+    extend:fn<s:meta W,a:meta A,z:meta Q,u:meta Q>(route(s,b,z),N(a,z,u))->route(snoc(s,a),b,u),
+    empty:Path<X>(run(e,x),x),
+    last:fn<s:meta W,a:meta A>()->Path<X>(run(snoc(s,a),x),step(a,run(s,x))),
+    w:W,word:fn<M:meta fn(W)->Type>(M(e),fn<s:meta W,a:meta A>(M(s))->M(snoc(s,a)))->M(w),
+    back:Path<K>(key(run(w,x)),key(o)),
+    C:Type,use:fn<t:meta Q>(route(w,b,t),R(key(o),t),L(t,b))->C):C
+proof {
+    have base: R(key(run(e,x)),b) by rewrite(empty), exact(present);
+    have lower: L(peak(key(o)),b) by rewrite < origin, exact(ordered);
+    have advance: forall s:W. forall a:A. forall z:Q. forall u:Q.
+          forall r:R(key(run(s,x)),z). forall n:N(a,z,u). R(key(run(snoc(s,a),x)),u)
+        by intro(s), intro(a), intro(z), intro(u), intro(r), intro(n),
+           rewrite(last(s,a)), exact(carry(a,run(s,x),z,u,r,n));
+    have finish: forall t:Q. forall h:R(key(run(w,x)),t). R(key(o),t)
+        by intro(t), intro(h), rewrite < back, exact(h);
+    exact(word(|s:W| forall f:fn<z:meta Q>(route(s,b,z),R(key(run(s,x)),z))->C. C,
+        |f:fn<z:meta Q>(route(e,b,z),R(key(run(e,x)),z))->C| f(b,seed,base),
+        |s:W| |a:A| |ih:fn(fn<z:meta Q>(route(s,b,z),R(key(run(s,x)),z))->C)->C|
+        |f:fn<u:meta Q>(route(snoc(s,a),b,u),R(key(run(snoc(s,a),x)),u))->C|
+        ih(|z:Q| |p:route(s,b,z)| |r:R(key(run(s,x)),z)|
+            live(a,run(s,x),z,C,r,|u:Q| |n:N(a,z,u)|
+              f(u,extend(s,a,z,u,p,n),advance(s,a,z,u,r,n)))),
+        |t:Q| |p:route(w,b,t)| |r:R(key(run(w,x)),t)|
+        use(t,p,finish(t,r),trans(t,peak(key(o)),b,bound(key(o),t,finish(t,r)),lower))));
+}
