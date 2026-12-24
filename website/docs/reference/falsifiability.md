@@ -549,6 +549,16 @@ Separately start trials every $2H$ ticks instead of every $2H+1$. Expect one rep
 
 All three agree on both axes, pass the external balance for **every** pair of pulses and have the same sum on any pair related by a quarter turn. For the inputs above, the recorder with a ten-step return gives respectively $(3,7)$, $(5,5)$ and $(7,3)$. Only the middle result passes all four internal routes. Thus the first channel alone separates the three possibilities with the same total debit and return length. [Exact classification and prediction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseMeter.lean). The calibration uses analog readings. Only the event counts are withheld.
 
+### Did the apparatus return or just hide a record? {#delay-trial}
+
+[Pr] Freeze the initial preparation, sensor, delays, controls, reset alphabet, hidden-state bound, gain, debit and observation window before examining the event counts.
+
+1. Compare a one-tick signal with itself and with the blank through all scheduled delays. A pair that coincides only after one further tick rejects immediate cancellation. A periodic orbit can pass cancellation but contradicts exact calibration at unbounded amplitude. [Clock criterion](../core/foundations/selection-of-dynamics#delay-origin)
+2. Test independent reset inputs, including nonblank words. For a binary device with one extra reset per use, eight uses need at least $256h$ final hidden configurations. Include the controller and spent tape. Reusing the very same tape without clearing it tests whether the apparent return was only visible. Omitting a possible record invalidates the capacity estimate.
+3. Check the aggregate reverse conversion separately. Losses can make every individual forward test pass while changing the shares. Requiring the sum alone permits redistribution across ports. Only compare event counts with the [prediction](../physics/quantum-mechanics/measurement#reset-origin) after the conversion protocols have been independently established. Existence of an abstract injection fitted to the counts is insufficient.
+
+[Executable controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/DelayDynamics.lean) cover all 1,114 labelled maps with a selected initial state on one through four states. The comparison probe agrees with direct merger detection in all cases, with 626 passing and 488 failing. A separate test uses 511 binary strings of lengths zero through eight. Two register updates transfer the full word and clear the first register. The idle control fails on every nonzero input. These are model checks.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

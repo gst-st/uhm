@@ -1060,6 +1060,83 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def order(name):
+        """Two three-input tests, single-tick words and reversible cascades."""
+        a, b, c, d, e, f, g, h = 'abcdefgh'
+        i, j, k, t, u, v, x, y, z = 'ijktuvxyz'
+
+        def eq(first, second, domain='X'):
+            return 'id', domain, first, second
+
+        if name in ('decode', 'injective'):
+            enc, dec, forward, back = map(op, ('enc', 'dec', 'f', 'g'))
+            args = [
+                *((ty, universe) for ty in 'PQR'),
+                ('enc', arity('P', 'Q')), ('dec', arity('Q', 'P')),
+                ('f', arity('Q', 'R')), ('g', arity('R', 'Q')),
+                ('first', quantify([(i, 'P')], eq(dec(enc(i)), i, 'P'))),
+                ('second', quantify([(j, 'Q')], eq(back(forward(j)), j, 'Q'))),
+                (x, 'P')]
+            if name == 'decode':
+                return telescope(args, eq(dec(back(forward(enc(x)))), x, 'P'))
+            same = eq(forward(enc(x)), forward(enc(y)), 'R')
+            return telescope([*args, (y, 'P'), ('same', same)], eq(x, y, 'P'))
+
+        binary = arity('X', 'X', 'X')
+        if name in ('ticks', 'words'):
+            m, pred, pair, compare = map(op, ('m', 'M', 'p', 'D'))
+            assoc = quantify(xs('ijk'), eq(m(m(i, j), k), m(i, m(j, k))))
+            if name == 'ticks':
+                def generated(end):
+                    step = quantify(xs(i), arity(pred(i), pred(m(i, t))))
+                    return quantify([('M', arity('X', universe))], arity(pred(z), step, pred(end)))
+
+                return telescope([
+                    ('X', universe), *xs('zt'), ('m', binary),
+                    ('l', quantify(xs(i), eq(m(z, i), i))), ('r', quantify(xs(i), eq(m(i, z), i))),
+                    ('assoc', assoc), *xs('xy'), ('first', generated(x)), ('second', generated(y))],
+                    eq(m(x, y), m(y, x)))
+            law = eq(compare(pair(i, j), pair(u, v)), pair(m(i, v), m(j, u)), 'P')
+            p1, p2, p3, p4 = pair(a, b), pair(c, d), pair(e, f), pair(g, h)
+            return telescope([
+                ('X', universe), ('P', universe), ('m', binary),
+                ('p', arity('X', 'X', 'P')), ('D', arity('P', 'P', 'P')), ('assoc', assoc),
+                ('comm', quantify(xs('ij'), eq(m(i, j), m(j, i)))),
+                ('compare', quantify(xs('ijuv'), law)), *xs('abcdefgh')],
+                eq(compare(compare(p1, p2), compare(p3, p4)),
+                   compare(compare(p1, p3), compare(p2, p4)), 'P'))
+
+        sub = op('F')
+        args = [('X', universe), (z, 'X'), ('F', binary),
+                ('low', quantify(xs(i), eq(sub(i, z), i)))]
+        dark = ('dark', quantify(xs(i), eq(sub(i, i), z)))
+
+        def drift(a, b, c):
+            return eq(sub(sub(a, c), sub(b, c)), sub(a, b))
+
+        def commute(a, b, c):
+            return eq(sub(sub(a, b), c), sub(sub(a, c), b))
+
+        def square(a, b, c, d):
+            return eq(sub(sub(a, b), sub(c, d)), sub(sub(a, c), sub(b, d)))
+
+        common = ('drift', quantify(xs('ijk'), drift(i, j, k)))
+        med = ('med', quantify(xs('ijuv'), square(i, j, u, v)))
+        if name == 'restore':
+            return telescope([*args, common, *xs('xt')], eq(sub(sub(x, t), sub(z, t)), x))
+        if name == 'cancel_signal':
+            return telescope([*args, common, *xs('xyt'), ('same', eq(sub(x, t), sub(y, t)))], eq(x, y))
+        if name == 'cancel_reference':
+            return telescope([*args, dark, common, *xs('xyt'), ('same', eq(sub(t, x), sub(t, y)))], eq(x, y))
+        if name == 'interchange':
+            return telescope([*args, common, ('commute', quantify(xs('ijk'), commute(i, j, k))),
+                              *xs('abcd')], square(a, b, c, d))
+        if name == 'drift':
+            return telescope([*args, dark, med, *xs('xyt')], drift(x, y, t))
+        if name == 'commute':
+            return telescope([*args, med, *xs('xyt')], commute(x, y, t))
+        raise ValueError(name)
+
     def phase(name):
         """Contact responses, inversion and the passive signed exchange."""
         i, j, k, t, u, v, w, x, y, z = 'ijktuvwxyz'
@@ -2838,6 +2915,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'phase_' + name: (lambda key=name: phase(key))
                for name in ('reflect', 'through', 'idle', 'compare', 'batch', 'recover',
                             'compensate', 'common', 'difference', 'swap', 'assoc', 'reverse', 'word', 'passive')},
+            **{'order_' + name: (lambda key=name: order(key))
+               for name in ('restore', 'cancel_signal', 'cancel_reference', 'interchange', 'drift',
+                            'commute', 'ticks', 'words', 'decode', 'injective')},
             **{'branch_' + name: (lambda key=name: branch(key))
                for name in ('update', 'fixed', 'emit', 'window', 'cycle', 'balance')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
@@ -3240,6 +3320,40 @@ def install(app, arity, quantify, telescope, universe):
         # under one signed interchange on the pair (1,0).
         ('ActionInterference.vr', 'pi-id', 'phase_passive', None,
          'L(q(J(p(i,j))),q(p(i,j)))', 'L(q(J(J(p(i,j)))),q(p(i,j)))'),
+        # Subtracting t again on integers loses twice t.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_restore', None,
+         '):F(F(x,t),F(z,t))==x', '):F(F(x,t),F(t,z))==x'),
+        # Truncated subtraction passes drift at zero but identifies 0 and 1 at reference 1.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_cancel_signal', None,
+         'F(F(i,k),F(j,k)),F(i,j)),\n    x:X,y:X,t:X,same:Path<X>(F(x,t)',
+         'F(F(i,z),F(j,z)),F(i,j)),\n    x:X,y:X,t:X,same:Path<X>(F(x,t)'),
+        # First projection passes the blank diagonal and forgets every reference.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_cancel_reference', None,
+         'Path<X>(F(i,i),z),\n    drift:', 'Path<X>(F(z,z),z),\n    drift:'),
+        # Right division in S3 passes drift and commutation with the identity.
+        # Set a=d=identity and take b,c to be noncommuting transpositions.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_interchange', None,
+         'Path<X>(F(F(i,j),k),F(F(i,k),j))', 'Path<X>(F(F(i,j),z),F(F(i,z),j))'),
+        # Addition on integers adds the common reference twice.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_drift', None,
+         'Path<X>(F(i,i),z),\n    med:', 'Path<X>(F(z,z),z),\n    med:'),
+        # Second projection preserves the blank alone and returns the last reference.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_commute', None,
+         'Path<X>(F(i,z),i),\n    med:', 'Path<X>(F(z,z),z),\n    med:'),
+        # In the free monoid choose x=t and y a different letter.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_ticks', None,
+         'M(m(i,t)))->M(y)', 'M(m(i,y)))->M(y)'),
+        # Take d,f to be different letters and all other words empty.
+        # The first coordinates then read df and fd.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_words', None,
+         'Path<X>(m(i,j),m(j,i))', 'Path<X>(m(i,i),m(i,i))'),
+        # A constant encoder and decoder keep the encoded image but lose the input.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_decode', None,
+         'Path<P>(dec(enc(i)),i),\n    second:fn<j:meta Q>()->Path<Q>(g(f(j)),j),\n    x:P)',
+         'Path<Q>(enc(dec(enc(i))),enc(i)),\n    second:fn<j:meta Q>()->Path<Q>(g(f(j)),j),\n    x:P)'),
+        # Even with enc=dec=id, a constant final f identifies distinct inputs.
+        ('ActionOrderBudget.vr', 'pi-id', 'order_injective', None,
+         'Path<Q>(g(f(j)),j),\n    x:P,y:P', 'Path<R>(f(g(f(j))),f(j)),\n    x:P,y:P'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

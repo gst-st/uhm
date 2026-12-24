@@ -182,6 +182,54 @@ registration bridge are checked in Lean. These conditional results do
 not imply that a particular physical source supplies the commands,
 reproduces the pulses or has a common passive accounting system.
 
+## Does one action imply order independence and a resource limit?
+
+* [Reference tests](../ActicaOrderTest.lean) separate shared drift from
+  schedule interchange. The triangle and the Boolean cut witness the
+  two independent failures. [Delay pairs](../ActicaDelayPair.lean) cross
+  two tracks of one repeated program. Row and column words coincide
+  before measuring. Cancellation against a blank in all future tests
+  is equivalent to absence of a new merger on the orbit. Eventual
+  coincidence erases transient offsets. It can require unbounded waiting.
+* [Scale](../ActicaDelayScale.lean) characterizes mathematical existence
+  of a calibrated nonzero meter on the whole generated grid by injectivity
+  of the orbit. A periodic orbit can still pass the comparison laws.
+  The construction of the square witnesses consistency only.
+* [Reset capacity](../ActicaResetCapacity.lean) and [batch threshold](../ActicaResetBound.lean)
+  count all initial strings and hidden states. One excess reset in each
+  of k runs multiplies the necessary final hidden state count by at least
+  b^k. A free supply of blank tape attains that counting bound. It does
+  not supply a conversion between information and physical energy.
+* [Local updates](../ActicaResetCircuit.lean) compute the drive from
+  registers other than the target. For each fixed drive the target map
+  need only be injective. This is necessary for all programs, by testing
+  a single constant drive. Allowing the target to choose its own drive
+  would permit destructive self-comparison. [Fixed ports](../ActicaResetBoundary.lean)
+  require one bank across all settings, with distinct roles for dirty
+  inputs and released blanks. Its idle program cannot clear nonzero words.
+  The two-register construction moves the actual data and clears the
+  original register for any feasible integer pair of rates.
+* [Shared clock](../ActicaSharedClock.lean) obtains clock cancellation
+  and capacity bounds from the same primitive update, then derives the
+  feedback protocol under explicit tests of the resource conversions.
+  [Registration](../ActicaResetCounts.lean) uses one forward conversion
+  per channel and one aggregate reverse conversion on the observed window.
+  The latter prevents dissipation from changing the ratios. Formal
+  existence of programs with the observed costs cannot establish that
+  a physical meter actually implements them. The [consistency
+  witness](../ActicaResetWitness.lean) constructs an injective tick
+  on two integer registers and realizes the complete calibration with
+  one bank. For that bank and nonnegative readings the conversion
+  tests are equivalent to the square calibration. Thus the conversions
+  must be fixed and tested independently to have predictive force.
+
+The [Verum proofs](ActionOrderBudget.vr) cover restoration, cancellation,
+the equivalence with the two reference tests, composition of single-tick
+words, crossed comparison and preservation of injectivity under decoded
+cascades. The action realizations, counting and register implications are
+Lean proofs. Run [DelayDynamics](checks/DelayDynamics.lean) through
+`--origins-sweep` for the clock census and data-transfer controls.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

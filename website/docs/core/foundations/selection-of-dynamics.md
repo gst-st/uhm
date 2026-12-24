@@ -334,6 +334,32 @@ With two retained registers, read $M(x,y)=(x+y,x-y)$. To turn a pair, replace th
 
 **Limit of necessity.** In [models of the same thirteen conditions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseFreedom.lean), reversible local commands preserve a single occupied channel under every word. Even a refusal test separates all reachable results from the split output. One model lacks a quarter turn, a second implements it invisibly, a third exposes it by a reflection while keeping the total reading. The base laws therefore do not supply the comparator or identify phase blindness with conservation. [What forces a particular meter to be invariant?](/docs/physics/quantum-mechanics/measurement#phase-origin)
 
+### When does order disappear? {#delay-origin}
+
+**[T]** For a blank-preserving comparison with a dark diagonal, row–column interchange is equivalent to **two independent tests**.
+
+$$
+D(D(x,t),D(y,t))=D(x,y),\qquad D(D(x,y),t)=D(D(x,t),y).
+$$
+
+The first removes a shared reference. The second exchanges two successive references. Compare both answers of the four-input experiment with its last input. Removal reduces the result to the second test. The extra comparison can be undone using the reflected reference. Right division of the six symmetries of a triangle passes removal and fails exchange. The Boolean action $x\land\neg y$ passes exchange and fails removal. [Lean](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOrderTest.lean) · [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionOrderBudget.vr)
+
+**[P] A construction with one clock.** Repeat the same autonomous program $T$ from the same preparation $o$. Keep two tracks. A signal $(a,b)$ consists of two forward words. To compare two signals, cross the reference leads and concatenate the words on each track. A probe delays the tracks independently and tests whether the resulting states coincide. It never reads the program lengths.
+
+$$
+D((a,b),(c,d))=(a+d,b+c).
+$$
+
+**[T]** On these tracks both orders give identical words. All letters are copies of one action. No interchange of different actions is required. Against a blank the word is unchanged. Self-comparison adds the same delay to both tracks. It agrees with the blank under **every subsequent comparison** exactly when
+
+$$
+T^{i+1}o=T^{j+1}o\ \Longrightarrow\ T^io=T^jo.
+$$
+
+One direction follows by cancelling a common delay, including after further crossed connections. For the other, compare a one-tick signal with itself and probe with delays $i,j$. A newly merged pair distinguishes the result from the blank. Waiting until the tracks eventually agree removes this obstruction but can erase transient distinctions. No finite stopping rule for that alternative is assumed. [Proof on the Actica commands and Autogeny observations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaDelayPair.lean)
+
+A two-state alternation passes this test. It cannot support the exact nonzero calibration at all amplitudes. [Such a meter exists mathematically](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaDelayScale.lean) exactly when the orbit never repeats. Equal endpoints would identify two different pulse counts. Conversely, on a free orbit the coincidence tests recover the signed delay, so the squared reading is well defined on observable classes. This existence proof gives no reason to choose that particular reading. The [resource test](../../physics/quantum-mechanics/measurement#reset-origin) addresses the choice.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

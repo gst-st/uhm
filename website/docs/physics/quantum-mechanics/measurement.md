@@ -86,6 +86,26 @@ This also forces [distinct pulse counts](https://github.com/gst-st/uhm/blob/main
 
 [The event-count theorem](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPhaseExperiment.lean) combines these tests with the independent register conditions above. The square alone says nothing about which port reports next. The result fixes a reading on a lattice. A continuously tunable physical phase, the availability of the contacts in nature and the coupling to single events each need independent evidence. [Alternative experiment and rejection criteria](/docs/reference/falsifiability#address-trial)
 
+### What rules out a continuing hidden supply? {#reset-origin}
+
+**[P]** Test the capacity to reset an arbitrary register with $b>1$ values to a known blank. A supplied blank can accept one unknown symbol. Count every auxiliary register, control and discarded record in the boundary of the apparatus. Require only that for a fixed drive $t$ the local update $x\mapsto F(x,t)$ separates distinct inputs. Compute the drive from registers other than the one being overwritten. This restriction matters. Reading the target itself allows the destructive update $F(x,x)=0$ even when every fixed drive is reversible.
+
+**[T]** From the final configuration one recovers the unchanged registers, hence the drive and the original target uniquely on its image. [Every finite program](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaResetCircuit.lean) therefore preserves distinctions of the whole configuration. Repeating one such program supplies the [cancellation property of the clock](../../core/foundations/selection-of-dynamics#delay-origin). The same argument constrains its capacity to reset.
+
+Suppose one use supplies $i$ blanks and delivers $o$ resets. Run $k$ uses on independent data. Let $h>0$ count initial hidden states and $j$ bound the final ones. Every allowed initial hidden state must work with every input string. [Counting distinguishable configurations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaResetCapacity.lean) gives
+
+$$
+h b^{ko}\le j b^{ki},\qquad o\ge i\ \Longrightarrow\ j\ge h b^{k(o-i)}.
+$$
+
+A single batch with $j<h b^k$ precludes even one extra reset per use at integer rates. The threshold is [sharp for encodings](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaResetBound.lean). A fresh tape of $k$ symbols can hold the missing inputs. A visible return alone puts no bound on that tape.
+
+**Link to frequencies.** Fix [one input and output convention](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaResetBoundary.lean) for the whole experiment. A nonblank input cannot already count as a cleared output. Admit a charge only if a program clears all possible inputs with the given supply. For the external comparison, test both directions of the resource conversion. For the internal contact, test only the two successive passes and the two polarity trials. These conditions [imply the required balances](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSharedClock.lean).
+
+For the event register, require a forward conversion for each port and a single reverse conversion for their **aggregate**. Each actual debit is then at most its allocation. The reverse trial prevents their sum from falling short, so every port saturates its allocation. [This fixes the packet and Born ratios](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaResetCounts.lean) for the tested window with positive total response. A reverse trial per port is unnecessary.
+
+**Physical scope.** The unit here is a reset capability. The proof supplies no conversion to joules. Matching a meter and a recorded debit to independently executable resets is a physical hypothesis. Choosing those conversions after seeing the counts would restate the answer. [Discriminating tests](../../reference/falsifiability#delay-trial)
+
 ## 3. The Born rule {#3-правило-борна}
 
 The trace pairing is the probability postulate used here. Positivity and completeness of the projectors give $p_k\ge0$ and $\sum_kp_k=1$. For a pure state and $P_k=|a_k\rangle\langle a_k|$ this gives $|\langle a_k|\psi\rangle|^2$. Gleason’s theorem starts with a normalized, noncontextual, orthogonally additive probability assignment on the projectors of a complex Hilbert space of finite dimension at least three. Each such assignment has a unique representing density operator. Identifying the projectors with available tests and the representing operator with the preparation are physical premises. The topology of the state space supplies neither measurement frequencies nor the trace pairing.

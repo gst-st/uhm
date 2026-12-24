@@ -1,0 +1,152 @@
+// F is a comparison on signals, z a blank. A shared reference can be
+// removed from both inputs. Testing against z then gives an explicit
+// left inverse to the instruction that compares with t.
+public theorem order_restore(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<i:meta X>()->Path<X>(F(i,z),i),
+    drift:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(F(F(i,k),F(j,k)),F(i,j)),
+    x:X,t:X):F(F(x,t),F(z,t))==x
+proof {
+    rewrite(drift(x,z,t)); exact(low(x));
+}
+
+public theorem order_cancel_signal(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<i:meta X>()->Path<X>(F(i,z),i),
+    drift:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(F(F(i,k),F(j,k)),F(i,j)),
+    x:X,y:X,t:X,same:Path<X>(F(x,t),F(y,t))):x==y
+proof {
+    have undo: forall i:X. F(F(i,t),F(z,t))==i
+        by intro(i), rewrite(drift(i,z,t)), exact(low(i));
+    rewrite < undo(x); rewrite(same); exact(undo(y));
+}
+
+// A dark diagonal interchanges the roles of signal and reference on
+// reflection. The same recovery now distinguishes the two references.
+public theorem order_cancel_reference(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<i:meta X>()->Path<X>(F(i,z),i),
+    dark:fn<i:meta X>()->Path<X>(F(i,i),z),
+    drift:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(F(F(i,k),F(j,k)),F(i,j)),
+    x:X,y:X,t:X,same:Path<X>(F(t,x),F(t,y))):x==y
+proof {
+    have flip: forall i:X. F(z,F(t,i))==F(i,t)
+        by intro(i), rewrite < drift(i,t,i), rewrite(dark(i)), reflexivity;
+    have undo: forall i:X. F(F(z,F(t,i)),F(z,t))==i
+        by intro(i), rewrite(flip(i)), rewrite(drift(i,z,t)), exact(low(i));
+    rewrite < undo(x); rewrite(same); exact(undo(y));
+}
+
+// Compare both candidate answers once more with d. By commuting that
+// instruction past the second argument we can delete d by common drift.
+// The resulting three-input tests agree. Undo the final comparison.
+public theorem order_interchange(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<i:meta X>()->Path<X>(F(i,z),i),
+    drift:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(F(F(i,k),F(j,k)),F(i,j)),
+    commute:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(F(F(i,j),k),F(F(i,k),j)),
+    a:X,b:X,c:X,d:X):F(F(a,b),F(c,d))==F(F(a,c),F(b,d))
+proof {
+    have drop: forall i:X. forall j:X. F(F(i,F(j,d)),d)==F(i,j)
+        by intro(i), intro(j), rewrite(commute(i,F(j,d),d)), exact(drift(i,j,d));
+    have same: F(F(F(a,b),F(c,d)),d)==F(F(F(a,c),F(b,d)),d)
+        by rewrite(drop(F(a,b),c)), rewrite(drop(F(a,c),b)), exact(commute(a,b,c));
+    have undo: forall i:X. F(F(i,d),F(z,d))==i
+        by intro(i), rewrite(drift(i,z,d)), exact(low(i));
+    rewrite < undo(F(F(a,b),F(c,d))); rewrite(same); exact(undo(F(F(a,c),F(b,d))));
+}
+
+// Conversely, repeat the reference in the square, or leave its last
+// corner blank. Only the first specialization needs the dark diagonal.
+public theorem order_drift(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<i:meta X>()->Path<X>(F(i,z),i),
+    dark:fn<i:meta X>()->Path<X>(F(i,i),z),
+    med:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(F(i,j),F(u,v)),F(F(i,u),F(j,v))),
+    x:X,y:X,t:X):F(F(x,t),F(y,t))==F(x,y)
+proof {
+    rewrite(med(x,t,y,t)); rewrite(dark(t)); exact(low(F(x,y)));
+}
+
+public theorem order_commute(
+    X:Type,z:X,F:fn(X,X)->X,
+    low:fn<i:meta X>()->Path<X>(F(i,z),i),
+    med:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<X>(F(F(i,j),F(u,v)),F(F(i,u),F(j,v))),
+    x:X,y:X,t:X):F(F(x,y),t)==F(F(x,t),y)
+proof {
+    have square: F(F(x,y),F(t,z))==F(F(x,t),y)
+        by rewrite(med(x,y,t,z)), rewrite(low(y)), reflexivity;
+    have face: F(F(x,y),F(t,z))==F(F(x,y),t) by rewrite(low(t)), reflexivity;
+    rewrite < face; exact(square);
+}
+
+// Words built by appending the SAME tick commute. First move that
+// tick past y, then move every tick of x past y.
+public theorem order_ticks(
+    X:Type,z:X,t:X,m:fn(X,X)->X,
+    l:fn<i:meta X>()->Path<X>(m(z,i),i),r:fn<i:meta X>()->Path<X>(m(i,z),i),
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    x:X,y:X,
+    first:fn<M:meta fn(X)->Type>(M(z),fn<i:meta X>(M(i))->M(m(i,t)))->M(x),
+    second:fn<M:meta fn(X)->Type>(M(z),fn<i:meta X>(M(i))->M(m(i,t)))->M(y)
+    ):m(x,y)==m(y,x)
+proof {
+    have start: m(t,z)==m(z,t) by rewrite(r(t)), rewrite(l(t)), reflexivity;
+    have slide: forall i:X. forall h:Path<X>(m(t,i),m(i,t)). m(t,m(i,t))==m(m(i,t),t)
+        by intro(i), intro(h), rewrite < assoc(t,i,t), rewrite(h), reflexivity;
+    have tick: m(t,y)==m(y,t) by exact(second(|i:X| m(t,i)==m(i,t),start,slide));
+    have empty: m(z,y)==m(y,z) by rewrite(l(y)), rewrite(r(y)), reflexivity;
+    have step: forall i:X. forall h:Path<X>(m(i,y),m(y,i)). m(m(i,t),y)==m(y,m(i,t))
+        by intro(i), intro(h), rewrite(assoc(i,t,y)), rewrite(tick),
+           rewrite < assoc(i,y,t), rewrite(h), exact(assoc(y,i,t));
+    exact(first(|i:X| m(i,y)==m(y,i),empty,step));
+}
+
+// Pair comparison swaps the two words of the reference before
+// concatenation. Row and column comparisons are equal already as
+// raw pairs. No cancellation of matching words is required.
+public theorem order_words(
+    X:Type,P:Type,m:fn(X,X)->X,p:fn(X,X)->P,D:fn(P,P)->P,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    comm:fn<i:meta X,j:meta X>()->Path<X>(m(i,j),m(j,i)),
+    compare:fn<i:meta X,j:meta X,u:meta X,v:meta X>()->
+        Path<P>(D(p(i,j),p(u,v)),p(m(i,v),m(j,u))),
+    a:X,b:X,c:X,d:X,e:X,f:X,g:X,h:X):
+    D(D(p(a,b),p(c,d)),D(p(e,f),p(g,h)))==D(D(p(a,b),p(e,f)),D(p(c,d),p(g,h)))
+proof {
+    have swap: forall i:X. forall j:X. forall u:X. forall v:X.
+            m(m(i,j),m(u,v))==m(m(i,u),m(j,v))
+        by intro(i), intro(j), intro(u), intro(v), rewrite(assoc(i,j,m(u,v))),
+           rewrite < assoc(j,u,v), rewrite(comm(j,u)), rewrite(assoc(u,j,v)),
+           rewrite(assoc(i,u,m(j,v))), reflexivity;
+    rewrite(compare(a,b,c,d)); rewrite(compare(e,f,g,h));
+    rewrite(compare(m(a,d),m(b,c),m(e,h),m(f,g)));
+    rewrite(compare(a,b,e,f)); rewrite(compare(c,d,g,h));
+    rewrite(compare(m(a,f),m(b,e),m(c,h),m(d,g)));
+    rewrite(swap(a,d,f,g)); rewrite(swap(b,c,e,h)); reflexivity;
+}
+
+// P, Q and R are entire configurations, for example X × A, Y × B
+// and Z × C. Every auxiliary port is kept on each leg. Left inverses
+// suffice even if the encoders do not reach all configurations.
+public theorem order_decode(
+    P:Type,Q:Type,R:Type,enc:fn(P)->Q,dec:fn(Q)->P,f:fn(Q)->R,g:fn(R)->Q,
+    first:fn<i:meta P>()->Path<P>(dec(enc(i)),i),
+    second:fn<j:meta Q>()->Path<Q>(g(f(j)),j),
+    x:P):dec(g(f(enc(x))))==x
+proof {
+    rewrite(second(enc(x))); exact(first(x));
+}
+
+public theorem order_injective(
+    P:Type,Q:Type,R:Type,enc:fn(P)->Q,dec:fn(Q)->P,f:fn(Q)->R,g:fn(R)->Q,
+    first:fn<i:meta P>()->Path<P>(dec(enc(i)),i),
+    second:fn<j:meta Q>()->Path<Q>(g(f(j)),j),
+    x:P,y:P,same:Path<R>(f(enc(x)),f(enc(y)))):x==y
+proof {
+    have undo: forall i:P. dec(g(f(enc(i))))==i
+        by intro(i), rewrite(second(enc(i))), exact(first(i));
+    rewrite < undo(x); rewrite(same); exact(undo(y));
+}

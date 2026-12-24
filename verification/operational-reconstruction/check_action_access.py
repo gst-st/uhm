@@ -249,7 +249,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaBornReadout', 'ActicaBornSource', 'ActicaBornLimit',
            'ActicaContactAlgebra', 'ActicaContactObservation', 'ActicaOneContact',
            'ActicaPhaseFreedom', 'ActicaPhaseMeter', 'ActicaPhaseWord', 'ActicaPhaseFrame',
-           'ActicaPhaseEcho', 'ActicaPhaseExperiment')
+           'ActicaPhaseEcho', 'ActicaPhaseExperiment', 'ActicaDelayPair',
+           'ActicaDelayScale', 'ActicaOrderTest', 'ActicaResetCapacity', 'ActicaResetBound',
+           'ActicaResetCircuit', 'ActicaResetBoundary', 'ActicaSharedClock', 'ActicaResetCounts',
+           'ActicaResetWitness')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'SevenReadout')
@@ -311,6 +314,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/BornDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/PhaseDynamics.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/DelayDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -501,6 +506,15 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.PhaseEcho.' + name for name in (
             'residual', 'direct', 'twin', 'reverse', 'Echo', 'leg', 'control', 'flip', 'Cycle', 'Protocol'))
         public.update('UHM.PhaseExperiment.' + name for name in ('source', 'value', 'sample'))
+        public.update('UHM.DelayPair.' + name for name in (
+            'Pair', 'cross', 'atTick', 'Match', 'Cancel', 'Later', 'lab', 'start', 'Meters', 'scale', 'norm'))
+        public.update('UHM.OrderTest.' + name for name in ('Drift', 'Schedule', 'cut', 'Move', 'divide'))
+        public.update('UHM.ResetBound.' + name for name in ('Pack', 'Batch', 'Supply', 'Both'))
+        public.update('UHM.ResetCircuit.' + name for name in ('Gate', 'hide', 'step', 'run', 'Local', 'Trial'))
+        public.update('UHM.ResetBoundary.' + name for name in ('Bank', 'Fits', 'Service', 'dual', 'move'))
+        public.update('UHM.ResetWitness.' + name for name in ('clock', 'origin', 'action'))
+        public.update('UHM.SharedClock.' + name for name in (
+            'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:
             public.update('UHM.FirstDistinction.' + name for name in ('gate', 'probe'))
             public.update('Diakrisis.ActicaSymmetry.Genesis.' + name for name in (
