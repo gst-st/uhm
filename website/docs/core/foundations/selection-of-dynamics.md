@@ -360,6 +360,33 @@ One direction follows by cancelling a common delay, including after further cros
 
 A two-state alternation passes this test. It cannot support the exact nonzero calibration at all amplitudes. [Such a meter exists mathematically](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaDelayScale.lean) exactly when the orbit never repeats. Equal endpoints would identify two different pulse counts. Conversely, on a free orbit the coincidence tests recover the signed delay, so the squared reading is well defined on observable classes. This existence proof gives no reason to choose that particular reading. The [resource test](../../physics/quantum-mechanics/measurement#reset-origin) addresses the choice.
 
+### Which differences survive every local action? {#frame-origin}
+
+A lamp can go dark while the source retains a difference that a later command will reveal. Write $x\sim y$ when **every** declared test after **every** finite word answers alike. Autogeny gives forward propagation of this equivalence. The converse can fail. In [a realization of all thirteen Actica conditions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaFrameWitness.lean), a refusal test distinguishes two inputs and a single overwrite makes them identical.
+
+**[T]** For a finite deterministic system with complete lists of states, commands and binary tests, [one can construct a single preparation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPersistentFrame.lean) $p$ with the following property for every continuation $u$. Words are written in execution order.
+
+$$
+x p u\sim y p u \quad\Longrightarrow\quad x p\sim y p .
+$$
+
+Start with the empty word. Visit each original pair once. At its current images search for a common continuation making all their future answers equal. Append it if found. The pair then stays equivalent. If the search exhausts all possibilities, no later extension can make this pair merge. The search runs on a description of the system. The resulting word is the same for every unknown input.
+
+The surviving classes inject into the classes after **any** preparation $v$ by $[x p]\mapsto[x p v]$. Thus the residual capacity is independent of scan order, even when the surviving labels differ. This is the [minimum rank construction for automata](https://arxiv.org/pdf/1704.08233#page=13) applied to observable futures. At least two classes survive exactly if some original pair has no merging word. A two-bit example keeps the first bit and allows the second to be cleared or replaced by a copy of the first.
+
+**Physical boundary.** A command followed by the same preparation $p$ acts injectively on these classes. This supplies the [local register law](../../physics/quantum-mechanics/measurement#reset-origin) when the command is selected by the other registers. The preparation can itself destroy information, cost resources and leave just one class. A finite register alone cannot supply the nonrepeating clock required for calibration at every amplitude. The remaining physical problem is to identify the available controls and show why they protect a nontrivial distinction.
+
+### Why can more control destroy memory? {#control-boundary}
+
+Call a pair protected if no common sequence of commands makes its two states equivalent. Suppose one can route any ordered pair of distinct states to any other such pair with a **single word for both inputs**. The word may depend on the pairs. Being able to move each point separately does not suffice.
+
+**[T]** Under this routing condition and decidable state equality, [a protected pair exists exactly when](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaControlBoundary.lean) at least one distinction is observable and every command is injective. This equivalence does not require a finite system.
+
+* Route a protected pair to any distinct pair. If a subsequent command merged it, the concatenation would also merge the original pair.
+* Conversely, injective commands leave two different states after any word. Route these states back to an observable pair. The original difference can still be read.
+
+Selective exchanges on a connected graph suffice for this routing. They also make the [capacity bound attainable](../../physics/quantum-mechanics/measurement#heat-origin). Add **one** command merging two states to this repertoire. In a finite system a single preparation can now extinguish every observable distinction. Restricting access can therefore protect memory while making fewer records writable. The distinction between clearing a port and erasing the full state matters here. A transfer into a reservoir can clear the port while preserving the joint state distinctions.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

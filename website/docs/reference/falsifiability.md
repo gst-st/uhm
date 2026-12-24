@@ -559,6 +559,16 @@ All three agree on both axes, pass the external balance for **every** pair of pu
 
 [Executable controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/DelayDynamics.lean) cover all 1,114 labelled maps with a selected initial state on one through four states. The comparison probe agrees with direct merger detection in all cases, with 626 passing and 488 failing. A separate test uses 511 binary strings of lengths zero through eight. Two register updates transfer the full word and clear the first register. The idle control fails on every nonzero input. These are model checks.
 
+### What if the energy is available but the cells are not? {#heat-trial}
+
+[Pr] Fix ten distinguishable cells, two excitations, a single measured gap of energy supply, and an independent unknown bit. Freeze the work store endpoints, blank, sensors, reachable exchanges and all auxiliary records before running the test. Verify the [preparation](../core/foundations/selection-of-dynamics#frame-origin) separately. A test that already erases the unknown bit during preparation is invalid.
+
+1. Allow eight cells to change. In the sector where both excitations start in these cells, $2\cdot28=56$ inputs compete for $56$ outputs. With connected selective swaps in this sector, [one word suffices](../physics/quantum-mechanics/measurement#heat-origin). Fix it before choosing the input. Test every input and decode the original pair from the final reservoir.
+2. Lock one further cell without changing the energy gap. With both excitations in the seven active cells, $2\cdot21=42$ inputs have only $35$ outputs. A successful reset on all inputs with complete recovery would contradict the joint assumptions. Check for a changed spectator, residual controller record, varying debit, incomplete input coverage or a decoder using outside data.
+3. Test two adjacent input corners against two opposite output corners using rotations alone, then allow selective exchanges along the edges. Equal counts predict nothing about this change. The permitted joint actions do.
+
+The positive test is per sector. Using different words in different sectors requires access to the sector label or an independently demonstrated common implementation. [Executable finite checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/ShellDynamics.lean) do not constitute measurements on a physical device.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

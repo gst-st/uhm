@@ -106,6 +106,31 @@ For the event register, require a forward conversion for each port and a single 
 
 **Physical scope.** The unit here is a reset capability. The proof supplies no conversion to joules. Matching a meter and a recorded debit to independently executable resets is a physical hypothesis. Choosing those conversions after seeing the counts would restate the answer. [Discriminating tests](../../reference/falsifiability#delay-trial)
 
+### How much energy does a record require? {#heat-origin}
+
+The [surviving distinctions](../../core/foundations/selection-of-dynamics#frame-origin) tell us how many alternatives a register can carry. To price a transfer we need a second observation. Measure a signed debit on each transition of the reservoir, with a positive sign for energy leaving it. Use one reference state with specified outward paths and possible returns from every state. If the net readings of **all** closed walks at the reference are bounded, repeating a loop forces its net reading to vanish. The negative outward reading then defines a path-independent level $E$. [Rescaling all readings](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaShellCost.lean) preserves this law and the transition table. Identifying a reading with energy in joules still requires independent calibration.
+
+**[T]** Let $g(E)$ count distinguishable configurations at that level. Start with all of them and every independent string of $m$ binary symbols. Clear the string by a common injective operation, leave no other variable record outside the reservoir, and deposit exactly $q$ on each run. Then
+
+$$
+2^m g(E)\le g(E+q).
+$$
+
+Every input needs a different final record at the measured level. Use the count **within each conserved sector**. A prepared blank, correlations with the input, a variable debit or a side record change the counting problem. In particular the bound prices clearing under these conditions, not holding an existing bit.
+
+**When does the bound suffice?** Include the work store in the joint state. Fix total energy and all other conserved labels. Suppose a command can swap the endpoints of each edge of a connected graph of joint configurations while fixing every other configuration. [Swaps along a path](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaShellControl.lean) implement any endpoint exchange. One word then realizes any injective assignment of finitely many inputs to the allowed outputs. [Pointwise reachability alone fails](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaShellProgram.lean). Rotations of a square take any corner to any other, yet no rotation maps two adjacent inputs onto opposite corners.
+
+**Example.** Take $N$ distinguishable two-level cells of equal gap $\Delta>0$ and additive energy. With $r$ excitations, $0\le r\le N$, [counting the configurations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaCellBath.lean) gives
+
+$$
+g_r=\binom{N}{r},\qquad (r+1)g_{r+1}=(N-r)g_r,\qquad
+2g_r\le g_{r+1}\ \Longleftrightarrow\ 3r+2\le N .
+$$
+
+For $N=10$, the successive counts from $r=2$ are $45,120,210,252$. Under the exchange condition the least nonnegative deposit to clear one independent bit is $\Delta$ from $r=2$ and $2\Delta$ from $r=3$. If only $K$ cells can change, every frozen pattern must pass separately. The worst case puts as many excitations as possible in the active cells. The one-step criterion becomes $3r+2\le K$.
+
+This is an exact finite-level test. [Thermal Landauer bounds](https://arxiv.org/abs/1306.4352) concern entropy and heat with additional assumptions on the initial reservoir and dynamics. No temperature, universal price per bit or probability rule follows here. [Test with restricted access](../../reference/falsifiability#heat-trial)
+
 ## 3. The Born rule {#3-правило-борна}
 
 The trace pairing is the probability postulate used here. Positivity and completeness of the projectors give $p_k\ge0$ and $\sum_kp_k=1$. For a pure state and $P_k=|a_k\rangle\langle a_k|$ this gives $|\langle a_k|\psi\rangle|^2$. Gleason’s theorem starts with a normalized, noncontextual, orthogonally additive probability assignment on the projectors of a complex Hilbert space of finite dimension at least three. Each such assignment has a unique representing density operator. Identifying the projectors with available tests and the representing operator with the preparation are physical premises. The topology of the state space supplies neither measurement frequencies nor the trace pairing.

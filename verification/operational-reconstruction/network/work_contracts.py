@@ -1060,6 +1060,90 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def energy(name):
+        """Coverage after deletion, common returns and reservoir records."""
+        i, j, k, t, u, v, x, y, z = 'ijktuvxyz'
+        a, b, e, q, r = 'abeqr'
+        f, kept, run, m = map(op, ('F', 'K', 'run', 'm'))
+
+        def eq(domain, left, right):
+            return 'id', domain, left, right
+
+        def types(names):
+            return [(ty, universe) for ty in names]
+
+        if name in ('prefix', 'reflect'):
+            p, w = 'pw'
+            related, cat = op('E'), op('cat')
+            append = quantify([(a, 'W'), (b, 'W'), (i, 'X')],
+                              eq('X', run(cat(a, b), i), run(b, run(a, i))))
+            args = [*types('XW'), ('E', rel), ('run', arity('W', 'X', 'X')),
+                    ('cat', arity('W', 'W', 'W')), ('append', append), *xs('xy')]
+            joined = related(run(w, x), run(w, y))
+            merge = ('merge', related(run(q, u), run(q, v)))
+            if name == 'prefix':
+                safe = quantify([(w, 'W')], arity(joined, 'Void'))
+                return telescope([
+                    *args, ('Void', universe), ('safe', safe), (p, 'W'), (q, 'W'), *xs('uv'),
+                    ('left', eq('X', run(p, x), u)), ('right', eq('X', run(p, y), v)), merge], 'Void')
+            safe = quantify([(w, 'W'), *types('C')], arity(joined, 'C'))
+            reached = quantify([(p, 'W')], arity(eq('X', run(p, x), i), eq('X', run(p, y), j), 'C'))
+            reach = quantify([*xs('ij'), *types('C')], arity(arity(related(i, j), 'C'), reached, 'C'))
+            return telescope([*args, ('safe', safe), ('reach', reach), (q, 'W'), *xs('uv'), merge],
+                             related(u, v))
+
+        if name in ('cover', 'essential', 'return'):
+            args = [*types('XYW' if name == 'return' else 'XY'), ('F', arity('X', 'Y'))]
+            collision = eq('Y', f(x), f(y))
+            if name == 'return':
+                return telescope([
+                    *args, ('run', arity('W', 'Y', 'X')), *xs('xy'), (u, 'W'), (v, 'W'),
+                    ('first', eq('X', run(u, f(x)), x)), ('second', eq('X', run(v, f(y)), y)),
+                    ('common', eq('W', u, v)), ('same', collision)], eq('X', x, y))
+            hit = eq('Y', f(i), f(t))
+            if name == 'cover':
+                split = quantify(types('C'), arity(arity(eq('X', x, t), 'C'), arity(kept(t), 'C'), 'C'))
+                use = quantify(xs(i), arity(kept(i), hit, 'B'))
+                return telescope([
+                    *args, ('K', arity('X', universe)), *xs('xyt'), ('merge', collision),
+                    ('keep', kept(y)), ('split', split), ('B', universe), ('use', use)], 'B')
+            miss = quantify(xs(i), arity(arity(eq('X', x, i), 'Void'), hit, 'Void'))
+            return telescope([
+                *args, *xs('xyt'), ('Void', universe), ('apart', arity(eq('X', x, y), 'Void')),
+                ('miss', miss), ('merge', collision)], 'Void')
+
+        addition = ('m', arity('E', 'E', 'E'))
+        if name == 'balance':
+            def values(names):
+                return [(s, 'E') for s in names]
+
+            assoc = quantify(values('ijk'), eq('E', m(m(i, j), k), m(i, m(j, k))))
+            comm = quantify(values('ij'), eq('E', m(i, j), m(j, i)))
+            cancel = quantify(values('ijk'), arity(eq('E', m(i, j), m(i, k)), eq('E', j, k)))
+            return telescope([
+                ('E', universe), addition, ('assoc', assoc), ('comm', comm), ('cancel', cancel),
+                *values('aberq'), ('debit', eq('E', a, m(b, q))), ('closed', eq('E', m(a, e), m(b, r)))],
+                eq('E', r, m(e, q)))
+        if name == 'records':
+            level, start, finish, out, pack, decode = map(op, ('level', 'start', 'finish', 'out', 'pack', 'decode'))
+
+            def inputs(names, body):
+                return quantify([(s, 'I') for s in names], body)
+
+            initial = inputs(i, eq('E', level(start(i)), e))
+            transfer = inputs(i, eq('E', level(finish(i)), m(level(start(i)), q)))
+            reset = inputs(i, eq('S', out(i), pack(z, finish(i))))
+            recover = inputs(i, eq('I', decode(out(i)), i))
+            common = inputs(i, eq('E', level(finish(i)), m(e, q)))
+            injective = inputs('ij', arity(eq('R', finish(i), finish(j)), eq('I', i, j)))
+            return telescope([
+                *types('IVRSE'), addition, ('level', arity('R', 'E')),
+                ('start', arity('I', 'R')), ('finish', arity('I', 'R')), ('out', arity('I', 'S')),
+                ('pack', arity('V', 'R', 'S')), ('decode', arity('S', 'I')), (z, 'V'), (e, 'E'), (q, 'E'),
+                ('initial', initial), ('transfer', transfer), ('reset', reset), ('recover', recover),
+                ('C', universe), ('use', arity(common, injective, 'C'))], 'C')
+        raise ValueError(name)
+
     def order(name):
         """Two three-input tests, single-tick words and reversible cascades."""
         a, b, c, d, e, f, g, h = 'abcdefgh'
@@ -2918,6 +3002,8 @@ def install(app, arity, quantify, telescope, universe):
             **{'order_' + name: (lambda key=name: order(key))
                for name in ('restore', 'cancel_signal', 'cancel_reference', 'interchange', 'drift',
                             'commute', 'ticks', 'words', 'decode', 'injective')},
+            **{'energy_' + name: (lambda key=name: energy(key))
+               for name in ('cover', 'essential', 'prefix', 'reflect', 'return', 'balance', 'records')},
             **{'branch_' + name: (lambda key=name: branch(key))
                for name in ('update', 'fixed', 'emit', 'window', 'cycle', 'balance')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
@@ -3354,6 +3440,32 @@ def install(app, arity, quantify, telescope, universe):
         # Even with enc=dec=id, a constant final f identifies distinct inputs.
         ('ActionOrderBudget.vr', 'pi-id', 'order_injective', None,
          'Path<Q>(g(f(j)),j),\n    x:P,y:P', 'Path<R>(f(g(f(j))),f(j)),\n    x:P,y:P'),
+        # Take F=id, x=t=0 and retain only y=1. The output 0 is lost.
+        ('ActionLocalEnergy.vr', 'pi-id', 'energy_cover', None,
+         'merge:Path<Y>(F(x),F(y)),keep:', 'merge:Path<Y>(F(x),F(x)),keep:'),
+        # Let F(0)=F(1)=0 and F(2)=1. Deleting t=2 loses its output
+        # even though the collision between x=0 and y=1 persists.
+        ('ActionLocalEnergy.vr', 'pi-id', 'energy_essential', None,
+         'fn(Path<X>(x,i))->Void,Path<Y>(F(i),F(t))', 'fn(Path<X>(t,i))->Void,Path<Y>(F(i),F(t))'),
+        # XOR on bits protects 0 and 1 under each common word. Prefixes
+        # p=0 and q=1 respectively send both points to 0.
+        ('ActionLocalEnergy.vr', 'pi-id', 'energy_prefix', None,
+         'right:Path<X>(run(p,y),v)', 'right:Path<X>(run(q,y),v)'),
+        # On bit pairs allow flipping bit one and overwriting bit two.
+        # From 00 every state is reachable, and 00,10 never merge.
+        # Overwriting bit two still merges 00 and 01.
+        ('ActionLocalEnergy.vr', 'pi-id', 'energy_reflect', None,
+         'Path<X>(run(p,y),j))->C)->C', 'Path<X>(run(p,y),run(p,y)))->C)->C'),
+        # A constant command can be undone separately by writing 0 or 1.
+        ('ActionLocalEnergy.vr', 'pi-id', 'energy_return', None,
+         'common:Path<W>(u,v)', 'common:Path<W>(u,u)'),
+        # Integer addition with a=b=e=r=0 and q=1 refutes an unfunded transfer.
+        ('ActionLocalEnergy.vr', 'pi-id', 'energy_balance', None,
+         'debit:Path<E>(a,m(b,q))', 'debit:Path<E>(a,b)'),
+        # With all levels zero, start(i)=i, finish(i)=0 on bits, the
+        # original reservoir can still decode i while the final one cannot.
+        ('ActionLocalEnergy.vr', 'pi-id', 'energy_records', None,
+         'Path<S>(out(i),pack(z,finish(i)))', 'Path<S>(out(i),pack(z,start(i)))'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

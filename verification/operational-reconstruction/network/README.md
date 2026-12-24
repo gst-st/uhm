@@ -230,6 +230,101 @@ cascades. The action realizations, counting and register implications are
 Lean proofs. Run [DelayDynamics](checks/DelayDynamics.lean) through
 `--origins-sweep` for the clock census and data-transfer controls.
 
+## What survives local control, and where can the record go?
+
+Use the same list of commands for the preparation, all future tests
+and the proposed erasure. A probe tests the state after a command word.
+Equivalence means agreement on every such test. A **protected pair**
+remains inequivalent under every common continuation. A transient
+difference in the current reading is insufficient.
+
+* [PersistentFrame](../ActicaPersistentFrame.lean) constructs a single
+  preparation from finite, exhaustive lists of states, commands and
+  binary questions. An inner search decides agreement of all futures.
+  An outer search runs two copies in parallel against a dark reference
+  to find a word making their futures agree. Both searches use the
+  proved depth bound in [ObservationDepth](../ObservationDepth.lean).
+  A merged pair stays merged. A pair with no merging word stays protected.
+  The resulting classes embed in the output of every preparation.
+  This uses the [minimum rank argument for finite automata](https://arxiv.org/pdf/1704.08233#page=13)
+  on predictive classes. No shortest-word or runtime claim is made.
+* Repeating the preparation after a local command supplies precisely
+  the injectivity used in [ResetCircuit](../ActicaResetCircuit.lean).
+  This does not account for preparing a fresh register or grant
+  arbitrary feedback control. [FrameWitness](../ActicaFrameWitness.lean)
+  gives a complete collapse and a partial loss inside Actica with
+  refusal sensors. Neither the number of surviving classes nor a
+  nontrivial capacity is an axiom of the construction.
+* [ControlBoundary](../ActicaControlBoundary.lean) distinguishes
+  controlling two inputs by one command word from controlling either
+  separately. With all ordered distinct pairs mutually reachable and
+  decidable equality, one protected pair exists iff some difference
+  is readable and all commands are injective. This equivalence holds
+  also for infinite systems. A connected graph of selective exchanges
+  suffices. Adding a single merging command then allows one common
+  preparation to erase every observable distinction in a finite system.
+* [HiddenHistory](../ActicaHiddenHistory.lean) answers a separate
+  identification question. For a finite roster of representatives of
+  observable classes, a simulator with finitely many total states and
+  injective commands reproduces all responses iff the empty preparation
+  is already stable. Necessity uses simultaneous recurrence of two
+  trajectories under repetitions of the same word. Sufficiency uses the
+  predictive quotient. With an unbounded tape **any** source admits an
+  injective simulation by appending the previous state at every step.
+  This is an injection, with no surjectivity or energy claim. The
+  simulator exposes the specified probes only. A single dark reading
+  does not witness a merger of all futures.
+* The same proof gives a quantitative energy test (`escape`). Suppose
+  at most B full states lie at or below a fixed level, as certified by
+  a covering list. Start there with two observably distinct states.
+  Execute a word that makes their complete visible futures coincide.
+  If the microscopic commands are injective, at least one trajectory
+  exceeds the level by repetition B of that word, counting the first
+  execution. Otherwise each trajectory visits only B states in B+1
+  visits including the initial one. Injectivity cancels the initial
+  segment before a repetition. Both states then return at the product
+  of their periods, contradicting the permanent merger. The theorem
+  requires no finite global state space. Infinite degeneracy below
+  the threshold removes its premise. There is no claim of monotone
+  energy growth or of heat dissipation.
+
+[ShellCost](../ActicaShellCost.lean) derives a level from signed edge
+readings by the Autogeny return test. A bounded total on all closed
+walks at the reference and return access imply path independence.
+Changing the unit leaves the action unchanged. The theorem
+`prepared` composes the constructive preparation with a register
+circuit and an independently specified transfer trace for every input.
+When the reservoir gains exactly q, its final states at E+q must cover
+all independent preparations cleared by the circuit, including the
+initial reservoir labels. For m bits and a fully used shell this gives
+`2^m g(E) ≤ g(E+q)`. Any residual record outside the measured reservoir
+must be accounted for. This is a deterministic counting constraint,
+distinct from [bounds for thermal reservoirs](https://arxiv.org/abs/1306.4352).
+
+[ShellControl](../ActicaShellControl.lean) compiles assignments using
+edge transpositions. [ShellProgram](../ActicaShellProgram.lean) makes
+the count sufficient in such a connected sector of fixed total energy
+including the work store. Rotations of a square show why pointwise
+accessibility fails. [CellBath](../ActicaCellBath.lean) enumerates
+distinct configurations of two-level cells. With r excitations in N
+cells, the next level fits one extra independent bit iff `3r+2 ≤ N`.
+When only K cells can change, each frozen pattern imposes its own count.
+Passing all of them requires and suffices for the **counts** that
+`3r+2 ≤ K`. A common implementation across sectors is a further test.
+
+[ActionLocalEnergy](ActionLocalEnergy.vr) independently proves the
+collision and cover implications, propagation of protection by a
+common prefix, reflection under pair routing, recovery, additive
+balance and separation of final records. Lean supplies the searches,
+classification, simulator criterion, enumeration and compilation.
+[ShellDynamics](checks/ShellDynamics.lean) in `--origins-sweep` checks
+216 three-state one-command systems with a binary lamp, toggles a
+merging command, compares the two implementations of overwrite on
+1,020 input-word pairs, compares 91 levels with 8,191 binary strings, and
+executes and decodes a fixed sequence of adjacent swaps on all 56
+inputs at the sharp eight-cell boundary. The seven-cell control has
+42 inputs and 35 outputs.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

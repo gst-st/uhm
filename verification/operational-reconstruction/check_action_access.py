@@ -252,7 +252,9 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaPhaseEcho', 'ActicaPhaseExperiment', 'ActicaDelayPair',
            'ActicaDelayScale', 'ActicaOrderTest', 'ActicaResetCapacity', 'ActicaResetBound',
            'ActicaResetCircuit', 'ActicaResetBoundary', 'ActicaSharedClock', 'ActicaResetCounts',
-           'ActicaResetWitness')
+           'ActicaResetWitness', 'ActicaPersistentFrame', 'ActicaFrameWitness',
+           'ActicaCellBath', 'ActicaShellCost', 'ActicaShellControl', 'ActicaShellProgram',
+           'ActicaControlBoundary', 'ActicaHiddenHistory')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'SevenReadout')
@@ -316,6 +318,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/PhaseDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/DelayDynamics.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/ShellDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -513,6 +517,17 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.ResetCircuit.' + name for name in ('Gate', 'hide', 'step', 'run', 'Local', 'Trial'))
         public.update('UHM.ResetBoundary.' + name for name in ('Bank', 'Fits', 'Service', 'dual', 'move'))
         public.update('UHM.ResetWitness.' + name for name in ('clock', 'origin', 'action'))
+        public.update('UHM.PersistentFrame.' + name for name in (
+            'same', 'Frame', 'label', 'Stable', 'send', 'localStep', 'Roster', 'pairs', 'equal',
+            'detector', 'joinWord', 'scan', 'prepare'))
+        public.update('UHM.FrameWitness.' + name for name in ('overwrite', 'copy', 'S', 'clear'))
+        public.update('UHM.CellBath.' + name for name in ('g', 'states'))
+        public.update('UHM.ShellCost.' + name for name in ('Reset', 'rescale', 'Fits'))
+        public.update('UHM.ShellControl.' + name for name in ('run', 'Edge', 'Path', 'Connected'))
+        public.update('UHM.ShellProgram.' + name for name in (
+            'Service', 'Square', 'turn', 'edge', 'diagonal', 'parity'))
+        public.update('UHM.ControlBoundary.' + name for name in ('Safe', 'Mobile', 'Readable', 'Faithful'))
+        public.update('UHM.HiddenHistory.' + name for name in ('Simulates', 'tape', 'reduced'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

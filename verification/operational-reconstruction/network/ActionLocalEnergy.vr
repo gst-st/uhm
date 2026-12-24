@@ -1,0 +1,115 @@
+// X is the image already reached. F is an arbitrary continuation.
+// If F(x)=F(y), retaining y and every point except possibly x
+// still covers the output of every t. K marks the retained points.
+public theorem energy_cover(
+    X:Type,Y:Type,F:fn(X)->Y,K:fn(X)->Type,x:X,y:X,t:X,
+    merge:Path<Y>(F(x),F(y)),keep:K(y),
+    split:fn<C:meta Type>(fn(Path<X>(x,t))->C,fn(K(t))->C)->C,
+    B:Type,use:fn<i:meta X>(K(i),Path<Y>(F(i),F(t)))->B):B
+proof {
+    have replace: forall p:Path<X>(x,t). F(y)==F(t)
+        by intro(p), rewrite < merge, rewrite(p), reflexivity;
+    have here: F(t)==F(t) by reflexivity;
+    exact(split(B,|p:Path<X>(x,t)| use(y,keep,replace(p)),|h:K(t)| use(t,h,here)));
+}
+
+// Suppose F(t) would be missed upon deleting x. This witness excludes
+// a collision with any distinct y, even without deciding whether x=t.
+// The finite minimum-image argument supplies the missing output.
+public theorem energy_essential(
+    X:Type,Y:Type,F:fn(X)->Y,x:X,y:X,t:X,Void:Type,
+    apart:fn(Path<X>(x,y))->Void,
+    miss:fn<i:meta X>(fn(Path<X>(x,i))->Void,Path<Y>(F(i),F(t)))->Void,
+    merge:Path<Y>(F(x),F(y))):Void
+proof {
+    have replace: forall p:Path<X>(x,t). F(y)==F(t)
+        by intro(p), rewrite < merge, rewrite(p), reflexivity;
+    have other: forall p:Path<X>(x,t). Void by intro(p), exact(miss(y,apart,replace(p)));
+    have here: F(t)==F(t) by reflexivity;
+    exact(miss(t,other,here));
+}
+
+// E can be observational equivalence or raw equality. Any suffix that
+// merges the reached pair would merge the original pair after the
+// shared prefix. This only uses composition of the word action.
+public theorem energy_prefix(
+    X:Type,W:Type,E:fn(X,X)->Type,run:fn(W,X)->X,cat:fn(W,W)->W,
+    append:fn<a:meta W,b:meta W,i:meta X>()->Path<X>(run(cat(a,b),i),run(b,run(a,i))),
+    x:X,y:X,Void:Type,safe:fn<w:meta W>(E(run(w,x),run(w,y)))->Void,
+    p:W,q:W,u:X,v:X,left:Path<X>(run(p,x),u),right:Path<X>(run(p,y),v),
+    merge:E(run(q,u),run(q,v))):Void
+proof {
+    have both: E(run(cat(p,q),x),run(cat(p,q),y))
+        by rewrite(append(p,q,x)), rewrite(append(p,q,y)), rewrite(left), rewrite(right), exact(merge);
+    exact(safe(cat(p,q),both));
+}
+
+// If every pair is already related or reachable from the protected
+// pair by one word, every command reflects E. For equality this says
+// that every word, including every single command, is injective.
+public theorem energy_reflect(
+    X:Type,W:Type,E:fn(X,X)->Type,run:fn(W,X)->X,cat:fn(W,W)->W,
+    append:fn<a:meta W,b:meta W,i:meta X>()->Path<X>(run(cat(a,b),i),run(b,run(a,i))),
+    x:X,y:X,safe:fn<w:meta W,C:meta Type>(E(run(w,x),run(w,y)))->C,
+    reach:fn<i:meta X,j:meta X,C:meta Type>(
+        fn(E(i,j))->C,fn<p:meta W>(Path<X>(run(p,x),i),Path<X>(run(p,y),j))->C)->C,
+    q:W,u:X,v:X,merge:E(run(q,u),run(q,v))):E(u,v)
+proof {
+    have both: forall p:W. forall l:Path<X>(run(p,x),u). forall r:Path<X>(run(p,y),v).
+            E(run(cat(p,q),x),run(cat(p,q),y))
+        by intro(p), intro(l), intro(r), rewrite(append(p,q,x)), rewrite(append(p,q,y)),
+           rewrite(l), rewrite(r), exact(merge);
+    exact(reach(u,v,E(u,v),|h:E(u,v)| h,
+        |p:W| |l:Path<X>(run(p,x),u)| |r:Path<X>(run(p,y),v)| safe(cat(p,q),E(u,v),both(p,l,r))));
+}
+
+// Returning both states by the same word prevents the command F from
+// merging them. Different return words need not have this property.
+public theorem energy_return(
+    X:Type,Y:Type,W:Type,F:fn(X)->Y,run:fn(W,Y)->X,x:X,y:X,u:W,v:W,
+    first:Path<X>(run(u,F(x)),x),second:Path<X>(run(v,F(y)),y),
+    common:Path<W>(u,v),same:Path<Y>(F(x),F(y))):x==y
+proof {
+    rewrite < first; rewrite(common); rewrite(same); exact(second);
+}
+
+// The system goes from a to b, the reservoir from e to r. A fixed
+// debit q and conservation of their sum determine the final level.
+public theorem energy_balance(
+    E:Type,m:fn(E,E)->E,
+    assoc:fn<i:meta E,j:meta E,k:meta E>()->Path<E>(m(m(i,j),k),m(i,m(j,k))),
+    comm:fn<i:meta E,j:meta E>()->Path<E>(m(i,j),m(j,i)),
+    cancel:fn<i:meta E,j:meta E,k:meta E>(Path<E>(m(i,j),m(i,k)))->Path<E>(j,k),
+    a:E,b:E,e:E,r:E,q:E,debit:Path<E>(a,m(b,q)),closed:Path<E>(m(a,e),m(b,r))
+    ):r==m(e,q)
+proof {
+    have same: m(b,r)==m(b,m(e,q))
+        by rewrite < closed, rewrite(debit), rewrite(assoc(b,q,e)), rewrite(comm(q,e)), reflexivity;
+    exact(cancel(b,r,m(e,q),same));
+}
+
+// I indexes the independent inputs, including any initial reservoir
+// choice. S must be the whole output state. After the visible reset
+// to z there is no other port in which the decoder could find a record.
+// Apply energy_balance to obtain transfer for each input. Deliver both
+// the common final level and injectivity, with no finite counting premise.
+public theorem energy_records(
+    I:Type,V:Type,R:Type,S:Type,E:Type,m:fn(E,E)->E,
+    level:fn(R)->E,start:fn(I)->R,finish:fn(I)->R,
+    out:fn(I)->S,pack:fn(V,R)->S,decode:fn(S)->I,z:V,e:E,q:E,
+    initial:fn<i:meta I>()->Path<E>(level(start(i)),e),
+    transfer:fn<i:meta I>()->Path<E>(level(finish(i)),m(level(start(i)),q)),
+    reset:fn<i:meta I>()->Path<S>(out(i),pack(z,finish(i))),
+    recover:fn<i:meta I>()->Path<I>(decode(out(i)),i),
+    C:Type,use:fn(
+        fn<i:meta I>()->Path<E>(level(finish(i)),m(e,q)),
+        fn<i:meta I,j:meta I>(Path<R>(finish(i),finish(j)))->Path<I>(i,j))->C):C
+proof {
+    have at: forall i:I. level(finish(i))==m(e,q)
+        by intro(i), rewrite(transfer(i)), rewrite(initial(i)), reflexivity;
+    have read: forall i:I. decode(pack(z,finish(i)))==i
+        by intro(i), rewrite < reset(i), exact(recover(i));
+    have unique: forall i:I. forall j:I. forall h:Path<R>(finish(i),finish(j)). i==j
+        by intro(i), intro(j), intro(h), rewrite < read(i), rewrite(h), exact(read(j));
+    exact(use(at,unique));
+}

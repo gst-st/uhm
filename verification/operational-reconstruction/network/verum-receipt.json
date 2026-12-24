@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "ca9d253e57a0356213e55138bda1497138deb34be31378866f9fd62ae1e94d88",
+  "work_contracts_sha256": "ab60981b6a41c1d478c84779e7c30836174b63b3935c9e20ff6cc54fbadab676",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -5671,6 +5671,69 @@
       "source_sha256": "8bc0a33873a199394c1bd578f19eadaf272bcf44142ed3b73dd0700852efcbb9",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "c7d6ff857ceb89b1ead8555ac1617f9988cc64647bf8bde5be31dbf22f997a27",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "energy_cover",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8648ca4543a644c3c0b6bb420323556ede609d1ddbce55deea69fd5fb21cf84a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "7cdaa7fcec7510a60d51acbccd1300ef2b841d03f971916d219e2860a510fd2c",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "energy_essential",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8648ca4543a644c3c0b6bb420323556ede609d1ddbce55deea69fd5fb21cf84a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "120aa9ae388768da81cc4ce925c88ab04eb126267c82a0b64f3f1c85fa44f0b7",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "energy_prefix",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8648ca4543a644c3c0b6bb420323556ede609d1ddbce55deea69fd5fb21cf84a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "a52e72df0cabf2ab6093facc65080af214be02712f29ee39b3d129967997de6e",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "energy_reflect",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8648ca4543a644c3c0b6bb420323556ede609d1ddbce55deea69fd5fb21cf84a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "42ebd764fdf454be897114ba06157aaa3ed23d96b367a7f6fe4a023e737dee84",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "energy_return",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8648ca4543a644c3c0b6bb420323556ede609d1ddbce55deea69fd5fb21cf84a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "d0c3853f32f71b9b114f2f347036e6405db4be81d0cde9dbb87d4592eba75bfc",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "energy_balance",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8648ca4543a644c3c0b6bb420323556ede609d1ddbce55deea69fd5fb21cf84a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "1283c24237163f56a97e088a620778d104641edf714432c49a0d5f87bb96f891",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "energy_records",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "8648ca4543a644c3c0b6bb420323556ede609d1ddbce55deea69fd5fb21cf84a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "f15d4e3e8437104370efcf60d71265e5f165264b12cebd79ce997bad4bd5bc88",
       "mutation_rejected": "ill_typed_source"
     },
     {
