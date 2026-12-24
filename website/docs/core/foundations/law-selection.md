@@ -443,6 +443,55 @@ $$
 
 A finite error bound for each fixed depth need not control all depths. Even a displacement of $1/m$ per step tends to zero at each fixed depth as $m$ grows, yet gives unit error after $m$ aligned steps. A uniform claim must specify how the accumulated errors are bounded.
 
+## Which conditions does a source renew by its own action? {#reproduction}
+
+Suppose a source passes the [persistence test](./selection-of-dynamics#endogenous-selection). A pump can keep circulating a fluid while depending on a valve that it never repairs. What can we infer from the circulation itself?
+
+**[P] An independent balance at each port.** Fix the boundary and a common unit before recording. Measure the transfers $F_{ij}$ from port $i$ to port $j$ and the losses $\ell_i$. Both are nonnegative integers determined by the current reading. The source withdraws before receiving. At every step require
+
+$$
+a_i=\ell_i+\sum_j F_{ij}\le s_i,\qquad b_i=\sum_j F_{ji},
+\qquad s'_i+a_i=s_i+b_i .
+$$
+
+This excludes replenishment across the boundary. A missing power supply or a controller omitted from a predictive reading invalidates the corresponding physical interpretation. Fitting transfers to changes of stock alone would not test the law.
+
+**[T] Why feedback becomes necessary.** Summing over ports cancels all transfers. On the recurrent part of the run the total returns, so every loss vanishes. Each port sends as much as it receives over a period. For a used edge $i\to j$, take all ports reachable from $j$ along used edges. Nothing leaves that set. If $i$ lay outside, the set would receive a strictly positive net inflow, contradicting balance. Hence a [return path](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockCircuit.lean) exists. The [actual run](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSelfSupply.lean) traverses its links in the required order, possibly on successive laps. This need not return the same individual particle.
+
+**How much must be present first?** At each port describe a recorded block by its least starting stock and the resulting final stock. The [composition rule](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockWord.lean) follows by matching the output of one block to the input of the next. Here $z_+=\max(z,0)$.
+
+$$
+(a,b)\,;\,(c,d)=\bigl(a+(c-b)_+,\ d+(b-c)_+\bigr).
+$$
+
+All other feasible pairs add the same surplus at both ends. For a whole lap starting at the detected phase the result is $(m_i,m_i)$ at each port. Activity requires at least one positive $m_i$. Every positive requirement is drawn on and replenished. This computes the minimum for the recorded transfers. The source may decline to make them at that minimum.
+
+**[T] One autonomous lap decides the test.** Prepare a state $y$ of the same source. Let $L$ be the detected period and $D_t(y)$ the full array of transfers and losses on step $t$ from $y$. Denote the reference lap by $D_t^*$. The following [criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaRebuilt.lean) is exact.
+
+$$
+\operatorname{Regenerates}(y)
+\quad\Longleftrightarrow\quad
+r(y)=m\ \land\ \forall\,0\le t<L,\ D_t(y)=D_t^* .
+$$
+
+On the left, activity persists, each lap repeats the routing and restores the starting stocks, and each port reaches zero between withdrawal and receipt at least once per lap. The ports may empty at different times. On the right, no command is replayed externally. The first match forces a return by balance. Predictive completeness then forces every later match. A positive surplus would prevent that port from ever emptying during the lap.
+
+The [support removal experiment](../../reference/falsifiability#support-trial) separates these claims. The necessity proved here concerns the routes of a sustained, closed process. The law does not explain why the process started, why these are the available actions, or how an unmeasured condition is produced.
+
+### Can the working stock form from a different preparation? {#formation}
+
+Start a second run from $z$ without altering the law of action. Can it ever enter the fully renewing mode at the chosen phase? The [decision procedure and start-up balance](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaFormation.lean) require no extra assumption about determination of the next reading. Under the stated metering law, $s_i+b_i-a_i$ already fixes it.
+
+**[T]** Find the first return in the second run. Test each position strictly before the returning endpoint for the minimum $m$ and a match over the following $L$ steps. A success is necessary and sufficient for eventual entry. Every later candidate repeats an earlier reading with the same future. The test also catches a failure to *reach* a minimum that would work if prepared externally.
+
+If entry occurs at step $t$, summing the local balance up to that point gives
+
+$$
+\sum_i r_i(z)=\sum_i m_i+\sum_{k=0}^{t-1}\sum_i\ell_i(k).
+$$
+
+If every port with $m_i>0$ started empty, then $t>0$. Some port with $m_j=0$ had to carry stock initially. Each initially empty working port must receive strictly more than it sends during start-up. For example, one unit can move from a third cell into the first and then shuttle between the first two forever. The circulation pattern forms internally. Its initial unit has a separate origin.
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

@@ -254,7 +254,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaResetCircuit', 'ActicaResetBoundary', 'ActicaSharedClock', 'ActicaResetCounts',
            'ActicaResetWitness', 'ActicaPersistentFrame', 'ActicaFrameWitness',
            'ActicaCellBath', 'ActicaShellCost', 'ActicaShellControl', 'ActicaShellProgram',
-           'ActicaControlBoundary', 'ActicaHiddenHistory')
+           'ActicaControlBoundary', 'ActicaHiddenHistory',
+           'ActicaStockOrder', 'ActicaStockWord', 'ActicaStockCircuit', 'ActicaExistenceLaw',
+           'ActicaSelfSupply', 'ActicaRegeneration', 'ActicaSurvivor', 'ActicaRebuilt', 'ActicaSeedTest',
+           'ActicaSeedBoundary', 'ActicaFormation')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'SevenReadout')
@@ -320,6 +323,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/DelayDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/ShellDynamics.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/ReproductionDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -528,6 +533,21 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             'Service', 'Square', 'turn', 'edge', 'diagonal', 'parity'))
         public.update('UHM.ControlBoundary.' + name for name in ('Safe', 'Mobile', 'Readable', 'Faithful'))
         public.update('UHM.HiddenHistory.' + name for name in ('Simulates', 'tape', 'reduced'))
+        public.update('UHM.StockOrder.' + name for name in ('BadStep', 'search'))
+        public.update('UHM.StockWord.' + name for name in (
+            'Contact', 'Runs', 'Contact.compose', 'summary', 'Exhausts'))
+        public.update('UHM.StockCircuit.' + name for name in ('sum', 'Balance'))
+        public.update('UHM.ExistenceLaw.' + name for name in (
+            'Stock', 'Source', 'tick', 'state', 'stock', 'instrument', 'Complete', 'Account',
+            'NoGain', 'start', 'stop', 'span', 'Changes', 'Persists', 'selects'))
+        public.update('UHM.SelfSupply.' + name for name in (
+            'Meter', 'entry', 'Checked', 'total', 'waste', 'routes', 'lost', 'Later', 'word',
+            'cycleWord', 'need'))
+        public.update('UHM.Regeneration.' + name for name in ('Same', 'Matches'))
+        public.update('UHM.Survivor.' + name for name in ('recurrent', 'source', 'running', 'deadline'))
+        public.add('UHM.Rebuilt.Regenerates')
+        public.update('UHM.Formation.' + name for name in ('test', 'admits'))
+        public.update('UHM.SeedTest.' + name for name in ('Body', 'display', 'switch', 'wiring', 'full', 'reduced'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

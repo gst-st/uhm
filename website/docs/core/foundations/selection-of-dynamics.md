@@ -387,6 +387,32 @@ Call a pair protected if no common sequence of commands makes its two states equ
 
 Selective exchanges on a connected graph suffice for this routing. They also make the [capacity bound attainable](../../physics/quantum-mechanics/measurement#heat-origin). Add **one** command merging two states to this repertoire. In a finite system a single preparation can now extinguish every observable distinction. Restricting access can therefore protect memory while making fewer records writable. The distinction between clearing a port and erasing the full state matters here. A transfer into a reservoir can clear the port while preserving the joint state distinctions.
 
+## Which dynamics sustain their own activity? {#endogenous-selection}
+
+A long run can be powered by a large initial stock. To distinguish a passing reserve from a recurrent mode, let the source itself supply both arguments of each action. Start at $x_0$ and record a finite list of nonnegative integer stocks.
+
+$$
+x_{n+1}=A(x_n,x_n),\qquad s_n=r(x_n)\in\mathbb N^d .
+$$
+
+**[P] Scope of the test.** Self-application is the deployment rule for this experiment. No outside scheduler picks the next action. Every configuration has a successor. A halt can be recorded as a fixed point. A change means a change of the declared readings. Two conditions matter.
+
+1. Equal readings must predict equal next readings. This is equivalent to agreement on all future readings under repeated self-application. Include the controller phase if it matters. A hidden countdown can invalidate the test.
+2. A later stock that is at least as large in every coordinate must agree with the earlier one. One way to derive this is a scalar account that strictly increases on strictly comparable stocks and never increases along a step. [Checking actual transfers](./law-selection#reproduction) gives such an account in a closed system of commensurate units.
+
+**[T] Selection by continuation.** Scan the actual history until an earlier stock is covered component by component. No period or upper bound on stocks is given to the [search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockOrder.lean). Termination follows from [Dickson's lemma](https://wikimpri.dptinfo.ens-paris-saclay.fr/lib/exe/fetch.php?media=cours%3Aupload%3Afinal.pdf#page=12). For the pair $i<j$ it returns, the second condition forces $s_i=s_j$. The first propagates that equality indefinitely. Hence the [exact decision](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaExistenceLaw.lean)
+
+$$
+(\forall n\ \exists m\ge n:\ s_{m+1}\ne s_m)
+\quad\Longleftrightarrow\quad s_{i+1}\ne s_i .
+$$
+
+A change at the return recurs every $j-i$ steps. An unchanged reading there remains unchanged forever. A strict gain at the comparison instead invalidates the proposed account. It cannot be passed off as a return.
+
+**What is selected?** The accepted starts form the largest subset closed under the source's own next step on which each step changes a reading. In the [Autogeny realization](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSurvivor.lean), the inherited organization is the set of stock profiles that occur arbitrarily late. Shifting the history by one step preserves it. The activity condition excludes an idle identity. For a finite cohort the starts still active after all individual decisions are exactly the persistent ones. A stock of $N$ units spent one at a time can imitate continued activity for $N$ steps. A common observation deadline cannot be chosen from dimension alone.
+
+Actica admits both rest and motion. This law predicts persistence of the measured activity under the specified closure conditions. It does not select the initial state, rank the probabilities of survivors, imply reproduction of a separate individual or force the world to be active. The [removal experiment](../../reference/falsifiability#support-trial) tests whether a persistent source also regenerates its working conditions.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

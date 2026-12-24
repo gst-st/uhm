@@ -569,6 +569,25 @@ All three agree on both axes, pass the external balance for **every** pair of pu
 
 The positive test is per sector. Using different words in different sectors requires access to the sector label or an independently demonstrated common implementation. [Executable finite checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/ShellDynamics.lean) do not constitute measurements on a physical device.
 
+### Can a condition be essential if nothing ever consumes it? {#support-trial}
+
+**[T] A limit on passive observation.** In two [autonomous sources](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSeedTest.lean) one unit travels between two cells. A third cell holds a key. With the key present, every reading, directed transfer and loss coincides for the entire future.
+
+$$
+(1,0,1)\longrightarrow(0,1,1)\longrightarrow(1,0,1).
+$$
+
+One source reads the key before acting. The other ignores it. No amount of data on this orbit can identify which source needs the key. At the left phase the [minimum stock for the recorded transfers](../core/foundations/law-selection#reproduction) is $(1,0,0)$ for both.
+
+**[Pr] Discriminating intervention.** Fix the phase, the two steps to score and all channels in advance. Check the unmodified run. Prepare the same phase without the key, leave the controller unchanged and let the source act without replaying commands. In a separate control put the key back at the same phase. Record the intermediate withdrawals as well as the endpoints.
+
+| Preparation | Key ignored | Key required |
+| --- | --- | --- |
+| Key removed | Left to right, then back | No transfer on either step |
+| Key restored | Left to right, then back | Left to right, then back |
+
+For the [two specified models](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaSeedBoundary.lean) the first admits a fully renewed operating stock and the second admits none for this mode. A third outcome rejects both predictions under the stated controls. A failed restoration leaves the intervention inconclusive. If the reduced preparation is inaccessible, the test is unavailable. These are predictions of the models. An experiment on a device must independently establish the balance and the adequacy of the readings before extrapolating one lap to an unlimited future.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

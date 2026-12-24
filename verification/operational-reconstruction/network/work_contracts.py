@@ -1060,6 +1060,117 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def reproduction(name):
+        """Stock transfer, exact block composition and resource replacement."""
+        a, b, c, d, e, i, j, k, n, r, s, t, x, y, z = 'abcdeijknrstxyz'
+        m, first, second, run = map(op, ('m', 'P', 'Q', 'R'))
+
+        def eq(left, right, ty='X'):
+            return 'id', ty, left, right
+
+        def bind(ty, names, body):
+            return quantify([(key, ty) for key in names], body)
+
+        def carry(block):
+            return bind('X', 'ijt', arity(block(i, j), block(m(i, t), m(j, t))))
+
+        ctx = [('X', universe), ('m', arity('X', 'X', 'X'))]
+        relations = [('P', rel), ('Q', rel), ('R', rel)]
+        join = ('join', bind('X', 'ijk', arity(first(i, j), second(j, k), run(i, k))))
+        assoc = ('assoc', bind('X', 'ijk', eq(m(m(i, j), k), m(i, m(j, k)))))
+        if name == 'frame':
+            middle = bind('X', j, arity(first(i, j), second(j, k), 'C'))
+            split = quantify([*xs('ik'), ('C', universe)], arity(run(i, k), middle, 'C'))
+            return telescope([
+                *ctx, *relations, ('first', carry(first)), ('second', carry(second)),
+                ('split', split), join, *xs('xyd'), ('run', run(x, y))],
+                run(m(x, d), m(y, d)))
+        if name == 'realize':
+            return telescope([
+                *ctx, *relations, assoc, join, *xs('abcdrst'),
+                ('first', bind('X', i, first(m(a, i), m(b, i)))),
+                ('second', bind('X', i, second(m(c, i), m(d, i)))),
+                ('align', eq(m(b, r), m(c, s)))],
+                run(m(m(a, r), t), m(m(d, s), t)))
+        if name == 'factor':
+            def witness(left, right, entry, exit_, result):
+                return bind('X', t, arity(eq(left, m(entry, t)), eq(right, m(exit_, t)), result))
+
+            def factor(premise, entry, exit_):
+                return quantify([*xs('ij'), ('C', universe)],
+                                arity(premise, witness(i, j, entry, exit_, 'C'), 'C'))
+
+            return telescope([
+                *ctx, ('P', rel), ('Q', rel), assoc, *xs('abcdrs'),
+                ('first', factor(first(i, j), a, b)), ('second', factor(second(i, j), c, d)),
+                ('least', factor(eq(m(b, i), m(c, j)), r, s)),
+                *xs('xyz'), ('p', first(x, y)), ('q', second(y, z)), ('B', universe),
+                ('use', witness(x, z, m(a, r), m(d, s), 'B'))], 'B')
+        if name == 'repeat':
+            succ, stock, pred = map(op, ('succ', 'H', 'M'))
+            step = bind('N', i, eq(stock(succ(i)), m(stock(i), d)))
+            advance = bind('N', i, arity(pred(i), pred(succ(i))))
+            made = quantify([('M', arity('N', universe))], arity(pred(z), advance, pred(n)))
+            return telescope([
+                ('X', universe), ('N', universe), ('m', arity('X', 'X', 'X')), ('R', rel),
+                ('carry', carry(run)), *xs('xyd'), ('run', run(x, y)), ('gain', eq(y, m(x, d))),
+                (z, 'N'), ('succ', arity('N', 'N')), ('H', arity('N', 'X')),
+                ('start', eq(stock(z), x)), ('step', step), (n, 'N'), ('made', made)],
+                run(stock(n), stock(succ(n))))
+        if name == 'cover':
+            comm = bind('X', 'ij', eq(m(i, j), m(j, i)))
+            return telescope([
+                *ctx, *relations, assoc, ('comm', comm), ('carry', carry(second)), join,
+                *xs('xde'), ('p', first(x, m(x, d))), ('q', second(x, m(x, e)))],
+                run(x, m(x, m(d, e))))
+        if name == 'conserve':
+            add, meter = map(op, ('a', 'q'))
+            linear = bind('X', 'ij', eq(meter(m(i, j)), add(meter(i), meter(j)), 'E'))
+            cancel = bind('E', 'ijk', arity(eq(add(i, j), add(i, k), 'E'), eq(j, k, 'E')))
+            positive = bind('X', i, arity(eq(meter(i), e, 'E'), eq(i, z)))
+            return telescope([
+                ('X', universe), ('E', universe), ('m', arity('X', 'X', 'X')),
+                ('a', arity('E', 'E', 'E')), ('q', arity('X', 'E')), (z, 'X'), (e, 'E'),
+                ('add', linear), ('unit', bind('E', i, eq(add(i, e), i, 'E'))),
+                ('cancel', cancel), ('positive', positive), *xs('xyd'), ('gain', eq(y, m(x, d))),
+                ('closed', eq(meter(y), meter(x), 'E'))], eq(d, z))
+        if name == 'refill':
+            symbols = ('need', 'spent', 'made', 'start', 'finish')
+            need, spent, made, start, finish = map(op, symbols)
+            le = op('L')
+            trans = bind('X', 'ijk', arity(le(i, j), le(j, k), le(i, k)))
+            plus = bind('X', 'ijk', arity(le(i, j), le(m(i, k), m(j, k))))
+            cancel = bind('X', 'ijk', arity(le(m(i, j), m(i, k)), le(j, k)))
+            balance = bind('T', i, eq(m(start(i), made(i)), m(finish(i), spent(i))))
+            return telescope([
+                ('T', universe), *ctx, ('L', rel), *((key, arity('T', 'X')) for key in symbols),
+                ('trans', trans), ('plus', plus), ('cancel', cancel), ('balance', balance),
+                ('enough', bind('T', i, le(start(i), finish(i)))),
+                ('cover', bind('T', i, le(need(i), spent(i)))), (t, 'T')], le(need(t), made(t)))
+        if name == 'determined':
+            read, tick, take, give = map(op, ('r', 'f', 'take', 'give'))
+            u = 'u'
+            cancel = bind('X', 'ijk', arity(eq(m(i, k), m(j, k)), eq(i, j)))
+            balance = bind('S', u, eq(m(read(tick(u)), take(read(u))), m(read(u), give(read(u)))))
+            return telescope([
+                *ctx, ('S', universe), ('r', arity('S', 'X')), ('f', arity('S', 'S')),
+                ('take', arity('X', 'X')), ('give', arity('X', 'X')),
+                ('cancel', cancel), ('balance', balance), (a, 'S'), (b, 'S'), ('same', eq(read(a), read(b)))],
+                eq(read(tick(a)), read(tick(b))))
+        if name == 'price':
+            succ, stock, lost, debit, pred = map(op, ('succ', 'H', 'L', 'D', 'M'))
+            advance = bind('N', i, arity(pred(i), pred(succ(i))))
+            made = quantify([('M', arity('N', universe))], arity(pred(z), advance, pred(n)))
+            return telescope([
+                *ctx, ('N', universe), (z, 'N'), ('succ', arity('N', 'N')),
+                *((key, arity('N', 'X')) for key in 'HLD'), assoc,
+                ('init', eq(m(stock(z), lost(z)), stock(z))),
+                ('step', bind('N', i, eq(m(stock(succ(i)), debit(i)), stock(i)))),
+                ('loss', bind('N', i, eq(lost(succ(i)), m(debit(i), lost(i))))),
+                (n, 'N'), ('made', made), ('target', 'X'), ('hit', eq(stock(n), 'target'))],
+                eq(m('target', lost(n)), stock(z)))
+        raise ValueError(name)
+
     def energy(name):
         """Coverage after deletion, common returns and reservoir records."""
         i, j, k, t, u, v, x, y, z = 'ijktuvxyz'
@@ -3004,6 +3115,9 @@ def install(app, arity, quantify, telescope, universe):
                             'commute', 'ticks', 'words', 'decode', 'injective')},
             **{'energy_' + name: (lambda key=name: energy(key))
                for name in ('cover', 'essential', 'prefix', 'reflect', 'return', 'balance', 'records')},
+            **{'reproduction_' + name: (lambda key=name: reproduction(key))
+               for name in ('frame', 'realize', 'factor', 'repeat', 'cover', 'conserve', 'refill',
+                            'determined', 'price')},
             **{'branch_' + name: (lambda key=name: branch(key))
                for name in ('update', 'fixed', 'emit', 'window', 'cycle', 'balance')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
@@ -3466,6 +3580,37 @@ def install(app, arity, quantify, telescope, universe):
         # original reservoir can still decode i while the final one cannot.
         ('ActionLocalEnergy.vr', 'pi-id', 'energy_records', None,
          'Path<S>(out(i),pack(z,finish(i)))', 'Path<S>(out(i),pack(z,start(i)))'),
+        # All stocks below are nonnegative integers. If P discards all stock
+        # and Q is the identity, the composite loses each extra unit.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_frame', None,
+         '(P(i,j))->P(m(i,t),m(j,t))', '(P(i,j))->P(m(i,t),j)'),
+        # P is identity and Q consumes one. Swapping r=0 and s=1 in
+        # the match admits the empty input with a=b=d=t=0 and c=1.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_realize', None,
+         'align:Path<X>(m(b,r),m(c,s))', 'align:Path<X>(m(b,s),m(c,r))'),
+        # Two identities have a=b=c=d=0. The weakened match permits
+        # r=0,s=1, so it cannot reconstruct the empty output from zero.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_factor', None,
+         'Path<X>(i,m(r,t)),Path<X>(j,m(s,t))', 'Path<X>(i,m(r,t)),Path<X>(j,j)'),
+        # A one-unit consumption from 1 to 0 cannot execute 1 to 2.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_repeat', None,
+         'run:R(x,y),gain:Path<X>(y,m(x,d))', 'run:R(x,y),gain:Path<X>(x,m(y,d))'),
+        # Identity followed by one-unit consumption fails at x=d=0, e=1.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_cover', None,
+         'q:Q(x,m(x,e))', 'q:Q(m(x,e),x)'),
+        # The constant zero meter conceals a unit surplus.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_conserve', None,
+         '(Path<E>(q(i),e))->Path<X>(i,z)', '(Path<E>(q(i),e))->Path<X>(i,i)'),
+        # An untouched catalyst can be present in the required amount
+        # at both ends, with neither consumption nor production.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_refill', None,
+         'L(need(i),spent(i))', 'L(need(i),start(i))'),
+        # With no flow and identity dynamics, distinct readings persist.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_determined', None,
+         'same:Path<X>(r(a),r(b))', 'same:Path<X>(r(a),r(a))'),
+        # Forget the debit. A single step from stock 1 to 0 costs one.
+        ('ActionReproduction.vr', 'pi-id', 'reproduction_price', None,
+         'Path<X>(L(succ(i)),m(D(i),L(i)))', 'Path<X>(L(succ(i)),L(i))'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

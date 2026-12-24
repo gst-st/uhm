@@ -1,0 +1,160 @@
+// P and Q are partial execution relations on stocks. The extra stock
+// travels unchanged through their common intermediate state.
+public theorem reproduction_frame(
+    X:Type,m:fn(X,X)->X,P:fn(X,X)->Type,Q:fn(X,X)->Type,R:fn(X,X)->Type,
+    first:fn<i:meta X,j:meta X,t:meta X>(P(i,j))->P(m(i,t),m(j,t)),
+    second:fn<i:meta X,j:meta X,t:meta X>(Q(i,j))->Q(m(i,t),m(j,t)),
+    split:fn<i:meta X,k:meta X,C:meta Type>(R(i,k),fn<j:meta X>(P(i,j),Q(j,k))->C)->C,
+    join:fn<i:meta X,j:meta X,k:meta X>(P(i,j),Q(j,k))->R(i,k),
+    x:X,y:X,d:X,run:R(x,y)):R(m(x,d),m(y,d))
+proof = split(x,y,R(m(x,d),m(y,d)),run,
+    |j:X| |p:P(x,j)| |q:Q(j,y)| join(m(x,d),m(j,d),m(y,d),first(x,j,d,p),second(j,y,d,q)));
+
+// Each block admits every common addition to its input and output.
+// Match b+r to c+s. The two blocks can then run in sequence from
+// (a+r)+t to (d+s)+t for every extra stock t.
+public theorem reproduction_realize(
+    X:Type,m:fn(X,X)->X,P:fn(X,X)->Type,Q:fn(X,X)->Type,R:fn(X,X)->Type,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    join:fn<i:meta X,j:meta X,k:meta X>(P(i,j),Q(j,k))->R(i,k),
+    a:X,b:X,c:X,d:X,r:X,s:X,t:X,
+    first:fn<i:meta X>()->P(m(a,i),m(b,i)),
+    second:fn<i:meta X>()->Q(m(c,i),m(d,i)),
+    align:Path<X>(m(b,r),m(c,s))):R(m(m(a,r),t),m(m(d,s),t))
+proof {
+    have p: P(m(m(a,r),t),m(m(b,r),t))
+        by rewrite(assoc(a,r,t)), rewrite(assoc(b,r,t)), exact(first(m(r,t)));
+    have q: Q(m(m(b,r),t),m(m(d,s),t))
+        by rewrite(align), rewrite(assoc(c,s,t)), rewrite(assoc(d,s,t)), exact(second(m(s,t)));
+    exact(join(m(m(a,r),t),m(m(b,r),t),m(m(d,s),t),p,q));
+}
+
+// Conversely, any match b+i=c+j has the form i=r+t and j=s+t.
+// This least-match property is a premise. For nonnegative vectors it
+// uses the two componentwise shortages. Apply it to the actual meeting
+// point of an execution of the two blocks with exact descriptions.
+public theorem reproduction_factor(
+    X:Type,m:fn(X,X)->X,P:fn(X,X)->Type,Q:fn(X,X)->Type,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    a:X,b:X,c:X,d:X,r:X,s:X,
+    first:fn<i:meta X,j:meta X,C:meta Type>(P(i,j),
+        fn<t:meta X>(Path<X>(i,m(a,t)),Path<X>(j,m(b,t)))->C)->C,
+    second:fn<i:meta X,j:meta X,C:meta Type>(Q(i,j),
+        fn<t:meta X>(Path<X>(i,m(c,t)),Path<X>(j,m(d,t)))->C)->C,
+    least:fn<i:meta X,j:meta X,C:meta Type>(Path<X>(m(b,i),m(c,j)),
+        fn<t:meta X>(Path<X>(i,m(r,t)),Path<X>(j,m(s,t)))->C)->C,
+    x:X,y:X,z:X,p:P(x,y),q:Q(y,z),B:Type,
+    use:fn<t:meta X>(Path<X>(x,m(m(a,r),t)),Path<X>(z,m(m(d,s),t)))->B):B
+proof {
+    have mid: forall i:X. forall j:X. forall h:Path<X>(y,m(b,i)). forall k:Path<X>(y,m(c,j)).
+            m(b,i)==m(c,j)
+        by intro(i), intro(j), intro(h), intro(k), rewrite < h, exact(k);
+    have left: forall i:X. forall t:X. forall h:Path<X>(x,m(a,i)). forall k:Path<X>(i,m(r,t)).
+            x==m(m(a,r),t)
+        by intro(i), intro(t), intro(h), intro(k), rewrite(h), rewrite(k), rewrite(assoc(a,r,t)), reflexivity;
+    have right: forall j:X. forall t:X. forall h:Path<X>(z,m(d,j)). forall k:Path<X>(j,m(s,t)).
+            z==m(m(d,s),t)
+        by intro(j), intro(t), intro(h), intro(k), rewrite(h), rewrite(k), rewrite(assoc(d,s,t)), reflexivity;
+    exact(first(x,y,B,p,|i:X| |l:Path<X>(x,m(a,i))| |u:Path<X>(y,m(b,i))|
+        second(y,z,B,q,|j:X| |v:Path<X>(y,m(c,j))| |w:Path<X>(z,m(d,j))|
+            least(i,j,B,mid(i,j,u,v),|t:X| |h:Path<X>(i,m(r,t))| |k:Path<X>(j,m(s,t))|
+                use(t,left(i,t,l,h),right(j,t,w,k))))));
+}
+
+// One execution x -> x+d extends to every generated finite repetition.
+// At boundary n the same block is executable from H(n) to H(n+1).
+public theorem reproduction_repeat(
+    X:Type,N:Type,m:fn(X,X)->X,R:fn(X,X)->Type,
+    carry:fn<i:meta X,j:meta X,t:meta X>(R(i,j))->R(m(i,t),m(j,t)),
+    x:X,y:X,d:X,run:R(x,y),gain:Path<X>(y,m(x,d)),
+    z:N,succ:fn(N)->N,H:fn(N)->X,start:Path<X>(H(z),x),
+    step:fn<i:meta N>()->Path<X>(H(succ(i)),m(H(i),d)),
+    n:N,made:fn<M:meta fn(N)->Type>(M(z),fn<i:meta N>(M(i))->M(succ(i)))->M(n)
+    ):R(H(n),H(succ(n)))
+proof {
+    have base: R(H(z),H(succ(z))) by rewrite(step(z)), rewrite(start), rewrite < gain, exact(run);
+    have carryStep: forall i:N. forall h:R(H(i),H(succ(i))). R(m(H(i),d),H(succ(succ(i))))
+        by intro(i), intro(h), rewrite(step(succ(i))), exact(carry(H(i),H(succ(i)),d,h));
+    have next: forall i:N. forall h:R(H(i),H(succ(i))). R(H(succ(i)),H(succ(succ(i))))
+        by intro(i), intro(h), rewrite(step(i)), exact(carryStep(i,h));
+    exact(made(|i:N| R(H(i),H(succ(i))),base,next));
+}
+
+// Two blocks that each cover the same starting stock can run back to
+// back. The second receives the surplus of the first as an extra input.
+public theorem reproduction_cover(
+    X:Type,m:fn(X,X)->X,P:fn(X,X)->Type,Q:fn(X,X)->Type,R:fn(X,X)->Type,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    comm:fn<i:meta X,j:meta X>()->Path<X>(m(i,j),m(j,i)),
+    carry:fn<i:meta X,j:meta X,t:meta X>(Q(i,j))->Q(m(i,t),m(j,t)),
+    join:fn<i:meta X,j:meta X,k:meta X>(P(i,j),Q(j,k))->R(i,k),
+    x:X,d:X,e:X,p:P(x,m(x,d)),q:Q(x,m(x,e))):R(x,m(x,m(d,e)))
+proof {
+    have both: R(x,m(m(x,e),d))
+        by exact(join(x,m(x,d),m(m(x,e),d),p,carry(x,m(x,e),d,q)));
+    have sum: m(m(x,e),d)==m(x,m(d,e)) by rewrite(assoc(x,e,d)), rewrite(comm(e,d)), reflexivity;
+    rewrite < sum; exact(both);
+}
+
+// A positive additive meter reflects zero. Exact conservation then
+// rules out a nonzero surplus even when the meter is not injective.
+public theorem reproduction_conserve(
+    X:Type,E:Type,m:fn(X,X)->X,a:fn(E,E)->E,q:fn(X)->E,z:X,e:E,
+    add:fn<i:meta X,j:meta X>()->Path<E>(q(m(i,j)),a(q(i),q(j))),
+    unit:fn<i:meta E>()->Path<E>(a(i,e),i),
+    cancel:fn<i:meta E,j:meta E,k:meta E>(Path<E>(a(i,j),a(i,k)))->Path<E>(j,k),
+    positive:fn<i:meta X>(Path<E>(q(i),e))->Path<X>(i,z),
+    x:X,y:X,d:X,gain:Path<X>(y,m(x,d)),closed:Path<E>(q(y),q(x))):d==z
+proof {
+    have same: a(q(x),q(d))==a(q(x),e)
+        by rewrite < add(x,d), rewrite < gain, rewrite(unit(q(x))), exact(closed);
+    exact(positive(d,cancel(q(x),q(d),e,same)));
+}
+
+// One resource kind at a time. If the final stock covers the initial
+// stock, the balance forces production to cover actual spending.
+// Only kinds whose requirement was actually spent get this guarantee.
+public theorem reproduction_refill(
+    T:Type,X:Type,m:fn(X,X)->X,L:fn(X,X)->Type,
+    need:fn(T)->X,spent:fn(T)->X,made:fn(T)->X,start:fn(T)->X,finish:fn(T)->X,
+    trans:fn<i:meta X,j:meta X,k:meta X>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta X,j:meta X,k:meta X>(L(i,j))->L(m(i,k),m(j,k)),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(L(m(i,j),m(i,k)))->L(j,k),
+    balance:fn<i:meta T>()->Path<X>(m(start(i),made(i)),m(finish(i),spent(i))),
+    enough:fn<i:meta T>()->L(start(i),finish(i)),
+    cover:fn<i:meta T>()->L(need(i),spent(i)),t:T):L(need(t),made(t))
+proof {
+    have paid: L(m(start(t),spent(t)),m(start(t),made(t)))
+        by rewrite(balance(t)), exact(plus(start(t),finish(t),spent(t),enough(t)));
+    exact(trans(need(t),spent(t),made(t),cover(t),cancel(start(t),spent(t),made(t),paid)));
+}
+
+// A local balance and transfers determined by the reading force the
+// next reading. Internal states need not coincide.
+public theorem reproduction_determined(
+    X:Type,m:fn(X,X)->X,S:Type,r:fn(S)->X,f:fn(S)->S,take:fn(X)->X,give:fn(X)->X,
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,k),m(j,k)))->Path<X>(i,j),
+    balance:fn<u:meta S>()->Path<X>(m(r(f(u)),take(r(u))),m(r(u),give(r(u)))),
+    a:S,b:S,same:Path<X>(r(a),r(b))):Path<X>(r(f(a)),r(f(b)))
+proof {
+    have equal: m(r(f(a)),take(r(a)))==m(r(f(b)),take(r(a)))
+        by rewrite(balance(a)), rewrite(same), rewrite(balance(b)), reflexivity;
+    exact(cancel(r(f(a)),r(f(b)),take(r(a)),equal));
+}
+
+// Losses are accumulated in reverse order, so no commutation law
+// is needed. The prefix is generated by the actual successor.
+public theorem reproduction_price(
+    X:Type,m:fn(X,X)->X,N:Type,z:N,succ:fn(N)->N,H:fn(N)->X,L:fn(N)->X,D:fn(N)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    init:Path<X>(m(H(z),L(z)),H(z)),
+    step:fn<i:meta N>()->Path<X>(m(H(succ(i)),D(i)),H(i)),
+    loss:fn<i:meta N>()->Path<X>(L(succ(i)),m(D(i),L(i))),
+    n:N,made:fn<M:meta fn(N)->Type>(M(z),fn<i:meta N>(M(i))->M(succ(i)))->M(n),
+    target:X,hit:Path<X>(H(n),target)):Path<X>(m(target,L(n)),H(z))
+proof {
+    have advance: forall i:N. forall h:Path<X>(m(H(i),L(i)),H(z)). m(H(succ(i)),L(succ(i)))==H(z)
+        by intro(i), intro(h), rewrite(loss(i)), rewrite < assoc(H(succ(i)),D(i),L(i)), rewrite(step(i)), exact(h);
+    have cost: m(H(n),L(n))==H(z) by exact(made(|i:N| m(H(i),L(i))==H(z),init,advance));
+    rewrite < hit; exact(cost);
+}

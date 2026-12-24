@@ -325,6 +325,66 @@ executes and decodes a fixed sequence of adjacent swaps on all 56
 inputs at the sharp eight-cell boundary. The seven-cell control has
 42 inputs and 35 outputs.
 
+## Can a source form and renew its own working stock?
+
+In [ExistenceLaw](../ActicaExistenceLaw.lean), `actual` embeds a binary
+table into the joint Actica laws. The chosen protocol iterates its diagonal
+on a possibly infinite carrier. [StockOrder](../ActicaStockOrder.lean)
+constructs a terminating search for the first later reading covering
+an earlier one in a finite vector of natural numbers. No time or stock
+cutoff is supplied. Under predictive completeness and no strict comparable
+gain, `selection` decides activity arbitrarily late. Activity here means
+a changed vector. A process with an invisible clock need not satisfy
+the premises.
+
+The [measured transfers](../ActicaSelfSupply.lean) suffice for both
+premises when they depend on the reading, use commensurable units,
+fund withdrawals before arrivals and close each local balance with
+nonnegative losses. [Survivor](../ActicaSurvivor.lean) proves that
+the accepted carrier is the greatest one supporting Autogeny's
+`SelfReproCert` for the stated organization and goal. The organization
+is the set of recurring readings. This is persistence of a mode, with
+no claim of separate offspring or a probability law over survivors.
+
+On the recurrent part all losses vanish. The [cut argument](../ActicaStockCircuit.lean)
+places every used edge on a circuit. `feedback` orders the return
+transfers in actual time. [StockWord](../ActicaStockWord.lean) derives
+the least feasible input to a recorded word by composing partial
+translations. [Regeneration](../ActicaRegeneration.lean) proves that
+one matched autonomous lap restores stock. [Rebuilt](../ActicaRebuilt.lean)
+characterizes the stronger property that every port empties between
+withdrawal and receipt at least once per lap. A spare amount need never
+move. [SeedTest](../ActicaSeedTest.lean) and [SeedBoundary](../ActicaSeedBoundary.lean)
+show that even the entire unperturbed history does not determine whether
+the spare amount can be removed. An unconsumed key can enable all motion.
+
+[Formation](../ActicaFormation.lean) decides whether another seed ever
+reaches the fully renewing mode. The reference run supplies a phase and
+observations to compare. It never drives the seed. The finite search
+tests each position before the seed's first return and inspects one
+reference lap from that position. If the working ports start empty,
+`origin` locates a positive initial stock outside them and proves that
+the total initial stock equals the working minimum plus transient losses.
+This excludes creation from an empty inventory under the specified balance.
+
+[ReproductionDynamics](checks/ReproductionDynamics.lean) in
+`--origins-sweep` compares all 64 single-unit routings on three ports
+with a possible sink against independent pointer walks. Of 256 starts,
+36 persist. The 144 candidate preparations for those modes include
+18 entries from outside the entire cycle. Direct execution checks
+6,561 four-contact words at nine stocks each. Additional controls cover
+finite depletion and both key interventions. Varying entry losses and
+starting stock in 128 trials separates extinction, entry to the specified
+mode and persistence at a different circulating amount.
+
+[Verum](ActionReproduction.vr) checks nine parametric implications for
+carrying extra stock, realizing and factoring composition, repetition,
+joint coverage, conservation, replenishment, determination of the next
+reading and the cumulative price of entry. Factorization uses an explicit
+least-match premise. Lean proves the concrete stock arithmetic, termination,
+formation and classification. Neither checker establishes that a physical
+instrument has captured every input to a real system.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)
