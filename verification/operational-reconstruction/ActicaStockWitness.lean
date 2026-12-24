@@ -22,7 +22,7 @@ def Active (P : Trial X Q d) (phase : X → Bool) : Prop :=
   (∀ x, phase x ≠ phase (P.act x x)) ∧
   Nonempty (SelfReproCert (Survivor.source (signal P phase) (fun _ => True)))
 
-private theorem active (P : Trial X Q d) (phase : X → Bool)
+theorem active (P : Trial X Q d) (phase : X → Bool)
     (flip : ∀ x, phase (P.act x x) = !(phase x)) : Active P phase := by
   obtain ⟨j,run⟩ := actual (signal P phase)
   refine ⟨j,run,?_,(Survivor.correspondence _ _).mpr ?_⟩

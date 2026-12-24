@@ -134,7 +134,7 @@ private theorem least (g : Generates u) (p : x ≠ 0) : Fits u x := by
 
 /-- Repeated subtraction terminates at zero since a positive remainder
 would admit one more copy. -/
-private theorem generate (p : u ≠ 0) (lo : ∀ x, x ≠ 0 → Fits u x) : Discrete Q := by
+theorem generate (p : u ≠ 0) (lo : ∀ x, x ≠ 0 → Fits u x) : Discrete Q := by
   have g : Generates u := by
     refine ⟨p,?_⟩
     intro x
@@ -149,7 +149,7 @@ private theorem generate (p : u ≠ 0) (lo : ∀ x, x ≠ 0 → Fits u x) : Disc
       exact ⟨m+1,congrArg (u + ·) e⟩
   exact ⟨u,g,fun _ v => s.antisymm (least v p) (lo _ v.1)⟩
 
-private theorem minimum (xs : List Q) (x : Q) (p : x ≠ 0)
+theorem minimum (xs : List Q) (x : Q) (p : x ≠ 0)
     (pos : ∀ y ∈ xs, y ≠ 0) :
     ∃ u, u ≠ 0 ∧ u ∈ x :: xs ∧ ∀ y ∈ x :: xs, Fits u y := by
   induction xs generalizing x with

@@ -431,6 +431,16 @@ Indeed, if $n$ copies fit, the $n+1$ preparations $0,u,2u,\ldots,nu$ demand dist
 
 The conclusion concerns a stock of one kind. It assigns no physical size to the unit, gives no unit common to different materials and does not imply quantization of all observables. The familiar [discrete subgroup result](https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lect14.pdf#page=3) treats a scale already embedded in the real line. Here the operations on attainable amounts come first.
 
+## Can a source distinguish amounts without a calibrated display? {#access-probe}
+
+**[P]** Use the same Archimedean amount scale and exact remainders as above. Allow preparation of every part of a fixed stock $b>0$. Choose an allowed positive withdrawal $u$ and repeat it without replenishment. Each success removes exactly $u$. A refusal means the remainder is insufficient. Compare runs from preparations that can be made again. The menu is fixed independently of the preparation. This is a separate intervention from observing [ordinary transfers](./law-selection#access-horizon).
+
+**[T] It suffices to distinguish zero from each positive part.** Repeated withdrawals separate every two amounts in this interval exactly when every positive amount can pay for at least one allowed withdrawal. To see necessity, compare it with zero. For sufficiency consider $x$ and $x+r$ with $r>0$. Choose a permitted $u\le r$. Repetition eventually fails on the smaller stock. At its first refusal the larger stock can still pay. The proof supplies a distinguishing trial for each pair. It gives no uniform time bound for a blind search through an infinite menu.
+
+A **finite** menu with this property exists exactly when the entire scale has a unique generating unit. Its smallest request fits into every positive part of the preparation and hence into every larger stock. Repeated subtraction must terminate, and a nonzero remainder could pay once more. Conversely the unit alone works. [Lean proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccessProbe.lean)
+
+This route needs no general decision about splitting. It assumes access to withdrawals, exact subtraction and a reliable refusal signal. If the least request is two units, zero and one unit both fail immediately. The instrument misses a distinction that can matter to a different interaction.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

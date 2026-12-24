@@ -1060,6 +1060,136 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def access(name):
+        """Finite action prefixes, predictive representations and return words."""
+        a, b, c, d, e, n, o, p, q, r, s, t, u, v, w, x, y, z = 'abcdenopqrstuvwxyz'
+        m, le, way, pred = map(op, ('m', 'L', 'way', 'M'))
+        step, run, snoc, cons = map(op, ('step', 'run', 'snoc', 'cons'))
+
+        def eq(ty, left, right):
+            return 'id', ty, left, right
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def fold(domain, initial, growth, result):
+            return quantify([('M', arity(*domain, universe))], arity(initial, growth, result))
+
+        add = ('m', arity('R', 'R', 'R'))
+        order = ('L', arity('R', 'R', universe))
+        action = ('step', arity('A', 'X', 'X'))
+        execution = ('run', arity('W', 'X', 'X'))
+        ai = [(a, 'A'), (i, 'X')]
+        if name == 'portion':
+            gen = op('G')
+            tick = over('R', t, arity(pred(t), pred(m(t, u))))
+            return telescope([
+                ('R', universe), add, order, ('G', arity('R', universe)), ('Void', universe),
+                *bind('R', 'zxrun'), ('first', gen(z)), ('empty', le(z, x)), ('fits', le(u, r)),
+                ('extend', over('R', t, arity(gen(t), gen(m(t, u))))),
+                ('add', over('R', t, arity(le(t, x), le(u, r), le(m(t, u), m(x, r))))),
+                ('same', over('R', t, arity(gen(t), le(t, m(x, r)), le(t, x)))),
+                ('ticks', fold('R', pred(z), tick, pred(n))),
+                ('refused', arity(le(n, x), 'Void'))], 'Void')
+        if name == 'pump':
+            join = quantify([*xs('ijk'), *bind('R', 'uv')], arity(
+                way(i, j, u), way(j, k, v), way(i, k, m(u, v))))
+            mono = over('R', 'uvst', arity(le(u, v), le(s, t), le(m(u, s), m(v, t))))
+            tick = over('R', t, arity(pred(t), pred(m(t, 'unit'))))
+            use = over('R', r, arity(way(o, x, r), le(m(n, 'unit'), r), 'C'))
+            return telescope([
+                *bind(universe, 'XR'), ('way', arity('X', 'X', 'R', universe)), add, order,
+                ('join', join), ('mono', mono), *xs('ox'), *bind('R', ['p', 'd', 'unit']),
+                ('entry', way(o, x, p)), ('circuit', way(x, x, d)),
+                ('gap', le('unit', d)), ('base', le(p, p)), (n, 'R'),
+                ('ticks', fold('R', pred(p), tick, pred(n))), ('C', universe), ('use', use)], 'C')
+        if name == 'erase':
+            cost, need, cat = map(op, ('cost', 'need', 'cat'))
+            pair = [*bind('W', 'ab'), (i, 'X')]
+            append = quantify(pair, eq('X', run(cat(a, b), i), run(b, run(a, i))))
+            ledger = quantify(pair, eq('R', cost(cat(a, b), i), m(cost(a, i), cost(b, run(a, i)))))
+            mono = over('R', 'uvst', arity(le(u, v), le(m(m(s, u), t), m(m(s, v), t))))
+
+            def demand(word):
+                return m(cost(word, o), need(run(word, o)))
+
+            return telescope([
+                *bind(universe, 'XWR'), execution, ('cost', arity('W', 'X', 'R')),
+                ('need', arity('X', 'R')), ('cat', arity('W', 'W', 'W')), add, (z, 'R'), order,
+                ('append', append), ('ledger', ledger), ('zero', over('R', u, eq('R', m(u, z), u))),
+                ('mono', mono), (o, 'X'), *bind('W', 'pc'),
+                ('closed', eq('X', run(c, run(p, o)), run(p, o))),
+                ('free', le(cost(c, run(p, o)), z))], le(demand(cat(p, c)), demand(p)))
+        if name == 'reserve':
+            net, draw, f = map(op, ('net', 'draw', 'F'))
+            trans = over('R', 'uvt', arity(le(u, v), le(v, t), le(u, t)))
+            plus = over('R', 'tuv', arity(le(u, v), le(m(t, u), m(t, v))))
+            assoc = over('R', 'uvt', eq('R', m(m(u, v), t), m(u, m(v, t))))
+            pay = quantify(ai, le(draw(a, i), f(i)))
+            keep = quantify(ai, le(m(net(a, i), f(step(a, i))), f(i)))
+            grow = quantify([*ai, (t, 'R')], arity(pred(i, t), pred(step(a, i), m(t, net(a, i)))))
+            return telescope([
+                *bind(universe, 'XAR'), action, ('net', arity('A', 'X', 'R')),
+                ('draw', arity('A', 'X', 'R')), ('F', arity('X', 'R')), add, (z, 'R'), order,
+                ('trans', trans), ('plus', plus), ('assoc', assoc), ('pay', pay), ('keep', keep),
+                (o, 'X'), (b, 'R'), ('start', le(m(z, f(o)), b)), (x, 'X'), (c, 'R'),
+                ('path', fold('XR', pred(o, z), grow, pred(x, c))), (q, 'A')], le(m(c, draw(q, x)), b))
+
+        if name in ('residual', 'separate'):
+            reply, code, read, update = map(op, ('reply', 'code', 'read', 'update'))
+            at = [(a, 'A'), (t, 'W')]
+            first = quantify([*at, (i, 'X')], eq('Y', reply(cons(a, t), i), reply(t, step(a, i))))
+            answers = [action, ('cons', arity('A', 'W', 'W')), ('reply', arity('W', 'X', 'Y')),
+                       ('first', first)]
+            if name == 'residual':
+                same = over('W', t, eq('Y', reply(t, x), reply(t, y)))
+                return telescope([
+                    *bind(universe, 'XAWY'), *answers, *xs('xy'), ('same', same), (q, 'A'), (w, 'W')],
+                    eq('Y', reply(w, step(q, x)), reply(w, step(q, y))))
+            observe = over('X', i, eq('Y', reply(e, i), read(code(i))))
+            advance = quantify(ai, eq('K', code(step(a, i)), update(a, code(i))))
+            grow = quantify(at, arity(pred(t), pred(cons(a, t))))
+            return telescope([
+                *bind(universe, 'XAWYK'), *answers, (e, 'W'), ('code', arity('X', 'K')),
+                ('update', arity('A', 'K', 'K')), ('read', arity('K', 'Y')),
+                ('observe', observe), ('advance', advance), (w, 'W'),
+                ('word', fold('W', pred(e), grow, pred(w))), *xs('xy'), ('Void', universe),
+                ('apart', arity(eq('Y', reply(w, x), reply(w, y)), 'Void')),
+                ('merged', eq('K', code(x), code(y)))], 'Void')
+
+        ta = [(t, 'W'), (a, 'A')]
+        machine = [*bind(universe, 'XAW'), action, execution, (e, 'W'), ('snoc', arity('W', 'A', 'W'))]
+        grow = quantify(ta, arity(pred(t), pred(snoc(t, a))))
+        word = [(w, 'W'), ('word', fold('W', pred(e), grow, pred(w)))]
+
+        def last(start):
+            return eq('X', run(snoc(t, a), start), step(a, run(t, start)))
+
+        def closed(condition):
+            return quantify(ai, arity(condition(i), condition(step(a, i))))
+
+        local = [*machine, *xs('xo'), ('empty', eq('X', run(e, x), x)), ('last', quantify(ta, last(x)))]
+        if name == 'return':
+            use = over('W', t, arity(eq('X', run(t, x), o), 'C'))
+            return telescope([*local, ('covers', fold('X', pred(x), closed(pred), pred(o))),
+                              ('C', universe), ('use', use)], 'C')
+        if name == 'trap':
+            region = op('P')
+            return telescope([
+                *local, *word, ('back', eq('X', run(w, x), o)), ('P', arity('X', universe)),
+                ('inside', region(x)), ('closed', closed(region))], region(o))
+        if name == 'reset':
+            cancel = quantify([*ai, (j, 'X')], arity(eq('X', step(a, i), step(a, j)), eq('X', i, j)))
+            return telescope([
+                *machine, ('empty', over('X', i, eq('X', run(e, i), i))),
+                ('last', quantify([*ta, (i, 'X')], last(i))), ('cancel', cancel),
+                *word, *xs('xyo'), ('left', eq('X', run(w, x), o)),
+                ('right', eq('X', run(w, y), o))], eq('X', x, y))
+        raise ValueError(name)
+
     def stock(name):
         """Return words, isolation, net changes, unit extraction and full transfer records."""
         a, b, c, d, e, g, i, j, k, n, p, q, r, t, u, v, x, y, z = 'abcdegijknpqrtuvxyz'
@@ -3204,6 +3334,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'reproduction_' + name: (lambda key=name: reproduction(key))
                for name in ('frame', 'realize', 'factor', 'repeat', 'cover', 'conserve', 'refill',
                             'determined', 'price')},
+            **{'access_' + name: (lambda key=name: access(key))
+               for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
+                            'portion')},
             **{'stock_' + name: (lambda key=name: stock(key))
                for name in ('loop', 'tail', 'isolate', 'embed', 'compose', 'net', 'next', 'units',
                             'observe', 'graph', 'circulation')},
@@ -3735,6 +3868,38 @@ def install(app, arity, quantify, telescope, universe):
         # A loss g=1 on the second route leaves z=x-1, revealing the route.
         ('ActionStockNecessity.vr', 'pi-id', 'stock_circulation', None,
          'second:Path<X>(m(z,m(p,g)),m(x,m(p,g)))', 'second:Path<X>(m(z,m(p,g)),m(x,p))'),
+        # Zero-cost loops cannot cross p even with unit = 1.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_pump', None,
+         'gap:L(unit,d)', 'gap:L(d,unit)'),
+        # A loop spending one strictly increases the same next demand.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_erase', None,
+         'free:L(cost(c,run(p,o)),z)', 'free:L(z,cost(c,run(p,o)))'),
+        # Draw one and immediately receive it back at a single state.
+        # Net is zero, but a zero reserve cannot fund the first draw.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_reserve', None,
+         'pay:fn<a:meta A,i:meta X>()->L(draw(a,i),F(i))',
+         'pay:fn<a:meta A,i:meta X>()->L(net(a,i),F(i))'),
+        # Take x = y, q a bit flip, w empty and observe the bit.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_residual', None,
+         'reply(w,step(q,x))==reply(w,step(q,y))', 'reply(w,step(q,x))==reply(w,y)'),
+        # Equal visible bits can hide different second bits. Expose
+        # them on the next action and let the putative update be idle.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_separate', None,
+         'Path<K>(code(step(a,i)),update(a,code(i)))', 'Path<K>(code(i),update(a,code(i)))'),
+        # Every closed set containing x contains x, even at a sink x != o.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_return', None,
+         'M(step(a,i)))->M(o)', 'M(step(a,i)))->M(x)'),
+        # For the constant action to o, the singleton {x} with x != o
+        # is closed under preimages and is left after one action.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_trap', None,
+         '(P(i))->P(step(a,i))', '(P(step(a,i)))->P(i)'),
+        # A flip sends x to y = o, the empty word sends y to o.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_reset', None,
+         'right:Path<X>(run(w,y),o)', 'right:Path<X>(run(e,y),o)'),
+        # With x = 0, r = 1, u = n = 2 no nonzero multiple fits either
+        # stock. All generated requests agree despite the positive gap.
+        ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
+         'fits:L(u,r)', 'fits:L(r,u)'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

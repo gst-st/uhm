@@ -449,6 +449,92 @@ contracts explicitly require the corresponding algebraic hypotheses.
 Lean carries the complete capacity and sensor criteria, the construction
 of the stock from prefixes and the combined theorem.
 
+## Which actions can the source afford and repeat?
+
+[AccessLaw](../ActicaAccessLaw.lean) instruments the same embedded binary
+action that satisfies the joint Actica conditions. At each preparation
+the instrument reads the debit and credit of each possible command at
+each port, including commands away from the self-application orbit.
+Autogeny's action-observation quotient identifies histories with equal
+answers on **all** continuations. These classes can forget routing and
+microscopic state. [AccessWitness](../ActicaAccessWitness.lean) separates
+organizational reproduction from the proposed physical conclusions.
+Its countermodels include an unbounded refundable deposit, a funded
+irreversible latch, an invisible phase and two devices with the same
+funded diagonal tour but different responses off that tour.
+
+* [AccessProfile](../ActicaAccessProfile.lean) shows why a correct
+  updatable record must distinguish these classes. With an independently
+  certified cover of length N, every pair of responses has a common
+  continuation shorter than N² giving the same two answers as the
+  specified experiment. This is an upper bound by pair deletion.
+* [AccessLoop](../ActicaAccessLoop.lean) proves the exact advance test
+  with no global return assumption. Pay every next draw after fewer
+  than N steps. Balance each circuit per port when the path to the
+  circuit plus the circuit itself takes at most N steps. The necessity
+  proof pumps observational loops on the original scale. Sufficiency
+  removes them and retains both the tail readings and the next draw.
+  [AccessReserve](../ActicaAccessReserve.lean) characterizes existence
+  by those circuit equalities and a uniform bound on the individual
+  draws. A finite menu of debit vectors on representative histories
+  suffices for the latter. A finite clock trace alone gives no cover.
+* [AccessMinimum](../ActicaAccessMinimum.lean) computes the componentwise
+  minimum for natural amounts and an exhaustive finite command list.
+  Start with zero. Each iteration maximizes the current debit plus the
+  positive part of the next reserve minus the current credit, separately
+  for each port. The maxima may come from different commands. After N
+  iterations this gives the least simultaneous advance if the circuits
+  balance. Otherwise no advance suffices. This reference recursion
+  can visit exponentially many words. It does not guess a budget cap.
+* [ReachReturn](../ActicaReachReturn.lean) characterizes return by
+  forward-closed sets and separates class-dependent recovery from a
+  common reset. [ReturnWitness](../ActicaReturnWitness.lean) supplies
+  constructive length bounds, shortest-word search and a reachable
+  obstruction. Search requires decidable equality and a finite complete
+  menu of moves on the chosen carrier. [AccessDecision](../ActicaAccessDecision.lean)
+  constructs equality on the quotient and decides return there from a
+  finite cover, exhaustive command and question lists, and decidable
+  replies. The controls compare an alternating signal and a latch with
+  strictly increasing hidden counters. [AccessTour](../ActicaAccessTour.lean)
+  equates return on a finite orbit with a closed tour covering that
+  orbit. Return reduces the circuit check to words restoring the initial
+  class in fewer than 2N steps. A common return suffix fixes the residual
+  of each funded history by its class. AccessLaw proves equivalence with
+  a single-valued local balance relation there, without choosing paths.
+* [AccessProbe](../ActicaAccessProbe.lean) studies a distinct intervention.
+  Success removes a fixed amount with no replenishment. Distinguishing
+  all pairs by repeated draws on a nonzero interval is equivalent to
+  funding some positive allowed draw from every positive part. A finite
+  such menu exists exactly on a discrete scale. This proof needs no
+  general splitting decision or assumed instrument for every amount.
+
+[AccessReconstruction](../ActicaAccessReconstruction.lean) feeds the
+finite tests into the same checked meter and Autogeny selector as the
+full-state reconstruction. One funded calibration history with matching
+future responses per preparation suffices even without a path to the
+exact preparation. The proof uses a covering tour on prediction classes,
+both short tests, a finite live withdrawal menu and decidable equality
+of amounts. The sensor forest, agreement of the declared next readings,
+losses and monitored transfers at equal stock, and the ability to prepare
+each realized gauge reading remain independent inputs. The conclusion
+is an equivalence for the selector on each state. It does not assert
+that every initial state survives.
+
+[Executable controls](checks/ActionAccessBasis.lean) compare the combined
+test with direct exploration until failure or closure on all 16 binary
+action tables times 625 flow tables, at 25 initial advances per machine.
+Of 10,000 machines, 774 admit a finite advance and 8,200 have returnable
+predictive classes. These are counts for the declared menu, not physical
+frequencies. The controls also check the two detours, minimum advances
+and 510 withdrawal menus. Run with the action bridge's
+`--origins-sweep` or directly with its compiled modules on `LEAN_PATH`.
+[Verum](ActionAccessBasis.vr) independently checks nine parametric
+steps for repeated deficits, loop deletion, reserve certificates,
+future responses, distinguishing experiments, return and reset, and
+withdrawal separation by a portion fitting the gap. Each statement
+has a pinned type and a rejected semantic mutation. Lean proves the
+complete finite bounds, constructive search and arithmetic equivalences.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

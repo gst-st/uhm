@@ -24,6 +24,24 @@ theorem encodedTests (C : Code Q) (h : Tests P V H) :
   refine ⟨congrArg (fun v i => C.read (v i)) next,
     congrArg (fun v i => C.read (v i)) loss,fun i j b => congrArg C.read (read i j b)⟩
 
+theorem assemble (s : Scale Q) (code : Nonempty (Code Q)) (l : Local P V)
+    (tree : forest H = true) (obs : Tests P V H)
+    (prepare : (Fin d → Q) → X) (hit : ∀ x, V (prepare (V x)) = V x) :
+    ∃ C : Code Q, ∃ M : Meter d,
+      Realizes (encode C P) (level C V) M ∧
+      Checked (source (encode C P) (level C V)) M ∧
+      ∀ x, selects (source (encode C P) (level C V)) x = true ↔
+        ∃ K, K x ∧ Nonempty (SelfReproCert
+          (Survivor.source (source (encode C P) (level C V)) K)) := by
+  obtain ⟨C⟩ := code
+  let prep := fun a : Stock d => prepare (fun i => copies C.unit (a i))
+  have hit' (x : X) : level C V (prep (level C V x)) = level C V x := by
+    have e : prep (level C V x) = prepare (V x) :=
+      congrArg prepare (funext fun i => (C.exactRead (V x i)).symm)
+    rw [e]
+    exact congrArg (fun v i => C.read (v i)) (hit x)
+  exact ⟨C,carry _ _ ((localIff C s P V).mp l) H tree (encodedTests P V H C obs) prep hit'⟩
+
 theorem reconstruct [DecidableEq Q]
     (s : Scale Q) (split : SplitTest Q) (capacity : Bounded Q)
     (o : X) (ret : Returnable P o) (budget : Solvent P o (V o))
@@ -36,16 +54,9 @@ theorem reconstruct [DecidableEq Q]
       Checked (source (encode C P) (level C V)) M ∧
       ∀ x, selects (source (encode C P) (level C V)) x = true ↔
         ∃ K, K x ∧ Nonempty (SelfReproCert
-          (Survivor.source (source (encode C P) (level C V)) K)) := by
-  have l := (criterion P o s ret cal).mp budget
-  obtain ⟨C⟩ := fromRecord s split capacity
-  let prep := fun a : Stock d => prepare (fun i => copies C.unit (a i))
-  have hit' (x : X) : level C V (prep (level C V x)) = level C V x := by
-    have e : prep (level C V x) = prepare (V x) :=
-      congrArg prepare (funext fun i => (C.exactRead (V x i)).symm)
-    rw [e]
-    exact congrArg (fun v i => C.read (v i)) (hit x)
-  exact ⟨C,carry _ _ ((localIff C s P V).mp l) H tree (encodedTests P V H C obs) prep hit'⟩
+          (Survivor.source (source (encode C P) (level C V)) K)) :=
+  assemble P V H s (fromRecord s split capacity) ((criterion P o s ret cal).mp budget)
+    tree obs prepare hit
 
 /-- A non-returning merger can hide an arbitrary unrecorded residual.
 Either the first command discards a unit or it keeps it. Every later

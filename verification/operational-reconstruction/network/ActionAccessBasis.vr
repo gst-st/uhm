@@ -1,0 +1,192 @@
+// way records endpoints and signed net expense. Start with a path
+// costing p, then repeat the same loop. For every threshold n reached
+// from p by unit ticks, produce a path costing at least n + unit.
+// For integer addition with unit = 1, every budget >= p is such an n.
+public theorem access_pump(
+    X:Type,R:Type,way:fn(X,X,R)->Type,m:fn(R,R)->R,L:fn(R,R)->Type,
+    join:fn<i:meta X,j:meta X,k:meta X,u:meta R,v:meta R>(
+        way(i,j,u),way(j,k,v))->way(i,k,m(u,v)),
+    mono:fn<u:meta R,v:meta R,s:meta R,t:meta R>(L(u,v),L(s,t))->L(m(u,s),m(v,t)),
+    o:X,x:X,p:R,d:R,unit:R,entry:way(o,x,p),circuit:way(x,x,d),gap:L(unit,d),base:L(p,p),
+    n:R,ticks:fn<M:meta fn(R)->Type>(M(p),fn<t:meta R>(M(t))->M(m(t,unit)))->M(n),
+    C:Type,use:fn<r:meta R>(way(o,x,r),L(m(n,unit),r))->C):C
+proof {
+    have start: forall f:fn<r:meta R>(way(o,x,r),L(p,r))->C. C
+        by intro(f), exact(f(p,entry,base));
+    have grow: forall t:R. forall h:fn(fn<r:meta R>(way(o,x,r),L(t,r))->C)->C.
+          forall f:fn<r:meta R>(way(o,x,r),L(m(t,unit),r))->C. C
+        by intro(t), intro(h), intro(f), exact(h(|r:R| |a:way(o,x,r)| |b:L(t,r)|
+            f(m(r,d),join(o,x,x,r,d,a,circuit),mono(t,r,unit,d,b,gap))));
+    have reached: forall f:fn<r:meta R>(way(o,x,r),L(n,r))->C. C
+        by exact(ticks(|t:R| forall f:fn<r:meta R>(way(o,x,r),L(t,r))->C. C,start,grow));
+    exact(grow(n,reached,use));
+}
+
+// need is the cost of any fixed remaining prefix together with the
+// next withdrawal, evaluated at the actual endpoint. Deleting a loop
+// with nonpositive net expense cannot lower this total demand.
+public theorem access_erase(
+    X:Type,W:Type,R:Type,run:fn(W,X)->X,cost:fn(W,X)->R,need:fn(X)->R,
+    cat:fn(W,W)->W,m:fn(R,R)->R,z:R,L:fn(R,R)->Type,
+    append:fn<a:meta W,b:meta W,i:meta X>()->Path<X>(run(cat(a,b),i),run(b,run(a,i))),
+    ledger:fn<a:meta W,b:meta W,i:meta X>()->Path<R>(cost(cat(a,b),i),m(cost(a,i),cost(b,run(a,i)))),
+    zero:fn<u:meta R>()->Path<R>(m(u,z),u),
+    mono:fn<u:meta R,v:meta R,s:meta R,t:meta R>(L(u,v))->L(m(m(s,u),t),m(m(s,v),t)),
+    o:X,p:W,c:W,closed:Path<X>(run(c,run(p,o)),run(p,o)),free:L(cost(c,run(p,o)),z)
+    ):L(m(cost(cat(p,c),o),need(run(cat(p,c),o))),m(cost(p,o),need(run(p,o))))
+proof {
+    rewrite < zero(cost(p,o)); rewrite(ledger(p,c,o)); rewrite(append(p,c,o)); rewrite(closed);
+    exact(mono(cost(c,run(p,o)),z,cost(p,o),need(run(p,o)),free));
+}
+
+// F is a local reserve certificate. The two inequalities are separate:
+// a receipt on the same action contributes to net but cannot pay draw.
+// Quantify over every generated prefix and every next action.
+public theorem access_reserve(
+    X:Type,A:Type,R:Type,step:fn(A,X)->X,net:fn(A,X)->R,draw:fn(A,X)->R,F:fn(X)->R,
+    m:fn(R,R)->R,z:R,L:fn(R,R)->Type,
+    trans:fn<u:meta R,v:meta R,t:meta R>(L(u,v),L(v,t))->L(u,t),
+    plus:fn<t:meta R,u:meta R,v:meta R>(L(u,v))->L(m(t,u),m(t,v)),
+    assoc:fn<u:meta R,v:meta R,t:meta R>()->Path<R>(m(m(u,v),t),m(u,m(v,t))),
+    pay:fn<a:meta A,i:meta X>()->L(draw(a,i),F(i)),
+    keep:fn<a:meta A,i:meta X>()->L(m(net(a,i),F(step(a,i))),F(i)),
+    o:X,b:R,start:L(m(z,F(o)),b),x:X,c:R,
+    path:fn<M:meta fn(X,R)->Type>(M(o,z),
+        fn<a:meta A,i:meta X,t:meta R>(M(i,t))->M(step(a,i),m(t,net(a,i))))->M(x,c),
+    q:A):L(m(c,draw(q,x)),b)
+proof {
+    have grow: forall a:A. forall i:X. forall t:R. forall h:L(m(t,F(i)),b).
+            L(m(m(t,net(a,i)),F(step(a,i))),b)
+        by intro(a), intro(i), intro(t), intro(h), rewrite(assoc(t,net(a,i),F(step(a,i)))),
+           exact(trans(m(t,m(net(a,i),F(step(a,i)))),m(t,F(i)),b,
+               plus(t,m(net(a,i),F(step(a,i))),F(i),keep(a,i)),h));
+    have left: L(m(c,F(x)),b) by exact(path(|i:X,t:R| L(m(t,F(i)),b),start,grow));
+    exact(trans(m(c,draw(q,x)),m(c,F(x)),b,plus(c,draw(q,x),F(x),pay(q,x)),left));
+}
+
+// Each state gives an answer to every finite experiment. Agreement
+// on all words survives taking the same first action on either side.
+public theorem access_residual(
+    X:Type,A:Type,W:Type,Y:Type,step:fn(A,X)->X,cons:fn(A,W)->W,reply:fn(W,X)->Y,
+    first:fn<a:meta A,t:meta W,i:meta X>()->Path<Y>(reply(cons(a,t),i),reply(t,step(a,i))),
+    x:X,y:X,same:fn<t:meta W>()->Path<Y>(reply(t,x),reply(t,y)),q:A,w:W
+    ):reply(w,step(q,x))==reply(w,step(q,y))
+proof {
+    rewrite < first(q,w,x); rewrite < first(q,w,y); exact(same(cons(q,w)));
+}
+
+// A predictive representation need only update and read correctly
+// one action at a time. A single separating experiment, of any finite
+// length, then forces distinct codes. No injective encoding is assumed.
+public theorem access_separate(
+    X:Type,A:Type,W:Type,Y:Type,K:Type,step:fn(A,X)->X,cons:fn(A,W)->W,reply:fn(W,X)->Y,
+    first:fn<a:meta A,t:meta W,i:meta X>()->Path<Y>(reply(cons(a,t),i),reply(t,step(a,i))),
+    e:W,code:fn(X)->K,update:fn(A,K)->K,read:fn(K)->Y,
+    observe:fn<i:meta X>()->Path<Y>(reply(e,i),read(code(i))),
+    advance:fn<a:meta A,i:meta X>()->Path<K>(code(step(a,i)),update(a,code(i))),
+    w:W,word:fn<M:meta fn(W)->Type>(M(e),fn<a:meta A,t:meta W>(M(t))->M(cons(a,t)))->M(w),
+    x:X,y:X,Void:Type,apart:fn(Path<Y>(reply(w,x),reply(w,y)))->Void,
+    merged:Path<K>(code(x),code(y))):Void
+proof {
+    have start: forall i:X. forall j:X. forall h:Path<K>(code(i),code(j)). reply(e,i)==reply(e,j)
+        by intro(i), intro(j), intro(h), rewrite(observe(i)), rewrite(observe(j)), rewrite(h), reflexivity;
+    have preserve: forall a:A. forall i:X. forall j:X. forall h:Path<K>(code(i),code(j)).
+            code(step(a,i))==code(step(a,j))
+        by intro(a), intro(i), intro(j), intro(h), rewrite(advance(a,i)), rewrite(advance(a,j)),
+           rewrite(h), reflexivity;
+    have grow: forall a:A. forall t:W.
+          forall ih:fn<i:meta X,j:meta X>(Path<K>(code(i),code(j)))->Path<Y>(reply(t,i),reply(t,j)).
+          forall i:X. forall j:X. forall h:Path<K>(code(i),code(j)).
+            reply(cons(a,t),i)==reply(cons(a,t),j)
+        by intro(a), intro(t), intro(ih), intro(i), intro(j), intro(h), rewrite(first(a,t,i)),
+           rewrite(first(a,t,j)), exact(ih(step(a,i),step(a,j),preserve(a,i,j,h)));
+    have equal: reply(w,x)==reply(w,y)
+        by exact(word(|t:W| forall i:X. forall j:X. forall h:Path<K>(code(i),code(j)).
+            reply(t,i)==reply(t,j),start,grow)(x,y,merged));
+    exact(apart(equal));
+}
+
+// x is any fixed reached state. If every forward-closed predicate
+// containing x contains o, construct a word returning x to o.
+// The witness may depend on x. This is positive closure membership,
+// avoiding any elimination of double negation.
+public theorem access_return(
+    X:Type,A:Type,W:Type,step:fn(A,X)->X,run:fn(W,X)->X,e:W,snoc:fn(W,A)->W,
+    x:X,o:X,empty:Path<X>(run(e,x),x),
+    last:fn<t:meta W,a:meta A>()->Path<X>(run(snoc(t,a),x),step(a,run(t,x))),
+    covers:fn<M:meta fn(X)->Type>(M(x),fn<a:meta A,i:meta X>(M(i))->M(step(a,i)))->M(o),
+    C:Type,use:fn<t:meta W>(Path<X>(run(t,x),o))->C):C
+proof {
+    have start: forall f:fn<t:meta W>(Path<X>(run(t,x),x))->C. C
+        by intro(f), exact(f(e,empty));
+    have extend: forall a:A. forall i:X. forall t:W. forall h:Path<X>(run(t,x),i).
+            run(snoc(t,a),x)==step(a,i)
+        by intro(a), intro(i), intro(t), intro(h), rewrite(last(t,a)), rewrite(h), reflexivity;
+    have grow: forall a:A. forall i:X. forall h:fn(fn<t:meta W>(Path<X>(run(t,x),i))->C)->C.
+            forall f:fn<t:meta W>(Path<X>(run(t,x),step(a,i)))->C. C
+        by intro(a), intro(i), intro(h), intro(f), exact(h(|t:W| |p:Path<X>(run(t,x),i)|
+            f(snoc(t,a),extend(a,i,t,p))));
+    exact(covers(|i:X| forall f:fn<t:meta W>(Path<X>(run(t,x),i))->C. C,start,grow,use));
+}
+
+// Conversely, a generated return word forces every forward-closed
+// predicate containing x to include the origin.
+public theorem access_trap(
+    X:Type,A:Type,W:Type,step:fn(A,X)->X,run:fn(W,X)->X,e:W,snoc:fn(W,A)->W,
+    x:X,o:X,empty:Path<X>(run(e,x),x),
+    last:fn<t:meta W,a:meta A>()->Path<X>(run(snoc(t,a),x),step(a,run(t,x))),
+    w:W,word:fn<M:meta fn(W)->Type>(M(e),fn<t:meta W,a:meta A>(M(t))->M(snoc(t,a)))->M(w),
+    back:Path<X>(run(w,x),o),P:fn(X)->Type,inside:P(x),
+    closed:fn<a:meta A,i:meta X>(P(i))->P(step(a,i))):P(o)
+proof {
+    have start: P(run(e,x)) by rewrite(empty), exact(inside);
+    have grow: forall t:W. forall a:A. forall h:P(run(t,x)). P(run(snoc(t,a),x))
+        by intro(t), intro(a), intro(h), rewrite(last(t,a)), exact(closed(a,run(t,x),h));
+    rewrite < back; exact(word(|t:W| P(run(t,x)),start,grow));
+}
+
+// Even with pointwise returns, injective actions forbid a common
+// reset word for two distinct states. Pull the collision back one
+// letter at a time.
+public theorem access_reset(
+    X:Type,A:Type,W:Type,step:fn(A,X)->X,run:fn(W,X)->X,e:W,snoc:fn(W,A)->W,
+    empty:fn<i:meta X>()->Path<X>(run(e,i),i),
+    last:fn<t:meta W,a:meta A,i:meta X>()->Path<X>(run(snoc(t,a),i),step(a,run(t,i))),
+    cancel:fn<a:meta A,i:meta X,j:meta X>(Path<X>(step(a,i),step(a,j)))->Path<X>(i,j),
+    w:W,word:fn<M:meta fn(W)->Type>(M(e),fn<t:meta W,a:meta A>(M(t))->M(snoc(t,a)))->M(w),
+    x:X,y:X,o:X,left:Path<X>(run(w,x),o),right:Path<X>(run(w,y),o)):x==y
+proof {
+    have start: forall h:Path<X>(run(e,x),run(e,y)). x==y
+        by intro(h), rewrite < empty(x), rewrite < empty(y), exact(h);
+    have pull: forall t:W. forall a:A. forall h:Path<X>(run(snoc(t,a),x),run(snoc(t,a),y)).
+            step(a,run(t,x))==step(a,run(t,y))
+        by intro(t), intro(a), intro(h), rewrite < last(t,a,x), rewrite < last(t,a,y), exact(h);
+    have grow: forall t:W. forall a:A. forall ih:fn(Path<X>(run(t,x),run(t,y)))->Path<X>(x,y).
+            forall h:Path<X>(run(snoc(t,a),x),run(snoc(t,a),y)). x==y
+        by intro(t), intro(a), intro(ih), intro(h), exact(ih(cancel(a,run(t,x),run(t,y),pull(t,a,h))));
+    have hit: run(w,x)==run(w,y) by rewrite(left), rewrite(right), reflexivity;
+    exact(word(|t:W| forall h:Path<X>(run(t,x),run(t,y)). x==y,start,grow,hit));
+}
+
+// A menu portion u fits the gap r. Equality of approval on generated
+// requests alone would let the smaller stock x pay every multiple,
+// including a supplied multiple that it cannot pay.
+public theorem access_portion(
+    R:Type,m:fn(R,R)->R,L:fn(R,R)->Type,G:fn(R)->Type,Void:Type,
+    z:R,x:R,r:R,u:R,n:R,first:G(z),empty:L(z,x),fits:L(u,r),
+    extend:fn<t:meta R>(G(t))->G(m(t,u)),
+    add:fn<t:meta R>(L(t,x),L(u,r))->L(m(t,u),m(x,r)),
+    same:fn<t:meta R>(G(t),L(t,m(x,r)))->L(t,x),
+    ticks:fn<M:meta fn(R)->Type>(M(z),fn<t:meta R>(M(t))->M(m(t,u)))->M(n),
+    refused:fn(L(n,x))->Void):Void
+proof {
+    have start: forall k:fn(G(z),L(z,x))->Void. Void
+        by intro(k), exact(k(first,empty));
+    have grow: forall t:R. forall h:fn(fn(G(t),L(t,x))->Void)->Void.
+        forall k:fn(G(m(t,u)),L(m(t,u),x))->Void. Void
+        by intro(t), intro(h), intro(k), exact(h(|g:G(t),a:L(t,x)|
+           k(extend(t,g),same(m(t,u),extend(t,g),add(t,a,fits)))));
+    have reached: forall k:fn(G(n),L(n,x))->Void. Void
+        by exact(ticks(|t:R| forall k:fn(G(t),L(t,x))->Void. Void,start,grow));
+    exact(reached(|g:G(n),a:L(n,x)| refused(a)));
+}

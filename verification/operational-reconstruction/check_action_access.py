@@ -260,9 +260,13 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaSeedBoundary', 'ActicaFormation', 'ActicaStockScale', 'ActicaStockFraction',
            'ActicaStockPool', 'ActicaStockReturn', 'ActicaStockBasis', 'ActicaStockCapacity',
            'ActicaTransferForest', 'ActicaTransferCycle', 'ActicaStockEncoding',
-           'ActicaStockDescent', 'ActicaStockReconstruction', 'ActicaStockWitness')
+           'ActicaStockDescent', 'ActicaStockReconstruction', 'ActicaStockWitness',
+           'ActicaReachReturn', 'ActicaReturnWitness', 'ActicaAccessProfile', 'ActicaAccessLoop',
+           'ActicaAccessReserve', 'ActicaAccessMinimum', 'ActicaAccessTour', 'ActicaAccessProbe',
+           'ActicaAccessWitness', 'ActicaAccessLaw', 'ActicaAccessReconstruction', 'ActicaAccessDecision')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
+                  'MathFoundations.Autogeny.ActionReflection',
                   'SevenReadout')
 if args.diakrisis:
     audit_modules += ('ActicaSymmetry', 'BranchInterface')
@@ -330,6 +334,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/ReproductionDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/StockNecessity.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/ActionAccessBasis.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -569,6 +575,19 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.StockWitness.' + name for name in (
             'signal', 'Active', 'idle', 'gauge', 'oneWay', 'position', 'shuttle', 'Exchange',
             'circulation', 'inventory', 'material', 'Preparation', 'variableShuttle', 'contents'))
+        public.update('UHM.ReachReturn.' + name for name in (
+            'Reach', 'Returns', 'Closed', 'Trap', 'Sync', 'Reset', 'classes', 'toggle',
+            'route', 'Moves', 'obstruction'))
+        public.add('UHM.AccessProfile.Covers')
+        public.update('UHM.AccessLoop.' + name for name in ('panel', 'Same', 'Circuits', 'Short'))
+        public.add('UHM.AccessReserve.BoundedDraw')
+        public.update('UHM.AccessMinimum.' + name for name in ('peak', 'need', 'remainder'))
+        public.update('UHM.AccessTour.' + name for name in ('Visits', 'Tour', 'Recovery', 'RootChecks'))
+        public.update('UHM.AccessProbe.' + name for name in ('Live', 'Separates', 'Paid'))
+        public.update('UHM.AccessWitness.' + name for name in ('deposit', 'latch', 'detour', 'unitAt'))
+        public.update('UHM.AccessLaw.' + name for name in ('instrument', 'Stock', 'Law'))
+        public.add('UHM.AccessReconstruction.Calibration')
+        public.update('UHM.AccessDecision.' + name for name in ('words', 'equality', 'failure'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

@@ -600,6 +600,14 @@ The [test](https://github.com/gst-st/uhm/blob/main/verification/operational-reco
 
 **Can one predict the route before the step?** This requires an additional check. Under the forest condition, two preparations with the same present stock determine the same transfers and losses exactly when they agree on the next stock, losses and monitored channels. Test different histories reaching the same stock. Keep the action protocol fixed. A disagreement identifies missing state information. Agreement on a finite sample alone cannot certify all histories.
 
+### Can a repeatable rhythm hide a permanent deficit? {#access-splice}
+
+**[Pr]** In two phases, label the ports $0,1$. The usual commands $0,1$ move one unit from the first port to the second and back. Calibrate on that tour only. Commit to two alternatives for command $0$ in phase $1$. Both leave the phase unchanged and withdraw one unit from port $1$. In one case it returns there. In the other it goes to port $0$.
+
+Prepare a spare unit at port $1$ so that either device can finish the intervention. Withhold the routing record. Run $0,0,1$ and compare balances before opening that record. The first device restores both stocks. The second pays twice at port $1$ and receives once. The phase and the total stock agree in both cases. If either prediction fails, reject that model. The phase predicts requested debits and receipts. Actual payment also depends on the remaining stock. Repeating the intervention from these balances would leave the second device unable to pay for the last step. A change in the requested amounts at the same phase would falsify the proposed two-class description.
+
+[Lean checks both devices](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccessWitness.lean). The [general criterion](../core/foundations/law-selection#access-horizon) explains why repeated requests in the second device must eventually fail for any finite advance. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionAccessBasis.vr) checks separate rules for repeated costs, prediction and return. This is a protocol and a pair of mathematical controls. A physical result would require independent records of the transfers and refusals.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

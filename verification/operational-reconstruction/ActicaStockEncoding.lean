@@ -51,10 +51,13 @@ structure Code (Q : Type) [Zero Q] [Add Q] where
   read : Q → Nat
   exactRead : ∀ x, x = copies unit (read x)
 
-theorem fromRecord [DecidableEq Q] (s : Scale Q) (test : SplitTest Q)
-    (capacity : Bounded Q) : Nonempty (Code Q) := by
-  obtain ⟨u,g,_⟩ := (exactCapacity s test).mp capacity
+theorem fromDiscrete [DecidableEq Q] (h : Discrete Q) : Nonempty (Code Q) := by
+  obtain ⟨u,g,_⟩ := h
   exact ⟨u,g.1,fun x => (count u g x).val,fun x => (count u g x).property⟩
+
+theorem fromRecord [DecidableEq Q] (s : Scale Q) (test : SplitTest Q)
+    (capacity : Bounded Q) : Nonempty (Code Q) :=
+  fromDiscrete ((exactCapacity s test).mp capacity)
 
 variable (C : Code Q)
 theorem reflects : Function.Injective C.read := by
