@@ -385,6 +385,70 @@ least-match premise. Lean proves the concrete stock arithmetic, termination,
 formation and classification. Neither checker establishes that a physical
 instrument has captured every input to a real system.
 
+## When does a transfer experiment force a stock model?
+
+[StockPool](../ActicaStockPool.lean) embeds arbitrary binary actions in
+the Actica model and uses Autogeny's action words. A trial reports the
+same transfer at its two ends, with losses charged to the sender. These
+are independent inputs. There is no assumed stock variable. The results
+use three distinct kinds of evidence.
+
+1. **Solvency.** One initial allowance per port must pay any finite
+   word, including the next withdrawal before its credit. Each positive
+   portion eventually exceeds any fixed allowance under repetition.
+   [StockReturn](../ActicaStockReturn.lean) proves equality of debits and
+   credits for every closed program by ruling out a deficit at each port
+   and summing the paired transfers. A common return tail then identifies
+   the residual at the end of two histories. [StockBasis](../ActicaStockBasis.lean)
+   gives existence and uniqueness on reachable states in a returnable
+   sector, and an equivalence for a gauge calibrated on one path per
+   state. Returnability concerns complete preparations. A missing fuel
+   supply is a failure of the proposed boundary.
+2. **Resolution.** [StockScale](../ActicaStockScale.lean) works on a
+   cancellative, commutative, Archimedean scale with exact comparable
+   remainders and a zero test. A finite list of the positive parts of
+   one nonzero amount characterizes a unique generating unit. With a
+   test for splitting any nonzero amount, [StockCapacity](../ActicaStockCapacity.lean)
+   derives the same criterion from finite codes answering every withdrawal
+   question on one interval. This is stronger than a finite display.
+   [StockFraction](../ActicaStockFraction.lean) constructs the competing
+   rational scale as a quotient of fractions. [StockEncoding](../ActicaStockEncoding.lean)
+   obtains integral counts using decidable equality and proves that
+   coding preserves and reflects the local law.
+3. **Routing.** With losses known, remove metered and forbidden channels.
+   [TransferForest](../ActicaTransferForest.lean) decides whether any hidden
+   edge has an undirected bypass. [TransferCycle](../ActicaTransferCycle.lean)
+   builds two different nonnegative flows with the same funded initial
+   and final stocks for every failed layout. The guarantee quantifies
+   over all inventories. [StockDescent](../ActicaStockDescent.lean) separates
+   this inverse problem from prediction. For a passing layout, the next
+   reading, losses and visible flows must be constant on each class of
+   identical present readings. This is necessary and sufficient for the
+   complete routing and losses to be constant on that class.
+
+[StockReconstruction](../ActicaStockReconstruction.lean) combines these
+tests with an explicit preparation procedure on the reading image. It
+constructs the meter contract used by the existing persistence test and
+recovers the equivalence with the stated Autogeny certificate. The same
+file exhibits a non-returning merger with two different residuals.
+[StockWitness](../ActicaStockWitness.lean) checks a false gauge, a
+repeating unilateral transfer with no possible ledger, one shuttle for
+all positive rational preparations, and invisible circulation. In these
+examples the organizational certificate tracks the phase, independently
+of the material quantity.
+
+[StockNecessity](checks/StockNecessity.lean) compares the forest decision
+with direct endpoint and visible-flow collisions for 512 layouts times
+512 binary tables, including loops. Exactly 19 layouts identify all
+tables. It also tests the withheld triangle, 65 multiplicities and
+durations, and the merger. [Verum](ActionStockNecessity.vr) checks 11
+separate parametric consequences for repeated sums, common tails,
+isolation and composition, net flows, zero remainder, observable
+factorization and hidden circulation. Its repetition and remainder
+contracts explicitly require the corresponding algebraic hypotheses.
+Lean carries the complete capacity and sensor criteria, the construction
+of the stock from prefixes and the combined theorem.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

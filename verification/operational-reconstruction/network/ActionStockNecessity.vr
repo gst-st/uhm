@@ -1,0 +1,184 @@
+// The same closed word contributes d on each return. At n and n+k
+// repetitions the accumulated readings coincide. Only the extra k
+// copies need to detect torsion. No recurrence of the meter is assumed
+// to follow from recurrence of the internal state.
+public theorem stock_loop(
+    X:Type,m:fn(X,X)->X,e:X,N:Type,add:fn(N,N)->N,scale:fn(N,X)->X,
+    unit:fn<i:meta X>()->Path<X>(m(i,e),i),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,j),m(i,k)))->Path<X>(j,k),
+    repeat:fn<i:meta N,j:meta N,x:meta X>()->Path<X>(scale(add(i,j),x),m(scale(i,x),scale(j,x))),
+    n:N,k:N,positive:fn(N)->Type,gap:positive(k),
+    free:fn<i:meta N,x:meta X>(positive(i),Path<X>(scale(i,x),e))->Path<X>(x,e),
+    d:X,hit:Path<X>(scale(add(n,k),d),scale(n,d))):d==e
+proof {
+    have extra: m(scale(n,d),scale(k,d))==m(scale(n,d),e)
+        by rewrite < repeat(n,k,d), rewrite(unit(scale(n,d))), exact(hit);
+    exact(free(k,d,gap,cancel(scale(n,d),scale(k,d),e,extra)));
+}
+
+// The first path to the target goes through the tested action d.
+// The reference path q reaches the same target. Close both with t.
+// The potential readings x,y include a common initial level b.
+public theorem stock_tail(
+    X:Type,m:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,k),m(j,k)))->Path<X>(i,j),
+    b:X,p:X,q:X,d:X,t:X,e:X,x:X,y:X,
+    before:Path<X>(x,m(b,p)),after:Path<X>(y,m(b,q)),
+    tested:Path<X>(m(m(p,d),t),e),reference:Path<X>(m(q,t),e)):y==m(x,d)
+proof {
+    have closed: m(q,t)==m(m(p,d),t) by rewrite(reference), rewrite(tested), reflexivity;
+    have local: q==m(p,d) by exact(cancel(q,m(p,d),t,closed));
+    rewrite(after); rewrite(before); rewrite(local); rewrite(assoc(b,p,d)); reflexivity;
+}
+
+// A whole-system trial supplies the totals u and v, measured as
+// the active pair plus its surroundings. The background levels p,q
+// may come from different configurations, but must agree in value.
+public theorem stock_isolate(
+    X:Type,m:fn(X,X)->X,
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,k),m(j,k)))->Path<X>(i,j),
+    a:X,b:X,c:X,d:X,p:X,q:X,u:X,v:X,
+    entry:Path<X>(u,m(m(a,b),p)),exit:Path<X>(v,m(m(c,d),q)),
+    fixed:Path<X>(p,q),whole:Path<X>(u,v)):m(a,b)==m(c,d)
+proof {
+    have equal: m(m(a,b),p)==m(m(c,d),p)
+        by rewrite < entry, rewrite(whole), rewrite(exit), rewrite(fixed), reflexivity;
+    exact(cancel(m(a,b),m(c,d),p,equal));
+}
+
+// Reinserting a balanced pair into a fixed background needs no
+// cancellation property.
+public theorem stock_embed(
+    X:Type,m:fn(X,X)->X,a:X,b:X,c:X,d:X,p:X,q:X,u:X,v:X,
+    entry:Path<X>(u,m(m(a,b),p)),exit:Path<X>(v,m(m(c,d),q)),
+    fixed:Path<X>(p,q),pair:Path<X>(m(a,b),m(c,d))):u==v
+proof {
+    rewrite(entry); rewrite(exit); rewrite(pair); rewrite(fixed); reflexivity;
+}
+
+// From x to y spend a and receive b, then spend c and receive d.
+// No subtraction or availability of a composite action is assumed.
+public theorem stock_compose(
+    X:Type,m:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    comm:fn<i:meta X,j:meta X>()->Path<X>(m(i,j),m(j,i)),
+    x:X,y:X,z:X,a:X,b:X,c:X,d:X,
+    first:Path<X>(m(y,a),m(x,b)),second:Path<X>(m(z,c),m(y,d))):m(z,m(a,c))==m(x,m(b,d))
+proof {
+    rewrite(comm(a,c)); rewrite < assoc(z,c,a); rewrite(second);
+    rewrite(assoc(y,d,a)); rewrite(comm(d,a)); rewrite < assoc(y,a,d);
+    rewrite(first); exact(assoc(x,b,d));
+}
+
+// Competing routes from x spend a,c and receive b,d respectively.
+// Agreement at the next reading requires equality of the two net
+// transfers. Cross addition expresses that equality without negatives.
+public theorem stock_net(
+    X:Type,m:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    comm:fn<i:meta X,j:meta X>()->Path<X>(m(i,j),m(j,i)),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,j),m(i,k)))->Path<X>(j,k),
+    x:X,y:X,z:X,a:X,b:X,c:X,d:X,
+    left:Path<X>(m(y,a),m(x,b)),right:Path<X>(m(z,c),m(x,d)),same:Path<X>(y,z)
+    ):m(b,c)==m(d,a)
+proof {
+    have total: m(x,m(b,c))==m(x,m(d,a))
+        by rewrite < assoc(x,b,c), rewrite < left, rewrite(assoc(y,a,c)), rewrite(comm(a,c)),
+           rewrite(same), rewrite < assoc(z,c,a), rewrite(right), exact(assoc(x,d,a));
+    exact(cancel(x,m(b,c),m(d,a),total));
+}
+
+public theorem stock_next(
+    X:Type,m:fn(X,X)->X,
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    comm:fn<i:meta X,j:meta X>()->Path<X>(m(i,j),m(j,i)),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,k),m(j,k)))->Path<X>(i,j),
+    x:X,y:X,z:X,a:X,b:X,c:X,d:X,
+    left:Path<X>(m(y,a),m(x,b)),right:Path<X>(m(z,c),m(x,d)),net:Path<X>(m(b,c),m(d,a))
+    ):y==z
+proof {
+    have total: m(y,m(a,c))==m(z,m(a,c))
+        by rewrite < assoc(y,a,c), rewrite(left), rewrite(assoc(x,b,c)), rewrite(net),
+           rewrite < assoc(x,d,a), rewrite < right, rewrite(assoc(z,c,a)), rewrite(comm(c,a)), reflexivity;
+    exact(cancel(y,z,m(a,c),total));
+}
+
+// A marks admissible nonnegative amounts. Given a finite division
+// x = y + r with y built by adding q and r below q, prove x = y.
+// The lower gap applies only to admissible amounts. Admissibility
+// of the remainder follows by stripping one unit at a time.
+public theorem stock_units(
+    X:Type,m:fn(X,X)->X,z:X,q:X,A:fn(X)->Type,L:fn(X,X)->Type,
+    left:fn<i:meta X>()->Path<X>(m(z,i),i),
+    right:fn<i:meta X>()->Path<X>(m(i,z),i),
+    assoc:fn<i:meta X,j:meta X,k:meta X>()->Path<X>(m(m(i,j),k),m(i,m(j,k))),
+    remove:fn<i:meta X,j:meta X>(A(i),A(m(i,j)))->A(j),
+    unit:A(q),gap:fn<i:meta X>(A(i),L(i,q))->Path<X>(i,z),
+    x:X,y:X,r:X,stock:A(x),division:Path<X>(x,m(y,r)),below:L(r,q),
+    built:fn<M:meta fn(X)->Type>(M(z),fn<i:meta X>(M(i))->M(m(q,i)))->M(y)):x==y
+proof {
+    have base: forall h:A(m(z,r)). A(r)
+        by intro(h), rewrite < left(r), exact(h);
+    have expose: forall i:X. forall h:A(m(m(q,i),r)). A(m(q,m(i,r)))
+        by intro(i), intro(h), rewrite < assoc(q,i,r), exact(h);
+    have step: forall i:X. forall ih:fn(A(m(i,r)))->A(r). forall h:A(m(m(q,i),r)). A(r)
+        by intro(i), intro(ih), intro(h), exact(ih(remove(q,m(i,r),unit,expose(i,h))));
+    have full: A(m(y,r)) by rewrite < division, exact(stock);
+    have rest: A(r) by exact(built(|i:X| forall h:A(m(i,r)). A(r),base,step,full));
+    rewrite(division); rewrite(gap(r,rest,below)); exact(right(y));
+}
+
+// R relates readings to full transfer records. Any single-valued
+// relation containing all observed pairs makes the transfers agree
+// whenever the readings agree. No hidden-state equality is required.
+public theorem stock_observe(
+    S:Type,X:Type,T:Type,read:fn(S)->X,flow:fn(S)->T,R:fn(X,T)->Type,
+    covers:fn<i:meta S>()->R(read(i),flow(i)),
+    unique:fn<x:meta X,u:meta T,v:meta T>(R(x,u),R(x,v))->Path<T>(u,v),
+    a:S,b:S,same:Path<X>(read(a),read(b))):flow(a)==flow(b)
+proof {
+    have second: R(read(a),flow(b)) by rewrite(same), exact(covers(b));
+    exact(unique(read(a),flow(a),flow(b),covers(a),second));
+}
+
+// Conversely every subrelation of the observed graph is single-valued
+// if the transfer is invariant on reading classes. For the whole graph
+// coverage is by the source state itself. This formulation requires no
+// choice of representatives and says nothing about unattained readings.
+public theorem stock_graph(
+    S:Type,X:Type,T:Type,read:fn(S)->X,flow:fn(S)->T,R:fn(X,T)->Type,
+    observed:fn<x:meta X,u:meta T,C:meta Type>(R(x,u),
+        fn<i:meta S>(Path<X>(read(i),x),Path<T>(flow(i),u))->C)->C,
+    stable:fn<i:meta S,j:meta S>(Path<X>(read(i),read(j)))->Path<T>(flow(i),flow(j)),
+    x:X,u:T,v:T,first:R(x,u),second:R(x,v)):u==v
+proof {
+    have common: forall i:S. forall j:S. forall p:Path<X>(read(i),x). forall q:Path<X>(read(j),x).
+            read(i)==read(j)
+        by intro(i), intro(j), intro(p), intro(q), rewrite(p), rewrite(q), reflexivity;
+    have agree: forall i:S. forall j:S. forall h:Path<T>(flow(i),u). forall k:Path<T>(flow(j),v).
+            forall same:Path<X>(read(i),read(j)). u==v
+        by intro(i), intro(j), intro(h), intro(k), intro(same), rewrite < h, rewrite < k,
+           exact(stable(i,j,same));
+    exact(observed(x,u,u==v,first,|i:S| |p:Path<X>(read(i),x)| |h:Path<T>(flow(i),u)|
+        observed(x,v,u==v,second,|j:S| |q:Path<X>(read(j),x)| |k:Path<T>(flow(j),v)|
+            agree(i,j,h,k,common(i,j,p,q)))));
+}
+
+// Two pure circulations have sizes p and p+g. Their balance laws
+// force both next readings to be x. Even a decoder with access to
+// both endpoints cannot recover both sizes when g is nonzero.
+public theorem stock_circulation(
+    X:Type,m:fn(X,X)->X,e:X,
+    unit:fn<i:meta X>()->Path<X>(m(i,e),i),
+    cancel:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,k),m(j,k)))->Path<X>(i,j),
+    strip:fn<i:meta X,j:meta X,k:meta X>(Path<X>(m(i,j),m(i,k)))->Path<X>(j,k),
+    x:X,y:X,z:X,p:X,g:X,Void:Type,nonzero:fn(Path<X>(g,e))->Void,
+    first:Path<X>(m(y,p),m(x,p)),second:Path<X>(m(z,m(p,g)),m(x,m(p,g))),
+    decode:fn(X,X)->X,small:Path<X>(decode(x,y),p),large:Path<X>(decode(x,z),m(p,g))):Void
+proof {
+    have same: y==z by rewrite(cancel(y,x,p,first)), rewrite(cancel(z,x,m(p,g),second)), reflexivity;
+    have equal: m(p,g)==m(p,e)
+        by rewrite < large, rewrite < same, rewrite(small), rewrite(unit(p)), reflexivity;
+    exact(nonzero(strip(p,g,e,equal)));
+}

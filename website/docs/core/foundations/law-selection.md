@@ -492,6 +492,41 @@ $$
 
 If every port with $m_i>0$ started empty, then $t>0$. Some port with $m_j=0$ had to carry stock initially. Each initially empty working port must receive strictly more than it sends during start-up. For example, one unit can move from a third cell into the first and then shuttle between the first two forever. The circulation pattern forms internally. Its initial unit has a separate origin.
 
+## Where does local balance come from? {#stock-origin}
+
+Can the stock at a port be inferred without starting with a balance equation? Run different programs from the same preparation. Record each transfer at both ends and any loss at the paying end. Ask whether all these histories can be financed by one initial advance per port.
+
+**[P] Operations and scope.** Each command applies the binary action to the current state. Any finite word is allowed. Returning to the same complete preparation allows the same program to be repeated with the same transfers. A clock, reservoir or controller that affects the result belongs inside this preparation. We work with finitely many ports and one kind of quantity. It admits associative, commutative addition with zero, cancellation and exact comparison by a remainder. Repeating any fixed positive portion eventually exceeds any fixed amount. The scale may still be arbitrarily divisible.
+
+For a word $w$ from the reference preparation $o$, write $D_i(w)$ and $C_i(w)$ for the total debits and credits. The next command $a$ in the current state $x$ withdraws $d_i(a,x)$ before it deposits $c_i(a,x)$. No receipt comes from outside the declared transfers. The independent [prefix test](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockReturn.lean) is
+
+$$
+\exists B\ \forall w,a,i:\qquad D_i(w)+d_i(a,x)\le B_i+C_i(w),\qquad x=w(o).
+$$
+
+The same finite $B$ must cover every duration and every program. Increasing the advance with the duration would change the claim.
+
+**[T] From one-sided solvency to exact equality.** Repeat a word that returns to $o$. A strictly positive deficit at any port eventually exceeds its advance. Hence each port receives at least as much as it pays. [Counting the two ends](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockPool.lean) of each transfer shows that the total received cannot exceed the total paid. Consequently every port balances on every such return, and the return incurs no loss.
+
+Now suppose every reachable preparation can return to $o$. Close two histories ending at the same $x$ with the same return word. Cancelling the common tail proves that the remainder defined below is independent of the history.
+
+$$
+D_i(w)+V_i(x)=B_i+C_i(w).
+$$
+
+Append one command. [The local law follows](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockBasis.lean)
+
+$$
+d_i(a,x)\le V_i(x),\qquad
+d_i(a,x)+V_i(A(a,x))=V_i(x)+c_i(a,x).
+$$
+
+Conversely, these equations imply the prefix test with $B_i=V_i(o)$. The advance fixes the reference level. An independent stock gauge must agree on one preparation path to each state. The other paths then test the prediction. A display alternating between one and two with zero transfers illustrates why this calibration matters.
+
+**Where necessity ends.** In a returnable sector every reachable action can be closed into a loop. Permanent dissipation there contradicts the joint premises. Outside such a sector two paths can merge with different residuals, with no way of repeating the discrepancy. The [countermodels](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockWitness.lean) also include an active two-phase source sending one unit in the same direction forever. Its organization persists in the sense of the Autogeny certificate. No local stock can account for that record. Thus the Actica embedding and persistence of a phase do not supply the finite advance.
+
+[When a unit exists](./selection-of-dynamics#stock-unit) · [Which transfers can be recovered](../../reference/falsifiability#transfer-layout)
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

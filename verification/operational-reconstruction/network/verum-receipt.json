@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "d2ebe74e0addb69ee921a31e4bd0da62aac02e33a64feb7e8c7eebfcceab1722",
+  "work_contracts_sha256": "379acd6f37a9ec3d282d1dbe2354daaff00d231a1efb3e10b6c919650d388cb9",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -5815,6 +5815,105 @@
       "source_sha256": "1a8fc94b33e41a9a5456d3230cebda041b7377247f78252a440406dfbaef479a",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "04c0432a63bf1c3b6629a7cfc2601bd91816cebaa6ab047bb2ed83b6d997cba7",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_loop",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "3851eafa8f06e49522bd036fbae3892ea5df6cbcf4fa062bd6622435156117ba",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_tail",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "5327eff9f8f70b87ceda7809d566e21c09f4e3c20df54956918b7d132be70748",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_isolate",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "7f9acbc7ae62a1a9fb127fd16a2eeac19c0a1766fe9de5142d7b270bc42eaa1d",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_embed",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "e50e9b1585140421a846489a7d2634dc231bda53e9b71fa308d6857f43eff869",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_compose",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "7b2c7440d0d92fa2a3e8fcabac1ffe89918909b651c64451b6f741d365c27203",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_net",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "298ee10c6809bc6ec1abe13b01e6113090fd783ad081f6228a7107ae33b5f058",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_next",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "6b8f466d9e10ee44992d8862b1eb4c261b1e316c268501799b31cbaba1498df2",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_units",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "dec9f83dcce0ca442bd1f3c80369ded9939d9ec3b8233d06d4c8c00b0ac40dbf",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_observe",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "83af206456d26f6d556a0f0830f1825f0c87832e2184810d0711fb152d432aed",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_graph",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "ac10f8c27aec10f0ac502410558b4c5cc05c5a99859c50a20ab32877a074c0cc",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "stock_circulation",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "168289ddf0811c147a1381afdc68d9170321a9ee0f2eb3d28c7195cd9f41e91a",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "183ced2c90f88401e088093046d6dcc868fe1450c592c2bfd10700e3ff7af956",
       "mutation_rejected": "ill_typed_source"
     },
     {

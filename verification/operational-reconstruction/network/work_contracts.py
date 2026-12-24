@@ -1060,6 +1060,92 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def stock(name):
+        """Return words, isolation, net changes, unit extraction and full transfer records."""
+        a, b, c, d, e, g, i, j, k, n, p, q, r, t, u, v, x, y, z = 'abcdegijknpqrtuvxyz'
+        m = op('m')
+
+        def eq(left, right, ty='X'):
+            return 'id', ty, left, right
+
+        ctx = [('X', universe), ('m', arity('X', 'X', 'X'))]
+        assoc = ('assoc', quantify(xs('ijk'), eq(m(m(i, j), k), m(i, m(j, k)))))
+        comm = ('comm', quantify(xs('ij'), eq(m(i, j), m(j, i))))
+        unit = ('unit', quantify(xs(i), eq(m(i, e), i)))
+        cancel_left = quantify(xs('ijk'), arity(eq(m(i, j), m(i, k)), eq(j, k)))
+        cancel_right = quantify(xs('ijk'), arity(eq(m(i, k), m(j, k)), eq(i, j)))
+        if name == 'loop':
+            add, scale, positive = map(op, ('add', 'scale', 'positive'))
+            repeat = quantify([(i, 'N'), (j, 'N'), (x, 'X')],
+                              eq(scale(add(i, j), x), m(scale(i, x), scale(j, x))))
+            free = quantify([(i, 'N'), (x, 'X')], arity(positive(i), eq(scale(i, x), e), eq(x, e)))
+            return telescope([
+                *ctx, (e, 'X'), ('N', universe), ('add', arity('N', 'N', 'N')),
+                ('scale', arity('N', 'X', 'X')), unit, ('cancel', cancel_left), ('repeat', repeat),
+                (n, 'N'), (k, 'N'), ('positive', arity('N', universe)), ('gap', positive(k)),
+                ('free', free), (d, 'X'), ('hit', eq(scale(add(n, k), d), scale(n, d)))], eq(d, e))
+        if name == 'tail':
+            return telescope([
+                *ctx, assoc, ('cancel', cancel_right), *xs('bpqdtexy'),
+                ('before', eq(x, m(b, p))), ('after', eq(y, m(b, q))),
+                ('tested', eq(m(m(p, d), t), e)), ('reference', eq(m(q, t), e))], eq(y, m(x, d)))
+        if name in ('isolate', 'embed'):
+            trial = [*xs('abcdpquv'), ('entry', eq(u, m(m(a, b), p))),
+                     ('exit', eq(v, m(m(c, d), q))), ('fixed', eq(p, q))]
+            pair, whole = eq(m(a, b), m(c, d)), eq(u, v)
+            if name == 'isolate':
+                return telescope([*ctx, ('cancel', cancel_right), *trial, ('whole', whole)], pair)
+            return telescope([*ctx, *trial, ('pair', pair)], whole)
+        if name == 'compose':
+            return telescope([
+                *ctx, assoc, comm, *xs('xyzabcd'),
+                ('first', eq(m(y, a), m(x, b))), ('second', eq(m(z, c), m(y, d)))],
+                eq(m(z, m(a, c)), m(x, m(b, d))))
+        if name in ('net', 'next'):
+            routes = [*xs('xyzabcd'), ('left', eq(m(y, a), m(x, b))), ('right', eq(m(z, c), m(x, d)))]
+            net, same = eq(m(b, c), m(d, a)), eq(y, z)
+            if name == 'net':
+                return telescope([*ctx, assoc, comm, ('cancel', cancel_left), *routes, ('same', same)], net)
+            return telescope([*ctx, assoc, comm, ('cancel', cancel_right), *routes, ('net', net)], same)
+        if name == 'units':
+            allowed, less, pred = map(op, ('A', 'L', 'M'))
+            remove = quantify(xs('ij'), arity(allowed(i), allowed(m(i, j)), allowed(j)))
+            gap = quantify(xs(i), arity(allowed(i), less(i, q), eq(i, z)))
+            step = quantify(xs(i), arity(pred(i), pred(m(q, i))))
+            built = quantify([('M', arity('X', universe))], arity(pred(z), step, pred(y)))
+            return telescope([
+                *ctx, *xs('zq'), ('A', arity('X', universe)), ('L', rel),
+                ('left', quantify(xs(i), eq(m(z, i), i))),
+                ('right', quantify(xs(i), eq(m(i, z), i))), assoc, ('remove', remove),
+                ('unit', allowed(q)), ('gap', gap), *xs('xyr'), ('stock', allowed(x)),
+                ('division', eq(x, m(y, r))), ('below', less(r, q)), ('built', built)], eq(x, y))
+        if name in ('observe', 'graph'):
+            read, flow, graph = map(op, ('read', 'flow', 'R'))
+            records = [('S', universe), ('X', universe), ('T', universe),
+                       ('read', arity('S', 'X')), ('flow', arity('S', 'T')), ('R', arity('X', 'T', universe))]
+            pair = [(x, 'X'), (u, 'T'), (v, 'T')]
+            if name == 'observe':
+                covers = quantify([(i, 'S')], graph(read(i), flow(i)))
+                unique = quantify(pair, arity(graph(x, u), graph(x, v), eq(u, v, 'T')))
+                return telescope([
+                    *records, ('covers', covers), ('unique', unique),
+                    (a, 'S'), (b, 'S'), ('same', eq(read(a), read(b)))], eq(flow(a), flow(b), 'T'))
+            witness = quantify([(i, 'S')], arity(eq(read(i), x), eq(flow(i), u, 'T'), 'C'))
+            observed = quantify([(x, 'X'), (u, 'T'), ('C', universe)], arity(graph(x, u), witness, 'C'))
+            stable = quantify([(i, 'S'), (j, 'S')], arity(eq(read(i), read(j)), eq(flow(i), flow(j), 'T')))
+            return telescope([
+                *records, ('observed', observed), ('stable', stable), *pair,
+                ('first', graph(x, u)), ('second', graph(x, v))], eq(u, v, 'T'))
+        if name == 'circulation':
+            decode = op('decode')
+            return telescope([
+                *ctx, (e, 'X'), unit, ('cancel', cancel_right), ('strip', cancel_left),
+                *xs('xyzpg'), ('Void', universe), ('nonzero', arity(eq(g, e), 'Void')),
+                ('first', eq(m(y, p), m(x, p))), ('second', eq(m(z, m(p, g)), m(x, m(p, g)))),
+                ('decode', arity('X', 'X', 'X')), ('small', eq(decode(x, y), p)),
+                ('large', eq(decode(x, z), m(p, g)))], 'Void')
+        raise ValueError(name)
+
     def reproduction(name):
         """Stock transfer, exact block composition and resource replacement."""
         a, b, c, d, e, i, j, k, n, r, s, t, x, y, z = 'abcdeijknrstxyz'
@@ -3118,6 +3204,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'reproduction_' + name: (lambda key=name: reproduction(key))
                for name in ('frame', 'realize', 'factor', 'repeat', 'cover', 'conserve', 'refill',
                             'determined', 'price')},
+            **{'stock_' + name: (lambda key=name: stock(key))
+               for name in ('loop', 'tail', 'isolate', 'embed', 'compose', 'net', 'next', 'units',
+                            'observe', 'graph', 'circulation')},
             **{'branch_' + name: (lambda key=name: branch(key))
                for name in ('update', 'fixed', 'emit', 'window', 'cycle', 'balance')},
             **{'response_switch_' + name: (lambda key=name: response_switch(key))
@@ -3611,6 +3700,41 @@ def install(app, arity, quantify, telescope, universe):
         # Forget the debit. A single step from stock 1 to 0 costs one.
         ('ActionReproduction.vr', 'pi-id', 'reproduction_price', None,
          'Path<X>(L(succ(i)),m(D(i),L(i)))', 'Path<X>(L(succ(i)),L(i))'),
+        # A positive start n=1 still permits gap k=0 and increment d=1.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_loop', None,
+         'gap:positive(k)', 'gap:positive(n)'),
+        # Different returns close both sums with p=0, d=1, q=t=-1.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_tail', None,
+         'reference:Path<X>(m(q,t),e)', 'reference:Path<X>(m(q,d),e)'),
+        # One unit can pass from a to the background with b=d=0.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_isolate', None,
+         'fixed:Path<X>(p,q),whole', 'fixed:Path<X>(m(a,p),m(c,q)),whole'),
+        # Mixing the two times admits a=b=1, c=d=0 in an empty background.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_embed', None,
+         'pair:Path<X>(m(a,b),m(c,d))', 'pair:Path<X>(m(a,c),m(b,d))'),
+        # A second run from x=0 instead of y=1 loses the first receipt.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_compose', None,
+         'second:Path<X>(m(z,c),m(y,d))', 'second:Path<X>(m(z,c),m(x,d))'),
+        # Two routes each receiving one and spending zero agree at the end.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_net', None,
+         'm(b,c)==m(d,a)', 'm(b,d)==m(a,c)'),
+        # Equal gross amounts permit opposite changes from 1 to 0 and to 2.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_next', None,
+         'net:Path<X>(m(b,c),m(d,a))', 'net:Path<X>(m(a,b),m(c,d))'),
+        # {0,2,3,...} is closed under addition, but 3 leaves remainder 1.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_units', None,
+         '(A(i),A(m(i,j)))->A(j)', '(A(i),A(j))->A(m(i,j))'),
+        # With a constant reading and two distinct transfers each transfer
+        # identifies its reading. Neither converse below follows.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_observe', None,
+         'fn<x:meta X,u:meta T,v:meta T>(R(x,u),R(x,v))->Path<T>(u,v)',
+         'fn<x:meta X,y:meta X,u:meta T>(R(x,u),R(y,u))->Path<X>(x,y)'),
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_graph', None,
+         '(Path<X>(read(i),read(j)))->Path<T>(flow(i),flow(j))',
+         '(Path<T>(flow(i),flow(j)))->Path<X>(read(i),read(j))'),
+        # A loss g=1 on the second route leaves z=x-1, revealing the route.
+        ('ActionStockNecessity.vr', 'pi-id', 'stock_circulation', None,
+         'second:Path<X>(m(z,m(p,g)),m(x,m(p,g)))', 'second:Path<X>(m(z,m(p,g)),m(x,p))'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

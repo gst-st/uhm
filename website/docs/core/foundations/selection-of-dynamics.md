@@ -413,6 +413,24 @@ A change at the return recurs every $j-i$ steps. An unchanged reading there rema
 
 Actica admits both rest and motion. This law predicts persistence of the measured activity under the specified closure conditions. It does not select the initial state, rank the probabilities of survivors, imply reproduction of a separate individual or force the world to be active. The [removal experiment](../../reference/falsifiability#support-trial) tests whether a persistent source also regenerates its working conditions.
 
+## Does finite memory force a unit of stock? {#stock-unit}
+
+Take a fixed positive amount $b$. Prepare any part $x$ of it. After recording $x$, we may be asked whether any requested portion $u$ of $b$ can be withdrawn. The recorder must answer from its code alone. This tests a capacity of the source, not the number of digits on an external display.
+
+**[P]** Use the scalar [amount scale](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockScale.lean) of the [local balance experiment](./law-selection#stock-origin). Here $u\le x$ means that an attainable remainder $r$ satisfies $x=u+r$. Include at least one nonzero amount. The question whether an amount is zero is decidable. For the capacity criterion also require a decision, for each nonzero amount, between an actual split into two positive parts and impossibility of such a split. This extra operation is explicit in the constructive proof.
+
+**[T]** Under these conditions the following are equivalent.
+
+1. For some $b>0$ a finite [record](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockCapacity.lean) suffices for every such withdrawal question.
+2. For some $b>0$ there is a single number $n$ such that no positive portion fits $n$ times into $b$.
+3. There is a unique positive unit $q$ such that every amount has a unique representation $kq$ with $k\in\mathbb N$.
+
+Indeed, if $n$ copies fit, the $n+1$ preparations $0,u,2u,\ldots,nu$ demand distinct answers. The larger of two amounts can be withdrawn from itself alone among that pair. A recorder with $n$ codes fails. Conversely, if every positive portion splits, a smaller piece can be chosen repeatedly to fit any prescribed number of copies. A uniform limit therefore leads to an indivisible portion. Exact remainders make it the least positive one, and successive withdrawals of it must terminate. If a complete finite list of the positive parts of one stock is available, taking its minimum avoids the extra decision about splitting.
+
+**Counterexample.** A single [two-port source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockWitness.lean) shuttles any positive [rational amount](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaStockFraction.lean) back and forth. Every preparation pays its way, returns and determines the route. The phase fits in one bit. The amount cannot be recovered at arbitrary precision from that bit. The number of states for tracking a rhythm and the capacity for testing every possible withdrawal are distinct.
+
+The conclusion concerns a stock of one kind. It assigns no physical size to the unit, gives no unit common to different materials and does not imply quantization of all observables. The familiar [discrete subgroup result](https://ocw.mit.edu/courses/res-18-011-algebra-i-student-notes-fall-2021/mit18_701f21_lect14.pdf#page=3) treats a scale already embedded in the real line. Here the operations on attainable amounts come first.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

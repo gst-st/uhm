@@ -257,7 +257,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaControlBoundary', 'ActicaHiddenHistory',
            'ActicaStockOrder', 'ActicaStockWord', 'ActicaStockCircuit', 'ActicaExistenceLaw',
            'ActicaSelfSupply', 'ActicaRegeneration', 'ActicaSurvivor', 'ActicaRebuilt', 'ActicaSeedTest',
-           'ActicaSeedBoundary', 'ActicaFormation')
+           'ActicaSeedBoundary', 'ActicaFormation', 'ActicaStockScale', 'ActicaStockFraction',
+           'ActicaStockPool', 'ActicaStockReturn', 'ActicaStockBasis', 'ActicaStockCapacity',
+           'ActicaTransferForest', 'ActicaTransferCycle', 'ActicaStockEncoding',
+           'ActicaStockDescent', 'ActicaStockReconstruction', 'ActicaStockWitness')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'SevenReadout')
@@ -325,6 +328,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/ShellDynamics.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/ReproductionDynamics.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/StockNecessity.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -548,6 +553,22 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.add('UHM.Rebuilt.Regenerates')
         public.update('UHM.Formation.' + name for name in ('test', 'admits'))
         public.update('UHM.SeedTest.' + name for name in ('Body', 'display', 'switch', 'wiring', 'full', 'reduced'))
+        public.update('UHM.StockScale.' + name for name in (
+            'Fits', 'copies', 'Scale', 'Generates', 'Discrete', 'FiniteWindow', 'PackingBound',
+            'Splits', 'SplitTest', 'ArbitrarilyFine', 'Fraction', 'fractionZero', 'fractionOne', 'fractionAdd'))
+        public.update('UHM.StockPool.' + name for name in ('total', 'Trial', 'debit', 'credit', 'lab', 'applied'))
+        public.update('UHM.StockReturn.' + name for name in ('tally', 'spent', 'made', 'Solvent', 'Closed'))
+        public.update('UHM.StockBasis.' + name for name in ('Returnable', 'At', 'Local'))
+        public.update('UHM.StockCapacity.' + name for name in ('Records', 'Bounded'))
+        public.update('UHM.TransferForest.' + name for name in (
+            'Flow', 'Mask', 'out', 'into', 'Net', 'Seen', 'other', 'link', 'bypass', 'forest',
+            'diff', 'oriented', 'pulse', 'bump', 'Paid'))
+        public.update('UHM.StockEncoding.' + name for name in ('count', 'Code', 'encode', 'level'))
+        public.update('UHM.StockDescent.' + name for name in ('source', 'Factors', 'Observable', 'Realizes'))
+        public.update('UHM.StockReconstruction.' + name for name in ('Tests', 'merger'))
+        public.update('UHM.StockWitness.' + name for name in (
+            'signal', 'Active', 'idle', 'gauge', 'oneWay', 'position', 'shuttle', 'Exchange',
+            'circulation', 'inventory', 'material', 'Preparation', 'variableShuttle', 'contents'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:
