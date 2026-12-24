@@ -1060,6 +1060,211 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def predictive(name):
+        """Finite experiments, paths of copies and coupled predictive classes."""
+        a, b, d, e, g, h, i, j, k, l, o, p, q, r, s, t, u, v, w, x, y, z = 'abdeghijklopqrstuvwxyz'
+        step, read, pred = map(op, ('step', 'read', 'M'))
+
+        def eq(ty, left, right):
+            return 'id', ty, left, right
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def fold(domain, initial, growth, result):
+            return quantify([('M', arity(*domain, universe))], arity(initial, growth, result))
+
+        action = ('step', arity('A', 'X', 'X'))
+        ai = [(a, 'A'), (i, 'X')]
+        result = ('C', universe)
+
+        def reached(start, end):
+            grow = quantify(ai, arity(pred(i), pred(step(a, i))))
+            return 'path', fold('X', pred(start), grow, pred(end))
+
+        if name == 'plateau':
+            cons, reply, region, short, longer = map(op, ('cons', 'reply', 'R', 'short', 'longer'))
+            at = [(a, 'A'), (t, 'W')]
+
+            def same(left, right):
+                return over('W', t, arity(short(t), eq('Y', reply(t, left), reply(t, right))))
+
+            first = quantify([*at, (i, 'X')], eq('Y', reply(cons(a, t), i), reply(t, step(a, i))))
+            closed = quantify(ai, arity(region(i), region(step(a, i))))
+            extend = quantify(at, arity(short(t), longer(cons(a, t))))
+            stable = quantify([*xs('ij'), (u, 'W')], arity(
+                region(i), region(j), same(i, j), longer(u), eq('Y', reply(u, i), reply(u, j))))
+            grow = quantify(at, arity(pred(t), pred(cons(a, t))))
+            return telescope([
+                *bind(universe, 'XAWY'), action, ('cons', arity('A', 'W', 'W')),
+                ('reply', arity('W', 'X', 'Y')), ('first', first), ('R', arity('X', universe)),
+                ('closed', closed), *bind(arity('W', universe), ['short', 'longer']), (e, 'W'),
+                ('base', short(e)), ('extend', extend), ('stable', stable), (w, 'W'),
+                ('word', fold('W', pred(e), grow, pred(w))), *xs('xy'),
+                ('rx', region(x)), ('ry', region(y)), ('same', same(x, y))], eq('Y', reply(w, x), reply(w, y)))
+
+        reading = ('read', arity('V', 'X', 'Y'))
+        if name == 'route':
+            src, dst, run, snoc, valid = map(op, ('src', 'dst', 'run', 'snoc', 'G'))
+            td = [(t, 'W'), (d, 'D')]
+            copy = quantify([(d, 'D'), (i, 'X')], eq('Y', read(dst(d), step(d, i)), read(src(d), i)))
+            last = quantify([*td, (i, 'X')], eq('X', run(snoc(t, d), i), step(d, run(t, i))))
+            append = quantify(td, arity(valid(t), valid(snoc(t, d))))
+            edge = over('D', d, arity(pred(src(d)), pred(dst(d))))
+            all_states = over('X', i, eq('Y', read(r, run(t, i)), read(s, i)))
+            return telescope([
+                *bind(universe, 'XVDYW'), *bind(arity('D', 'V'), ['src', 'dst']), reading,
+                ('step', arity('D', 'X', 'X')), ('run', arity('W', 'X', 'X')), (e, 'W'),
+                ('snoc', arity('W', 'D', 'W')), ('copy', copy),
+                ('empty', over('X', i, eq('X', run(e, i), i))), ('last', last),
+                ('G', arity('W', universe)), ('seed', valid(e)), ('append', append), *bind('V', 'sr'),
+                ('path', fold('V', pred(s), edge, pred(r))), result,
+                ('use', over('W', t, arity(valid(t), all_states, 'C')))], 'C')
+
+        if name in ('frozen', 'cone'):
+            edge, forward, back = map(op, 'EFB')
+            graph = [*bind(universe, 'XVAY'), reading, action, ('E', arity('V', 'V', universe))]
+
+            def after(value):
+                return over('X', i, eq('Y', read(v, step(a, i)), value))
+
+            def local(write):
+                copy = over('V', u, arity(edge(u, v), after(read(u, i)), 'C'))
+                return 'local', quantify([(a, 'A'), (v, 'V'), result], arity(write, copy, 'C'))
+
+            if name == 'frozen':
+                closed = over('V', 'uv', arity(edge(u, v), forward(u), forward(v)))
+                initial = over('V', v, eq('Y', read(v, o), 'blank'))
+                return telescope([
+                    *graph, ('F', arity('V', universe)), ('forward', closed), local(arity(forward(v), 'C')),
+                    (o, 'X'), ('blank', 'Y'), ('initial', initial), (x, 'X'), reached(o, x),
+                    ('Void', universe), ('absurd', quantify([result], arity('Void', 'C'))),
+                    (r, 'V'), ('outside', arity(forward(r), 'Void'))], eq('Y', read(r, x), 'blank'))
+            closed = over('V', 'uv', arity(edge(u, v), back(v), back(u)))
+            same = over('V', v, arity(back(v), eq('Y', read(v, x), read(v, y))))
+            grow = quantify([*ai, (j, 'X')], arity(pred(i, j), pred(step(a, i), step(a, j))))
+            return telescope([
+                *graph, ('B', arity('V', universe)), ('back', closed),
+                local(over('Y', y, arity(after(y), 'C'))), *xs('xy'), ('same', same),
+                *xs('pq'), ('path', fold('XX', pred(x, y), grow, pred(p, q))),
+                (r, 'V'), ('detect', back(r))], eq('Y', read(r, p), read(r, q)))
+
+        if name == 'capture':
+            rep = op('rep')
+
+            def witness(state):
+                return over('K', l, arity(eq('X', state, rep(l)), 'C'))
+
+            closed = quantify([(a, 'A'), (k, 'K'), result], arity(witness(step(a, rep(k))), 'C'))
+            return telescope([
+                *bind(universe, 'XAK'), action, ('rep', arity('K', 'X')), ('closed', closed),
+                (x, 'X'), (k, 'K'), ('entry', eq('X', x, rep(k))), (y, 'X'),
+                reached(x, y), result, ('use', witness(y))], 'C')
+
+        if name == 'panel':
+            less, val, sub, more, has, rows = map(op, ('L', 'b', 'g', 'more', 'has', 'rows'))
+            order = over('N', 'ij', arity(less(i, j), less(sub(i), sub(j))))
+            constant = over('N', 'ij', eq('Y', val(sub(i)), val(sub(j))))
+            thin = quantify([(b, arity('N', 'Y')), result], arity(
+                quantify([(g, arity('N', 'N'))], arity(order, constant, 'C')), 'C'))
+            none = quantify([(t, 'W'), result], arity(has(t, 'nil'), 'C'))
+            split = quantify([*bind('W', 'tw'), (s, 'T'), result], arity(
+                has(t, more(w, s)), arity(eq('W', t, w), 'C'), arity(has(t, s), 'C'), 'C'))
+            grow = quantify([(w, 'W'), (s, 'T')], arity(pred(s), pred(more(w, s))))
+            row = over('W', t, arity(has(t, h), eq('Y', rows(i, t), rows(j, t))))
+            return telescope([
+                *bind(universe, 'NWYT'), ('L', arity('N', 'N', universe)), *bind('N', 'pq'),
+                ('before', less(p, q)), ('thin', thin), ('nil', 'T'), ('more', arity('W', 'T', 'T')),
+                ('has', arity('W', 'T', universe)), ('none', none), ('split', split),
+                (h, 'T'), ('panel', fold('T', pred('nil'), grow, pred(h))), ('rows', arity('N', 'W', 'Y')),
+                result, ('use', over('N', 'ij', arity(less(i, j), row, 'C')))], 'C')
+
+        if name == 'exchange':
+            left, right, act, react, rel_x, rel_y = map(op, ('left', 'right', 'f', 'g', 'P', 'Q'))
+            send = over('X', 'ij', arity(rel_x(i, j), eq('U', left(i), left(j))))
+            answer = over('Y', 'uv', arity(rel_y(u, v), eq('V', right(u), right(v))))
+            keep = quantify([(a, 'A'), (b, 'V'), *xs('ij')], arity(
+                rel_x(i, j), rel_x(act(a, b, i), act(a, b, j))))
+            hold = quantify([(a, 'A'), (b, 'U'), *bind('Y', 'uv')], arity(
+                rel_y(u, v), rel_y(react(a, b, u), react(a, b, v))))
+
+            def pair(first, second):
+                return [(first, 'X'), (second, 'Y')]
+
+            grow = quantify([(a, 'A'), *pair(i, u), *pair(j, v)], arity(pred(i, u, j, v),
+                pred(act(a, right(u), i), react(a, left(i), u), act(a, right(v), j), react(a, left(j), v))))
+            return telescope([
+                *bind(universe, 'XYAUV'), ('left', arity('X', 'U')), ('right', arity('Y', 'V')),
+                ('f', arity('A', 'V', 'X', 'X')), ('g', arity('A', 'U', 'Y', 'Y')),
+                ('P', arity('X', 'X', universe)), ('Q', arity('Y', 'Y', universe)),
+                ('send', send), ('returnMsg', answer), ('keep', keep), ('hold', hold),
+                *pair(x, y), *pair(z, t), ('first', rel_x(x, z)), ('second', rel_y(y, t)),
+                *pair(p, q), *pair(r, s), ('path', fold('XYXY', pred(x, y, z, t), grow, pred(p, q, r, s))),
+                result, ('use', arity(rel_x(p, r), rel_y(q, s), 'C'))], 'C')
+
+        if name == 'leak':
+            hidden, reply, decode, code, predict = map(op, ('hidden', 'reply', 'decode', 'code', 'predict'))
+            recover = over('U', u, eq('U', decode(reply(u)), u))
+            exact = over('X', i, eq('Y', reply(hidden(i)), predict(code(i))))
+            return telescope([
+                *bind(universe, 'XUYK'), ('hidden', arity('X', 'U')), ('reply', arity('U', 'Y')),
+                ('decode', arity('Y', 'U')), ('code', arity('X', 'K')), ('predict', arity('K', 'Y')),
+                ('recover', recover), ('exactReply', exact), *xs('xy'),
+                ('merged', eq('K', code(x), code(y)))], eq('U', hidden(x), hidden(y)))
+        if name == 'program':
+            run, cat, goal, more, has, out = map(op, ('run', 'cat', 'goal', 'more', 'has', 'out'))
+            bw = bind('W', 'bw')
+            vs = [(v, 'V'), (s, 'T')]
+            uvs = [(u, 'V'), *vs]
+            ui = [(u, 'V'), (i, 'X')]
+            append = quantify([*bw, (i, 'X')], eq('X', run(cat(b, w), i), run(w, run(b, i))))
+            none = quantify([(u, 'V'), result], arity(has(u, 'nil'), 'C'))
+            split = quantify([*uvs, result], arity(
+                has(u, more(v, s)), arity(eq('V', u, v), 'C'), arity(has(u, s), 'C'), 'C'))
+            shrink = quantify(uvs, arity(out(u, more(v, s)), out(u, s)))
+
+            def frame(region, word):
+                return quantify(ui, arity(out(u, region), eq('Y', read(u, run(word, i)), read(u, i))))
+
+            write = over('X', i, eq('Y', read(v, run(b, i)), goal(v)))
+            grow = quantify([*vs, *bw], arity(pred(s, w), out(v, s), write,
+                frame(more(v, s), b), pred(more(v, s), cat(b, w))))
+            filled = quantify(ui, arity(has(u, h), eq('Y', read(u, run(k, i)), goal(u))))
+            return telescope([
+                *bind(universe, 'XVYWT'), reading, ('goal', arity('V', 'Y')), ('run', arity('W', 'X', 'X')),
+                (e, 'W'), ('cat', arity('W', 'W', 'W')), ('empty', over('X', i, eq('X', run(e, i), i))),
+                ('append', append), ('nil', 'T'), ('more', arity('V', 'T', 'T')),
+                *bind(arity('V', 'T', universe), ['has', 'out']), ('none', none), ('split', split),
+                ('shrink', shrink), (h, 'T'), (k, 'W'), ('plan', fold('TW', pred('nil', e), grow, pred(h, k))),
+                result, ('use', arity(filled, frame(h, k), 'C'))], 'C')
+        if name == 'steer':
+            run, cat, returns, short, more, has, fits = map(
+                op, ('run', 'cat', 'Returns', 'short', 'more', 'has', 'fits'))
+            words = bind('W', 'wv')
+            js = [(j, 'X'), (s, 'T')]
+            append = quantify([*words, (i, 'X')], eq('X', run(cat(w, v), i), run(v, run(w, i))))
+            stay = quantify([(i, 'X'), (v, 'W')], arity(returns(i), returns(run(v, i))))
+            one = over('W', v, arity(short(v), returns(run(v, i)), 'C'))
+            arrive = quantify([(i, 'X'), result], arity(one, 'C'))
+            none = quantify([(i, 'X'), result], arity(has(i, 'nil'), 'C'))
+            split = quantify([(i, 'X'), *js, result], arity(
+                has(i, more(j, s)), arity(eq('X', i, j), 'C'), arity(has(i, s), 'C'), 'C'))
+            budget = quantify([*words, *js], arity(fits(w, s), short(v), fits(cat(w, v), more(j, s))))
+            grow = quantify(js, arity(pred(s), pred(more(j, s))))
+            use = over('W', w, arity(fits(w, h), over('X', i, returns(run(w, i))), 'C'))
+            return telescope([
+                *bind(universe, 'XWT'), ('run', arity('W', 'X', 'X')), (e, 'W'), ('cat', arity('W', 'W', 'W')),
+                ('append', append), ('Returns', arity('X', universe)), ('stay', stay),
+                ('short', arity('W', universe)), ('arrive', arrive), ('nil', 'T'), ('more', arity('X', 'T', 'T')),
+                ('has', arity('X', 'T', universe)), ('none', none), ('split', split),
+                ('fits', arity('W', 'T', universe)), ('start', fits(e, 'nil')), ('budget', budget),
+                (h, 'T'), ('batch', fold('T', pred('nil'), grow, pred(h))),
+                ('cover', over('X', i, has(i, h))), result, ('use', use)], 'C')
+        raise ValueError(name)
+
     def access(name):
         """Finite action prefixes, predictive representations and return words."""
         a, b, c, d, e, n, o, p, q, r, s, t, u, v, w, x, y, z = 'abcdenopqrstuvwxyz'
@@ -3337,6 +3542,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'predictive_' + name: (lambda key=name: predictive(key))
+               for name in ('plateau', 'route', 'frozen', 'cone', 'capture', 'panel', 'exchange', 'leak',
+                            'program', 'steer')},
             **{'stock_' + name: (lambda key=name: stock(key))
                for name in ('loop', 'tail', 'isolate', 'embed', 'compose', 'net', 'next', 'units',
                             'observe', 'graph', 'circulation')},
@@ -3900,6 +4108,48 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # Two panels containing only the empty word always agree, yet
+        # a single shift can bring different hidden bits into view.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_plateau', None,
+         '(short(t))->longer(cons(a,t))', '(short(t))->longer(t)'),
+        # With a single edge s -> r, an idle command preserves the
+        # destination value and cannot transport a different source bit.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_route', None,
+         'read(dst(d),step(d,i)),read(src(d),i)', 'read(dst(d),step(d,i)),read(dst(d),i)'),
+        # Write one at s, copy s -> r. The singleton {s} is backward
+        # closed and r no longer blank.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_frozen', None,
+         '(E(u,v),F(u))->F(v)', '(E(u,v),F(v))->F(u)'),
+        # The singleton sink {r} is forward closed. Copying s -> r can
+        # expose different bits at s despite initial agreement at r.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_cone', None,
+         '(E(u,v),B(v))->B(u)', '(E(u,v),B(u))->B(v)'),
+        # The image {0} is left by a flip. Merely representing each
+        # unadvanced state puts no constraint on the successor.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_capture', None,
+         'Path<X>(step(a,rep(k)),rep(l))', 'Path<X>(rep(k),rep(l))'),
+        # Without monochromatic thinning, one natural-valued site
+        # returning its row index separates all strictly ordered pairs.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_panel', None,
+         'Path<Y>(b(g(i)),b(g(j)))', 'Path<Y>(b(g(i)),b(g(i)))'),
+        # A universal left relation tolerates sending different hidden
+        # bits. Copy them to two equal receivers with equality on Y.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_exchange', None,
+         'Path<U>(left(i),left(j))', 'Path<U>(left(i),left(i))'),
+        # A constant reply to either hidden bit has a right inverse
+        # when Y is a singleton. The constant code predicts it exactly.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_leak', None,
+         'fn<u:meta U>()->Path<U>(decode(reply(u)),u)', 'fn<v:meta Y>()->Path<Y>(reply(decode(v)),v)'),
+        # Target bits (0,1). First site setter writes 0. Second setter
+        # writes 1 at the first site, then copies it to the second.
+        # Running the old program first produces (1,1) from every start.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_program', None,
+         'M(more(v,s),cat(b,w))', 'M(more(v,s),cat(w,b))'),
+        # Drop persistence of the target predicate. Each bit reaches
+        # zero in at most one flip, yet no word of flips sends both
+        # bits there. The singleton target is not closed under a flip.
+        ('ActionPredictive.vr', 'pi-id', 'predictive_steer', None,
+         '(Returns(i))->Returns(run(v,i))', '(Returns(i))->Returns(i)'),
         # Reverse just the first projection. Pair two distinct leaves, with
         # X the two labels and act returning the first operand.
         ('ActionSelection.vr', 'pi-id', 'selection_graph', None,

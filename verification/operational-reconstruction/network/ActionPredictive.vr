@@ -1,0 +1,348 @@
+// R can be the reachable part of an infinite source. For depths k
+// and k+1 take short and longer to be words of length at most k and
+// k+1. In fact any two panels satisfying base and extend suffice.
+// An answer may be the joint reading of all current probes.
+public theorem predictive_plateau(
+    X:Type,A:Type,W:Type,Y:Type,step:fn(A,X)->X,cons:fn(A,W)->W,reply:fn(W,X)->Y,
+    first:fn<a:meta A,t:meta W,i:meta X>()->Path<Y>(reply(cons(a,t),i),reply(t,step(a,i))),
+    R:fn(X)->Type,closed:fn<a:meta A,i:meta X>(R(i))->R(step(a,i)),
+    short:fn(W)->Type,longer:fn(W)->Type,e:W,base:short(e),
+    extend:fn<a:meta A,t:meta W>(short(t))->longer(cons(a,t)),
+    stable:fn<i:meta X,j:meta X,u:meta W>(R(i),R(j),
+        fn<t:meta W>(short(t))->Path<Y>(reply(t,i),reply(t,j)),longer(u))
+        ->Path<Y>(reply(u,i),reply(u,j)),
+    w:W,word:fn<M:meta fn(W)->Type>(M(e),fn<a:meta A,t:meta W>(M(t))->M(cons(a,t)))->M(w),
+    x:X,y:X,rx:R(x),ry:R(y),same:fn<t:meta W>(short(t))->Path<Y>(reply(t,x),reply(t,y))
+    ):reply(w,x)==reply(w,y)
+proof {
+    have keep: forall a:A. forall i:X. forall j:X. forall p:R(i). forall q:R(j).
+          forall h:fn<t:meta W>(short(t))->Path<Y>(reply(t,i),reply(t,j)).
+          forall t:W. forall b:short(t). reply(t,step(a,i))==reply(t,step(a,j))
+        by intro(a), intro(i), intro(j), intro(p), intro(q), intro(h), intro(t), intro(b),
+           rewrite < first(a,t,i), rewrite < first(a,t,j), exact(stable(i,j,cons(a,t),p,q,h,extend(a,t,b)));
+    have start: forall i:X. forall j:X. forall p:R(i). forall q:R(j).
+          forall h:fn<t:meta W>(short(t))->Path<Y>(reply(t,i),reply(t,j)). reply(e,i)==reply(e,j)
+        by intro(i), intro(j), intro(p), intro(q), intro(h), exact(h(e,base));
+    have grow: forall a:A. forall u:W.
+          forall ih:fn<i:meta X,j:meta X>(R(i),R(j),
+              fn<t:meta W>(short(t))->Path<Y>(reply(t,i),reply(t,j)))->Path<Y>(reply(u,i),reply(u,j)).
+          forall i:X. forall j:X. forall p:R(i). forall q:R(j).
+          forall h:fn<t:meta W>(short(t))->Path<Y>(reply(t,i),reply(t,j)).
+          reply(cons(a,u),i)==reply(cons(a,u),j)
+        by intro(a), intro(u), intro(ih), intro(i), intro(j), intro(p), intro(q), intro(h),
+           rewrite(first(a,u,i)), rewrite(first(a,u,j)),
+           exact(ih(step(a,i),step(a,j),closed(a,i,p),closed(a,j,q),keep(a,i,j,p,q,h)));
+    exact(word(|u:W| forall i:X. forall j:X. forall p:R(i). forall q:R(j).
+        forall h:fn<t:meta W>(short(t))->Path<Y>(reply(t,i),reply(t,j)). reply(u,i)==reply(u,j),
+        start,grow,x,y,rx,ry,same));
+}
+
+// A path of available copies constructs ONE word transporting the
+// source reading to the detector for every initial state. Changes to
+// all other coordinates during a copy are unrestricted. G can mark
+// words formed just by appending these commands to the empty word.
+public theorem predictive_route(
+    X:Type,V:Type,D:Type,Y:Type,W:Type,src:fn(D)->V,dst:fn(D)->V,
+    read:fn(V,X)->Y,step:fn(D,X)->X,run:fn(W,X)->X,e:W,snoc:fn(W,D)->W,
+    copy:fn<d:meta D,i:meta X>()->Path<Y>(read(dst(d),step(d,i)),read(src(d),i)),
+    empty:fn<i:meta X>()->Path<X>(run(e,i),i),
+    last:fn<t:meta W,d:meta D,i:meta X>()->Path<X>(run(snoc(t,d),i),step(d,run(t,i))),
+    G:fn(W)->Type,seed:G(e),append:fn<t:meta W,d:meta D>(G(t))->G(snoc(t,d)),
+    s:V,r:V,path:fn<M:meta fn(V)->Type>(M(s),fn<d:meta D>(M(src(d)))->M(dst(d)))->M(r),
+    C:Type,use:fn<t:meta W>(G(t),fn<i:meta X>()->Path<Y>(read(r,run(t,i)),read(s,i)))->C):C
+proof {
+    have start: forall i:X. read(s,run(e,i))==read(s,i)
+        by intro(i), rewrite(empty(i)), reflexivity;
+    have push: forall d:D. forall t:W.
+          forall h:fn<i:meta X>()->Path<Y>(read(src(d),run(t,i)),read(s,i)).
+          forall i:X. read(dst(d),run(snoc(t,d),i))==read(s,i)
+        by intro(d), intro(t), intro(h), intro(i), rewrite(last(t,d,i)), rewrite(copy(d,run(t,i))),
+           exact(h(i));
+    exact(path(|v:V| forall f:fn<t:meta W>(G(t),
+            fn<i:meta X>()->Path<Y>(read(v,run(t,i)),read(s,i)))->C. C,
+        |f:fn<t:meta W>(G(t),fn<i:meta X>()->Path<Y>(read(s,run(t,i)),read(s,i)))->C|
+            f(e,seed,start),
+        |d:D| |ih:fn(fn<t:meta W>(G(t),fn<i:meta X>()->Path<Y>(read(src(d),run(t,i)),read(s,i)))->C)->C|
+        |f:fn<t:meta W>(G(t),fn<i:meta X>()->Path<Y>(read(dst(d),run(t,i)),read(s,i)))->C|
+            ih(|t:W| |g:G(t)| |h:fn<i:meta X>()->Path<Y>(read(src(d),run(t,i)),read(s,i))|
+               f(snoc(t,d),append(t,d,g),push(d,t,h))),use));
+}
+
+// E includes the identity edges for untouched coordinates. Outside
+// a forward-closed set F containing the writing sites, every reading
+// stays blank. No enumeration or decidable membership of F is needed.
+public theorem predictive_frozen(
+    X:Type,V:Type,A:Type,Y:Type,read:fn(V,X)->Y,step:fn(A,X)->X,E:fn(V,V)->Type,
+    F:fn(V)->Type,forward:fn<u:meta V,v:meta V>(E(u,v),F(u))->F(v),
+    local:fn<a:meta A,v:meta V,C:meta Type>(fn(F(v))->C,
+        fn<u:meta V>(E(u,v),fn<i:meta X>()->Path<Y>(read(v,step(a,i)),read(u,i)))->C)->C,
+    o:X,blank:Y,initial:fn<v:meta V>()->Path<Y>(read(v,o),blank),
+    x:X,path:fn<M:meta fn(X)->Type>(M(o),fn<a:meta A,i:meta X>(M(i))->M(step(a,i)))->M(x),
+    Void:Type,absurd:fn<C:meta Type>(Void)->C,r:V,outside:fn(F(r))->Void):read(r,x)==blank
+proof {
+    have carry: forall t:Y. forall u:Y. forall h:Path<Y>(t,u). forall p:Path<Y>(u,blank). t==blank
+        by intro(t), intro(u), intro(h), intro(p), rewrite(h), exact(p);
+    have grow: forall a:A. forall i:X.
+          forall ih:fn<v:meta V>(fn(F(v))->Void)->Path<Y>(read(v,i),blank).
+          forall v:V. forall no:fn(F(v))->Void. read(v,step(a,i))==blank
+        by intro(a), intro(i), intro(ih), intro(v), intro(no),
+           exact(local(a,v,read(v,step(a,i))==blank,|p:F(v)| absurd(read(v,step(a,i))==blank,no(p)),
+               |u:V| |edge:E(u,v)| |h:fn<j:meta X>()->Path<Y>(read(v,step(a,j)),read(u,j))|
+               carry(read(v,step(a,i)),read(u,i),h(i),ih(u,|p:F(u)| no(forward(u,v,edge,p))))));
+    exact(path(|i:X| forall v:V. forall no:fn(F(v))->Void. read(v,i)==blank,
+         |v:V| |no:fn(F(v))->Void| initial(v),grow,r,outside));
+}
+
+// B may be all sites from which the detector is reachable. Commands
+// copy along E (including self copies) or set a state-independent value.
+// A common command word preserves agreement throughout B. Neither the
+// graph nor the number of actions must be finite.
+public theorem predictive_cone(
+    X:Type,V:Type,A:Type,Y:Type,read:fn(V,X)->Y,step:fn(A,X)->X,E:fn(V,V)->Type,
+    B:fn(V)->Type,back:fn<u:meta V,v:meta V>(E(u,v),B(v))->B(u),
+    local:fn<a:meta A,v:meta V,C:meta Type>(
+        fn<y:meta Y>(fn<i:meta X>()->Path<Y>(read(v,step(a,i)),y))->C,
+        fn<u:meta V>(E(u,v),fn<i:meta X>()->Path<Y>(read(v,step(a,i)),read(u,i)))->C)->C,
+    x:X,y:X,same:fn<v:meta V>(B(v))->Path<Y>(read(v,x),read(v,y)),
+    p:X,q:X,path:fn<M:meta fn(X,X)->Type>(M(x,y),
+        fn<a:meta A,i:meta X,j:meta X>(M(i,j))->M(step(a,i),step(a,j)))->M(p,q),
+    r:V,detect:B(r)):read(r,p)==read(r,q)
+proof {
+    have put: forall a:A. forall v:V. forall b:Y.
+          forall h:fn<i:meta X>()->Path<Y>(read(v,step(a,i)),b).
+          forall i:X. forall j:X. read(v,step(a,i))==read(v,step(a,j))
+        by intro(a), intro(v), intro(b), intro(h), intro(i), intro(j), rewrite(h(i)), rewrite(h(j)), reflexivity;
+    have copy: forall a:A. forall v:V. forall u:V.
+          forall h:fn<i:meta X>()->Path<Y>(read(v,step(a,i)),read(u,i)).
+          forall i:X. forall j:X. forall g:Path<Y>(read(u,i),read(u,j)).
+          read(v,step(a,i))==read(v,step(a,j))
+        by intro(a), intro(v), intro(u), intro(h), intro(i), intro(j), intro(g),
+           rewrite(h(i)), rewrite(h(j)), exact(g);
+    have grow: forall a:A. forall i:X. forall j:X.
+          forall ih:fn<v:meta V>(B(v))->Path<Y>(read(v,i),read(v,j)).
+          forall v:V. forall b:B(v). read(v,step(a,i))==read(v,step(a,j))
+        by intro(a), intro(i), intro(j), intro(ih), intro(v), intro(b),
+           exact(local(a,v,read(v,step(a,i))==read(v,step(a,j)),
+               |z:Y| |h:fn<t:meta X>()->Path<Y>(read(v,step(a,t)),z)| put(a,v,z,h,i,j),
+               |u:V| |e:E(u,v)| |h:fn<t:meta X>()->Path<Y>(read(v,step(a,t)),read(u,t))|
+               copy(a,v,u,h,i,j,ih(u,back(u,v,e,b)))));
+    exact(path(|i:X,j:X| forall v:V. forall b:B(v). read(v,i)==read(v,j),same,grow,r,detect));
+}
+
+// After a fusion the state lies in the image of rep. Local closure
+// keeps every future endpoint in that very image. The index need not
+// be unique and no global choice of a transition function is used.
+// For finite K this supplies the same finite cover at every depth.
+public theorem predictive_capture(
+    X:Type,A:Type,K:Type,step:fn(A,X)->X,rep:fn(K)->X,
+    closed:fn<a:meta A,k:meta K,C:meta Type>(
+        fn<l:meta K>(Path<X>(step(a,rep(k)),rep(l)))->C)->C,
+    x:X,k:K,entry:Path<X>(x,rep(k)),y:X,
+    path:fn<M:meta fn(X)->Type>(M(x),fn<a:meta A,i:meta X>(M(i))->M(step(a,i)))->M(y),
+    C:Type,use:fn<l:meta K>(Path<X>(y,rep(l)))->C):C
+proof {
+    have carry: forall a:A. forall i:X. forall u:K. forall v:K.
+          forall h:Path<X>(i,rep(u)). forall g:Path<X>(step(a,rep(u)),rep(v)). step(a,i)==rep(v)
+        by intro(a), intro(i), intro(u), intro(v), intro(h), intro(g), rewrite(h), exact(g);
+    have grow: forall a:A. forall i:X. forall ih:fn(fn<u:meta K>(Path<X>(i,rep(u)))->C)->C.
+          forall f:fn<v:meta K>(Path<X>(step(a,i),rep(v)))->C. C
+        by intro(a), intro(i), intro(ih), intro(f),
+           exact(ih(|u:K| |h:Path<X>(i,rep(u))| closed(a,u,C,
+               |v:K| |g:Path<X>(step(a,rep(u)),rep(v))| f(v,carry(a,i,u,v,h,g)))));
+    exact(path(|i:X| forall f:fn<u:meta K>(Path<X>(i,rep(u)))->C. C,
+        |f:fn<u:meta K>(Path<X>(x,rep(u)))->C| f(k,entry),grow,use));
+}
+
+// For N = natural numbers and L = strict order, thin is the infinite
+// pigeonhole principle for a SINGLE Y-valued reading. Induct on a
+// finite panel of sites W, thinning once per site. This yields two
+// ordered indices agreeing on the entire panel for arbitrary rows.
+// It does not assume pigeonhole for rows or finitely many hidden states.
+public theorem predictive_panel(
+    N:Type,W:Type,Y:Type,T:Type,L:fn(N,N)->Type,p:N,q:N,before:L(p,q),
+    thin:fn<b:meta fn(N)->Y,C:meta Type>(
+        fn<g:meta fn(N)->N>(fn<i:meta N,j:meta N>(L(i,j))->L(g(i),g(j)),
+            fn<i:meta N,j:meta N>()->Path<Y>(b(g(i)),b(g(j))))->C)->C,
+    nil:T,more:fn(W,T)->T,has:fn(W,T)->Type,
+    none:fn<t:meta W,C:meta Type>(has(t,nil))->C,
+    split:fn<t:meta W,w:meta W,s:meta T,C:meta Type>(has(t,more(w,s)),
+        fn(Path<W>(t,w))->C,fn(has(t,s))->C)->C,
+    h:T,panel:fn<M:meta fn(T)->Type>(M(nil),fn<w:meta W,s:meta T>(M(s))->M(more(w,s)))->M(h),
+    rows:fn(N,W)->Y,C:Type,use:fn<i:meta N,j:meta N>(L(i,j),
+        fn<t:meta W>(has(t,h))->Path<Y>(rows(i,t),rows(j,t)))->C):C
+proof {
+    have start: forall f:fn(N,W)->Y. forall k:fn<i:meta N,j:meta N>(L(i,j),
+              fn<t:meta W>(has(t,nil))->Path<Y>(f(i,t),f(j,t)))->C. C
+        by intro(f), intro(k), exact(k(p,q,before,|t:W| |m:has(t,nil)| none(t,f(p,t)==f(q,t),m)));
+    have cast: forall f:fn(N,W)->Y. forall i:N. forall j:N. forall t:W. forall w:W.
+            forall e:Path<W>(t,w). forall r:Path<Y>(f(i,w),f(j,w)). f(i,t)==f(j,t)
+        by intro(f), intro(i), intro(j), intro(t), intro(w), intro(e), intro(r), rewrite(e), exact(r);
+    have grow: forall w:W. forall s:T.
+          forall ih:fn<f:meta fn(N,W)->Y>(fn<i:meta N,j:meta N>(L(i,j),
+              fn<t:meta W>(has(t,s))->Path<Y>(f(i,t),f(j,t)))->C)->C.
+          forall f:fn(N,W)->Y. forall k:fn<i:meta N,j:meta N>(L(i,j),
+              fn<t:meta W>(has(t,more(w,s)))->Path<Y>(f(i,t),f(j,t)))->C. C
+        by intro(w), intro(s), intro(ih), intro(f), intro(k), exact(thin(|i:N| f(i,w),C,
+            |g:fn(N)->N| |mono:fn<i:meta N,j:meta N>(L(i,j))->L(g(i),g(j))|
+            |fixed:fn<i:meta N,j:meta N>()->Path<Y>(f(g(i),w),f(g(j),w))|
+            ih(|i:N,t:W| f(g(i),t),|i:N| |j:N| |l:L(i,j)|
+               |tail:fn<t:meta W>(has(t,s))->Path<Y>(f(g(i),t),f(g(j),t))|
+               k(g(i),g(j),mono(i,j,l),|t:W| |m:has(t,more(w,s))|
+                 split(t,w,s,f(g(i),t)==f(g(j),t),m,
+                   |e:Path<W>(t,w)| cast(f,g(i),g(j),t,w,e,fixed(i,j)),tail(t))))));
+    exact(panel(|s:T| forall f:fn(N,W)->Y. forall k:fn<i:meta N,j:meta N>(L(i,j),
+        fn<t:meta W>(has(t,s))->Path<Y>(f(i,t),f(j,t)))->C. C,start,grow,rows,use));
+}
+
+// Two sources exchange simultaneous visible answers. Each local
+// relation is preserved only for equal incoming messages. The joint
+// induction proves that these messages do keep matching after every
+// common external command, in both directions.
+public theorem predictive_exchange(
+    X:Type,Y:Type,A:Type,U:Type,V:Type,left:fn(X)->U,right:fn(Y)->V,
+    f:fn(A,V,X)->X,g:fn(A,U,Y)->Y,P:fn(X,X)->Type,Q:fn(Y,Y)->Type,
+    send:fn<i:meta X,j:meta X>(P(i,j))->Path<U>(left(i),left(j)),
+    returnMsg:fn<u:meta Y,v:meta Y>(Q(u,v))->Path<V>(right(u),right(v)),
+    keep:fn<a:meta A,b:meta V,i:meta X,j:meta X>(P(i,j))->P(f(a,b,i),f(a,b,j)),
+    hold:fn<a:meta A,b:meta U,u:meta Y,v:meta Y>(Q(u,v))->Q(g(a,b,u),g(a,b,v)),
+    x:X,y:Y,z:X,t:Y,first:P(x,z),second:Q(y,t),p:X,q:Y,r:X,s:Y,
+    path:fn<M:meta fn(X,Y,X,Y)->Type>(M(x,y,z,t),
+        fn<a:meta A,i:meta X,u:meta Y,j:meta X,v:meta Y>(M(i,u,j,v))->
+          M(f(a,right(u),i),g(a,left(i),u),f(a,right(v),j),g(a,left(j),v)))->M(p,q,r,s),
+    C:Type,use:fn(P(p,r),Q(q,s))->C):C
+proof {
+    have advance: forall a:A. forall i:X. forall u:Y. forall j:X. forall v:Y.
+          forall h:P(i,j). forall k:Q(u,v). P(f(a,right(u),i),f(a,right(v),j))
+        by intro(a), intro(i), intro(u), intro(j), intro(v), intro(h), intro(k),
+           rewrite(returnMsg(u,v,k)), exact(keep(a,right(v),i,j,h));
+    have reply: forall a:A. forall i:X. forall u:Y. forall j:X. forall v:Y.
+          forall h:P(i,j). forall k:Q(u,v). Q(g(a,left(i),u),g(a,left(j),v))
+        by intro(a), intro(i), intro(u), intro(j), intro(v), intro(h), intro(k),
+           rewrite(send(i,j,h)), exact(hold(a,left(j),u,v,k));
+    exact(path(|i:X,u:Y,j:X,v:Y| forall c:fn(P(i,j),Q(u,v))->C. C,
+        |c:fn(P(x,z),Q(y,t))->C| c(first,second),
+        |a:A| |i:X| |u:Y| |j:X| |v:Y| |ih:fn(fn(P(i,j),Q(u,v))->C)->C|
+        |c:fn(P(f(a,right(u),i),f(a,right(v),j)),Q(g(a,left(i),u),g(a,left(j),v)))->C|
+        ih(|h:P(i,j)| |k:Q(u,v)| c(advance(a,i,u,j,v,h,k),reply(a,i,u,j,v,h,k))),use));
+}
+
+// Fix the receiving state and command. If the reply decodes the
+// transmitted value, any successful predictor using just the local
+// code must determine that value too. A hidden difference exposed by
+// the receiver therefore rules out the proposed identification.
+public theorem predictive_leak(
+    X:Type,U:Type,Y:Type,K:Type,hidden:fn(X)->U,reply:fn(U)->Y,decode:fn(Y)->U,
+    code:fn(X)->K,predict:fn(K)->Y,recover:fn<u:meta U>()->Path<U>(decode(reply(u)),u),
+    exactReply:fn<i:meta X>()->Path<Y>(reply(hidden(i)),predict(code(i))),
+    x:X,y:X,merged:Path<K>(code(x),code(y))):hidden(x)==hidden(y)
+proof {
+    rewrite < recover(hidden(x)); rewrite < recover(hidden(y));
+    rewrite(exactReply(x)); rewrite(exactReply(y)); rewrite(merged); reflexivity;
+}
+
+// Grow a triangular plan by a fresh site v. Its setter b may disturb
+// the old sites s, but must leave every site outside more(v,s) alone.
+// Execute b BEFORE the old program w. This restores the old sites,
+// leaves v set and preserves the entire exterior, from every start.
+// The fold records the actual concatenated word at each insertion.
+public theorem predictive_program(
+    X:Type,V:Type,Y:Type,W:Type,T:Type,read:fn(V,X)->Y,goal:fn(V)->Y,
+    run:fn(W,X)->X,e:W,cat:fn(W,W)->W,
+    empty:fn<i:meta X>()->Path<X>(run(e,i),i),
+    append:fn<b:meta W,w:meta W,i:meta X>()->Path<X>(run(cat(b,w),i),run(w,run(b,i))),
+    nil:T,more:fn(V,T)->T,has:fn(V,T)->Type,out:fn(V,T)->Type,
+    none:fn<u:meta V,C:meta Type>(has(u,nil))->C,
+    split:fn<u:meta V,v:meta V,s:meta T,C:meta Type>(has(u,more(v,s)),
+        fn(Path<V>(u,v))->C,fn(has(u,s))->C)->C,
+    shrink:fn<u:meta V,v:meta V,s:meta T>(out(u,more(v,s)))->out(u,s),
+    h:T,k:W,plan:fn<M:meta fn(T,W)->Type>(M(nil,e),
+        fn<v:meta V,s:meta T,b:meta W,w:meta W>(M(s,w),out(v,s),
+            fn<i:meta X>()->Path<Y>(read(v,run(b,i)),goal(v)),
+            fn<u:meta V,i:meta X>(out(u,more(v,s)))->Path<Y>(read(u,run(b,i)),read(u,i)))
+        ->M(more(v,s),cat(b,w)))->M(h,k),
+    C:Type,use:fn(fn<u:meta V,i:meta X>(has(u,h))->Path<Y>(read(u,run(k,i)),goal(u)),
+        fn<u:meta V,i:meta X>(out(u,h))->Path<Y>(read(u,run(k,i)),read(u,i)))->C):C
+proof {
+    have idle: forall u:V. forall i:X. forall z:out(u,nil). read(u,run(e,i))==read(u,i)
+        by intro(u), intro(i), intro(z), rewrite(empty(i)), reflexivity;
+    have head: forall u:V. forall v:V. forall b:W. forall w:W. forall i:X.
+          forall a:Path<V>(u,v). forall before:Path<Y>(read(v,run(b,i)),goal(v)).
+          forall kept:Path<Y>(read(v,run(w,run(b,i))),read(v,run(b,i))).
+          read(u,run(cat(b,w),i))==goal(u)
+        by intro(u), intro(v), intro(b), intro(w), intro(i), intro(a), intro(before), intro(kept),
+           rewrite(a), rewrite(append(b,w,i)), rewrite(kept), exact(before);
+    have tail: forall u:V. forall b:W. forall w:W. forall i:X.
+          forall a:Path<Y>(read(u,run(w,run(b,i))),goal(u)). read(u,run(cat(b,w),i))==goal(u)
+        by intro(u), intro(b), intro(w), intro(i), intro(a), rewrite(append(b,w,i)), exact(a);
+    have frame: forall u:V. forall b:W. forall w:W. forall i:X.
+          forall a:Path<Y>(read(u,run(b,i)),read(u,i)).
+          forall z:Path<Y>(read(u,run(w,run(b,i))),read(u,run(b,i))).
+          read(u,run(cat(b,w),i))==read(u,i)
+        by intro(u), intro(b), intro(w), intro(i), intro(a), intro(z),
+           rewrite(append(b,w,i)), rewrite(z), exact(a);
+    exact(plan(|s:T,w:W| forall f:fn(
+          fn<u:meta V,i:meta X>(has(u,s))->Path<Y>(read(u,run(w,i)),goal(u)),
+          fn<u:meta V,i:meta X>(out(u,s))->Path<Y>(read(u,run(w,i)),read(u,i)))->C. C,
+        |f:fn(fn<u:meta V,i:meta X>(has(u,nil))->Path<Y>(read(u,run(e,i)),goal(u)),
+              fn<u:meta V,i:meta X>(out(u,nil))->Path<Y>(read(u,run(e,i)),read(u,i)))->C|
+        f(|u:V| |i:X| |m:has(u,nil)| none(u,read(u,run(e,i))==goal(u),m),idle),
+        |v:V| |s:T| |b:W| |w:W|
+        |ih:fn(fn(fn<u:meta V,i:meta X>(has(u,s))->Path<Y>(read(u,run(w,i)),goal(u)),
+                  fn<u:meta V,i:meta X>(out(u,s))->Path<Y>(read(u,run(w,i)),read(u,i)))->C)->C|
+        |fresh:out(v,s)| |write:fn<i:meta X>()->Path<Y>(read(v,run(b,i)),goal(v))|
+        |keep:fn<u:meta V,i:meta X>(out(u,more(v,s)))->Path<Y>(read(u,run(b,i)),read(u,i))|
+        |f:fn(fn<u:meta V,i:meta X>(has(u,more(v,s)))->Path<Y>(read(u,run(cat(b,w),i)),goal(u)),
+              fn<u:meta V,i:meta X>(out(u,more(v,s)))->Path<Y>(read(u,run(cat(b,w),i)),read(u,i)))->C|
+        ih(|filled:fn<u:meta V,i:meta X>(has(u,s))->Path<Y>(read(u,run(w,i)),goal(u))|
+           |rest:fn<u:meta V,i:meta X>(out(u,s))->Path<Y>(read(u,run(w,i)),read(u,i))|
+           f(|u:V| |i:X| |m:has(u,more(v,s))|
+             split(u,v,s,read(u,run(cat(b,w),i))==goal(u),m,
+                |a:Path<V>(u,v)| head(u,v,b,w,i,a,write(i),rest(v,run(b,i),fresh)),
+                |a:has(u,s)| tail(u,b,w,i,filled(u,run(b,i),a))),
+             |u:V| |i:X| |z:out(u,more(v,s))|
+             frame(u,b,w,i,keep(u,i,z),rest(u,run(b,i),shrink(u,v,s,z))))),use));
+}
+
+// Here Returns can be any persistent target property. In the intended
+// instance every continuation from such a class admits a return to it.
+// Take short(v) to bound a single route by B and fits(w,s) to bound
+// the cost of w by B times the length of s. The route for a new class
+// starts at its actual image under the word already built. The result
+// uses one word for all classes, with possibly different destinations.
+public theorem predictive_steer(
+    X:Type,W:Type,T:Type,run:fn(W,X)->X,e:W,cat:fn(W,W)->W,
+    append:fn<w:meta W,v:meta W,i:meta X>()->Path<X>(run(cat(w,v),i),run(v,run(w,i))),
+    Returns:fn(X)->Type,stay:fn<i:meta X,v:meta W>(Returns(i))->Returns(run(v,i)),
+    short:fn(W)->Type,arrive:fn<i:meta X,C:meta Type>(
+        fn<v:meta W>(short(v),Returns(run(v,i)))->C)->C,
+    nil:T,more:fn(X,T)->T,has:fn(X,T)->Type,
+    none:fn<i:meta X,C:meta Type>(has(i,nil))->C,
+    split:fn<i:meta X,j:meta X,s:meta T,C:meta Type>(has(i,more(j,s)),
+        fn(Path<X>(i,j))->C,fn(has(i,s))->C)->C,
+    fits:fn(W,T)->Type,start:fits(e,nil),
+    budget:fn<w:meta W,v:meta W,j:meta X,s:meta T>(fits(w,s),short(v))->fits(cat(w,v),more(j,s)),
+    h:T,batch:fn<M:meta fn(T)->Type>(M(nil),fn<j:meta X,s:meta T>(M(s))->M(more(j,s)))->M(h),
+    cover:fn<i:meta X>()->has(i,h),
+    C:Type,use:fn<w:meta W>(fits(w,h),fn<i:meta X>()->Returns(run(w,i)))->C):C
+proof {
+    have head: forall i:X. forall j:X. forall w:W. forall v:W.
+          forall p:Path<X>(i,j). forall r:Returns(run(v,run(w,j))). Returns(run(cat(w,v),i))
+        by intro(i), intro(j), intro(w), intro(v), intro(p), intro(r), rewrite(p),
+           rewrite(append(w,v,j)), exact(r);
+    have tail: forall i:X. forall w:W. forall v:W.
+          forall r:Returns(run(w,i)). Returns(run(cat(w,v),i))
+        by intro(i), intro(w), intro(v), intro(r), rewrite(append(w,v,i)), exact(stay(run(w,i),v,r));
+    exact(batch(|s:T| forall k:fn<w:meta W>(fits(w,s),
+            fn<i:meta X>(has(i,s))->Returns(run(w,i)))->C. C,
+        |k:fn<w:meta W>(fits(w,nil),fn<i:meta X>(has(i,nil))->Returns(run(w,i)))->C|
+        k(e,start,|i:X| |m:has(i,nil)| none(i,Returns(run(e,i)),m)),
+        |j:X| |s:T| |ih:fn(fn<w:meta W>(fits(w,s),fn<i:meta X>(has(i,s))->Returns(run(w,i)))->C)->C|
+        |k:fn<w:meta W>(fits(w,more(j,s)),fn<i:meta X>(has(i,more(j,s)))->Returns(run(w,i)))->C|
+        ih(|w:W| |b:fits(w,s)| |done:fn<i:meta X>(has(i,s))->Returns(run(w,i))|
+            arrive(run(w,j),C,|v:W| |l:short(v)| |r:Returns(run(v,run(w,j)))|
+            k(cat(w,v),budget(w,v,j,s,b,l),|i:X| |m:has(i,more(j,s))|
+              split(i,j,s,Returns(run(cat(w,v),i)),m,
+                |p:Path<X>(i,j)| head(i,j,w,v,p,r),|z:has(i,s)| tail(i,w,v,done(i,z)))))),
+        |w:W| |b:fits(w,h)| |done:fn<i:meta X>(has(i,h))->Returns(run(w,i))|
+        use(w,b,|i:X| done(i,cover(i)))));
+}

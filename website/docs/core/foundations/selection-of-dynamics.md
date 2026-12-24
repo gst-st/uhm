@@ -441,6 +441,54 @@ A **finite** menu with this property exists exactly when the entire scale has a 
 
 This route needs no general decision about splitting. It assumes access to withdrawals, exact subtraction and a reliable refusal signal. If the least request is two units, zero and one unit both fail immediately. The instrument misses a distinction that can matter to a different interaction.
 
+## Which predictive distinctions reproduce themselves? {#predictive-renewal}
+
+A door locks behind the source. It can still predict its surroundings exactly. Has it kept the ability to repeat the experiments that taught it those predictions?
+
+**[T] Recoverability.** Work on the [predictive classes](./law-selection#predictive-memory) of a fixed experiment. A class is recoverable when, after each finite continuation, some further word returns the source to that class. The return word may depend on the continuation. This is equivalent to retaining the whole repertoire of outcomes reachable from that class. Return first and replay the desired program. Conversely, the initial class itself was available. Every descendant of a recoverable class is recoverable.
+
+**[T] Entry under control.** Given a cover of size $N$, exhaustive finite lists of commands and probes, and decidable equality of replies, **one word** of length at most $N(N-1)$ takes every possible past into a recoverable class. Once there, after any finite disturbance from the same repertoire, a return to the class reached on entry takes fewer than $N$ steps. The destination can depend on the past.
+
+Follow accessible classes until every further move admits a way back. A finite scan suffices because a class that becomes inaccessible cannot reappear farther along that route. Remove repetitions to obtain a path shorter than $N$. Now process the starting classes one at a time. From wherever the word built so far has sent the next class, append its own entry path. Earlier arrivals stay in recoverable regions. The [proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictRenewal.lean) uses the decision procedure on predictions. It needs no test for equality of physical states.
+
+**[T] Entry under arbitrary action.** There is a uniform horizon after which every sequence has entered a recoverable region exactly when **every nonempty loop of predictive classes starts in a recoverable class**. In that case $N$ actions suffice. Otherwise a repeatable loop permits indefinite delay. For example a latch can wait or lock. One lock forces entry. Waiting can postpone it forever.
+
+A fixed class qualifies for recovery even when it admits no further change. To guarantee a change remains available after entry from every past, each reachable class must admit some action changing its predictions. This condition is sufficient too. An absorbing class would stay fixed under any proposed entry program. None of these results guarantees the survival of all the original distinctions.
+
+### What does the first finite regime cost? {#predictive-entry}
+
+**[T]** Suppose the original predictions admit no finite cover. A particular interaction now leaves only finitely many possible predictive classes for the future. Keep the actions and readings fixed throughout. **No continuation can restore the original predictions.** Otherwise returning and then performing each old experiment would fit the entire original repertoire into the finite list. This is an irreversible loss of access. A hidden record may survive.
+
+There is an exact one-step criterion for a finite command menu. After the interaction the current class must belong to some finite list of original classes closed under every command. Necessity follows by prefixing the later experiments with the interaction. For sufficiency, remove loops inside the list and enumerate only the short paths from the entry class. Extra entries in the list cause no problem. The [entry proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictEntry.lean) needs no finite menu for the impossibility of return.
+
+This distinguishes two mechanisms. In the [copy network](./law-selection#predictive-wires) every recorded history can be undone. If the network has a finite predictor, that limit was already present in the contacts. In a source that actually enters a finite regime from an unbounded one, some former possibility must become inaccessible. Changing the detector between the two measurements would invalidate that inference.
+
+### Two moving marks and a finite future {#predictive-pair}
+
+**[P]** Put two marks at nonnegative integer positions $i,j$. One actor sends the same command to both marks of the receiver. Separate marks on the **actor** send an inward step. Coincident marks send an outward step. An inward step sends zero to one by reflection. An outward step always adds one. The detector reports whether the marks coincide and the parity of the first position. In self-application the actor is also the receiver. Both outside commands remain available for experiments.
+
+**[T] Exact classification.** The [same binary action](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictPair.lean) satisfies the Actica embedding and reproduces a change of parity under the Autogeny test. We count possible future responses under all command sequences, including interventions off the self-application orbit. The number of predictive classes reachable from a preparation is
+
+$$
+N(i,j)=
+\begin{cases}
+2 & i=j\ \lor\ i\not\equiv j\pmod 2,\\
+\infty & i\ne j\ \land\ i\equiv j\pmod 2.
+\end{cases}
+$$
+
+Every command flips both parities. Opposite parities forbid contact. Coincidence persists because the two updates are identical. In either case only the alternating phase remains to predict.
+
+For separated marks of equal parity, self-application produces contact within $\max(i,j)$ steps. Until contact each mark approaches zero and then alternates between zero and one. By that deadline both would be in the first two positions, where equal parity forces coincidence. Now move both marks out by an arbitrary distance **before** resuming self-application. The meeting is still possible, but no command can bring a mark back faster than one site per step. A finite set of predictive classes would give a uniform bound on the shortest route to a meeting from every such displacement. This contradiction proves the infinite branch.
+
+After contact, self-application carries both marks outward forever. The coordinates keep growing while two predictive classes suffice. Along the way the source lost the ability to separate the marks. The [proof for arbitrary starting positions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictFusion.lean) derives the time bound and the loss of return with a fixed detector. Reflection makes the local action many-to-one. The choice of this interaction and the readout is a model assumption. The [experiment](../../reference/falsifiability#predictive-pair-test) separates it from free translation.
+
+### What changes when sources exchange readings? {#predictive-contact}
+
+**[P]** Both panels remain readable. At each step the joint command and the two current public readings determine both local commands before either component changes. If the local covers have sizes $m,n$, any family of mutually distinguishable joint histories has size at most $mn$. For a finite command menu there is a cover of this size, possibly with repeats. Equal pairs of local predictions produce the same commands and remain equal. Some pairs may never occur together.
+
+**[T]** For arbitrary coupling, the old codes update exactly when every tied pair of reachable states stays tied after each joint command. Predicting the joint readings alone can be easier. These two requirements coincide if each local command can be imposed on both states being compared by one common joint command, separately for each side. A hidden bit copied into a register may spoil the old update rule while all public answers still agree. Enabling a later read of that register can also break the prediction. The [feedback proof and counterexample](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictContact.lean) distinguish the two failures. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionPredictive.vr) separately checks the transport and composition rules under explicit local premises.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

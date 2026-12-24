@@ -263,7 +263,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaStockDescent', 'ActicaStockReconstruction', 'ActicaStockWitness',
            'ActicaReachReturn', 'ActicaReturnWitness', 'ActicaAccessProfile', 'ActicaAccessLoop',
            'ActicaAccessReserve', 'ActicaAccessMinimum', 'ActicaAccessTour', 'ActicaAccessProbe',
-           'ActicaAccessWitness', 'ActicaAccessLaw', 'ActicaAccessReconstruction', 'ActicaAccessDecision')
+           'ActicaAccessWitness', 'ActicaAccessLaw', 'ActicaAccessReconstruction', 'ActicaAccessDecision',
+           'ActicaPredictClosure', 'ActicaPredictContact', 'ActicaPredictWire', 'ActicaPredictPlan',
+           'ActicaPredictScope', 'ActicaPredictCount', 'ActicaPredictReplay', 'ActicaPredictSource',
+           'ActicaPredictDepth', 'ActicaPredictGate', 'ActicaPredictRenewal', 'ActicaPredictEntry',
+           'ActicaPredictPair', 'ActicaPredictFusion', 'ActicaPredictTrial')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -336,6 +340,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/StockNecessity.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/ActionAccessBasis.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/Predictive.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -588,6 +594,20 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.AccessLaw.' + name for name in ('instrument', 'Stock', 'Law'))
         public.add('UHM.AccessReconstruction.Calibration')
         public.update('UHM.AccessDecision.' + name for name in ('words', 'equality', 'failure'))
+        public.update('UHM.PredictClosure.' + name for name in ('Row', 'Width', 'Stops', 'Finite'))
+        public.update('UHM.PredictContact.' + name for name in (
+            'joint', 'feedback', 'Visited', 'Tied', 'Predicts', 'Stable', 'LocalAccess', 'traces',
+            'code', 'oscillator', 'register', 'tap', 'latch', 'idle', 'switched'))
+        public.update('UHM.PredictWire.' + name for name in (
+            'Edge', 'Core', 'State', 'blank', 'Cmd', 'target', 'Near', 'put', 'step', 'lab', 'fire',
+            'key', 'Classes', 'Plan', 'Bounded', 'Complete', 'Restores', 'active', 'sweep',
+            'Body', 'pack', 'Valid', 'act', 'source', 'instrument', 'start'))
+        public.update('UHM.PredictRenewal.' + name for name in ('LoopsRecover', 'Forced', 'Changes'))
+        public.add('UHM.PredictEntry.ClosedList')
+        public.update('UHM.PredictPair.' + name for name in (
+            'reflect', 'localStep', 'move', 'together', 'read', 'lab', 'act', 'source', 'Aligned',
+            'Simple', 'sender', 'shift'))
+        public.update('UHM.PredictGate.' + name for name in ('line', 'hub'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

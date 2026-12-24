@@ -173,7 +173,7 @@ theorem saturated (cap : Capacity m n) :
 
 /-- Split the roster at a witnessed member. This avoids a classical
 decidable equality on an arbitrary hidden state space. -/
-private theorem lengthBound {α : Type u} {l r : List α} (nd : l.Nodup)
+theorem lengthBound {α : Type u} {l r : List α} (nd : l.Nodup)
     (sub : l ⊆ r) : l.length ≤ r.length := by
   induction l generalizing r with
   | nil => exact Nat.zero_le _

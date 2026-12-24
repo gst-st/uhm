@@ -535,6 +535,64 @@ withdrawal separation by a portion fitting the gap. Each statement
 has a pinned type and a rejected semantic mutation. Lean proves the
 complete finite bounds, constructive search and arithmetic equivalences.
 
+## Which interactions create and renew finite prediction?
+
+* [Closure](../ActicaPredictClosure.lean) gives a criterion on all
+  reachable histories. At one depth the response rows need a finite
+  cover and their equality must survive one more step. A plateau in a
+  finite sample cannot certify either premise. [Entry](../ActicaPredictEntry.lean)
+  characterizes arrival in a finite regime by membership in a finite
+  closed list of original predictive classes for an exhaustive finite
+  command menu. Coming from an unbounded repertoire rules out return to
+  the initial predictions even for infinite menus.
+* [Renewal](../ActicaPredictRenewal.lean) constructs one word of length
+  at most N(N−1) into recoverable regions from a cover of length N,
+  complete finite command and test lists, and decidable reply equality.
+  The destinations can differ. Under arbitrary scheduling entry is
+  forced in bounded time iff every nonempty cycle admits recovery after
+  every continuation. Fixed classes pass recovery. The separate change
+  test rules them out.
+* [Contact](../ActicaPredictContact.lean) bounds the number of separated
+  joint histories by the product of the two local cover lengths for
+  feedback through public readings. An exhaustive finite command list
+  gives a joint cover. The switched latch explains why the width bound
+  alone gives no constructive enumeration for an arbitrary command type.
+  A private tap separates predicting joint replies from updating the
+  original codes.
+* [Two marks](../ActicaPredictPair.lean) and [fusion](../ActicaPredictFusion.lean)
+  use one binary action for self-application and external moves. Under
+  a parity and contact detector, equal positions or opposite parity
+  give exactly two predictive classes. Unequal positions of the same
+  parity admit arbitrarily delayed contact, ruling out every finite
+  cover. Self-application reaches the two-class regime by the larger
+  initial coordinate. The [trial](../ActicaPredictTrial.lean) proves
+  the exact first contact from (r,r+2), locking under all future commands
+  and outward drift on the diagonal. Reflection, command rule and readout are
+  premises. The Autogeny certificate observes the alternating phase.
+* [Wire](../ActicaPredictWire.lean), [depth](../ActicaPredictDepth.lean)
+  and [scope](../ActicaPredictScope.lean) isolate the sites on directed
+  walks from the writer to the reader. With m such sites the single
+  input [plan](../ActicaPredictPlan.lean) realizes every pattern in at
+  most m² commands. The [census](../ActicaPredictCount.lean) gives
+  exactly 2^m predictive classes and a shortest common reset of length m.
+  [Replay](../ActicaPredictReplay.lean) erases any recorded history in
+  at most its own length even if the scope is infinite. The
+  [embedding](../ActicaPredictSource.lean) and [one-edge change](../ActicaPredictGate.lean)
+  keep organizational renewal while separating finite width and finite
+  probing depth.
+
+The origins sweep in the action bridge runs [Predictive](checks/Predictive.lean).
+All 512 directed three-site tables and nine ordered port pairs are
+compared with forward exploration, pair refinement and backwards search
+on sets of states. It also sweeps 8448 reachable preparations (one trace
+per store, table and input) and checks 1024 initial pairs with both
+interventions. [Verum](ActionPredictive.vr) checks ten structural rules
+with pinned types and rejected mutations. In particular the reverse
+program assumes individual setters that preserve the exterior, steering
+assumes persistent arrival and individual routes, and panel thinning
+assumes a single-coordinate thinning principle. Lean derives the setters
+and routes, the numerical bounds and the complete classifications.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

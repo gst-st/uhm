@@ -110,22 +110,25 @@ theorem viaCompose (mem : w ∈ pivots) (a : via adj pivots u w = true)
 def Exact (H : O → O → Prop) (hits : O → O → Bool) : Prop :=
   ∀ a b, hits a b = true ↔ Path H a b
 
+theorem viaSound (pivots : List O)
+    (row : ∀ a b, adj a b = true ↔ a = b ∨ H a b) (a b : O) :
+    via adj pivots a b = true → Path H a b := by
+  induction pivots generalizing a b with
+  | nil =>
+    intro e
+    rcases (row a b).mp e with rfl | h
+    · exact .nil
+    · exact .single h
+  | cons i rest ih =>
+    simp only [via, Bool.or_eq_true, Bool.and_eq_true]
+    rintro (e | ⟨l, r⟩)
+    · exact ih _ _ e
+    · exact (ih _ _ l).cat (ih _ _ r)
+
 theorem viaExact (all : ∀ a, a ∈ pivots)
     (row : ∀ a b, adj a b = true ↔ a = b ∨ H a b) : Exact H (via adj pivots) := by
   intro a b
-  constructor
-  · clear all
-    induction pivots generalizing a b with
-    | nil =>
-      intro e
-      rcases (row a b).mp e with rfl | h
-      · exact .nil
-      · exact .single h
-    | cons i rest ih =>
-      simp only [via, Bool.or_eq_true, Bool.and_eq_true]
-      rintro (e | ⟨l, r⟩)
-      · exact ih _ _ e
-      · exact (ih _ _ l).cat (ih _ _ r)
+  refine ⟨viaSound _ row a b,?_⟩
   · intro p
     induction p with
     | nil => exact viaInclude _ ((row _ _).mpr (.inl rfl))

@@ -550,6 +550,39 @@ A deficit repeats with identical readings even if the underlying state never ret
 
 The [active countermodels](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccessWitness.lean) keep the Actica action and a reproducing Autogeny organization. They independently allow a draining alternative, a funded irreversible latch and a hidden phase. The organizational certificate tracks the phase. It does not certify a material account or a complete instrument. See [the distinguishing intervention](../../reference/falsifiability#access-splice) and [the withdrawal test](./selection-of-dynamics#access-probe).
 
+## When does interaction generate finite predictive memory? {#predictive-memory}
+
+A pulse can disappear from a detector and still be on its way back. How much of the past must a source keep to predict **every** answer it can still obtain?
+
+**[P] The experiment.** Fix a preparation, deterministic actions that can be composed in any finite order, and a family of readings. A refusal, if possible, needs its own response and next state. Actica supplies composition of applications. Autogeny identifies histories by the future distinctions the chosen actions can expose. The apparatus determines which actions and readings count. Here finiteness means a finite list of **attained** predictive classes covering all histories.
+
+**[T] Two independent tests.** For a history $p$, form the row $R_k(p)$ of all readings after continuing it by at most $k$ actions, including the empty continuation. Finite predictive memory exists exactly when some common depth $k$ passes both tests.
+
+1. A finite list of histories represents every possible row at that depth.
+2. For every pair of histories, $R_k(p)=R_k(q)$ implies $R_{k+1}(p)=R_{k+1}(q)$.
+
+The second test makes equality of rows stable under each next action. Induction gives agreement at arbitrary depth. Conversely a cover of size $N$ supplies a working depth $N^2$ by [pair deletion](#access-horizon). Repeating a row in a sample settles neither universal test. The [closure proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictClosure.lean) allows infinitely many actions and readings. A row itself may require infinitely many tests.
+
+### Deriving the size from contacts {#predictive-wires}
+
+**[P]** Start with all bits zero on a directed network. A command writes either bit at the single input $s$ or copies one bit along one available edge, preserving every other site. Each command is selectable. The single reader sees $d$. The network may be infinite. Equality of sites and adjacency are decidable. Let
+
+$$
+C=\{i\mid s\leadsto i\ \land\ i\leadsto d\}.
+$$
+
+Walks may revisit a site and may have length zero. A side branch belongs to $C$ if a signal can get back from it to the reader.
+
+**[T] Exact size and recovery.** Three properties are equivalent. The set $C$ has a finite cover. The predictor has a finite cover. One fixed word restores the initial predictions after every possible history. For $m$ distinct sites in $C$ the minimum number of predictive classes is $2^m$, the shortest such reset takes $m$ commands, and any chosen class can be prepared from every past with at most $m^2$ commands. If $C$ is empty the reading is constant.
+
+* Trace a disagreement back from the reader. It must come from a site that could receive a write and can influence the reader. Conversely a sequence of copies carries the bit at any such site to the reader. A probe of depth $k$ sees exactly the bits at directed distance at most $k$ from $d$, with unwritable bits fixed. [Influence](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictWire.lean) and [depth](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictDepth.lean).
+* Order the sites by first visit along input walks. Prepare the last one through its predecessors, then restore those predecessors in reverse order. This [construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictPlan.lean) realizes all patterns through one input. Clearing goes forward, once per site. Any omitted site can retain an isolated one. A finite list of representative histories touches only finitely many sites, so it must cover $C$. [Scope and shortest reset](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictScope.lean) and [exact count](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictCount.lean).
+* With the command history in hand, [replay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictReplay.lean) restores the **entire** store even on an infinite network. Write zeros and repeat only copies whose source was one in the original run. Each replayed copy now propagates zero. The cost never exceeds the history length. This explains how recovery can coexist with unbounded predictive memory.
+
+The [binary action](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictSource.lean) uses the command of its left operand on the store of its right operand. Each result carries the next command to flip its own input. Self-application thus renews an alternating organization, and the embedded interventions preserve exactly the predictive classes above. The Autogeny certificate concerns that organization. The ports, availability of commands and local copy law remain explicit premises.
+
+**[T] One edge changes the answer.** Put the input and reader at zero on $0\to1\leftrightarrow2\leftrightarrow\cdots$. There are two classes. Add $1\to0$. Each fixed depth still sees a finite segment, yet no depth suffices. In a bidirectional infinite star read and written at the centre, one step suffices but the rows have no finite cover. The [two obstructions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictGate.lean) coexist with the same self-application rule. See [which distinctions survive feedback](./selection-of-dynamics#predictive-renewal) and the [intervention](../../reference/falsifiability#predictive-return).
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

@@ -608,6 +608,26 @@ Prepare a spare unit at port $1$ so that either device can finish the interventi
 
 [Lean checks both devices](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAccessWitness.lean). The [general criterion](../core/foundations/law-selection#access-horizon) explains why repeated requests in the second device must eventually fail for any finite advance. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionAccessBasis.vr) checks separate rules for repeated costs, prediction and return. This is a protocol and a pair of mathematical controls. A physical result would require independent records of the transfers and refusals.
 
+### Can a meeting change how much has to be predicted? {#predictive-pair-test}
+
+**[Pr]** Compare reflection at zero with translation on an unrestricted integer line. Fix both local rules, the coincidence detector and the parity reading before the trial. In both models, separate marks send an inward step and coincident marks send an outward step. Prepare $(0,2)$, impose $r$ outward steps, then let the pair act on itself. Choose the displacements in advance.
+
+Through the first $r$ self-applications the marks remain separate in both models. On the next step reflection gives $(1,1)$ and free translation gives $(-1,1)$. The parity readings agree. Only the contact reading separates the two laws. After contact try each command from a fresh copy of that preparation. Both must preserve coincidence. As a control, repeat from $(0,1)$. The different parities preclude contact throughout.
+
+Reject the reflection model for an early, missing or reversible contact under these conditions. A finite set of displacements tests the timing predictions only. For the [reflecting pair](../core/foundations/selection-of-dynamics#predictive-pair), [Lean verifies](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaPredictTrial.lean) the first contact at $r+1$ for every displacement and the persistence of contact under every subsequent sequence of commands. The [simulation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Predictive.lean) checks the predicted contact status at the deadline and both subsequent interventions on $1024$ initial pairs.
+
+### How long can a stored signal evade every probe? {#predictive-return}
+
+**[Pr]** Before collecting readings choose $k\ge 0$ and a line of $k+2$ binary sites numbered from zero. Use the [local copy protocol](../core/foundations/law-selection#predictive-wires) with input and reader at zero. Each adjacent pair allows copying in either direction. Check the contact map, the absence of simultaneous updates and the zero preparation independently. The reader reports only the bit at zero.
+
+1. Run two preparations with $b=0$ and $b=1$. Write $b$ and copy forwards to the last site. Write zero and copy forwards only through site $k$. Now the two stores differ only at $k+1$.
+2. Reprepare for each common probe. Every continuation of at most $k$ commands gives equal readings. A difference can travel at most one link per command.
+3. Reserve the descending chain of $k+1$ copies for the final test. The predicted outputs at zero are $0$ and $1$ respectively. Block the last return contact in a separate control and omit that command. Both readings stay zero.
+
+Earlier separation or failure to separate on the reserved chain rejects the specified deterministic model under the calibrated conditions. A finite run cannot establish unbounded memory. An intervention that changes which contacts are available changes the experiment itself. See [the criterion for reproducibility](../core/foundations/selection-of-dynamics#predictive-renewal).
+
+**[T] Finite controls.** The [executable check](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Predictive.lean) covers $512$ directed three-site tables and all nine ordered port pairs. It explores reachable stores, refines pairs until stable, and searches backwards from the initial prediction class for the shortest common reset. All $4608$ cases agree with the graph calculation. These are computations on the action model. Physical readouts remain to be collected.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.
