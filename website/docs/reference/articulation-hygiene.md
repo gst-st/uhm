@@ -10,7 +10,7 @@ sidebar_position: 8
 
 When a source revises a goal, identify the record, the operation that reads it, the possible updates and the observation that could refute the proposed mechanism. A fixed external schedule and an internal response to failure may produce the same trace. Repeat the test with the schedule held fixed and the failure record changed. A difference identifies a dependence on that record. Establishing which part of the source can alter the rule requires a further intervention.
 
-This is an application of [Noesis NO-19](https://diakrisis.gst.st/11-noesis/07-theorems) to [revision of a principle](/docs/core/foundations/principle-revision).
+This applies the operator-factorization hygiene discipline (historically formulated as `NO-19` in the archived `11-noesis` pipeline; see [Diakrisis: Noesis overview](https://diakrisis.gst.st/docs/applications/noesis)) to [revision of a principle](/docs/core/foundations/principle-revision).
 
 ## Principle
 
@@ -26,7 +26,7 @@ Any "self-X" construction in an articulation is **underdetermined** without an e
 
 The protocol formalises an observation by E. Churilov (anticomplexity.org) within the metastemological programme: "self-"-constructions are syntactically suspicious because they conflate the describing and described positions in a single sign. The resolution is to separate these positions explicitly via operator + trajectory + terminal.
 
-Within the [Diakrisis](http://diakrisis.gst.st) / [Актика](http://diakrisis.gst.st/actic) framework, this discipline is already built into the canonical primitive (accessible endofunctors $\mathsf{M}$ and $\mathsf{A}$, ordinal $\nu/\varepsilon$-stratification, $\mathrm{Fix}$-sets). NO-19 elevates it from an implicit formal property to an explicit invariant of the [Noesis](http://diakrisis.gst.st/noesis) core pipeline.
+Within the [Diakrisis](https://diakrisis.gst.st) / [Актика](https://diakrisis.gst.st/docs/actic/foundations) framework, this discipline is already built into the canonical primitive (accessible endofunctors $\mathsf{M}$ and $\mathsf{A}$, ordinal $\nu/\varepsilon$-stratification, $\mathrm{Fix}$-sets). Historically, the archived `NO-19` rule elevated it to a prose-hygiene check for the legacy [Noesis](https://diakrisis.gst.st/docs/applications/noesis) pipeline (archived `NO-1..NO-19` rules are no longer claimed as active runtime guarantees of the current Noesis architecture).
 
 ## Canonical factorisation table
 
@@ -87,12 +87,12 @@ Demonstration of the protocol on the key concept.
 The operator-based form makes the mathematical inputs explicit:
 1. Every element is explicitly typed ($\varphi$ is a specified map on states, $\rho^*$ a dynamical stationary state, $R$ a scalar measure, iteration a trajectory).
 2. The describing and described positions are separated ($\Gamma$ and $\varphi(\Gamma)$ are distinct points in $\mathrm{D}(\mathbb{C}^7)$, related at stationarity by the flux balance $\kappa g_V(\varphi(\rho^*) - \rho^*) = -\mathcal{L}_0[\rho^*]$ under explicit hypotheses).
-3. The protocol is compatible with Noesis hygiene verification (NO-19): the factorisation is explicit.
+3. The protocol aligns with explicit operator factorization (the historical `NO-19` hygiene convention).
 
 ## Relation to other documents
 
-- [diakrisis.gst.st/11-noesis/07-theorems](http://diakrisis.gst.st/11-noesis/07-theorems) §NO-19 — structural source of the protocol; theorem NO-19.
-- [diakrisis.gst.st/12-actic/07-beyond-metastemology](http://diakrisis.gst.st/12-actic/07-beyond-metastemology) — historical context (Churilov's metastemological programme).
+- [diakrisis.gst.st/docs/applications/noesis](https://diakrisis.gst.st/docs/applications/noesis) — current status of Noesis and archival note on legacy `11-noesis` / `NO-1..NO-19`.
+- [diakrisis.gst.st/docs/actic/beyond-metastemology](https://diakrisis.gst.st/docs/actic/beyond-metastemology) — historical context (Churilov's metastemological programme).
 - In the external Diakrisis corpus, theorem 105.T uses its depth-stratification axiom `Diakrisis T-2f*` for paradoxes reducible to the Yanofsky diagonal scheme. [Theorem 105.T](https://diakrisis.gst.st/06-limits/10-maximality-theorems)
 - UHM [`/proofs/categorical/formalization-phi`](/docs/proofs/categorical/formalization-phi) — source-level formalisation of the $\varphi$-operator.
 

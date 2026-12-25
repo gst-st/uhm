@@ -10,7 +10,7 @@ sidebar_position: 8
 
 При пересмотре цели укажите запись, читающую её операцию, возможные обновления и наблюдение, способное опровергнуть предложенный механизм. Внешнее расписание и внутренняя реакция на неудачу могут давать одинаковую историю. Повторите опыт, сохранив расписание и изменив запись о неудаче. Различие выявит зависимость от записи. Чтобы установить, какая часть источника может менять само правило, потребуется ещё одно вмешательство.
 
-Так применяется [принцип Noesis NO-19](https://diakrisis.gst.st/11-noesis/07-theorems) к [пересмотру принципа оценки](/docs/core/foundations/principle-revision).
+Так дисциплина операторной факторизации (исторически оформленная как правило `NO-19` архивной ветки `11-noesis`; см. [Diakrisis: обзор Noesis](https://diakrisis.gst.st/docs/applications/noesis)) применяется к [пересмотру принципа оценки](/docs/core/foundations/principle-revision).
 
 ## Принцип
 
@@ -26,7 +26,7 @@ sidebar_position: 8
 
 Протокол формализует наблюдение Е. Чурилова (anticomplexity.org) в рамках метастемологической программы: конструкции с «само-» синтаксически подозрительны, поскольку смешивают описующую и описываемую позиции в одном знаке. Решение: явно развести эти позиции через оператор + траекторию + терминал.
 
-В рамках [Diakrisis](http://diakrisis.gst.st) / [Актика](http://diakrisis.gst.st/actic) эта дисциплина уже встроена на уровне канонического примитива (эндофункторы $\mathsf{M}$ и $\mathsf{A}$ с accessibility, ординальная $\nu/\varepsilon$-стратификация, $\mathrm{Fix}$-множества). NO-19 поднимает её из имплицитного формального свойства в явный инвариант core-pipeline [Noesis](http://diakrisis.gst.st/noesis).
+В рамках [Diakrisis](https://diakrisis.gst.st) / [Актики](https://diakrisis.gst.st/docs/actic/foundations) эта дисциплина уже встроена на уровне канонического примитива (эндофункторы $\mathsf{M}$ и $\mathsf{A}$ с accessibility, ординальная $\nu/\varepsilon$-стратификация, $\mathrm{Fix}$-множества). Исторически архивное правило `NO-19` оформляло её как гигиеническую проверку текста для прежней ветки [Noesis](https://diakrisis.gst.st/docs/applications/noesis) (архивные `NO-1…NO-19` не заявляются действующими runtime-гарантиями текущей архитектуры Noesis).
 
 ## Таблица канонических факторизаций
 
@@ -87,12 +87,12 @@ sidebar_position: 8
 Операторная запись делает математические входы явными:
 1. Каждый элемент явно типизирован ($\varphi$ — заданное отображение на состояниях, $\rho^*$ — динамическое стационарное состояние, $R$ — скалярная мера, итерация — траектория).
 2. Описующая и описываемая позиции разведены ($\Gamma$ и $\varphi(\Gamma)$ — разные точки в $\mathrm{D}(\mathbb{C}^7)$, связанные в стационарности уравнением баланса $\kappa g_V(\varphi(\rho^*) - \rho^*) = -\mathcal{L}_0[\rho^*]$ при явных посылках).
-3. Протокол совместим с hygiene-проверкой Noesis (NO-19): факторизация явна.
+3. Протокол согласуется с явной операторной факторизацией (историческое соглашение гигиены `NO-19`).
 
 ## Отношение к другим документам
 
-- [diakrisis.gst.st/11-noesis/07-theorems](http://diakrisis.gst.st/11-noesis/07-theorems) §NO-19 — структурный источник протокола; теорема NO-19.
-- [diakrisis.gst.st/12-actic/07-beyond-metastemology](http://diakrisis.gst.st/12-actic/07-beyond-metastemology) — исторический контекст (метастемологическая программа Чурилова).
+- [diakrisis.gst.st/docs/applications/noesis](https://diakrisis.gst.st/docs/applications/noesis) — актуальный статус Noesis и архивное примечание по прежним `11-noesis` / `NO-1…NO-19`.
+- [diakrisis.gst.st/docs/actic/beyond-metastemology](https://diakrisis.gst.st/docs/actic/beyond-metastemology) — исторический контекст (метастемологическая программа Чурилова).
 - Во внешнем корпусе Diakrisis теорема 105.T использует аксиому стратификации по глубине `Diakrisis T-2f*` для парадоксов, сводимых к диагональной схеме Яновского. [Теорема 105.T](https://diakrisis.gst.st/06-limits/10-maximality-theorems)
 - УГМ [`/proofs/categorical/formalization-phi`](/docs/proofs/categorical/formalization-phi) — исходный уровень формализации $\varphi$-оператора.
 

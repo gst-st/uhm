@@ -43,7 +43,14 @@ there, while the ratio11/9 happens to survive. It proves neither a universal
 extension nor a universal failure of that ratio. Both run through verify_gate.
 
 The RU/EN bridge and T-264(a′) corrections, exact receipts and build/render
-checks are preserved in `runs/2026-10-29-adaptive-observation`. Autogeny chapter22
-and the14 core-Lean laws live in math-foundations; they are not duplicated here.
+checks are preserved in `runs/2026-10-29-adaptive-observation`. Autogeny chapters
+1–55 and the sibling `lean4-mf-kernel` (135 Lean 4 modules, 60 in `Autogeny/`,
+40,582 compiled `.olean` declarations, `0 Classical.choice`) live in
+`math-foundations`; this repository imports 12 `MathFoundations.*` modules
+(`Autogeny.Action{Observation,Reflection,Transfer,Frequency,Dynamics}`,
+`Autogeny.{Autopoiema,AutReal2,AlgebraicOpenSynthesis}`,
+`Metatheory.{DualActica13Axioms2Cat,FoundationalReconstructionV2}`,
+`Origin.Apartness`, `ToposUHM.DimensionPinch`) and bridges `diakrisis/verification/ActicaSymmetry.lean`
+via `check_action_access.py --diakrisis` without duplicating them.
 Native Verum transfer and Omega implementation correspondence remain separately
 tracked obligations.

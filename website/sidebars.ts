@@ -488,6 +488,8 @@ const sidebars: SidebarsConfig = {
     'reference/computational',
     'reference/status-registry',
     'reference/network-results',
+    'reference/frontier-ledger',
+    'reference/mathematical-kernel',
     'reference/premises',
     'reference/articulation-hygiene',
     'reference/epistemic-vertical',
