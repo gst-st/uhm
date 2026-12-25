@@ -150,7 +150,7 @@ The signal persists exactly while the selected line passes every further contact
 
 This is an **instrumental drive to reproduce**. The model supplies a difference in consequences and a way to use it. The arrangement for comparison, replenishment, working executors and the choice of a future reply as the outcome of interest remain premises. A universal urge to reproduce does not follow from the ability to act.
 
-[Pair dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveSelection.lean), [selection and transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveTransfer.lean), [Verum checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionMotive.vr). The next question concerns [remembering this difference and experiencing value](../../consciousness/foundations/phenomenal-distinction#motive-access).
+[Pair dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveSelection.lean), [selection and transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveTransfer.lean), [Verum checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionMotive.vr). The next question concerns [remembering this difference and experiencing value](../../consciousness/foundations/phenomenal-distinction#motive-access). The [attachment experiment](./internal-value#yardstick-origin) asks how successful reproduction changes the reference for the next action.
 
 ## What the foundations imply {#scope}
 

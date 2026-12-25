@@ -138,6 +138,8 @@ Testing only at equal delays can be misleading. A bit that flips at every tick d
 
 ### Do the report and the decision use the same memory? {#motive-clamp}
 
+Before interpreting a memory transplant, check whether movement can change the outcome at all. A [source with multiple carriers](../../core/foundations/internal-value#yardstick-period) can sometimes succeed with any transplanted sample. In this regime movement returns the writer to its starting position. One more attachment can expose the same error. This control separates an insensitive test from a missing internal record.
+
 [P] The report and the motor command each have two possible sources in the model. They can read the trace under test or recover the same marker from a separate record of the history. All four circuits agree in ordinary trials under both output assignments.
 
 [T] Replace only the trace with its opposite while keeping history and contact fixed. On a feasible decisive trial, a change in the report detects the report's dependence on the trace. Loss of the reply detects the command's dependence. All four combinations are possible. When only the report changes, the source can describe something that does not guide its action. When only the action changes, the report misses a real influence of memory. [Proof for these circuits](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveBridge.lean).

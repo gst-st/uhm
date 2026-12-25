@@ -297,7 +297,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaOwnGoalSynthesis', 'ActicaMotiveFork', 'ActicaMotiveAnchor',
            'ActicaMotiveExposure', 'ActicaMotiveRelay', 'ActicaMotiveDemand',
            'ActicaMotiveSelection', 'ActicaMotiveTransfer', 'ActicaMotiveAccess',
-           'ActicaMotiveBridge', 'ActicaMotivePrediction')
+           'ActicaMotiveBridge', 'ActicaMotivePrediction', 'ActicaYardstickOrder',
+           'ActicaYardstickBound', 'ActicaYardstickPort', 'ActicaYardstickLoop',
+           'ActicaYardstickChange', 'ActicaYardstickFormation', 'ActicaYardstickGrowth',
+           'ActicaYardstickUse', 'ActicaYardstickPeriod', 'ActicaYardstickOutcome')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -384,7 +387,7 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/Individuation.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/OwnGoal.lean')], cwd=args.kernel.resolve(), check=True)
-        for suite in ('Motive', 'MotiveAnchor'):
+        for suite in ('Motive', 'MotiveAnchor', 'Yardstick', 'YardstickOrder'):
             subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                             str(network / f'checks/{suite}.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
@@ -758,6 +761,14 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             'Graph', 'Path', 'Linked', 'Predict', 'Reached', 'relative', 'Fits', 'Known',
             'Mask', 'change', 'Conflict', 'label', 'finitePath', 'finitePredict', 'finiteConflict',
             'Determined'))
+        public.update('UHM.YardstickOrder.' + name for name in (
+            'Keeps', 'Loss', 'Now', 'revise', 'Stage', 'monitor', 'Covers', 'depth',
+            'search', 'toggle', 'timer'))
+        public.update('UHM.Yardstick.' + name for name in (
+            'separates', 'opening', 'witness', 'recognize', 'cell', 'join', 'attempt',
+            'State', 'record', 'action', 'step', 'execute', 'Reversal', 'learned',
+            'nextLine', 'elapsed', 'lineAt', 'time', 'useTrace', 'lab', 'group',
+            'dominates', 'service', 'answered', 'ranks'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

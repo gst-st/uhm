@@ -150,7 +150,7 @@ $$
 
 Так получается **инструментальная направленность на воспроизводство**. Мы указали, откуда берутся различие последствий и способ его использовать. Схема сравнения, поставка ресурсов, готовый исполнитель и значимость именно будущего ответа остаются условиями вывода. Из одной способности действовать всеобщего стремления размножаться не следует.
 
-[Динамика пары](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveSelection.lean), [отбор и перенос](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveTransfer.lean), [проверки Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionMotive.vr). Следующий вопрос касается [памяти об этом различии и переживания ценности](../../consciousness/foundations/phenomenal-distinction#motive-access).
+[Динамика пары](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveSelection.lean), [отбор и перенос](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveTransfer.lean), [проверки Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionMotive.vr). Следующий вопрос касается [памяти об этом различии и переживания ценности](../../consciousness/foundations/phenomenal-distinction#motive-access). В [опыте с подключением копии](./internal-value#yardstick-origin) можно проверить, как после успешного воспроизводства меняется сам ориентир для следующего действия.
 
 ## Что именно удалось вывести {#scope}
 

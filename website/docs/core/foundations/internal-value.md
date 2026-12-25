@@ -139,6 +139,97 @@ This gives a test of significance **for a particular bearer**. The consequences 
 
 The [experiment](../../reference/falsifiability#own-goal-trial) separates these mechanisms. Lean checks [opportunity order and observation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalValue.lean), [feasible deadlines](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalWindow.lean), [opposed actions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalConflict.lean), [shared stock](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalClaims.lean) and [the link to production](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSynthesis.lean).
 
+## How a source acquires and revises its own standard of value {#yardstick-origin}
+
+Yesterday the first of two preparations worked better. Today the second does. The offers and reserve are unchanged. **Between trials the source modified the device that will execute the next step.** Can we trace the initial reference, the discovery of an error and what survived the revision?
+
+Separate three things. A sample of success identifies what happened. A working reference tells the source which state to act from. An order on opportunities compares even states never encountered during calibration. A change in one can be mistaken for a change in another.
+
+### The first sample {#yardstick-sample}
+
+[P] Start with [paid reproduction](./continuation-goal#motive-choice). The original region carries its own description $x$. On the first self-application a direct connection feeds it to the writer. Success and refusal return two distinct symbols. The reader does not know their assignment. There is a material connection to the new region. The first symbol can be stored only where a second carrier has actually appeared.
+
+[T] With a blank and a payment of exactly two units, the write succeeds and leaves a sample. An occupied site or a different payment leaves no sample. An unknown exchange of symbols makes an isolated reading ambiguous. After launch the reader can compare a new reading with the sample. Across a code change this remains correct for both outcomes precisely when the success symbol stays the same and refusal is distinct from it. [Proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickPort.lean).
+
+This supplies a reference for recognizing an event. The orientation comes from a physical asymmetry. Only one outcome leaves a second working region. Distinguishing two symbols alone singles out no desirable outcome. The importance of a write for a later reply is tested separately by [loss of the original carrier](./continuation-goal#motive-selection).
+
+### How a successful act becomes obsolete {#yardstick-loop}
+
+[P] After launch two carriers jointly advance the writer. It has $m$ positions with $0\le x<m$. Each connected carrier with the same description contributes $g$ to the displacement. The coupling law is the same in every trial. With $k$ participating carriers one pulse acts on phase $z$ by
+
+$$
+F_k(z)=(z+kg)\bmod m.
+$$
+
+The writer receives the **output** of this pulse. Only the source's own description is accepted. Every trial has a blank and a separate offer of payment. The costs of a failed attempt, storage and attachment are unspecified. Addition of emissions and retention of the original description are properties of this apparatus.
+
+1. The source starts with its own reading. If the write fails, the next step starts from the position just reached.
+2. On success it stores the position **before** the pulse. The position afterwards is the same $x$ on every success.
+3. On the next trial the newborn joins the group. The source tries the stored position again. If it fails, the source restarts at its own reading and scans again. In the control circuit the newborn stays disconnected.
+
+[T] A single binary action implements these transitions under repeated Actica self-application. The Autogeny birth law checks admission of the new region. For $k$ carriers the initial scan ends in $m/\gcd(m,kg)$ attempts including the successful one. The unique recorded phase is
+
+$$
+r_k=(x-kg)\bmod m.
+$$
+
+The formula is used in the proof. The source records the phase actually tried. Connecting another identical carrier invalidates the old reference exactly when $m\nmid g$. Refusal costs one trial before the new scan. Producing the same copy and keeping it disconnected leaves the reference intact. The claims hold for every finite series with supplies for each attempt.
+
+[Action and storage](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickLoop.lean), [first acquisition and revision](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickFormation.lean), [trajectory from the first self-application](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickGrowth.lean).
+
+### When the order of preference itself changes {#yardstick-order}
+
+[D] Freeze the group during a test. Compare two offers of starting phase. Before a required write the source may wait or advance. Let $W_k(z,n)$ mean that starting at $z$ the source can meet a preparation deadline of $n$ ticks. Define
+
+$$
+u\succeq_k v\quad\Longleftrightarrow\quad
+\forall n\ge 0,\ W_k(v,n)\Rightarrow W_k(u,n).
+$$
+
+Strict advantage needs at least one deadline met only from the first phase. When [a future reply requires a copy](./continuation-goal#motive-choice), scoring only the ability to answer a question yet to arrive yields the same order. If the original can already handle every contact, preparing a copy loses this role.
+
+[T] During preparation let the writer stop on matching the phase sample and advance otherwise. With the acquired reference it meets **every attainable deadline from every starting phase**, including phases outside the calibration trajectory. When $m\nmid kg$ any erroneous sample can be exposed in one tick. Start from the correct phase. The mistaken controller moves past it and misses the write. When $m\mid kg$ every phase stays in place and a transplant goes undetected.
+
+There is a strict reversal for the two fixed offers $r_k,r_{k+1}$. Before attachment the first meets all deadlines, the second misses immediate delivery. After attachment the roles reverse. This happens exactly when the new carrier contributes a nonzero displacement modulo the number of phases. [Reversal criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickChange.lean) and [transfer proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickUse.lean).
+
+**A reversal can also occur away from both references.** With $m=8,\ x=1,\ g=1$ the first feasible deadlines are as follows.
+
+| Active carriers | Reference | From phase 5 | From phase 3 | Starting phases that can succeed |
+|---|---|---|---|---|
+| 2 | 7 | 1 | 2 | 4 |
+| 3 | 6 | 3 | 1 | 8 |
+
+With one tick available, initially only phase 5 works, then only phase 3. Both require preparation in both regimes. Even the number of starting phases that can ever succeed has changed. Relabelling the phases would preserve that number.
+
+### Why growth can narrow the options {#yardstick-period}
+
+[T] As copies join, **the entire order** returns after $d$ attachments exactly when
+
+$$
+L\mid d,\qquad L=\frac{m}{\gcd(m,g)}.
+$$
+
+If the order returns, its unique best phase agrees, forcing divisibility. Conversely that displacement gives the same action at every phase. The unit of the count is an attachment. Time intervals between attachments can differ.
+
+When $L\mid k$ the source can reproduce immediately from home. At the same time **all other starting positions are useless at every deadline**. If $L>1$ the next attachment reopens at least one of them. Effortless reproduction in familiar conditions can therefore coincide with the sharpest loss of flexibility. This result concerns synchronous addition of emissions. [Period and collapse](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickPeriod.lean), [check along the actual model trajectory](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickOutcome.lean).
+
+### Reviewing a judgment without a circular dial {#yardstick-review}
+
+[T] Allow arbitrary actions and questions, deterministic dynamics and a physically recognizable positive answer. To replace state $v$ with $u$, first check preservation of all current positive answers. Call this relation $R_0$. Then apply the same revision to every pair
+
+$$
+R_{n+1}(u,v)\iff R_n(u,v)\ \land\
+\forall a,\ R_n(a(u),a(v)).
+$$
+
+After $n$ revisions this covers exactly the common continuations of length at most $n$. A first loss at the next step supplies a refuting sequence of length $n+1$. Once the relation stops changing **on all pairs**, it is the greatest preorder preserving positive answers and closed under every further action. Mutual replaceability coincides with Autogeny's indistinguishability by all future answers. In the writer, the action is a preparation tick using the stored sample and the question is a real write on a separate trial. This gives precisely the deadline order.
+
+If $N$ representatives cover every kind of future behaviour, $\max(0,N(N-1)-1)$ revisions suffice. A shortest refutation cannot repeat an ordered pair of behavioural types, and two identical types cannot separate later. With complete finite menus of actions and questions a witness can be found by enumeration. With no bound on the number of types there is no uniform finite depth. [Order and fixed point](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickOrder.lean), [bound and witness search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaYardstickBound.lean).
+
+**Extending a test can revoke permission but cannot reverse a strict preference** while all earlier tests and their outcomes are preserved. The earlier witness of advantage is still there. In the copying experiment the answer to an old test changed. This separates correcting a judgment from rebuilding the source.
+
+Preservation of opportunities is the explicit comparison principle. The source acquires and revises a concrete reference implementing it. Self-application also permits the disconnected circuit. It does not compel every possible source to prefer continuation or feel success as pleasure. [Discriminating experiment](../../reference/falsifiability#yardstick-trial).
+
 ## An experiment to separate the explanations {#test}
 
 1. Hide levels, cycle number and external time from the controller. Test full retention, then leave the partner one step further back at the same query index. The appropriate command must change between the matched trials.

@@ -1060,6 +1060,340 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def yardstick(name):
+        """Refinement by successful words, crossed tests and actual calibration."""
+        a, b, c, d, e, f, g, i, j, k, m, n, o, p, q, r, t, u, v, w, x, y, z = 'abcdefgijkmnopqrtuvwxyz'
+        left, right, rel, pred, act, cons, succ = map(op, ('L', 'R', 'R', 'M', 'step', 'cons', 's'))
+        made, seen, port, allowed = map(op, ('Made', 'seen', 'port', 'P'))
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def eq(lhs, rhs, ty='X'):
+            return 'id', ty, lhs, rhs
+
+        def deny(prop):
+            return arity(prop, 'Void')
+
+        def fold(domain, *cases):
+            return quantify([('M', arity(*domain, universe))], arity(*cases))
+
+        result = ('C', universe)
+        other = ('T', universe)
+        void = ('Void', universe)
+        absurd = ('absurd', quantify([other], arity('Void', 'T')))
+
+        def decision(binders, question):
+            return quantify([*binders, other], arity(arity(question, 'T'), arity(deny(question), 'T'), 'T'))
+
+        if name in ('stable', 'complete', 'refute'):
+            ok = op('O')
+            header = bind(universe, 'XAWN')
+            if name == 'refute':
+                header.append(void)
+            header.extend([
+                (e, 'W'), ('cons', arity('A', 'W', 'W')), ('step', arity('A', 'X', 'X')),
+                (z, 'N'), ('s', arity('N', 'N')), ('O', arity('X', universe)), ('L', arity('X', 'W', universe)),
+                ('R', arity('N', 'X', 'X', universe))])
+            initial = rel(z, i, j)
+            before = rel(m, i, j)
+            after = rel(succ(m), i, j)
+            child = rel(m, act(a, i), act(a, j))
+            children = over('A', a, child)
+            round_args = [(m, 'N'), *xs('ij')]
+            if name == 'stable':
+                header.extend([
+                    ('now', over('X', 'ij', arity(initial, ok(j), ok(i)))),
+                    ('drop', quantify(round_args, arity(after, before))),
+                    ('advance', quantify([*round_args, (a, 'A')], arity(after, child)))])
+            else:
+                header.extend([
+                    ('start', over('X', 'ij', arity(arity(ok(j), ok(i)), initial))),
+                    ('meet', quantify(round_args, arity(before, children, after)))])
+            letters = [(a, 'A'), (t, 'W')]
+            whole, tail = left(i, cons(a, t)), left(act(a, i), t)
+            header.extend([
+                ('read', over('X', i, arity(left(i, e), ok(i)))), ('idle', over('X', i, arity(ok(i), left(i, e)))),
+                ('take', quantify([(i, 'X'), *letters], arity(whole, tail))),
+                ('give', quantify([(i, 'X'), *letters], arity(tail, whole)))])
+            if name == 'refute':
+                scan = quantify([*round_args, other], arity(
+                    arity(children, 'T'), over('A', a, arity(deny(child), 'T')), 'T'))
+                header.extend([('decide', decision(xs(i), ok(i))), ('scan', scan), absurd])
+            grow = over('N', m, arity(pred(m), pred(succ(m))))
+            header.extend([(n, 'N'), ('time', fold('N', pred(z), grow, pred(n)))])
+            if name == 'stable':
+                plateau = over('X', 'ij', arity(rel(n, i, j), rel(succ(n), i, j)))
+                push = quantify(letters, arity(pred(t), pred(cons(a, t))))
+                return telescope([*header, ('plateau', plateau), *xs('xy'), ('test', rel(n, x, y)),
+                                  (w, 'W'), ('word', fold('W', pred(e), push, pred(w))),
+                                  ('h', left(y, w))], left(x, w))
+            if name == 'complete':
+                return telescope([*header, *xs('xy'), ('all', over('W', t, arity(left(y, t), left(x, t))))],
+                                 rel(n, x, y))
+            use = over('W', t, arity(left(y, t), deny(left(x, t)), 'C'))
+            return telescope([*header, *xs('xy'), ('failed', deny(rel(n, x, y))), result, ('use', use)], 'C')
+
+        if name == 'reverse':
+            fresh = op('Q')
+            old = over('W', t, arity(allowed(t), right(t), left(t)))
+            new = over('W', t, arity(fresh(t), left(t), right(t)))
+            return telescope([
+                ('W', universe), void, *bind(arity('W', universe), 'PQLR'), ('old', old), ('fresh', new),
+                *bind('W', 'uv'), ('before', allowed(u)), ('left', left(u)), ('miss', deny(right(u))),
+                ('after', fresh(v)), ('right', right(v)), ('fail', deny(left(v))), result,
+                ('use', arity(deny(fresh(u)), deny(allowed(v)), deny(eq(u, v, 'W')), 'C'))], 'C')
+
+        if name == 'enlarge':
+            one, two, embed = map(op, ('A', 'B', 'embed'))
+            carry = over('W', t, arity(left(t), one(embed(t))))
+            reflect = over('W', t, arity(two(embed(t)), right(t)))
+            reverse = over('V', v, arity(one(v), two(v)))
+            return telescope([
+                *bind(universe, 'WV'), void, *bind(arity('W', universe), 'LR'), *bind(arity('V', universe), 'AB'),
+                ('embed', arity('W', 'V')), ('carry', carry), ('reflect', reflect), (u, 'W'),
+                ('yes', left(u)), ('no', deny(right(u))), result,
+                ('use', arity(one(embed(u)), deny(two(embed(u))), deny(reverse), 'C'))], 'C')
+
+        if name == 'square':
+            win = op('W')
+            test = decision([(i, 'K'), (j, 'P')], win(i, j))
+            old, lost = win(c, p), deny(win(d, q))
+            a1, a2 = win(c, q), win(d, p)
+            return telescope([
+                *bind(universe, 'KP'), void, ('W', arity('K', 'P', universe)),
+                *bind('K', 'cd'), *bind('P', 'pq'), ('old', old), ('lost', lost), ('test', test), result,
+                ('criterion', arity(old, a1, deny(a2), lost, 'C')), ('choices', arity(old, a2, deny(a1), lost, 'C')),
+                ('either', arity(old, deny(a1), deny(a2), lost, 'C')), ('together', arity(old, a1, a2, lost, 'C'))], 'C')
+
+        if name == 'frozen':
+            old = over('W', t, arity(right(c, p, t), left(c, p, t)))
+            fresh = over('W', t, arity(left(d, q, t), right(d, q, t)))
+            forth = over('W', t, arity(left(d, p, t), left(d, q, t)))
+            back = over('W', t, arity(right(d, q, t), right(d, p, t)))
+            opposite = over('W', t, arity(left(d, p, t), right(d, p, t)))
+            change = arity(arity(left(c, p, u), left(d, p, u)), arity(right(d, p, u), right(c, p, u)), 'Void')
+            return telescope([
+                *bind(universe, 'KPW'), void, *bind(arity('K', 'P', 'W', universe), 'LR'),
+                *bind('K', 'cd'), *bind('P', 'pq'), ('old', old), ('fresh', fresh), ('forth', forth), ('back', back),
+                *bind('W', 'uv'), ('first', left(c, p, u)), ('miss', deny(right(c, p, u))),
+                ('last', right(d, q, v)), ('fail', deny(left(d, q, v))), result,
+                ('use', arity(opposite, right(d, p, v), deny(left(d, p, v)), deny(eq(c, d, 'K')), change, 'C'))], 'C')
+
+        if name == 'calibrate':
+            issue, token = map(op, ('issue', 'Token'))
+            blank, fee = 'blank', 'fee'
+            boot = over('X', i, made(issue(i, blank, fee, i)))
+            inspect = quantify([(i, 'X'), (b, 'B'), (r, 'Q'), (j, 'X'), other], arity(
+                made(issue(i, b, r, j)), arity(eq(b, blank, 'B'), eq(r, fee, 'Q'), eq(j, i), 'T'), 'T'))
+            sample = [(o, 'S'), (u, 'V')]
+            store = over('S', o, arity(made(o), token(o, seen(o))))
+            receipt = quantify(sample, arity(token(o, u), made(o)))
+            faithful = quantify(sample, arity(token(o, u), eq(u, seen(o), 'V')))
+            out = issue(x, k, a, y)
+            valid = [eq(k, blank, 'B'), eq(a, fee, 'Q'), eq(y, x)]
+            learn = arity(*valid, token(out, seen(out)))
+            unpack = quantify([(v, 'V'), other], arity(token(out, v), arity(*valid, eq(v, seen(out), 'V'), 'T'), 'T'))
+            reject = over('V', v, arity(deny(made(out)), token(out, v), 'Void'))
+            return telescope([
+                *bind(universe, 'XBQSV'), void, (blank, 'B'), (fee, 'Q'), ('issue', arity('X', 'B', 'Q', 'X', 'S')),
+                ('Made', arity('S', universe)), ('seen', arity('S', 'V')), ('Token', arity('S', 'V', universe)),
+                ('pay', boot), ('inspect', inspect), ('store', store), ('receipt', receipt), ('faithful', faithful),
+                (x, 'X'), (k, 'B'), (a, 'Q'), (y, 'X'), result, ('use', arity(learn, unpack, reject, 'C'))], 'C')
+
+        if name == 'reader':
+            accept = over('S', i, arity(made(i), eq(seen(i), 'yes', 'V')))
+            reject = over('S', i, arity(deny(made(i)), eq(seen(i), 'no', 'V')))
+            match = eq(seen(i), u, 'V')
+            use = arity(over('S', i, arity(made(i), match)), over('S', i, arity(match, made(i))), 'C')
+            return telescope([
+                *bind(universe, 'SV'), void, ('Made', arity('S', universe)), ('seen', arity('S', 'V')),
+                *bind('V', ('yes', 'no')), ('positive', accept), ('negative', reject),
+                ('split', decision([(i, 'S')], made(i))), ('apart', deny(eq('no', 'yes', 'V'))), absurd,
+                (o, 'S'), ('paid', made(o)), (u, 'V'), ('token', eq(u, seen(o), 'V')), result, ('use', use)], 'C')
+
+        pulse, free, held = map(op, ('f', 'Free', 'Held'))
+        if name == 'program':
+            read = over('S', o, arity(made(o), eq(seen(o), u, 'V')))
+            out = port(pulse(i))
+            latch = over('X', i, arity(free(i), made(out), eq(seen(out), u, 'V'), held(i)))
+            cycle = fold('X', pred(pulse(x)), over('X', i, arity(pred(i), pred(pulse(i)))), pred(x))
+            use = over('X', z, arity(free(z), eq(pulse(z), x), made(port(pulse(z))), held(z), 'C'))
+            return telescope([
+                *bind(universe, 'XSV'), (f, arity('X', 'X')), ('port', arity('X', 'S')), ('seen', arity('S', 'V')),
+                (u, 'V'), ('Made', arity('S', universe)), *bind(arity('X', universe), ('Free', 'Held')),
+                ('push', over('X', i, arity(free(i), free(pulse(i))))), ('read', read), ('latch', latch),
+                (x, 'X'), ('seed', free(x)), ('paid', made(port(x))), ('cycle', cycle), result, ('use', use)], 'C')
+
+        if name == 'scan':
+            ok, trial = map(op, ('OK', 'Try'))
+            advance = over('X', i, arity(trial(i), deny(ok(i)), trial(pulse(i))))
+            save = over('X', i, arity(trial(i), ok(i), held(i)))
+            route = fold('X', pred(y), over('X', i, arity(pred(pulse(i)), pred(i))), pred(x))
+            return telescope([
+                ('X', universe), void, (f, arity('X', 'X')), *bind(arity('X', universe), ('OK', 'Try', 'Held')),
+                ('split', decision(xs(i), ok(i))), ('advance', advance), ('save', save), *xs('xy'),
+                ('initial', trial(x)), ('last', ok(y)), ('route', route), result,
+                ('use', over('X', z, arity(trial(z), ok(z), held(z), 'C')))], 'C')
+
+        if name == 'reuse':
+            retry = app(g, z)
+            same = eq(retry, pulse(z))
+            return telescope([
+                ('X', universe), *bind(arity('X', 'X'), 'fg'), ('P', arity('X', universe)), (x, 'X'),
+                ('check', over('X', i, arity(allowed(i), eq(i, x)))), (z, 'X'), ('paid', allowed(pulse(z))), result,
+                ('use', arity(arity(allowed(retry), same), arity(same, allowed(retry)), 'C'))], 'C')
+
+        if name == 'turn':
+            unique = over('X', 'ij', arity(allowed(i), allowed(j), eq(i, j)))
+            probe = allowed(pulse(k, i))
+            idle = quantify([(k, 'K'), (i, 'X'), (t, 'W')], arity(probe, left(k, i, t)))
+            check = quantify([(k, 'K'), (i, 'X')], arity(left(k, i, e), probe))
+            cancel = over('X', 'ij', arity(eq(pulse(c, i), pulse(c, j)), eq(i, j)))
+
+            def wins(source, winner, loser):
+                includes = over('W', t, arity(left(source, loser, t), left(source, winner, t)))
+                return [includes, left(source, winner, e), deny(left(source, loser, e))]
+
+            return telescope([
+                *bind(universe, 'KXW'), void, (e, 'W'), (f, arity('K', 'X', 'X')), ('P', arity('X', universe)),
+                ('L', arity('K', 'X', 'W', universe)), ('unique', unique), ('idle', idle), ('check', check),
+                *bind('K', 'cd'), *xs('uv'), ('paid', allowed(pulse(c, u))),
+                ('changed', deny(eq(pulse(d, u), pulse(c, u)))), ('found', allowed(pulse(d, v))),
+                ('cancel', cancel), result,
+                ('use', arity(*wins(c, u, v), *wins(d, v, u), deny(eq(u, v)), 'C'))], 'C')
+
+        if name == 'rename':
+            h, step2, enc1, enc2, choose, put = map(op, ('h', 'g', 'left', 'right', 'choose', 'put'))
+            link = quantify([(a, 'A'), (i, 'X')], eq(step2(a, h(i)), h(pulse(a, i))))
+            hide = over('X', i, eq(enc2(h(i)), enc1(i), 'V'))
+            start = pred(x, h(x), put(r, enc1(x)), put(r, enc2(h(x))))
+            one, two = pulse(choose(b, u), i), step2(choose(b, v), j)
+            grow = quantify([(b, 'I'), *xs('ij'), *bind('T', 'uv')], arity(
+                pred(i, j, u, v), pred(one, two, put(u, enc1(one)), put(v, enc2(two)))))
+            run = fold('XXTT', start, grow, pred(y, z, p, q))
+            conflict = quantify([(d, arity('T', 'X'))], arity(eq(app(d, p), x), eq(app(d, q), h(x)), 'Void'))
+            return telescope([
+                *bind(universe, 'XAIVT'), void, ('h', arity('X', 'X')), *bind(arity('A', 'X', 'X'), 'fg'),
+                *bind(arity('X', 'V'), ('left', 'right')), ('choose', arity('I', 'T', 'A')), ('put', arity('T', 'V', 'T')),
+                ('link', link), ('hide', hide), (x, 'X'), ('diff', deny(eq(x, h(x)))), (r, 'T'),
+                *xs('yz'), *bind('T', 'pq'), ('run', run), result, ('use', arity(eq(p, q, 'T'), conflict, 'C'))], 'C')
+
+        if name == 'signal':
+            addition, second = map(op, ('add', 'g'))
+            first, after = pulse(u), second(u)
+            cancel = over('Q', 'ij', arity(eq(addition(first, i), addition(first, j)), eq(i, j, 'Q')))
+            unique = over('X', 'ij', arity(allowed(i), allowed(j), eq(i, j)))
+            idle = over('W', t, arity(allowed(after), left(u, t)))
+            neutral, unchanged = eq(d, z, 'Q'), eq(after, first)
+            lose = arity(deny(neutral), left(u, e), 'Void')
+            displacement = over('W', t, arity(deny(left(u, t)), neutral, 'Void'))
+            use = arity(arity(neutral, unchanged), arity(unchanged, neutral), lose, displacement, 'C')
+            return telescope([
+                *bind(universe, 'XQW'), void, *bind('Q', 'zd'), ('add', arity('X', 'Q', 'X')),
+                *bind(arity('X', 'X'), 'fg'), ('P', arity('X', universe)), ('L', arity('X', 'W', universe)),
+                (e, 'W'), (u, 'X'), ('paid', allowed(first)), ('join', eq(after, addition(first, d))),
+                ('unit', eq(addition(first, z), first)), ('cancel', cancel), ('unique', unique), ('idle', idle),
+                ('check', arity(left(u, e), allowed(after))), result, ('use', use)], 'C')
+
+        observe, trace, seek = map(op, ('O', 'trace', 'seek'))
+        only = ('only', over('X', i, arity(observe(i), eq(i, u))))
+        if name == 'control':
+            window = op('W')
+            stop = over('X', i, arity(observe(i), eq(seek(i), i)))
+            scan = over('X', i, arity(deny(observe(i)), eq(seek(i), pulse(i))))
+            rest = over('X', i, arity(eq(i, u), eq(trace(i), i)))
+            push = over('X', i, arity(deny(eq(i, u)), eq(trace(i), pulse(i))))
+            grow = quantify([(m, 'N'), *xs('ij')], arity(pred(m, i, j), pred(succ(m), seek(i), trace(j))))
+            path = fold('NXX', pred(z, x, x), grow, pred(n, y, q))
+            return telescope([
+                *bind(universe, 'XN'), void, (z, 'N'), ('s', arity('N', 'N')), ('O', arity('X', universe)),
+                ('W', arity('N', universe)), *bind(arity('X', 'X'), (f, 'seek', 'trace')), (u, 'X'),
+                ('stored', observe(u)), only, ('stop', stop), ('scan', scan), ('rest', rest), ('pulse', push),
+                ('test', decision(xs(i), eq(i, u))), (x, 'X'), (n, 'N'), *xs('yq'), ('path', path),
+                ('realize', arity(window(n), observe(y))), ('sound', arity(observe(y), window(n))), result,
+                ('use', arity(eq(y, q), arity(window(n), observe(q)), arity(observe(q), window(n)), 'C'))], 'C')
+
+        if name == 'stale':
+            hold = over('X', i, eq(trace(i, i), i))
+            push = over('X', 'ij', arity(deny(eq(i, j)), eq(trace(i, j), pulse(i))))
+            bad, fixed = observe(trace(u, v)), eq(pulse(u), u)
+            return telescope([
+                ('X', universe), void, ('O', arity('X', universe)), (f, arity('X', 'X')),
+                ('trace', arity('X', 'X', 'X')), *xs('uv'), ('paid', observe(u)), only, ('hold', hold),
+                ('push', push), ('wrong', deny(eq(u, v))), result,
+                ('use', arity(observe(trace(u, u)), arity(bad, fixed), arity(fixed, bad), 'C'))], 'C')
+
+        def time(index):
+            grow = over('N', m, arity(pred(m), pred(succ(m))))
+            return [(index, 'N'), ('time', fold('N', pred(z), grow, pred(index)))]
+
+        clock = [(z, 'N'), ('s', arity('N', 'N'))]
+        extra, new = op('h'), op('g')
+        if name == 'combine':
+            add = op('add')
+            unit = over('N', k, eq(add(k, z), k, 'N'))
+            plus = over('N', 'km', eq(add(k, succ(m)), succ(add(k, m)), 'N'))
+            idle = over('X', i, eq(extra(z, i), i))
+            more = quantify([(m, 'N'), (i, 'X')], eq(extra(succ(m), i), pulse(extra(m, i))))
+            return telescope([
+                *bind(universe, 'XN'), *clock, ('add', arity('N', 'N', 'N')), (f, arity('X', 'X')),
+                ('h', arity('N', 'X', 'X')), ('unit', unit), ('plus', plus), ('idle', idle), ('more', more),
+                (k, 'N'), *time(d), (u, 'X')], eq(extra(add(k, d), u), extra(d, extra(k, u))))
+
+        compose = over('X', i, eq(new(i), extra(pulse(i))))
+        returned = eq(extra(x), x)
+        if name == 'period':
+            cancel = over('X', 'ij', arity(eq(new(i), new(j)), eq(i, j)))
+            ready = quantify([(i, 'X'), (t, 'W')], arity(eq(pulse(i), x), left(i, t)))
+            now = over('X', i, arity(eq(new(i), x), right(i, e)))
+            zero = over('X', i, arity(right(i, e), eq(new(i), x)))
+            top = over('W', t, arity(left(q, t), left(p, t)))
+            preservation = arity(top, right(q, e), right(p, e))
+            use = arity(arity(eq(p, q), returned), arity(returned, eq(p, q)), arity(preservation, returned), 'C')
+            return telescope([
+                *bind(universe, 'XW'), *bind(arity('X', 'X'), 'fgh'), *xs('xpq'),
+                ('compose', compose), ('old', eq(pulse(p), x)), ('fresh', eq(new(q), x)),
+                ('cancel', cancel), *bind(arity('X', 'W', universe), 'LR'), (e, 'W'),
+                ('ready', ready), ('now', now), ('zero', zero), result, ('use', use)], 'C')
+
+        if name == 'uniform':
+            shift = op('shift')
+            args = [(a, 'A'), (i, 'X')]
+            commute = quantify(args, eq(extra(shift(a, i)), shift(a, extra(i))))
+            grow = quantify(args, arity(pred(i), pred(shift(a, i))))
+            orbit = fold('X', pred(x), grow, pred(pulse(u)))
+            return telescope([
+                *bind(universe, 'XA'), *bind(arity('X', 'X'), 'hfg'), ('shift', arity('A', 'X', 'X')),
+                ('commute', commute), ('combine', compose), (x, 'X'), ('back', returned), (u, 'X'),
+                ('orbit', orbit)], eq(new(u), pulse(u)))
+
+        if name in ('windows', 'collapse'):
+            args = [(i, 'X'), (m, 'N')]
+            ready = eq(pulse(i), x)
+            zero = over('X', i, arity(left(i, z), ready))
+            split = quantify([*args, other], arity(
+                left(i, succ(m)), arity(ready, 'T'), arity(left(pulse(i), m), 'T'), 'T'))
+            laws = [('zero', zero), ('split', split)]
+            if name == 'windows':
+                now = quantify(args, arity(eq(new(i), x), right(i, m)))
+                push = quantify(args, arity(right(new(i), m), right(i, succ(m))))
+                return telescope([
+                    *bind(universe, 'XN'), *clock, *bind(arity('X', 'X'), 'fg'), (x, 'X'),
+                    *bind(arity('X', 'N', universe), 'LR'), ('same', over('X', i, eq(pulse(i), new(i)))),
+                    *laws, ('now', now), ('push', push), *time(n), (u, 'X'), ('h', left(u, n))], right(u, n))
+            now = quantify(args, arity(ready, left(i, m)))
+            reopen = quantify([('h', arity('X', 'X'))], arity(eq(extra(pulse(u)), x), deny(returned), left(u, n), 'Void'))
+            use = arity(arity(left(u, n), eq(u, x)), arity(eq(u, x), left(u, n)), reopen, 'C')
+            return telescope([
+                *bind(universe, 'XN'), void, *clock, (f, arity('X', 'X')), (x, 'X'), ('L', arity('X', 'N', universe)),
+                *laws, ('now', now), (u, 'X'), ('fixed', eq(pulse(u), u)), *time(n), result, ('use', use)], 'C')
+
+        raise ValueError(name)
+
     def motive(name):
         """Surviving responders, language inclusion, transfer and identification."""
         a, b, c, d, e, i, j, k, l, o, p, q, r, s, t, u, v, w, x, y, z = 'abcdeijklopqrstuvwxyz'
@@ -4987,6 +5321,10 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'yardstick_' + name: (lambda key=name: yardstick(key))
+               for name in ('stable', 'complete', 'refute', 'reverse', 'enlarge', 'square', 'frozen',
+                            'calibrate', 'reader', 'program', 'scan', 'reuse', 'turn', 'rename', 'signal',
+                            'control', 'stale', 'combine', 'period', 'uniform', 'windows', 'collapse')},
             **{'motive_' + name: (lambda key=name: motive(key))
                for name in ('survivor', 'joint', 'simulate', 'damage', 'filter', 'strict', 'select', 'price',
                             'loss', 'gain', 'demand', 'transfer', 'conflict', 'anchor', 'mask', 'world',
@@ -5574,6 +5912,95 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # Two states both fail now. A single action makes only the
+        # second successful. Drop holds but stage zero is not stable.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_stable', None,
+         'plateau:fn<i:meta X,j:meta X>(R(n,i,j))->R(s(n),i,j)',
+         'plateau:fn<i:meta X,j:meta X>(R(s(n),i,j))->R(n,i,j)'),
+        # At depth zero a permanently failing state does not preserve
+        # the successes of a permanently successful one.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_complete', None,
+         'all:fn<t:meta W>(L(y,t))->L(x,t)', 'all:fn<t:meta W>(L(x,t))->L(y,t)'),
+        # Exchange those same two states. The reverse comparison fails
+        # but no word succeeds on the failing side.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_refute', None,
+         'failed:fn(R(n,x,y))->Void', 'failed:fn(R(n,y,x))->Void'),
+        # L={u}, R={v}, P={u}, Q={u,v} gives a new witness without
+        # discarding the old one, since the two become incomparable.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_reverse', None,
+         'fresh:fn<t:meta W>(Q(t),L(t))->R(t)', 'fresh:fn<t:meta W>(Q(t),R(t))->R(t)'),
+        # Adding the old winner's only success to its rival ties them.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_enlarge', None,
+         'reflect:fn<t:meta W>(B(embed(t)))->R(t)', 'reflect:fn<t:meta W>(R(t))->R(t)'),
+        # A witness present on the diagonal only has already been
+        # lost at (d,p), yet is restored at (d,q).
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_square', None,
+         'lost:fn(W(d,q))->Void', 'lost:fn(W(d,p))->Void'),
+        # Under d the frozen pair can both fail everywhere, with only
+        # the new right alternative succeeding. Under c only left wins.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_frozen', None,
+         'back:fn<t:meta W>(R(d,q,t))->R(d,p,t)', 'back:fn<t:meta W>(R(d,p,t))->R(d,q,t)'),
+        # Store every emitted symbol, including refusals. This obeys
+        # faithfulness but can calibrate from an occupied destination.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_calibrate', None,
+         'receipt:fn<o:meta S,u:meta V>(Token(o,u))->Made(o)',
+         'receipt:fn<o:meta S,u:meta V>(Made(o))->Made(o)'),
+        # A constant positive lamp conceals an actual refusal.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_reader', None,
+         'fn(Made(i))->Void)->Path<V>(seen(i),no)', 'fn(Made(i))->Void)->Path<V>(seen(i),yes)'),
+        # The empty path would certify zero as a return under the
+        # natural successor even though it has no predecessor.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_program', None,
+         'cycle:fn<M:meta fn(X)->Type>(M(f(x))', 'cycle:fn<M:meta fn(X)->Type>(M(x)'),
+        # Zero can be tried and only its successor would succeed.
+        # Without funding for a retry no phase is both tried and good.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_scan', None,
+         'fn(OK(i))->Void)->Try(f(i))', 'fn(OK(i))->Void)->Try(i)'),
+        # Accepting both bits permits a changed pulse to pass.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_reuse', None,
+         'check:fn<i:meta X>(P(i))->Path<X>(i,x)', 'check:fn<i:meta X>(P(i))->Path<X>(i,i)'),
+        # The old constant-zero map accepts both inputs for zero.
+        # The new bit flip is injective and accepts only the second.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_turn', None,
+         'Path<X>(f(c,i),f(c,j)))->Path<X>(i,j)', 'Path<X>(f(d,i),f(d,j)))->Path<X>(i,j)'),
+        # With two identity encodings the hidden bit flip is directly
+        # observable, even before taking any actions.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_rename', None,
+         'Path<V>(right(h(i)),left(i))', 'Path<V>(right(i),left(i))'),
+        # On the bit group put d=1 and let the new wiring omit
+        # this contribution. The old phase then still succeeds.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_signal', None,
+         'join:Path<X>(g(u),add(f(u),d))', 'join:Path<X>(g(u),add(f(u),z))'),
+        # If every phase is accepted, seek stays at one while the
+        # trace controller with marker zero flips one to zero.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_control', None,
+         'only:fn<i:meta X>(O(i))->Path<X>(i,u),\n    stop:',
+         'only:fn<i:meta X>(O(i))->Path<X>(i,i),\n    stop:'),
+        # Let v=u=0 and let f flip the bit. This "stale" trace
+        # holds at zero, even though the pulse would move zero.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_stale', None,
+         'wrong:fn(Path<X>(u,v))->Void', 'wrong:fn(Path<X>(f(u),v))->Void'),
+        # Left projection in place of addition ignores the second
+        # carrier. With the bit flip and d=1 the actions disagree.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_combine', None,
+         'Path<N>(add(k,s(m)),s(add(k,m)))', 'Path<N>(add(k,s(m)),add(k,m))'),
+        # The old and new identity pulses have the same marker even
+        # if an unapplied extra action flips the bit.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_period', None,
+         'compose:fn<i:meta X>()->Path<X>(g(i),h(f(i)))',
+         'compose:fn<i:meta X>()->Path<X>(g(i),f(i))'),
+        # The constant-zero extra action fixes zero but does not
+        # commute with the flip that reaches one from zero.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_uniform', None,
+         'Path<X>(h(shift(a,i)),shift(a,h(i)))', 'Path<X>(shift(a,h(i)),shift(a,h(i)))'),
+        # At deadline zero the identity action can write zero from
+        # zero, whereas the bit flip cannot.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_windows', None,
+         'same:fn<i:meta X>()->Path<X>(f(i),g(i))', 'same:fn<i:meta X>()->Path<X>(f(i),f(i))'),
+        # With a bit flip the trial phase one produces zero now,
+        # even though it is distinct from zero.
+        ('ActionYardstick.vr', 'pi-id', 'yardstick_collapse', None,
+         'fixed:Path<X>(f(u),u)', 'fixed:Path<X>(f(u),x)'),
         # Identity local codes distinguish two different histories
         # before any command. The altered right premise uses p again.
         ('ActionMotive.vr', 'pi-id', 'motive_survivor', None,

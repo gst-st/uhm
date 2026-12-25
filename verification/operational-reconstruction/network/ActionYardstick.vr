@@ -1,0 +1,541 @@
+// R(n,i,j) tests whether i preserves the successes of j.
+// O is the observed answer to the source's own probe. L observes O
+// AFTER a word, including the empty word. No preference is an input.
+// A plateau is needed at one level, for every pair. The two projections
+// of refinement give the current observation and closure under steps.
+public theorem yardstick_stable(
+    X:Type,A:Type,W:Type,N:Type,e:W,cons:fn(A,W)->W,step:fn(A,X)->X,z:N,s:fn(N)->N,
+    O:fn(X)->Type,L:fn(X,W)->Type,R:fn(N,X,X)->Type,
+    now:fn<i:meta X,j:meta X>(R(z,i,j),O(j))->O(i),
+    drop:fn<m:meta N,i:meta X,j:meta X>(R(s(m),i,j))->R(m,i,j),
+    advance:fn<m:meta N,i:meta X,j:meta X,a:meta A>(R(s(m),i,j))->R(m,step(a,i),step(a,j)),
+    read:fn<i:meta X>(L(i,e))->O(i),idle:fn<i:meta X>(O(i))->L(i,e),
+    take:fn<i:meta X,a:meta A,t:meta W>(L(i,cons(a,t)))->L(step(a,i),t),
+    give:fn<i:meta X,a:meta A,t:meta W>(L(step(a,i),t))->L(i,cons(a,t)),
+    n:N,time:fn<M:meta fn(N)->Type>(M(z),fn<m:meta N>(M(m))->M(s(m)))->M(n),
+    plateau:fn<i:meta X,j:meta X>(R(n,i,j))->R(s(n),i,j),
+    x:X,y:X,test:R(n,x,y),w:W,
+    word:fn<M:meta fn(W)->Type>(M(e),fn<a:meta A,t:meta W>(M(t))->M(cons(a,t)))->M(w),
+    h:L(y,w)):L(x,w)
+proof {
+    have base: forall i:X. forall j:X. forall r:R(n,i,j). forall u:O(j). O(i)
+        by exact(time(|m:N| forall i:X. forall j:X. forall r:R(m,i,j). forall u:O(j). O(i),now,
+            |m:N| |ih:fn<i:meta X,j:meta X>(R(m,i,j),O(j))->O(i)|
+            |i:X| |j:X| |r:R(s(m),i,j)| |u:O(j)| ih(i,j,drop(m,i,j,r),u)));
+    exact(word(|t:W| forall i:X. forall j:X. forall r:R(n,i,j). forall u:L(j,t). L(i,t),
+        |i:X| |j:X| |r:R(n,i,j)| |u:L(j,e)| idle(i,base(i,j,r,read(j,u))),
+        |a:A| |t:W| |ih:fn<i:meta X,j:meta X>(R(n,i,j),L(j,t))->L(i,t)|
+        |i:X| |j:X| |r:R(n,i,j)| |u:L(j,cons(a,t))|
+            give(i,a,t,ih(step(a,i),step(a,j),advance(n,i,j,a,plateau(i,j,r)),take(j,a,t,u))),
+        x,y,test,h));
+}
+
+// Conversely language inclusion passes every finite stage. Only
+// the introduction rules for that stage are used. No plateau needed.
+public theorem yardstick_complete(
+    X:Type,A:Type,W:Type,N:Type,e:W,cons:fn(A,W)->W,step:fn(A,X)->X,z:N,s:fn(N)->N,
+    O:fn(X)->Type,L:fn(X,W)->Type,R:fn(N,X,X)->Type,
+    start:fn<i:meta X,j:meta X>(fn(O(j))->O(i))->R(z,i,j),
+    meet:fn<m:meta N,i:meta X,j:meta X>(R(m,i,j),
+        fn<a:meta A>()->R(m,step(a,i),step(a,j)))->R(s(m),i,j),
+    read:fn<i:meta X>(L(i,e))->O(i),idle:fn<i:meta X>(O(i))->L(i,e),
+    take:fn<i:meta X,a:meta A,t:meta W>(L(i,cons(a,t)))->L(step(a,i),t),
+    give:fn<i:meta X,a:meta A,t:meta W>(L(step(a,i),t))->L(i,cons(a,t)),
+    n:N,time:fn<M:meta fn(N)->Type>(M(z),fn<m:meta N>(M(m))->M(s(m)))->M(n),
+    x:X,y:X,all:fn<t:meta W>(L(y,t))->L(x,t)):R(n,x,y)
+proof = time(|m:N| forall i:X. forall j:X. forall f:fn<t:meta W>(L(j,t))->L(i,t). R(m,i,j),
+    |i:X| |j:X| |f:fn<t:meta W>(L(j,t))->L(i,t)|
+        start(i,j,|u:O(j)| read(i,f(e,idle(j,u)))),
+    |m:N| |ih:fn<i:meta X,j:meta X>(fn<t:meta W>(L(j,t))->L(i,t))->R(m,i,j)|
+    |i:X| |j:X| |f:fn<t:meta W>(L(j,t))->L(i,t)|
+        meet(m,i,j,ih(i,j,f),|a:A| ih(step(a,i),step(a,j),|t:W| |u:L(step(a,j),t)|
+            take(i,a,t,f(cons(a,t),give(j,a,t,u))))),x,y,all);
+
+// A failed finite comparison yields an actual separating word.
+// The observation is decidable. For each step the scan either certifies
+// every successor pair or supplies one failed pair, as a finite table
+// can do. When the scan succeeds, failure was inherited from a prior
+// level. The scan does not return a word or an observation.
+public theorem yardstick_refute(
+    X:Type,A:Type,W:Type,N:Type,Void:Type,e:W,cons:fn(A,W)->W,step:fn(A,X)->X,z:N,s:fn(N)->N,
+    O:fn(X)->Type,L:fn(X,W)->Type,R:fn(N,X,X)->Type,
+    start:fn<i:meta X,j:meta X>(fn(O(j))->O(i))->R(z,i,j),
+    meet:fn<m:meta N,i:meta X,j:meta X>(R(m,i,j),
+        fn<a:meta A>()->R(m,step(a,i),step(a,j)))->R(s(m),i,j),
+    read:fn<i:meta X>(L(i,e))->O(i),idle:fn<i:meta X>(O(i))->L(i,e),
+    take:fn<i:meta X,a:meta A,t:meta W>(L(i,cons(a,t)))->L(step(a,i),t),
+    give:fn<i:meta X,a:meta A,t:meta W>(L(step(a,i),t))->L(i,cons(a,t)),
+    decide:fn<i:meta X,T:meta Type>(fn(O(i))->T,fn(fn(O(i))->Void)->T)->T,
+    scan:fn<m:meta N,i:meta X,j:meta X,T:meta Type>(
+        fn(fn<a:meta A>()->R(m,step(a,i),step(a,j)))->T,
+        fn<a:meta A>(fn(R(m,step(a,i),step(a,j)))->Void)->T)->T,
+    absurd:fn<T:meta Type>(Void)->T,
+    n:N,time:fn<M:meta fn(N)->Type>(M(z),fn<m:meta N>(M(m))->M(s(m)))->M(n),
+    x:X,y:X,failed:fn(R(n,x,y))->Void,
+    C:Type,use:fn<t:meta W>(L(y,t),fn(L(x,t))->Void)->C):C
+proof = time(|m:N| forall i:X. forall j:X. forall h:fn(R(m,i,j))->Void.
+        forall f:fn<t:meta W>(L(j,t),fn(L(i,t))->Void)->C. C,
+    |i:X| |j:X| |h:fn(R(z,i,j))->Void| |f:fn<t:meta W>(L(j,t),fn(L(i,t))->Void)->C|
+        decide(j,C,|u:O(j)| f(e,idle(j,u),|b:L(i,e)| h(start(i,j,|p:O(j)| read(i,b)))),
+            |v:fn(O(j))->Void| absurd(C,h(start(i,j,|p:O(j)| absurd(O(i),v(p)))))),
+    |m:N| |ih:fn<i:meta X,j:meta X>(fn(R(m,i,j))->Void,
+        fn<t:meta W>(L(j,t),fn(L(i,t))->Void)->C)->C|
+    |i:X| |j:X| |h:fn(R(s(m),i,j))->Void| |f:fn<t:meta W>(L(j,t),fn(L(i,t))->Void)->C|
+        scan(m,i,j,C,
+            |g:fn<a:meta A>()->R(m,step(a,i),step(a,j))| ih(i,j,|r:R(m,i,j)| h(meet(m,i,j,r,g)),f),
+            |a:A| |v:fn(R(m,step(a,i),step(a,j)))->Void| ih(step(a,i),step(a,j),v,
+                |t:W| |u:L(step(a,j),t)| |b:fn(L(step(a,i),t))->Void|
+                    f(cons(a,t),give(j,a,t,u),|p:L(i,cons(a,t))| b(take(i,a,t,p))))),
+    x,y,failed,use);
+
+// Hold the alternatives and the outcome of each test fixed. Changing
+// only the admissible tests can reverse strict inclusion only by losing
+// an old witness AND gaining a different witness.
+public theorem yardstick_reverse(
+    W:Type,Void:Type,P:fn(W)->Type,Q:fn(W)->Type,L:fn(W)->Type,R:fn(W)->Type,
+    old:fn<t:meta W>(P(t),R(t))->L(t),fresh:fn<t:meta W>(Q(t),L(t))->R(t),
+    u:W,v:W,before:P(u),left:L(u),miss:fn(R(u))->Void,
+    after:Q(v),right:R(v),fail:fn(L(v))->Void,
+    C:Type,use:fn(fn(Q(u))->Void,fn(P(v))->Void,fn(Path<W>(u,v))->Void)->C):C
+proof {
+    have clash: forall h:Path<W>(u,v). L(v) by intro(h), rewrite < h, exact(left);
+    exact(use(|q:Q(u)| miss(fresh(u,q,left)),|p:P(v)| fail(old(v,p,right)),
+        |h:Path<W>(u,v)| fail(clash(h))));
+}
+
+// The enlarged experiment may rename an old test. It suffices to
+// carry the winner's success and reflect the loser's success on the
+// embedded old test. The new menu may still destroy comparability.
+public theorem yardstick_enlarge(
+    W:Type,V:Type,Void:Type,L:fn(W)->Type,R:fn(W)->Type,A:fn(V)->Type,B:fn(V)->Type,
+    embed:fn(W)->V,carry:fn<t:meta W>(L(t))->A(embed(t)),reflect:fn<t:meta W>(B(embed(t)))->R(t),
+    u:W,yes:L(u),no:fn(R(u))->Void,
+    C:Type,use:fn(A(embed(u)),fn(B(embed(u)))->Void,fn(fn<v:meta V>(A(v))->B(v))->Void)->C):C
+proof = use(carry(u,yes),|b:B(embed(u))| no(reflect(u,b)),
+    |dom:fn<v:meta V>(A(v))->B(v)| no(reflect(u,dom(embed(u),carry(u,yes)))));
+
+// A frozen pair p or q is tested under criterion c or d. Fix an old
+// left-only witness. W(k,p) means this very witness still separates.
+// Only the off-diagonal readings need a decision. Cases: loss follows
+// criterion alone, alternatives alone, either change, or both together.
+// These are local diagnoses for the witness, not for unrelated tests.
+public theorem yardstick_square(
+    K:Type,P:Type,Void:Type,W:fn(K,P)->Type,c:K,d:K,p:P,q:P,
+    old:W(c,p),lost:fn(W(d,q))->Void,
+    test:fn<i:meta K,j:meta P,T:meta Type>(fn(W(i,j))->T,fn(fn(W(i,j))->Void)->T)->T,
+    C:Type,
+    criterion:fn(W(c,p),W(c,q),fn(W(d,p))->Void,fn(W(d,q))->Void)->C,
+    choices:fn(W(c,p),W(d,p),fn(W(c,q))->Void,fn(W(d,q))->Void)->C,
+    either:fn(W(c,p),fn(W(c,q))->Void,fn(W(d,p))->Void,fn(W(d,q))->Void)->C,
+    together:fn(W(c,p),W(c,q),W(d,p),fn(W(d,q))->Void)->C):C
+proof = test(c,q,C,
+    |a:W(c,q)| test(d,p,C,|b:W(d,p)| together(old,a,b,lost),
+        |b:fn(W(d,p))->Void| criterion(old,a,b,lost)),
+    |a:fn(W(c,q))->Void| test(d,p,C,|b:W(d,p)| choices(old,b,a,lost),
+        |b:fn(W(d,p))->Void| either(old,a,b,lost)));
+
+// Diagnose a full reversal on a FROZEN pair. If changing the pair
+// alone at the final criterion preserves the right winner's successes
+// backwards and the left loser's successes forwards, the reverse comparison
+// also holds for the old pair. No assumption about how the criteria
+// compare with each other is imposed.
+public theorem yardstick_frozen(
+    K:Type,P:Type,W:Type,Void:Type,L:fn(K,P,W)->Type,R:fn(K,P,W)->Type,
+    c:K,d:K,p:P,q:P,
+    old:fn<t:meta W>(R(c,p,t))->L(c,p,t),fresh:fn<t:meta W>(L(d,q,t))->R(d,q,t),
+    forth:fn<t:meta W>(L(d,p,t))->L(d,q,t),back:fn<t:meta W>(R(d,q,t))->R(d,p,t),
+    u:W,v:W,first:L(c,p,u),miss:fn(R(c,p,u))->Void,last:R(d,q,v),fail:fn(L(d,q,v))->Void,
+    C:Type,use:fn(fn<t:meta W>(L(d,p,t))->R(d,p,t),R(d,p,v),fn(L(d,p,v))->Void,
+        fn(Path<K>(c,d))->Void,fn(fn(L(c,p,u))->L(d,p,u),fn(R(d,p,u))->R(c,p,u))->Void)->C):C
+proof {
+    have opposite: forall t:W. forall h:L(d,p,t). R(d,p,t)
+        by intro(t), intro(h), exact(back(t,fresh(t,forth(t,h))));
+    have prior: forall h:Path<K>(c,d). R(c,p,v) by intro(h), rewrite(h), exact(back(v,last));
+    have same: forall h:Path<K>(c,d). L(d,p,v)
+        by intro(h), rewrite < h, exact(old(v,prior(h)));
+    exact(use(opposite,back(v,last),|h:L(d,p,v)| fail(forth(v,h)),
+        |h:Path<K>(c,d)| fail(forth(v,same(h))),
+        |a:fn(L(c,p,u))->L(d,p,u)| |b:fn(R(d,p,u))->R(c,p,u)| miss(b(opposite(u,a(first))))));
+}
+
+// A device boundary. Write x into an empty destination at the exact
+// fee (two units for the concrete port). The material receipt S is
+// available only on success. A calibrated token must come from this
+// receipt and contain exactly the observed symbol. In particular a
+// refused attempt cannot teach even if it emits a visible symbol.
+public theorem yardstick_calibrate(
+    X:Type,B:Type,Q:Type,S:Type,V:Type,Void:Type,blank:B,fee:Q,
+    issue:fn(X,B,Q,X)->S,Made:fn(S)->Type,seen:fn(S)->V,Token:fn(S,V)->Type,
+    pay:fn<i:meta X>()->Made(issue(i,blank,fee,i)),
+    inspect:fn<i:meta X,b:meta B,r:meta Q,j:meta X,T:meta Type>(Made(issue(i,b,r,j)),
+        fn(Path<B>(b,blank),Path<Q>(r,fee),Path<X>(j,i))->T)->T,
+    store:fn<o:meta S>(Made(o))->Token(o,seen(o)),
+    receipt:fn<o:meta S,u:meta V>(Token(o,u))->Made(o),
+    faithful:fn<o:meta S,u:meta V>(Token(o,u))->Path<V>(u,seen(o)),
+    x:X,k:B,a:Q,y:X,C:Type,
+    use:fn(fn(Path<B>(k,blank),Path<Q>(a,fee),Path<X>(y,x))->Token(issue(x,k,a,y),seen(issue(x,k,a,y))),
+        fn<v:meta V,T:meta Type>(Token(issue(x,k,a,y),v),
+            fn(Path<B>(k,blank),Path<Q>(a,fee),Path<X>(y,x),Path<V>(v,seen(issue(x,k,a,y))))->T)->T,
+        fn<v:meta V>(fn(Made(issue(x,k,a,y)))->Void,Token(issue(x,k,a,y),v))->Void)->C):C
+proof {
+    have write: forall b:Path<B>(k,blank). forall r:Path<Q>(a,fee). forall j:Path<X>(y,x).
+          Made(issue(x,k,a,y)) by intro(b), intro(r), intro(j), rewrite(b), rewrite(r), rewrite(j), exact(pay(x));
+    exact(use(|b:Path<B>(k,blank)| |r:Path<Q>(a,fee)| |j:Path<X>(y,x)|
+            store(issue(x,k,a,y),write(b,r,j)),
+        |v:V| |t:Type| |h:Token(issue(x,k,a,y),v)|
+        |g:fn(Path<B>(k,blank),Path<Q>(a,fee),Path<X>(y,x),Path<V>(v,seen(issue(x,k,a,y))))->t|
+            inspect(x,k,a,y,t,receipt(issue(x,k,a,y),v,h),
+                |b:Path<B>(k,blank)| |r:Path<Q>(a,fee)| |j:Path<X>(y,x)| g(b,r,j,faithful(issue(x,k,a,y),v,h))),
+        |v:V| |n:fn(Made(issue(x,k,a,y)))->Void| |h:Token(issue(x,k,a,y),v)|
+            n(receipt(issue(x,k,a,y),v,h))));
+}
+
+// Equality to the sample suffices for every later trial if the
+// encoding is stable and separates the two outcomes. The decoder
+// compares visible symbols. It is never given a hidden success bit.
+public theorem yardstick_reader(
+    S:Type,V:Type,Void:Type,Made:fn(S)->Type,seen:fn(S)->V,yes:V,no:V,
+    positive:fn<i:meta S>(Made(i))->Path<V>(seen(i),yes),
+    negative:fn<i:meta S>(fn(Made(i))->Void)->Path<V>(seen(i),no),
+    split:fn<i:meta S,T:meta Type>(fn(Made(i))->T,fn(fn(Made(i))->Void)->T)->T,
+    apart:fn(Path<V>(no,yes))->Void,absurd:fn<T:meta Type>(Void)->T,
+    o:S,paid:Made(o),u:V,token:Path<V>(u,seen(o)),
+    C:Type,use:fn(fn<i:meta S>(Made(i))->Path<V>(seen(i),u),
+        fn<i:meta S>(Path<V>(seen(i),u))->Made(i))->C):C
+proof {
+    have read: forall i:S. forall h:Made(i). seen(i)==u
+        by intro(i), intro(h), rewrite(token), rewrite(positive(o,paid)), exact(positive(i,h));
+    have wrong: forall i:S. forall n:fn(Made(i))->Void. forall h:Path<V>(seen(i),u). no==yes
+        by intro(i), intro(n), intro(h), rewrite < negative(i,n), rewrite(h), rewrite(token), exact(positive(o,paid));
+    exact(use(read,|i:S| |h:Path<V>(seen(i),u)| split(i,Made(i),
+        |p:Made(i)| p,|n:fn(Made(i))->Void| absurd(Made(i),apart(wrong(i,n,h))))));
+}
+
+// A nonempty return via free motion supplies an ACTUAL input to the
+// paid port. The last pulse sends the program, the latch remembers the
+// phase BEFORE that pulse. No inverse of the phase map is assumed.
+public theorem yardstick_program(
+    X:Type,S:Type,V:Type,f:fn(X)->X,port:fn(X)->S,seen:fn(S)->V,u:V,
+    Made:fn(S)->Type,Free:fn(X)->Type,Held:fn(X)->Type,
+    push:fn<i:meta X>(Free(i))->Free(f(i)),
+    read:fn<o:meta S>(Made(o))->Path<V>(seen(o),u),
+    latch:fn<i:meta X>(Free(i),Made(port(f(i))),Path<V>(seen(port(f(i))),u))->Held(i),
+    x:X,seed:Free(x),paid:Made(port(x)),
+    cycle:fn<M:meta fn(X)->Type>(M(f(x)),fn<i:meta X>(M(i))->M(f(i)))->M(x),
+    C:Type,use:fn<z:meta X>(Free(z),Path<X>(f(z),x),Made(port(f(z))),Held(z))->C):C
+proof {
+    have issue: forall z:X. forall h:Path<X>(f(z),x). Made(port(f(z)))
+        by intro(z), intro(h), rewrite(h), exact(paid);
+    have resume: forall i:X. forall z:X. forall g:Free(z). forall h:Path<X>(f(z),i). Free(i)
+        by intro(i), intro(z), intro(g), intro(h), rewrite < h, exact(push(z,g));
+    exact(cycle(|i:X| forall k:fn<z:meta X>(Free(z),Path<X>(f(z),i))->C. C,
+        |k:fn<z:meta X>(Free(z),Path<X>(f(z),f(x)))->C| k(x,seed,@builtin_refl(f(x))),
+        |i:X| |ih:fn(fn<z:meta X>(Free(z),Path<X>(f(z),i))->C)->C|
+        |k:fn<z:meta X>(Free(z),Path<X>(f(z),f(i)))->C|
+            ih(|z:X| |g:Free(z)| |h:Path<X>(f(z),i)| k(i,resume(i,z,g,h),@builtin_refl(f(i)))),
+        |z:X| |g:Free(z)| |h:Path<X>(f(z),x)| use(z,g,h,issue(z,h),
+            latch(z,g,issue(z,h),read(port(f(z)),issue(z,h))))));
+}
+
+// Existence of a free trajectory alone does not say which phase a
+// real scanner stores. If each rejected trial permits another funded
+// attempt, it reaches a latch no later than any supplied successful
+// endpoint. The obtained witness is both tried and accepted.
+public theorem yardstick_scan(
+    X:Type,Void:Type,f:fn(X)->X,OK:fn(X)->Type,Try:fn(X)->Type,Held:fn(X)->Type,
+    split:fn<i:meta X,T:meta Type>(fn(OK(i))->T,fn(fn(OK(i))->Void)->T)->T,
+    advance:fn<i:meta X>(Try(i),fn(OK(i))->Void)->Try(f(i)),
+    save:fn<i:meta X>(Try(i),OK(i))->Held(i),
+    x:X,y:X,initial:Try(x),last:OK(y),
+    route:fn<M:meta fn(X)->Type>(M(y),fn<i:meta X>(M(f(i)))->M(i))->M(x),
+    C:Type,use:fn<z:meta X>(Try(z),OK(z),Held(z))->C):C
+proof = route(|i:X| forall h:Try(i). C,
+    |h:Try(y)| use(y,h,last,save(y,h,last)),
+    |i:X| |ih:fn(Try(f(i)))->C| |h:Try(i)|
+        split(i,C,|a:OK(i)| use(i,h,a,save(i,h,a)),|n:fn(OK(i))->Void| ih(advance(i,h,n))),
+    initial);
+
+// The agent reuses a stored input after its own pulse map changes.
+// The same program is still demanded by the same material source.
+// Exactly equality of the two outputs ON THIS INPUT permits reuse.
+public theorem yardstick_reuse(
+    X:Type,f:fn(X)->X,g:fn(X)->X,P:fn(X)->Type,x:X,
+    check:fn<i:meta X>(P(i))->Path<X>(i,x),z:X,paid:P(f(z)),
+    C:Type,use:fn(fn(P(g(z)))->Path<X>(g(z),f(z)),fn(Path<X>(g(z),f(z)))->P(g(z)))->C):C
+proof {
+    have same: forall h:P(g(z)). g(z)==f(z)
+        by intro(h), rewrite(check(f(z),paid)), exact(check(g(z),h));
+    have retry: forall h:Path<X>(g(z),f(z)). P(g(z))
+        by intro(h), rewrite(h), exact(paid);
+    exact(use(same,retry));
+}
+
+// Two frozen inputs, one underlying source. The old input is
+// displaced by a change in the pulse map. A second input is actually
+// accepted by the new map. Injectivity of the old pulse suffices for
+// a strict reversal of the available windows. A ready phase succeeds
+// at every deadline. Only the immediate window e requires readiness.
+// Neither later success nor failure of a displaced phase is assumed.
+public theorem yardstick_turn(
+    K:Type,X:Type,W:Type,Void:Type,e:W,f:fn(K,X)->X,P:fn(X)->Type,L:fn(K,X,W)->Type,
+    unique:fn<i:meta X,j:meta X>(P(i),P(j))->Path<X>(i,j),
+    idle:fn<k:meta K,i:meta X,t:meta W>(P(f(k,i)))->L(k,i,t),
+    check:fn<k:meta K,i:meta X>(L(k,i,e))->P(f(k,i)),
+    c:K,d:K,u:X,v:X,paid:P(f(c,u)),changed:fn(Path<X>(f(d,u),f(c,u)))->Void,found:P(f(d,v)),
+    cancel:fn<i:meta X,j:meta X>(Path<X>(f(c,i),f(c,j)))->Path<X>(i,j),
+    C:Type,use:fn(fn<t:meta W>(L(c,v,t))->L(c,u,t),L(c,u,e),fn(L(c,v,e))->Void,
+        fn<t:meta W>(L(d,u,t))->L(d,v,t),L(d,v,e),fn(L(d,u,e))->Void,
+        fn(Path<X>(u,v))->Void)->C):C
+proof {
+    have same: forall h:Path<X>(u,v). P(f(d,u)) by intro(h), rewrite(h), exact(found);
+    have lost: forall h:P(f(d,u)). Void by intro(h), exact(changed(unique(f(d,u),f(c,u),h,paid)));
+    have apart: forall h:Path<X>(u,v). Void by intro(h), exact(lost(same(h)));
+    have old: forall h:P(f(c,v)). Void by intro(h), exact(apart(cancel(u,v,unique(f(c,u),f(c,v),paid,h))));
+    exact(use(|t:W| |h:L(c,v,t)| idle(c,u,t,paid),idle(c,u,e,paid),
+        |h:L(c,v,e)| old(check(c,v,h)),
+        |t:W| |h:L(d,u,t)| idle(d,v,t,found),idle(d,v,e,found),
+        |h:L(d,u,e)| lost(check(d,u,h)),apart));
+}
+
+// Uncalibrated channels. A hidden relabelling h maps one experiment
+// into the other and is respected by each chosen action. The visible
+// encoders undo the relabelling. An arbitrary recorder may retain the
+// whole transcript, and use it when choosing the next action. No read
+// of that recorder can recover both distinct initial hidden outcomes.
+public theorem yardstick_rename(
+    X:Type,A:Type,I:Type,V:Type,T:Type,Void:Type,h:fn(X)->X,f:fn(A,X)->X,g:fn(A,X)->X,
+    left:fn(X)->V,right:fn(X)->V,choose:fn(I,T)->A,put:fn(T,V)->T,
+    link:fn<a:meta A,i:meta X>()->Path<X>(g(a,h(i)),h(f(a,i))),
+    hide:fn<i:meta X>()->Path<V>(right(h(i)),left(i)),
+    x:X,diff:fn(Path<X>(x,h(x)))->Void,r:T,y:X,z:X,p:T,q:T,
+    run:fn<M:meta fn(X,X,T,T)->Type>(M(x,h(x),put(r,left(x)),put(r,right(h(x)))),
+        fn<b:meta I,i:meta X,j:meta X,u:meta T,v:meta T>(M(i,j,u,v))->M(
+            f(choose(b,u),i),g(choose(b,v),j),
+            put(u,left(f(choose(b,u),i))),put(v,right(g(choose(b,v),j)))))->M(y,z,p,q),
+    C:Type,use:fn(Path<T>(p,q),
+        fn<d:meta fn(T)->X>(Path<X>(d(p),x),Path<X>(d(q),h(x)))->Void)->C):C
+proof {
+    have initial: put(r,left(x))==put(r,right(h(x))) by rewrite(hide(x)), reflexivity;
+    have next: forall b:I. forall i:X. forall j:X. forall u:T. forall v:T.
+          forall a:Path<X>(j,h(i)). forall k:Path<T>(u,v). g(choose(b,v),j)==h(f(choose(b,u),i))
+        by intro(b), intro(i), intro(j), intro(u), intro(v), intro(a), intro(k), rewrite(a),
+           rewrite(k), exact(link(choose(b,v),i));
+    have save: forall b:I. forall i:X. forall j:X. forall u:T. forall v:T.
+          forall a:Path<X>(j,h(i)). forall k:Path<T>(u,v).
+          put(u,left(f(choose(b,u),i)))==put(v,right(g(choose(b,v),j)))
+        by intro(b), intro(i), intro(j), intro(u), intro(v), intro(a), intro(k),
+           rewrite(next(b,i,j,u,v,a,k)), rewrite(hide(f(choose(b,u),i))), rewrite(k), reflexivity;
+    have same: p==q by exact(run(
+        |i:X,j:X,u:T,v:T| forall w:fn(Path<X>(j,h(i)),Path<T>(u,v))->Path<T>(p,q). p==q,
+        |w:fn(Path<X>(h(x),h(x)),Path<T>(put(r,left(x)),put(r,right(h(x)))))->Path<T>(p,q)|
+            w(@builtin_refl(h(x)),initial),
+        |b:I| |i:X| |j:X| |u:T| |v:T| |ih:fn(fn(Path<X>(j,h(i)),Path<T>(u,v))->Path<T>(p,q))->Path<T>(p,q)|
+        |w:fn(Path<X>(g(choose(b,v),j),h(f(choose(b,u),i))),
+            Path<T>(put(u,left(f(choose(b,u),i))),put(v,right(g(choose(b,v),j)))))->Path<T>(p,q)|
+            ih(|a:Path<X>(j,h(i))| |k:Path<T>(u,v)| w(next(b,i,j,u,v,a,k),save(b,i,j,u,v,a,k))),
+        |a:Path<X>(z,h(y))| |k:Path<T>(p,q)| k));
+    have join: forall i:X. forall j:X. forall k:X. forall a:Path<X>(i,j). forall b:Path<X>(i,k). j==k
+        by intro(i), intro(j), intro(k), intro(a), intro(b), rewrite < a, exact(b);
+    have across: forall d:fn(T)->X. forall a:Path<X>(d(p),x). d(q)==x
+        by intro(d), intro(a), rewrite < same, exact(a);
+    have impossible: forall d:fn(T)->X. forall a:Path<X>(d(p),x). forall b:Path<X>(d(q),h(x)). x==h(x)
+        by intro(d), intro(a), intro(b), exact(join(d(q),x,h(x),across(d,a),b));
+    exact(use(same,|d:fn(T)->X| |a:Path<X>(d(p),x)| |b:Path<X>(d(q),h(x))| diff(impossible(d,a,b))));
+}
+
+// The old candidate still yields its program followed by a single
+// contribution from the joined carrier. Q is the effective signal
+// (e.g. a residue, not the unreduced emission). Cancellation is
+// required only at the old output. A non-neutral contribution is
+// equivalent both to displacing that output and to losing some
+// deadline, with an explicit immediate loss in the forward direction.
+public theorem yardstick_signal(
+    X:Type,Q:Type,W:Type,Void:Type,z:Q,d:Q,add:fn(X,Q)->X,f:fn(X)->X,g:fn(X)->X,
+    P:fn(X)->Type,L:fn(X,W)->Type,e:W,u:X,paid:P(f(u)),
+    join:Path<X>(g(u),add(f(u),d)),unit:Path<X>(add(f(u),z),f(u)),
+    cancel:fn<i:meta Q,j:meta Q>(Path<X>(add(f(u),i),add(f(u),j)))->Path<Q>(i,j),
+    unique:fn<i:meta X,j:meta X>(P(i),P(j))->Path<X>(i,j),
+    idle:fn<t:meta W>(P(g(u)))->L(u,t),check:fn(L(u,e))->P(g(u)),
+    C:Type,use:fn(fn(Path<Q>(d,z))->Path<X>(g(u),f(u)),
+        fn(Path<X>(g(u),f(u)))->Path<Q>(d,z),
+        fn(fn(Path<Q>(d,z))->Void,L(u,e))->Void,
+        fn<t:meta W>(fn(L(u,t))->Void,Path<Q>(d,z))->Void)->C):C
+proof {
+    have same: forall h:Path<Q>(d,z). g(u)==f(u)
+        by intro(h), rewrite(join), rewrite(h), exact(unit);
+    have reduce: forall h:Path<X>(g(u),f(u)). add(f(u),d)==add(f(u),z)
+        by intro(h), rewrite(unit), rewrite < join, exact(h);
+    have restored: forall h:Path<Q>(d,z). P(g(u)) by intro(h), rewrite(same(h)), exact(paid);
+    exact(use(same,|h:Path<X>(g(u),f(u))| cancel(d,z,reduce(h)),
+        |n:fn(Path<Q>(d,z))->Void| |a:L(u,e)| n(cancel(d,z,reduce(unique(g(u),f(u),check(a),paid)))),
+        |t:W| |n:fn(L(u,t))->Void| |h:Path<Q>(d,z)| n(idle(t,restored(h)))));
+}
+
+// Transfer an already correct horizon test to the controller that
+// sees only equality with its own pre-pulse marker u. O(i) is the
+// physical trial at i. Uniqueness is needed only for successful
+// inputs. The horizon index is never passed to either controller.
+public theorem yardstick_control(
+    X:Type,N:Type,Void:Type,z:N,s:fn(N)->N,O:fn(X)->Type,W:fn(N)->Type,
+    f:fn(X)->X,seek:fn(X)->X,trace:fn(X)->X,u:X,stored:O(u),
+    only:fn<i:meta X>(O(i))->Path<X>(i,u),
+    stop:fn<i:meta X>(O(i))->Path<X>(seek(i),i),
+    scan:fn<i:meta X>(fn(O(i))->Void)->Path<X>(seek(i),f(i)),
+    rest:fn<i:meta X>(Path<X>(i,u))->Path<X>(trace(i),i),
+    pulse:fn<i:meta X>(fn(Path<X>(i,u))->Void)->Path<X>(trace(i),f(i)),
+    test:fn<i:meta X,T:meta Type>(fn(Path<X>(i,u))->T,fn(fn(Path<X>(i,u))->Void)->T)->T,
+    x:X,n:N,y:X,q:X,
+    path:fn<M:meta fn(N,X,X)->Type>(M(z,x,x),
+        fn<m:meta N,i:meta X,j:meta X>(M(m,i,j))->M(s(m),seek(i),trace(j)))->M(n,y,q),
+    realize:fn(W(n))->O(y),sound:fn(O(y))->W(n),
+    C:Type,use:fn(Path<X>(y,q),fn(W(n))->O(q),fn(O(q))->W(n))->C):C
+proof {
+    have ready: forall i:X. forall h:Path<X>(i,u). O(i) by intro(i), intro(h), rewrite(h), exact(stored);
+    have still: forall i:X. forall h:Path<X>(i,u). seek(i)==trace(i)
+        by intro(i), intro(h), rewrite(stop(i,ready(i,h))), rewrite(rest(i,h)), reflexivity;
+    have moving: forall i:X. forall a:fn(O(i))->Void. forall b:fn(Path<X>(i,u))->Void. seek(i)==trace(i)
+        by intro(i), intro(a), intro(b), rewrite(scan(i,a)), rewrite(pulse(i,b)), reflexivity;
+    have agree: forall i:X. seek(i)==trace(i)
+        by intro(i), exact(test(i,Path<X>(seek(i),trace(i)),still(i),
+            |b:fn(Path<X>(i,u))->Void| moving(i,|a:O(i)| b(only(i,a)),b)));
+    have grow: forall m:N. forall i:X. forall j:X. forall h:Path<X>(i,j). seek(i)==trace(j)
+        by intro(m), intro(i), intro(j), intro(h), rewrite(h), exact(agree(j));
+    have same: y==q by exact(path(|m:N,i:X,j:X| i==j,@builtin_refl(x),grow));
+    have attain: forall h:W(n). O(q) by intro(h), rewrite < same, exact(realize(h));
+    have reflect: forall a:O(q). O(y) by intro(a), rewrite(same), exact(a);
+    exact(use(same,attain,|a:O(q)| sound(reflect(a))));
+}
+
+// One preparation tick exposes a stale trace whenever the pulse
+// moves the real ready phase. Conversely passing this tick with
+// a wrong marker forces that phase to be fixed by the pulse.
+public theorem yardstick_stale(
+    X:Type,Void:Type,O:fn(X)->Type,f:fn(X)->X,trace:fn(X,X)->X,u:X,v:X,paid:O(u),
+    only:fn<i:meta X>(O(i))->Path<X>(i,u),
+    hold:fn<i:meta X>()->Path<X>(trace(i,i),i),
+    push:fn<i:meta X,j:meta X>(fn(Path<X>(i,j))->Void)->Path<X>(trace(i,j),f(i)),
+    wrong:fn(Path<X>(u,v))->Void,
+    C:Type,use:fn(O(trace(u,u)),fn(O(trace(u,v)))->Path<X>(f(u),u),
+        fn(Path<X>(f(u),u))->O(trace(u,v)))->C):C
+proof {
+    have ok: O(trace(u,u)) by rewrite(hold(u)), exact(paid);
+    have detect: forall a:O(trace(u,v)). f(u)==u
+        by intro(a), rewrite < push(u,v,wrong), exact(only(trace(u,v),a));
+    have idle: forall a:Path<X>(f(u),u). O(trace(u,v))
+        by intro(a), rewrite(push(u,v,wrong)), rewrite(a), exact(paid);
+    exact(use(ok,detect,idle));
+}
+
+// k attached identical carriers act by k applications of f.
+// Derive the composition law from the successor equations alone.
+public theorem yardstick_combine(
+    X:Type,N:Type,z:N,s:fn(N)->N,add:fn(N,N)->N,f:fn(X)->X,h:fn(N,X)->X,
+    unit:fn<k:meta N>()->Path<N>(add(k,z),k),
+    plus:fn<k:meta N,m:meta N>()->Path<N>(add(k,s(m)),s(add(k,m))),
+    idle:fn<i:meta X>()->Path<X>(h(z,i),i),
+    more:fn<m:meta N,i:meta X>()->Path<X>(h(s(m),i),f(h(m,i))),
+    k:N,d:N,time:fn<M:meta fn(N)->Type>(M(z),fn<m:meta N>(M(m))->M(s(m)))->M(d),
+    u:X):h(add(k,d),u)==h(d,h(k,u))
+proof {
+    have start: h(add(k,z),u)==h(z,h(k,u)) by rewrite(unit(k)), rewrite(idle(h(k,u))), reflexivity;
+    have next: forall m:N. forall a:Path<X>(h(add(k,m),u),h(m,h(k,u))).
+          h(add(k,s(m)),u)==h(s(m),h(k,u))
+        by intro(m), intro(a), rewrite(plus(k,m)), rewrite(more(add(k,m),u)),
+           rewrite(more(m,h(k,u))), rewrite(a), reflexivity;
+    exact(time(|m:N| h(add(k,m),u)==h(m,h(k,u)),start,next));
+}
+
+// f is the old action, g is the composite after d attachments,
+// and h is their extra action. The old and new calibrated phases
+// p,q agree exactly on a return of the source x under h. Even a
+// single preserved comparison at the immediate window forces return.
+public theorem yardstick_period(
+    X:Type,W:Type,f:fn(X)->X,g:fn(X)->X,h:fn(X)->X,x:X,p:X,q:X,
+    compose:fn<i:meta X>()->Path<X>(g(i),h(f(i))),
+    old:Path<X>(f(p),x),fresh:Path<X>(g(q),x),
+    cancel:fn<i:meta X,j:meta X>(Path<X>(g(i),g(j)))->Path<X>(i,j),
+    L:fn(X,W)->Type,R:fn(X,W)->Type,e:W,
+    ready:fn<i:meta X,t:meta W>(Path<X>(f(i),x))->L(i,t),
+    now:fn<i:meta X>(Path<X>(g(i),x))->R(i,e),zero:fn<i:meta X>(R(i,e))->Path<X>(g(i),x),
+    C:Type,use:fn(fn(Path<X>(p,q))->Path<X>(h(x),x),fn(Path<X>(h(x),x))->Path<X>(p,q),
+        fn(fn(fn<t:meta W>(L(q,t))->L(p,t),R(q,e))->R(p,e))->Path<X>(h(x),x))->C):C
+proof {
+    have atOld: g(p)==h(x) by rewrite(compose(p)), rewrite(old), reflexivity;
+    have turn: forall a:Path<X>(g(p),x). h(x)==x by intro(a), rewrite < atOld, exact(a);
+    have again: forall a:Path<X>(p,q). g(p)==x by intro(a), rewrite(a), exact(fresh);
+    have same: forall a:Path<X>(h(x),x). g(p)==g(q)
+        by intro(a), rewrite(atOld), rewrite(a), rewrite(fresh), reflexivity;
+    exact(use(|a:Path<X>(p,q)| turn(again(a)),|a:Path<X>(h(x),x)| cancel(p,q,same(a)),
+        |keep:fn(fn<t:meta W>(L(q,t))->L(p,t),R(q,e))->R(p,e)|
+        turn(zero(p,keep(|t:W| |b:L(q,t)| ready(p,t,old),now(q,fresh))))));
+}
+
+// A return at x need not be a return everywhere. It propagates
+// along transformations commuting with the extra action h.
+// Reaching every old output is sufficient for pointwise agreement.
+public theorem yardstick_uniform(
+    X:Type,A:Type,h:fn(X)->X,f:fn(X)->X,g:fn(X)->X,shift:fn(A,X)->X,
+    commute:fn<a:meta A,i:meta X>()->Path<X>(h(shift(a,i)),shift(a,h(i))),
+    combine:fn<i:meta X>()->Path<X>(g(i),h(f(i))),
+    x:X,back:Path<X>(h(x),x),u:X,
+    orbit:fn<M:meta fn(X)->Type>(M(x),fn<a:meta A,i:meta X>(M(i))->M(shift(a,i)))->M(f(u))):g(u)==f(u)
+proof {
+    have carry: forall a:A. forall i:X. forall b:Path<X>(h(i),i). h(shift(a,i))==shift(a,i)
+        by intro(a), intro(i), intro(b), rewrite(commute(a,i)), rewrite(b), reflexivity;
+    rewrite(combine(u));
+    exact(orbit(|i:X| h(i)==i,back,carry));
+}
+
+// Pointwise agreement of the actions transports all deadlines,
+// not just the ready phase. Apply also with f and g exchanged to
+// transfer inclusion in both directions.
+public theorem yardstick_windows(
+    X:Type,N:Type,z:N,s:fn(N)->N,f:fn(X)->X,g:fn(X)->X,x:X,L:fn(X,N)->Type,R:fn(X,N)->Type,
+    same:fn<i:meta X>()->Path<X>(f(i),g(i)),
+    zero:fn<i:meta X>(L(i,z))->Path<X>(f(i),x),
+    split:fn<i:meta X,m:meta N,T:meta Type>(L(i,s(m)),fn(Path<X>(f(i),x))->T,fn(L(f(i),m))->T)->T,
+    now:fn<i:meta X,m:meta N>(Path<X>(g(i),x))->R(i,m),
+    push:fn<i:meta X,m:meta N>(R(g(i),m))->R(i,s(m)),
+    n:N,time:fn<M:meta fn(N)->Type>(M(z),fn<m:meta N>(M(m))->M(s(m)))->M(n),
+    u:X,h:L(u,n)):R(u,n)
+proof {
+    have ready: forall i:X. forall a:Path<X>(f(i),x). g(i)==x
+        by intro(i), intro(a), rewrite < same(i), exact(a);
+    have shift: forall i:X. forall m:N. forall a:R(f(i),m). R(g(i),m)
+        by intro(i), intro(m), intro(a), rewrite < same(i), exact(a);
+    exact(time(|m:N| forall i:X. forall a:L(i,m). R(i,m),
+        |i:X| |a:L(i,z)| now(i,z,ready(i,zero(i,a))),
+        |m:N| |ih:fn<i:meta X>(L(i,m))->R(i,m)| |i:X| |a:L(i,s(m))|
+            split(i,m,R(i,s(m)),a,|b:Path<X>(f(i),x)| now(i,s(m),ready(i,b)),
+                |c:L(f(i),m)| push(i,m,shift(i,m,ih(f(i),c)))),u,h));
+}
+
+// At a full turn the group pulse f fixes the trial phase u. Even
+// arbitrarily many preparation ticks then allow only u=x. A single
+// extra action h that moves x can reopen a distinct input u whenever
+// it really issues x after f. No global inverse of h is assumed.
+public theorem yardstick_collapse(
+    X:Type,N:Type,Void:Type,z:N,s:fn(N)->N,f:fn(X)->X,x:X,L:fn(X,N)->Type,
+    zero:fn<i:meta X>(L(i,z))->Path<X>(f(i),x),
+    split:fn<i:meta X,m:meta N,T:meta Type>(L(i,s(m)),fn(Path<X>(f(i),x))->T,fn(L(f(i),m))->T)->T,
+    now:fn<i:meta X,m:meta N>(Path<X>(f(i),x))->L(i,m),
+    u:X,fixed:Path<X>(f(u),u),
+    n:N,time:fn<M:meta fn(N)->Type>(M(z),fn<m:meta N>(M(m))->M(s(m)))->M(n),
+    C:Type,use:fn(fn(L(u,n))->Path<X>(u,x),fn(Path<X>(u,x))->L(u,n),
+        fn<h:meta fn(X)->X>(Path<X>(h(f(u)),x),fn(Path<X>(h(x),x))->Void,L(u,n))->Void)->C):C
+proof {
+    have home: forall a:Path<X>(f(u),x). u==x by intro(a), rewrite < fixed, exact(a);
+    have ready: forall a:Path<X>(u,x). f(u)==x by intro(a), rewrite(fixed), exact(a);
+    have back: forall m:N. forall a:L(f(u),m). L(u,m) by intro(m), rewrite(fixed), intro(a), exact(a);
+    have only: forall a:L(u,n). u==x
+        by exact(time(|m:N| forall a:L(u,m). u==x,
+            |a:L(u,z)| home(zero(u,a)),
+            |m:N| |ih:fn(L(u,m))->Path<X>(u,x)| |a:L(u,s(m))|
+                split(u,m,Path<X>(u,x),a,home,|b:L(f(u),m)| ih(back(m,b)))));
+    have join: forall h:fn(X)->X. forall i:X. forall j:X. forall k:X. forall a:Path<X>(h(i),k).
+          forall b:Path<X>(i,j). h(j)==k
+        by intro(h), intro(i), intro(j), intro(k), intro(a), intro(b), rewrite < b, exact(a);
+    exact(use(only,|a:Path<X>(u,x)| now(u,n,ready(a)),
+        |h:fn(X)->X| |a:Path<X>(h(f(u)),x)| |g:fn(Path<X>(h(x),x))->Void| |b:L(u,n)|
+            g(join(h,f(u),x,x,a,ready(only(b))))));
+}

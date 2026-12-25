@@ -728,6 +728,20 @@ Hold the action fixed across two decisions, for example starting the second carr
 
 The completed checks cover [executable circuits](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Motive.lean) and [all two-vertex graphs](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/MotiveAnchor.lean). The participant experiment is a proposal. No participant results are assumed here.
 
+### Did the source change or did the offers change? {#yardstick-trial}
+
+[P] For the [working reference experiment](../core/foundations/internal-value#yardstick-origin) fix an eight-position dial, description 1 and contribution 1 from each active carrier in advance. Keep payment, input assignments and acceptance rule fixed. Run from a blank through the first phase record. Fork the state. Connect the newborn in one branch and leave it disconnected in the other. Compare at equal ticks and separately after each confirmed write.
+
+[T] Opening takes one step. The first record of reference 7 appears at step 5. At step 6 the connected branch rejects the old reference. Until another write it has no certified judgment. At step 14 it records 6. The disconnected branch retains 7. Use a fresh preparation and the writer's actual response on each test.
+
+* **Fixed offers.** Start from phases 5 and 3. With one preparation tick only 5 works before connection and only 3 after recalibration. With three ticks both succeed under both arrangements. Test all eight starting positions as well.
+* **Memory transplant.** Keep three active carriers. Start from phase 6 and allow one tick. Sample 6 permits the write. A transplant of 7 causes an extra advance and the write fails. Repeat with eight active carriers from phase 1. The transplant should leave the reply unchanged.
+* **Code exchange.** Exchange both names of the outcomes before launch. Predictions persist. Swap just the returning symbols after storing the success sample. Matching can no longer recognize success. Count refusals due to incorrect payment and an occupied site separately.
+
+If both offers and receiver changed between observations, replay both the old and new pair on **each** saved receiver. Record four answers about persistence of the old advantage on the original distinguishing trial. A change only upon switching the receiver isolates its contribution. If either substitution alone changes the outcome or only their combination does, the two original observations cannot support a unique attribution. Without access to the old states this test remains open.
+
+The [executable experiment](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Yardstick.lean) compares the trajectory with independent counting one division at a time. [Witness search](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/YardstickOrder.lean) is tested on all 5,832 systems with three states, two commands and one binary probe. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionYardstick.vr) independently checks logical conditions for calibration, revision, recurrence and crossed comparisons. These are model tests. Transfer to another source requires independent evidence about its coupling, records and available interventions.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

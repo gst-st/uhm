@@ -936,6 +936,38 @@ parametric arguments with independent type contracts and mutations,
 including adaptive probes under a closed observable transition.
 The full orbit, arithmetic and finite graph proofs are in Lean.
 
+## Can an acquired reference survive the source's own reproduction?
+
+[Port](../ActicaYardstickPort.lean) obtains a success sample from a
+paid direct write. [Loop](../ActicaYardstickLoop.lean) implements the
+subsequent search by self-application. Each successful trial records
+the input to the write and supplies an actual pending child. Joining
+the group changes its displacement by the child's emission. Leaving
+the child disconnected controls for the write and elapsed time.
+[Change](../ActicaYardstickChange.lean) characterizes strict reversal
+on fixed offers. [Formation](../ActicaYardstickFormation.lean) and
+[Growth](../ActicaYardstickGrowth.lean) give the exact trajectory and
+certification times under fresh supplies. The timing formula is used
+only by the proof and the test rig.
+
+[Use](../ActicaYardstickUse.lean) derives correct transfer using only
+the stored phase in the controller, including the case where every
+transplant is invisible. [Period](../ActicaYardstickPeriod.lean) and
+[Outcome](../ActicaYardstickOutcome.lean) give the period of the entire
+opportunity order on the generated trajectory, including contraction
+and reopening. This assumes synchronous additive coupling. A fixed
+future response is the named outcome when invoking the earlier
+pressure criterion. The positive observation remains operational.
+
+[Order](../ActicaYardstickOrder.lean) and [Bound](../ActicaYardstickBound.lean)
+derive directed implication at every depth, its fixed point, a finite
+test with a behavioural cover and constructive loss witnesses.
+The action audit runs [self-application and transplant trials](checks/Yardstick.lean)
+and [all three-state two-command single-bit systems](checks/YardstickOrder.lean).
+[Verum](ActionYardstick.vr) rechecks the parametric implications with
+independently pinned types and a rejected mutation per declaration.
+The concrete port arithmetic and full finite-depth bound are in Lean.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)
