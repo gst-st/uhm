@@ -1060,6 +1060,166 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def division(name):
+        """Pooling decisions, fresh-input debits and the lower signal threshold."""
+        a, b, c, d, f, g, i, j, k, p, r, s, t, u, v, x, y, z = 'abcdfgijkprstuvxyz'
+        m, le, win, pred = map(op, ('m', 'L', 'W', 'M'))
+
+        def amounts(names):
+            return [(key, 'Q') for key in names]
+
+        def over(names, body):
+            return quantify(amounts(names), body)
+
+        def eq(lhs, rhs):
+            return 'id', 'Q', lhs, rhs
+
+        def deny(prop):
+            return arity(prop, 'Void')
+
+        result = ('C', universe)
+        void = ('Void', universe)
+        add = ('m', arity('Q', 'Q', 'Q'))
+        order = ('L', arity('Q', 'Q', universe))
+        world = [('Q', universe), void, add, (z, 'Q')]
+        absurd = ('absurd', quantify([result], arity('Void', 'C')))
+        right = ('right', over(u, eq(m(u, z), u)))
+        if name in ('forbid', 'winner'):
+            relation = ('W', arity('Q', 'Q', universe))
+            exclusive = ('exclusive', over('uv', arity(win(u, v), win(v, u), 'Void')))
+            shares = [*amounts('xyd'), ('positive', deny(eq(d, z)))]
+            if name == 'forbid':
+                lone = over(u, arity(deny(eq(u, z)), win(u, z)))
+                pool = over('ijuv', arity(win(i, j), win(u, v), win(m(i, u), m(j, v))))
+                return telescope([
+                    *world, relation, right, exclusive, ('lone', lone), ('pool', pool), *shares,
+                    ('larger', eq(y, m(x, d))), ('win', win(x, y))], 'Void')
+            cancel = over('iuv', arity(eq(m(i, u), m(i, v)), eq(u, v)))
+            occupied = over('ij', arity(win(i, j), eq(i, z), 'Void'))
+            solo = over('iju', arity(win(i, j), win(u, z), win(m(i, u), j)))
+            total = quantify([*amounts('ij'), result], arity(
+                deny(eq(i, j)), arity(win(i, j), 'C'), arity(win(j, i), 'C'), 'C'))
+            return telescope([
+                *world, relation, right, ('cancel', cancel), exclusive, ('occupied', occupied),
+                ('unopposed', solo), ('total', total), *shares, ('larger', eq(x, m(y, d))), absurd], win(x, y))
+
+        trans = ('trans', over('ijk', arity(le(i, j), le(j, k), le(i, k))))
+        plus = ('plus', over('ijk', arity(le(i, j), le(m(i, k), m(j, k)))))
+        prefix = ('prefix', over('ijk', arity(le(j, k), le(m(i, j), m(i, k)))))
+        assoc = ('assoc', over('ijk', eq(m(m(i, j), k), m(i, m(j, k)))))
+        cancel = ('cancel', over('ijk', arity(le(m(i, j), m(i, k)), le(j, k))))
+        part = ('part', over('ij', le(i, m(i, j))))
+        gap = le(m(s, g), t)
+        balance = le(m(t, p), m(s, r))
+        reserve = [(b, 'Q'), ('base', le(m(z, b), b))]
+
+        def path(growth):
+            return quantify([('M', arity('Q', 'Q', universe))], arity(pred(z, b), growth, pred(d, f)))
+
+        if name == 'debit':
+            return telescope([
+                ('Q', universe), add, order, trans, plus, assoc, cancel, *amounts('stgrp'),
+                ('gap', gap), ('balance', balance)], le(m(g, p), r))
+        if name == 'series':
+            grow = over('urstgp', arity(pred(u, r), gap, balance, pred(m(u, g), p)))
+            return telescope([
+                ('Q', universe), add, (z, 'Q'), order, trans, plus, prefix, assoc, cancel,
+                *reserve, *amounts('df'), ('path', path(grow))], le(m(d, f), b))
+        if name == 'exhaust':
+            def copies(portion):
+                tick = over(u, arity(pred(u), pred(m(u, portion))))
+                return quantify([('M', arity('Q', universe))], arity(pred(z), tick, pred(d)))
+
+            escape = over(d, arity(copies(v), deny(le(d, r)), 'C'))
+            arch = quantify([*amounts('vr'), result], arity(deny(eq(v, z)), escape, 'C'))
+            grow = over('urp', arity(pred(u, r), le(m(g, p), r), pred(m(u, g), p)))
+            runs = quantify([(d, 'Q'), result], arity(copies(g), over(f, arity(path(grow), 'C')), 'C'))
+            return telescope([
+                *world, order, trans, prefix, assoc, part, ('arch', arch), *reserve,
+                (g, 'Q'), ('positive', deny(eq(g, z))), ('runs', runs)], 'Void')
+
+        def positive(value):
+            return deny(le(value, z))
+
+        live = ('alive', positive(c))
+        base = ('base', le(m(c, c), m(c, c)))
+        if name == 'below':
+            compare = quantify([result], arity(arity(le(d, c), 'C'), arity(le(c, d), 'C'), 'C'))
+            use = over(s, arity(deny(le(s, c)), le(s, m(c, c)), deny(le(a, s)), le(m(s, g), a), 'C'))
+            return telescope([
+                *world, order, right, trans, plus, prefix, cancel, *amounts('cdga'), live,
+                ('part', positive(d)), ('positive', positive(g)), ('room', le(m(m(c, d), g), a)),
+                base, ('compare', compare), result, ('use', use)], 'C')
+        if name == 'successor':
+            reaches = le(a, m(c, d))
+            none = over(d, arity(positive(d), deny(reaches), 'Void'))
+            decide = quantify([(d, 'Q'), result], arity(arity(reaches, 'C'), arity(deny(reaches), 'C'), 'C'))
+            diff = quantify([(t, 'Q'), result], arity(
+                deny(le(t, a)), over(d, arity(eq(t, m(a, d)), 'C')), 'C'))
+            least = over(d, arity(positive(d), le(g, d)))
+            rise = over(t, arity(deny(le(t, a)), le(m(a, g), t)))
+            return telescope([
+                *world, order, right, prefix, cancel, *amounts('cag'), live, ('above', deny(le(a, c))),
+                ('cut', eq(a, m(c, g))), ('none', none), ('decide', decide), ('difference', diff),
+                absurd, result, ('use', arity(positive(g), le(a, m(c, c)), least, rise, 'C'))], 'C')
+        if name == 'floor':
+            difference = over(d, arity(eq(i, m(j, d)), positive(d), deny(le(i, j)), 'C'))
+            compare = quantify([*amounts('ij'), result], arity(arity(le(i, j), 'C'), difference, 'C'))
+            outputs = over(t, arity(deny(le(t, a)), le(t, m(a, a)), gap))
+            no_gap = over('sg', arity(deny(le(s, c)), le(s, m(c, c)), positive(g), outputs, 'Void'))
+            return telescope([
+                *world, order, right, trans, prefix, cancel, part, ('compare', compare), absurd,
+                *amounts('ca'), live, base, ('noGap', no_gap)], le(a, c))
+
+        e, w, q = 'ewq'
+        cons, pay, snoc, rev, reverse = map(op, ('cons', 'Pay', 'snoc', 'rev', 'B'))
+        types = [('Q', universe), ('W', universe)]
+        words = [(e, 'W'), ('cons', arity('Q', 'W', 'W'))]
+        paid = ('Pay', arity('W', 'Q', universe))
+        dv = [(d, 'Q'), (v, 'W')]
+        cost = over(i, arity(pay(w, i), le(c, i)))
+        enough = over(i, arity(le(c, i), pay(w, i)))
+        if name == 'probe':
+            residue = quantify([*amounts('ij'), result], arity(
+                le(i, j), over(r, arity(eq(j, m(i, r)), 'C')), 'C'))
+            spend = quantify([*dv, (u, 'Q')], arity(pay(v, u), pay(cons(d, v), m(d, u))))
+            first = over(u, arity(eq(i, m(d, u)), pay(v, u), 'C'))
+            peel = quantify([*dv, (i, 'Q'), result], arity(pay(cons(d, v), i), first, 'C'))
+            grow = quantify([*dv, (s, 'Q')], arity(pred(v, s), pred(cons(d, v), m(d, s))))
+            word = quantify([('M', arity('W', 'Q', universe))], arity(pred(e, z), grow, pred(w, c)))
+            return telescope([
+                *types, add, (z, 'Q'), *words, order, paid, assoc, ('free', over(i, le(z, i))), prefix,
+                ('residue', residue), ('empty', over(i, pay(e, i))), ('spend', spend), ('peel', peel),
+                (w, 'W'), (c, 'Q'), ('word', word), result, ('use', arity(cost, enough, 'C'))], 'C')
+        if name == 'restore':
+            move = arity('W', 'Q', 'Q', 'Q', 'Q', universe)
+            flip = quantify(dv, ('id', 'W', rev(cons(d, v)), snoc(rev(v), d)))
+            idle = over('ij', reverse(e, i, j, i, j))
+            last = quantify([(v, 'W'), *amounts('dijrt')], arity(
+                reverse(v, i, j, m(d, r), t), reverse(snoc(v, d), i, j, r, m(d, t))))
+            start = over('ij', pred(e, i, j, i, j))
+            extend = quantify([*dv, *amounts('ijrt')], arity(
+                pred(v, i, m(d, j), r, t), pred(cons(d, v), m(d, i), j, r, t)))
+            path = quantify([('M', move)], arity(start, extend, pred(w, x, y, p, q)))
+            return telescope([
+                *types, add, *words, ('snoc', arity('W', 'Q', 'W')), ('rev', arity('W', 'W')),
+                ('base', ('id', 'W', rev(e), e)), ('flip', flip), ('B', move), ('empty', idle), ('last', last),
+                (w, 'W'), *amounts('xypq'), ('path', path)], reverse(rev(w), q, p, y, x))
+        if name == 'verdict':
+            comm = over('ij', eq(m(i, j), m(j, i)))
+            anti = over('ij', arity(le(i, j), le(j, i), eq(i, j)))
+            compare = quantify([result], arity(arity(le(c, y), 'C'), arity(le(y, c), 'C'), 'C'))
+            left, right_pay, strict, tie = pay(w, x), pay(w, y), deny(le(x, y)), eq(x, y)
+            use = arity(arity(left, deny(right_pay), strict),
+                        arity(strict, left), arity(strict, right_pay, 'Void'),
+                        arity(left, right_pay, tie), arity(tie, left), arity(tie, right_pay), 'C')
+            return telescope([
+                *types, void, add, order, paid, ('comm', comm), trans, plus, prefix, cancel,
+                ('anti', anti), *amounts('xyc'), ('total', eq(m(x, y), m(c, c))), (w, 'W'),
+                ('cost', cost), ('pay', enough), ('compare', compare),
+                ('absurd', arity('Void', left)), result, ('use', use)], 'C')
+        raise ValueError(name)
+
     def channel(name):
         """Shared physical outcomes, finite representative lists and hidden dependence."""
         a, b, d, e, h, i, j, k, l, o, p, q, s, t, u, w, x, y, z = 'abdehijklopqstuwxyz'
@@ -3742,6 +3902,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'division_' + name: (lambda key=name: division(key))
+               for name in ('forbid', 'winner', 'debit', 'series', 'exhaust', 'below', 'successor', 'floor',
+                            'probe', 'restore', 'verdict')},
             **{'channel_' + name: (lambda key=name: channel(key))
                for name in ('overlap', 'predict', 'cover', 'compose', 'pack', 'bypass',
                             'return', 'reduce', 'levels', 'lift')},
@@ -4311,6 +4474,52 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # Let every positive amount beat zero, but let the smaller of
+        # two positive shares win. Merely preserving the first win
+        # gives no way to test the pooled tie at (1+1,2+0).
+        ('ActionDivision.vr', 'pi-id', 'division_forbid', None,
+         '(W(i,j),W(u,v))->W(m(i,u),m(j,v))', '(W(i,j),W(u,v))->W(i,j)'),
+        # If zero may win, strict less-than meets all the remaining
+        # conditions and no solo win against zero triggers pooling.
+        ('ActionDivision.vr', 'pi-id', 'division_winner', None,
+         '(W(i,j),Path<Q>(i,z))->Void', '(W(i,j),Path<Q>(i,j))->Void'),
+        # Reusing the delivered t as funding lets 1 become 2 from
+        # empty reserves, with a claimed shortfall of one.
+        ('ActionDivision.vr', 'pi-id', 'division_debit', None,
+         'balance:L(m(t,p),m(s,r))', 'balance:L(m(t,p),m(s,m(r,t)))'),
+        # Start with one, spend one to turn 1 into 2. Carrying the
+        # pre-trial reserve forward would retain the spent unit.
+        ('ActionDivision.vr', 'pi-id', 'division_series', None,
+         'L(m(t,p),m(s,r)))->M(m(u,g),p)', 'L(m(t,p),m(s,r)))->M(m(u,g),r)'),
+        # The empty run exists for every requested horizon if the
+        # obligation to deliver that many debits is dropped.
+        ('ActionDivision.vr', 'pi-id', 'division_exhaust', None,
+         'M(m(u,g),p))->M(d,f))->C)->C', 'M(m(u,g),p))->M(z,f))->C)->C'),
+        # c=d=g=1 and a=2 on the integers leave no intermediate
+        # sample when the extra gap has not been reserved.
+        ('ActionDivision.vr', 'pi-id', 'division_below', None,
+         'room:L(m(m(c,d),g),a)', 'room:L(m(c,d),a)'),
+        # c=2, a=4, g=2. Merely excluding increments below c instead
+        # of below a misses d=1 and the allowed return t=5.
+        ('ActionDivision.vr', 'pi-id', 'division_successor', None,
+         'fn(L(a,m(c,d)))->Void)->Void', 'fn(L(c,m(c,d)))->Void)->Void'),
+        # For c=2, a=3 the largest input 4 can return 4 for free.
+        # Service on that input alone misses the smaller allowed 3.
+        ('ActionDivision.vr', 'pi-id', 'division_floor', None,
+         'fn(L(s,c))->Void,L(s,m(c,c)),fn(L(g,z))->Void',
+         'fn(L(s,c))->Void,Path<Q>(s,m(c,c)),fn(L(g,z))->Void'),
+        # Skipping the head in the running sum prices a single unit
+        # at zero, even though the empty source cannot pay it.
+        ('ActionDivision.vr', 'pi-id', 'division_probe', None,
+         'M(cons(d,v),m(d,s))', 'M(cons(d,v),s)'),
+        # With string concatenation, removing a then b from "ab"
+        # leaves "ba" in the other account. It cannot pay a first.
+        ('ActionDivision.vr', 'pi-id', 'division_restore', None,
+         '):B(rev(w),q,p,y,x)', '):B(w,q,p,y,x)'),
+        # Calibrating to x alone lets x=1 and y=2 both pay a
+        # single unit despite unequal shares.
+        ('ActionDivision.vr', 'pi-id', 'division_verdict', None,
+         'total:Path<Q>(m(x,y),m(c,c))', 'total:Path<Q>(m(x,y),m(c,y))'),
         # An idle physical step preserves the original occupants.
         # The two logical successors can have disjoint private slots.
         ('ActionNecessity.vr', 'pi-id', 'channel_overlap', None,

@@ -271,7 +271,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaPredictPair', 'ActicaPredictFusion', 'ActicaPredictTrial',
            'ActicaNecessityRelay', 'ActicaNecessityScale', 'ActicaNecessityTwin',
            'ActicaNecessityBirth', 'ActicaNecessitySplit', 'ActicaNecessityMeeting',
-           'ActicaNecessityRelative', 'ActicaNecessityReturn', 'ActicaNecessitySelection')
+           'ActicaNecessityRelative', 'ActicaNecessityReturn', 'ActicaNecessitySelection',
+           'ActicaDivisionRule', 'ActicaDivisionAccess', 'ActicaDivisionSource',
+           'ActicaDivisionCycle', 'ActicaDivisionBatch', 'ActicaDivisionService',
+           'ActicaDivisionContact', 'ActicaDivisionProbe', 'ActicaDivisionDevice')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -348,6 +351,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/Predictive.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/Necessity.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/Division.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -625,6 +630,22 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.NecessityMeeting.' + name for name in ('debt', 'peak'))
         public.update('UHM.NecessityReturn.' + name for name in (
             'tier', 'Levels', 'route', 'signal', 'Restores'))
+        public.update('UHM.DivisionRule.' + name for name in (
+            'Verdict', 'Pools', 'Unopposed', 'Strict', 'Recorded'))
+        public.update('UHM.DivisionAccess.' + name for name in (
+            'Reach', 'Saturated', 'Generated', 'twoThree', 'act', 'execute', 'Allowed'))
+        public.update('UHM.DivisionSource.' + name for name in ('wins', 'rule', 'act', 'source'))
+        public.update('UHM.DivisionCycle.' + name for name in (
+            'Pair', 'shift', 'pair', 'phase', 'base', 'lane', 'clamp', 'act', 'source',
+            'lab', 'start', 'low', 'code', 'device'))
+        public.update('UHM.DivisionBatch.' + name for name in (
+            'Paid', 'Batch', 'Service', 'Sustained', 'Uniform'))
+        public.update('UHM.DivisionContact.' + name for name in (
+            'Record', 'Erasing', 'Available', 'Transfer'))
+        public.update('UHM.DivisionProbe.' + name for name in (
+            'Move', 'Runs', 'Outcome', 'Probe', 'Replicates'))
+        public.update('UHM.DivisionDevice.' + name for name in (
+            'Debit', 'test', 'release', 'Output', 'natural'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

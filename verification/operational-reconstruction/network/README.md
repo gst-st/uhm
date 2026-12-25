@@ -648,6 +648,67 @@ transports allowed paths and does not assert existence of a path.
 Lean constructs the bands and representatives and proves the complete
 equivalences on the ordered stock scale.
 
+## Which operations give the division and return laws?
+
+[Stock access](../ActicaDivisionAccess.lean) starts with the entire
+stock at one port. Successful forward commands move exactly the finite
+sums of permitted portions that fit. Two-way access differs even on the
+integers. With portions two and three it covers every division at total
+three or higher. The lifted action checks a candidate remainder and
+rejects invalid transfers. Its rejected state is terminal.
+
+Two independent arguments identify the comparison.
+
+* [Rule](../ActicaDivisionRule.lean) uses one symmetric comparison,
+  exclusive decisions, a response on unequal pairs and no victory from
+  an empty port. Among such rules, preservation under adding a solo
+  winner is equivalent to full pooling and selects strict advantage.
+  [Source](../ActicaDivisionSource.lean) verifies on actual binary
+  actions that the diagonal, Joint, SelfReproCert on unequal pairs and
+  conservation on crossed inputs leave opposite rankings possible.
+* [Probe](../ActicaDivisionProbe.lean) makes the test out of a transfer
+  word that produces equal portions. [Device](../ActicaDivisionDevice.lean)
+  runs the same requests on both parts. Here a refused debit is an
+  answer with no change to the accounts. Every successful debit is
+  unwound, including the prefix before refusal. Refund failure is
+  separately represented and proved unreachable for an exact debit.
+  The temporary controller can retain its calls. Only the final amount
+  crosses the predictive boundary. Equal parts are recombined by design.
+  [Contact](../ActicaDivisionContact.lean) proves the effect of keeping
+  a common erasure symbol instead. It also characterizes the required
+  reachability up to exchange of ports.
+
+[Batch](../ActicaDivisionBatch.lean) charges each actual transition
+against signal plus reserve. A fresh copy of the same input arrives at
+each shot and the output is removed. For each history and every allowed
+input, some fixed reserve must permit all finite batch lengths. A
+uniform per-shot deficit bounds length. If a later band starts below
+the initial lower edge, either it contains an input below that edge or
+the gap to the edge is itself a least positive portion. The proof needs
+no decision procedure for density. One return without net gain follows
+from the upper endpoint. The [closed cycle](../ActicaDivisionCycle.lean)
+shows why this conclusion fails for ordinary repeatability even when
+the total stock is exactly conserved.
+
+[Service](../ActicaDivisionService.lean) constructs a uniform receiver
+using the [class layout](../ActicaNecessityReturn.lean). It restores
+the same reserve after each delivery. DivisionDevice.capacity combines
+this construction with the executable comparator. Its replication
+premise requires equal forward cuts at every affordable size, including
+smaller scales. The count assumes the finite menus and decidable reply
+equality of the handoff theorem. Existence of an encoding does not
+certify the cost of its controller or a strategy for every disturbance.
+
+[Integer controls](checks/Division.lean) exhaust 511 positive probe
+compositions, 8,705 divisions, 66 directional checks, 9,504 open batch
+instances and 256 closed cycles. [Verum](ActionDivision.vr) checks 11
+pinned implications with a rejected mutation each. These cover the
+two comparison arguments, refund, accumulated debit, exhaustion and
+the lower edge argument. Lean supplies the actual contact language,
+the relation between the local accounting and service, the tie policy
+and the full capacity equivalence. Neither checker supplies empirical
+evidence for the physical premises.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

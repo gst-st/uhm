@@ -515,6 +515,30 @@ $$
 
 Before contact an inward step removes one unit of remaining distance and an outward step adds one. Once the marks coincide, no continuation separates them. This explains why the maximum over prefixes matters. At a deadline of $d$ steps the **only** successful word consists of $d$ inward steps. Self-application attains this time using only the coincidence reading. The [proof for all words](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaNecessityMeeting.lean) leaves the physical demand for a handoff explicit. A source allowed to keep moving outward can avoid it indefinitely. The earlier distinctions lost at contact cannot be recovered by returning the later two-class predictor.
 
+## Does self-application select the larger share? {#division-choice}
+
+**[T] What has to survive composition.** Suppose the two ports use the same comparison with their roles exchanged. At most one wins, unequal amounts produce a winner and an empty port cannot win. Under these conditions the following tests are [equivalent](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaDivisionRule.lean).
+
+1. A winning side keeps its victory when a second unopposed winner joins it.
+2. Combining any two comparisons won by the same side preserves that victory.
+3. Exactly the larger share wins.
+
+For if $x$ beats $y=x+d$ with $d>0$, the unopposed $d$ beats zero. Adding that victory to the first one would let $y$ beat itself. Conversely, addition preserves a strict advantage. This criterion concerns an entire comparison rule, including the pooled trials. On a capped apparatus the relevant sums must be accessible.
+
+**[T] Independence.** Two [binary actions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaDivisionSource.lean) exchange their two registers under self-application. Both satisfy the joint Actica conditions and the Autogeny certificate on unequal pairs. On crossed inputs $(x,y)$ and $(y,x)$ with $0<x<y$, one puts $y$ first, the other $x$. Both preserve the sum on this comparison. The second favors the smaller positive side and still lets a nonempty side beat an empty one. It fails the first test above. Self-application alone leaves this interaction undetermined. A [shared transfer probe](./law-selection#division-probe) supplies an independent way to realize the first rule.
+
+### A closed cycle can amplify every return {#division-cycle}
+
+**[T]** In the [two-account source](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaDivisionCycle.lean), use integer amounts $c>0$ and $2c\le a$. The signal and its companion hold $2a$ in total. Self-application alternates indefinitely between
+
+$$
+(a+1,a-1)\quad\longleftrightarrow\quad(2c,2a-2c).
+$$
+
+Both the Actica action and the Autogeny certificate use this actual cycle. The first coordinate falls into two disjoint bands. Every return from $(c,2c]$ to the initial $(a,2a]$ amplifies the signal. Its companion pays the difference and recovers it on the next leg. The whole circuit needs no external supply. Changing the reference and encoding to start with the lower band admits a realization without net gain at the same total budget.
+
+Thus even repeated return with exact conservation of the total does not determine the sign of the change at a single port. The [open delivery condition](./law-selection#division-delivery) removes the previous output before the next trial. Which boundary the apparatus actually implements is an [experimental question](../../reference/falsifiability#division-trial).
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

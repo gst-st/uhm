@@ -186,40 +186,52 @@ private theorem apartLevels {i j : Nat} (x : Band (tier a i) (tier a i) z)
     (Nat.le_of_not_gt fun lt => x.1 (s.trans y.2 (mono s a (i:=j+1) lt)))
     (Nat.le_of_not_gt fun lt => y.1 (s.trans x.2 (mono s a (i:=i+1) lt)))
 
+/-- Keep the code table available independently of the receiver.
+The class of the preparation occupies the lowest band. -/
+theorem layout [DecidableEq Y] (pa : a ≠ 0) (room : Fits (tier a n) b)
+    (cs : List A) (menu : ∀ i, i ∈ cs) (is : List I) (tests : ∀ i, i ∈ is)
+    (size : Size S o n) :
+    ∃ c : List A → Q, c [] = a ∧ (∀ p, Fits (c p+c p) b) ∧ (∀ p, Fits a (c p)) ∧
+      (∀ p, signal c p (c p+c p)) ∧
+      (∀ p q, Touch (signal c) p q → atWord S o p = atWord S o q) ∧
+      (∀ p q, atWord S o p = atWord S o q → c p = c q) := by
+  obtain ⟨f,l,k⟩ := numbering cs menu is tests size
+  obtain ⟨g,e,lt,inj⟩ := renumber (atWord S o []) f l k
+  let c := fun p => tier a (g (atWord S o p))
+  refine ⟨c,?_,fun p => s.trans (mono s a (i:=g (atWord S o p)+1) (lt _)) room,
+    fun p => mono s a (Nat.zero_le _),fun p => high s _ (positive s pa _),?_,?_⟩
+  · unfold c; rw [e]; rfl
+  · rintro p q ⟨_,i,j⟩
+    exact inj (apartLevels s i j)
+  exact fun _ _ t => congrArg (fun v => tier a (g v)) t
+
 theorem sufficient [DecidableEq Y] (pa : a ≠ 0) (room : Fits (tier a n) b)
     (cs : List A) (menu : ∀ i, i ∈ cs) (is : List I) (tests : ∀ i, i ∈ is)
     (size : Size S o n) (back : ∀ p, ∃ w, atWord S o (p++w) = atWord S o []) :
     Restores S o a b := by
-  obtain ⟨f,l,k⟩ := numbering cs menu is tests size
-  obtain ⟨g,e,lt,inj⟩ := renumber (atWord S o []) f l k
-  let c := fun p => tier a (g (atWord S o p))
-  have init : c [] = a := by unfold c; rw [e]; rfl
-  have present (p) : signal c p (c p+c p) := high s _ (positive s pa _)
-  have agree {p q} (ov : Touch (signal c) p q) : atWord S o p = atWord S o q := by
-    obtain ⟨_,i,j⟩ := ov
-    exact inj (apartLevels s i j)
+  obtain ⟨c,init,top,lower,present,agree,constant⟩ := layout s pa room cs menu is tests size
   have device : ∃ D, Reliable S o (signal c) D := by
     apply (feasible _ _ _).mpr
     refine ⟨fun p => ⟨_,present p⟩,?_,?_⟩
     · intro p q t i
-      exact ((AccessProfile.same _ _ _ _).mp (agree t)) _ (.seed i)
+      exact ((AccessProfile.same _ _ _ _).mp (agree p q t)) _ (.seed i)
     rintro z ⟨p,r⟩ b'
     refine ⟨c (p++[b']) + c (p++[b']),fun q v => ?_⟩
     have eq : atWord S o (q++[b']) = atWord S o (p++[b']) :=
-      congrArg (push S o b') (agree (p:=q) (q:=p) ⟨z,v,r⟩)
-    unfold signal c
-    rw [eq]
+      congrArg (push S o b') (agree q p ⟨z,v,r⟩)
+    unfold signal
+    rw [constant _ _ eq]
     exact present (p++[b'])
   obtain ⟨d,ok⟩ := device
-  refine ⟨c,init,fun p => s.trans (mono s a (i:=g (atWord S o p)+1) (lt _)) room,d,ok,?_⟩
+  refine ⟨c,init,top,d,ok,?_⟩
   intro p
   obtain ⟨w,t⟩ := back p
   obtain ⟨z,path⟩ := (trace ok (present p) w).1
   have hit := (trace ok (present p) w).2 z path
-  have eq : c (p++w) = c [] := congrArg (fun v => tier a (g v)) t
+  have eq := constant _ _ t
   change Band (c (p++w)) (c (p++w)) z at hit
   rw [eq] at hit
-  have lo : Fits (c []) (c p) := by rw [init]; exact mono s a (Nat.zero_le _)
+  have lo : Fits (c []) (c p) := by rw [init]; exact lower p
   exact ⟨w,_,z,present p,path,hit,s.trans hit.2 (s.add lo lo)⟩
 
 theorem capacity [DecidableEq Y] (pa : a ≠ 0) (lim : Levels a b n)

@@ -1,0 +1,368 @@
+// If y = x + d, pool a purported win by x with the win by d
+// against zero. The resulting equal shares cannot win. No totality,
+// comparability of arbitrary amounts or cancellation is needed here.
+public theorem division_forbid(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,W:fn(Q,Q)->Type,
+    right:fn<u:meta Q>()->Path<Q>(m(u,z),u),
+    exclusive:fn<u:meta Q,v:meta Q>(W(u,v),W(v,u))->Void,
+    lone:fn<u:meta Q>(fn(Path<Q>(u,z))->Void)->W(u,z),
+    pool:fn<i:meta Q,j:meta Q,u:meta Q,v:meta Q>(W(i,j),W(u,v))->W(m(i,u),m(j,v)),
+    x:Q,y:Q,d:Q,positive:fn(Path<Q>(d,z))->Void,larger:Path<Q>(y,m(x,d)),win:W(x,y)):Void
+proof {
+    have joined: W(m(x,d),y)
+        by rewrite < right(y), exact(pool(x,y,d,z,win,lone(d,positive)));
+    have fix: forall u:Q. forall h:Path<Q>(y,u). forall w:W(u,y). W(y,y)
+        by intro(u), intro(h), rewrite < h, intro(w), exact(w);
+    have tie: W(y,y) by exact(fix(m(x,d),larger,joined));
+    exact(exclusive(y,y,tie,tie));
+}
+
+// Here even the unopposed win must be derived. Zero cannot win, so
+// d beats zero. Cancellation makes x and y distinct. The only pooling
+// needed to eliminate the wrong branch is addition of a solo win.
+public theorem division_winner(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,W:fn(Q,Q)->Type,
+    right:fn<u:meta Q>()->Path<Q>(m(u,z),u),
+    cancel:fn<i:meta Q,u:meta Q,v:meta Q>(Path<Q>(m(i,u),m(i,v)))->Path<Q>(u,v),
+    exclusive:fn<u:meta Q,v:meta Q>(W(u,v),W(v,u))->Void,
+    occupied:fn<i:meta Q,j:meta Q>(W(i,j),Path<Q>(i,z))->Void,
+    unopposed:fn<i:meta Q,j:meta Q,u:meta Q>(W(i,j),W(u,z))->W(m(i,u),j),
+    total:fn<i:meta Q,j:meta Q,C:meta Type>(fn(Path<Q>(i,j))->Void,fn(W(i,j))->C,fn(W(j,i))->C)->C,
+    x:Q,y:Q,d:Q,positive:fn(Path<Q>(d,z))->Void,larger:Path<Q>(x,m(y,d)),
+    absurd:fn<C:meta Type>(Void)->C):W(x,y)
+proof {
+    have solo: W(d,z) by exact(total(d,z,W(d,z),positive,|h:W(d,z)| h,
+        |h:W(z,d)| absurd(W(d,z),occupied(z,d,h,@builtin_refl(z)))));
+    have same: forall h:Path<Q>(x,y). m(y,d)==m(y,z)
+        by intro(h), rewrite < larger, rewrite(right(y)), exact(h);
+    have apart: forall h:Path<Q>(x,y). Void
+        by intro(h), exact(positive(cancel(y,d,z,same(h))));
+    have fix: forall w:W(m(y,d),x). W(x,x)
+        by rewrite < larger, intro(w), exact(w);
+    have tie: forall h:W(y,x). W(x,x)
+        by intro(h), exact(fix(unopposed(y,x,d,h,solo)));
+    exact(total(x,y,W(x,y),apart,|h:W(x,y)| h,
+        |h:W(y,x)| absurd(W(x,y),exclusive(x,x,tie(h),tie(h)))));
+}
+
+// One fresh sample s, isolated output t. The rest of the stock
+// goes from r to p. The reserve must fund the whole shortfall g.
+public theorem division_debit(
+    Q:Type,m:fn(Q,Q)->Q,L:fn(Q,Q)->Type,
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j))->L(m(i,k),m(j,k)),
+    assoc:fn<i:meta Q,j:meta Q,k:meta Q>()->Path<Q>(m(m(i,j),k),m(i,m(j,k))),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    s:Q,t:Q,g:Q,r:Q,p:Q,gap:L(m(s,g),t),balance:L(m(t,p),m(s,r))):L(m(g,p),r)
+proof {
+    have spent: L(m(m(s,g),p),m(s,r))
+        by exact(trans(m(m(s,g),p),m(t,p),m(s,r),plus(m(s,g),t,p,gap),balance));
+    have due: L(m(s,m(g,p)),m(s,r)) by rewrite < assoc(s,g,p), exact(spent);
+    exact(cancel(s,m(g,p),r,due));
+}
+
+// Accumulate the actual shortfalls, which may change from trial to
+// trial. The path carries only the accumulated amount and the reserve.
+// Each step receives a fresh s. No retired t is added to the next p.
+public theorem division_series(
+    Q:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j))->L(m(i,k),m(j,k)),
+    prefix:fn<i:meta Q,j:meta Q,k:meta Q>(L(j,k))->L(m(i,j),m(i,k)),
+    assoc:fn<i:meta Q,j:meta Q,k:meta Q>()->Path<Q>(m(m(i,j),k),m(i,m(j,k))),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    b:Q,base:L(m(z,b),b),d:Q,f:Q,
+    path:fn<M:meta fn(Q,Q)->Type>(M(z,b),
+        fn<u:meta Q,r:meta Q,s:meta Q,t:meta Q,g:meta Q,p:meta Q>(
+            M(u,r),L(m(s,g),t),L(m(t,p),m(s,r)))->M(m(u,g),p))->M(d,f)
+    ):L(m(d,f),b)
+proof {
+    have local: forall s:Q. forall t:Q. forall g:Q. forall p:Q. forall r:Q.
+          forall a:L(m(s,g),t). forall h:L(m(t,p),m(s,r)). L(m(s,m(g,p)),m(s,r))
+        by intro(s), intro(t), intro(g), intro(p), intro(r), intro(a), intro(h),
+           rewrite < assoc(s,g,p),
+           exact(trans(m(m(s,g),p),m(t,p),m(s,r),plus(m(s,g),t,p,a),h));
+    have grow: forall u:Q. forall r:Q. forall s:Q. forall t:Q. forall g:Q. forall p:Q.
+          forall ih:L(m(u,r),b). forall a:L(m(s,g),t). forall h:L(m(t,p),m(s,r)).
+          L(m(m(u,g),p),b)
+        by intro(u), intro(r), intro(s), intro(t), intro(g), intro(p), intro(ih), intro(a), intro(h),
+           rewrite(assoc(u,g,p)), exact(trans(m(u,m(g,p)),m(u,r),b,
+               prefix(u,m(g,p),r,cancel(s,m(g,p),r,local(s,t,g,p,r,a,h))),ih));
+    exact(path(|u:Q,r:Q| L(m(u,r),b),base,grow));
+}
+
+// A different run may be offered for each requested number of trials.
+// Every run must start with b and each debit must cover the SAME g.
+// The only growth principle used is Archimedean escape for positive
+// portions. Neither an infinite path nor a minimum unit is assumed.
+public theorem division_exhaust(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    prefix:fn<i:meta Q,j:meta Q,k:meta Q>(L(j,k))->L(m(i,j),m(i,k)),
+    assoc:fn<i:meta Q,j:meta Q,k:meta Q>()->Path<Q>(m(m(i,j),k),m(i,m(j,k))),
+    part:fn<i:meta Q,j:meta Q>()->L(i,m(i,j)),
+    arch:fn<v:meta Q,r:meta Q,C:meta Type>(fn(Path<Q>(v,z))->Void,fn<d:meta Q>(
+        fn<M:meta fn(Q)->Type>(M(z),fn<u:meta Q>(M(u))->M(m(u,v)))->M(d),
+        fn(L(d,r))->Void)->C)->C,
+    b:Q,base:L(m(z,b),b),g:Q,positive:fn(Path<Q>(g,z))->Void,
+    runs:fn<d:meta Q,C:meta Type>(
+        fn<M:meta fn(Q)->Type>(M(z),fn<u:meta Q>(M(u))->M(m(u,g)))->M(d),
+        fn<f:meta Q>(fn<M:meta fn(Q,Q)->Type>(M(z,b),
+            fn<u:meta Q,r:meta Q,p:meta Q>(M(u,r),L(m(g,p),r))->M(m(u,g),p))->M(d,f))->C)->C
+    ):Void
+proof {
+    have grow: forall u:Q. forall r:Q. forall p:Q.
+          forall ih:L(m(u,r),b). forall h:L(m(g,p),r). L(m(m(u,g),p),b)
+        by intro(u), intro(r), intro(p), intro(ih), intro(h), rewrite(assoc(u,g,p)),
+           exact(trans(m(u,m(g,p)),m(u,r),b,prefix(u,m(g,p),r,h),ih));
+    exact(arch(g,b,Void,positive,|d:Q|
+        |made:fn<M:meta fn(Q)->Type>(M(z),fn<u:meta Q>(M(u))->M(m(u,g)))->M(d)|
+        |tooMuch:fn(L(d,b))->Void|
+        runs(d,Void,made,|f:Q| |path:fn<M:meta fn(Q,Q)->Type>(M(z,b),
+            fn<u:meta Q,r:meta Q,p:meta Q>(M(u,r),L(m(g,p),r))->M(m(u,g),p))->M(d,f)|
+            tooMuch(trans(d,m(d,f),b,part(d,f),path(|u:Q,r:Q| L(m(u,r),b),base,grow))))));
+}
+
+// There is a positive d with c+d strictly below a. Exhibit the
+// remaining positive g explicitly, so (c+d)+g <= a. The allowed
+// sample s = c + min(d,c) can be chosen once and for all. Every
+// returning t at least a will exceed this sample by at least g.
+public theorem division_below(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    right:fn<i:meta Q>()->Path<Q>(m(i,z),i),
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j))->L(m(i,k),m(j,k)),
+    prefix:fn<i:meta Q,j:meta Q,k:meta Q>(L(j,k))->L(m(i,j),m(i,k)),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    c:Q,d:Q,g:Q,a:Q,alive:fn(L(c,z))->Void,part:fn(L(d,z))->Void,positive:fn(L(g,z))->Void,
+    room:L(m(m(c,d),g),a),base:L(m(c,c),m(c,c)),
+    compare:fn<C:meta Type>(fn(L(d,c))->C,fn(L(c,d))->C)->C,
+    C:Type,use:fn<s:meta Q>(fn(L(s,c))->Void,L(s,m(c,c)),fn(L(a,s))->Void,L(m(s,g),a))->C):C
+proof {
+    have pad: forall i:Q. forall j:Q. forall h:L(m(i,j),i). L(m(i,j),m(i,z))
+        by intro(i), intro(j), intro(h), rewrite(right(i)), exact(h);
+    have remove: forall i:Q. forall j:Q. forall h:L(m(i,j),i). L(j,z)
+        by intro(i), intro(j), intro(h), exact(cancel(i,j,z,pad(i,j,h)));
+    have below: forall s:Q. forall h:L(m(s,g),a). forall p:L(a,s). Void
+        by intro(s), intro(h), intro(p), exact(positive(remove(s,g,trans(m(s,g),a,s,h,p))));
+    have smaller: forall h:L(c,d). L(m(m(c,c),g),a)
+        by intro(h), exact(trans(m(m(c,c),g),m(m(c,d),g),a,
+            plus(m(c,c),m(c,d),g,prefix(c,c,d,h)),room));
+    exact(compare(C,
+        |h:L(d,c)| use(m(c,d),|p:L(m(c,d),c)| part(remove(c,d,p)),prefix(c,d,c,h),
+            below(m(c,d),room),room),
+        |h:L(c,d)| use(m(c,c),|p:L(m(c,c),c)| alive(remove(c,c,p)),base,
+            below(m(c,c),smaller(h)),smaller(h))));
+}
+
+// No positive increment of c ends below a. From a = c+g derive
+// that g is positive and no larger than ANY positive portion. Thus
+// a itself is an allowed sample in (c,c+c], and the fixed shortfall
+// g works for every t above a. Only comparisons of known quantities
+// are decided. Existence of an intermediate amount is not decided.
+public theorem division_successor(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    right:fn<i:meta Q>()->Path<Q>(m(i,z),i),
+    prefix:fn<i:meta Q,j:meta Q,k:meta Q>(L(j,k))->L(m(i,j),m(i,k)),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    c:Q,a:Q,g:Q,alive:fn(L(c,z))->Void,above:fn(L(a,c))->Void,cut:Path<Q>(a,m(c,g)),
+    none:fn<d:meta Q>(fn(L(d,z))->Void,fn(L(a,m(c,d)))->Void)->Void,
+    decide:fn<d:meta Q,C:meta Type>(fn(L(a,m(c,d)))->C,fn(fn(L(a,m(c,d)))->Void)->C)->C,
+    difference:fn<t:meta Q,C:meta Type>(fn(L(t,a))->Void,fn<d:meta Q>(Path<Q>(t,m(a,d)))->C)->C,
+    absurd:fn<C:meta Type>(Void)->C,C:Type,
+    use:fn(fn(L(g,z))->Void,L(a,m(c,c)),
+        fn<d:meta Q>(fn(L(d,z))->Void)->L(g,d),
+        fn<t:meta Q>(fn(L(t,a))->Void)->L(m(a,g),t))->C):C
+proof {
+    have trim: forall i:Q. forall j:Q. forall h:L(m(i,j),m(i,z)). L(m(i,j),i)
+        by intro(i), intro(j), rewrite(right(i)), intro(h), exact(h);
+    have small: forall i:Q. forall j:Q. forall u:Q.
+          forall e:Path<Q>(u,m(i,j)). forall h:L(j,z). L(u,i)
+        by intro(i), intro(j), intro(u), intro(e), intro(h), rewrite(e),
+           exact(trim(i,j,prefix(i,j,z,h)));
+    have next: forall d:Q. forall p:fn(L(d,z))->Void. L(a,m(c,d))
+        by intro(d), intro(p), exact(decide(d,L(a,m(c,d)),|h:L(a,m(c,d))| h,
+            |n:fn(L(a,m(c,d)))->Void| absurd(L(a,m(c,d)),none(d,p,n))));
+    have align: forall d:Q. forall h:L(a,m(c,d)). L(m(c,g),m(c,d))
+        by intro(d), intro(h), rewrite < cut, exact(h);
+    have least: forall d:Q. forall p:fn(L(d,z))->Void. L(g,d)
+        by intro(d), intro(p), exact(cancel(c,g,d,align(d,next(d,p))));
+    have rise: forall t:Q. forall n:fn(L(t,a))->Void.
+          forall d:Q. forall e:Path<Q>(t,m(a,d)). L(m(a,g),t)
+        by intro(t), intro(n), intro(d), intro(e), rewrite(e),
+           exact(prefix(a,g,d,least(d,|h:L(d,z)| n(small(a,d,t,e,h)))));
+    exact(use(|h:L(g,z)| above(small(c,g,a,cut,h)),next(c,alive),least,
+        |t:Q| |n:fn(L(t,a))->Void| difference(t,L(m(a,g),t),n,rise(t,n))));
+}
+
+// Combine the two regimes without asking whether there exists a
+// proper intermediate amount. noGap is the consequence of repeatable
+// service and exhaustion for EACH admissible input s. It only rules
+// out a uniform positive shortfall over all allowed outputs. First
+// show that every input reaches a. Then, if a=c+g with g positive,
+// every positive d covers g. The input a now contradicts noGap.
+public theorem division_floor(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    right:fn<i:meta Q>()->Path<Q>(m(i,z),i),
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    prefix:fn<i:meta Q,j:meta Q,k:meta Q>(L(j,k))->L(m(i,j),m(i,k)),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    part:fn<i:meta Q,j:meta Q>()->L(i,m(i,j)),
+    compare:fn<i:meta Q,j:meta Q,C:meta Type>(fn(L(i,j))->C,
+        fn<d:meta Q>(Path<Q>(i,m(j,d)),fn(L(d,z))->Void,fn(L(i,j))->Void)->C)->C,
+    absurd:fn<C:meta Type>(Void)->C,
+    c:Q,a:Q,alive:fn(L(c,z))->Void,base:L(m(c,c),m(c,c)),
+    noGap:fn<s:meta Q,g:meta Q>(fn(L(s,c))->Void,L(s,m(c,c)),fn(L(g,z))->Void,
+        fn<t:meta Q>(fn(L(t,a))->Void,L(t,m(a,a)))->L(m(s,g),t))->Void
+    ):L(a,c)
+proof {
+    have pad: forall d:Q. forall h:L(m(c,d),c). L(m(c,d),m(c,z))
+        by intro(d), intro(h), rewrite(right(c)), exact(h);
+    have strict: forall d:Q. forall p:fn(L(d,z))->Void. forall h:L(m(c,d),c). Void
+        by intro(d), intro(p), intro(h), exact(p(cancel(c,d,z,pad(d,h))));
+    have lowerPart: forall i:Q. forall j:Q. forall d:Q. forall e:Path<Q>(i,m(j,d)). L(j,i)
+        by intro(i), intro(j), intro(d), intro(e), rewrite(e), exact(part(j,d));
+    have above: forall t:Q. forall h:fn(L(t,a))->Void. L(a,t)
+        by intro(t), intro(h), exact(compare(t,a,L(a,t),|p:L(t,a)| absurd(L(a,t),h(p)),
+            |d:Q| |e:Path<Q>(t,m(a,d))| |p:fn(L(d,z))->Void| |n:fn(L(t,a))->Void|
+            lowerPart(t,a,d,e)));
+    have shift: forall s:Q. forall g:Q. forall t:Q. forall e:Path<Q>(a,m(s,g)).
+          forall h:L(a,t). L(m(s,g),t)
+        by intro(s), intro(g), intro(t), intro(e), intro(h), rewrite < e, exact(h);
+    have lower: forall s:Q. forall l:fn(L(s,c))->Void. forall u:L(s,m(c,c)). L(a,s)
+        by intro(s), intro(l), intro(u), exact(compare(a,s,L(a,s),|h:L(a,s)| h,
+            |g:Q| |e:Path<Q>(a,m(s,g))| |p:fn(L(g,z))->Void| |n:fn(L(a,s))->Void|
+            absurd(L(a,s),noGap(s,g,l,u,p,
+                |t:Q| |h:fn(L(t,a))->Void| |b:L(t,m(a,a))| shift(s,g,t,e,above(t,h))))));
+    have cap: L(a,m(c,c)) by exact(lower(m(c,c),strict(c,alive),base));
+    have least: forall g:Q. forall e:Path<Q>(a,m(c,g)). forall d:Q. forall p:fn(L(d,z))->Void. L(g,d)
+        by intro(g), intro(e), intro(d), intro(p), exact(compare(d,c,L(g,d),
+            |h:L(d,c)| cancel(c,g,d,shift(c,g,m(c,d),e,lower(m(c,d),strict(d,p),prefix(c,d,c,h)))),
+            |v:Q| |k:Path<Q>(d,m(c,v))| |f:fn(L(v,z))->Void| |n:fn(L(d,c))->Void|
+            trans(g,c,d,cancel(c,g,c,shift(c,g,m(c,c),e,cap)),lowerPart(d,c,v,k))));
+    have raise: forall g:Q. forall t:Q. forall d:Q. forall f:Path<Q>(t,m(a,d)).
+          forall h:L(g,d). L(m(a,g),t)
+        by intro(g), intro(t), intro(d), intro(f), intro(h), rewrite(f), exact(prefix(a,g,d,h));
+    have rise: forall g:Q. forall e:Path<Q>(a,m(c,g)). forall t:Q.
+          forall h:fn(L(t,a))->Void. forall b:L(t,m(a,a)). L(m(a,g),t)
+        by intro(g), intro(e), intro(t), intro(h), intro(b), exact(compare(t,a,L(m(a,g),t),
+            |k:L(t,a)| absurd(L(m(a,g),t),h(k)),
+            |d:Q| |f:Path<Q>(t,m(a,d))| |p:fn(L(d,z))->Void| |n:fn(L(t,a))->Void|
+            raise(g,t,d,f,least(g,e,d,p))));
+    exact(compare(a,c,L(a,c),|h:L(a,c)| h,
+        |g:Q| |e:Path<Q>(a,m(c,g))| |p:fn(L(g,z))->Void| |n:fn(L(a,c))->Void|
+        absurd(L(a,c),noGap(a,g,n,cap,p,rise(g,e)))));
+}
+
+// One word of transfers, annotated only with the sum of the
+// requested portions. Pay records that all transfers can run.
+// Its only laws are payment of the empty word and the introduction
+// and elimination rules for one exact withdrawal at the head.
+public theorem division_probe(
+    Q:Type,W:Type,m:fn(Q,Q)->Q,z:Q,e:W,cons:fn(Q,W)->W,L:fn(Q,Q)->Type,Pay:fn(W,Q)->Type,
+    assoc:fn<i:meta Q,j:meta Q,k:meta Q>()->Path<Q>(m(m(i,j),k),m(i,m(j,k))),
+    free:fn<i:meta Q>()->L(z,i),
+    prefix:fn<i:meta Q,j:meta Q,k:meta Q>(L(j,k))->L(m(i,j),m(i,k)),
+    residue:fn<i:meta Q,j:meta Q,C:meta Type>(L(i,j),fn<r:meta Q>(Path<Q>(j,m(i,r)))->C)->C,
+    empty:fn<i:meta Q>()->Pay(e,i),
+    spend:fn<d:meta Q,v:meta W,u:meta Q>(Pay(v,u))->Pay(cons(d,v),m(d,u)),
+    peel:fn<d:meta Q,v:meta W,i:meta Q,C:meta Type>(Pay(cons(d,v),i),
+        fn<u:meta Q>(Path<Q>(i,m(d,u)),Pay(v,u))->C)->C,
+    w:W,c:Q,word:fn<M:meta fn(W,Q)->Type>(M(e,z),
+        fn<d:meta Q,v:meta W,s:meta Q>(M(v,s))->M(cons(d,v),m(d,s)))->M(w,c),
+    C:Type,use:fn(fn<i:meta Q>(Pay(w,i))->L(c,i),fn<i:meta Q>(L(c,i))->Pay(w,i))->C):C
+proof {
+    have shift: forall d:Q. forall s:Q. forall i:Q. forall u:Q.
+          forall h:Path<Q>(i,m(d,u)). forall k:L(s,u). L(m(d,s),i)
+        by intro(d), intro(s), intro(i), intro(u), intro(h), intro(k),
+           rewrite(h), exact(prefix(d,s,u,k));
+    have forward: forall d:Q. forall v:W. forall s:Q. forall ih:fn<u:meta Q>(Pay(v,u))->L(s,u).
+          forall i:Q. forall h:Pay(cons(d,v),i). L(m(d,s),i)
+        by intro(d), intro(v), intro(s), intro(ih), intro(i), intro(h),
+           exact(peel(d,v,i,L(m(d,s),i),h,|u:Q| |k:Path<Q>(i,m(d,u))| |p:Pay(v,u)|
+               shift(d,s,i,u,k,ih(u,p))));
+    have backward: forall d:Q. forall v:W. forall s:Q. forall ih:fn<r:meta Q>()->Pay(v,m(s,r)).
+          forall r:Q. Pay(cons(d,v),m(m(d,s),r))
+        by intro(d), intro(v), intro(s), intro(ih), intro(r), rewrite(assoc(d,s,r)),
+           exact(spend(d,v,m(s,r),ih(r)));
+    have run: forall i:Q. forall r:Q. forall h:Path<Q>(i,m(c,r)). Pay(w,i)
+        by intro(i), intro(r), intro(h), rewrite(h),
+           exact(word(|v:W,s:Q| forall u:Q. Pay(v,m(s,u)),|u:Q| empty(m(z,u)),backward,r));
+    exact(use(word(|v:W,s:Q| forall i:Q. forall h:Pay(v,i). L(s,i),
+        |i:Q| |h:Pay(e,i)| free(i),forward),
+        |i:Q| |p:L(c,i)| residue(c,i,Pay(w,i),p,run(i))));
+}
+
+// Run the same successful prefix backwards from the temporary
+// account, with the ports exchanged. Each reversed transfer pays
+// exactly the amount deposited by its forward counterpart.
+public theorem division_restore(
+    Q:Type,W:Type,m:fn(Q,Q)->Q,e:W,cons:fn(Q,W)->W,snoc:fn(W,Q)->W,rev:fn(W)->W,
+    base:Path<W>(rev(e),e),
+    flip:fn<d:meta Q,v:meta W>()->Path<W>(rev(cons(d,v)),snoc(rev(v),d)),
+    B:fn(W,Q,Q,Q,Q)->Type,empty:fn<i:meta Q,j:meta Q>()->B(e,i,j,i,j),
+    last:fn<v:meta W,d:meta Q,i:meta Q,j:meta Q,r:meta Q,t:meta Q>(
+        B(v,i,j,m(d,r),t))->B(snoc(v,d),i,j,r,m(d,t)),
+    w:W,x:Q,y:Q,p:Q,q:Q,
+    path:fn<M:meta fn(W,Q,Q,Q,Q)->Type>(fn<i:meta Q,j:meta Q>()->M(e,i,j,i,j),
+        fn<d:meta Q,v:meta W,i:meta Q,j:meta Q,r:meta Q,t:meta Q>(
+            M(v,i,m(d,j),r,t))->M(cons(d,v),m(d,i),j,r,t))->M(w,x,y,p,q)
+    ):B(rev(w),q,p,y,x)
+proof {
+    have start: forall i:Q. forall j:Q. B(rev(e),j,i,j,i)
+        by intro(i), intro(j), rewrite(base), exact(empty(j,i));
+    have grow: forall d:Q. forall v:W. forall i:Q. forall j:Q. forall r:Q. forall t:Q.
+          forall ih:B(rev(v),t,r,m(d,j),i). B(rev(cons(d,v)),t,r,j,m(d,i))
+        by intro(d), intro(v), intro(i), intro(j), intro(r), intro(t), intro(ih),
+           rewrite(flip(d,v)), exact(last(rev(v),d,t,r,j,i,ih));
+    exact(path(|v:W,i:Q,j:Q,r:Q,t:Q| B(rev(v),t,r,j,i),start,grow));
+}
+
+// Use both directions of division_probe at ONE fixed word w.
+// Under x+y=c+c, left success and right refusal are equivalent to
+// not fitting x into y. Two successes are equivalent to x=y.
+// No share comparison oracle or preference is attached to the word.
+public theorem division_verdict(
+    Q:Type,W:Type,Void:Type,m:fn(Q,Q)->Q,L:fn(Q,Q)->Type,Pay:fn(W,Q)->Type,
+    comm:fn<i:meta Q,j:meta Q>()->Path<Q>(m(i,j),m(j,i)),
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j))->L(m(i,k),m(j,k)),
+    prefix:fn<i:meta Q,j:meta Q,k:meta Q>(L(j,k))->L(m(i,j),m(i,k)),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    anti:fn<i:meta Q,j:meta Q>(L(i,j),L(j,i))->Path<Q>(i,j),
+    x:Q,y:Q,c:Q,total:Path<Q>(m(x,y),m(c,c)),w:W,
+    cost:fn<i:meta Q>(Pay(w,i))->L(c,i),pay:fn<i:meta Q>(L(c,i))->Pay(w,i),
+    compare:fn<C:meta Type>(fn(L(c,y))->C,fn(L(y,c))->C)->C,
+    absurd:fn(Void)->Pay(w,x),C:Type,
+    use:fn(fn(Pay(w,x),fn(Pay(w,y))->Void,L(x,y))->Void,
+        fn(fn(L(x,y))->Void)->Pay(w,x),fn(fn(L(x,y))->Void,Pay(w,y))->Void,
+        fn(Pay(w,x),Pay(w,y))->Path<Q>(x,y),
+        fn(Path<Q>(x,y))->Pay(w,x),fn(Path<Q>(x,y))->Pay(w,y))->C):C
+proof {
+    have swap: m(y,x)==m(c,c) by rewrite(comm(y,x)), exact(total);
+    have down: forall i:Q. forall j:Q. forall e:Path<Q>(m(i,j),m(c,c)).
+          forall h:L(c,i). L(m(c,j),m(c,c))
+        by intro(i), intro(j), intro(e), intro(h), rewrite < e, exact(plus(c,i,j,h));
+    have low: forall i:Q. forall j:Q. forall e:Path<Q>(m(i,j),m(c,c)).
+          forall h:L(c,i). L(j,c)
+        by intro(i), intro(j), intro(e), intro(h), exact(cancel(c,j,c,down(i,j,e,h)));
+    have up: forall h:L(y,c). L(m(c,c),m(c,x))
+        by intro(h), rewrite(comm(c,x)), rewrite < total, exact(prefix(x,y,c,h));
+    have funded: forall h:L(y,c). Pay(w,x)
+        by intro(h), exact(pay(x,cancel(c,c,x,up(h))));
+    have left: forall h:L(c,y). L(x,y)
+        by intro(h), exact(trans(x,c,y,low(y,x,swap,h),h));
+    have win: forall n:fn(L(x,y))->Void. Pay(w,x)
+        by intro(n), exact(compare(Pay(w,x),|h:L(c,y)| absurd(n(left(h))),funded));
+    have tie: forall p:Pay(w,x). forall q:Pay(w,y). x==y
+        by intro(p), intro(q), exact(anti(x,y,left(cost(y,q)),
+            trans(y,c,x,low(x,y,total,cost(x,p)),cost(x,p))));
+    have same: forall e:Path<Q>(x,y). forall h:L(c,y). Pay(w,x)
+        by intro(e), intro(h), rewrite(e), exact(pay(y,h));
+    have both: forall e:Path<Q>(x,y). Pay(w,x)
+        by intro(e), exact(compare(Pay(w,x),same(e),funded));
+    have other: forall e:Path<Q>(x,y). Pay(w,y)
+        by intro(e), rewrite < e, exact(both(e));
+    exact(use(|p:Pay(w,x)| |n:fn(Pay(w,y))->Void| |h:L(x,y)| n(pay(y,trans(c,x,y,cost(x,p),h))),
+        win,|n:fn(L(x,y))->Void| |q:Pay(w,y)| n(left(cost(y,q))),tie,both,other));
+}
