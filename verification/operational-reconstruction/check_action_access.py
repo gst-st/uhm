@@ -285,7 +285,12 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaAutonomyStock', 'ActicaAutonomyLine', 'ActicaAutonomyEncounter',
            'ActicaAutonomyRace', 'ActicaAutonomyBirth', 'ActicaAutonomyBlind',
            'ActicaAutonomySelection', 'ActicaAutonomySource', 'ActicaAutonomyFilter',
-           'ActicaAutonomyDeadline', 'ActicaAutonomyOrder')
+           'ActicaAutonomyDeadline', 'ActicaAutonomyOrder',
+           'ActicaIndividuationTree', 'ActicaIndividuationLinear', 'ActicaIndividuationCoincidence',
+           'ActicaIndividuationLocal', 'ActicaIndividuationBus', 'ActicaIndividuationRepair',
+           'ActicaIndividuationOrigin', 'ActicaIndividuationAgent', 'ActicaIndividuationLimit',
+           'ActicaIndividuationScale', 'ActicaIndividuationWorld', 'ActicaIndividuationOutcome',
+           'ActicaIndividuationDecision', 'ActicaIndividuationRole')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -368,6 +373,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/Receiver.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/Autonomy.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/Individuation.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -696,6 +703,32 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.AutonomySource.' + name for name in (
             'number', 'quick', 'single', 'step', 'turns', 'sequence', 'family', 'factor',
             'copies'))
+        public.update('UHM.IndividuationTree.' + name for name in (
+            'size', 'Context', 'plug', 'extra', 'before', 'after', 'Path',
+            'comb', 'val', 'Reach', 'Associative', 'Variety', 'Change', 'sensor'))
+        public.update('UHM.IndividuationLinear.' + name for name in (
+            'act', 'older', 'younger'))
+        public.update('UHM.IndividuationLocal.' + name for name in (
+            'Channel', 'left', 'right', 'Frames', 'Own', 'Autonomous', 'Commutes',
+            'drive', 'project', 'run', 'Complete'))
+        public.update('UHM.IndividuationLocal.Hidden.' + name for name in (
+            'Cell', 'first', 'second'))
+        public.update('UHM.IndividuationLocal.Exposed.' + name for name in (
+            'first', 'second'))
+        public.update('UHM.IndividuationLocal.Coupled.' + name for name in (
+            'change', 'first', 'second'))
+        public.update('UHM.IndividuationBus.' + name for name in (
+            'Cell', 'Pair', 'Phases', 'hear', 'response', 'packet', 'Private',
+            'tune', 'cycle', 'iterate', 'divisor', 'request', 'correct', 'valid',
+            'regulate', 'horizon', 'Full', 'Quiet', 'deliver'))
+        public.update('UHM.IndividuationOrigin.' + name for name in (
+            'remember', 'record', 'exchange', 'mature', 'first', 'second'))
+        public.update('UHM.IndividuationScale.' + name for name in (
+            'cell', 'pair', 'phases', 'Aligned'))
+        public.update('UHM.IndividuationWorld.' + name for name in (
+            'State', 'interact', 'generate', 'coupling', 'pairAt', 'reading', 'Intrinsic',
+            'differ'))
+        public.add('UHM.IndividuationRole.senior')
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

@@ -680,6 +680,22 @@ Repeat at $m=5$ with six units of material and the same production charge. Both 
 
 [Executable controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Autonomy.lean) compare the first waits, commands and population histories with direct enumeration. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionAutonomy.vr) checks twelve parametric implications including the common phase obstruction, command composition and inheritance. The general deadline laws are proved in Lean. The physical test remains open.
 
+### Can the two sides disagree without receiving different instructions? {#individuation-trial}
+
+**[P]** Start with one occupied place, the description $x=1$, one blank place and two units for production. Use the [same history rule](../core/foundations/law-selection#individuation-birth) at both places. Register the local readings and the binary requests **before** summing signals. The two gains can differ even when both sides are requesting one pulse. Expose only the final phase of each packet to the local controller. Keep the target at zero throughout.
+
+**[T]** The [closed dynamics](../core/foundations/selection-of-dynamics#individuation-criterion) predicts three outcomes.
+
+| Coefficient | Periods | Prediction from the same initial reading |
+|---|---|---|
+| $d=1$ | $(3,3)$ | Both readings stay at one. Both keep requesting. |
+| $d=2$ | $(7,5)$ | The successive readings are $(1,1),(6,3),(4,0),(2,0),(0,0)$. Only the first side requests after the second packet. |
+| $d=4$ | $(21,9)$ | The readings differ. Both stay congruent to one modulo three and neither side stops. |
+
+**Controls fixed before the run.** Erase the pre-birth record at both places. The distinction in periods must disappear. Restore the records and interchange the initial places. The histories must exchange roles. For $d=2$, increase the first gain from five to six. A single pulse from the first side must now advance the second by one. Finally repeat with $x=2$ at the original calibration rule. Every phase in the second row doubles at the same packet count. A separate perturbation by one unit then moves that side off the accessible grid. Test it against zero without changing the calibration.
+
+A discrepancy challenges the stated realization. Before interpreting it, record intermediate leakage, missed packets and failure to retain a local trace. [Executable tests](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Individuation.lean) run the productive operation and compare controls against direct updates. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionIndividuation.vr) checks fifteen parametric implications and altered obligations. Lean proves the arithmetic classification for the entire declared family. No physical device was measured.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

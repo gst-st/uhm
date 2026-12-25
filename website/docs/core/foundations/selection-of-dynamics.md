@@ -606,6 +606,52 @@ A [second interaction](https://github.com/gst-st/uhm/blob/main/verification/oper
 
 The [experiment](../../reference/falsifiability#autonomy-trial) distinguishes the ability to control two futures, its use by local feedback and its advantage in a given environment. The two groups of readings, the birth condition and variation in the population are explicit inputs. These laws explain how an interaction can select separate control. They leave open the origin of the first variant, the division into two physical agents and the formation of their own goals.
 
+## Can identical copies make different decisions? {#individuation-agents}
+
+Two devices start with the same description, reading and rule. Each sends a pulse when its reading differs from the reference. At the reference it stops. Both receive the sum of the emitted signals. Can one decide to stop while the other keeps acting? Can it stay at rest while its partner finishes?
+
+There are three separate tests.
+
+1. **Different histories.** Did the [production step](./law-selection#individuation-birth) leave a usable difference?
+2. **Independent control.** Holding one side's state and input fixed, can we vary the other side's state and input without changing the first side's next state? Can each side restore every local state within the declared range of disturbances?
+3. **Different decisions.** Starting with the same disturbance on both sides, does the [source itself](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationWorld.lean) ever issue different requests without an outside instruction?
+
+**[T]** For separately timed inputs, a local action must preserve the peer's memory and its own result must depend only on its own input and memory. These conditions [characterize the decomposition](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationLocal.lean) into two local transition rules. If the first condition holds and every pair of memories is reachable from one starting point, it suffices to check that acting on opposite sides in either order gives the same result. Without reachability, a hidden constant in the neighbour can affect a decision even when the actions commute.
+
+### How a common signal can carry independent decisions {#individuation-channel}
+
+**[P]** Use the two outputs of the exchange as cyclic lengths $m,n>1$. Each side announces its length once. Both receive the sum and subtract their own contribution. The resulting local pulse sizes are $n$ and $m$. The [channel](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationBus.lean) combines the local requests $i,j$ into a single total $s=ni+mj$. Each side advances by the entire total and retains only its own remainder.
+
+$$
+((a+s)\bmod m,(b+s)\bmod n)
+=((a+ni)\bmod m,(b+mj)\bmod n).
+$$
+
+**[T]** This explains the calibration. Every pulse invisible to the other receiver must be a multiple of its period, already when tested at rest. Subtraction produces the smallest positive such pulse on each side. The two sides can now [use their own readings](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationAgent.lean) after every packet. Observing the raw total or intermediate motion can expose the other side's activity. Independence is relative to the stated memory and sensor boundary.
+
+Write $g=\gcd(m,n)$. The [complete obstruction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationLimit.lean) holds even for time-varying packets. If each contribution separately leaves the other side at rest, every finite history preserves both residues modulo $g$. A pair of valid targets is reachable precisely when both residues match their initial values. No adaptive selection of such packets can cross that boundary. Conversely, [a local comparison](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationRepair.lean) suffices. Send one calibrated pulse on a mismatch and stop at equality. Every reachable pair is restored in at most $\max(m,n)-1$ control steps.
+
+### Which histories produce agents that actually act differently? {#individuation-criterion}
+
+**[P]** Consider the entire [family of operations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationLinear.lean) $a\star b=da+b$ for positive integers $d$ and seed $x>0$. The inherited description remains $x$. The computed lengths are
+
+$$
+m=(d^2+d+1)x,\qquad n=(2d+1)x,\qquad
+\gcd(m,n)=
+\begin{cases}
+3x & d\equiv1\pmod 3,\\
+x & d\not\equiv1\pmod 3 .
+\end{cases}
+$$
+
+The factor three comes from $4(d^2+d+1)=(2d+1)^2+3$. The transition never tests a residue of $d$. For unknown seed size an isolated period can come from either role. Once calibrated, for $d>1$ the older side has a period larger than its pulse size, the younger side a smaller one.
+
+**[T]** Start at $(x,x)$ and take zero as the common reference. The two requests [differ at some step](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationDecision.lean) exactly when $d\not\equiv1\pmod 3$. The first difference occurs before $2d+1$ completed packets. Until either side stops, both request one pulse. On this prefix a [simultaneous first return](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationCoincidence.lean) in that window is impossible. When the condition fails, both keep requesting forever. The periods can nevertheless differ.
+
+The [same condition](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationOutcome.lean) is necessary and sufficient for correction between **all** phase pairs on the grid of multiples of $x$. For arbitrary integer disturbances the test also requires $x=1$. Under [a change of scale](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaIndividuationScale.lean) the number of packets is preserved for scaled inputs and targets. Signal amplitudes change.
+
+Thus one paid birth can produce two operationally independent controllers under a common feedback policy. The [trial](../../reference/falsifiability#individuation-trial) checks what happens if a record is erased or a pulse mistuned. The cyclic response, access to past participation, exchange, retained reference and simultaneous update are explicit assumptions. Only birth is charged here. Separate intentions, subjective experience, unlimited energy and the physical origin of the two regions are outside this result.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

@@ -1,0 +1,414 @@
+// G(i,u) records a tree with i leaves, all carrying the same e,
+// whose binary evaluation is u. p is the left-associated tree.
+// D may be equality or the reflexive transitive closure of rotations
+// towards the left under contexts. Only reachable triples rotate.
+// The first induction appends an arbitrary right subtree to a prefix.
+// The second normalizes the entire tree, keeping the leaf count.
+public theorem individuation_normal(
+    N:Type,X:Type,o:N,e:X,m:fn(N,N)->N,f:fn(X,X)->X,p:fn(N)->X,G:fn(N,X)->Type,D:fn(X,X)->Type,
+    mass:fn<i:meta N,j:meta N,k:meta N>()->Path<N>(m(m(i,j),k),m(i,m(j,k))),
+    base:Path<X>(p(o),e),next:fn<i:meta N>()->Path<X>(p(m(i,o)),f(p(i),e)),
+    join:fn<i:meta N,j:meta N,u:meta X,v:meta X>(G(i,u),G(j,v))->G(m(i,j),f(u,v)),
+    tree:fn<i:meta N,u:meta X,M:meta fn(N,X)->Type>(G(i,u),M(o,e),
+        fn<j:meta N,k:meta N,v:meta X,w:meta X>(G(j,v),G(k,w),M(j,v),M(k,w))->M(m(j,k),f(v,w)))->M(i,u),
+    idle:D(e,e),trans:fn<u:meta X,v:meta X,w:meta X>(D(u,v),D(v,w))->D(u,w),
+    under:fn<u:meta X,v:meta X>(D(u,v))->D(f(u,e),f(v,e)),
+    rotate:fn<i:meta N,j:meta N,k:meta N,u:meta X,v:meta X,w:meta X>(
+        G(i,u),G(j,v),G(k,w))->D(f(u,f(v,w)),f(f(u,v),w)),
+    n:N,x:X,built:G(n,x)):D(x,p(n))
+proof {
+    have start: forall i:N. forall u:X. forall g:G(i,u). forall h:D(u,p(i)). D(f(u,e),p(m(i,o)))
+        by intro(i), intro(u), intro(g), intro(h), rewrite(next(i)), exact(under(u,p(i),h));
+    have step: forall j:N. forall k:N. forall v:X. forall w:X. forall a:G(j,v). forall b:G(k,w).
+          forall l:fn<i:meta N,u:meta X>(G(i,u),D(u,p(i)))->D(f(u,v),p(m(i,j))).
+          forall r:fn<i:meta N,u:meta X>(G(i,u),D(u,p(i)))->D(f(u,w),p(m(i,k))).
+          forall i:N. forall u:X. forall g:G(i,u). forall h:D(u,p(i)). D(f(u,f(v,w)),p(m(i,m(j,k))))
+        by intro(j), intro(k), intro(v), intro(w), intro(a), intro(b), intro(l), intro(r),
+           intro(i), intro(u), intro(g), intro(h), rewrite < mass(i,j,k),
+           exact(trans(f(u,f(v,w)),f(f(u,v),w),p(m(m(i,j),k)),rotate(i,j,k,u,v,w,g,a,b),
+               r(m(i,j),f(u,v),join(i,j,u,v,g,a),l(i,u,g,h))));
+    have append: forall j:N. forall v:X. forall a:G(j,v).
+          forall i:N. forall u:X. forall g:G(i,u). forall h:D(u,p(i)). D(f(u,v),p(m(i,j)))
+        by intro(j), intro(v), intro(a), exact(tree(j,v,|k:N,w:X| forall i:N. forall u:X.
+           forall g:G(i,u). forall h:D(u,p(i)). D(f(u,w),p(m(i,k))),a,start,step));
+    have leaf: D(e,p(o)) by rewrite(base), exact(idle);
+    exact(tree(n,x,|i:N,u:X| D(u,p(i)),built,leaf,
+        |j:N| |k:N| |v:X| |w:X| |a:G(j,v)| |b:G(k,w)| |l:D(v,p(j))| |r:D(w,p(k))|
+            append(k,w,b,j,v,a,l)));
+}
+
+// At a fixed budget n it suffices to check individual turns in
+// context. The two paths lead to the same comb. With D = equality,
+// a path has zero steps and no observation can distinguish the trees.
+public theorem individuation_equal(
+    N:Type,X:Type,Y:Type,G:fn(N,X)->Type,p:fn(N)->X,read:fn(X)->Y,
+    D:fn(X,X)->Type,R:fn(N,X,X)->Type,
+    normal:fn<i:meta N,u:meta X>(G(i,u))->D(u,p(i)),
+    walk:fn<i:meta N,u:meta X,v:meta X,M:meta fn(X)->Type>(G(i,u),D(u,v),M(u),
+        fn<a:meta X,b:meta X>(M(a),R(i,a,b))->M(b))->M(v),
+    n:N,x:X,y:X,left:G(n,x),right:G(n,y),
+    quiet:fn<a:meta X,b:meta X>(R(n,a,b))->Path<Y>(read(a),read(b))):read(x)==read(y)
+proof {
+    have step: forall u:X. forall a:X. forall b:X. forall h:Path<Y>(read(u),read(a)).
+          forall r:R(n,a,b). read(u)==read(b)
+        by intro(u), intro(a), intro(b), intro(h), intro(r), rewrite(h), exact(quiet(a,b,r));
+    have same: forall u:X. forall g:G(n,u). read(u)==read(p(n))
+        by intro(u), intro(g), exact(walk(n,u,p(n),|v:X| read(u)==read(v),g,normal(n,u,g),
+           @builtin_refl(read(u)),step(u)));
+    rewrite(same(x,left));
+    rewrite(same(y,right));
+    reflexivity;
+}
+
+// One turn under a shared context. Every sibling is made from the
+// seed. Both outputs have the SAME leaf budget. A visible discrepancy
+// at the root forces a genuine failure of associativity inside.
+public theorem individuation_turn(
+    N:Type,X:Type,Y:Type,Void:Type,m:fn(N,N)->N,f:fn(X,X)->X,G:fn(N,X)->Type,read:fn(X)->Y,
+    mass:fn<i:meta N,j:meta N,k:meta N>()->Path<N>(m(m(i,j),k),m(i,m(j,k))),
+    join:fn<i:meta N,j:meta N,u:meta X,v:meta X>(G(i,u),G(j,v))->G(m(i,j),f(u,v)),
+    a:N,b:N,c:N,r:X,s:X,t:X,one:G(a,r),two:G(b,s),three:G(c,t),n:N,x:X,y:X,
+    frame:fn<M:meta fn(N,X,X)->Type>(M(m(m(a,b),c),f(f(r,s),t),f(r,f(s,t))),
+        fn<i:meta N,j:meta N,u:meta X,v:meta X,w:meta X>(M(i,u,v),G(j,w))->M(m(i,j),f(u,w),f(v,w)),
+        fn<i:meta N,j:meta N,u:meta X,v:meta X,w:meta X>(M(i,u,v),G(j,w))->M(m(j,i),f(w,u),f(w,v)))
+        ->M(n,x,y),
+    apart:fn(Path<Y>(read(x),read(y)))->Void,
+    C:Type,use:fn(G(n,x),G(n,y),fn(Path<X>(f(f(r,s),t),f(r,f(s,t))))->Void)->C):C
+proof {
+    have start: G(m(m(a,b),c),f(r,f(s,t)))
+        by rewrite(mass(a,b,c)), exact(join(a,m(b,c),r,f(s,t),one,join(b,c,s,t,two,three)));
+    have both: forall i:N. forall j:N. forall u:X. forall v:X. forall w:X.
+          forall h:Path<X>(u,v). forall g:G(j,w). f(u,w)==f(v,w)
+        by intro(i), intro(j), intro(u), intro(v), intro(w), intro(h), intro(g), rewrite(h), reflexivity;
+    have other: forall i:N. forall j:N. forall u:X. forall v:X. forall w:X.
+          forall h:Path<X>(u,v). forall g:G(j,w). f(w,u)==f(w,v)
+        by intro(i), intro(j), intro(u), intro(v), intro(w), intro(h), intro(g), rewrite(h), reflexivity;
+    have inside: forall h:Path<X>(f(f(r,s),t),f(r,f(s,t))). x==y
+        by intro(h), exact(frame(|i:N,u:X,v:X| u==v,h,both,other));
+    have same: forall h:Path<X>(f(f(r,s),t),f(r,f(s,t))). read(x)==read(y)
+        by intro(h), rewrite(inside(h)), reflexivity;
+    exact(use(
+        frame(|i:N,u:X,v:X| G(i,u),join(m(a,b),c,f(r,s),t,join(a,b,r,s,one,two),three),
+            |i:N| |j:N| |u:X| |v:X| |w:X| join(i,j,u,w),
+            |i:N| |j:N| |u:X| |v:X| |w:X| |h:G(i,u)| |g:G(j,w)| join(j,i,w,u,g,h)),
+        frame(|i:N,u:X,v:X| G(i,v),start,
+            |i:N| |j:N| |u:X| |v:X| |w:X| join(i,j,v,w),
+            |i:N| |j:N| |u:X| |v:X| |w:X| |h:G(i,v)| |g:G(j,w)| join(j,i,w,v,g,h)),
+        |h:Path<X>(f(f(r,s),t),f(r,f(s,t)))| apart(same(h))));
+}
+
+// Extract the FIRST change along a given path. Q is the evidence
+// accumulated along its quiet prefix. Only comparisons at adjacent
+// turns are needed. This decision is unnecessary for agreement above.
+public theorem individuation_first(
+    X:Type,Y:Type,Void:Type,read:fn(X)->Y,R:fn(X,X)->Type,Q:fn(X)->Type,
+    extend:fn<i:meta X,j:meta X>(Q(i),R(i,j),Path<Y>(read(i),read(j)))->Q(j),
+    decide:fn<i:meta X,j:meta X,T:meta Type>(R(i,j),fn(Path<Y>(read(i),read(j)))->T,
+        fn(fn(Path<Y>(read(i),read(j)))->Void)->T)->T,
+    x:X,y:X,start:Q(x),apart:fn(Path<Y>(read(x),read(y)))->Void,
+    path:fn<M:meta fn(X)->Type>(M(x),fn<i:meta X,j:meta X>(M(i),R(i,j))->M(j))->M(y),
+    C:Type,absurd:fn(Void)->C,
+    use:fn<i:meta X,j:meta X>(Q(i),R(i,j),Path<Y>(read(x),read(i)),fn(Path<Y>(read(i),read(j)))->Void)->C):C
+proof {
+    have same: forall i:X. forall j:X. forall h:Path<Y>(read(x),read(i)).
+          forall g:Path<Y>(read(i),read(j)). read(x)==read(j)
+        by intro(i), intro(j), intro(h), intro(g), rewrite(h), exact(g);
+    exact(path(|i:X| forall f:fn(Q(i),Path<Y>(read(x),read(i)))->C. C,
+        |f:fn(Q(x),Path<Y>(read(x),read(x)))->C| f(start,@builtin_refl(read(x))),
+        |i:X| |j:X| |ih:fn(fn(Q(i),Path<Y>(read(x),read(i)))->C)->C| |r:R(i,j)|
+        |f:fn(Q(j),Path<Y>(read(x),read(j)))->C|
+        ih(|q:Q(i)| |h:Path<Y>(read(x),read(i))| decide(i,j,C,r,
+            |g:Path<Y>(read(i),read(j))| f(extend(i,j,q,r,g),same(i,j,h,g)),
+            |b:fn(Path<Y>(read(i),read(j)))->Void| use(i,j,q,r,h,b))),
+        |q:Q(y)| |h:Path<Y>(read(x),read(y))| absurd(apart(h))));
+}
+
+// Positive leaf counts. The only numerical facts are the partitions
+// of 1, 2 and 3 into two positive summands. If a probe agrees on the
+// two primitive triples it agrees on every tree of mass three.
+public theorem individuation_three(
+    N:Type,X:Type,Y:Type,Void:Type,o:N,e:X,m:fn(N,N)->N,f:fn(X,X)->X,read:fn(X)->Y,G:fn(N,X)->Type,
+    one:fn<i:meta N,j:meta N>(Path<N>(m(i,j),o))->Void,
+    two:fn<i:meta N,j:meta N,C:meta Type>(Path<N>(m(i,j),m(o,o)),
+        fn(Path<N>(i,o),Path<N>(j,o))->C)->C,
+    three:fn<i:meta N,j:meta N,C:meta Type>(Path<N>(m(i,j),m(m(o,o),o)),
+        fn(Path<N>(i,m(o,o)),Path<N>(j,o))->C,fn(Path<N>(i,o),Path<N>(j,m(o,o)))->C)->C,
+    absurd:fn<C:meta Type>(Void)->C,
+    tree:fn<i:meta N,u:meta X,M:meta fn(N,X)->Type>(G(i,u),M(o,e),
+        fn<j:meta N,k:meta N,v:meta X,w:meta X>(G(j,v),G(k,w),M(j,v),M(k,w))->M(m(j,k),f(v,w)))->M(i,u),
+    same:Path<Y>(read(f(f(e,e),e)),read(f(e,f(e,e)))),x:X,built:G(m(m(o,o),o),x)
+    ):read(x)==read(f(f(e,e),e))
+proof {
+    have single: forall i:N. forall u:X. forall g:G(i,u). forall h:Path<N>(i,o). u==e
+        by intro(i), intro(u), intro(g), exact(tree(i,u,|n:N,y:X| forall h:Path<N>(n,o). y==e,
+           g,|h:Path<N>(o,o)| @builtin_refl(e),
+           |j:N| |k:N| |v:X| |w:X| |a:G(j,v)| |b:G(k,w)| |l:fn(Path<N>(j,o))->Path<X>(v,e)|
+           |r:fn(Path<N>(k,o))->Path<X>(w,e)| |h:Path<N>(m(j,k),o)| absurd(f(v,w)==e,one(j,k,h))));
+    have impossible: forall i:N. forall j:N. forall h:Path<N>(o,m(i,j)). m(i,j)==o
+        by intro(i), intro(j), intro(h), rewrite(h), reflexivity;
+    have close: forall v:X. forall w:X. forall l:Path<X>(v,e). forall r:Path<X>(w,e).
+          f(v,w)==f(e,e) by intro(v), intro(w), intro(l), intro(r), rewrite(l), rewrite(r), reflexivity;
+    have pair: forall i:N. forall u:X. forall g:G(i,u). forall h:Path<N>(i,m(o,o)). u==f(e,e)
+        by intro(i), intro(u), intro(g), exact(tree(i,u,|n:N,y:X| forall h:Path<N>(n,m(o,o)). y==f(e,e),
+           g,|h:Path<N>(o,m(o,o))| absurd(e==f(e,e),one(o,o,impossible(o,o,h))),
+           |j:N| |k:N| |v:X| |w:X| |a:G(j,v)| |b:G(k,w)| |l:fn(Path<N>(j,m(o,o)))->Path<X>(v,f(e,e))|
+           |r:fn(Path<N>(k,m(o,o)))->Path<X>(w,f(e,e))| |h:Path<N>(m(j,k),m(o,o))|
+           two(j,k,f(v,w)==f(e,e),h,|p:Path<N>(j,o)| |q:Path<N>(k,o)|
+               close(v,w,single(j,v,a,p),single(k,w,b,q)))));
+    have left: forall v:X. forall w:X. forall l:Path<X>(v,f(e,e)). forall r:Path<X>(w,e).
+          read(f(v,w))==read(f(f(e,e),e))
+        by intro(v), intro(w), intro(l), intro(r), rewrite(l), rewrite(r), reflexivity;
+    have right: forall v:X. forall w:X. forall l:Path<X>(v,e). forall r:Path<X>(w,f(e,e)).
+          read(f(v,w))==read(f(f(e,e),e))
+        by intro(v), intro(w), intro(l), intro(r), rewrite(l), rewrite(r), rewrite(same), reflexivity;
+    exact(tree(m(m(o,o),o),x,|n:N,y:X| forall h:Path<N>(n,m(m(o,o),o)). read(y)==read(f(f(e,e),e)),
+        built,|h:Path<N>(o,m(m(o,o),o))| absurd(read(e)==read(f(f(e,e),e)),one(m(o,o),o,impossible(m(o,o),o,h))),
+        |j:N| |k:N| |v:X| |w:X| |a:G(j,v)| |b:G(k,w)|
+        |l:fn(Path<N>(j,m(m(o,o),o)))->Path<Y>(read(v),read(f(f(e,e),e)))|
+        |r:fn(Path<N>(k,m(m(o,o),o)))->Path<Y>(read(w),read(f(f(e,e),e)))|
+        |h:Path<N>(m(j,k),m(m(o,o),o))| three(j,k,read(f(v,w))==read(f(f(e,e),e)),h,
+            |p:Path<N>(j,m(o,o))| |q:Path<N>(k,o)| left(v,w,pair(j,v,a,p),single(k,w,b,q)),
+            |p:Path<N>(j,o)| |q:Path<N>(k,m(o,o))| right(v,w,single(j,v,a,p),pair(k,w,b,q))),
+        @builtin_refl(m(m(o,o),o))));
+}
+
+// Relabel the sites AND their inputs. With a symmetric initial
+// preparation, equivariance keeps both readings equal for any
+// finite history of symmetric inputs, even with internal coupling.
+public theorem individuation_symmetry(
+    S:Type,A:Type,X:Type,swap:fn(S)->S,flip:fn(A)->A,step:fn(A,S)->S,l:fn(S)->X,r:fn(S)->X,
+    law:fn<a:meta A,i:meta S>()->Path<S>(swap(step(a,i)),step(flip(a),swap(i))),
+    sites:fn<i:meta S>()->Path<X>(l(swap(i)),r(i)),
+    o:S,fixed:Path<S>(swap(o),o),s:S,
+    run:fn<M:meta fn(S)->Type>(M(o),fn<a:meta A,i:meta S>(M(i),Path<A>(flip(a),a))->M(step(a,i)))->M(s)
+    ):l(s)==r(s)
+proof {
+    have keep: forall a:A. forall i:S. forall h:Path<S>(swap(i),i). forall q:Path<A>(flip(a),a).
+          swap(step(a,i))==step(a,i)
+        by intro(a), intro(i), intro(h), intro(q), rewrite(law(a,i)), rewrite(q), rewrite(h), reflexivity;
+    have same: swap(s)==s by exact(run(|i:S| swap(i)==i,fixed,keep));
+    rewrite < sites(s);
+    rewrite(same);
+    reflexivity;
+}
+
+// Preserving the peer and ignoring its state are distinct requirements.
+// Together they commute for independently chosen local inputs. Equality
+// of the entire state needs only that the two projections separate it.
+public theorem individuation_commute(
+    S:Type,A:Type,X:Type,l:fn(S)->X,r:fn(S)->X,L:fn(A,S)->S,R:fn(A,S)->S,
+    frameL:fn<a:meta A,i:meta S>()->Path<X>(r(L(a,i)),r(i)),
+    frameR:fn<a:meta A,i:meta S>()->Path<X>(l(R(a,i)),l(i)),
+    ownL:fn<a:meta A,i:meta S,j:meta S>(Path<X>(l(i),l(j)))->Path<X>(l(L(a,i)),l(L(a,j))),
+    ownR:fn<a:meta A,i:meta S,j:meta S>(Path<X>(r(i),r(j)))->Path<X>(r(R(a,i)),r(R(a,j))),
+    ext:fn<i:meta S,j:meta S>(Path<X>(l(i),l(j)),Path<X>(r(i),r(j)))->Path<S>(i,j),
+    u:A,v:A,s:S):L(u,R(v,s))==R(v,L(u,s))
+proof {
+    have left: l(L(u,R(v,s)))==l(R(v,L(u,s)))
+        by rewrite(frameR(v,L(u,s))), exact(ownL(u,R(v,s),s,frameR(v,s)));
+    have back: r(s)==r(L(u,s)) by rewrite(frameL(u,s)), reflexivity;
+    have right: r(L(u,R(v,s)))==r(R(v,L(u,s)))
+        by rewrite(frameL(u,R(v,s))), exact(ownR(v,s,L(u,s),back));
+    exact(ext(L(u,R(v,s)),R(v,L(u,s)),left,right));
+}
+
+// Converse on the orbit of one preparation. Erase the R steps and
+// keep every L step in order. An R-invariant observation stays
+// invariant after precomposition with any L. In particular the next
+// local reading is independent of the erased steps, for every input.
+public theorem individuation_orbit(
+    S:Type,A:Type,X:Type,l:fn(S)->X,own:fn(A,S)->S,peer:fn(A,S)->S,
+    frame:fn<a:meta A,i:meta S>()->Path<X>(l(peer(a,i)),l(i)),
+    commute:fn<a:meta A,b:meta A,i:meta S>()->Path<S>(own(a,peer(b,i)),peer(b,own(a,i))),
+    o:S,x:S,y:S,
+    run:fn<M:meta fn(S,S)->Type>(M(o,o),
+        fn<a:meta A,i:meta S,j:meta S>(M(i,j))->M(own(a,i),own(a,j)),
+        fn<a:meta A,i:meta S,j:meta S>(M(i,j))->M(peer(a,i),j))->M(x,y),
+    u:A):l(own(u,x))==l(own(u,y))
+proof {
+    have slide: forall a:A. forall f:fn(S)->X.
+          forall h:fn<b:meta A,s:meta S>()->Path<X>(f(peer(b,s)),f(s)).
+          forall b:A. forall s:S. f(own(a,peer(b,s)))==f(own(a,s))
+        by intro(a), intro(f), intro(h), intro(b), intro(s), rewrite(commute(a,b,s)), exact(h(b,own(a,s)));
+    have erase: forall a:A. forall i:S. forall j:S.
+          forall ih:fn<f:meta fn(S)->X>(fn<b:meta A,s:meta S>()->Path<X>(f(peer(b,s)),f(s)))->Path<X>(f(i),f(j)).
+          forall f:fn(S)->X. forall h:fn<b:meta A,s:meta S>()->Path<X>(f(peer(b,s)),f(s)). f(peer(a,i))==f(j)
+        by intro(a), intro(i), intro(j), intro(ih), intro(f), intro(h), rewrite(h(a,i)), exact(ih(f,h));
+    exact(run(|i:S,j:S| forall f:fn(S)->X. forall h:fn<b:meta A,s:meta S>()->Path<X>(f(peer(b,s)),f(s)).
+            f(i)==f(j),
+        |f:fn(S)->X| |h:fn<b:meta A,s:meta S>()->Path<X>(f(peer(b,s)),f(s))| @builtin_refl(f(o)),
+        |a:A| |i:S| |j:S|
+        |ih:fn<f:meta fn(S)->X>(fn<b:meta A,s:meta S>()->Path<X>(f(peer(b,s)),f(s)))->Path<X>(f(i),f(j))|
+        |f:fn(S)->X| |h:fn<b:meta A,s:meta S>()->Path<X>(f(peer(b,s)),f(s))|
+            ih(|s:S| f(own(a,s)),slide(a,f,h)),
+        erase,|s:S| l(own(u,s)),slide(u,l,frame)));
+}
+
+// One receiver on a shared channel. A single peer pulse is silent
+// at the origin. If it commutes with all reachable shifts, it stays
+// silent after any local preparation. A packet may contain any number
+// of peer pulses and one arbitrary own signal. Only endpoints matter.
+public theorem individuation_packet(
+    X:Type,Q:Type,m:fn(Q,Q)->Q,hear:fn(X,Q)->X,o:X,z:Q,w:Q,
+    quiet:Path<X>(hear(o,w),o),empty:fn<i:meta X>()->Path<X>(hear(i,z),i),
+    chain:fn<i:meta X,a:meta Q,b:meta Q>()->Path<X>(hear(i,m(a,b)),hear(hear(i,a),b)),
+    slide:fn<i:meta X,a:meta Q>()->Path<X>(hear(hear(i,a),w),hear(hear(i,w),a)),
+    x:X,path:fn<M:meta fn(X)->Type>(M(o),fn<i:meta X,a:meta Q>(M(i))->M(hear(i,a)))->M(x),
+    p:Q,q:Q,peer:fn<M:meta fn(Q)->Type>(M(z),fn<a:meta Q>(M(a))->M(m(a,w)))->M(q)
+    ):hear(x,m(p,q))==hear(x,p)
+proof {
+    have shift: forall i:X. forall a:Q. forall h:Path<X>(hear(i,w),i). hear(hear(i,a),w)==hear(i,a)
+        by intro(i), intro(a), intro(h), rewrite(slide(i,a)), rewrite(h), reflexivity;
+    have still: hear(x,w)==x by exact(path(|i:X| hear(i,w)==i,quiet,shift));
+    have hit: hear(hear(x,p),w)==hear(x,p) by exact(shift(x,p,still));
+    have grow: forall a:Q. forall h:Path<X>(hear(hear(x,p),a),hear(x,p)).
+          hear(hear(x,p),m(a,w))==hear(x,p)
+        by intro(a), intro(h), rewrite(chain(hear(x,p),a,w)), rewrite(h), exact(hit);
+    rewrite(chain(x,p,q));
+    exact(peer(|a:Q| hear(hear(x,p),a)==hear(x,p),empty(hear(x,p)),grow));
+}
+
+// Both sites report their own period. Their shared sum is observed
+// locally. Subtraction is specified only by the balance equation.
+// Cancellation forces each residual pulse to be the other's period.
+public theorem individuation_tune(
+    N:Type,X:Type,m:fn(N,N)->N,rest:fn(N,N)->N,hear:fn(N,X,N)->X,
+    comm:fn<i:meta N,j:meta N>()->Path<N>(m(i,j),m(j,i)),
+    cancel:fn<i:meta N,j:meta N,k:meta N>(Path<N>(m(i,j),m(i,k)))->Path<N>(j,k),
+    balance:fn<i:meta N,j:meta N>()->Path<N>(m(i,rest(m(i,j),i)),m(i,j)),
+    a:N,b:N,x:X,y:X,cycleL:Path<X>(hear(a,x,a),x),cycleR:Path<X>(hear(b,y,b),y),
+    C:Type,use:fn(Path<N>(rest(m(a,b),a),b),Path<N>(rest(m(a,b),b),a),
+        Path<X>(hear(a,x,rest(m(a,b),b)),x),Path<X>(hear(b,y,rest(m(a,b),a)),y))->C):C
+proof {
+    have residue: forall i:N. forall j:N. rest(m(i,j),i)==j
+        by intro(i), intro(j), exact(cancel(i,rest(m(i,j),i),j,balance(i,j)));
+    have other: rest(m(a,b),b)==a by rewrite(comm(a,b)), exact(residue(b,a));
+    have left: hear(a,x,rest(m(a,b),b))==x by rewrite(other), exact(cycleL);
+    have right: hear(b,y,rest(m(a,b),a))==y by rewrite(residue(a,b)), exact(cycleR);
+    exact(use(residue(a,b),other,left,right));
+}
+
+// Compare two executions with the SAME local feedback program and
+// equal local initial memory. Opposite inputs may vary at every step
+// and differ between executions. The packet boundary is the only
+// observation supplied to the controller.
+public theorem individuation_feedback(
+    X:Type,A:Type,Q:Type,P:Type,m:fn(Q,Q)->Q,hear:fn(X,Q)->X,send:fn(P,A,X)->Q,B:fn(Q)->Type,
+    quiet:fn<i:meta X,a:meta Q,b:meta Q>(B(b))->Path<X>(hear(i,m(a,b)),hear(i,a)),
+    p:P,q:P,copy:Path<P>(q,p),o:X,x:X,y:X,
+    run:fn<M:meta fn(X,X)->Type>(M(o,o),fn<i:meta X,j:meta X,a:meta A,u:meta Q,v:meta Q>(
+        M(i,j),B(u),B(v))->M(hear(i,m(send(p,a,i),u)),hear(j,m(send(q,a,j),v))))->M(x,y)
+    ):x==y
+proof {
+    have grow: forall i:X. forall j:X. forall a:A. forall u:Q. forall v:Q.
+          forall h:Path<X>(i,j). forall l:B(u). forall r:B(v).
+          hear(i,m(send(p,a,i),u))==hear(j,m(send(q,a,j),v))
+        by intro(i), intro(j), intro(a), intro(u), intro(v), intro(h), intro(l), intro(r),
+           rewrite(quiet(i,send(p,a,i),u,l)), rewrite(quiet(j,send(q,a,j),v,r)),
+           rewrite(copy), rewrite(h), reflexivity;
+    exact(run(|i:X,j:X| i==j,@builtin_refl(o),grow));
+}
+
+// One common description is retained and copied. Only the parent had
+// a previous occupant. The SAME record and exchange operations on both
+// sites therefore realize the two primitive bracketings. Different
+// readings need a real separating observation at that associator.
+public theorem individuation_memory(
+    X:Type,H:Type,Y:Type,Void:Type,f:fn(X,X)->X,read:fn(X)->Y,blank:H,full:fn(X)->H,save:fn(H,X)->X,
+    fresh:fn<i:meta X>()->Path<X>(save(blank,i),i),
+    older:fn<i:meta X,j:meta X>()->Path<X>(save(full(i),j),f(i,j)),
+    e:X,p:X,q:X,keep:Path<X>(p,e),copy:Path<X>(q,e),
+    x:X,y:X,left:Path<X>(x,f(save(full(e),p),save(blank,q))),
+    right:Path<X>(y,f(save(blank,q),save(full(e),p))),
+    C:Type,use:fn(Path<X>(p,q),Path<X>(x,f(f(e,e),e)),Path<X>(y,f(e,f(e,e))),
+        fn(fn(Path<Y>(read(f(f(e,e),e)),read(f(e,f(e,e)))))->Void,Path<Y>(read(x),read(y)))->Void)->C):C
+proof {
+    have same: p==q by rewrite(keep), rewrite(copy), reflexivity;
+    have a: x==f(f(e,e),e) by rewrite(left), rewrite(older(e,p)), rewrite(fresh(q)),
+        rewrite(keep), rewrite(copy), reflexivity;
+    have b: y==f(e,f(e,e)) by rewrite(right), rewrite(older(e,p)), rewrite(fresh(q)),
+        rewrite(keep), rewrite(copy), reflexivity;
+    have apart: forall detect:fn(Path<Y>(read(f(f(e,e),e)),read(f(e,f(e,e)))))->Void.
+          forall h:Path<Y>(read(x),read(y)). Void
+        by intro(detect), rewrite(a), rewrite(b), intro(h), exact(detect(h));
+    exact(use(same,a,b,apart));
+}
+
+// A local controller stops at its reference and otherwise emits one
+// pulse. If an uninterrupted pulse train can reach the reference,
+// feedback reaches it by the same deadline and stays there. The open
+// path is a witness of attainability, never an input to the controller.
+public theorem individuation_repair(
+    X:Type,step:fn(X)->X,correct:fn(X)->X,y:X,rest:Path<X>(correct(y),y),
+    test:fn<i:meta X,C:meta Type>(fn(Path<X>(i,y))->C,fn(Path<X>(correct(i),step(i)))->C)->C,
+    o:X,x:X,t:X,
+    trial:fn<M:meta fn(X,X)->Type>(M(o,o),fn<i:meta X,j:meta X>(M(i,j))->M(step(i),correct(j)))->M(y,x),
+    later:fn<M:meta fn(X)->Type>(M(x),fn<i:meta X>(M(i))->M(correct(i)))->M(t)):t==y
+proof {
+    have stay: forall f:fn(X)->X. forall h:Path<X>(f(y),y). f(correct(y))==y
+        by intro(f), intro(h), rewrite(rest), exact(h);
+    have stopped: forall i:X. forall f:fn(X)->X. forall h:Path<X>(f(y),y).
+          forall e:Path<X>(i,y). f(correct(i))==y
+        by intro(i), intro(f), intro(h), intro(e), rewrite(e), exact(stay(f,h));
+    have moving: forall i:X. forall f:fn(X)->X. forall h:Path<X>(f(step(i)),y).
+          forall e:Path<X>(correct(i),step(i)). f(correct(i))==y
+        by intro(i), intro(f), intro(h), intro(e), rewrite(e), exact(h);
+    have start: x==y by exact(trial(|i:X,j:X| forall f:fn(X)->X. forall a:Path<X>(f(y),y).
+            forall b:Path<X>(f(i),y). f(j)==y,
+        |f:fn(X)->X| |a:Path<X>(f(y),y)| |b:Path<X>(f(o),y)| b,
+        |i:X| |j:X| |ih:fn<f:meta fn(X)->X>(Path<X>(f(y),y),Path<X>(f(i),y))->Path<X>(f(j),y)|
+        |f:fn(X)->X| |a:Path<X>(f(y),y)| |b:Path<X>(f(step(i)),y)|
+            ih(|v:X| f(correct(v)),stay(f,a),test(i,f(correct(i))==y,stopped(i,f,a),moving(i,f,b))),
+        |v:X| v,@builtin_refl(y),@builtin_refl(y)));
+    have locked: forall i:X. forall h:Path<X>(i,y). correct(i)==y
+        by intro(i), intro(h), rewrite(h), exact(rest);
+    exact(later(|i:X| i==y,start,locked));
+}
+
+// Necessity in the actual run. Both receivers retain the same
+// description and start at the same phase. The common total t can
+// depend arbitrarily on both histories. Even ONE successful separation
+// then forces the primitive bracketings to differ in working memory.
+public theorem individuation_distinct(
+    X:Type,S:Type,Q:Type,Void:Type,f:fn(X,X)->X,hear:fn(X,X,S,Q)->S,
+    e:X,p:X,q:X,a:X,b:X,same:Path<X>(p,q),
+    left:Path<X>(a,f(f(e,e),e)),right:Path<X>(b,f(e,f(e,e))),
+    o:S,x:S,y:S,
+    run:fn<M:meta fn(S,S)->Type>(M(o,o),fn<i:meta S,j:meta S,t:meta Q>(
+        M(i,j))->M(hear(p,a,i,t),hear(q,b,j,t)))->M(x,y),
+    split:fn(Path<S>(x,y))->Void,C:Type,
+    use:fn(fn(Path<X>(a,b))->Void,fn(Path<X>(f(f(e,e),e),f(e,f(e,e))))->Void)->C):C
+proof {
+    have matched: forall h:Path<X>(f(f(e,e),e),f(e,f(e,e))). a==b
+        by intro(h), rewrite(left), rewrite(right), exact(h);
+    have grow: forall h:Path<X>(a,b). forall i:S. forall j:S. forall t:Q. forall k:Path<S>(i,j).
+          hear(p,a,i,t)==hear(q,b,j,t)
+        by intro(h), intro(i), intro(j), intro(t), intro(k), rewrite(same), rewrite(h), rewrite(k), reflexivity;
+    have apart: forall h:Path<X>(a,b). Void
+        by intro(h), exact(split(run(|i:S,j:S| i==j,@builtin_refl(o),grow(h))));
+    exact(use(apart,|h:Path<X>(f(f(e,e),e),f(e,f(e,e)))| apart(matched(h))));
+}
+
+// Same local policy, two distinct commands. The left first reaches its
+// target at t. On the right a lower bound u>t on the hitting time
+// suffices, even if the right never stops. Before t all commands
+// agree, and the commands issued at t differ.
+public theorem individuation_stop(
+    N:Type,X:Type,A:Type,Void:Type,L:fn(N,N)->Type,l:fn(N)->X,r:fn(N)->X,
+    act:fn(X)->A,y:X,halt:A,pulse:A,
+    trans:fn<i:meta N,j:meta N,k:meta N>(L(i,j),L(j,k))->L(i,k),
+    rest:Path<A>(act(y),halt),go:fn<v:meta X>(fn(Path<X>(v,y))->Void)->Path<A>(act(v),pulse),
+    apart:fn(Path<A>(halt,pulse))->Void,
+    t:N,u:N,early:L(t,u),hit:Path<X>(l(t),y),
+    first:fn<i:meta N>(L(i,t),Path<X>(l(i),y))->Void,
+    late:fn<i:meta N>(L(i,u),Path<X>(r(i),y))->Void,
+    C:Type,use:fn(fn<i:meta N>(L(i,t))->Path<A>(act(l(i)),act(r(i))),
+        fn(Path<A>(act(l(t)),act(r(t))))->Void)->C):C
+proof {
+    have before: forall i:N. forall h:L(i,t). act(l(i))==act(r(i))
+        by intro(i), intro(h), rewrite(go(l(i),first(i,h))),
+           rewrite(go(r(i),late(i,trans(i,t,u,h,early)))), reflexivity;
+    have differ: forall h:Path<A>(act(l(t)),act(r(t))). Void
+        by rewrite(hit), rewrite(rest), rewrite(go(r(t),late(t,early))), intro(h), exact(apart(h));
+    exact(use(before,differ));
+}

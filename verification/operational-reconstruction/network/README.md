@@ -813,6 +813,55 @@ The power-of-two law concerns surviving parents. The proofs of the
 converse for periodic readings, exact thresholds and the transition
 from heterogeneous self-application to counts are in Lean.
 
+## Can one source produce two independently acting regulators?
+
+* [Tree](../ActicaIndividuationTree.lean) characterizes differences at
+  fixed leaf count using elementary changes of association in context.
+  For exact states agreement at all sizes is equivalent to associativity
+  on the generated part. [Role](../ActicaIndividuationRole.lean) obtains
+  the asymmetry of prior validity and equality of later descriptions
+  from the general strict Autogeny birth criterion.
+* [Origin](../ActicaIndividuationOrigin.lean) uses the same temporal
+  record on each region. Both associations of the first three reads
+  occur at one birth. A fresh descendant can be used again with a
+  fresh supply and a blank place. [World](../ActicaIndividuationWorld.lean)
+  executes production, calibration and regulation by iterated
+  self-application in a joint Actica model. The binary operation
+  on readings is part of this model. The Actica axioms alone
+  do not select a particular operation.
+* [Local](../ActicaIndividuationLocal.lean) separates local causation,
+  preservation of the peer and commutation under interleaving.
+  [Bus](../ActicaIndividuationBus.lean) derives the least positive
+  cross-silent signal by cancellation. [Repair](../ActicaIndividuationRepair.lean)
+  proves completion by a comparator without giving it a witness.
+  [Agent](../ActicaIndividuationAgent.lean) factors the actual common
+  update at packet boundaries. [Limit](../ActicaIndividuationLimit.lean)
+  characterizes reachable phase pairs even with arbitrary sequences
+  of individually silent contributions.
+* [Linear](../ActicaIndividuationLinear.lean) classifies the entire
+  two-parameter family. [Scale](../ActicaIndividuationScale.lean)
+  compares actual runs at every step. [Outcome](../ActicaIndividuationOutcome.lean)
+  distinguishes restoration within the generated grid from restoration
+  after every integer displacement. [Coincidence](../ActicaIndividuationCoincidence.lean)
+  excludes simultaneous early arrival. [Decision](../ActicaIndividuationDecision.lean)
+  shows exactly when the requests actually differ on the unprompted run.
+
+[Controls](checks/Individuation.lean) compare actual packets, errors
+in the calibration, first requests, rejected preparations, erasure of
+the record and changes of grouping. [Verum](ActionIndividuation.vr)
+checks fifteen parametric rules and rejects an altered obligation
+for each. They include normalization, observable changes in context,
+symmetry, the two histories, local response, calibration, feedback
+and first disagreement. Lean additionally checks the numerical family,
+the integral obstruction, the full source trajectory and the deadline.
+
+The two regions, finite birth payment, availability of temporal
+records, calibration exchange, cyclic response and local comparison
+are explicit. The billing covers production only. A packet is atomic
+at the two sensors. The raw total can reveal peer activity. This
+construction establishes neither biological reproduction nor distinct
+subjective experiences.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)
