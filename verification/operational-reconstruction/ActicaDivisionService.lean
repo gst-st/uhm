@@ -53,25 +53,25 @@ variable {D : Device Q A I Y} {c : List A → Q}
 
 /-- Reserve the last payment. Intermediate transfers may borrow from b
 but do not require fresh stock. A surplus can be released at delivery. -/
-private theorem finance
+theorem finance {R : List A → Q → Prop} {u : Q}
     (cap : ∀ p, Fits (c p+c p) b)
-    (present : ∀ p, signal c p (c p+c p))
-    (step : ∀ p d z y, signal c p z → signal c (p++[d]) y → D.next d z y)
-    (p w : List A) (nonempty : w ≠ []) (start : signal c p z)
-    (finish : signal c (p++w) t) (room : Fits (t+b) (z+r)) :
-    Paid D z r w t b := by
+    (present : ∀ p, R p (c p+c p))
+    (step : ∀ p d z y, R p z → R (p++[d]) y → D.next d z y)
+    (p w : List A) (nonempty : w ≠ []) (start : R p z)
+    (finish : R (p++w) t) (fit : Fits b (z+r)) (room : Fits (t+u) (z+r)) :
+    Paid D z r w t u := by
   induction w generalizing p z r with
   | nil => contradiction
   | cons d w ih =>
     cases w with
-    | nil => exact ⟨t,b,step p d z t start finish,room,rfl,rfl⟩
-    | cons e u =>
+    | nil => exact ⟨t,u,step p d z t start finish,room,rfl,rfl⟩
+    | cons e l =>
       let q := p++[d]
-      have fit : Fits b (z+r) := s.trans (by rw [s.comm]; exact s.left _ _) room
       obtain ⟨v,k⟩ := s.trans (cap q) fit
-      refine ⟨_,v,step p d _ _ start (present q),?_,ih q (by simp) (present q) ?_ ?_⟩
+      refine ⟨_,v,step p d _ _ start (present q),?_,ih q (by simp) (present q) ?_ ?_ ?_⟩
       · rw [← k]; exact s.refl _
       · simpa only [q,List.append_assoc,List.cons_append,List.nil_append] using finish
+      · rw [← k]; exact fit
       · rw [← k]; exact room
 
 /-- Only the current record and command are available. The next relation
@@ -115,8 +115,9 @@ theorem build [DecidableEq Y] (pa : a ≠ 0) (room : Fits (tier a n) b)
     rw [← hit]
     exact ⟨[],z,⟨rfl,rfl⟩,k⟩
   | cons d w =>
-    refine ⟨_,_,finance s cap present (D:=D)
-      (fun q _ _ _ h j => ⟨q,h,j⟩) p (d::w) (by simp) k target (s.add le (s.refl b)),high s _ pa⟩
+    refine ⟨_,_,finance s cap present (D:=D) (R:=signal c)
+      (fun q _ _ _ h j => ⟨q,h,j⟩) p (d::w) (by simp) k target
+      (by rw [s.comm z]; exact s.left _ _) (s.add le (s.refl b)),high s _ pa⟩
 
 theorem equivalence [DecidableEq Y] (pa : a ≠ 0) (lim : Levels a b n)
     (cs : List A) (menu : ∀ i, i ∈ cs) (is : List I) (tests : ∀ i, i ∈ is) :

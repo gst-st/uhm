@@ -709,6 +709,62 @@ the relation between the local accounting and service, the tie policy
 and the full capacity equivalence. Neither checker supplies empirical
 evidence for the physical premises.
 
+## When do smaller copies and independent recipients become necessary?
+
+The two requirements have different operational tests. All results
+below concern histories reachable from a declared preparation. The
+choice of probes, transfer menu and guarantees belongs to the model.
+
+* [Small](../ActicaReceiverSmall.lean) proves that accepting both
+  orientations of every strict split with one calibration word is
+  equivalent to generating every positive amount up to that calibration.
+  [Carrier](../ActicaReceiverCarrier.lean) executes the word in the
+  Actica lift and tests Autogeny's disjoint birth condition on the
+  resulting places. The payload stays fixed across carrier sizes. One
+  step costs one unit. At size k the donor must provide k more units
+  of material. Transfers two and three support size two, not one.
+* [Overlap](../ActicaReceiverOverlap.lean) proves that incomplete
+  readout sets have the full interval intersection graph. Concatenating
+  the smaller calibration word with itself realizes the common record.
+  [Bound](../ActicaReceiverBound.lean) uses a finite cover, the cheapest
+  actual surcharge and the Archimedean axiom. [Table](../ActicaReceiverTable.lean)
+  and [Build](../ActicaReceiverBuild.lean) construct an exact receiver
+  and pay every step of a batch, including the exceptional return.
+* [Menu](../ActicaReceiverMenu.lean) eliminates the quantification over
+  output sets in the extra-class condition. [Edge](../ActicaReceiverEdge.lean)
+  realizes it on rational stock with a fixed initial reserve of one,
+  for every announced finite length. [Law](../ActicaReceiverLaw.lean)
+  combines the raw transfer criterion with the executable release
+  and deferred payment. Its reversal theorem rules out every encoding
+  of the same two-state system at the same cap after adding one
+  transfer of half a unit. All reachable outcomes must be served.
+* [Birth](../ActicaReceiverBirth.lean) compares strict birth followed
+  by broadcast or separate control under identical self-application.
+  [Factors](../ActicaReceiverFactors.lean) derives a product of
+  predictive quotients on a single hidden state space. A uniform
+  replacement program for each action on either group is equivalent
+  to uniform realization of every pair of requested programs.
+  [Control](../ActicaReceiverControl.lean) checks both birth models.
+  [Price](../ActicaReceiverPrice.lean) bounds every rectangle of
+  distinguishable local futures by the joint signal capacity.
+* [Rights](../ActicaReceiverRights.lean) distinguishes testing
+  individual claims, knowing a whole order in advance and retaining
+  the ability to pay an unknown next claim. [Ledger](../ActicaReceiverLedger.lean)
+  converts the deferred protocol into delivery on the same paths,
+  with a reusable intermediate buffer. Exact pooled stock realizes
+  the converse. The protocol permits deferred collection at any prefix.
+  It does not require further issuance during collection.
+
+[Controls](checks/Receiver.lean) sweep 64 menus, 25,443 actual releases,
+890 pairs of available calibrations, 2,046 paired command histories and
+13,277 ordered payment tests. [Verum](ActionReceiver.vr) checks eight
+parametric implications on shared outputs, the boundary obstruction,
+local histories, joint payments, funding and a common future witness.
+Each has an independently specified type and a rejected mutation.
+Lean checks the full capacity equivalence, quotient factorization and
+countermodels. These are proofs and computational controls. The
+physical experiments remain open.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

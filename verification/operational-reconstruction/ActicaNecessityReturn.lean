@@ -94,7 +94,7 @@ theorem levels (pa : a ≠ 0) (atLeast : Fits a b) : ∃ n, Levels a b n := by
     have eq := s.antisymm h (show Fits b (tier a i) from ⟨d,e⟩)
     exact pos (s.cancel b _ _ (e.symm.trans (eq.trans (s.rightEmpty _).symm)))
 
-private theorem crosses (pa : a ≠ 0) (lim : Levels a b n)
+theorem crosses (pa : a ≠ 0) (lim : Levels a b n)
     (lo : Fits a c) (hi : Fits (c+c) b) :
     ∃ i, i < n ∧ Band c c (tier a (i+1)) := by
   obtain ⟨i,k,v⟩ := levels s pa lo
@@ -102,6 +102,25 @@ private theorem crosses (pa : a ≠ 0) (lim : Levels a b n)
   refine ⟨i,?_,v,fit⟩
   exact Nat.lt_of_not_ge fun e =>
     lim.2 (s.trans (mono s a (Nat.succ_le_succ e)) (s.trans fit hi))
+
+omit s [Zero Q] in
+/-- Labels for a finite set of marks need only separate different
+predictive classes. A mark need not itself be a physical output. -/
+theorem chart {f : List A → Q}
+    (same : ∀ {p q}, Touch (signal f) p q → atWord S o p = atWord S o q)
+    (cs : List A) (menu : ∀ i, i ∈ cs) (xs : List Q)
+    (represented : ∀ p, ∃ q, atWord S o p = atWord S o q ∧ ∃ z ∈ xs, signal f q z) :
+    Size S o xs.length := by
+  have labels (p : List A) : row S o p ∈ xs.map (label S o (signal f)) := by
+    obtain ⟨q,eq,z,m,l⟩ := represented p
+    refine List.mem_map.mpr ⟨z,m,?_⟩
+    funext k
+    apply propext
+    exact ⟨fun ⟨r,b',v⟩ => eq.trans ((same (p:=q) (q:=r) ⟨z,l,b'⟩).trans v),
+      fun v => ⟨q,l,eq.symm.trans v⟩⟩
+  unfold Size
+  simpa only [List.length_map] using
+    PredictCover.list S o (row S o) (apart S o) _ labels cs menu
 
 theorem necessary (lim : Levels a b n) (h : Restores S o a b)
     (cs : List A) (menu : ∀ i, i ∈ cs) :
@@ -123,7 +142,10 @@ theorem necessary (lim : Levels a b n) (h : Restores S o a b)
   have hit (q : List A) (lo : Fits a (f q)) : ∃ z ∈ xs, signal f q z := by
     obtain ⟨i,k,v⟩ := crosses s pa lim lo (top q)
     exact ⟨_,List.mem_map.mpr ⟨i,List.mem_range.mpr k,rfl⟩,v⟩
-  have labels (p : List A) : row S o p ∈ xs.map (label S o (signal f)) := by
+  constructor
+  · suffices h : Size S o xs.length by simpa only [xs,List.length_map,List.length_range] using h
+    apply chart (f:=f) (fun t => ok.same t) cs menu
+    intro p
     have witness : ∃ q, atWord S o p = atWord S o q ∧ Fits a (f q) := by
       rcases s.compare a (f p) with lo|lo
       · exact ⟨p,rfl,lo⟩
@@ -133,16 +155,7 @@ theorem necessary (lim : Levels a b n) (h : Restores S o a b)
         ⟨fun l => beg.1 (s.trans g l),s.trans k.2 (s.add lo lo)⟩
       exact ⟨[],ok.same ⟨z,k,initial⟩,by rw [e]; exact s.refl _⟩
     obtain ⟨q,eq,lo⟩ := witness
-    obtain ⟨z,m,l⟩ := hit q lo
-    refine List.mem_map.mpr ⟨z,m,?_⟩
-    funext k
-    apply propext
-    exact ⟨fun ⟨r,b',v⟩ => eq.trans ((ok.same (p:=q) (q:=r) ⟨z,l,b'⟩).trans v),
-      fun v => ⟨q,l,eq.symm.trans v⟩⟩
-  constructor
-  · unfold Size
-    simpa only [xs,List.length_map,List.length_range] using
-      PredictCover.list S o (row S o) (apart S o) _ labels cs menu
+    exact ⟨q,eq,hit q lo⟩
   intro p
   obtain ⟨w,_,t,_,k,v,_⟩ := start p
   exact ⟨w,ok.same ⟨t,k,v⟩⟩
@@ -150,7 +163,7 @@ theorem necessary (lim : Levels a b n) (h : Restores S o a b)
 private def exchange (k i : Nat) := if i = k then 0 else if i = 0 then k else i
 
 omit s in
-private theorem renumber {T : Type} (start : T) (f : T → Nat)
+theorem renumber {T : Type} (start : T) (f : T → Nat)
     (lt : ∀ x, f x < n) (inj : Function.Injective f) :
     ∃ g : T → Nat, g start = 0 ∧ (∀ x, g x < n) ∧ Function.Injective g := by
   let k := f start
@@ -180,7 +193,7 @@ private theorem renumber {T : Type} (start : T) (f : T → Nat)
   intro x y e
   exact inj ((invol _).symm.trans ((congrArg (exchange k) e).trans (invol _)))
 
-private theorem apartLevels {i j : Nat} (x : Band (tier a i) (tier a i) z)
+theorem apartLevels {i j : Nat} (x : Band (tier a i) (tier a i) z)
     (y : Band (tier a j) (tier a j) z) : i = j := by
   exact Nat.le_antisymm
     (Nat.le_of_not_gt fun lt => x.1 (s.trans y.2 (mono s a (i:=j+1) lt)))

@@ -652,6 +652,46 @@ There is a subtle boundary. Suppose a later band $(c,2c]$ has $c<a$. Then $a\le 
 
 **[T] Exact consequence.** Under the finite menus and equality test of the [handoff theorem](#necessity-return), for $0<a\le B$ and $2^N a\le B<2^{N+1}a$, such a realization exists exactly when at most $N$ predictive classes are reachable and each can return to the initial class. The [converse](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaDivisionService.lean) constructs a receiver with **one reserve of size $B$** restored after each delivery, for every history and input. This is an existence result across encodings. It places no uniformity requirement on a particular implementation. Compare the [closed circuit](./selection-of-dynamics#division-cycle) and [open delivery trial](../../reference/falsifiability#division-trial).
 
+## Does reproduction have to work at every smaller scale? {#receiver-scale}
+
+Suppose a device can move two or three units at a time. From a stock of four it can make two equal portions. It can also produce both possible readings, three and four. Ask it to send just one unit and it fails. **The reading hides which side moved.** The same distinction matters for deciding whether a smaller copy can be made.
+
+**[T] When smaller copies are necessary.** Keep the [one-way contacts and refund test](#division-probe). Write $M$ for all finite sums of amounts in $G$, including the empty sum. Equal division of $2c$ is possible exactly when $c\in M$. Now require that for every unequal division of the same stock the winner can be at **either** port, with one common test word. This is [equivalent](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverSmall.lean) to
+
+$$
+(0,c]\subseteq M .
+$$
+
+For each $0<u<c$ the order that sends the smaller part requires a word costing $u$. Run that word on $2u$ to reproduce the amount there. Conversely, these words also move every larger part up to $2c$ by first moving $c$ and then the remainder. This proves necessity for an experiment that can interchange the two roles. The act of making one copy alone does not impose that experiment.
+
+**[T] What remains without that requirement.** Let $R_c$ be the set of readings actually produced. It may have gaps. For $c,d\in M$ with $0<c\le d$, the [exact overlap law](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverOverlap.lean) is
+
+$$
+R_c\cap R_d\ne\varnothing\quad\Longleftrightarrow\quad d<2c .
+$$
+
+Each reading lies above its calibration and at most twice that value. If the intervals meet, the common reading $2c$ is real. The first device can recombine a tie. At the second setting the same transfer word run twice moves the winning portion. A receiver that sees only this amount has to predict the same future in both cases.
+
+### Does the result extend to the birth of a copy? {#receiver-carrier}
+
+**[P]** Fix the payload and vary the size of the carrier. In the [integer carrier model](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverCarrier.lean) each occupied place holds $k>0$ units. The donor offers $v$ units of material and one unit for the production step. A legal transfer program must take $(k+v,0)$ to $(k,k)$. The source must keep its content and create an equal readable content in a previously blank, disjoint region. The cost of representing the payload and realizing the controller is outside this accounting.
+
+**[T]** The balance of this birth forces $v=k$. For **every** payload, a birth with some admissible program is possible exactly when $k\in M$. Applying the same argument at every size up to $c$ makes the ability to exchange ports equivalent to births at all those sizes. With transfers of two and three, the same content can be copied on a carrier of size two and cannot be copied at size one, whatever the offer. This counterexample uses the Actica execution and the strict Autogeny birth test together. It concerns smaller preparations of the same content. It supplies no process for shrinking a running source.
+
+### The one extra predictive class {#receiver-boundary}
+
+**[T]** Keep the same command and test assumptions, stock scale and [delivery task](#division-delivery). Allow any menu of transfers. Every output of every allowed division must be accepted. The [exact criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverLaw.lean) requires a reproducible reference $a\in M$, room $2a\le B$ and a path back to the initial predictive class from each class. For $2^N a\le B<2^{N+1}a$ the ordinary limit is $N$ classes. The limit becomes $N+1$ exactly when the [individual transfers](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverMenu.lean) satisfy all three conditions.
+
+1. The half $c$ exists, $2c=a$, and $c\in G$.
+2. The only permitted positive transfers up to $a$ belong to $\{c,a\}$. The transfer $a$ itself is optional.
+3. For every $g>0$ there is a transfer $t\in G$ with $a<t<a+g$.
+
+**Why only one?** Every input must be at least $a$ to cover repeated deliveries. For a calibration below the reference, $2c<a$ is impossible. If $c<a<2c$ its readings overlap the reference, forcing the same predictive class. At $2c=a$ every reading must equal $a$. One more legal cut producing less would rule it out. Higher calibrations are covered by the marks $2a,4a,\ldots,2^Na$ through the overlap law, even if a mark itself is missing from a particular output set.
+
+Every delivery from the boundary has a positive cost above the input. The cheapest surcharge among $m$ actual deliveries costs at most a share of the reserve, hence it must be possible to approach the reference from above. Near it the complementary portion lies strictly between $c$ and $a$. It cannot be sent. A sum of two or more positive transfers exceeding $a$ would be at least $a+c$. The winning portion must therefore be a single allowed transfer. This gives the [necessity proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverBound.lean). Conversely, the [construction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverBuild.lean) assigns ordinary classes to successive doublings, reserving the half for the extra class. It budgets intermediate steps and chooses a payable surcharge for the entire requested batch. A finite menu or a discrete scale excludes the exception.
+
+**[T] A reversal.** On the nonnegative rationals let $a=2$, $B=4$, $G=\{1\}\cup[2,\infty)$. A [two-state cycle](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverEdge.lean) works. The low reading is always two. A reserve of one covers any prescribed positive length $m$ by delivering $2+1/m$ each time from that reading. Add the single allowed transfer $1/2$. Now one and a half is a possible low reading. **No faithful two-class encoding survives at this budget**, even with a different receiver. If the controller may veto the new outcome, the task has changed. The result concerns support of all allowed outcomes, with the horizon announced in advance. It supplies no probability law or infinite-run guarantee. See the [receiver experiment](../../reference/falsifiability#receiver-trial).
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

@@ -1,0 +1,269 @@
+// G(w,u) means w transfers u with the available instructions.
+// A generated transfer plus its exact remainder realizes a cut.
+// The probe word for each nominal half releases the whole on a tie,
+// or the transferred side on a strict win. Only c and d need probes.
+// Concatenate the word for c with ITSELF, never with the word for d.
+public theorem receiver_bridge(
+    Q:Type,W:Type,Void:Type,m:fn(Q,Q)->Q,L:fn(Q,Q)->Type,
+    G:fn(W,Q)->Type,cat:fn(W,W)->W,Cut:fn(Q,Q,Q)->Type,Out:fn(Q,Q)->Type,
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    add:fn<i:meta Q,j:meta Q,u:meta Q,v:meta Q>(L(i,j),L(u,v))->L(m(i,u),m(j,v)),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    residue:fn<i:meta Q,j:meta Q,C:meta Type>(L(i,j),fn<r:meta Q>(Path<Q>(m(r,i),j))->C)->C,
+    join:fn<w:meta W,b:meta W,i:meta Q,j:meta Q>(G(w,i),G(b,j))->G(cat(w,b),m(i,j)),
+    realize:fn<w:meta W,i:meta Q,r:meta Q,t:meta Q>(G(w,i),Path<Q>(m(r,i),t))->Cut(t,r,i),
+    tie:fn<w:meta W,i:meta Q>(G(w,i),Cut(m(i,i),i,i))->Out(i,m(i,i)),
+    win:fn<w:meta W,i:meta Q,r:meta Q,u:meta Q>(G(w,i),Cut(m(i,i),r,u),
+        fn(L(u,r))->Void)->Out(i,u),
+    c:Q,d:Q,p:W,q:W,small:G(p,c),large:G(q,d),order:L(c,d),lower:L(d,m(c,c)),
+    strict:fn(L(m(c,c),d))->Void,refl:L(m(c,c),m(c,c)),
+    C:Type,use:fn<r:meta Q>(Path<Q>(m(r,m(c,c)),m(d,d)),fn(L(m(c,c),r))->Void,
+        Cut(m(d,d),r,m(c,c)),Out(c,m(c,c)),Out(d,m(c,c)))->C):C
+proof {
+    have pay: G(cat(p,p),m(c,c)) by exact(join(p,p,c,c,small,small));
+    have left: Out(c,m(c,c))
+        by exact(tie(p,c,small,realize(p,c,c,m(c,c),small,@builtin_refl(m(c,c)))));
+    have push: forall r:Q. forall e:Path<Q>(m(r,m(c,c)),m(d,d)). forall h:L(m(c,c),r).
+          L(m(d,m(c,c)),m(d,d))
+        by intro(r), intro(e), intro(h), rewrite < e,
+           exact(add(d,r,m(c,c),m(c,c),trans(d,m(c,c),r,lower,h),refl));
+    have bigger: forall r:Q. forall e:Path<Q>(m(r,m(c,c)),m(d,d)). forall h:L(m(c,c),r). Void
+        by intro(r), intro(e), intro(h), exact(strict(cancel(d,m(c,c),d,push(r,e,h))));
+    exact(residue(m(c,c),m(d,d),C,add(c,d,c,d,order,order),
+        |r:Q| |e:Path<Q>(m(r,m(c,c)),m(d,d))|
+        (|cut:Cut(m(d,d),r,m(c,c))| use(r,e,bigger(r,e),cut,left,
+            win(q,d,r,m(c,c),large,cut,bigger(r,e))))(realize(cat(p,p),m(c,c),r,m(d,d),pay,e))));
+}
+
+// Conversely, every actual record z admits a complement it beats.
+// For release of the intact positive total take complement zero.
+// This is only an elimination rule for actual outputs. Missing cuts
+// and missing values inside the numerical band are allowed.
+public theorem receiver_limit(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,L:fn(Q,Q)->Type,Out:fn(Q,Q)->Type,
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j))->L(m(i,k),m(j,k)),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    part:fn<i:meta Q,j:meta Q>()->L(i,m(i,j)),
+    record:fn<i:meta Q,u:meta Q,C:meta Type>(Out(i,u),
+        fn<r:meta Q>(Path<Q>(m(u,r),m(i,i)),fn(L(u,r))->Void)->C)->C,
+    c:Q,d:Q,z:Q,left:Out(c,z),right:Out(d,z),apart:L(m(c,c),d)):Void
+proof {
+    have cap: forall r:Q. forall e:Path<Q>(m(z,r),m(c,c)). L(z,m(c,c))
+        by intro(r), intro(e), rewrite < e, exact(part(z,r));
+    have small: L(z,d)
+        by exact(record(c,z,L(z,d),left,|r:Q| |e:Path<Q>(m(z,r),m(c,c))| |n:fn(L(z,r))->Void|
+            trans(z,m(c,c),d,cap(r,e),apart)));
+    have step: forall r:Q. forall e:Path<Q>(m(z,r),m(d,d)). L(m(z,d),m(z,r))
+        by intro(r), intro(e), rewrite(e), exact(plus(z,d,d,small));
+    exact(record(d,z,Void,right,|r:Q| |e:Path<Q>(m(z,r),m(d,d))| |n:fn(L(z,r))->Void|
+        n(trans(z,d,r,small,cancel(z,d,r,step(r,e))))));
+}
+
+// For a weak nominal c <= a the intact output m(c,c) is serviceable,
+// hence at least a. The bridge above supplies the reference output
+// whenever a is strictly below this value. A distinct predictive key
+// is therefore possible only at the exact boundary.
+public theorem receiver_boundary(
+    Q:Type,K:Type,Void:Type,m:fn(Q,Q)->Q,L:fn(Q,Q)->Type,Out:fn(Q,Q)->Type,
+    anti:fn<i:meta Q,j:meta Q>(L(i,j),L(j,i))->Path<Q>(i,j),
+    c:Q,a:Q,x:K,y:K,weak:L(c,a),intact:Out(c,m(c,c)),
+    floor:fn<u:meta Q>(Out(c,u))->L(a,u),
+    bridge:fn(L(c,a),L(a,m(c,c)),fn(L(m(c,c),a))->Void)->Out(a,m(c,c)),
+    overlap:fn<u:meta Q>(Out(c,u),Out(a,u))->Path<K>(x,y),
+    apart:fn(Path<K>(x,y))->Void,
+    decide:fn<C:meta Type>(fn(L(m(c,c),a))->C,fn(fn(L(m(c,c),a))->Void)->C)->C,
+    absurd:fn(Void)->Path<Q>(a,m(c,c))):a==m(c,c)
+proof {
+    have low: L(a,m(c,c)) by exact(floor(m(c,c),intact));
+    exact(decide(a==m(c,c),|h:L(m(c,c),a)| anti(a,m(c,c),low,h),
+        |n:fn(L(m(c,c),a))->Void| absurd(apart(overlap(m(c,c),intact,bridge(weak,low,n))))));
+}
+
+// At the boundary a = c+c even a single available transfer of
+// 0 < u < c would leave a winning remainder strictly below a.
+// The hypothesis concerns this one transfer, not all possible cuts.
+public theorem receiver_portion(
+    Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    G:fn(Q)->Type,Cut:fn(Q,Q,Q)->Type,Out:fn(Q,Q)->Type,
+    comm:fn<i:meta Q,j:meta Q>()->Path<Q>(m(i,j),m(j,i)),
+    zero:fn<i:meta Q>()->Path<Q>(m(i,z),i),
+    trans:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j),L(j,k))->L(i,k),
+    plus:fn<i:meta Q,j:meta Q,k:meta Q>(L(i,j))->L(m(i,k),m(j,k)),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    c:Q,a:Q,u:Q,boundary:Path<Q>(a,m(c,c)),positive:fn(L(u,z))->Void,
+    small:L(u,c),strict:fn(L(c,u))->Void,room:L(c,m(c,c)),enabled:G(u),
+    moveOne:fn<i:meta Q,t:meta Q,C:meta Type>(G(i),L(i,t),
+        fn<r:meta Q>(Path<Q>(m(i,r),t),Cut(t,r,i))->C)->C,
+    win:fn<r:meta Q>(Cut(m(c,c),r,u),fn(L(r,u))->Void)->Out(c,r),
+    floor:fn<r:meta Q>(Out(c,r))->L(a,r)):Void
+proof {
+    have large: forall r:Q. forall e:Path<Q>(m(u,r),m(c,c)). L(m(u,c),m(u,r))
+        by intro(r), intro(e), rewrite(e), exact(plus(u,c,c,small));
+    have wins: forall r:Q. forall e:Path<Q>(m(u,r),m(c,c)). forall h:L(r,u). Void
+        by intro(r), intro(e), intro(h), exact(strict(trans(c,r,u,cancel(u,c,r,large(r,e)),h)));
+    have lost: forall r:Q. forall e:Path<Q>(m(u,r),m(c,c)). forall h:L(a,r).
+          L(m(r,u),m(r,z))
+        by intro(r), intro(e), intro(h), rewrite(comm(r,u)), rewrite(e), rewrite < boundary,
+           rewrite(zero(r)), exact(h);
+    exact(moveOne(u,m(c,c),Void,enabled,trans(u,c,m(c,c),small,room),
+        |r:Q| |e:Path<Q>(m(u,r),m(c,c))| |p:Cut(m(c,c),r,u)|
+        positive(cancel(r,u,z,lost(r,e,floor(r,win(r,p,wins(r,e))))))));
+}
+
+// Project a mixed execution onto one receiver. The other execution
+// keeps each local action and erases each foreign one. Foreign actions
+// must preserve all admissible local experiments, including delayed
+// ones. No equality of internal states or commuting actions is needed.
+public theorem receiver_local(
+    X:Type,A:Type,B:Type,W:Type,Y:Type,K:Type,
+    own:fn(A,X)->X,other:fn(B,X)->X,cons:fn(A,W)->W,G:fn(W)->Type,
+    reply:fn(W,X)->Y,key:fn(X)->K,
+    extend:fn<a:meta A,t:meta W>(G(t))->G(cons(a,t)),
+    first:fn<a:meta A,t:meta W,i:meta X>(G(t))->Path<Y>(reply(cons(a,t),i),reply(t,own(a,i))),
+    quiet:fn<b:meta B,t:meta W,i:meta X>(G(t))->Path<Y>(reply(t,other(b,i)),reply(t,i)),
+    classify:fn<i:meta X,j:meta X>(fn<t:meta W>(G(t))->Path<Y>(reply(t,i),reply(t,j)))
+        ->Path<K>(key(i),key(j)),
+    x:X,p:X,q:X,path:fn<M:meta fn(X,X)->Type>(M(x,x),
+        fn<a:meta A,i:meta X,j:meta X>(M(i,j))->M(own(a,i),own(a,j)),
+        fn<b:meta B,i:meta X,j:meta X>(M(i,j))->M(other(b,i),j))->M(p,q)
+    ):key(p)==key(q)
+proof {
+    have keep: forall a:A. forall i:X. forall j:X.
+          forall ih:fn<t:meta W>(G(t))->Path<Y>(reply(t,i),reply(t,j)).
+          forall t:W. forall h:G(t). reply(t,own(a,i))==reply(t,own(a,j))
+        by intro(a), intro(i), intro(j), intro(ih), intro(t), intro(h),
+           rewrite < first(a,t,i,h), rewrite < first(a,t,j,h), exact(ih(cons(a,t),extend(a,t,h)));
+    have skip: forall b:B. forall i:X. forall j:X.
+          forall ih:fn<t:meta W>(G(t))->Path<Y>(reply(t,i),reply(t,j)).
+          forall t:W. forall h:G(t). reply(t,other(b,i))==reply(t,j)
+        by intro(b), intro(i), intro(j), intro(ih), intro(t), intro(h),
+           rewrite(quiet(b,t,i,h)), exact(ih(t,h));
+    exact(classify(p,q,path(|i:X,j:X| forall t:W. forall h:G(t). reply(t,i)==reply(t,j),
+        |t:W| |h:G(t)| @builtin_refl(reply(t,x)),keep,skip)));
+}
+
+// Fix any list of distinct receiver requests after a source operation.
+// Each request can be executed, respects the reserve and leaves other
+// keys unchanged. No joint budget is assumed. Keep the original x and
+// the current y separate in the induction. The remaining requests must
+// still see their original keys after each intervening payment.
+public theorem receiver_joint(
+    X:Type,I:Type,K:Type,Q:Type,T:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    trans:fn<u:meta Q,v:meta Q,r:meta Q>(L(u,v),L(v,r))->L(u,r),
+    prefix:fn<u:meta Q,v:meta Q,r:meta Q>(L(v,r))->L(m(u,v),m(u,r)),
+    stock:fn(X)->Q,key:fn(I,X)->K,ask:fn(I,K)->Q,Pay:fn(I,X,X)->Type,Apart:fn(I,I)->Type,
+    live:fn<i:meta I,y:meta X,C:meta Type>(fn<b:meta X>(Pay(i,y,b))->C)->C,
+    debit:fn<i:meta I,y:meta X,b:meta X>(Pay(i,y,b))->L(m(ask(i,key(i,y)),stock(b)),stock(y)),
+    spare:fn<i:meta I,j:meta I,y:meta X,b:meta X>(Pay(i,y,b),Apart(i,j))->Path<K>(key(j,y),key(j,b)),
+    nil:T,add:fn(I,T)->T,has:fn(I,T)->Type,total:fn(T,X)->Q,
+    here:fn<i:meta I,s:meta T>()->has(i,add(i,s)),
+    later:fn<i:meta I,j:meta I,s:meta T>(has(j,s))->has(j,add(i,s)),
+    empty:fn<x:meta X>()->Path<Q>(total(nil,x),z),nonnegative:fn<y:meta X>()->L(z,stock(y)),
+    sum:fn<i:meta I,s:meta T,x:meta X>()->Path<Q>(total(add(i,s),x),m(ask(i,key(i,x)),total(s,x))),
+    h:T,plan:fn<M:meta fn(T)->Type>(M(nil),
+        fn<i:meta I,s:meta T>(M(s),fn<j:meta I>(has(j,s))->Apart(i,j))->M(add(i,s)))->M(h),
+    o:X):L(total(h,o),stock(o))
+proof {
+    have chain: forall u:K. forall v:K. forall r:K. forall f:Path<K>(u,v). forall g:Path<K>(v,r). u==r
+        by intro(u), intro(v), intro(r), intro(f), intro(g), rewrite(f), exact(g);
+    have start: forall x:X. forall y:X.
+          forall k:fn<j:meta I>(has(j,nil))->Path<K>(key(j,x),key(j,y)). L(total(nil,x),stock(y))
+        by intro(x), intro(y), intro(k), rewrite(empty(x)), exact(nonnegative(y));
+    have pay: forall i:I. forall s:T. forall x:X. forall y:X. forall b:X.
+          forall e:Path<K>(key(i,x),key(i,y)). forall p:Pay(i,y,b). forall r:L(total(s,x),stock(b)).
+          L(total(add(i,s),x),stock(y))
+        by intro(i), intro(s), intro(x), intro(y), intro(b), intro(e), intro(p), intro(r),
+           rewrite(sum(i,s,x)), rewrite(e),
+           exact(trans(m(ask(i,key(i,y)),total(s,x)),m(ask(i,key(i,y)),stock(b)),stock(y),
+               prefix(ask(i,key(i,y)),total(s,x),stock(b),r),debit(i,y,b,p)));
+    have grow: forall i:I. forall s:T.
+          forall ih:fn<x:meta X,y:meta X>(fn<j:meta I>(has(j,s))->Path<K>(key(j,x),key(j,y)))
+              ->L(total(s,x),stock(y)).
+          forall distinct:fn<j:meta I>(has(j,s))->Apart(i,j). forall x:X. forall y:X.
+          forall k:fn<j:meta I>(has(j,add(i,s)))->Path<K>(key(j,x),key(j,y)).
+          L(total(add(i,s),x),stock(y))
+        by intro(i), intro(s), intro(ih), intro(distinct), intro(x), intro(y), intro(k),
+           exact(live(i,y,L(total(add(i,s),x),stock(y)),|b:X| |p:Pay(i,y,b)|
+               pay(i,s,x,y,b,k(i,here(i,s)),p,ih(x,b,|j:I| |a:has(j,s)|
+                 chain(key(j,x),key(j,y),key(j,b),k(j,later(i,j,s,a)),spare(i,j,y,b,p,distinct(j,a)))))));
+    exact(plan(|s:T| forall x:X. forall y:X.
+        forall k:fn<j:meta I>(has(j,s))->Path<K>(key(j,x),key(j,y)). L(total(s,x),stock(y)),
+        start,grow,o,o,|j:I| |a:has(j,h)| @builtin_refl(key(j,o))));
+}
+
+// Follow a whole source history ending at the state where the joint
+// payment is requested. Source credits and withdrawals are both
+// recorded, with no implicit addition to the common stock. Need is
+// the total future claim at this endpoint. This balance bound alone
+// does not certify that intermediate withdrawals were executable.
+public theorem receiver_funding(
+    X:Type,A:Type,Q:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    trans:fn<u:meta Q,v:meta Q,r:meta Q>(L(u,v),L(v,r))->L(u,r),
+    plus:fn<u:meta Q,v:meta Q,r:meta Q>(L(u,v))->L(m(u,r),m(v,r)),
+    assoc:fn<u:meta Q,v:meta Q,r:meta Q>()->Path<Q>(m(m(u,v),r),m(u,m(v,r))),
+    comm:fn<u:meta Q,v:meta Q>()->Path<Q>(m(u,v),m(v,u)),
+    stock:fn(X)->Q,draw:fn(A,X)->Q,give:fn(A,X)->Q,N:fn(A,X,X)->Type,
+    ledger:fn<a:meta A,i:meta X,j:meta X>(N(a,i,j))->
+        L(m(stock(j),draw(a,i)),m(stock(i),give(a,i))),
+    o:X,base:L(m(stock(o),z),m(stock(o),z)),x:X,p:Q,b:Q,
+    path:fn<M:meta fn(X,Q,Q)->Type>(M(o,z,z),
+        fn<a:meta A,i:meta X,j:meta X,u:meta Q,v:meta Q>(M(i,u,v),N(a,i,j))->
+            M(j,m(u,draw(a,i)),m(v,give(a,i))))->M(x,p,b),
+    need:Q,ready:L(need,stock(x))):L(m(need,p),m(stock(o),b))
+proof {
+    have pay: forall a:A. forall i:X. forall j:X. forall u:Q. forall n:N(a,i,j).
+          L(m(stock(j),m(u,draw(a,i))),m(m(stock(i),give(a,i)),u))
+        by intro(a), intro(i), intro(j), intro(u), intro(n), rewrite(comm(u,draw(a,i))),
+           rewrite < assoc(stock(j),draw(a,i),u),
+           exact(plus(m(stock(j),draw(a,i)),m(stock(i),give(a,i)),u,ledger(a,i,j,n)));
+    have book: forall i:X. forall u:Q. forall v:Q. forall r:Q.
+          forall h:L(m(stock(i),u),m(stock(o),v)). L(m(m(stock(i),r),u),m(stock(o),m(v,r)))
+        by intro(i), intro(u), intro(v), intro(r), intro(h), rewrite(assoc(stock(i),r,u)),
+           rewrite(comm(r,u)), rewrite < assoc(stock(i),u,r), rewrite < assoc(stock(o),v,r),
+           exact(plus(m(stock(i),u),m(stock(o),v),r,h));
+    have grow: forall a:A. forall i:X. forall j:X. forall u:Q. forall v:Q.
+          forall h:L(m(stock(i),u),m(stock(o),v)). forall n:N(a,i,j).
+          L(m(stock(j),m(u,draw(a,i))),m(stock(o),m(v,give(a,i))))
+        by intro(a), intro(i), intro(j), intro(u), intro(v), intro(h), intro(n),
+           exact(trans(m(stock(j),m(u,draw(a,i))),m(m(stock(i),give(a,i)),u),
+               m(stock(o),m(v,give(a,i))),pay(a,i,j,u,n),book(i,u,v,give(a,i),h)));
+    exact(trans(m(need,p),m(stock(x),p),m(stock(o),b),plus(need,stock(x),p,ready),
+        path(|i:X,u:Q,v:Q| L(m(stock(i),u),m(stock(o),v)),base,grow)));
+}
+
+// All histories sharing an occupied carrier b must pass through
+// the SAME possible carrier after an arbitrary common word. One real
+// reading there then supplies a common future answer to the chosen
+// probe, even when the family sharing b is infinite.
+public theorem receiver_family(
+    X:Type,Q:Type,A:Type,W:Type,Y:Type,step:fn(A,X)->X,run:fn(W,X)->X,e:W,snoc:fn(W,A)->W,
+    R:fn(X,Q)->Type,N:fn(A,Q,Q)->Type,read:fn(X)->Y,probe:fn(Q,Y)->Type,
+    empty:fn<i:meta X>()->Path<X>(run(e,i),i),
+    last:fn<t:meta W,a:meta A,i:meta X>()->Path<X>(run(snoc(t,a),i),step(a,run(t,i))),
+    live:fn<a:meta A,i:meta X,z:meta Q,C:meta Type>(R(i,z),fn<u:meta Q>(N(a,z,u))->C)->C,
+    carry:fn<a:meta A,i:meta X,z:meta Q,u:meta Q>(R(i,z),N(a,z,u))->R(step(a,i),u),
+    ready:fn<i:meta X,z:meta Q,C:meta Type>(R(i,z),fn<y:meta Y>(probe(z,y))->C)->C,
+    sound:fn<i:meta X,z:meta Q,y:meta Y>(R(i,z),probe(z,y))->Path<Y>(read(i),y),
+    b:Q,x:X,occupied:R(x,b),
+    w:W,word:fn<M:meta fn(W)->Type>(M(e),fn<t:meta W,a:meta A>(M(t))->M(snoc(t,a)))->M(w),
+    C:Type,use:fn<z:meta Q,y:meta Y>(probe(z,y),fn<i:meta X>(R(i,b))->R(run(w,i),z),
+        fn<i:meta X>(R(i,b))->Path<Y>(read(run(w,i)),y))->C):C
+proof {
+    have start: forall i:X. forall h:R(i,b). R(run(e,i),b)
+        by intro(i), intro(h), rewrite(empty(i)), exact(h);
+    have push: forall t:W. forall a:A. forall z:Q. forall u:Q.
+          forall k:fn<i:meta X>(R(i,b))->R(run(t,i),z). forall n:N(a,z,u).
+          forall i:X. forall h:R(i,b). R(run(snoc(t,a),i),u)
+        by intro(t), intro(a), intro(z), intro(u), intro(k), intro(n), intro(i), intro(h),
+           rewrite(last(t,a,i)), exact(carry(a,run(t,i),z,u,k(i,h),n));
+    exact(word(|t:W| forall f:fn<z:meta Q>(fn<i:meta X>(R(i,b))->R(run(t,i),z))->C. C,
+        |f:fn<z:meta Q>(fn<i:meta X>(R(i,b))->R(run(e,i),z))->C| f(b,start),
+        |t:W| |a:A| |ih:fn(fn<z:meta Q>(fn<i:meta X>(R(i,b))->R(run(t,i),z))->C)->C|
+        |f:fn<u:meta Q>(fn<i:meta X>(R(i,b))->R(run(snoc(t,a),i),u))->C|
+        ih(|z:Q| |k:fn<i:meta X>(R(i,b))->R(run(t,i),z)| live(a,run(t,x),z,C,k(x,occupied),
+            |u:Q| |n:N(a,z,u)| f(u,push(t,a,z,u,k,n)))),
+        |z:Q| |k:fn<i:meta X>(R(i,b))->R(run(w,i),z)|
+        ready(run(w,x),z,C,k(x,occupied),|y:Y| |p:probe(z,y)|
+            use(z,y,p,k,|i:X| |h:R(i,b)| sound(run(w,i),z,y,k(i,h),p)))));
+}

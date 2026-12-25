@@ -458,7 +458,7 @@
   "causal_pool_contracts_sha256": "0f3603490ebe20be07a1ea7746f18104a2d3d697841a7884e2392854e9844fad",
   "transmission_contracts_sha256": "b9a1e33895a900094c01104ea6378c8409d316ceb1bff4757e3dc065dddbe105",
   "development_contracts_sha256": "32b0ebecc8efbc9e2f479893be0e899d8ce10d78ec06a04c8d885eb0cf263665",
-  "work_contracts_sha256": "47aeb56541b7a626c12d07e6a8bcafbf53566a427e6aeac97c28b9fad8c9a83e",
+  "work_contracts_sha256": "a62eb67045bbd6919a40bfe66d41790278cbfc362683b0bd6789c3b25aa43694",
   "triple_contracts_sha256": "58fcad015c6fecec27453ab0c353630a455459203973ba890731a18bec513421",
   "triple_mixture_contracts_sha256": "1572045c9aeb1ba09a01923c41633e60ccbab549eac2d6c512fada5578b8a29c",
   "declarations": [
@@ -5995,6 +5995,78 @@
       "source_sha256": "10f8f2bffc77785000d12f21e8ab104ae372683af76555102cb8d231cdfd3bce",
       "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
       "statement_sha256": "9d5fdf384f2ee4d39fc69a57faaa2577accc1ee93bce8d8ac60f5d0afa94206d",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_bridge",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "4df1bfeb1f0208c37411fdb56b039c4401ee7a38f0691e085e636a4d155242c8",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_limit",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "b7e596d232d32520fca54e3c5830f3dbfcb8c4e6aae848c203b7ccd1a58eadcd",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_boundary",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "1bbe93ba76b4ef307313a18b41a16232f18efbe7a1237a1bafa106404390b48b",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_portion",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "da7c3b9f1fea23a2ebcf96b128b91e2f59fabef33c0c67fbfcaa2b3e7ebd59b0",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_local",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "c19ab28a3e0f0a31671d1549632ee7d5ef99db94881b44f0dd2df2ac746d14a4",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_joint",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "dba3b2cf94502e4e37d14e6846d4f32d1462f049ce0cc08f276d8faf1e5a23f2",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_funding",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "5552389db0e90f8046a128a5f5e91c346ec84d83db534c1ee38db09e227c9b4e",
+      "mutation_rejected": "ill_typed_source"
+    },
+    {
+      "name": "receiver_family",
+      "profile": "pi-id",
+      "cases": null,
+      "source_sha256": "b53a5e5967837845f6f06b7a489d48c1cb3fece5a1002dfe432e91b0763efab2",
+      "checker": "f9e53c77fa9bc89d610120c938ac9bd58f68b54e0fe00f7bdb98130157d63a86",
+      "statement_sha256": "17175a51f2217e309a8985569d5d6a333b0c47c7bf48ad33cb26639eea9d4968",
       "mutation_rejected": "ill_typed_source"
     },
     {

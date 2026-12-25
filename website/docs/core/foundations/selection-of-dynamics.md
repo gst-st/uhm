@@ -539,6 +539,36 @@ Both the Actica action and the Autogeny certificate use this actual cycle. The f
 
 Thus even repeated return with exact conservation of the total does not determine the sign of the change at a single port. The [open delivery condition](./law-selection#division-delivery) removes the previous output before the next trial. Which boundary the apparatus actually implements is an [experimental question](../../reference/falsifiability#division-trial).
 
+## When does a copy become a second recipient? {#receiver-control}
+
+A source has just made a copy. Send one command to the copy and watch the original. If the original changes too, two occupied places may still carry a single controllable history. Even if today's reading stays put, the next experiment may reveal a change.
+
+**[T] Birth leaves this open.** In [two realizations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverBirth.lean) of Actica the action of every state on itself agrees. The same production step meets the Autogeny birth criterion in disjoint regions. A vacant place acquires a readable copy of the original number. Two external units pay for this birth in the specified accounting. On an occupied pair, self-application advances both numbers by one. But an addressed command advances or reflects just the chosen register in one device and drives both in the other. In the first, every pair of natural numbers is reachable. In the second, even allowing all embedded senders leaves the numbers equal. The untouched register's parity distinguishes the two devices in one trial.
+
+**[T] An operational criterion without a prior division of the source.** Fix two groups of readings on one system and an initial preparation. Keep the full command vocabulary for both. Two histories agree for a group if every future word yields the same readings for that group. Require the following test for each elementary action and each group.
+
+> Find a word of actual actions that has the same effect as the action on the selected group's future and leaves the other group's future unchanged. The word must work after every reachable history.
+
+This [local condition](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverFactors.lean) is necessary and sufficient for a single program to realize **any two requested programs separately**, uniformly over starting histories. Compile one action at a time. Agreement on all continuations survives the next action, so the replacements compose. In reverse, ask for one action on one side and the empty program on the other.
+
+The joint predictive state is then exactly a pair of local predictive states. The readings together distinguish the joint class and every pair is reachable. No division of hidden states was assumed. Two genuinely variable recipients require at least two distinguishable futures on each side. The [birth example](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverControl.lean) satisfies the criterion exactly for separate addressing. This is independence of control within the declared experiments. No statistical independence or independence of conscious subjects follows.
+
+**[T] The price of independent control.** If the two groups distinguish $m$ and $k$ futures, the joint device must distinguish at least $mk$. With the [signal protocol](./law-selection#receiver-boundary), the [product bound](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverPrice.lean) requires $mk\le N$ in the ordinary case and $mk\le N+1$ at the exceptional boundary. For two binary futures on each side and a finite transfer menu, the necessary signal cap is $B\ge16a$. This is a bound on a specific handoff protocol. It excludes costs of the controller, storage and timing.
+
+### Can both recipients draw on the same stock? {#receiver-rights}
+
+**[P]** At every delivery add the promised amount to a list. Keep it in the source. For every next request there must be a way to pay it now, preserving the ability to serve any remaining order. No future deposit may be counted in that test. Consider only the batch in which recipients defer collection. We do not assume that issuing new promises continues undisturbed during withdrawals.
+
+**[T]** In a [pool with exact remainders](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverRights.lean) this is equivalent to the sum of the claims fitting the current stock. Testing claims one at a time from the original state misses double spending. A second pitfall arises with nondeterministic payments. Passing each full order when told the order in advance can still require guessing the second request at the first payment. With a unique successor per payment these two order tests agree.
+
+Write $L$ for outstanding claims and $v$ for free stock. A fresh input $z$ funds a new claim $t$ and leaves $u$ free. Cancellation gives
+
+$$
+L+t+u\le z+L+v\quad\Longleftrightarrow\quad t+u\le z+v .
+$$
+
+The [path proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverLedger.lean) converts fully protected claims into actual delivery batches along the same receiver routes. For bounded readings a reusable buffer of size $B$ covers intermediate steps. Conversely, an exact pool can keep every delivered amount as a protected claim. Existence of a finite reserve agrees in the two models. The reserve sizes need not be equal. The [trial](../../reference/falsifiability#receiver-trial) tests control and payment separately.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

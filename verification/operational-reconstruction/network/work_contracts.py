@@ -1060,6 +1060,174 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def receiver(name):
+        """Sparse shared signals, autonomous projections and joint receiver claims."""
+        a, b, c, d, e, h, i, j, k, o, p, q, r, s, t, u, v, w, x, y, z = 'abcdehijkopqrstuvwxyz'
+        m, le, gen, cut, out, pred = map(op, ('m', 'L', 'G', 'Cut', 'Out', 'M'))
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def eq(lhs, rhs, ty='Q'):
+            return 'id', ty, lhs, rhs
+
+        def deny(prop):
+            return arity(prop, 'Void')
+
+        def fold(domain, initial, growth, final):
+            return quantify([('M', arity(*domain, universe))], arity(initial, growth, final))
+
+        result = ('C', universe)
+        void = ('Void', universe)
+        addition = ('m', arity('Q', 'Q', 'Q'))
+        order = ('L', arity('Q', 'Q', universe))
+        cuts = ('Cut', arity('Q', 'Q', 'Q', universe))
+        output = ('Out', arity('Q', 'Q', universe))
+        trans = ('trans', over('Q', 'ijk', arity(le(i, j), le(j, k), le(i, k))))
+        plus = ('plus', over('Q', 'ijk', arity(le(i, j), le(m(i, k), m(j, k)))))
+        cancel = ('cancel', over('Q', 'ijk', arity(le(m(i, j), m(i, k)), le(j, k))))
+        comm = ('comm', over('Q', 'ij', eq(m(i, j), m(j, i))))
+        top = m(c, c)
+        if name == 'bridge':
+            cat = op('cat')
+            add = over('Q', 'ijuv', arity(le(i, j), le(u, v), le(m(i, u), m(j, v))))
+            residue = quantify([*bind('Q', 'ij'), result], arity(
+                le(i, j), over('Q', r, arity(eq(m(r, i), j), 'C')), 'C'))
+            join = quantify([*bind('W', 'wb'), *bind('Q', 'ij')], arity(
+                gen(w, i), gen(b, j), gen(cat(w, b), m(i, j))))
+            wi = [(w, 'W'), (i, 'Q')]
+            realize = quantify([*wi, *bind('Q', 'rt')], arity(gen(w, i), eq(m(r, i), t), cut(t, r, i)))
+            tie = quantify(wi, arity(gen(w, i), cut(m(i, i), i, i), out(i, m(i, i))))
+            win = quantify([*wi, *bind('Q', 'ru')], arity(gen(w, i), cut(m(i, i), r, u), deny(le(u, r)), out(i, u)))
+            use = over('Q', r, arity(eq(m(r, top), m(d, d)), deny(le(top, r)), cut(m(d, d), r, top),
+                                     out(c, top), out(d, top), 'C'))
+            return telescope([
+                *bind(universe, 'QW'), void, addition, order, ('G', arity('W', 'Q', universe)),
+                ('cat', arity('W', 'W', 'W')), cuts, output, trans, ('add', add), cancel,
+                ('residue', residue), ('join', join), ('realize', realize), ('tie', tie), ('win', win),
+                *bind('Q', 'cd'), *bind('W', 'pq'), ('small', gen(p, c)), ('large', gen(q, d)),
+                ('order', le(c, d)), ('lower', le(d, top)), ('strict', deny(le(top, d))),
+                ('refl', le(top, top)), result, ('use', use)], 'C')
+
+        if name == 'limit':
+            part = over('Q', 'ij', le(i, m(i, j)))
+            rest = over('Q', r, arity(eq(m(u, r), m(i, i)), deny(le(u, r)), 'C'))
+            record = quantify([*bind('Q', 'iu'), result], arity(out(i, u), rest, 'C'))
+            return telescope([
+                ('Q', universe), void, addition, order, output, trans, plus, cancel, ('part', part),
+                ('record', record), *bind('Q', 'cdz'), ('left', out(c, z)), ('right', out(d, z)),
+                ('apart', le(top, d))], 'Void')
+
+        if name == 'boundary':
+            anti = over('Q', 'ij', arity(le(i, j), le(j, i), eq(i, j)))
+            floor = over('Q', u, arity(out(c, u), le(a, u)))
+            bridge = arity(le(c, a), le(a, top), deny(le(top, a)), out(a, top))
+            overlap = over('Q', u, arity(out(c, u), out(a, u), eq(x, y, 'K')))
+            decide = quantify([result], arity(arity(le(top, a), 'C'), arity(deny(le(top, a)), 'C'), 'C'))
+            return telescope([
+                *bind(universe, 'QK'), void, addition, order, output, ('anti', anti),
+                *bind('Q', 'ca'), *bind('K', 'xy'), ('weak', le(c, a)), ('intact', out(c, top)),
+                ('floor', floor), ('bridge', bridge), ('overlap', overlap), ('apart', deny(eq(x, y, 'K'))),
+                ('decide', decide), ('absurd', arity('Void', eq(a, top)))], eq(a, top))
+
+        if name == 'portion':
+            rest = over('Q', r, arity(eq(m(i, r), t), cut(t, r, i), 'C'))
+            move = quantify([*bind('Q', 'it'), result], arity(gen(i), le(i, t), rest, 'C'))
+            win = over('Q', r, arity(cut(top, r, u), deny(le(r, u)), out(c, r)))
+            floor = over('Q', r, arity(out(c, r), le(a, r)))
+            return telescope([
+                ('Q', universe), void, addition, (z, 'Q'), order, ('G', arity('Q', universe)), cuts, output,
+                comm, ('zero', over('Q', i, eq(m(i, z), i))), trans, plus, cancel,
+                *bind('Q', 'cau'), ('boundary', eq(a, top)), ('positive', deny(le(u, z))),
+                ('small', le(u, c)), ('strict', deny(le(c, u))), ('room', le(c, top)), ('enabled', gen(u)),
+                ('moveOne', move), ('win', win), ('floor', floor)], 'Void')
+
+        if name == 'local':
+            own, other, cons, reply, key = map(op, ('own', 'other', 'cons', 'reply', 'key'))
+            at = [(a, 'A'), (t, 'W')]
+            extend = quantify(at, arity(gen(t), gen(cons(a, t))))
+            first = quantify([*at, (i, 'X')], arity(
+                gen(t), eq(reply(cons(a, t), i), reply(t, own(a, i)), 'Y')))
+            quiet = quantify([(b, 'B'), (t, 'W'), (i, 'X')], arity(
+                gen(t), eq(reply(t, other(b, i)), reply(t, i), 'Y')))
+            same = over('W', t, arity(gen(t), eq(reply(t, i), reply(t, j), 'Y')))
+            classify = over('X', 'ij', arity(same, eq(key(i), key(j), 'K')))
+            keep = quantify([(a, 'A'), *xs('ij')], arity(pred(i, j), pred(own(a, i), own(a, j))))
+            skip = quantify([(b, 'B'), *xs('ij')], arity(pred(i, j), pred(other(b, i), j)))
+            path = quantify([('M', rel)], arity(pred(x, x), keep, skip, pred(p, q)))
+            return telescope([
+                *bind(universe, 'XABWYK'), ('own', arity('A', 'X', 'X')), ('other', arity('B', 'X', 'X')),
+                ('cons', arity('A', 'W', 'W')), ('G', arity('W', universe)), ('reply', arity('W', 'X', 'Y')),
+                ('key', arity('X', 'K')), ('extend', extend), ('first', first), ('quiet', quiet),
+                ('classify', classify), *xs('xpq'), ('path', path)], eq(key(p), key(q), 'K'))
+
+        stock, edge = map(op, ('stock', 'N'))
+        meter = ('stock', arity('X', 'Q'))
+        if name == 'joint':
+            key, ask, pay, distinct = map(op, ('key', 'ask', 'Pay', 'Apart'))
+            add, has, total = map(op, ('add', 'has', 'total'))
+            ix = [(i, 'I'), (y, 'X')]
+            pair = bind('I', 'ij')
+            task = [(i, 'I'), (s, 'T')]
+            live = quantify([*ix, result], arity(over('X', b, arity(pay(i, y, b), 'C')), 'C'))
+            debit = quantify([*ix, (b, 'X')], arity(pay(i, y, b), le(m(ask(i, key(i, y)), stock(b)), stock(y))))
+            spare = quantify([*pair, *xs('yb')], arity(
+                pay(i, y, b), distinct(i, j), eq(key(j, y), key(j, b), 'K')))
+            later = quantify([*pair, (s, 'T')], arity(has(j, s), has(j, add(i, s))))
+            step = quantify([*task, (x, 'X')], eq(total(add(i, s), x), m(ask(i, key(i, x)), total(s, x))))
+            fresh = over('I', j, arity(has(j, s), distinct(i, j)))
+            grow = quantify(task, arity(pred(s), fresh, pred(add(i, s))))
+            prefix = over('Q', 'uvr', arity(le(v, r), le(m(u, v), m(u, r))))
+            return telescope([
+                *bind(universe, 'XIKQT'), addition, (z, 'Q'), order, trans, ('prefix', prefix), meter,
+                ('key', arity('I', 'X', 'K')), ('ask', arity('I', 'K', 'Q')), ('Pay', arity('I', 'X', 'X', universe)),
+                ('Apart', arity('I', 'I', universe)), ('live', live), ('debit', debit), ('spare', spare),
+                ('nil', 'T'), ('add', arity('I', 'T', 'T')), ('has', arity('I', 'T', universe)),
+                ('total', arity('T', 'X', 'Q')), ('here', quantify(task, has(i, add(i, s)))), ('later', later),
+                ('empty', over('X', x, eq(total('nil', x), z))), ('nonnegative', over('X', y, le(z, stock(y)))),
+                ('sum', step), (h, 'T'), ('plan', fold('T', pred('nil'), grow, pred(h))), (o, 'X')],
+                le(total(h, o), stock(o)))
+
+        if name == 'funding':
+            draw, give = map(op, ('draw', 'give'))
+            aij = [(a, 'A'), *xs('ij')]
+            assoc = over('Q', 'uvr', eq(m(m(u, v), r), m(u, m(v, r))))
+            ledger = quantify(aij, arity(edge(a, i, j), le(m(stock(j), draw(a, i)), m(stock(i), give(a, i)))))
+            grow = quantify([*aij, *bind('Q', 'uv')], arity(
+                pred(i, u, v), edge(a, i, j), pred(j, m(u, draw(a, i)), m(v, give(a, i)))))
+            return telescope([
+                *bind(universe, 'XAQ'), addition, (z, 'Q'), order, trans, plus, ('assoc', assoc), comm,
+                meter, *bind(arity('A', 'X', 'Q'), ['draw', 'give']), ('N', arity('A', 'X', 'X', universe)),
+                ('ledger', ledger), (o, 'X'), ('base', le(m(stock(o), z), m(stock(o), z))),
+                (x, 'X'), *bind('Q', 'pb'), ('path', fold('XQQ', pred(o, z, z), grow, pred(x, p, b))),
+                ('need', 'Q'), ('ready', le('need', stock(x)))], le(m('need', p), m(stock(o), b)))
+
+        if name == 'family':
+            step, run, snoc, real, read, probe = map(op, ('step', 'run', 'snoc', 'R', 'read', 'probe'))
+            ta = [(t, 'W'), (a, 'A')]
+            iz = [(i, 'X'), (z, 'Q')]
+            aiz = [(a, 'A'), *iz]
+            last = quantify([*ta, (i, 'X')], eq(run(snoc(t, a), i), step(a, run(t, i)), 'X'))
+            live = quantify([*aiz, result], arity(real(i, z), over('Q', u, arity(edge(a, z, u), 'C')), 'C'))
+            carry = quantify([*aiz, (u, 'Q')], arity(real(i, z), edge(a, z, u), real(step(a, i), u)))
+            ready = quantify([*iz, result], arity(real(i, z), over('Y', y, arity(probe(z, y), 'C')), 'C'))
+            sound = quantify([*iz, (y, 'Y')], arity(real(i, z), probe(z, y), eq(read(i), y, 'Y')))
+            grow = quantify(ta, arity(pred(t), pred(snoc(t, a))))
+            joint = over('X', i, arity(real(i, b), real(run(w, i), z)))
+            same = over('X', i, arity(real(i, b), eq(read(run(w, i)), y, 'Y')))
+            use = quantify([(z, 'Q'), (y, 'Y')], arity(probe(z, y), joint, same, 'C'))
+            return telescope([
+                *bind(universe, 'XQAWY'), ('step', arity('A', 'X', 'X')), ('run', arity('W', 'X', 'X')),
+                (e, 'W'), ('snoc', arity('W', 'A', 'W')), ('R', arity('X', 'Q', universe)),
+                ('N', arity('A', 'Q', 'Q', universe)), ('read', arity('X', 'Y')), ('probe', arity('Q', 'Y', universe)),
+                ('empty', over('X', i, eq(run(e, i), i, 'X'))), ('last', last), ('live', live),
+                ('carry', carry), ('ready', ready), ('sound', sound), (b, 'Q'), (x, 'X'), ('occupied', real(x, b)),
+                (w, 'W'), ('word', fold('W', pred(e), grow, pred(w))), result, ('use', use)], 'C')
+        raise ValueError(name)
+
     def division(name):
         """Pooling decisions, fresh-input debits and the lower signal threshold."""
         a, b, c, d, f, g, i, j, k, p, r, s, t, u, v, x, y, z = 'abcdfgijkprstuvxyz'
@@ -3902,6 +4070,8 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'receiver_' + name: (lambda key=name: receiver(key))
+               for name in ('bridge', 'limit', 'boundary', 'portion', 'local', 'joint', 'funding', 'family')},
             **{'division_' + name: (lambda key=name: division(key))
                for name in ('forbid', 'winner', 'debit', 'series', 'exhaust', 'below', 'successor', 'floor',
                             'probe', 'restore', 'verdict')},
@@ -4474,6 +4644,40 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # At c=1,d=2 the duplicated transfer leaves an equal half.
+        # The tie returns 4, not the proposed common output 2.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_bridge', None,
+         'strict:fn(L(m(c,c),d))->Void', 'strict:fn(L(m(d,d),c))->Void'),
+        # Merely ordering the centers is compatible with overlap.
+        # Both can equal 1 and release the entire amount 2.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_limit', None,
+         'apart:L(m(c,c),d)', 'apart:L(c,d)'),
+        # c=1,a=3 with only the intact outputs 2 and 6. The weaker
+        # floor allows distinct keys without 2 equalling 3.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_boundary', None,
+         '(Out(c,u))->L(a,u)', '(Out(c,u))->L(c,u)'),
+        # Transferring the whole half u=c makes a tie. Its only
+        # required output is then the intact boundary amount a.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_portion', None,
+         'strict:fn(L(c,u))->Void', 'strict:fn(L(m(c,c),u))->Void'),
+        # Idempotently reset the hidden bit. The next local action
+        # exposes it, even if the immediate reading was unchanged.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_local', None,
+         'reply(t,other(b,i)),reply(t,i)', 'reply(t,other(b,i)),reply(t,other(b,other(b,i)))'),
+        # Two keys each read the entire shared reserve. Either
+        # recipient can take the sole unit and erase the other claim.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_joint', None,
+         'Path<K>(key(j,y),key(j,b))', 'Path<K>(key(j,y),key(j,y))'),
+        # A free step can create one unreported unit if its final
+        # stock is also used as the initial stock in the ledger.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_funding', None,
+         'L(m(stock(j),draw(a,i)),m(stock(i),give(a,i)))',
+         'L(m(stock(j),draw(a,i)),m(stock(j),give(a,i)))'),
+        # One shared carrier and a silent initial reading. The two
+        # logical successors require different carriers and readings,
+        # while the physical transition keeps the original occupants.
+        ('ActionReceiver.vr', 'pi-id', 'receiver_family', None,
+         'N(a,z,u))->R(step(a,i),u)', 'N(a,z,u))->R(i,u)'),
         # Let every positive amount beat zero, but let the smaller of
         # two positive shares win. Merely preserving the first win
         # gives no way to test the pooled tie at (1+1,2+0).

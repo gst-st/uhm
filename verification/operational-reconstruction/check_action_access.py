@@ -274,7 +274,12 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaNecessityRelative', 'ActicaNecessityReturn', 'ActicaNecessitySelection',
            'ActicaDivisionRule', 'ActicaDivisionAccess', 'ActicaDivisionSource',
            'ActicaDivisionCycle', 'ActicaDivisionBatch', 'ActicaDivisionService',
-           'ActicaDivisionContact', 'ActicaDivisionProbe', 'ActicaDivisionDevice')
+           'ActicaDivisionContact', 'ActicaDivisionProbe', 'ActicaDivisionDevice',
+           'ActicaReceiverSmall', 'ActicaReceiverOverlap', 'ActicaReceiverBound',
+           'ActicaReceiverTable', 'ActicaReceiverBuild', 'ActicaReceiverMenu',
+           'ActicaReceiverEdge', 'ActicaReceiverRights', 'ActicaReceiverLedger',
+           'ActicaReceiverBirth', 'ActicaReceiverFactors', 'ActicaReceiverControl',
+           'ActicaReceiverPrice', 'ActicaReceiverLaw', 'ActicaReceiverCarrier')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -353,6 +358,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/Necessity.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/Division.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/Receiver.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -646,6 +653,19 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             'Move', 'Runs', 'Outcome', 'Probe', 'Replicates'))
         public.update('UHM.DivisionDevice.' + name for name in (
             'Debit', 'test', 'release', 'Output', 'natural'))
+        public.update('UHM.ReceiverCarrier.' + name for name in ('Plan', 'Cell', 'create', 'carrier', 'Born'))
+        public.update('UHM.ReceiverSmall.' + name for name in ('SendsSmaller', 'Both'))
+        public.update('UHM.Receiver.' + name for name in (
+            'Thin', 'Extra', 'Slot', 'Boundary', 'Pledged'))
+        public.update('UHM.ReceiverEdge.' + name for name in (
+            'one', 'two', 'four', 'G', 'S', 'o', 'center', 'code', 'device'))
+        public.update('UHM.ReceiverBirth.' + name for name in (
+            'Cmd', 'pair', 'sender', 'move', 'act', 'read', 'instrument', 'full', 'project', 'Autonomous'))
+        public.update('UHM.ReceiverFactors.' + name for name in (
+            'view', 'key', 'Isolates', 'Local', 'Separate', 'parts'))
+        public.update('UHM.ReceiverRights.' + name for name in (
+            'Vault', 'Pays', 'Honors', 'Keeps', 'Functional', 'Protected', 'pool', 'forecast'))
+        public.update('UHM.ReceiverLedger.' + name for name in ('Series', 'Deferred'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:
