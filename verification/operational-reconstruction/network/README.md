@@ -765,6 +765,54 @@ Lean checks the full capacity equivalence, quotient factorization and
 countermodels. These are proofs and computational controls. The
 physical experiments remain open.
 
+## When can the reproduction step select independent control?
+
+The [single pulse](../ActicaAutonomySlip.lean) has no address.
+[Two preparations](../ActicaAutonomyDock.lean) expose their left and
+right sensors after different delays. The test returns the actual wait.
+[Period](../ActicaAutonomyPeriod.lean) derives a finite cover from two
+adjacent successes on active groups and classifies all eventual
+successes by a divisor. [Control](../ActicaAutonomyControl.lean)
+constructs both commands from the recorded waits and proves that
+one side can act on its current sensor without changing the other
+side's next decision. Isolation concerns the endpoint and all its
+continuations. It makes no promise about intermediate readings.
+
+* [Stock](../ActicaAutonomyStock.lean) executes two transfers of
+  the same amount in consecutive numbers of strokes.
+  [Birth](../ActicaAutonomyBirth.lean) gates the actual production
+  step on the current readings. Its returned child exists exactly
+  under the strict Autogeny criterion for every positive funded lot.
+  [Selection](../ActicaAutonomySelection.lean) links these steps to
+  control. [Blind](../ActicaAutonomyBlind.lean) falsifies the inference
+  when a hidden joint flip is invisible to the selected sensors.
+* [Line](../ActicaAutonomyLine.lean) counts offers and new places.
+  [Source](../ActicaAutonomySource.lean) realizes the mixed population
+  and alternating deliveries by iterated self-application within a
+  joint Actica model. Every parent survives and receives a fresh offer
+  per turn. Neither a common finite supply nor mutation is assumed.
+* [Clock](../ActicaAutonomyClock.lean) and [Mod](../ActicaAutonomyMod.lean)
+  compute the divisor on a single pulse counter.
+  [Filter](../ActicaAutonomyFilter.lean) classifies growth for a fixed
+  period sum. [Deadline](../ActicaAutonomyDeadline.lean) and
+  [Order](../ActicaAutonomyOrder.lean) give exact thresholds in both
+  orientations of a one-unit redistribution. The orientation
+  advantage disappears for long windows.
+* [Encounter](../ActicaAutonomyEncounter.lean) tests another mechanism
+  with actual single-address and broadcast actions. [Race](../ActicaAutonomyRace.lean)
+  proves the reversal of the selection rule with a one-command deadline.
+
+[Executable controls](checks/Autonomy.lean) compare 14,504 windows
+including the first returned wait, 19,110 command words, 4,092 line
+runs and 1,260 mixed population counts with independent enumerations.
+[Verum](ActionAutonomy.vr) checks twelve parametric implications and
+rejects a mutation of each. They cover composition and extraction
+of effects, a necessary common-phase test, competition, survival
+and inheritance. Extinction concerns replacement of the whole generation.
+The power-of-two law concerns surviving parents. The proofs of the
+converse for periodic readings, exact thresholds and the transition
+from heterogeneous self-application to counts are in Lean.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

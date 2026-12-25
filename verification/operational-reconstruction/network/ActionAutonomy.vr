@@ -1,0 +1,268 @@
+// The effect of a word on ONE side is its action on all reachable
+// histories, tested by every continuation and every probe of that side.
+// Change the second program at the extended history and the first
+// program under the extended test. No commutation of commands is used.
+public theorem autonomy_future(
+    W:Type,I:Type,Y:Type,cat:fn(W,W)->W,read:fn(W,I)->Y,
+    assoc:fn<a:meta W,b:meta W,c:meta W>()->Path<W>(cat(cat(a,b),c),cat(a,cat(b,c))),
+    x:W,y:W,u:W,v:W,
+    one:fn<h:meta W,s:meta W,j:meta I>()->Path<Y>(read(cat(cat(h,x),s),j),read(cat(cat(h,u),s),j)),
+    two:fn<h:meta W,s:meta W,j:meta I>()->Path<Y>(read(cat(cat(h,y),s),j),read(cat(cat(h,v),s),j)),
+    p:W,t:W,i:I):read(cat(cat(p,cat(x,y)),t),i)==read(cat(cat(p,cat(u,v)),t),i)
+proof {
+    rewrite < assoc(p,x,y);
+    rewrite(two(cat(p,x),t,i));
+    rewrite(assoc(cat(p,x),v,t));
+    rewrite(one(p,cat(v,t),i));
+    rewrite < assoc(cat(p,u),v,t);
+    rewrite(assoc(p,u,v));
+    reflexivity;
+}
+
+// Can(u,v) is represented by a single admissible word matching the
+// left effect of u and the right effect of v. The two elimination
+// witnesses need not have been produced by the same construction.
+public theorem autonomy_closed(
+    W:Type,cat:fn(W,W)->W,G:fn(W)->Type,L:fn(W,W)->Type,R:fn(W,W)->Type,Can:fn(W,W)->Type,
+    join:fn<a:meta W,b:meta W>(G(a),G(b))->G(cat(a,b)),
+    left:fn<a:meta W,b:meta W,i:meta W,j:meta W>(L(a,i),L(b,j))->L(cat(a,b),cat(i,j)),
+    right:fn<a:meta W,b:meta W,i:meta W,j:meta W>(R(a,i),R(b,j))->R(cat(a,b),cat(i,j)),
+    pack:fn<a:meta W,i:meta W,j:meta W>(G(a),L(a,i),R(a,j))->Can(i,j),
+    witness:fn<i:meta W,j:meta W,C:meta Type>(Can(i,j),fn<a:meta W>(G(a),L(a,i),R(a,j))->C)->C,
+    x:W,y:W,u:W,v:W,first:Can(x,y),second:Can(u,v)):Can(cat(x,u),cat(y,v))
+proof = witness(x,y,Can(cat(x,u),cat(y,v)),first,|a:W| |g:G(a)| |l:L(a,x)| |r:R(a,y)|
+    witness(u,v,Can(cat(x,u),cat(y,v)),second,|b:W| |h:G(b)| |s:L(b,u)| |t:R(b,v)|
+        pack(cat(a,b),cat(x,u),cat(y,v),join(a,b,g,h),left(a,b,x,u,l,s),right(a,b,y,v,r,t))));
+
+// Isolating each generator suffices. Each fold ranges over programs
+// of arbitrary finite length, including the empty parent program.
+public theorem autonomy_assemble(
+    W:Type,A:Type,cat:fn(W,W)->W,e:W,letter:fn(A)->W,Can:fn(W,W)->Type,
+    nil:fn<i:meta W>()->Path<W>(cat(e,i),i),endWord:fn<i:meta W>()->Path<W>(cat(i,e),i),
+    combine:fn<i:meta W,j:meta W,a:meta W,b:meta W>(Can(i,j),Can(a,b))->Can(cat(i,a),cat(j,b)),
+    idle:Can(e,e),left:fn<a:meta A>()->Can(letter(a),e),right:fn<a:meta A>()->Can(e,letter(a)),
+    x:W,y:W,first:fn<M:meta fn(W)->Type>(M(e),fn<t:meta W,a:meta A>(M(t))->M(cat(t,letter(a))))->M(x),
+    second:fn<M:meta fn(W)->Type>(M(e),fn<t:meta W,a:meta A>(M(t))->M(cat(t,letter(a))))->M(y)
+    ):Can(x,y)
+proof {
+    have grow: forall t:W. forall a:A. forall h:Can(t,e). Can(cat(t,letter(a)),e)
+        by intro(t), intro(a), intro(h), rewrite < nil(e), exact(combine(t,e,letter(a),e,h,left(a)));
+    have extend: forall t:W. forall a:A. forall h:Can(e,t). Can(e,cat(t,letter(a)))
+        by intro(t), intro(a), intro(h), rewrite < nil(e), exact(combine(e,t,e,letter(a),h,right(a)));
+    have l: Can(x,e) by exact(first(|t:W| Can(t,e),idle,grow));
+    have r: Can(e,y) by exact(second(|t:W| Can(e,t),idle,extend));
+    rewrite < endWord(x);
+    rewrite < nil(y);
+    exact(combine(x,e,e,y,l,r));
+}
+
+// Conversely, from a common implementation for each program pair,
+// take the empty program as one parent. These two witnesses isolate
+// the chosen generators at every history, not just at the origin.
+public theorem autonomy_extract(
+    W:Type,H:Type,X:Type,Y:Type,e:W,l:fn(H,W)->X,r:fn(H,W)->Y,G:fn(W)->Type,
+    pair:fn<i:meta W,j:meta W,C:meta Type>(fn<w:meta W>(G(w),
+        fn<h:meta H>()->Path<X>(l(h,w),l(h,i)),fn<h:meta H>()->Path<Y>(r(h,w),r(h,j)))->C)->C,
+    x:W,y:W,C:Type,use:fn<a:meta W,b:meta W>(G(a),G(b),
+        fn<h:meta H>()->Path<X>(l(h,a),l(h,x)),fn<h:meta H>()->Path<Y>(r(h,a),r(h,e)),
+        fn<h:meta H>()->Path<X>(l(h,b),l(h,e)),fn<h:meta H>()->Path<Y>(r(h,b),r(h,y)))->C):C
+proof = pair(x,e,C,|a:W| |g:G(a)| |p:fn<h:meta H>()->Path<X>(l(h,a),l(h,x))|
+    |q:fn<h:meta H>()->Path<Y>(r(h,a),r(h,e))|
+    pair(e,y,C,|b:W| |f:G(b)| |s:fn<h:meta H>()->Path<X>(l(h,b),l(h,e))|
+        |t:fn<h:meta H>()->Path<Y>(r(h,b),r(h,y))| use(a,b,g,f,p,q,s,t)));
+
+// A successful encounter after delay k and further wait t resets
+// both displays. Any shared phase projected by both displays must
+// already return at k. For periodic clocks take phase modulo the gcd.
+public theorem autonomy_phase(
+    N:Type,X:Type,Y:Type,Q:Type,z:N,add:fn(N,N)->N,m:fn(Q,Q)->Q,
+    l:fn(N)->X,r:fn(N)->Y,p:fn(N)->Q,f:fn(X)->Q,g:fn(Y)->Q,
+    left:fn<i:meta N>()->Path<Q>(p(i),f(l(i))),right:fn<i:meta N>()->Path<Q>(p(i),g(r(i))),
+    sum:fn<i:meta N,j:meta N>()->Path<Q>(p(add(i,j)),m(p(i),p(j))),
+    unit:fn<u:meta Q>()->Path<Q>(m(p(z),u),u),
+    k:N,t:N,early:Path<X>(l(add(t,k)),l(z)),late:Path<Y>(r(t),r(z))):p(k)==p(z)
+proof {
+    have same: p(t)==p(z) by rewrite(right(t)), rewrite(late), rewrite < right(z), reflexivity;
+    rewrite < unit(p(k));
+    have at: m(p(z),p(k))==p(add(t,k)) by rewrite(sum(t,k)), rewrite(same), reflexivity;
+    rewrite(at);
+    rewrite(left(add(t,k)));
+    rewrite(early);
+    rewrite < left(z);
+    reflexivity;
+}
+
+// A deterministic phase returning at k and its successor also
+// returns after one tick, hence at every generated duration. This
+// only requires the successor law, not subtraction or a group.
+public theorem autonomy_adjacent(
+    N:Type,Q:Type,z:N,s:fn(N)->N,p:fn(N)->Q,f:fn(Q)->Q,
+    tick:fn<i:meta N>()->Path<Q>(p(s(i)),f(p(i))),
+    k:N,first:Path<Q>(p(k),p(z)),second:Path<Q>(p(s(k)),p(z)),
+    t:N,time:fn<M:meta fn(N)->Type>(M(z),fn<i:meta N>(M(i))->M(s(i)))->M(t)):p(t)==p(z)
+proof {
+    have keep: f(p(z))==p(z)
+        by rewrite < first, rewrite < tick(k), rewrite(second), rewrite(first), reflexivity;
+    have grow: forall i:N. forall h:Path<Q>(p(i),p(z)). p(s(i))==p(z)
+        by intro(i), intro(h), rewrite(tick(i)), rewrite(h), exact(keep);
+    exact(time(|i:N| p(i)==p(z),@builtin_refl(p(z)),grow));
+}
+
+// Each cycle t supplies two actual counts. Match a common part and
+// keep unmatched copies on each side. Cycles, payouts, gains and
+// losses may all vary. No control predicate occurs in this account.
+public theorem autonomy_cycles(
+    Q:Type,T:Type,z:Q,m:fn(Q,Q)->Q,
+    medial:fn<i:meta Q,j:meta Q,u:meta Q,v:meta Q>()->Path<Q>(m(m(i,j),m(u,v)),m(m(i,u),m(j,v))),
+    swap:fn<i:meta Q,j:meta Q,u:meta Q>()->Path<Q>(m(m(i,j),u),m(m(i,u),j)),
+    a:fn(T)->Q,b:fn(T)->Q,c:fn(T)->Q,gain:fn(T)->Q,loss:fn(T)->Q,
+    first:fn<t:meta T>()->Path<Q>(a(t),m(c(t),gain(t))),
+    second:fn<t:meta T>()->Path<Q>(b(t),m(c(t),loss(t))),
+    x:Q,y:Q,g:Q,l:Q,
+    path:fn<M:meta fn(Q,Q,Q,Q)->Type>(M(z,z,z,z),fn<i:meta Q,j:meta Q,u:meta Q,v:meta Q,t:meta T>(
+        M(i,j,u,v))->M(m(i,a(t)),m(j,b(t)),m(u,gain(t)),m(v,loss(t))))->M(x,y,g,l)
+    ):m(x,l)==m(y,g)
+proof {
+    have grow: forall i:Q. forall j:Q. forall u:Q. forall v:Q. forall t:T.
+          forall h:Path<Q>(m(i,v),m(j,u)).
+          m(m(i,a(t)),m(v,loss(t)))==m(m(j,b(t)),m(u,gain(t)))
+        by intro(i), intro(j), intro(u), intro(v), intro(t), intro(h),
+           rewrite(medial(i,a(t),v,loss(t))), rewrite(medial(j,b(t),u,gain(t))), rewrite(h),
+           rewrite(first(t)), rewrite(second(t)), rewrite(swap(c(t),gain(t),loss(t))), reflexivity;
+    exact(path(|i:Q,j:Q,u:Q,v:Q| m(i,v)==m(j,u),@builtin_refl(m(z,z)),grow));
+}
+
+// Once losses are compensated, the residual gain is exactly the
+// excess of copies. A nonzero residual rules out equal totals.
+public theorem autonomy_margin(
+    Q:Type,Void:Type,z:Q,m:fn(Q,Q)->Q,
+    comm:fn<i:meta Q,j:meta Q>()->Path<Q>(m(i,j),m(j,i)),
+    assoc:fn<i:meta Q,j:meta Q,u:meta Q>()->Path<Q>(m(m(i,j),u),m(i,m(j,u))),
+    unit:fn<i:meta Q>()->Path<Q>(m(i,z),i),
+    cancel:fn<i:meta Q,j:meta Q,u:meta Q>(Path<Q>(m(i,u),m(j,u)))->Path<Q>(i,j),
+    x:Q,y:Q,g:Q,l:Q,d:Q,paid:Path<Q>(m(x,l),m(y,g)),surplus:Path<Q>(g,m(l,d)),
+    positive:fn(Path<Q>(d,z))->Void,
+    C:Type,use:fn(Path<Q>(x,m(y,d)),fn(Path<Q>(x,y))->Void)->C):C
+proof {
+    have balance: m(x,l)==m(m(y,d),l)
+        by rewrite(paid), rewrite(surplus), rewrite(assoc(y,d,l)), rewrite(comm(d,l)), reflexivity;
+    have more: x==m(y,d) by exact(cancel(x,m(y,d),l,balance));
+    have impossible: forall h:Path<Q>(x,y). m(d,y)==m(z,y)
+        by intro(h), rewrite(comm(d,y)), rewrite(comm(z,y)), rewrite < more, rewrite(unit(y)), exact(h);
+    exact(use(more,|h:Path<Q>(x,y)| positive(cancel(d,z,y,impossible(h)))));
+}
+
+// Faithful inheritance means multiplying each lineage by its own
+// per-parent output. At each generation the leading type has k+u
+// copies per parent, the other has k. Only the former must be positive.
+// The new excess is j*u + d*(k+u), with no fixed fertility schedule.
+public theorem autonomy_inherit(
+    Q:Type,m:fn(Q,Q)->Q,n:fn(Q,Q)->Q,P:fn(Q)->Type,
+    left:fn<i:meta Q,j:meta Q,k:meta Q>()->Path<Q>(n(m(i,j),k),m(n(i,k),n(j,k))),
+    right:fn<i:meta Q,j:meta Q,k:meta Q>()->Path<Q>(n(i,m(j,k)),m(n(i,j),n(i,k))),
+    assoc:fn<i:meta Q,j:meta Q,k:meta Q>()->Path<Q>(m(m(i,j),k),m(i,m(j,k))),
+    product:fn<i:meta Q,j:meta Q>(P(i),P(j))->P(n(i,j)),
+    extra:fn<i:meta Q,j:meta Q>(P(j))->P(m(i,j)),
+    a:Q,b:Q,g:Q,start:Path<Q>(a,m(b,g)),strict:P(g),x:Q,y:Q,
+    path:fn<M:meta fn(Q,Q)->Type>(M(a,b),fn<i:meta Q,j:meta Q,k:meta Q,u:meta Q>(
+        M(i,j),P(m(k,u)))->M(n(i,m(k,u)),n(j,k)))->M(x,y),
+    C:Type,use:fn<d:meta Q>(Path<Q>(x,m(y,d)),P(d))->C):C
+proof {
+    have grow: forall i:Q. forall j:Q. forall k:Q. forall u:Q. forall d:Q.
+          forall h:Path<Q>(i,m(j,d)). n(i,m(k,u))==m(n(j,k),m(n(j,u),n(d,m(k,u))))
+        by intro(i), intro(j), intro(k), intro(u), intro(d), intro(h), rewrite(h),
+           rewrite(left(j,d,m(k,u))), rewrite(right(j,k,u)), rewrite(assoc(n(j,k),n(j,u),n(d,m(k,u)))),
+           reflexivity;
+    exact(path(|i:Q,j:Q| forall f:fn<d:meta Q>(Path<Q>(i,m(j,d)),P(d))->C. C,
+        |f:fn<d:meta Q>(Path<Q>(a,m(b,d)),P(d))->C| f(g,start,strict),
+        |i:Q| |j:Q| |k:Q| |u:Q| |ih:fn(fn<d:meta Q>(Path<Q>(i,m(j,d)),P(d))->C)->C| |p:P(m(k,u))|
+        |f:fn<d:meta Q>(Path<Q>(n(i,m(k,u)),m(n(j,k),d)),P(d))->C|
+        ih(|d:Q| |h:Path<Q>(i,m(j,d))| |q:P(d)| f(m(n(j,u),n(d,m(k,u))),grow(i,j,k,u,d,h),
+            extra(n(j,u),n(d,m(k,u)),product(d,m(k,u),q,p)))),use));
+}
+
+// With no immigration, one round of zero offspring for both types
+// erases any advantage permanently, even with different later rates.
+public theorem autonomy_extinct(
+    Q:Type,z:Q,n:fn(Q,Q)->Q,
+    barren:fn<i:meta Q>()->Path<Q>(n(i,z),z),absent:fn<i:meta Q>()->Path<Q>(n(z,i),z),
+    a:Q,b:Q,x:Q,y:Q,
+    path:fn<M:meta fn(Q,Q)->Type>(M(n(a,z),n(b,z)),fn<i:meta Q,j:meta Q,k:meta Q,u:meta Q>(
+        M(i,j))->M(n(i,k),n(j,u)))->M(x,y),
+    C:Type,use:fn(Path<Q>(x,z),Path<Q>(y,z))->C):C
+proof {
+    have zero: forall i:Q. forall k:Q. forall h:Path<Q>(i,z). n(i,k)==z
+        by intro(i), intro(k), intro(h), rewrite(h), exact(absent(k));
+    exact(path(|i:Q,j:Q| forall f:fn(Path<Q>(i,z),Path<Q>(j,z))->C. C,
+        |f:fn(Path<Q>(n(a,z),z),Path<Q>(n(b,z),z))->C| f(barren(a),barren(b)),
+        |i:Q| |j:Q| |k:Q| |u:Q| |ih:fn(fn(Path<Q>(i,z),Path<Q>(j,z))->C)->C|
+        |f:fn(Path<Q>(n(i,k),z),Path<Q>(n(j,u),z))->C|
+            ih(|p:Path<Q>(i,z)| |q:Path<Q>(j,z)| f(zero(i,k,p),zero(j,u,q))),use));
+}
+
+// Surviving parents are a different regime. Every member of a
+// homogeneous cohort receives the same event. A failure leaves the
+// cohort intact. On success each parent remains and adds one child.
+// Heredity is needed to count later hits against the original type.
+public theorem autonomy_cohort(
+    W:Type,A:Type,X:Type,N:Type,Q:Type,e:W,put:fn(W,A)->W,z:N,s:fn(N)->N,
+    o:Q,m:fn(Q,Q)->Q,pow:fn(N)->Q,base:Path<Q>(pow(z),o),
+    twice:fn<k:meta N>()->Path<Q>(pow(s(k)),m(pow(k),pow(k))),
+    Miss:fn(A,X)->Type,Born:fn(A,X,X)->Type,hits:fn(W,X)->N,
+    inherit:fn<a:meta A,i:meta X,j:meta X>(Born(a,i,j))->Path<X>(j,i),
+    empty:fn<i:meta X>()->Path<N>(hits(e,i),z),
+    skip:fn<t:meta W,a:meta A,i:meta X>(Miss(a,i))->Path<N>(hits(put(t,a),i),hits(t,i)),
+    hit:fn<t:meta W,a:meta A,i:meta X,j:meta X>(Born(a,i,j))->Path<N>(hits(put(t,a),i),s(hits(t,i))),
+    b:X,w:W,y:X,x:Q,
+    path:fn<M:meta fn(W,X,Q)->Type>(M(e,b,o),
+        fn<t:meta W,a:meta A,i:meta X,u:meta Q>(M(t,i,u),Miss(a,i))->M(put(t,a),i,u),
+        fn<t:meta W,a:meta A,i:meta X,j:meta X,u:meta Q>(M(t,i,u),Born(a,i,j))->M(put(t,a),j,m(u,u)))
+        ->M(w,y,x),
+    C:Type,use:fn(Path<X>(y,b),Path<Q>(x,pow(hits(w,b))))->C):C
+proof {
+    have initial: o==pow(hits(e,b)) by rewrite(empty(b)), rewrite(base), reflexivity;
+    have stay: forall t:W. forall a:A. forall i:X. forall u:Q. forall h:Miss(a,i).
+          forall k:Path<X>(i,b). forall q:Path<Q>(u,pow(hits(t,b))). u==pow(hits(put(t,a),b))
+        by intro(t), intro(a), intro(i), intro(u), intro(h), intro(k), intro(q),
+           rewrite(q), rewrite < k, rewrite(skip(t,a,i,h)), reflexivity;
+    have grow: forall t:W. forall a:A. forall i:X. forall j:X. forall u:Q. forall h:Born(a,i,j).
+          forall k:Path<X>(i,b). forall q:Path<Q>(u,pow(hits(t,b))). m(u,u)==pow(hits(put(t,a),b))
+        by intro(t), intro(a), intro(i), intro(j), intro(u), intro(h), intro(k), intro(q),
+           rewrite(q), rewrite < k, rewrite(hit(t,a,i,j,h)), rewrite(twice(hits(t,i))), reflexivity;
+    have same: forall a:A. forall i:X. forall j:X. forall h:Born(a,i,j). forall k:Path<X>(i,b). j==b
+        by intro(a), intro(i), intro(j), intro(h), intro(k), rewrite(inherit(a,i,j,h)), exact(k);
+    exact(path(|t:W,i:X,u:Q| forall f:fn(Path<X>(i,b),Path<Q>(u,pow(hits(t,b))))->C. C,
+        |f:fn(Path<X>(b,b),Path<Q>(o,pow(hits(e,b))))->C| f(@builtin_refl(b),initial),
+        |t:W| |a:A| |i:X| |u:Q| |ih:fn(fn(Path<X>(i,b),Path<Q>(u,pow(hits(t,b))))->C)->C|
+        |h:Miss(a,i)| |f:fn(Path<X>(i,b),Path<Q>(u,pow(hits(put(t,a),b))))->C|
+            ih(|k:Path<X>(i,b)| |q:Path<Q>(u,pow(hits(t,b)))| f(k,stay(t,a,i,u,h,k,q))),
+        |t:W| |a:A| |i:X| |j:X| |u:Q| |ih:fn(fn(Path<X>(i,b),Path<Q>(u,pow(hits(t,b))))->C)->C|
+        |h:Born(a,i,j)| |f:fn(Path<X>(j,b),Path<Q>(m(u,u),pow(hits(put(t,a),b))))->C|
+            ih(|k:Path<X>(i,b)| |q:Path<Q>(u,pow(hits(t,b)))|
+                f(same(a,i,j,h,k),grow(t,a,i,j,u,h,k,q))),use));
+}
+
+// After cancelling common successes, each extra success doubles
+// the ratio. No division, logarithm or exponent addition law is
+// assumed. The arithmetic only needs distribution over doubling.
+public theorem autonomy_ratio(
+    N:Type,Q:Type,z:N,s:fn(N)->N,add:fn(N,N)->N,o:Q,m:fn(Q,Q)->Q,n:fn(Q,Q)->Q,pow:fn(N)->Q,
+    zero:fn<i:meta N>()->Path<N>(add(i,z),i),
+    tick:fn<i:meta N,j:meta N>()->Path<N>(add(i,s(j)),s(add(i,j))),
+    base:Path<Q>(pow(z),o),twice:fn<i:meta N>()->Path<Q>(pow(s(i)),m(pow(i),pow(i))),
+    unit:fn<u:meta Q>()->Path<Q>(n(u,o),u),
+    split:fn<u:meta Q,v:meta Q>()->Path<Q>(n(u,m(v,v)),m(n(u,v),n(u,v))),
+    a:N,b:N,d:N,x:Q,y:Q,left:Path<Q>(x,pow(a)),right:Path<Q>(y,pow(b)),lead:Path<N>(a,add(b,d)),
+    gap:fn<M:meta fn(N)->Type>(M(z),fn<i:meta N>(M(i))->M(s(i)))->M(d)):x==n(y,pow(d))
+proof {
+    have start: pow(add(b,z))==n(pow(b),pow(z))
+        by rewrite(zero(b)), rewrite(base), rewrite(unit(pow(b))), reflexivity;
+    have grow: forall i:N. forall h:Path<Q>(pow(add(b,i)),n(pow(b),pow(i))).
+          pow(add(b,s(i)))==n(pow(b),pow(s(i)))
+        by intro(i), intro(h), rewrite(tick(b,i)), rewrite(twice(add(b,i))), rewrite(h),
+           rewrite(twice(i)), rewrite(split(pow(b),pow(i))), reflexivity;
+    rewrite(left);
+    rewrite(right);
+    rewrite(lead);
+    exact(gap(|i:N| pow(add(b,i))==n(pow(b),pow(i)),start,grow));
+}

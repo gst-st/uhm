@@ -692,6 +692,33 @@ Every delivery from the boundary has a positive cost above the input. The cheape
 
 **[T] A reversal.** On the nonnegative rationals let $a=2$, $B=4$, $G=\{1\}\cup[2,\infty)$. A [two-state cycle](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverEdge.lean) works. The low reading is always two. A reserve of one covers any prescribed positive length $m$ by delivering $2+1/m$ each time from that reading. Add the single allowed transfer $1/2$. Now one and a half is a possible low reading. **No faithful two-class encoding survives at this budget**, even with a different receiver. If the controller may veto the new outcome, the task has changed. The result concerns support of all allowed outcomes, with the horizon announced in advance. It supplies no probability law or infinite-run guarantee. See the [receiver experiment](../../reference/falsifiability#receiver-trial).
 
+## Can one pulse give two sides separate control? {#autonomy-slip}
+
+A machine has a single button. Each press advances both displays. One wraps after three presses, the other after five. Press ten times to advance just the first display by one position. Press six times for the other. Both may move during a command. The relevant test is what each side can still do **after** the command, under every continuation.
+
+**[P] The return experiment.** Start with any deterministic response to one repeated action. Specify two groups of readings, both changed in their predictive class by the first pulse. Two preparations start from the same reference. The left one receives $d$ pulses before the right one joins. Then both receive each pulse. Each side has a sensor whose reference indication coincides exactly with return to its original [predictive class](./selection-of-dynamics#receiver-control). Test before the next pulse, for $h$ tests. The [instrument](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyDock.lean) records the first successful wait $t<h$, if any. Preparing two ages is an experimental operation. Whether the same pair of readings can be commanded on one machine is a separate question.
+
+**[T] Two observations can supply the commands.** Suppose the tests succeed at delays $d$ and $d+1$, after waits $t$ and $u$. The left side has returns of lengths $d+t$ and $d+1+u$. The right has returns of lengths $t$ and $u$. A return at the origin repeats after every history because all input words are powers of one action. The [following lengths](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyControl.lean) implement a single step on the indicated side and leave the other side's future unchanged.
+
+$$
+L=t+(d+u)u,\qquad R=d+1+u+(t+u-1)(d+t).
+$$
+
+For example, $L$ is a sum of right returns. Adding one left return gives $L+(d+1+u)=1+(d+t)+(d+1+u)u$. Thus it has exactly the left effect of one pulse. Both waits cannot vanish since the first pulse changes the left class. Each side can now choose whether to act using its own sensor. Executing either command preserves the other side's reading and decision. The rule that converts a reading into a decision is supplied separately. The construction needs no period estimates and makes no claim of shortest execution.
+
+### What the failed meetings reveal {#autonomy-modulus}
+
+**[T]** Ignore the deadline and write $D$ for the delays that can ever succeed. The [return algebra](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomySlip.lean) gives an unusual converse. Every $d\in D$ is a period of the whole success pattern. Successful waits compose. To cancel a delay, repeat its successful preparation until the extra left displacement is a whole number of left returns. Hence two successes at relatively prime delays already give a success at delay one. That success supplies a joint positive return and a finite cover of the predictive states.
+
+Given any positive joint return $r$, there is a [unique least positive successful delay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyPeriod.lean) $g$ satisfying
+
+$$
+g\mid r,\qquad D=g\mathbb N,\qquad
+\text{Local}\ \Longleftrightarrow\ g=1.
+$$
+
+One window of $r$ tests is enough. For [two periodic readings](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyClock.lean) of periods $a,b>0$, [the modulus](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyMod.lean) is $\gcd(a,b)$. This identifies the obstruction to [selection by reproduction](./selection-of-dynamics#autonomy-selection). A missed deadline and an impossible meeting have different consequences.
+
 ## Physical scope and checks {#scope}
 
 [P] To turn this into a test of a physical source, fix the independently observable steps, supply, readings, grouping and admissible compositions before collecting outcomes. Check the diagonal, displaced inputs and shifted grids. Reserve the neighbouring-input experiment at growing depth for a prediction. Failure there rejects the proposed scale law for that protocol. Actica and Autogeny alone allow different thresholds. They do not select an integer chain, a unique instrument or the laws of the observed Universe.

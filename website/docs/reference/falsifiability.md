@@ -661,6 +661,25 @@ Earlier separation or failure to separate on the reserved chain rejects the spec
 
 [Executable Lean controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Receiver.lean) enumerate transfers, paired histories and withdrawals. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionReceiver.vr) checks eight implications and rejects a changed conclusion or proof step for each. These are predictions for the specified devices. No laboratory observation is included.
 
+### Does the order of exposure select a different controller? {#autonomy-trial}
+
+**[P]** Register the [return test](../core/foundations/law-selection#autonomy-slip), the [two transfer programs](../core/foundations/selection-of-dynamics#autonomy-order) and every deadline before observing births. Start with one of each pair in the same population. Each parent receives five units plus one for production and a blank region on each offer. Count parents and children after both offers. Record each first wait, each unused offer and the actual stock spent.
+
+**[T]** With $m=4$, the waits for the two offers are $(0,\infty)$ for periods $(4,4)$, $(5,10)$ for $(3,5)$ and $(6,0)$ for $(5,3)$. The predicted counts after two offers are
+
+| Tests per offer | Four then four | Three then five | Five then three |
+|---|---:|---:|---:|
+| $1\le h\le5$ | 2 | 1 | 2 |
+| $h=6$ | 2 | 2 | 2 |
+| $7\le h\le10$ | 2 | 2 | 4 |
+| $h\ge11$ | 2 | 4 | 4 |
+
+Repeat at $m=5$ with six units of material and the same production charge. Both redistributed pairs now miss the first offer forever. At $h=7$ all three counts must be two. For each missed deadline, extend the search through a joint period in a separate run. Compare the resulting waits with the original predictions without adjusting the periods.
+
+**Guard against a false positive.** Add a second probe on each side. In the [blind control](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyBlind.lean) the first sensors are constant and two hidden bits always flip together. Every offer succeeds. The second probes reveal that no command isolates one bit. Test the [constructed commands](../core/foundations/selection-of-dynamics#autonomy-selection) after different histories and compare later readings as well. A changed decision on the untouched side contradicts the proposed isolation. A finite set of successes cannot certify an unknown sensor for all future histories.
+
+[Executable controls](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Autonomy.lean) compare the first waits, commands and population histories with direct enumeration. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionAutonomy.vr) checks twelve parametric implications including the common phase obstruction, command composition and inheritance. The general deadline laws are proved in Lean. The physical test remains open.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

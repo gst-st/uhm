@@ -1060,6 +1060,201 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def autonomy(name):
+        """Mixed effects, observable phases, paid copies and inherited counts."""
+        a, b, c, d, e, g, h, i, j, k, l, p, s, t, u, v, w, x, y, z = 'abcdeghijklpstuvwxyz'
+        cat, can, gen, left, right, pred = map(op, ('cat', 'Can', 'G', 'L', 'R', 'M'))
+        m, n, pos = map(op, ('m', 'n', 'P'))
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def eq(lhs, rhs, ty='Q'):
+            return 'id', ty, lhs, rhs
+
+        def fold(domain, initial, growth, final):
+            return quantify([('M', arity(*domain, universe))], arity(initial, growth, final))
+
+        result = ('C', universe)
+        concat = ('cat', arity('W', 'W', 'W'))
+        relation = arity('W', 'W', universe)
+        addition = ('m', arity('Q', 'Q', 'Q'))
+        product = ('n', arity('Q', 'Q', 'Q'))
+
+        if name == 'future':
+            read = op('read')
+            assoc = over('W', 'abc', eq(cat(cat(a, b), c), cat(a, cat(b, c)), 'W'))
+
+            def effect(src, dst, prefix, suffix, test):
+                observe = lambda word: read(cat(cat(prefix, word), suffix), test)
+                return eq(observe(src), observe(dst), 'Y')
+
+            def same(src, dst):
+                return quantify([*bind('W', 'hs'), (j, 'I')], effect(src, dst, h, s, j))
+
+            return telescope([
+                *bind(universe, 'WIY'), concat, ('read', arity('W', 'I', 'Y')), ('assoc', assoc),
+                *bind('W', 'xyuv'), ('one', same(x, u)), ('two', same(y, v)), *bind('W', 'pt'), (i, 'I')],
+                effect(cat(x, y), cat(u, v), p, t, i))
+
+        if name == 'closed':
+            join = over('W', 'ab', arity(gen(a), gen(b), gen(cat(a, b))))
+
+            def compose(side):
+                return over('W', 'abij', arity(side(a, i), side(b, j), side(cat(a, b), cat(i, j))))
+
+            match = [gen(a), left(a, i), right(a, j)]
+            pack = over('W', 'aij', arity(*match, can(i, j)))
+            witness = quantify([*bind('W', 'ij'), result], arity(
+                can(i, j), over('W', a, arity(*match, 'C')), 'C'))
+            return telescope([
+                ('W', universe), concat, ('G', arity('W', universe)), *bind(relation, ['L', 'R', 'Can']),
+                ('join', join), ('left', compose(left)), ('right', compose(right)), ('pack', pack),
+                ('witness', witness), *bind('W', 'xyuv'), ('first', can(x, y)), ('second', can(u, v))],
+                can(cat(x, u), cat(y, v)))
+
+        if name == 'assemble':
+            letter = op('letter')
+            combine = over('W', 'ijab', arity(can(i, j), can(a, b), can(cat(i, a), cat(j, b))))
+            grow = quantify([(t, 'W'), (a, 'A')], arity(pred(t), pred(cat(t, letter(a)))))
+            return telescope([
+                *bind(universe, 'WA'), concat, (e, 'W'), ('letter', arity('A', 'W')), ('Can', relation),
+                ('nil', over('W', i, eq(cat(e, i), i, 'W'))), ('endWord', over('W', i, eq(cat(i, e), i, 'W'))),
+                ('combine', combine), ('idle', can(e, e)), ('left', over('A', a, can(letter(a), e))),
+                ('right', over('A', a, can(e, letter(a)))), *bind('W', 'xy'),
+                ('first', fold('W', pred(e), grow, pred(x))), ('second', fold('W', pred(e), grow, pred(y)))],
+                can(x, y))
+
+        if name == 'extract':
+            def match(word, fst, snd):
+                lhs, rhs = op('l'), op('r')
+                return [over('H', h, eq(lhs(h, word), lhs(h, fst), 'X')),
+                        over('H', h, eq(rhs(h, word), rhs(h, snd), 'Y'))]
+
+            pair = quantify([*bind('W', 'ij'), result], arity(
+                over('W', w, arity(gen(w), *match(w, i, j), 'C')), 'C'))
+            use = over('W', 'ab', arity(gen(a), gen(b), *match(a, x, e), *match(b, e, y), 'C'))
+            return telescope([
+                *bind(universe, 'WHXY'), (e, 'W'), ('l', arity('H', 'W', 'X')), ('r', arity('H', 'W', 'Y')),
+                ('G', arity('W', universe)), ('pair', pair), *bind('W', 'xy'), result, ('use', use)], 'C')
+
+        phase, advance = map(op, ('p', 'f'))
+        if name == 'phase':
+            add, lhs, rhs, proj = map(op, ('add', 'l', 'r', 'g'))
+            law = over('N', 'ij', eq(phase(add(i, j)), m(phase(i), phase(j))))
+            return telescope([
+                *bind(universe, 'NXYQ'), (z, 'N'), ('add', arity('N', 'N', 'N')), addition,
+                ('l', arity('N', 'X')), ('r', arity('N', 'Y')), ('p', arity('N', 'Q')),
+                ('f', arity('X', 'Q')), ('g', arity('Y', 'Q')),
+                ('left', over('N', i, eq(phase(i), advance(lhs(i))))),
+                ('right', over('N', i, eq(phase(i), proj(rhs(i))))), ('sum', law),
+                ('unit', over('Q', u, eq(m(phase(z), u), u))), *bind('N', 'kt'),
+                ('early', eq(lhs(add(t, k)), lhs(z), 'X')), ('late', eq(rhs(t), rhs(z), 'Y'))],
+                eq(phase(k), phase(z)))
+
+        if name == 'adjacent':
+            succ = op('s')
+            tick = over('N', i, eq(phase(succ(i)), advance(phase(i))))
+            grow = over('N', i, arity(pred(i), pred(succ(i))))
+            return telescope([
+                *bind(universe, 'NQ'), (z, 'N'), ('s', arity('N', 'N')), ('p', arity('N', 'Q')),
+                ('f', arity('Q', 'Q')), ('tick', tick), (k, 'N'), ('first', eq(phase(k), phase(z))),
+                ('second', eq(phase(succ(k)), phase(z))), (t, 'N'),
+                ('time', fold('N', pred(z), grow, pred(t)))], eq(phase(t), phase(z)))
+
+        if name == 'cycles':
+            first, second, shared, gain, loss = map(op, ('a', 'b', 'c', 'gain', 'loss'))
+            medial = over('Q', 'ijuv', eq(m(m(i, j), m(u, v)), m(m(i, u), m(j, v))))
+            swap = over('Q', 'iju', eq(m(m(i, j), u), m(m(i, u), j)))
+            grow = quantify([*bind('Q', 'ijuv'), (t, 'T')], arity(pred(i, j, u, v),
+                pred(m(i, first(t)), m(j, second(t)), m(u, gain(t)), m(v, loss(t)))))
+            return telescope([
+                *bind(universe, 'QT'), (z, 'Q'), addition, ('medial', medial), ('swap', swap),
+                *bind(arity('T', 'Q'), ['a', 'b', 'c', 'gain', 'loss']),
+                ('first', over('T', t, eq(first(t), m(shared(t), gain(t))))),
+                ('second', over('T', t, eq(second(t), m(shared(t), loss(t))))), *bind('Q', 'xygl'),
+                ('path', fold('QQQQ', pred(z, z, z, z), grow, pred(x, y, g, l)))], eq(m(x, l), m(y, g)))
+
+        if name == 'margin':
+            comm = over('Q', 'ij', eq(m(i, j), m(j, i)))
+            assoc = over('Q', 'iju', eq(m(m(i, j), u), m(i, m(j, u))))
+            cancel = over('Q', 'iju', arity(eq(m(i, u), m(j, u)), eq(i, j)))
+            use = arity(eq(x, m(y, d)), arity(eq(x, y), 'Void'), 'C')
+            return telescope([
+                ('Q', universe), ('Void', universe), (z, 'Q'), addition, ('comm', comm), ('assoc', assoc),
+                ('unit', over('Q', i, eq(m(i, z), i))), ('cancel', cancel), *bind('Q', 'xygld'),
+                ('paid', eq(m(x, l), m(y, g))), ('surplus', eq(g, m(l, d))),
+                ('positive', arity(eq(d, z), 'Void')), result, ('use', use)], 'C')
+
+        if name == 'inherit':
+            lhs = over('Q', 'ijk', eq(n(m(i, j), k), m(n(i, k), n(j, k))))
+            rhs = over('Q', 'ijk', eq(n(i, m(j, k)), m(n(i, j), n(i, k))))
+            assoc = over('Q', 'ijk', eq(m(m(i, j), k), m(i, m(j, k))))
+            positive = over('Q', 'ij', arity(pos(i), pos(j), pos(n(i, j))))
+            extra = over('Q', 'ij', arity(pos(j), pos(m(i, j))))
+            grow = over('Q', 'ijku', arity(pred(i, j), pos(m(k, u)), pred(n(i, m(k, u)), n(j, k))))
+            use = over('Q', d, arity(eq(x, m(y, d)), pos(d), 'C'))
+            return telescope([
+                ('Q', universe), addition, product, ('P', arity('Q', universe)), ('left', lhs),
+                ('right', rhs), ('assoc', assoc), ('product', positive), ('extra', extra), *bind('Q', 'abg'),
+                ('start', eq(a, m(b, g))), ('strict', pos(g)), *bind('Q', 'xy'),
+                ('path', fold('QQ', pred(a, b), grow, pred(x, y))), result, ('use', use)], 'C')
+
+        if name == 'extinct':
+            grow = over('Q', 'ijku', arity(pred(i, j), pred(n(i, k), n(j, u))))
+            path = fold('QQ', pred(n(a, z), n(b, z)), grow, pred(x, y))
+            return telescope([
+                ('Q', universe), (z, 'Q'), product, ('barren', over('Q', i, eq(n(i, z), z))),
+                ('absent', over('Q', i, eq(n(z, i), z))), *bind('Q', 'abxy'), ('path', path), result,
+                ('use', arity(eq(x, z), eq(y, z), 'C'))], 'C')
+
+        power, succ = map(op, ('pow', 's'))
+        initial = ('base', eq(power(z), 'o'))
+
+        def twice(key):
+            return over('N', key, eq(power(succ(key)), m(power(key), power(key))))
+
+        if name == 'cohort':
+            put, miss, born, hits = map(op, ('put', 'Miss', 'Born', 'hits'))
+            ai = [(a, 'A'), (i, 'X')]
+            child = [*ai, (j, 'X')]
+            inherit = quantify(child, arity(born(a, i, j), eq(j, i, 'X')))
+            skip = quantify([(t, 'W'), *ai], arity(
+                miss(a, i), eq(hits(put(t, a), i), hits(t, i), 'N')))
+            hit = quantify([(t, 'W'), *child], arity(
+                born(a, i, j), eq(hits(put(t, a), i), succ(hits(t, i)), 'N')))
+            stay = quantify([(t, 'W'), *ai, (u, 'Q')], arity(
+                pred(t, i, u), miss(a, i), pred(put(t, a), i, u)))
+            grow = quantify([(t, 'W'), *child, (u, 'Q')], arity(
+                pred(t, i, u), born(a, i, j), pred(put(t, a), j, m(u, u))))
+            path = quantify([('M', arity('W', 'X', 'Q', universe))],
+                            arity(pred(e, b, 'o'), stay, grow, pred(w, y, x)))
+            use = arity(eq(y, b, 'X'), eq(x, power(hits(w, b))), 'C')
+            return telescope([
+                *bind(universe, 'WAXNQ'), (e, 'W'), ('put', arity('W', 'A', 'W')), (z, 'N'),
+                (s, arity('N', 'N')), ('o', 'Q'), addition, ('pow', arity('N', 'Q')), initial,
+                ('twice', twice(k)), ('Miss', arity('A', 'X', universe)), ('Born', arity('A', 'X', 'X', universe)),
+                ('hits', arity('W', 'X', 'N')), ('inherit', inherit), ('empty', over('X', i, eq(hits(e, i), z, 'N'))),
+                ('skip', skip), ('hit', hit), (b, 'X'), (w, 'W'), (y, 'X'), (x, 'Q'), ('path', path),
+                result, ('use', use)], 'C')
+
+        if name == 'ratio':
+            add = op('add')
+            tick = over('N', 'ij', eq(add(i, succ(j)), succ(add(i, j)), 'N'))
+            split = over('Q', 'uv', eq(n(u, m(v, v)), m(n(u, v), n(u, v))))
+            grow = over('N', i, arity(pred(i), pred(succ(i))))
+            return telescope([
+                *bind(universe, 'NQ'), (z, 'N'), (s, arity('N', 'N')), ('add', arity('N', 'N', 'N')),
+                ('o', 'Q'), addition, product, ('pow', arity('N', 'Q')), ('zero', over('N', i, eq(add(i, z), i, 'N'))),
+                ('tick', tick), initial, ('twice', twice(i)), ('unit', over('Q', u, eq(n(u, 'o'), u))),
+                ('split', split), *bind('N', 'abd'), *bind('Q', 'xy'), ('left', eq(x, power(a))),
+                ('right', eq(y, power(b))), ('lead', eq(a, add(b, d), 'N')),
+                ('gap', fold('N', pred(z), grow, pred(d)))], eq(x, n(y, power(d))))
+        raise ValueError(name)
+
     def receiver(name):
         """Sparse shared signals, autonomous projections and joint receiver claims."""
         a, b, c, d, e, h, i, j, k, o, p, q, r, s, t, u, v, w, x, y, z = 'abcdehijkopqrstuvwxyz'
@@ -4070,6 +4265,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'autonomy_' + name: (lambda key=name: autonomy(key))
+               for name in ('future', 'closed', 'assemble', 'extract', 'phase', 'adjacent',
+                            'cycles', 'margin', 'inherit', 'extinct', 'cohort', 'ratio')},
             **{'receiver_' + name: (lambda key=name: receiver(key))
                for name in ('bridge', 'limit', 'boundary', 'portion', 'local', 'joint', 'funding', 'family')},
             **{'division_' + name: (lambda key=name: division(key))
@@ -4644,6 +4842,49 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # Read whether the word ends in ac. With x=a,u=b and y=v=c,
+        # tests forced to end in a miss the difference at empty p,t.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_future', None,
+         'read(cat(cat(h,x),s),j),read(cat(cat(h,u),s),j)',
+         'read(cat(cat(h,x),cat(s,x)),j),read(cat(cat(h,u),cat(s,x)),j)'),
+        # If both effects are word equality, a and b are individually
+        # available on the diagonal, but ab and ba cannot be paired.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_closed', None,
+         'second:Can(u,v)):Can(cat(x,u),cat(y,v))', 'second:Can(u,v)):Can(cat(x,u),cat(v,y))'),
+        # Can(i,j) iff i <= j for natural counts. A simultaneous tick
+        # and a right tick never implement a left tick alone.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_assemble', None,
+         'left:fn<a:meta A>()->Can(letter(a),e)', 'left:fn<a:meta A>()->Can(letter(a),letter(a))'),
+        # Identical displays can simulate either program in tandem,
+        # but cannot isolate a program with a nonempty effect.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_extract', None,
+         'Path<Y>(r(h,w),r(h,j))', 'Path<Y>(r(h,w),r(h,i))'),
+        # Two parity clocks both reset at t+k with t=k=1.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_phase', None,
+         'late:Path<Y>(r(t),r(z))', 'late:Path<Y>(r(add(t,k)),r(z))'),
+        # A parity clock returns at k=2 and k+2, but not at 1.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_adjacent', None,
+         'second:Path<Q>(p(s(k)),p(z))', 'second:Path<Q>(p(s(s(k))),p(z))'),
+        # One round with c=0, gain=1, loss=0 would pay both types 1.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_cycles', None,
+         'Path<Q>(b(t),m(c(t),loss(t)))', 'Path<Q>(b(t),m(c(t),gain(t)))'),
+        # Reversing the compensation allows x=g=0 and y=l=d=1.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_margin', None,
+         'surplus:Path<Q>(g,m(l,d))', 'surplus:Path<Q>(l,m(g,d))'),
+        # At k=0,u=1, checking positivity of an unused rate permits
+        # both lineages to vanish in one generation.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_inherit', None,
+         'M(n(i,m(k,u)),n(j,k))', 'M(n(i,k),n(j,k))'),
+        # With a=1 and no further generations the first type survives.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_extinct', None,
+         'M(n(a,z),n(b,z))', 'M(n(a,a),n(b,z))'),
+        # A successful transition can change the active type. If
+        # only the new type succeeds next, the seed misses that hit.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_cohort', None,
+         '(Born(a,i,j))->Path<X>(j,i)', '(Born(a,i,j))->Path<X>(j,j)'),
+        # One success on the second side only gives x=1 and y=2.
+        ('ActionAutonomy.vr', 'pi-id', 'autonomy_ratio', None,
+         'lead:Path<N>(a,add(b,d))', 'lead:Path<N>(b,add(a,d))'),
         # At c=1,d=2 the duplicated transfer leaves an equal half.
         # The tie returns 4, not the proposed common output 2.
         ('ActionReceiver.vr', 'pi-id', 'receiver_bridge', None,

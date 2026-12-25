@@ -279,7 +279,13 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaReceiverTable', 'ActicaReceiverBuild', 'ActicaReceiverMenu',
            'ActicaReceiverEdge', 'ActicaReceiverRights', 'ActicaReceiverLedger',
            'ActicaReceiverBirth', 'ActicaReceiverFactors', 'ActicaReceiverControl',
-           'ActicaReceiverPrice', 'ActicaReceiverLaw', 'ActicaReceiverCarrier')
+           'ActicaReceiverPrice', 'ActicaReceiverLaw', 'ActicaReceiverCarrier',
+           'ActicaAutonomyClock', 'ActicaAutonomySlip', 'ActicaAutonomyDock',
+           'ActicaAutonomyPeriod', 'ActicaAutonomyMod', 'ActicaAutonomyControl',
+           'ActicaAutonomyStock', 'ActicaAutonomyLine', 'ActicaAutonomyEncounter',
+           'ActicaAutonomyRace', 'ActicaAutonomyBirth', 'ActicaAutonomyBlind',
+           'ActicaAutonomySelection', 'ActicaAutonomySource', 'ActicaAutonomyFilter',
+           'ActicaAutonomyDeadline', 'ActicaAutonomyOrder')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -360,6 +366,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/Division.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/Receiver.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/Autonomy.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -666,6 +674,28 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
         public.update('UHM.ReceiverRights.' + name for name in (
             'Vault', 'Pays', 'Honors', 'Keeps', 'Functional', 'Protected', 'pool', 'forecast'))
         public.update('UHM.ReceiverLedger.' + name for name in ('Series', 'Deferred'))
+        public.update('UHM.AutonomyClock.' + name for name in (
+            'clock', 'sensor'))
+        public.update('UHM.Autonomy.' + name for name in (
+            'pulses', 'orbit', 'Returns', 'Dock', 'Detects', 'Loop', 'seek', 'stamp',
+            'contact', 'Active', 'code', 'policy'))
+        public.update('UHM.AutonomyStock.' + name for name in (
+            'G', 'units', 'fast', 'slow'))
+        public.update('UHM.AutonomyLine.' + name for name in (
+            'Report', 'run', 'count', 'offers', 'issued', 'hits', 'Heritable', 'history',
+            'Prevails'))
+        public.update('UHM.AutonomyEncounter.' + name for name in (
+            'Reply', 'Scene', 'born', 'age', 'request', 'panel', 'attempt', 'opens',
+            'Hits'))
+        public.update('UHM.AutonomyRace.' + name for name in (
+            'Event', 'copy', 'birth', 'population', 'singles', 'doubles', 'quiet'))
+        public.update('UHM.AutonomyBirth.' + name for name in (
+            'Lot', 'lag', 'slot', 'spawn'))
+        public.update('UHM.AutonomyBlind.' + name for name in (
+            'blind', 'sensor', 'fast', 'slow'))
+        public.update('UHM.AutonomySource.' + name for name in (
+            'number', 'quick', 'single', 'step', 'turns', 'sequence', 'family', 'factor',
+            'copies'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

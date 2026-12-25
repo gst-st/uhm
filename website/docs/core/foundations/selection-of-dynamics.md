@@ -569,6 +569,43 @@ $$
 
 The [path proof](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaReceiverLedger.lean) converts fully protected claims into actual delivery batches along the same receiver routes. For bounded readings a reusable buffer of size $B$ covers intermediate steps. Conversely, an exact pool can keep every delivered amount as a protected claim. Existence of a finite reserve agrees in the two models. The reserve sizes need not be equal. The [trial](../../reference/falsifiability#receiver-trial) tests control and payment separately.
 
+## When does reproduction select independent control? {#autonomy-selection}
+
+Imagine two surfaces that must line up to make a copy. Sometimes the material arrives in four strokes, sometimes in five. A pair locked in step can miss the second delivery forever. A pair that can correct a relative displacement can use both. **The same correction also makes separate control possible.** Successful reproduction tests alignment alone.
+
+**[P] What the source supplies.** In the [return experiment](./law-selection#autonomy-slip), each transfer advances the prepared side by one pulse. Require both reference readings before the deadline. Keep a positive carrier, an empty place and a donor offering an equal amount of material plus one unit for production. The [birth operation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyBirth.lean) checks the transfer, copies the parent's description and preserves the parent. Each living parent gets one fresh offer per round. The child first participates in the next round. The description determines the response law. This assumes faithful inheritance, renewed preparations and supply per parent. The populations need different total supplies as they grow. Waiting, sensors and the cost of storing the description are outside the material balance.
+
+**[T] What follows.** After one offer at each of two adjacent delays, [four living copies including the original](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomySelection.lean) suffice to reconstruct separate commands from the recorded waits. Both groups must be active and the sensors calibrated. If the window covers a joint return, the converse holds. For any sequence of such long windows the [modulus](./law-selection#autonomy-modulus) determines the exact growth of a line. With $d_i$ the number of transfers in offer $i$, its size is
+
+$$
+N_x(n)=N_x(0)\,2^{H_x(n)},\qquad
+H_x(n)=\#\{i\le n:g_x\mid d_i\}.
+$$
+
+Here the offers start at one. [Mixed populations](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomySource.lean) obey the same counting law with actual successes even under short deadlines. In the example, self-application of one Actica operation advances the whole population and toggles its next offer. The two offer types and the switch are specified in the operation. [Relative dominance](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyLine.lean) from equal positive counts occurs exactly when the difference in successes eventually stays above every fixed bound. Repeating only delays divisible by both moduli removes this advantage. An absent type stays absent.
+
+### The same two rhythms in reverse order {#autonomy-order}
+
+**[P]** Hold the sum of the periods at $2m$, with $m\ge3$. Alternate [two ways to move](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyStock.lean) the same $m+1$ units. Move two units together first and the rest singly, then in the next offer move everything singly. The delays are $m$ and $m+1$. The first display is exposed throughout the transfer. Let $h>0$ count the tests allowed, including the one at zero wait.
+
+**[T]** The pair $(m,m)$ always doubles once per two offers. Move one unit of period to the other display. Both variants have separate control exactly for even $m$. With a full joint period to wait, the [growth factor](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyFilter.lean) of each variant is four for even $m$ and two for odd $m$. Fixing the period sum does not equalize the number of predictive states or the cost of building the displays.
+
+For $m=2z+2$ the exact waits are as follows. An offer succeeds if the entry is strictly below $h$.
+
+| Periods in order of exposure | Delay $m$ | Delay $m+1$ |
+|---|---:|---:|
+| $(m,m)$ | $0$ | impossible |
+| $(m-1,m+1)$ | $(2z+3)z$ | $(2z+3)2z$ |
+| $(m+1,m-1)$ | $(2z+1)(z+1)$ | $0$ |
+
+The [first orientation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyDeadline.lean) meets at delay $m$ one pulse earlier than its mirror. Yet the [mirror](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyOrder.lean) wins alone for $(2z+1)(z+1)<h\le(2z+3)2z$, since it already meets at the other delay. That interval exists for every $z\ge1$. For odd $m=2z+3$ neither orientation ever meets at delay $m$. At the other delay the first waits $(2z+4)z$ and the mirror meets immediately.
+
+### What can overturn the advantage? {#autonomy-conflict}
+
+A [second interaction](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyEncounter.lean) offers a check without counting periods. Two prior runs set two target parities. With one command, separate addressing can correct either single mismatch. Broadcast can correct two at once. Under [the same inheritance rule](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaAutonomyRace.lean) each extra single mismatch relative to double mismatches doubles the ratio in favour of separate addressing. Reversing that excess favours broadcast. With two commands separate addressing can meet all requests. Each single mismatch then doubles its relative advantage.
+
+The [experiment](../../reference/falsifiability#autonomy-trial) distinguishes the ability to control two futures, its use by local feedback and its advantage in a given environment. The two groups of readings, the birth condition and variation in the population are explicit inputs. These laws explain how an interaction can select separate control. They leave open the origin of the first variant, the division into two physical agents and the formation of their own goals.
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.
