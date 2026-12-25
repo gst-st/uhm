@@ -862,6 +862,48 @@ at the two sensors. The raw total can reveal peer activity. This
 construction establishes neither biological reproduction nor distinct
 subjective experiences.
 
+## When does a local action acquire a local sign?
+
+The inherited description is unchanged. [Port](../ActicaOwnGoalPort.lean)
+connects a phase to the same production device, either directly or
+after a working pulse. Both connections preserve independent actions.
+Only the second can require different phases at the two ports.
+[Separation](../ActicaOwnGoalSeparation.lean) proves uniqueness of
+those phases and classifies their difference for all positive seeds
+and coefficients. [Orbit](../ActicaOwnGoalOrbit.lean) computes the
+return length and identifies invisible writing delays.
+
+[Value](../ActicaOwnGoalValue.lean) compares sets of attainable
+deadlines using the strict order from InternalValue. For any
+deterministic move, hold and decidable readiness test, one policy
+meets every feasible deadline. It is forced at strict comparisons.
+The observation criterion requires a decidable separator in general.
+[Window](../ActicaOwnGoalWindow.lean) instantiates this result at the
+production port. [Source](../ActicaOwnGoalSource.lean) iterates the
+binary action from the original birth. The local policy previews
+production without spending material. It receives neither a target
+phase nor a deadline. Release writes the actual post-packet phases.
+
+[Conflict](../ActicaOwnGoalConflict.lean) identifies opposite signs
+on the generated trajectory. [Clock](../ActicaOwnGoalClock.lean)
+compares two local decisions with a single shared advance/hold bit
+even with advance knowledge of the release time. For reduced return
+lengths L and R the first simultaneous writes cost max(L,R) and LR
+ticks respectively. [Claims](../ActicaOwnGoalClaims.lean) tests
+both successful writes against one material stock using ReceiverRights.
+[Synthesis](../ActicaOwnGoalSynthesis.lean) relates unequal opportunity
+sets to a lost joint deadline and proves the obstruction to one
+phase-only policy even at equal, individually reachable readings.
+
+The [executable checks](checks/OwnGoal.lean) scan production phases,
+compare the embedded orbit with direct counts and test stock allocation,
+unilateral changes in timing and refusal. [Verum](ActionOwnGoal.vr)
+checks 16 parametric implications with a negative control for each.
+Lean additionally checks the arithmetic, actual paid source and pool.
+Preparation takes time. Its energy cost is unspecified. Availability
+of reproduction is the named outcome under test. The model does not
+derive a universal imperative to reproduce or subjective experience.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)

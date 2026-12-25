@@ -696,6 +696,24 @@ Repeat at $m=5$ with six units of material and the same production charge. Both 
 
 A discrepancy challenges the stated realization. Before interpreting it, record intermediate leakage, missed packets and failure to retain a local trace. [Executable tests](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/Individuation.lean) run the productive operation and compare controls against direct updates. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionIndividuation.vr) checks fifteen parametric implications and altered obligations. Lean proves the arithmetic classification for the entire declared family. No physical device was measured.
 
+### How can we tell a local goal from an imposed number? {#own-goal-trial}
+
+**[P]** Fix the description $x=1$, birth mechanism, calibration and shared channel before the trial. After birth give each side a blank and a separate production payment. Holding preserves phase. Controllers can preview local acceptance. The experimenter chooses the deadline without telling them. Use a freshly prepared pair for each write attempt. Inspect the actual contents of both new copies.
+
+**[T]** First wire the phase directly to production. Both local references are one. Then sample after one working pulse. Count ticks after birth including the write. The last column requires identical preparation decisions. In the preceding column each side decides for itself.
+
+| Coefficient | Periods | Pre-write phases | Separate decisions | Common decision |
+|---|---|---|---|---|
+| $d=1$ | $(3,3)$ | $(1,1)$ | 1 | 1 |
+| $d=2$ | $(7,5)$ | $(3,4)$ | 7 | 35 |
+| $d=4$ | $(21,9)$ | $(13,7)$ | 7 | 21 |
+
+For $d=2$ four local preparation ticks give $(0,4)$. The right side is ready. At the fifth tick the left should advance and the right should hold. In a separate intervention set the dials to $(4,4)$. Equal readings again require opposite actions. An extra step on the right loses its immediate writing opportunity. Change just the right port to direct writing. It now requires one. The left still requires three.
+
+Test the material boundary on a ready pair. With a shared stock of 3 and no deposits, compare allocations $(2,1)$ and $(1,2)$. The successful recipient should switch. With 4 units, give each side 2. Separately occupy one blank and check that production fails on that side.
+
+Test [goal formation](../core/foundations/selection-of-dynamics#own-goal-port) and [internal significance](../core/foundations/internal-value#own-goal-sign) separately. On disagreement inspect phase retention, write duration, access to hidden readings and consumption of blanks. The [executable control](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/checks/OwnGoal.lean) compares self-application with independent counts. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionOwnGoal.vr) checks parametric implications for ports and signs. Lean checks the full family's arithmetic and joint financing. There are no physical device measurements yet.
+
 ### Which record would block future action? {#future-law}
 
 [T] Enumerate all $19\,683$ binary operations on three labelled points. Compute their paths directly. For each partition check substitution in both slots and preservation of self-stability. Independently enumerate $29$ preorders and $5$ partitions. Of $145$ pairs, $115$ occur and $30$ do not. The [lifting condition](/docs/core/foundations/possible-futures#lift) gives exactly these sets. Run the Lean constructor in both enumeration orders. For $21$ admissible pairs the selected representatives differ and the resulting classes agree.

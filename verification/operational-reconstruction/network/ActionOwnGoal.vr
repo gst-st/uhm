@@ -1,0 +1,349 @@
+// Make(x,p,r) records successful production in a free place from
+// source x with program p and stock r. The device accepts its own
+// description at the exact fee, and checks the actual program.
+// A nonempty return of the local pulse supplies a predecessor.
+// Injectivity is needed only on the reachable phases, for uniqueness.
+public theorem owngoal_cycle(
+    X:Type,Q:Type,Make:fn(X,X,Q)->Type,fee:Q,f:fn(X)->X,R:fn(X)->Type,
+    accept:fn<i:meta X>()->Make(i,i,fee),
+    inspect:fn<i:meta X,j:meta X,r:meta Q>(Make(i,j,r))->Path<X>(j,i),
+    closed:fn<i:meta X>(R(i))->R(f(i)),
+    cancel:fn<i:meta X,j:meta X>(R(i),R(j),Path<X>(f(i),f(j)))->Path<X>(i,j),
+    x:X,live:R(x),
+    cycle:fn<M:meta fn(X)->Type>(M(f(x)),fn<i:meta X>(M(i))->M(f(i)))->M(x),
+    C:Type,use:fn<v:meta X>(R(v),Path<X>(f(v),x),Make(x,f(v),fee),
+        fn<u:meta X,r:meta Q>(R(u),Make(x,f(u),r))->Path<X>(u,v))->C):C
+proof {
+    have pay: forall v:X. forall h:Path<X>(f(v),x). Make(x,f(v),fee)
+        by intro(v), intro(h), rewrite(h), exact(accept(x));
+    have same: forall v:X. forall h:Path<X>(f(v),x). forall u:X. forall r:Q.
+          forall p:Make(x,f(u),r). f(u)==f(v)
+        by intro(v), intro(h), intro(u), intro(r), intro(p), rewrite(h), exact(inspect(x,f(u),r,p));
+    have here: forall i:X. forall v:X. forall g:R(v). forall h:Path<X>(f(v),i). R(i)
+        by intro(i), intro(v), intro(g), intro(h), rewrite < h, exact(closed(v,g));
+    exact(cycle(|i:X| forall k:fn<v:meta X>(R(v),Path<X>(f(v),i))->C. C,
+        |k:fn<v:meta X>(R(v),Path<X>(f(v),f(x)))->C| k(x,live,@builtin_refl(f(x))),
+        |i:X| |ih:fn(fn<v:meta X>(R(v),Path<X>(f(v),i))->C)->C|
+        |k:fn<v:meta X>(R(v),Path<X>(f(v),f(i)))->C|
+        ih(|v:X| |g:R(v)| |h:Path<X>(f(v),i)| k(i,here(i,v,g,h),@builtin_refl(f(i)))),
+        |v:X| |g:R(v)| |h:Path<X>(f(v),x)| use(v,g,h,pay(v,h),
+            |u:X| |r:Q| |b:R(u)| |p:Make(x,f(u),r)| cancel(u,v,b,g,same(v,h,u,r,p)))));
+}
+
+// A single fixed paid device P has the same direct port for both
+// sites. At a common phase z, one further preparation loses immediate
+// production on f and gains it on g. No preference label occurs in P.
+public theorem owngoal_opposed(
+    X:Type,Void:Type,P:fn(X)->Type,f:fn(X)->X,g:fn(X)->X,x:X,z:X,
+    paid:P(x),check:fn<i:meta X>(P(i))->Path<X>(i,x),
+    first:Path<X>(f(z),x),moves:fn(Path<X>(f(x),x))->Void,
+    late:fn(Path<X>(g(z),x))->Void,second:Path<X>(g(g(z)),x),
+    C:Type,use:fn(P(f(z)),fn(P(f(f(z))))->Void,fn(P(g(z)))->Void,
+        P(g(g(z))),fn(P(z))->Void,P(x))->C):C
+proof {
+    have now: P(f(z)) by rewrite(first), exact(paid);
+    have later: P(g(g(z))) by rewrite(second), exact(paid);
+    have lose: forall h:P(f(f(z))). Void by rewrite(first), intro(h), exact(moves(check(f(x),h)));
+    have direct: forall h:Path<X>(z,x). f(x)==x by intro(h), rewrite < h, rewrite(first), rewrite(h), reflexivity;
+    exact(use(now,lose,|h:P(g(z))| late(check(g(z),h)),later,
+        |h:P(z)| moves(direct(check(z,h))),paid));
+}
+
+// W(i,n) means production is possible from i within n preparation
+// pulses. A ready state A(i) may finish now, in any budget. Each
+// pulse consumes one unit. Zero and successor elimination rules are
+// the only ways of opening a witness. Derive upward closure.
+public theorem owngoal_extend(
+    X:Type,N:Type,z:N,s:fn(N)->N,f:fn(X)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    now:fn<i:meta X,n:meta N>(A(i))->W(i,n),
+    push:fn<i:meta X,n:meta N>(W(f(i),n))->W(i,s(n)),
+    zero:fn<i:meta X>(W(i,z))->A(i),
+    split:fn<i:meta X,n:meta N,C:meta Type>(W(i,s(n)),fn(A(i))->C,fn(W(f(i),n))->C)->C,
+    x:X,t:N,time:fn<M:meta fn(N)->Type>(M(z),fn<n:meta N>(M(n))->M(s(n)))->M(t),
+    h:W(x,t)):W(x,s(t))
+proof = time(|n:N| forall i:X. forall a:W(i,n). W(i,s(n)),
+    |i:X| |a:W(i,z)| now(i,s(z),zero(i,a)),
+    |n:N| |ih:fn<i:meta X>(W(i,n))->W(i,s(n))| |i:X| |a:W(i,s(n))|
+        split(i,n,W(i,s(s(n))),a,now(i,s(s(n))),|b:W(f(i),n)| push(i,s(n),ih(f(i),b))),x,h);
+
+// When not ready, one preparation preserves every available window.
+// Moving and waiting are compared at the SAME remaining budget.
+public theorem owngoal_include(
+    X:Type,N:Type,Void:Type,z:N,s:fn(N)->N,f:fn(X)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    zero:fn<i:meta X>(W(i,z))->A(i),
+    split:fn<i:meta X,n:meta N,C:meta Type>(W(i,s(n)),fn(A(i))->C,fn(W(f(i),n))->C)->C,
+    extend:fn<i:meta X,n:meta N>(W(i,n))->W(i,s(n)),
+    x:X,absent:fn(A(x))->Void,t:N,
+    time:fn<M:meta fn(N)->Type>(M(z),fn<n:meta N>()->M(s(n)))->M(t),
+    absurd:fn<C:meta Type>(Void)->C,h:W(x,t)):W(f(x),t)
+proof = time(|n:N| forall a:W(x,n). W(f(x),n),
+    |a:W(x,z)| absurd(W(f(x),z),absent(zero(x,a))),
+    |n:N| |a:W(x,s(n))|
+        split(x,n,W(f(x),s(n)),a,|b:A(x)| absurd(W(f(x),s(n)),absent(b)),extend(f(x),n)),h);
+
+// Strictness does not assume a shortest time. Start from ANY
+// successful budget. Inspect the next state, recurse only when
+// it is still unready, then lift the separating budget by one.
+public theorem owngoal_gain(
+    X:Type,N:Type,Void:Type,z:N,s:fn(N)->N,f:fn(X)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    now:fn<i:meta X,n:meta N>(A(i))->W(i,n),
+    push:fn<i:meta X,n:meta N>(W(f(i),n))->W(i,s(n)),
+    zero:fn<i:meta X>(W(i,z))->A(i),
+    split:fn<i:meta X,n:meta N,C:meta Type>(W(i,s(n)),fn(A(i))->C,fn(W(f(i),n))->C)->C,
+    test:fn<i:meta X,C:meta Type>(fn(A(i))->C,fn(fn(A(i))->Void)->C)->C,
+    x:X,unready:fn(A(x))->Void,t:N,
+    time:fn<M:meta fn(N)->Type>(M(z),fn<n:meta N>(M(n))->M(s(n)))->M(t),
+    h:W(x,t),C:Type,absurd:fn(Void)->C,use:fn<d:meta N>(W(f(x),d),fn(W(x,d))->Void)->C):C
+proof {
+    have exclude: forall i:X. forall d:N. forall p:fn(A(i))->Void. forall q:fn(W(f(i),d))->Void.
+          forall b:W(i,s(d)). Void
+        by intro(i), intro(d), intro(p), intro(q), intro(b), exact(split(i,d,Void,b,p,q));
+    exact(time(|n:N| forall i:X. forall p:fn(A(i))->Void. forall a:W(i,n).
+            forall k:fn<d:meta N>(W(f(i),d),fn(W(i,d))->Void)->C. C,
+        |i:X| |p:fn(A(i))->Void| |a:W(i,z)| |k:fn<d:meta N>(W(f(i),d),fn(W(i,d))->Void)->C|
+            absurd(p(zero(i,a))),
+        |n:N| |ih:fn<i:meta X>(fn(A(i))->Void,W(i,n),fn<d:meta N>(W(f(i),d),fn(W(i,d))->Void)->C)->C|
+        |i:X| |p:fn(A(i))->Void| |a:W(i,s(n))| |k:fn<d:meta N>(W(f(i),d),fn(W(i,d))->Void)->C|
+            split(i,n,C,a,|b:A(i)| absurd(p(b)),|b:W(f(i),n)|
+                test(f(i),C,|q:A(f(i))| k(z,now(f(i),z,q),|r:W(i,z)| p(zero(i,r))),
+                    |q:fn(A(f(i)))->Void| ih(f(i),q,b,|d:N| |u:W(f(f(i)),d)| |v:fn(W(f(i),d))->Void|
+                        k(s(d),push(f(i),d,u),exclude(i,d,p,v))))),
+        x,unready,h,use));
+}
+
+// A distinguishing new window gives both necessary facts. It was
+// impossible to finish immediately, and one more unit of budget
+// suffices at the old phase. Thus an unreachable state has no gain.
+public theorem owngoal_reason(
+    X:Type,N:Type,Void:Type,s:fn(N)->N,f:fn(X)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    now:fn<i:meta X,n:meta N>(A(i))->W(i,n),
+    push:fn<i:meta X,n:meta N>(W(f(i),n))->W(i,s(n)),
+    x:X,d:N,newWindow:W(f(x),d),missing:fn(W(x,d))->Void,
+    C:Type,use:fn(fn(A(x))->Void,W(x,s(d)))->C):C
+proof = use(|a:A(x)| missing(now(x,d,a)),push(x,d,newWindow));
+
+// A working port uses f even when preparation has stopped. If x is
+// not fixed, a successful phase loses the zero window after one
+// more preparation. Staying covers every window.
+public theorem owngoal_harm(
+    X:Type,N:Type,Void:Type,z:N,f:fn(X)->X,P:fn(X)->Type,W:fn(X,N)->Type,x:X,
+    check:fn<i:meta X>(P(i))->Path<X>(i,x),
+    now:fn<i:meta X,n:meta N>(P(f(i)))->W(i,n),
+    zero:fn<i:meta X>(W(i,z))->P(f(i)),
+    u:X,moves:fn(Path<X>(f(x),x))->Void,ready:P(f(u)),
+    C:Type,use:fn(fn<n:meta N>()->W(u,n),fn(W(f(u),z))->Void)->C):C
+proof {
+    have lost: forall h:W(f(u),z). f(x)==x
+        by intro(h), rewrite < check(f(u),ready),
+           rewrite(check(f(f(u)),zero(f(u),h))), rewrite(check(f(u),ready)), reflexivity;
+    exact(use(|n:N| now(u,n,ready),|h:W(f(u),z)| moves(lost(h))));
+}
+
+// Every nonempty window contains a real production with the SAME
+// blank and payment. R may be the reflexive finite pulse orbit.
+// A missing blank, a different fee, or absence of the required
+// program on this orbit therefore rules out every window.
+public theorem owngoal_reserve(
+    X:Type,N:Type,B:Type,Q:Type,z:N,s:fn(N)->N,f:fn(X)->X,
+    x:X,blank:B,fee:Q,P:fn(B,X,Q)->Type,W:fn(X,N)->Type,R:fn(X,X)->Type,
+    inspect:fn<b:meta B,i:meta X,r:meta Q,T:meta Type>(P(b,i,r),
+        fn(Path<B>(b,blank),Path<Q>(r,fee),Path<X>(i,x))->T)->T,
+    idle:fn<i:meta X>()->R(i,i),before:fn<i:meta X,j:meta X>(R(f(i),j))->R(i,j),
+    slot:B,stock:Q,
+    zero:fn<i:meta X>(W(i,z))->P(slot,f(i),stock),
+    split:fn<i:meta X,n:meta N,T:meta Type>(W(i,s(n)),fn(P(slot,f(i),stock))->T,fn(W(f(i),n))->T)->T,
+    u:X,t:N,time:fn<M:meta fn(N)->Type>(M(z),fn<n:meta N>(M(n))->M(s(n)))->M(t),h:W(u,t),
+    C:Type,use:fn<v:meta X>(R(u,v),P(slot,f(v),stock),Path<B>(slot,blank),
+        Path<Q>(stock,fee),Path<X>(f(v),x))->C):C
+proof = time(|n:N| forall i:X. forall a:W(i,n).
+        forall k:fn<v:meta X>(R(i,v),P(slot,f(v),stock))->C. C,
+    |i:X| |a:W(i,z)| |k:fn<v:meta X>(R(i,v),P(slot,f(v),stock))->C| k(i,idle(i),zero(i,a)),
+    |n:N| |ih:fn<i:meta X>(W(i,n),fn<v:meta X>(R(i,v),P(slot,f(v),stock))->C)->C|
+    |i:X| |a:W(i,s(n))| |k:fn<v:meta X>(R(i,v),P(slot,f(v),stock))->C|
+        split(i,n,C,a,|p:P(slot,f(i),stock)| k(i,idle(i),p),
+            |b:W(f(i),n)| ih(f(i),b,|v:X| |q:R(f(i),v)| |p:P(slot,f(v),stock)| k(v,before(i,v,q),p))),
+    u,h,|v:X| |q:R(u,v)| |p:P(slot,f(v),stock)| inspect(slot,f(v),stock,C,p,use(v,q,p)));
+
+// An arbitrary number of admissible preparations cannot create a
+// window from an empty set of windows. A command may also do nothing.
+// This excludes replenishment or replacement of an occupied slot.
+public theorem owngoal_neutral(
+    X:Type,N:Type,Void:Type,s:fn(N)->N,f:fn(X)->X,W:fn(X,N)->Type,E:fn(X,X)->Type,
+    push:fn<i:meta X,n:meta N>(W(f(i),n))->W(i,s(n)),
+    choices:fn<i:meta X,j:meta X,C:meta Type>(E(i,j),fn(Path<X>(j,i))->C,fn(Path<X>(j,f(i)))->C)->C,
+    x:X,empty:fn<n:meta N>(W(x,n))->Void,y:X,
+    run:fn<M:meta fn(X)->Type>(M(x),fn<i:meta X,j:meta X>(M(i),E(i,j))->M(j))->M(y),t:N,h:W(y,t)):Void
+proof {
+    have hold: forall i:X. forall j:X. forall n:N. forall a:W(j,n). forall e:Path<X>(j,i). W(i,n)
+        by intro(i), intro(j), intro(n), intro(a), intro(e), rewrite < e, exact(a);
+    exact(run(|i:X| forall n:N. forall a:W(i,n). Void,empty,
+        |i:X| |j:X| |ih:fn<n:meta N>(W(i,n))->Void| |b:E(i,j)| |n:N| |a:W(j,n)|
+        choices(i,j,Void,b,|e:Path<X>(j,i)| ih(n,hold(i,j,n,a,e)),
+            |e:Path<X>(j,f(i))| ih(s(n),push(i,n,hold(f(i),j,n,a,e)))),t,h));
+}
+
+// A fixed controller sees only the current readiness test. Every
+// feasible deadline is met by this same rule. There is no argument
+// to c denoting a target, a route, a deadline or the number of trials.
+public theorem owngoal_scan(
+    X:Type,N:Type,Void:Type,z:N,s:fn(N)->N,f:fn(X)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    now:fn<i:meta X,n:meta N>(A(i))->W(i,n),
+    zero:fn<i:meta X>(W(i,z))->A(i),
+    split:fn<i:meta X,n:meta N,C:meta Type>(W(i,s(n)),fn(A(i))->C,fn(W(f(i),n))->C)->C,
+    c:fn(X)->X,run:fn(X,N)->X,
+    rule:fn<i:meta X,C:meta Type>(fn(A(i),Path<X>(c(i),i))->C,
+        fn(fn(A(i))->Void,Path<X>(c(i),f(i)))->C)->C,
+    idle:fn<i:meta X>()->Path<X>(run(i,z),i),
+    tick:fn<i:meta X,n:meta N>()->Path<X>(run(i,s(n)),run(c(i),n)),
+    absurd:fn<C:meta Type>(Void)->C,
+    x:X,t:N,time:fn<M:meta fn(N)->Type>(M(z),fn<n:meta N>(M(n))->M(s(n)))->M(t),h:W(x,t)):A(run(x,t))
+proof {
+    have start: forall i:X. forall a:W(i,z). A(run(i,z))
+        by intro(i), intro(a), rewrite(idle(i)), exact(zero(i,a));
+    have stay: forall i:X. forall n:N. forall a:A(i). forall e:Path<X>(c(i),i). W(c(i),n)
+        by intro(i), intro(n), intro(a), intro(e), rewrite(e), exact(now(i,n,a));
+    have pulse: forall i:X. forall n:N. forall w:W(i,s(n)).
+          forall p:fn(A(i))->Void. forall e:Path<X>(c(i),f(i)). W(c(i),n)
+        by intro(i), intro(n), intro(w), intro(p), intro(e), rewrite(e),
+           exact(split(i,n,W(f(i),n),w,|a:A(i)| absurd(W(f(i),n),p(a)),|b:W(f(i),n)| b));
+    have grow: forall n:N. forall ih:fn<i:meta X>(W(i,n))->A(run(i,n)).
+          forall i:X. forall w:W(i,s(n)). A(run(i,s(n)))
+        by intro(n), intro(ih), intro(i), intro(w), rewrite(tick(i,n)),
+           exact(ih(c(i),rule(i,W(c(i),n),stay(i,n),pulse(i,n,w))));
+    exact(time(|n:N| forall i:X. forall w:W(i,n). A(run(i,n)),start,grow,x,h));
+}
+
+// Conversely, for any legal controller, a real success at the
+// deadline witnesses an available window for the initial state.
+// Prepending a pulse consumes one unit. Waiting uses upward closure.
+public theorem owngoal_sound(
+    X:Type,N:Type,z:N,s:fn(N)->N,f:fn(X)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    now:fn<i:meta X>(A(i))->W(i,z),
+    push:fn<i:meta X,n:meta N>(W(f(i),n))->W(i,s(n)),
+    extend:fn<i:meta X,n:meta N>(W(i,n))->W(i,s(n)),
+    c:fn(X)->X,run:fn(X,N)->X,
+    legal:fn<i:meta X,C:meta Type>(fn(Path<X>(c(i),i))->C,fn(Path<X>(c(i),f(i)))->C)->C,
+    idle:fn<i:meta X>()->Path<X>(run(i,z),i),
+    tick:fn<i:meta X,n:meta N>()->Path<X>(run(i,s(n)),run(c(i),n)),
+    x:X,t:N,time:fn<M:meta fn(N)->Type>(M(z),fn<n:meta N>(M(n))->M(s(n)))->M(t),h:A(run(x,t))):W(x,t)
+proof {
+    have start: forall i:X. forall a:A(run(i,z)). W(i,z)
+        by intro(i), rewrite(idle(i)), intro(a), exact(now(i,a));
+    have stay: forall i:X. forall n:N. forall a:W(c(i),n). forall e:Path<X>(c(i),i). W(i,n)
+        by intro(i), intro(n), intro(a), intro(e), rewrite < e, exact(a);
+    have pulse: forall i:X. forall n:N. forall a:W(c(i),n). forall e:Path<X>(c(i),f(i)). W(f(i),n)
+        by intro(i), intro(n), intro(a), intro(e), rewrite < e, exact(a);
+    have back: forall i:X. forall n:N. forall a:W(c(i),n). W(i,s(n))
+        by intro(i), intro(n), intro(a), exact(legal(i,W(i,s(n)),
+           |e:Path<X>(c(i),i)| extend(i,n,stay(i,n,a,e)),
+           |e:Path<X>(c(i),f(i))| push(i,n,pulse(i,n,a,e))));
+    have grow: forall n:N. forall ih:fn<i:meta X>(A(run(i,n)))->W(i,n).
+          forall i:X. forall a:A(run(i,s(n))). W(i,s(n))
+        by intro(n), intro(ih), intro(i), rewrite(tick(i,n)), intro(a), exact(back(i,n,ih(c(i),a)));
+    exact(time(|n:N| forall i:X. forall a:A(run(i,n)). W(i,n),start,grow,x,h));
+}
+
+// A rule meeting every feasible deadline must leave a feasible
+// continuation after the first decision. No knowledge of this
+// implication is required of the controller.
+public theorem owngoal_continue(
+    X:Type,N:Type,s:fn(N)->N,c:fn(X)->X,run:fn(X,N)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    tick:fn<i:meta X,n:meta N>()->Path<X>(run(i,s(n)),run(c(i),n)),
+    sound:fn<i:meta X,n:meta N>(A(run(i,n)))->W(i,n),
+    x:X,meets:fn<n:meta N>(W(x,n))->A(run(x,n)),d:N,h:W(x,s(d))):W(c(x),d)
+proof {
+    have done: A(run(c(x),d)) by rewrite < tick(x,d), exact(meets(s(d),h));
+    exact(sound(c(x),d,done));
+}
+
+// A newly available deadline after one advance forces any rule
+// preserving ALL feasible deadlines to advance on this decision.
+// The promise concerns only the remaining opportunities after a
+// first preparation. No optimization criterion enters the device.
+public theorem owngoal_force(
+    X:Type,N:Type,Void:Type,s:fn(N)->N,f:fn(X)->X,W:fn(X,N)->Type,
+    push:fn<i:meta X,n:meta N>(W(f(i),n))->W(i,s(n)),
+    x:X,y:X,d:N,gain:W(f(x),d),miss:fn(W(x,d))->Void,
+    legal:fn<C:meta Type>(fn(Path<X>(y,x))->C,fn(Path<X>(y,f(x)))->C)->C,
+    onAdvance:fn<n:meta N>(W(x,s(n)))->W(y,n),
+    absurd:fn(Void)->Path<X>(y,f(x))):y==f(x)
+proof {
+    have next: W(y,d) by exact(onAdvance(d,push(x,d,gain)));
+    have bad: forall h:Path<X>(y,x). W(x,d) by intro(h), rewrite < h, exact(next);
+    exact(legal(y==f(x),|h:Path<X>(y,x)| absurd(miss(bad(h))),|q:Path<X>(y,f(x))| q));
+}
+
+// A lost deadline forces readiness now and non-readiness after
+// the pulse. Even one lost window forces a universally timely
+// controller to hold, independently of the length of that window.
+public theorem owngoal_retreat(
+    X:Type,N:Type,Void:Type,s:fn(N)->N,f:fn(X)->X,A:fn(X)->Type,W:fn(X,N)->Type,
+    now:fn<i:meta X,n:meta N>(A(i))->W(i,n),
+    split:fn<i:meta X,n:meta N,C:meta Type>(W(i,s(n)),fn(A(i))->C,fn(W(f(i),n))->C)->C,
+    extend:fn<i:meta X,n:meta N>(W(i,n))->W(i,s(n)),
+    x:X,y:X,d:N,keep:W(x,d),loss:fn(W(f(x),d))->Void,
+    legal:fn<C:meta Type>(fn(Path<X>(y,x))->C,fn(Path<X>(y,f(x)))->C)->C,
+    onTime:fn<n:meta N>(W(x,s(n)))->W(y,n),
+    C:Type,absurd:fn(Void)->C,use:fn(A(x),fn(A(f(x)))->Void,Path<X>(y,x))->C):C
+proof {
+    have next: W(y,d) by exact(onTime(d,extend(x,d,keep)));
+    have bad: forall h:Path<X>(y,f(x)). W(f(x),d) by intro(h), rewrite < h, exact(next);
+    exact(split(x,d,C,extend(x,d,keep),
+        |a:A(x)| legal(C,|h:Path<X>(y,x)| use(a,|b:A(f(x))| loss(now(f(x),d,b)),h),
+            |e:Path<X>(y,f(x))| absurd(loss(bad(e)))),
+        |w:W(f(x),d)| absurd(loss(w))));
+}
+
+// A direct production port has the same criterion on both sites.
+// More generally a delay commuting with the free pulse is invisible
+// on the orbit precisely when it preserves the source description.
+// Only acceptance at the origin is needed for the forward direction.
+public theorem owngoal_delay(
+    X:Type,f:fn(X)->X,lag:fn(X)->X,P:fn(X)->Type,x:X,
+    paid:P(x),check:fn<i:meta X>(P(i))->Path<X>(i,x),
+    commute:fn<i:meta X>()->Path<X>(lag(f(i)),f(lag(i))),
+    u:X,orbit:fn<M:meta fn(X)->Type>(M(x),fn<i:meta X>(M(i))->M(f(i)))->M(u),
+    C:Type,use:fn(fn(P(lag(x)))->Path<X>(lag(u),u),
+        fn(Path<X>(lag(x),x),P(u))->P(lag(u)),fn(Path<X>(lag(x),x),P(lag(u)))->P(u),
+        fn(fn(P(x))->P(lag(x)))->Path<X>(lag(x),x))->C):C
+proof {
+    have grow: forall i:X. forall h:Path<X>(lag(i),i). lag(f(i))==f(i)
+        by intro(i), intro(h), rewrite(commute(i)), rewrite(h), reflexivity;
+    have same: forall h:Path<X>(lag(x),x). lag(u)==u
+        by intro(h), exact(orbit(|i:X| lag(i)==i,h,grow));
+    have forward: forall h:Path<X>(lag(x),x). forall a:P(u). P(lag(u))
+        by intro(h), intro(a), rewrite(same(h)), exact(a);
+    have back: forall h:Path<X>(lag(x),x). forall a:P(lag(u)). P(u)
+        by intro(h), rewrite(same(h)), intro(a), exact(a);
+    exact(use(|w:P(lag(x))| same(check(lag(x),w)),forward,back,
+        |k:fn(P(x))->P(lag(x))| check(lag(x),k(paid))));
+}
+
+// The working port uses the reading AFTER an additional pulse.
+// The peer may vary its emission at every preparation and again on
+// the writing pulse. Silence is needed only at packet boundaries.
+// The controller does not receive the total as a second observation.
+public theorem owngoal_channel(
+    X:Type,Q:Type,m:fn(Q,Q)->Q,hear:fn(X,Q)->X,send:fn(X)->Q,f:fn(X)->X,B:fn(Q)->Type,
+    local:fn<i:meta X>()->Path<X>(hear(i,send(i)),f(i)),
+    quiet:fn<i:meta X,b:meta Q>(B(b))->Path<X>(hear(i,m(send(i),b)),hear(i,send(i))),
+    P:fn(X)->Type,x:X,paid:P(x),check:fn<i:meta X>(P(i))->Path<X>(i,x),
+    o:X,u:X,v:X,
+    path:fn<M:meta fn(X,X)->Type>(M(o,o),fn<i:meta X,j:meta X,b:meta Q>(
+        M(i,j),B(b))->M(hear(i,m(send(i),b)),f(j)))->M(u,v),
+    w:Q,peer:B(w),C:Type,use:fn(Path<X>(u,v),
+        fn(P(hear(u,m(send(u),w))))->Path<X>(f(v),x),
+        fn(Path<X>(f(v),x))->P(hear(u,m(send(u),w))))->C):C
+proof {
+    have pulse: forall i:X. forall j:X. forall b:Q. forall h:Path<X>(i,j). forall a:B(b).
+          hear(i,m(send(i),b))==f(j)
+        by intro(i), intro(j), intro(b), intro(h), intro(a), rewrite(quiet(i,b,a)), rewrite(local(i)), rewrite(h),
+           reflexivity;
+    have phases: u==v by exact(path(|i:X,j:X| i==j,@builtin_refl(o),pulse));
+    have word: hear(u,m(send(u),w))==f(v) by exact(pulse(u,v,w,phases,peer));
+    have sound: forall p:P(hear(u,m(send(u),w))). f(v)==x
+        by rewrite(word), intro(p), exact(check(f(v),p));
+    have complete: forall h:Path<X>(f(v),x). P(hear(u,m(send(u),w)))
+        by intro(h), rewrite(word), rewrite(h), exact(paid);
+    exact(use(phases,sound,complete));
+}

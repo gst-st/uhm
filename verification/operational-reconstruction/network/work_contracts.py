@@ -1060,6 +1060,204 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def own_goal(name):
+        """Production ports, inclusion of deadline sets and local action choice."""
+        b, d, i, j, n, o, r, t, u, v, w, x, y, z = 'bdijnortuvwxyz'
+        step, succ, ready, win, port, pred = map(op, ('f', 's', 'A', 'W', 'P', 'M'))
+        controller, run = map(op, ('c', 'run'))
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def eq(lhs, rhs, ty='X'):
+            return 'id', ty, lhs, rhs
+
+        def deny(prop):
+            return arity(prop, 'Void')
+
+        def fold(domain, initial, advance, last):
+            return quantify([('M', arity(*domain, universe))], arity(initial, advance, last))
+
+        result = ('C', universe)
+        void = ('Void', universe)
+        absurd = ('absurd', quantify([result], arity('Void', 'C')))
+        pulse = ('f', arity('X', 'X'))
+        relation = arity('X', 'X', universe)
+        source = ('P', arity('X', universe))
+        pay = ('paid', port(x))
+        check = ('check', over('X', i, arity(port(i), eq(i, x))))
+        make, reach = map(op, ('Make', 'R'))
+        if name == 'cycle':
+            fee = 'fee'
+            accept = over('X', i, make(i, i, fee))
+            inspect = quantify([*xs('ij'), (r, 'Q')], arity(make(i, j, r), eq(j, i)))
+            cancel = over('X', 'ij', arity(reach(i), reach(j), eq(step(i), step(j)), eq(i, j)))
+            cycle = fold('X', pred(step(x)), over('X', i, arity(pred(i), pred(step(i)))), pred(x))
+            unique = quantify([(u, 'X'), (r, 'Q')], arity(reach(u), make(x, step(u), r), eq(u, v)))
+            use = over('X', v, arity(reach(v), eq(step(v), x), make(x, step(v), fee), unique, 'C'))
+            return telescope([
+                *bind(universe, 'XQ'), ('Make', arity('X', 'X', 'Q', universe)), (fee, 'Q'), pulse,
+                ('R', arity('X', universe)), ('accept', accept), ('inspect', inspect),
+                ('closed', over('X', i, arity(reach(i), reach(step(i))))), ('cancel', cancel),
+                (x, 'X'), ('live', reach(x)), ('cycle', cycle), result, ('use', use)], 'C')
+
+        if name == 'opposed':
+            other = op('g')
+            use = arity(port(step(z)), deny(port(step(step(z)))), deny(port(other(z))),
+                        port(other(other(z))), deny(port(z)), port(x), 'C')
+            return telescope([
+                ('X', universe), void, source, pulse, ('g', arity('X', 'X')), *xs('xz'), pay, check,
+                ('first', eq(step(z), x)), ('moves', deny(eq(step(x), x))), ('late', deny(eq(other(z), x))),
+                ('second', eq(other(other(z)), x)), result, ('use', use)], 'C')
+
+        types = bind(universe, 'XN')
+        clock = ('s', arity('N', 'N'))
+        condition = ('A', arity('X', universe))
+        window = ('W', arity('X', 'N', universe))
+        common = [*types, void, (z, 'N'), clock, pulse, condition, window]
+        at = [(i, 'X'), (n, 'N')]
+        now = ('now', quantify(at, arity(ready(i), win(i, n))))
+        push = ('push', quantify(at, arity(win(step(i), n), win(i, succ(n)))))
+        zero = ('zero', over('X', i, arity(win(i, z), ready(i))))
+        split = ('split', quantify([*at, result], arity(win(i, succ(n)), arity(ready(i), 'C'),
+                                                       arity(win(step(i), n), 'C'), 'C')))
+        extend = ('extend', quantify(at, arity(win(i, n), win(i, succ(n)))))
+        induction = over('N', n, arity(pred(n), pred(succ(n))))
+        time = ('time', fold('N', pred(z), induction, pred(t)))
+        start = [(x, 'X'), (t, 'N'), time, ('h', win(x, t))]
+        if name == 'extend':
+            return telescope([*types, (z, 'N'), clock, pulse, condition, window, now, push, zero, split,
+                              *start], win(x, succ(t)))
+
+        if name == 'include':
+            cases = fold('N', pred(z), over('N', n, pred(succ(n))), pred(t))
+            return telescope([
+                *common, zero, split, extend, (x, 'X'), ('absent', deny(ready(x))), (t, 'N'),
+                ('time', cases), absurd, ('h', win(x, t))], win(step(x), t))
+
+        if name == 'gain':
+            test = quantify([(i, 'X'), result], arity(arity(ready(i), 'C'), arity(deny(ready(i)), 'C'), 'C'))
+            use = over('N', d, arity(win(step(x), d), deny(win(x, d)), 'C'))
+            return telescope([
+                *common, now, push, zero, split, ('test', test), (x, 'X'), ('unready', deny(ready(x))),
+                (t, 'N'), time, ('h', win(x, t)), result, ('absurd', arity('Void', 'C')), ('use', use)], 'C')
+
+        if name == 'reason':
+            return telescope([
+                *types, void, clock, pulse, condition, window, now, push, (x, 'X'), (d, 'N'),
+                ('newWindow', win(step(x), d)), ('missing', deny(win(x, d))), result,
+                ('use', arity(deny(ready(x)), win(x, succ(d)), 'C'))], 'C')
+
+        if name == 'harm':
+            use = arity(over('N', n, win(u, n)), deny(win(step(u), z)), 'C')
+            return telescope([
+                *types, void, (z, 'N'), pulse, source, window, (x, 'X'), check,
+                ('now', quantify(at, arity(port(step(i)), win(i, n)))),
+                ('zero', over('X', i, arity(win(i, z), port(step(i))))),
+                (u, 'X'), ('moves', deny(eq(step(x), x))), ('ready', port(step(u))), result, ('use', use)], 'C')
+
+        if name == 'reserve':
+            def paid(phase):
+                return port('slot', step(phase), 'stock')
+
+            def constraints(place, amount, word):
+                return [eq(place, 'blank', 'B'), eq(amount, 'fee', 'Q'), eq(word, x)]
+
+            inspect = quantify([(b, 'B'), (i, 'X'), (r, 'Q'), ('T', universe)], arity(
+                port(b, i, r), arity(*constraints(b, r, i), 'T'), 'T'))
+            before = over('X', 'ij', arity(reach(step(i), j), reach(i, j)))
+            case = quantify([*at, ('T', universe)], arity(win(i, succ(n)), arity(paid(i), 'T'),
+                                                         arity(win(step(i), n), 'T'), 'T'))
+            use = over('X', v, arity(reach(u, v), paid(v), *constraints('slot', 'stock', step(v)), 'C'))
+            return telescope([
+                *bind(universe, 'XNBQ'), (z, 'N'), clock, pulse, (x, 'X'), ('blank', 'B'), ('fee', 'Q'),
+                ('P', arity('B', 'X', 'Q', universe)), window, ('R', relation), ('inspect', inspect),
+                ('idle', over('X', i, reach(i, i))), ('before', before), ('slot', 'B'), ('stock', 'Q'),
+                ('zero', over('X', i, arity(win(i, z), paid(i)))), ('split', case),
+                (u, 'X'), (t, 'N'), time, ('h', win(u, t)), result, ('use', use)], 'C')
+
+        if name == 'neutral':
+            edge = op('E')
+            choice = quantify([*xs('ij'), result], arity(
+                edge(i, j), arity(eq(j, i), 'C'), arity(eq(j, step(i)), 'C'), 'C'))
+            move = over('X', 'ij', arity(pred(i), edge(i, j), pred(j)))
+            return telescope([
+                *types, void, clock, pulse, window, ('E', relation), push, ('choices', choice),
+                (x, 'X'), ('empty', over('N', n, deny(win(x, n)))), (y, 'X'),
+                ('run', fold('X', pred(x), move, pred(y))), (t, 'N'), ('h', win(y, t))], 'Void')
+
+        policy = [('c', arity('X', 'X')), ('run', arity('X', 'N', 'X'))]
+        idle = ('idle', over('X', i, eq(run(i, z), i)))
+        tick = ('tick', quantify(at, eq(run(i, succ(n)), run(controller(i), n))))
+        if name == 'scan':
+            rule = quantify([(i, 'X'), result], arity(
+                arity(ready(i), eq(controller(i), i), 'C'), arity(deny(ready(i)), eq(controller(i), step(i)), 'C'), 'C'))
+            return telescope([
+                *common, now, zero, split, *policy, ('rule', rule), idle, tick, absurd, *start], ready(run(x, t)))
+
+        if name == 'sound':
+            legal = quantify([(i, 'X'), result], arity(
+                arity(eq(controller(i), i), 'C'), arity(eq(controller(i), step(i)), 'C'), 'C'))
+            return telescope([
+                *types, (z, 'N'), clock, pulse, condition, window, ('now', over('X', i, arity(ready(i), win(i, z)))),
+                push, extend, *policy, ('legal', legal), idle, tick, (x, 'X'), (t, 'N'), time,
+                ('h', ready(run(x, t)))], win(x, t))
+
+        if name == 'continue':
+            sound = quantify(at, arity(ready(run(i, n)), win(i, n)))
+            meets = over('N', n, arity(win(x, n), ready(run(x, n))))
+            return telescope([
+                *types, clock, *policy, condition, window, tick, ('sound', sound), (x, 'X'), ('meets', meets),
+                (d, 'N'), ('h', win(x, succ(d)))], win(controller(x), d))
+
+        legal = ('legal', quantify([result], arity(arity(eq(y, x), 'C'), arity(eq(y, step(x)), 'C'), 'C')))
+        timely = over('N', n, arity(win(x, succ(n)), win(y, n)))
+        if name == 'force':
+            return telescope([
+                *types, void, clock, pulse, window, push, *xs('xy'), (d, 'N'), ('gain', win(step(x), d)),
+                ('miss', deny(win(x, d))), legal, ('onAdvance', timely),
+                ('absurd', arity('Void', eq(y, step(x))))], eq(y, step(x)))
+
+        if name == 'retreat':
+            use = arity(ready(x), deny(ready(step(x))), eq(y, x), 'C')
+            return telescope([
+                *types, void, clock, pulse, condition, window, now, split, extend, *xs('xy'), (d, 'N'),
+                ('keep', win(x, d)), ('loss', deny(win(step(x), d))), legal, ('onTime', timely),
+                result, ('absurd', arity('Void', 'C')), ('use', use)], 'C')
+
+        if name == 'delay':
+            lag = op('lag')
+            commute = over('X', i, eq(lag(step(i)), step(lag(i))))
+            orbit = fold('X', pred(x), over('X', i, arity(pred(i), pred(step(i)))), pred(u))
+            fix = eq(lag(x), x)
+            use = arity(arity(port(lag(x)), eq(lag(u), u)), arity(fix, port(u), port(lag(u))),
+                        arity(fix, port(lag(u)), port(u)), arity(arity(port(x), port(lag(x))), fix), 'C')
+            return telescope([
+                ('X', universe), pulse, ('lag', arity('X', 'X')), source, (x, 'X'), pay, check,
+                ('commute', commute), (u, 'X'), ('orbit', orbit), result, ('use', use)], 'C')
+
+        if name == 'channel':
+            total, hear, send, valid = map(op, ('m', 'hear', 'send', 'B'))
+
+            def received(phase, signal):
+                return hear(phase, total(send(phase), signal))
+
+            local = over('X', i, eq(hear(i, send(i)), step(i)))
+            quiet = quantify([(i, 'X'), (b, 'Q')], arity(valid(b), eq(received(i, b), hear(i, send(i)))))
+            move = quantify([*xs('ij'), (b, 'Q')], arity(pred(i, j), valid(b), pred(received(i, b), step(j))))
+            actual = port(received(u, w))
+            match = eq(step(v), x)
+            use = arity(eq(u, v), arity(actual, match), arity(match, actual), 'C')
+            return telescope([
+                *bind(universe, 'XQ'), ('m', arity('Q', 'Q', 'Q')), ('hear', arity('X', 'Q', 'X')),
+                ('send', arity('X', 'Q')), pulse, ('B', arity('Q', universe)), ('local', local),
+                ('quiet', quiet), source, (x, 'X'), pay, check, *xs('ouv'), ('path', fold('XX', pred(o, o), move, pred(u, v))),
+                (w, 'Q'), ('peer', valid(w)), result, ('use', use)], 'C')
+        raise ValueError(name)
+
     def individuation(name):
         """One-seed terms, independent local dynamics and shared pulses."""
         a, b, c, e, i, j, k, l, n, o, p, q, r, s, t, u, v, w, x, y, z = 'abceijklnopqrstuvwxyz'
@@ -4497,6 +4695,9 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'owngoal_' + name: (lambda key=name: own_goal(key))
+               for name in ('cycle', 'opposed', 'extend', 'include', 'gain', 'reason', 'harm', 'reserve',
+                            'neutral', 'scan', 'sound', 'continue', 'force', 'retreat', 'delay', 'channel')},
             **{'individuation_' + name: (lambda key=name: individuation(key))
                for name in ('normal', 'equal', 'turn', 'first', 'three', 'symmetry', 'commute',
                             'orbit', 'packet', 'tune', 'feedback', 'memory', 'repair', 'distinct', 'stop')},
@@ -5077,6 +5278,67 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # Counting the empty word as a return lets the successor on
+        # naturals pass at x=0, which has no predecessor.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_cycle', None,
+         'cycle:fn<M:meta fn(X)->Type>(M(f(x))', 'cycle:fn<M:meta fn(X)->Type>(M(x)'),
+        # Toggle f, identity g, z=1 and x=0. Two g pulses return z
+        # without ever supplying the inherited zero.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_opposed', None,
+         'second:Path<X>(g(g(z)),x)', 'second:Path<X>(g(g(z)),z)'),
+        # A first success after exactly two steps cannot be moved
+        # back to a one-step deadline.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_extend', None,
+         'h:W(x,t)):W(x,s(t))', 'h:W(x,s(s(t)))):W(x,s(t))'),
+        # On a three-cycle, only phase 1 is ready. From phase 0 a
+        # budget of one suffices. From phase 2 it does not.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_include', None,
+         'h:W(x,t)):W(f(x),t)', 'h:W(x,t)):W(f(f(x)),t)'),
+        # A ready state followed by a nonready one already covers
+        # all deadlines, so no strictly new window can appear.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_gain', None,
+         'unready:fn(A(x))->Void', 'unready:fn(A(f(x)))->Void'),
+        # A hit two pulses away at d=0 gives no one-pulse success.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_reason', None,
+         'newWindow:W(f(x),d)', 'newWindow:W(f(f(x)),d)'),
+        # If f sends both u and x to x, with u distinct from x,
+        # the second pulse still leaves a successful proposal.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_harm', None,
+         'u:X,moves:fn(Path<X>(f(x),x))->Void', 'u:X,moves:fn(Path<X>(f(x),u))->Void'),
+        # A positive budget would allow an occupied slot to be
+        # silently replaced. A zero budget still requires a real blank.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_reserve', None,
+         'fn(P(slot,f(i),stock))->T', 'fn(P(blank,f(i),stock))->T'),
+        # Identity f traps the unready state. An unchecked command
+        # can jump directly to a different, ready state.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_neutral', None,
+         'E(i,j),fn(Path<X>(j,i))->C', 'E(i,j),fn(Path<X>(j,j))->C'),
+        # A controller that always waits misses a one-pulse deadline.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_scan', None,
+         'fn(fn(A(i))->Void,Path<X>(c(i),f(i)))', 'fn(fn(A(i))->Void,Path<X>(c(i),i))'),
+        # A jump to a ready state is impossible by waiting or by
+        # the identity pulse, even if an unrestricted controller does it.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_sound', None,
+         'fn(Path<X>(c(i),i))->C,fn(Path<X>(c(i),f(i)))', 'fn(Path<X>(c(i),c(i)))->C,fn(Path<X>(c(i),f(i)))'),
+        # A two-step detour to an absorbing goal meets the relaxed
+        # promise one tick late, but fails the first one-step deadline.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_continue', None,
+         'meets:fn<n:meta N>(W(x,n))->A(run(x,n))', 'meets:fn<n:meta N>(W(x,n))->A(run(x,s(n)))'),
+        # Ignoring the consumed tick permits y=x even when f(x)
+        # would immediately succeed and x would not.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_force', None,
+         'onAdvance:fn<n:meta N>(W(x,s(n)))', 'onAdvance:fn<n:meta N>(W(x,n))'),
+        # Let x and f(x) both be ready, f(f(x)) unready, and d=0.
+        # Advancing once is then just as timely as waiting.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_retreat', None,
+         'loss:fn(W(f(x),d))->Void', 'loss:fn(W(f(f(x)),d))->Void'),
+        # A reset to x fixes x and erases the next phase of a toggle.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_delay', None,
+         'lag(f(i)),f(lag(i))', 'lag(f(i)),lag(i)'),
+        # Own emission is zero, hearing is addition and B={0}. An
+        # unchecked peer unit at the writing pulse corrupts the word.
+        ('ActionOwnGoal.vr', 'pi-id', 'owngoal_channel', None,
+         'peer:B(w)', 'peer:B(send(u))'),
         # Row-major table 120/210/122 on 0,1,2 satisfies (uv)v=u(vv).
         # Seed 0 gives 0(0(00))=0 and (((00)0)0)=1 at four leaves.
         ('ActionIndividuation.vr', 'pi-id', 'individuation_normal', None,

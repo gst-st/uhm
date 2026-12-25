@@ -290,7 +290,11 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaIndividuationLocal', 'ActicaIndividuationBus', 'ActicaIndividuationRepair',
            'ActicaIndividuationOrigin', 'ActicaIndividuationAgent', 'ActicaIndividuationLimit',
            'ActicaIndividuationScale', 'ActicaIndividuationWorld', 'ActicaIndividuationOutcome',
-           'ActicaIndividuationDecision', 'ActicaIndividuationRole')
+           'ActicaIndividuationDecision', 'ActicaIndividuationRole',
+           'ActicaOwnGoalValue', 'ActicaOwnGoalPort', 'ActicaOwnGoalSeparation',
+           'ActicaOwnGoalOrbit', 'ActicaOwnGoalWindow', 'ActicaOwnGoalSource',
+           'ActicaOwnGoalClaims', 'ActicaOwnGoalClock', 'ActicaOwnGoalConflict',
+           'ActicaOwnGoalSynthesis')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -375,6 +379,8 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/Autonomy.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/Individuation.lean')], cwd=args.kernel.resolve(), check=True)
+        subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                        str(network / 'checks/OwnGoal.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -729,6 +735,11 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             'State', 'interact', 'generate', 'coupling', 'pairAt', 'reading', 'Intrinsic',
             'differ'))
         public.add('UHM.IndividuationRole.senior')
+        public.update('UHM.OwnGoal.' + name for name in (
+            'window', 'Realizes', 'pursue', 'choose', 'play', 'Veto', 'Compatible',
+            'issue', 'pulse', 'ready', 'back', 'span', 'budgets', 'seek', 'track',
+            'signal', 'interactWithPort', 'unfoldSource', 'phasesAt', 'release',
+            'writeAt', 'funded', 'together', 'togetherStep', 'success', 'synchronous', 'Oppose'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

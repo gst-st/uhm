@@ -652,6 +652,43 @@ The [same condition](https://github.com/gst-st/uhm/blob/main/verification/operat
 
 Thus one paid birth can produce two operationally independent controllers under a common feedback policy. The [trial](../../reference/falsifiability#individuation-trial) checks what happens if a record is erased or a pulse mistuned. The cyclic response, access to past participation, exchange, retained reference and simultaneous update are explicit assumptions. Only birth is charged here. Separate intentions, subjective experience, unlimited energy and the physical origin of the two regions are outside this result.
 
+## When do independent actions lead to different goals? {#own-goal-port}
+
+Two controllers can act independently while pursuing the same outcome. The [two-phase experiment](#individuation-agents) gave both sides a reference of zero. Remove that reference. How can either side tell when to stop?
+
+**[P]** Both sides inherit the description $x$ at birth. Test whether each can produce another copy. Each needs a fresh empty place and two units for production. The birth mechanism accepts a program matching its own description. Change only the connection to its input. Actions remain independent at packet boundaries in both experiments.
+
+- With a direct connection, the current reading supplies the program. Both sides need $x$.
+- If writing takes one working pulse, the port receives the reading **after** that pulse. Each side must first reach a state from which its own action will produce $x$.
+
+**[T]** For period $m$, step $n$ and $0\le x<m$ there is exactly one such phase. Call it $u$. The other side exchanges the roles of period and step. Call its phase $v$ for $x<n$.
+
+$$
+u=(x-n)\bmod m,\qquad v=(x-m)\bmod n.
+$$
+
+In the family $a\star b=da+b$ with positive integers $d,x$, the goals differ exactly when $d>1$. In that case both differ from $x$. We can calculate $u,v$ from outside. Each controller needs only a local preview of whether a write would succeed after the pulse. It advances until ready and then holds. Iterating the source action on itself starts this preparation with a single paid birth. Neither controller receives a deadline.
+
+An **own goal** here is a state a side maintains to keep its own action available. The ability to preview a write without consuming a blank and the ability to hold a phase are given. Why a source would favor reproduction over other opportunities remains open.
+
+### What do two local decisions buy? {#own-goal-clock}
+
+**[T]** Compare actual production times. Put $g=\gcd(m,n)$, $L=m/g$, $R=n/g$. From the shared phase $x$ the left side first becomes ready after $L-1$ advances and the right after $R-1$. The last pulse writes. More generally, if writing takes $h$ pulses, after $k$ advances the left port succeeds exactly when $L\mid k+h$. The delay is invisible on all such trials if and only if $L\mid h$.
+
+With separate decisions the first side to reach readiness can wait for the other. If the two must advance or hold together, their common advance count including the write must be divisible by both return lengths. The common factor has already been divided out. The exact minimum times in ticks after birth, including the simultaneous write, are
+
+$$
+T_{\mathrm{local}}=\max(L,R),\qquad T_{\mathrm{common}}=LR.
+$$
+
+Periods 7 and 5 give **7 ticks versus 35**. Periods 21 and 9 give 7 versus 21. In the latter case returning to the imposed zero from one was impossible. Both sides can still reproduce. The experiment separates a loss of control from an unreachable reference.
+
+A common command means the same binary decision for both sides. Even advance knowledge of the deadline cannot beat its bound. A central controller with two independent outputs can reproduce the local solution. The energy cost of preparation needs separate measurement.
+
+[The sign of the next move](./internal-value#own-goal-sign) changes during preparation. The [discriminating trial](../../reference/falsifiability#own-goal-trial) changes the writing connection while keeping the channel fixed.
+
+**Verification.** [Production](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalPort.lean), [goal separation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSeparation.lean), [delay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalOrbit.lean), [self-application](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSource.lean), [deadlines](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalClock.lean).
+
 ## A test that the original table cannot pass or fail {#experiment}
 
 [P] Use $u=5,v=1$. Then $D=12$, $S=8/3$ and precisely four exceptions are necessary and sufficient. The individual repeated responses are 12. The joint ones are 40, 40, 40 and 8. Record both comparison bits and their prediction first. Then measure the withheld program $Q(B_0B_1)=2D+2h$ separately after each left preparation.

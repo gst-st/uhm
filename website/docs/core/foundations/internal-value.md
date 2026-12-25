@@ -95,6 +95,50 @@ One primary operation gives **two strict, opposite orders**. Even a principle of
 
 Vary the timing of the consequence while leaving the scheduled signal unchanged. A sign change tied to that consequence and a sign change tied to the clock can coincide on the original schedule. Delay separates them only if the delay itself does not alter the comparison.
 
+## How can one move carry opposite signs? {#own-goal-sign}
+
+Two [agents from a single source](./selection-of-dynamics#own-goal-port) have the same task. Both are preparing to write. Set their dials to the same reading. Should they take the same step?
+
+**[D]** Let $F$ be a preparation step and $P$ the test for readiness to act successfully. At every tick a side can advance or hold. Collect all deadlines by which it can become ready from state $z$.
+
+$$
+W(z)=\{n\in\mathbb N\mid\exists k\le n,\ P(F^k z)\}.
+$$
+
+Zero means the action is available now. This test measures time until an outcome becomes available. The [continuation test](#sign) measured how long activity could last. The same inclusion order applies to both sets.
+
+**[T]** Compare advancing and holding for one tick each. The classification is exhaustive for any deterministic step with decidable readiness.
+
+| Effect of advancing | Exact condition |
+|---|---|
+| Gains deadlines | Currently unready but readiness is reachable |
+| Loses deadlines | Ready now, unable to act immediately after the step |
+| No change | Readiness persists or is unreachable |
+
+The proof is short. Before readiness, advancing brings the first attainable success one tick closer. Losing readiness removes deadline zero. If success is unreachable, both sets are empty. For instance, no phase change by itself can produce a copy without a blank.
+
+One rule meets **every feasible deadline at once**. Test readiness, hold on success and advance otherwise. Any stationary rule with this guarantee must agree wherever the comparison is strict. A tie leaves a choice. For a finite table a partial sensor suffices exactly when no reading merges states requiring strictly opposite actions. The general case requires a decidable rule separating these demands.
+
+### Why a phase reading can be insufficient {#own-goal-conflict}
+
+**[T]** In the working-pulse experiment let $d>1$. Call the two return lengths in pulses $L>R>1$. After $t$ ticks of preparation, advancing helps the left side and costs the right side immediate readiness precisely when
+
+$$
+R\le t+1<L .
+$$
+
+This occurs along the trajectory from a single birth. A separate intervention sets both dials to the right side's ready phase. The right side must hold and the left must advance. Both settings are reachable. No shared table receiving only the number on each dial can choose both actions correctly. A local readiness check suffices.
+
+### When interests diverge {#own-goal-stock}
+
+**[P]** Give each side its own blank. Pool the material for production with no further deposits. Both sides now have a claim on the same stock.
+
+**[T]** If both can prepare in time, both copies can be produced exactly when at least four units are available. With two or three units, compare two allocations. Give the first side two units and the other the remainder. Then swap the shares. Each side has attainable deadlines for its own reproduction under one allocation and none under the other. The signs are opposite. Deferral cannot change the balance. If the opportunity sets coincide, a symmetric deterministic rule seeing only these sets cannot pick a sole recipient.
+
+This gives a test of significance **for a particular bearer**. The consequences differ even if the total number of copies is the same. Reproduction is an explicit choice of opportunity to test. The necessity of that end, the experience of value and the fairness of an allocation would require further premises.
+
+The [experiment](../../reference/falsifiability#own-goal-trial) separates these mechanisms. Lean checks [opportunity order and observation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalValue.lean), [feasible deadlines](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalWindow.lean), [opposed actions](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalConflict.lean), [shared stock](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalClaims.lean) and [the link to production](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSynthesis.lean).
+
 ## An experiment to separate the explanations {#test}
 
 1. Hide levels, cycle number and external time from the controller. Test full retention, then leave the partner one step further back at the same query index. The appropriate command must change between the matched trials.
