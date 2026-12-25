@@ -687,6 +687,8 @@ A common command means the same binary decision for both sides. Even advance kno
 
 [The sign of the next move](./internal-value#own-goal-sign) changes during preparation. The [discriminating trial](../../reference/falsifiability#own-goal-trial) changes the writing connection while keeping the channel fixed.
 
+Here the test asked whether a copy could be made. Asking instead about a reply to an unknown future question reveals [when reproduction itself becomes a goal](./continuation-goal#motive-origin) and when conserving the stock helps more.
+
 **Verification.** [Production](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalPort.lean), [goal separation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSeparation.lean), [delay](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalOrbit.lean), [self-application](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSource.lean), [deadlines](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalClock.lean).
 
 ## A test that the original table cannot pass or fail {#experiment}

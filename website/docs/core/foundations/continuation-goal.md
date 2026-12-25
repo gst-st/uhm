@@ -102,6 +102,56 @@ To prepare any $x$ from zero to $m-1$, connect thresholds $m+1-x$ and $m+2$. For
 
 An exact forecast must therefore distinguish at least $m+2$ memory states. Storing $D_m$ itself suffices. A predictor restricted to the original pair's history cannot recover the hidden distinction however far back it looks. This bound concerns the specified future test with two sensors.
 
+## Why reproduce? {#motive-origin}
+
+A source has three units in reserve. Starting a second carrier costs two. Will someone still be able to answer **a question that has yet to arrive**?
+
+* The original carrier is lost. The second remains accessible. A reply costs one unit. Starting the second carrier saves the reply.
+* The original remains accessible. A reply costs two units. The same decision makes a reply impossible.
+
+Both situations permit exactly one copy. **What changes the value of the act is what can still be done afterwards.** First we need to know what must survive the loss of a carrier.
+
+### When two working organizations are needed {#motive-fork}
+
+[T] Two states are distinguishable if some probe gives different readings after a finite sequence of actions. Suppose either side can be the sole survivor after separation. The survivor knows its side and receives the question later. All future answers can be recovered from the surviving record exactly when **each record alone separates all distinguishable states**. A collision would require two different answers from the same reading. Conversely, every reachable record then specifies a unique profile of future answers.
+
+With joint access we can store the two bits $u,v$ as $u$ and $u\oplus v$ on separate carriers. Each alone loses different distinctions. At the other extreme, a complete archive may sit idle and need an external executor.
+
+[T] Now let each carrier act. Run the same action sequences on it and on the source. Identify indistinguishable reachable states in each. The resulting systems are isomorphic under the correspondence of histories exactly when **every pair of histories** is distinguishable in both systems or in neither. The history itself defines the correspondence and appending an action preserves it. Even an extra observable distinction breaks this exact match. Such redundancy is permissible if only the source's answers matter. [Proof and examples](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveFork.lean).
+
+### How preparing a copy becomes a goal {#motive-choice}
+
+[P] Take the Autogeny [production port](./selection-of-dynamics#own-goal-port). The source has its description $x$. Production requires a blank, a correct inscription and two units, one for the carrier and one for work. Before contact the source can prepare the inscription and choose one of two actions. With $b=0$ it keeps the whole stock $s+2$. With $b=1$ a successful write leaves $s$. After contact $e$ the original and new regions are accessible according to the flags $h,t$. A load $k$ falls due before the question. The surviving region runs the same response dynamics from the description. Both regions are explicitly equipped to do this.
+
+[T] With a ready inscription the conditions for retaining a reply are
+
+$$
+P_0(e)=h\land(k\le s+2),\qquad
+P_1(e)=(h\lor t)\land(k\le s).
+$$
+
+These follow from the production step and a read of one surviving region. A gain occurs exactly at $\neg h\land t\land(k\le s)$, a loss at $h\land(s<k\le s+2)$. In the [opportunity order](./internal-value#sign), strict advantage requires a gain somewhere and no loss anywhere. With both kinds of contact the opportunity sets are incomparable. There is no assumed contact distribution or exchange rate between opportunities. [Comparison](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveExposure.lean) and [response to any subsequent probe](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveRelay.lean).
+
+[T] Suppose the choice precedes an unknown contact drawn from a finite menu $E$. Write $C_b=\forall e\in E,\ P_b(e)$. During $n$ preparation ticks the writer can advance or wait. Let $W(n)$ mean that it can reach a phase from which the final pulse writes $x$. One plan can cover the entire menu exactly when
+
+$$
+R(n)\ \Longleftrightarrow\ C_0\lor(C_1\land W(n)).
+$$
+
+Under $C_1\land\neg C_0$, **the deadlines for a future reply are exactly the deadlines for preparing a copy**. Starting at $x<m$ on a dial with $m$ phases and stride $g$, the first sufficient preparation time is $m/\gcd(m,g)-1$. The final write is charged separately. Advancing until ready and then holding meets every feasible deadline without seeing the deadline in advance. Feasibility varies with preparation time exactly under the stated condition with orbit length greater than one. A one-state orbit may require immediate copying. [Derivation](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveDemand.lean).
+
+### How a signal forms without a list of threats {#motive-selection}
+
+[P] Start two lines with the same description in separate regions. One conserves its reserve. The other attempts reproduction on each encounter. Both face the same contacts. Each has its own supply and a fresh blank at every trial. Only a line that transmitted a reply can start the next trial. This specifies a wiring. Actica self-application implements it with a paid opening of the pair. The choice requires no preview of the next contact.
+
+[T] After any finite history a line still carries the original description if it replied at every step and is empty otherwise. This yields an observable result. **The reproducing line alone survives precisely when $C_1\land\neg C_0$ holds on the contacts encountered.** The difference between actual consequences supplies a signal that can steer preparation. Observing a successful reply on one side alone cannot supply it. Two survivors and two losses are distinct outcomes, neither of which selects a unique action.
+
+The signal persists exactly while the selected line passes every further contact. A contact favouring only the opposite action leaves both lines empty. A fresh pair facing that very contact selects the other action. Revision needs a retained alternative or a way to regenerate it. Selection on a history by itself gives no guarantee for the next contact.
+
+This is an **instrumental drive to reproduce**. The model supplies a difference in consequences and a way to use it. The arrangement for comparison, replenishment, working executors and the choice of a future reply as the outcome of interest remain premises. A universal urge to reproduce does not follow from the ability to act.
+
+[Pair dynamics](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveSelection.lean), [selection and transfer](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveTransfer.lean), [Verum checks](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionMotive.vr). The next question concerns [remembering this difference and experiencing value](../../consciousness/foundations/phenomenal-distinction#motive-access).
+
 ## What the foundations imply {#scope}
 
 [T] Actica self-application and certified Autogeny updates realize the same trajectory. Every step preserves the distinction between states with $p\le m+1$ and states with greater overshoot. The certificate allows both indefinite operation and arrest. [Adding binding tests](./principle-revision#promise) for fixed capabilities and offers can narrow authorization. It cannot by itself replace the sole authorized action by a previously forbidden one.

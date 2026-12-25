@@ -120,6 +120,40 @@ A musician may learn to play a short phrase before listening for a difference in
 
 [Pr] Compare a listener choosing a preparation with another hearing the same sequence in the same order. Record the physical output. Include trials with the instrument reset between preparation and test, fresh instruments and tests of the old distinctions. Make the first test on a new instrument count before giving feedback. Score the choice of preparation, discrimination and the account of what was heard separately. A gain that survives a physical reset calls for an explanation beyond a changed state of the instrument. None of these scores alone identifies a subjective quality.
 
+## What changes when a source remembers the value of an act? {#motive-access}
+
+Two sources might say “that helped” and repeat the same act. One kept a trace of the difference in consequences. The other reconstructs the answer from the circumstances each time. How can we tell which one uses the trace?
+
+[D] Take a [history with a single surviving line](../../core/foundations/continuation-goal#motive-selection). Its marker $b$ tells us which action preserved the reply. This is the sign of **the advantage of copying over conserving the reserve**. For instance, $b=0$ means that keeping the reserve helped more. Inferring an unpleasant sensation from that fact would be a mistake.
+
+[T] After a pause suppose the controller sees only the trace and the current connector setting. The connector can exchange the outputs. Require a reply at every new contact where the same action remains decisive and preparation is feasible. A single controller can do this exactly when equal traces always call for the same action. Necessity holds even with a ready inscription, ruling out a missed deadline as an explanation. For sufficiency, read the action from the trace and translate it into the current connector code. This proves existence on reachable records. Computability of the reader on an arbitrary infinite carrier would require further justification.
+
+In particular, let $c_0,c_1$ be the initial records and $F$ their free evolution. With the duration of the pause hidden the exact criterion is
+
+$$
+\forall i,j\ge 0,\qquad F^i(c_0)\ne F^j(c_1).
+$$
+
+Testing only at equal delays can be misleading. A bit that flips at every tick distinguishes the two histories at every common delay. One extra tick on one side defeats a reader without a clock. A two-state memory needs distinct initial records and must preserve both states. Larger memories can move along disjoint orbits. [Derivation from the action requirement](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveAccess.lean).
+
+### Do the report and the decision use the same memory? {#motive-clamp}
+
+[P] The report and the motor command each have two possible sources in the model. They can read the trace under test or recover the same marker from a separate record of the history. All four circuits agree in ordinary trials under both output assignments.
+
+[T] Replace only the trace with its opposite while keeping history and contact fixed. On a feasible decisive trial, a change in the report detects the report's dependence on the trace. Loss of the reply detects the command's dependence. All four combinations are possible. When only the report changes, the source can describe something that does not guide its action. When only the action changes, the report misses a real influence of memory. [Proof for these circuits](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveBridge.lean).
+
+### How much can we learn about the experience itself? {#motive-feeling}
+
+“I would do that again” and “I enjoyed it” answer different questions. Even a common causal trace for report and action leaves open why anything is felt. We can say exactly what first-person evidence would add.
+
+[P] Restrict attention to episodes **assumed** to have one of two felt polarities. This model leaves mixed, neutral and absent experience unclassified. Assume reliable comparisons of “same polarity” and “opposite polarity”. Record them as edges $d=0$ and $d=1$. An anchor supplies an episode's sign independently of these comparisons. Treating a person's statement as such an anchor requires a further assumption linking the report to experience.
+
+[T] For signs $v_i$ each comparison gives $v_i\oplus v_j=d_{ij}$. A finite network admits a consistent labelling exactly under two conditions. Every closed walk has an even number of changes. Every path between anchors has parity compatible with their signs. In each unanchored component all signs can then be reversed together. This exhausts the remaining freedom. One independent anchor in each such component is necessary and sufficient to identify all signs. [Classification](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotiveAnchor.lean).
+
+**A fresh comparison can be predictable even when neither absolute sign is known.** If episodes one and two are opposite and two and three are also opposite, one and three must agree. In general, with consistent records, a withheld comparison is determined exactly when a path connects the episodes or both components have anchors. Otherwise either answer fits every record. [Exact criterion](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaMotivePrediction.lean).
+
+Even granting that all comparisons of experience exactly track differences between reports leaves a global inversion without an anchor. If further physical transitions depend entirely on accessible state and action, equal accessible states will also remain indistinguishable under adaptive probes. [Verum](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/network/ActionMotive.vr) checks this conditional argument. It does not establish that experience is causally inert. Testing a different link requires a hypothesis that changes an accessible outcome on at least one probe. [Separating the tests](../../reference/falsifiability#motive-trial).
+
 ## What survives a change of vocabulary {#translation}
 
 Take two catalogues describing the **same episodes**. Each name has a recorded example. Suppose two episodes receive the same name in the first catalogue exactly when they receive the same name in the second. Then there is one and only one translation compatible with all the paired examples; its inverse exists. To translate a name, take its example and read the other catalogue. The agreement condition makes the result independent of which example was selected (`sameDistinctions`). A single pair grouped together on one side and distinguished on the other refutes exact translation.

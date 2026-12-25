@@ -1060,6 +1060,298 @@ def install(app, arity, quantify, telescope, universe):
                 (n, 'N'), ('made', made)], same(measure(n), grid(n, n)))
         raise ValueError(name)
 
+    def motive(name):
+        """Surviving responders, language inclusion, transfer and identification."""
+        a, b, c, d, e, i, j, k, l, o, p, q, r, s, t, u, v, w, x, y, z = 'abcdeijklopqrstuvwxyz'
+        act, cons, edge, can, link, pred = map(op, ('step', 'cons', 'E', 'A', 'R', 'M'))
+        present, candidate, read, mark = map(op, ('P', 'Q', 'read', 'mark'))
+
+        def bind(ty, names):
+            return [(key, ty) for key in names]
+
+        def over(ty, names, body):
+            return quantify(bind(ty, names), body)
+
+        def eq(lhs, rhs, ty='X'):
+            return 'id', ty, lhs, rhs
+
+        def deny(prop):
+            return arity(prop, 'Void')
+
+        def fold(domain, *cases):
+            return quantify([('M', arity(*domain, universe))], arity(*cases))
+
+        result = ('C', universe)
+        other = ('T', universe)
+        void = ('Void', universe)
+        absurd = ('absurd', quantify([other], arity('Void', 'T')))
+        if name == 'survivor':
+            only, move, reply = map(op, ('Only', 'moveOne', 'reply'))
+            carry = quantify([(k, 'K'), (a, 'A'), (i, 'H'), (v, 'X')], arity(
+                only(k), link(k, i, v), link(k, act(a, i), move(k, a, v))))
+            exact = quantify([(k, 'K'), (t, 'I'), (i, 'H'), (v, 'X')], arity(
+                only(k), link(k, i, v), eq(read(t, i), reply(t, k, v), 'Y')))
+            grow = quantify([(a, 'A'), *bind('H', 'ij')], arity(
+                pred(i, j), pred(act(a, i), act(a, j))))
+            return telescope([
+                *bind(universe, 'HKXAIY'), ('Only', arity('K', universe)), ('R', arity('K', 'H', 'X', universe)),
+                ('step', arity('A', 'H', 'H')), ('moveOne', arity('K', 'A', 'X', 'X')),
+                ('read', arity('I', 'H', 'Y')), ('reply', arity('I', 'K', 'X', 'Y')),
+                ('carry', carry), ('exactRead', exact), (k, 'K'), ('solo', only(k)), *bind('H', 'pq'),
+                (u, 'X'), ('left', link(k, p, u)), ('right', link(k, q, u)), *bind('H', 'xy'),
+                ('path', fold('HH', pred(p, q), grow, pred(x, y))), (t, 'I')], eq(read(t, x), read(t, y), 'Y'))
+
+        if name == 'joint':
+            left, right, both, decode = map(op, ('l', 'r', 'both', 'd'))
+            exact = over('H', i, eq(both(left(i), right(i)), read(i), 'Y'))
+            blind = quantify([(d, arity('X', 'Y'))], arity(
+                eq(decode(left(p)), read(p), 'Y'), eq(decode(left(q)), read(q), 'Y'), 'Void'))
+            return telescope([
+                *bind(universe, 'HXZY'), void, (l, arity('H', 'X')), (r, arity('H', 'Z')), ('read', arity('H', 'Y')),
+                ('both', arity('X', 'Z', 'Y')), ('exactPair', exact), *bind('H', 'pq'),
+                ('same', eq(left(p), left(q))), ('apart', deny(eq(read(p), read(q), 'Y'))),
+                result, ('use', arity(deny(eq(right(p), right(q), 'Z')), blind, 'C'))], 'C')
+
+        words = [(e, 'W'), ('cons', arity('D', 'W', 'W'))]
+        transition = ('step', arity('X', 'D', 'X'))
+        answer = ('E', arity('X', 'D', 'K', universe))
+        language = ('A', arity('X', 'W', universe))
+        empty = ('empty', over('X', i, can(i, e)))
+        dk = [(d, 'D'), (k, 'K')]
+        dkt = [*dk, (t, 'W')]
+
+        def decomposition(src):
+            close = quantify([(src, 'X'), *dkt], arity(
+                edge(src, d, k), can(act(src, d), t), can(src, cons(d, t))))
+            observe = over('K', k, arity(edge(src, d, k), can(act(src, d), t), 'T'))
+            unpack = quantify([(src, 'X'), (d, 'D'), (t, 'W'), other], arity(can(src, cons(d, t)), observe, 'T'))
+            return [('close', close), ('openWord', unpack)]
+
+        if name == 'simulate':
+            args = [(i, 'X'), *dk, (j, 'X'), (t, 'W')]
+            close = quantify(args, arity(edge(i, d, k, j), can(j, t), can(i, cons(d, t))))
+            match = quantify([*xs('ip'), *dk, (j, 'X'), result], arity(
+                link(i, p), edge(i, d, k, j), quantify([(l, 'K'), (q, 'X')], arity(
+                    edge(p, d, l, q), link(j, q), 'C')), 'C'))
+            grow = quantify(args, arity(edge(i, d, k, j), pred(j, t), pred(i, cons(d, t))))
+            run = fold('XW', over('X', i, pred(i, e)), grow, pred(x, w))
+            return telescope([
+                *bind(universe, 'XDKW'), *words, ('E', arity('X', 'D', 'K', 'X', universe)), language,
+                ('R', arity('X', 'X', universe)), empty, ('close', close), ('matchStep', match),
+                *xs('xy'), ('start', link(x, y)), (w, 'W'), ('run', run)], can(y, w))
+
+        if name == 'damage':
+            grow = quantify([*xs('ij'), *dkt], arity(
+                edge(j, d, k), pred(act(i, d), act(j, d), t), pred(i, j, cons(d, t))))
+            prefix = fold('XXW', pred(p, q, cons(a, e)), grow, pred(x, y, w))
+            return telescope([
+                *bind(universe, 'XDKW'), void, *words, transition, answer, language, empty,
+                *decomposition(i), *xs('pq'), (a, 'D'), (b, 'K'), ('last', edge(q, a, b)),
+                ('none', over('K', k, deny(edge(p, a, k)))), *xs('xy'), (w, 'W'), ('prefix', prefix),
+                result, ('use', arity(can(y, w), deny(can(x, w)), 'C'))], 'C')
+
+        if name == 'filter':
+            cell, nxt, run = map(op, ('cell', 'next', 'run'))
+            ids = [(i, 'S'), (d, 'D')]
+            first = quantify([*ids, (t, 'W')], eq(run(i, cons(d, t)), run(nxt(i, d), t), 'S'))
+            record = [present(i), edge(cell(i), d, k)]
+            keep = quantify([*ids, (k, 'K')], arity(*record, present(nxt(i, d))))
+            was = quantify([*ids, other], arity(present(nxt(i, d)), over('K', k, arity(*record, 'T')), 'T'))
+            track = quantify(ids, arity(present(nxt(i, d)), eq(cell(nxt(i, d)), act(cell(i), d))))
+            grow = quantify([(d, 'D'), (t, 'W')], arity(pred(t), pred(cons(d, t))))
+            live, able = present(run(s, w)), can(cell(s), w)
+            return telescope([
+                *bind(universe, 'SXDKW'), *words, ('P', arity('S', universe)), ('cell', arity('S', 'X')),
+                ('next', arity('S', 'D', 'S')), ('run', arity('S', 'W', 'S')), transition, answer, language,
+                ('idle', over('S', i, eq(run(i, e), i, 'S'))), ('first', first), ('keep', keep), ('was', was),
+                ('track', track), ('empty', over('X', u, can(u, e))), *decomposition(u), (s, 'S'),
+                ('initial', present(s)), (w, 'W'), ('word', fold('W', pred(e), grow, pred(w))),
+                result, ('use', arity(arity(able, live), arity(live, able), 'C'))], 'C')
+
+        def subset(lhs, rhs):
+            return over('W', t, arity(lhs(t), rhs(t)))
+
+        if name == 'strict':
+            better = op('B')
+            use = arity(subset(present, candidate), candidate(w), deny(present(w)), 'C')
+            return telescope([
+                ('W', universe), void, *bind(arity('W', universe), 'ABPQ'), ('readOld', subset(present, can)),
+                ('recordNew', subset(better, candidate)), ('includeAll', subset(can, better)),
+                (w, 'W'), ('win', better(w)), ('lose', deny(can(w))), result, ('use', use)], 'C')
+
+        if name == 'select':
+            decide = quantify([(t, 'W'), other], arity(arity(candidate(t), 'T'), arity(deny(candidate(t)), 'T'), 'T'))
+            safe = over('W', t, arity(present(t), deny(candidate(t)), 'Void'))
+            use = arity(subset(present, candidate), deny(subset(candidate, present)), 'C')
+            return telescope([
+                ('W', universe), void, *bind(arity('W', universe), 'PQ'), ('decide', decide), ('safe', safe),
+                (w, 'W'), ('won', candidate(w)), ('lost', deny(present(w))), absurd, result, ('use', use)], 'C')
+
+        le, total = map(op, ('L', 'm'))
+        order = ('L', arity('Q', 'Q', universe))
+        if name == 'price':
+            load, here, there, hold, write = map(op, ('load', 'Here', 'There', 'Hold', 'Write'))
+            cancel = over('Q', 'ijk', arity(le(total(i, j), total(i, k)), le(j, k)))
+            keep = over('D', i, arity(here(i), le(load(i), total(b, c)), hold(i)))
+            rescue = over('D', i, arity(there(i), le(load(i), b), write(i)))
+            use = arity(write(a), deny(hold(a)), hold(d), deny(write(d)), 'C')
+            return telescope([
+                *bind(universe, 'DQ'), void, ('m', arity('Q', 'Q', 'Q')), (z, 'Q'), order,
+                ('unit', over('Q', i, eq(total(i, z), i, 'Q'))), ('refl', over('Q', i, le(i, i))),
+                ('cancel', cancel), *bind('Q', 'bc'), ('price', deny(le(c, z))), ('load', arity('D', 'Q')),
+                *bind(arity('D', universe), ['Here', 'There', 'Hold', 'Write']),
+                ('original', over('D', i, arity(hold(i), here(i)))), ('keep', keep), ('rescue', rescue),
+                ('charge', over('D', i, arity(write(i), le(load(i), b)))), *bind('D', 'ad'),
+                ('gone', deny(here(a))), ('spare', there(a)), ('light', le(load(a), b)),
+                ('present', here(d)), ('heavy', eq(load(d), total(b, c), 'Q')), result, ('use', use)], 'C')
+
+        def equivalence(lhs, rhs):
+            return arity(quantify([other], arity(*lhs, arity(*rhs, 'T'), 'T')),
+                         quantify([other], arity(*rhs, arity(*lhs, 'T'), 'T')), 'C')
+
+        if name == 'loss':
+            high, low = le('need', 'total'), le('need', b)
+            use = equivalence(['Hold', deny('Write')], ['Here', high, deny(low)])
+            return telescope([
+                ('Q', universe), void, order, *bind(universe, ['Here', 'Hold', 'Write']),
+                *bind('Q', ['need', b, 'total']), ('original', arity('Hold', 'Here')), ('full', arity('Hold', high)),
+                ('keep', arity('Here', high, 'Hold')), ('available', arity('Here', low, 'Write')),
+                ('charge', arity('Write', low)), result, ('use', use)], 'C')
+
+        if name == 'gain':
+            inspect = quantify([other], arity('Write', arity('Here', 'Spare', 'T'), arity('There', 'Spare', 'T'), 'T'))
+            use = equivalence(['Write', deny('Hold')], [deny('Here'), 'There', 'Spare'])
+            return telescope([
+                *bind(universe, ['Here', 'There', 'Spare', 'Total', 'Hold', 'Write']), void,
+                ('more', arity('Spare', 'Total')), ('keep', arity('Here', 'Total', 'Hold')),
+                ('source', arity('Hold', 'Here')), ('backup', arity('There', 'Spare', 'Write')),
+                ('inspect', inspect), result, absurd, ('use', use)], 'C')
+
+        if name == 'demand':
+            allowed, hold, write, born, reply = map(op, ('Allowed', 'Hold', 'Write', 'Born', 'Reply'))
+            carry = lambda target: over('D', d, arity(reply(w, d), target))
+            mode = quantify([(w, 'W'), other], arity(
+                arity(carry(hold(d)), 'T'), arity(carry(born(w)), carry(write(d)), 'T'), 'T'))
+            use = arity(born(p), over('D', d, arity(allowed(d), write(d))), 'C')
+            return telescope([
+                *bind(universe, 'WD'), void, *bind(arity('D', universe), ['Allowed', 'Hold', 'Write']),
+                ('Born', arity('W', universe)), ('Reply', arity('W', 'D', universe)), ('mode', mode), (a, 'D'),
+                ('possible', allowed(a)), ('lost', deny(hold(a))), (p, 'W'),
+                ('robust', over('D', d, arity(allowed(d), reply(p, d)))), result, ('absurd', arity('Void', 'C')),
+                ('use', use)], 'C')
+
+        if name == 'transfer':
+            context, pause, put, choose, report = map(op, ('context', 'pause', 'put', 'act', 'report'))
+            di = [(d, 'D'), (i, 'S')]
+            iu = [(i, 'S'), (u, 'X')]
+            retain = quantify(di, eq(mark(pause(d, i)), mark(i)))
+            frame = quantify(iu, eq(context(put(i, u)), context(i), 'K'))
+            ext = over('S', 'ij', arity(eq(context(i), context(j), 'K'), eq(mark(i), mark(j)), eq(i, j, 'S')))
+            grow = quantify(di, arity(pred(i), pred(pause(d, i))))
+            graft = put('host', mark(y))
+            use = arity(eq(mark(y), mark(x)), eq(choose(t, graft), choose(t, x), 'A'),
+                        eq(report(graft, choose(t, graft)), report(x, choose(t, x)), 'Y'), 'C')
+            return telescope([
+                *bind(universe, 'SKXDIAY'), ('context', arity('S', 'K')), ('mark', arity('S', 'X')),
+                ('pause', arity('D', 'S', 'S')), ('put', arity('S', 'X', 'S')), ('act', arity('I', 'S', 'A')),
+                ('report', arity('S', 'A', 'Y')), ('retain', retain), ('write', quantify(iu, eq(mark(put(i, u)), u))),
+                ('frame', frame), ('ext', ext), *bind('S', [x, y, 'host']), ('matched', eq(context('host'), context(x), 'K')),
+                ('delay', fold('S', pred(x), grow, pred(y))), (t, 'I'), result, ('use', use)], 'C')
+
+        tij = [(t, 'I'), *bind('S', 'ij')]
+        if name == 'conflict':
+            sign, put, report, decode = map(op, ('sign', 'put', 'report', 'decode'))
+            grow = quantify(tij, arity(pred(i, j), pred(act(t, i), act(t, j))))
+            path = fold('SS', pred(put(mark(a)), put(mark(b))), grow, pred(x, y))
+            conflict = arity(eq(decode(report(x)), sign(a), 'V'), eq(decode(report(y)), sign(b), 'V'), 'Void')
+            return telescope([
+                *bind(universe, 'EXSIYV'), void, ('mark', arity('E', 'X')), ('sign', arity('E', 'V')),
+                ('put', arity('X', 'S')), ('step', arity('I', 'S', 'S')), ('report', arity('S', 'Y')),
+                ('decode', arity('Y', 'V')), *bind('E', 'ab'), ('shared', eq(mark(a), mark(b))),
+                ('opposed', deny(eq(sign(a), sign(b), 'V'))), *bind('S', 'xy'), ('path', path),
+                result, ('use', arity(eq(report(x), report(y), 'Y'), conflict, 'C'))], 'C')
+
+        first, second = map(op, 'pq')
+        if name == 'anchor':
+            change = op('change')
+            args = [*xs('ij'), (b, 'B')]
+            cancel = quantify([*bind('V', 'ij'), (b, 'B')], arity(
+                eq(change(i, b), change(j, b), 'V'), eq(i, j, 'V')))
+
+            def obey(label):
+                return quantify(args, arity(edge(i, j, b), eq(label(j), change(label(i), b), 'V')))
+
+            forward = quantify(args, arity(pred(i), edge(i, j, b), pred(j)))
+            back = quantify(args, arity(pred(j), edge(i, j, b), pred(i)))
+            return telescope([
+                *bind(universe, 'XVB'), ('E', arity('X', 'X', 'B', universe)), ('change', arity('V', 'B', 'V')),
+                *bind(arity('X', 'V'), 'pq'), ('cancel', cancel), ('left', obey(first)), ('right', obey(second)),
+                *xs('xy'), ('pin', eq(first(x), second(x), 'V')),
+                ('path', fold('X', pred(x), forward, back, pred(y)))], eq(first(y), second(y), 'V'))
+
+        if name == 'mask':
+            pin, mask = op('Pin'), op('r')
+            args = [*xs('ij'), (b, 'V')]
+            commute = over('V', 'ijk', eq(total(total(i, j), k), total(total(i, k), j), 'V'))
+            cancel = over('V', 'ijk', arity(eq(total(i, j), total(i, k), 'V'), eq(j, k, 'V')))
+            fits = quantify(args, arity(edge(i, j, b), eq(first(j), total(first(i), b), 'V')))
+            flat = quantify(args, arity(edge(i, j, b), eq(mask(i), mask(j), 'V')))
+            shifted = lambda site: total(first(site), mask(site))
+            obey = quantify(args, arity(edge(i, j, b), eq(shifted(j), total(shifted(i), b), 'V')))
+            keep = over('X', i, arity(pin(i), eq(shifted(i), first(i), 'V')))
+            return telescope([
+                *bind(universe, 'XV'), void, (z, 'V'), ('m', arity('V', 'V', 'V')),
+                ('E', arity('X', 'X', 'V', universe)), ('Pin', arity('X', universe)),
+                ('unit', over('V', i, eq(total(i, z), i, 'V'))), ('commute', commute), ('cancel', cancel),
+                *bind(arity('X', 'V'), 'pr'), ('fits', fits), ('flat', flat),
+                ('fixed', over('X', i, arity(pin(i), eq(mask(i), z, 'V')))),
+                (x, 'X'), ('shifted', deny(eq(mask(x), z, 'V'))), result,
+                ('use', arity(obey, keep, deny(eq(shifted(x), first(x), 'V')), 'C'))], 'C')
+
+        if name == 'world':
+            physical, tag, choose, update, decode = map(op, ('physical', 'tag', 'choose', 'update', 'd'))
+            law = quantify([(a, 'A'), (i, 'S')], eq(physical(act(a, i)), update(a, physical(i))))
+            observed = lambda site: act(choose(t, physical(site)), site)
+            grow = quantify(tij, arity(pred(i, j), pred(observed(i), observed(j))))
+            clash = quantify([(d, arity('X', 'V'))], arity(
+                eq(decode(physical(x)), tag(p), 'V'), eq(decode(physical(y)), tag(q), 'V'), 'Void'))
+            return telescope([
+                *bind(universe, 'SXVIA'), void, ('physical', arity('S', 'X')), ('tag', arity('S', 'V')),
+                ('choose', arity('I', 'X', 'A')), ('step', arity('A', 'S', 'S')), ('update', arity('A', 'X', 'X')),
+                ('law', law), *bind('S', 'pq'), ('same', eq(physical(p), physical(q))),
+                ('apart', deny(eq(tag(p), tag(q), 'V'))), *bind('S', 'xy'),
+                ('path', fold('SS', pred(p, q), grow, pred(x, y))),
+                result, ('use', arity(eq(physical(x), physical(y)), clash, 'C'))], 'C')
+
+        if name == 'rebuild':
+            live, spared, allowed = map(op, ('Live', 'Spared', 'Allowed'))
+            some = quantify([(d, 'D'), other], arity(allowed(d), over('K', k, arity(spared(d, k), 'T')), 'T'))
+            data = [allowed(d), live(i, k), spared(d, k)]
+            restore = quantify([(i, 'X'), *dk, (j, 'K')], arity(*data, live(act(i, d), j)))
+            close = quantify([(i, 'X'), *dkt], arity(*data, can(act(i, d), t), can(i, cons(d, t))))
+            grow = quantify([(d, 'D'), (t, 'W')], arity(allowed(d), pred(t), pred(cons(d, t))))
+            return telescope([
+                *bind(universe, 'XDKW'), *words, transition, ('Live', arity('X', 'K', universe)),
+                ('Spared', arity('D', 'K', universe)), ('Allowed', arity('D', universe)), language,
+                ('someSite', some), ('restore', restore), empty, ('close', close), (x, 'X'),
+                ('start', over('K', k, live(x, k))), (w, 'W'), ('word', fold('W', pred(e), grow, pred(w)))],
+                can(x, w))
+
+        if name == 'record':
+            nxt = op('next')
+            di = [(d, 'D'), (i, 'S')]
+            prior = quantify(di, arity(present(nxt(d, i)), present(i)))
+            previous = quantify(di, arity(candidate(nxt(d, i)), candidate(i)))
+            sign = over('S', i, arity(present(i), deny(candidate(i)), eq(mark(i), v, 'V')))
+            move = quantify(di, arity(pred(i), pred(nxt(d, i))))
+            use = arity(deny(candidate(y)), arity(present(y), eq(mark(y), mark(o), 'V')), 'C')
+            return telescope([
+                *bind(universe, 'SDV'), void, ('next', arity('D', 'S', 'S')), *bind(arity('S', universe), 'PQ'),
+                ('mark', arity('S', 'V')), (v, 'V'), ('prior', prior), ('previous', previous), ('sign', sign),
+                (o, 'S'), ('lost', deny(candidate(o))), (y, 'S'),
+                ('path', fold('S', pred(o), move, pred(y))), result, ('use', use)], 'C')
+        raise ValueError(name)
+
     def own_goal(name):
         """Production ports, inclusion of deadline sets and local action choice."""
         b, d, i, j, n, o, r, t, u, v, w, x, y, z = 'bdijnortuvwxyz'
@@ -4695,6 +4987,10 @@ def install(app, arity, quantify, telescope, universe):
             **{'access_' + name: (lambda key=name: access(key))
                for name in ('pump', 'erase', 'reserve', 'residual', 'separate', 'return', 'trap', 'reset',
                             'portion')},
+            **{'motive_' + name: (lambda key=name: motive(key))
+               for name in ('survivor', 'joint', 'simulate', 'damage', 'filter', 'strict', 'select', 'price',
+                            'loss', 'gain', 'demand', 'transfer', 'conflict', 'anchor', 'mask', 'world',
+                            'rebuild', 'record')},
             **{'owngoal_' + name: (lambda key=name: own_goal(key))
                for name in ('cycle', 'opposed', 'extend', 'include', 'gain', 'reason', 'harm', 'reserve',
                             'neutral', 'scan', 'sound', 'continue', 'force', 'retreat', 'delay', 'channel')},
@@ -5278,6 +5574,78 @@ def install(app, arity, quantify, telescope, universe):
         # stock. All generated requests agree despite the positive gap.
         ('ActionAccessBasis.vr', 'pi-id', 'access_portion', None,
          'fits:L(u,r)', 'fits:L(r,u)'),
+        # Identity local codes distinguish two different histories
+        # before any command. The altered right premise uses p again.
+        ('ActionMotive.vr', 'pi-id', 'motive_survivor', None,
+         'right:R(k,q,u)', 'right:R(k,p,u)'),
+        # If the left code contains the whole bit, its decoder is
+        # exact even when the right code is constant.
+        ('ActionMotive.vr', 'pi-id', 'motive_joint', None,
+         'same:Path<X>(l(p),l(q))', 'same:Path<X>(l(p),l(p))'),
+        # The old machine accepts ab, the new one loops on a only.
+        # Matching the previous old state would forget the pending b.
+        ('ActionMotive.vr', 'pi-id', 'motive_simulate', None,
+         'E(p,d,l,q),R(j,q)', 'E(p,d,l,q),R(i,q)'),
+        # The old side can answer only the first event and the new
+        # side only the second. Neither survives the two-event word.
+        ('ActionMotive.vr', 'pi-id', 'motive_damage', None,
+         'E(j,d,k),M(step(i,d),step(j,d),t)', 'E(i,d,k),M(step(i,d),step(j,d),t)'),
+        # Unconditional deletion now satisfies keep, even when a
+        # reply is possible on every event.
+        ('ActionMotive.vr', 'pi-id', 'motive_filter', None,
+         '(P(i),E(cell(i),d,k))->P(next(i,d))', '(P(next(i,d)),E(cell(i),d,k))->P(next(i,d))'),
+        # Disjoint singleton languages also have a forward witness.
+        ('ActionMotive.vr', 'pi-id', 'motive_strict', None,
+         'includeAll:fn<t:meta W>(A(t))->B(t)', 'includeAll:fn<t:meta W>(A(t))->A(t)'),
+        # With P and Q disjoint singletons, a witness in Q is lost
+        # by P. The altered check on Q alone misses reverse survival.
+        ('ActionMotive.vr', 'pi-id', 'motive_select', None,
+         'safe:fn<t:meta W>(P(t),fn(Q(t))->Void)->Void', 'safe:fn<t:meta W>(Q(t),fn(Q(t))->Void)->Void'),
+        # With b=c=1, load 2 is too costly after writing even when
+        # a backup survives and holding would have lost the original.
+        ('ActionMotive.vr', 'pi-id', 'motive_price', None,
+         'light:L(load(a),b)', 'light:L(load(a),m(b,c))'),
+        # At need=b=1 and total=2, requiring the entire initial
+        # stock to fit would allow a false refusal despite a live site.
+        ('ActionMotive.vr', 'pi-id', 'motive_loss', None,
+         'available:fn(Here,L(need,b))->Write', 'available:fn(Here,L(total,b))->Write'),
+        # Without monotonicity both sites may be live, Spare true,
+        # Total false. Writing then succeeds without losing the first.
+        ('ActionMotive.vr', 'pi-id', 'motive_gain', None,
+         'more:fn(Spare)->Total', 'more:fn(Total)->Spare'),
+        # A singleton menu disabling only writing permits robust
+        # retention of the original without a birth.
+        ('ActionMotive.vr', 'pi-id', 'motive_demand', None,
+         'lost:fn(Hold(a))->Void', 'lost:fn(Write(a))->Void'),
+        # A pause can toggle a context bit while retaining the mark.
+        # Matching the later context may change an action using it.
+        ('ActionMotive.vr', 'pi-id', 'motive_transfer', None,
+         'matched:Path<K>(context(host),context(x))', 'matched:Path<K>(context(host),context(y))'),
+        # Different traces can encode the signs exactly, with identity
+        # transfer, reporting and decoding and the empty experiment.
+        ('ActionMotive.vr', 'pi-id', 'motive_conflict', None,
+         'shared:Path<X>(mark(a),mark(b))', 'shared:Path<X>(mark(a),mark(a))'),
+        # A constant comparison update erases the predecessor value.
+        # Fixing the successor then does not identify the predecessor.
+        ('ActionMotive.vr', 'pi-id', 'motive_anchor', None,
+         'Path<V>(change(i,b),change(j,b))', 'Path<V>(i,j)'),
+        # Flipping only one endpoint of a binary agreement edge
+        # violates that comparison without changing the anchored end.
+        ('ActionMotive.vr', 'pi-id', 'motive_mask', None,
+         'Path<V>(r(i),r(j))', 'Path<V>(r(i),r(i))'),
+        # Let the next physical bit reveal the tag. With identity
+        # update, checking only the result admits that disclosure.
+        ('ActionMotive.vr', 'pi-id', 'motive_world', None,
+         'physical(step(a,i)),update(a,physical(i))', 'physical(step(a,i)),update(a,physical(step(a,i)))'),
+        # Keeping just the survivor fails after two contacts that
+        # first spare only the left and then only the right.
+        ('ActionMotive.vr', 'pi-id', 'motive_rebuild', None,
+         'Spared(d,k))->Live(step(i,d),j)', 'Spared(d,k))->Live(step(i,d),k)'),
+        # Adding a previously absent Q leaves its forward persistence
+        # intact, yet revives the other entry and changes the trace.
+        ('ActionMotive.vr', 'pi-id', 'motive_record', None,
+         'previous:fn<d:meta D,i:meta S>(Q(next(d,i)))->Q(i)',
+         'previous:fn<d:meta D,i:meta S>(Q(i))->Q(next(d,i))'),
         # Counting the empty word as a return lets the successor on
         # naturals pass at x=0, which has no predecessor.
         ('ActionOwnGoal.vr', 'pi-id', 'owngoal_cycle', None,

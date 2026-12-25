@@ -294,7 +294,10 @@ modules = ('ActionAccess', 'ActicaLimits', 'ObservationDepth', 'ContextLaw',
            'ActicaOwnGoalValue', 'ActicaOwnGoalPort', 'ActicaOwnGoalSeparation',
            'ActicaOwnGoalOrbit', 'ActicaOwnGoalWindow', 'ActicaOwnGoalSource',
            'ActicaOwnGoalClaims', 'ActicaOwnGoalClock', 'ActicaOwnGoalConflict',
-           'ActicaOwnGoalSynthesis')
+           'ActicaOwnGoalSynthesis', 'ActicaMotiveFork', 'ActicaMotiveAnchor',
+           'ActicaMotiveExposure', 'ActicaMotiveRelay', 'ActicaMotiveDemand',
+           'ActicaMotiveSelection', 'ActicaMotiveTransfer', 'ActicaMotiveAccess',
+           'ActicaMotiveBridge', 'ActicaMotivePrediction')
 audit_modules = modules + scale_modules + order_modules + endogenous_modules + pulse_modules + contact_modules
 audit_modules += ('MathFoundations.Autogeny.ActionFrequency', 'MathFoundations.Autogeny.ActionTransfer',
                   'MathFoundations.Autogeny.ActionReflection',
@@ -381,6 +384,9 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
                         str(network / 'checks/Individuation.lean')], cwd=args.kernel.resolve(), check=True)
         subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
                         str(network / 'checks/OwnGoal.lean')], cwd=args.kernel.resolve(), check=True)
+        for suite in ('Motive', 'MotiveAnchor'):
+            subprocess.run([*launch, 'lean', '-DwarningAsError=true', '--run',
+                            str(network / f'checks/{suite}.lean')], cwd=args.kernel.resolve(), check=True)
         for control in ('check_switch.py', 'check_future_law.py'):
             subprocess.run([*launch, 'python3', '-B', str(network / control)],
                            cwd=args.kernel.resolve(), check=True)
@@ -740,6 +746,18 @@ with TemporaryDirectory(prefix='uhm-action-') as output:
             'issue', 'pulse', 'ready', 'back', 'span', 'budgets', 'seek', 'track',
             'signal', 'interactWithPort', 'unfoldSource', 'phasesAt', 'release',
             'writeAt', 'funded', 'together', 'togetherStep', 'success', 'synchronous', 'Oppose'))
+        public.update('UHM.MotiveFork.' + name for name in (
+            'profile', 'Separates', 'Image', 'point', 'Fork', 'observed', 'Organization',
+            'toggle', 'silent', 'frozen', 'shift', 'mask'))
+        public.update('UHM.Motive.' + name for name in (
+            'Event', 'balance', 'pass', 'gain', 'loss', 'options', 'decisive', 'probe',
+            'produceAt', 'retrieve', 'relay', 'answer', 'covers', 'possibleReply', 'pressure',
+            'transmit', 'contact', 'screen', 'arm', 'Body', 'action', 'run', 'tag', 'retained',
+            'Episode', 'sign', 'traceAt', 'drive', 'Transfers', 'outlet', 'ports', 'comparisons'))
+        public.update('UHM.MotiveAnchor.' + name for name in (
+            'Graph', 'Path', 'Linked', 'Predict', 'Reached', 'relative', 'Fits', 'Known',
+            'Mask', 'change', 'Conflict', 'label', 'finitePath', 'finitePredict', 'finiteConflict',
+            'Determined'))
         public.update('UHM.SharedClock.' + name for name in (
             'Checks', 'Carrier', 'contactOf', 'seed', 'meter', 'Calibrate'))
         if args.diakrisis:

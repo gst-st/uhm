@@ -1,0 +1,435 @@
+// Region k can be left alone before the next experiment. Its local
+// code may be nonunique. The SAME local move must serve all histories
+// represented by that code. The experiment can include any finite
+// continuation before the query. No joint read or external history is
+// supplied to the surviving responder.
+public theorem motive_survivor(
+    H:Type,K:Type,X:Type,A:Type,I:Type,Y:Type,Only:fn(K)->Type,R:fn(K,H,X)->Type,
+    step:fn(A,H)->H,moveOne:fn(K,A,X)->X,read:fn(I,H)->Y,reply:fn(I,K,X)->Y,
+    carry:fn<k:meta K,a:meta A,i:meta H,v:meta X>(Only(k),R(k,i,v))->R(k,step(a,i),moveOne(k,a,v)),
+    exactRead:fn<k:meta K,t:meta I,i:meta H,v:meta X>(Only(k),R(k,i,v))->Path<Y>(read(t,i),reply(t,k,v)),
+    k:K,solo:Only(k),p:H,q:H,u:X,left:R(k,p,u),right:R(k,q,u),x:H,y:H,
+    path:fn<M:meta fn(H,H)->Type>(M(p,q),fn<a:meta A,i:meta H,j:meta H>(
+        M(i,j))->M(step(a,i),step(a,j)))->M(x,y),t:I):read(t,x)==read(t,y)
+proof {
+    have same: forall v:X. forall a:R(k,x,v). forall b:R(k,y,v). read(t,x)==read(t,y)
+        by intro(v), intro(a), intro(b), rewrite(exactRead(k,t,x,v,solo,a)),
+           rewrite(exactRead(k,t,y,v,solo,b)), reflexivity;
+    exact(path(|i:H,j:H| forall f:fn<v:meta X>(R(k,i,v),R(k,j,v))->Path<Y>(read(t,x),read(t,y)).
+            read(t,x)==read(t,y),
+        |f:fn<v:meta X>(R(k,p,v),R(k,q,v))->Path<Y>(read(t,x),read(t,y))| f(u,left,right),
+        |a:A| |i:H| |j:H|
+        |ih:fn(fn<v:meta X>(R(k,i,v),R(k,j,v))->Path<Y>(read(t,x),read(t,y)))->Path<Y>(read(t,x),read(t,y))|
+        |f:fn<v:meta X>(R(k,step(a,i),v),R(k,step(a,j),v))->Path<Y>(read(t,x),read(t,y))|
+        ih(|v:X| |l:R(k,i,v)| |r:R(k,j,v)| f(moveOne(k,a,v),carry(k,a,i,v,solo,l),carry(k,a,j,v,solo,r))),
+        same));
+}
+
+// An exact joint reader may owe a distinction entirely to the second
+// region. On this pair the second code must differ, and every decoder
+// using the first region alone must fail on at least one history.
+public theorem motive_joint(
+    H:Type,X:Type,Z:Type,Y:Type,Void:Type,l:fn(H)->X,r:fn(H)->Z,
+    read:fn(H)->Y,both:fn(X,Z)->Y,exactPair:fn<i:meta H>()->Path<Y>(both(l(i),r(i)),read(i)),
+    p:H,q:H,same:Path<X>(l(p),l(q)),apart:fn(Path<Y>(read(p),read(q)))->Void,
+    C:Type,use:fn(fn(Path<Z>(r(p),r(q)))->Void,
+        fn<d:meta fn(X)->Y>(Path<Y>(d(l(p)),read(p)),Path<Y>(d(l(q)),read(q)))->Void)->C):C
+proof {
+    have needed: forall h:Path<Z>(r(p),r(q)). read(p)==read(q)
+        by intro(h), rewrite < exactPair(p), rewrite < exactPair(q), rewrite(same), rewrite(h), reflexivity;
+    have blind: forall d:fn(X)->Y. forall a:Path<Y>(d(l(p)),read(p)).
+          forall b:Path<Y>(d(l(q)),read(q)). read(p)==read(q)
+        by intro(d), intro(a), intro(b), rewrite < a, rewrite < b, rewrite(same), reflexivity;
+    exact(use(|h:Path<Z>(r(p),r(q))| apart(needed(h)),
+        |d:fn(X)->Y| |a:Path<Y>(d(l(p)),read(p))| |b:Path<Y>(d(l(q)),read(q))| apart(blind(d,a,b))));
+}
+
+// Each event includes damage and a request. E records an actual
+// responder AFTER the damage and the next state. A survives a word
+// if some responder succeeds at every event. A step simulation need
+// not use the same responder, or even the same number of regions.
+public theorem motive_simulate(
+    X:Type,D:Type,K:Type,W:Type,e:W,cons:fn(D,W)->W,
+    E:fn(X,D,K,X)->Type,A:fn(X,W)->Type,R:fn(X,X)->Type,
+    empty:fn<i:meta X>()->A(i,e),
+    close:fn<i:meta X,d:meta D,k:meta K,j:meta X,t:meta W>(E(i,d,k,j),A(j,t))->A(i,cons(d,t)),
+    matchStep:fn<i:meta X,p:meta X,d:meta D,k:meta K,j:meta X,C:meta Type>(R(i,p),E(i,d,k,j),
+        fn<l:meta K,q:meta X>(E(p,d,l,q),R(j,q))->C)->C,
+    x:X,y:X,start:R(x,y),w:W,
+    run:fn<M:meta fn(X,W)->Type>(fn<i:meta X>()->M(i,e),
+        fn<i:meta X,d:meta D,k:meta K,j:meta X,t:meta W>(E(i,d,k,j),M(j,t))->M(i,cons(d,t)))->M(x,w)
+    ):A(y,w)
+proof = run(|i:X,t:W| forall p:X. forall h:R(i,p). A(p,t),
+    |i:X| |p:X| |h:R(i,p)| empty(p),
+    |i:X| |d:D| |k:K| |j:X| |t:W| |a:E(i,d,k,j)| |ih:fn<q:meta X>(R(j,q))->A(q,t)|
+    |p:X| |h:R(i,p)| matchStep(i,p,d,k,j,A(p,cons(d,t)),h,a,
+        |l:K| |q:X| |b:E(p,d,l,q)| |r:R(j,q)| close(p,d,l,q,t,b,ih(q,r))),y,start);
+
+// For deterministic state updates a distinguishing loss can be
+// preceded by any common history on which the repaired side keeps
+// answering. The other side may have already failed earlier.
+public theorem motive_damage(
+    X:Type,D:Type,K:Type,W:Type,Void:Type,e:W,cons:fn(D,W)->W,step:fn(X,D)->X,
+    E:fn(X,D,K)->Type,A:fn(X,W)->Type,
+    empty:fn<i:meta X>()->A(i,e),
+    close:fn<i:meta X,d:meta D,k:meta K,t:meta W>(E(i,d,k),A(step(i,d),t))->A(i,cons(d,t)),
+    openWord:fn<i:meta X,d:meta D,t:meta W,T:meta Type>(A(i,cons(d,t)),
+        fn<k:meta K>(E(i,d,k),A(step(i,d),t))->T)->T,
+    p:X,q:X,a:D,b:K,last:E(q,a,b),none:fn<k:meta K>(E(p,a,k))->Void,
+    x:X,y:X,w:W,
+    prefix:fn<M:meta fn(X,X,W)->Type>(M(p,q,cons(a,e)),
+        fn<i:meta X,j:meta X,d:meta D,k:meta K,t:meta W>(
+            E(j,d,k),M(step(i,d),step(j,d),t))->M(i,j,cons(d,t)))->M(x,y,w),
+    C:Type,use:fn(A(y,w),fn(A(x,w))->Void)->C):C
+proof = prefix(|i:X,j:X,t:W| forall f:fn(A(j,t),fn(A(i,t))->Void)->C. C,
+    |f:fn(A(q,cons(a,e)),fn(A(p,cons(a,e)))->Void)->C|
+        f(close(q,a,b,e,last,empty(step(q,a))),
+            |h:A(p,cons(a,e))| openWord(p,a,e,Void,h,|k:K| |u:E(p,a,k)| |v:A(step(p,a),e)| none(k,u))),
+    |i:X| |j:X| |d:D| |k:K| |t:W| |l:E(j,d,k)|
+    |ih:fn(fn(A(step(j,d),t),fn(A(step(i,d),t))->Void)->C)->C|
+    |f:fn(A(j,cons(d,t)),fn(A(i,cons(d,t)))->Void)->C|
+        ih(|u:A(step(j,d),t)| |v:fn(A(step(i,d),t))->Void|
+            f(close(j,d,k,t,l,u),|h:A(i,cons(d,t))| openWord(i,d,t,Void,h,
+                |r:K| |g:E(i,d,r)| |z:A(step(i,d),t)| v(z)))),use);
+
+// A lineage record has a state and a presence bit P. The update
+// keeps it exactly when it was present and some region answers.
+// Absence cannot be undone by a later reply. No reward or number
+// of copies occurs. For an initially present lineage, presence after
+// a word is equivalent to the ability to answer along that word.
+public theorem motive_filter(
+    S:Type,X:Type,D:Type,K:Type,W:Type,e:W,cons:fn(D,W)->W,
+    P:fn(S)->Type,cell:fn(S)->X,next:fn(S,D)->S,run:fn(S,W)->S,
+    step:fn(X,D)->X,E:fn(X,D,K)->Type,A:fn(X,W)->Type,
+    idle:fn<i:meta S>()->Path<S>(run(i,e),i),
+    first:fn<i:meta S,d:meta D,t:meta W>()->Path<S>(run(i,cons(d,t)),run(next(i,d),t)),
+    keep:fn<i:meta S,d:meta D,k:meta K>(P(i),E(cell(i),d,k))->P(next(i,d)),
+    was:fn<i:meta S,d:meta D,T:meta Type>(P(next(i,d)),fn<k:meta K>(P(i),E(cell(i),d,k))->T)->T,
+    track:fn<i:meta S,d:meta D>(P(next(i,d)))->Path<X>(cell(next(i,d)),step(cell(i),d)),
+    empty:fn<u:meta X>()->A(u,e),
+    close:fn<u:meta X,d:meta D,k:meta K,t:meta W>(E(u,d,k),A(step(u,d),t))->A(u,cons(d,t)),
+    openWord:fn<u:meta X,d:meta D,t:meta W,T:meta Type>(A(u,cons(d,t)),
+        fn<k:meta K>(E(u,d,k),A(step(u,d),t))->T)->T,
+    s:S,initial:P(s),w:W,
+    word:fn<M:meta fn(W)->Type>(M(e),fn<d:meta D,t:meta W>(M(t))->M(cons(d,t)))->M(w),
+    C:Type,use:fn(fn(A(cell(s),w))->P(run(s,w)),fn(P(run(s,w)))->A(cell(s),w))->C):C
+proof {
+    have shift: forall i:S. forall d:D. forall t:W. forall g:P(next(i,d)).
+          forall a:A(step(cell(i),d),t). A(cell(next(i,d)),t)
+        by intro(i), intro(d), intro(t), intro(g), intro(a), rewrite(track(i,d,g)), exact(a);
+    have start: forall i:S. forall p:P(i). forall h:A(cell(i),e). P(run(i,e))
+        by intro(i), intro(p), intro(h), rewrite(idle(i)), exact(p);
+    have grow: forall d:D. forall t:W. forall ih:fn<i:meta S>(P(i),A(cell(i),t))->P(run(i,t)).
+          forall i:S. forall p:P(i). forall h:A(cell(i),cons(d,t)). P(run(i,cons(d,t)))
+        by intro(d), intro(t), intro(ih), intro(i), intro(p), intro(h), rewrite(first(i,d,t)),
+           exact(openWord(cell(i),d,t,P(run(next(i,d),t)),h,|k:K| |a:E(cell(i),d,k)|
+               |b:A(step(cell(i),d),t)| ih(next(i,d),keep(i,d,k,p,a),shift(i,d,t,keep(i,d,k,p,a),b))));
+    have back: forall i:S. forall d:D. forall t:W. forall g:P(next(i,d)).
+          forall a:A(cell(next(i,d)),t). A(step(cell(i),d),t)
+        by intro(i), intro(d), intro(t), intro(g), intro(a), rewrite < track(i,d,g), exact(a);
+    have seed: forall i:S. forall h:P(run(i,e)).
+          forall f:fn(P(i),A(cell(i),e))->A(cell(s),w). A(cell(s),w)
+        by intro(i), rewrite(idle(i)), intro(h), intro(f), exact(f(h,empty(cell(i))));
+    have traceBack: forall d:D. forall t:W.
+          forall ih:fn<i:meta S>(P(run(i,t)),fn(P(i),A(cell(i),t))->A(cell(s),w))->A(cell(s),w).
+          forall i:S. forall h:P(run(i,cons(d,t))).
+          forall f:fn(P(i),A(cell(i),cons(d,t)))->A(cell(s),w). A(cell(s),w)
+        by intro(d), intro(t), intro(ih), intro(i), rewrite(first(i,d,t)), intro(h), intro(f),
+           exact(ih(next(i,d),h,|g:P(next(i,d))| |a:A(cell(next(i,d)),t)|
+               was(i,d,A(cell(s),w),g,|k:K| |p:P(i)| |b:E(cell(i),d,k)|
+                   f(p,close(cell(i),d,k,t,b,back(i,d,t,g,a))))));
+    exact(use(word(|t:W| forall i:S. forall p:P(i). forall h:A(cell(i),t). P(run(i,t)),start,grow,s,initial),
+        |h:P(run(s,w))| word(|t:W| forall i:S. forall g:P(run(i,t)).
+            forall f:fn(P(i),A(cell(i),t))->A(cell(s),w). A(cell(s),w),
+            seed,traceBack,s,h,|p:P(s)| |a:A(cell(s),w)| a)));
+}
+
+// Transfer strict inclusion between two descriptions of the same
+// continuations. Instantiate A,B by viable words and P,Q by actual
+// presence after the word, or exchange these descriptions. The very
+// same distinguishing history must survive the transfer.
+public theorem motive_strict(
+    W:Type,Void:Type,A:fn(W)->Type,B:fn(W)->Type,P:fn(W)->Type,Q:fn(W)->Type,
+    readOld:fn<t:meta W>(P(t))->A(t),recordNew:fn<t:meta W>(B(t))->Q(t),
+    includeAll:fn<t:meta W>(A(t))->B(t),w:W,win:B(w),lose:fn(A(w))->Void,
+    C:Type,use:fn(fn<t:meta W>(P(t))->Q(t),Q(w),fn(P(w))->Void)->C):C
+proof = use(|t:W| |p:P(t)| recordNew(t,includeAll(t,readOld(t,p))),
+    recordNew(w,win),|p:P(w)| lose(readOld(w,p)));
+
+// If both directions of exclusive survival occur, neither menu
+// includes the other. In the absence of a reverse witness one
+// forward witness suffices, provided survival of the candidate
+// on a particular finite word can actually be decided.
+public theorem motive_select(
+    W:Type,Void:Type,P:fn(W)->Type,Q:fn(W)->Type,
+    decide:fn<t:meta W,T:meta Type>(fn(Q(t))->T,fn(fn(Q(t))->Void)->T)->T,
+    safe:fn<t:meta W>(P(t),fn(Q(t))->Void)->Void,
+    w:W,won:Q(w),lost:fn(P(w))->Void,
+    absurd:fn<T:meta Type>(Void)->T,
+    C:Type,use:fn(fn<t:meta W>(P(t))->Q(t),fn(fn<t:meta W>(Q(t))->P(t))->Void)->C):C
+proof = use(|t:W| |h:P(t)| decide(t,Q(t),|q:Q(t)| q,
+    |n:fn(Q(t))->Void| absurd(Q(t),safe(t,h,n))),
+    |back:fn<t:meta W>(Q(t))->P(t)| lost(back(w,won)));
+
+// The same reserve is available for each comparison. Writing costs c
+// and leaves b. In event a only the new region can answer. In event d
+// the old region is still available, but the reply needs the entire
+// stock. The sign reverses even if a second region is also available.
+public theorem motive_price(
+    D:Type,Q:Type,Void:Type,m:fn(Q,Q)->Q,z:Q,L:fn(Q,Q)->Type,
+    unit:fn<i:meta Q>()->Path<Q>(m(i,z),i),
+    refl:fn<i:meta Q>()->L(i,i),
+    cancel:fn<i:meta Q,j:meta Q,k:meta Q>(L(m(i,j),m(i,k)))->L(j,k),
+    b:Q,c:Q,price:fn(L(c,z))->Void,load:fn(D)->Q,
+    Here:fn(D)->Type,There:fn(D)->Type,Hold:fn(D)->Type,Write:fn(D)->Type,
+    original:fn<i:meta D>(Hold(i))->Here(i),
+    keep:fn<i:meta D>(Here(i),L(load(i),m(b,c)))->Hold(i),
+    rescue:fn<i:meta D>(There(i),L(load(i),b))->Write(i),
+    charge:fn<i:meta D>(Write(i))->L(load(i),b),
+    a:D,d:D,gone:fn(Here(a))->Void,spare:There(a),light:L(load(a),b),
+    present:Here(d),heavy:Path<Q>(load(d),m(b,c)),
+    C:Type,use:fn(Write(a),fn(Hold(a))->Void,Hold(d),fn(Write(d))->Void)->C):C
+proof {
+    have full: L(load(d),m(b,c)) by rewrite(heavy), exact(refl(m(b,c)));
+    have short: forall h:Write(d). L(m(b,c),m(b,z))
+        by intro(h), rewrite(unit(b)), rewrite < heavy, exact(charge(d,h));
+    exact(use(rescue(a,spare,light),|h:Hold(a)| gone(original(a,h)),keep(d,present,full),
+        |h:Write(d)| price(cancel(b,c,z,short(h)))));
+}
+
+// Any lost response must fall in the interval between the two
+// budgets and require a working original. Conversely that interval
+// suffices for a loss, regardless of the copy's condition.
+public theorem motive_loss(
+    Q:Type,Void:Type,L:fn(Q,Q)->Type,Here:Type,Hold:Type,Write:Type,
+    need:Q,b:Q,total:Q,
+    original:fn(Hold)->Here,full:fn(Hold)->L(need,total),
+    keep:fn(Here,L(need,total))->Hold,
+    available:fn(Here,L(need,b))->Write,charge:fn(Write)->L(need,b),
+    C:Type,use:fn(
+        fn<T:meta Type>(Hold,fn(Write)->Void,fn(Here,L(need,total),fn(L(need,b))->Void)->T)->T,
+        fn<T:meta Type>(Here,L(need,total),fn(L(need,b))->Void,fn(Hold,fn(Write)->Void)->T)->T)->C):C
+proof = use(
+    |t:Type| |h:Hold| |n:fn(Write)->Void| |f:fn(Here,L(need,total),fn(L(need,b))->Void)->t|
+        f(original(h),full(h),|p:L(need,b)| n(available(original(h),p))),
+    |t:Type| |a:Here| |p:L(need,total)| |n:fn(L(need,b))->Void| |f:fn(Hold,fn(Write)->Void)->t|
+        f(keep(a,p),|w:Write| n(charge(w))));
+
+// A strict gain needs a missing original, a surviving new site and
+// enough reserve AFTER writing. Paying less leaves at least as much
+// for a response. This last monotonicity cannot be dropped.
+public theorem motive_gain(
+    Here:Type,There:Type,Spare:Type,Total:Type,Hold:Type,Write:Type,Void:Type,
+    more:fn(Spare)->Total,keep:fn(Here,Total)->Hold,source:fn(Hold)->Here,
+    backup:fn(There,Spare)->Write,
+    inspect:fn<T:meta Type>(Write,fn(Here,Spare)->T,fn(There,Spare)->T)->T,
+    C:Type,absurd:fn<T:meta Type>(Void)->T,
+    use:fn(
+        fn<T:meta Type>(Write,fn(Hold)->Void,fn(fn(Here)->Void,There,Spare)->T)->T,
+        fn<T:meta Type>(fn(Here)->Void,There,Spare,fn(Write,fn(Hold)->Void)->T)->T)->C):C
+proof = use(
+    |t:Type| |w:Write| |n:fn(Hold)->Void| |f:fn(fn(Here)->Void,There,Spare)->t|
+        inspect(t,w,|a:Here| |p:Spare| absurd(t,n(keep(a,more(p)))),
+            |b:There| |p:Spare| f(|a:Here| n(keep(a,more(p))),b,p)),
+    |t:Type| |n:fn(Here)->Void| |b:There| |p:Spare| |f:fn(Write,fn(Hold)->Void)->t|
+        f(backup(b,p),|h:Hold| n(source(h))));
+
+// A single choice is made before exposure. A disabling event for
+// the original rules out holding. A robust plan must then contain
+// a genuine production and cover every event by the written route.
+public theorem motive_demand(
+    W:Type,D:Type,Void:Type,Allowed:fn(D)->Type,Hold:fn(D)->Type,Write:fn(D)->Type,
+    Born:fn(W)->Type,Reply:fn(W,D)->Type,
+    mode:fn<w:meta W,T:meta Type>(
+        fn(fn<d:meta D>(Reply(w,d))->Hold(d))->T,
+        fn(fn<d:meta D>(Reply(w,d))->Born(w),fn<d:meta D>(Reply(w,d))->Write(d))->T)->T,
+    a:D,possible:Allowed(a),lost:fn(Hold(a))->Void,
+    p:W,robust:fn<d:meta D>(Allowed(d))->Reply(p,d),
+    C:Type,absurd:fn(Void)->C,use:fn(Born(p),fn<d:meta D>(Allowed(d))->Write(d))->C):C
+proof = mode(p,C,
+    |h:fn<d:meta D>(Reply(p,d))->Hold(d)| absurd(lost(h(a,robust(a,possible)))),
+    |paid:fn<d:meta D>(Reply(p,d))->Born(p)| |carry:fn<d:meta D>(Reply(p,d))->Write(d)|
+        use(paid(a,robust(a,possible)),|d:D| |g:Allowed(d)| carry(d,robust(d,g))));
+
+// Isolate a retained trace. The delay need preserve only the trace.
+// Substitution changes this coordinate of a matched recipient and
+// preserves the rest. The same test then reproduces the original
+// action and report, even for a test chosen AFTER the delay.
+public theorem motive_transfer(
+    S:Type,K:Type,X:Type,D:Type,I:Type,A:Type,Y:Type,context:fn(S)->K,mark:fn(S)->X,
+    pause:fn(D,S)->S,put:fn(S,X)->S,act:fn(I,S)->A,report:fn(S,A)->Y,
+    retain:fn<d:meta D,i:meta S>()->Path<X>(mark(pause(d,i)),mark(i)),
+    write:fn<i:meta S,u:meta X>()->Path<X>(mark(put(i,u)),u),
+    frame:fn<i:meta S,u:meta X>()->Path<K>(context(put(i,u)),context(i)),
+    ext:fn<i:meta S,j:meta S>(Path<K>(context(i),context(j)),Path<X>(mark(i),mark(j)))->Path<S>(i,j),
+    x:S,y:S,host:S,matched:Path<K>(context(host),context(x)),
+    delay:fn<M:meta fn(S)->Type>(M(x),fn<d:meta D,i:meta S>(M(i))->M(pause(d,i)))->M(y),
+    t:I,C:Type,use:fn(Path<X>(mark(y),mark(x)),Path<A>(act(t,put(host,mark(y))),act(t,x)),
+        Path<Y>(report(put(host,mark(y)),act(t,put(host,mark(y)))),report(x,act(t,x))))->C):C
+proof {
+    have keep: forall d:D. forall i:S. forall h:Path<X>(mark(i),mark(x)). mark(pause(d,i))==mark(x)
+        by intro(d), intro(i), intro(h), rewrite(retain(d,i)), exact(h);
+    have saved: mark(y)==mark(x) by exact(delay(|i:S| mark(i)==mark(x),@builtin_refl(mark(x)),keep));
+    have a: context(put(host,mark(y)))==context(x) by rewrite(frame(host,mark(y))), exact(matched);
+    have b: mark(put(host,mark(y)))==mark(x) by rewrite(write(host,mark(y))), exact(saved);
+    have same: put(host,mark(y))==x by exact(ext(put(host,mark(y)),x,a,b));
+    have choice: act(t,put(host,mark(y)))==act(t,x) by rewrite(same), reflexivity;
+    have said: report(put(host,mark(y)),act(t,put(host,mark(y))))==report(x,act(t,x))
+        by rewrite(same), reflexivity;
+    exact(use(saved,choice,said));
+}
+
+// Distinct opportunity signs on one and the same trace cannot be
+// decoded, even after any sequence of common downstream tests.
+// Only the trace enters this receiver. An additional side channel
+// for event identity would invalidate the premise.
+public theorem motive_conflict(
+    E:Type,X:Type,S:Type,I:Type,Y:Type,V:Type,Void:Type,mark:fn(E)->X,sign:fn(E)->V,
+    put:fn(X)->S,step:fn(I,S)->S,report:fn(S)->Y,decode:fn(Y)->V,
+    a:E,b:E,shared:Path<X>(mark(a),mark(b)),opposed:fn(Path<V>(sign(a),sign(b)))->Void,
+    x:S,y:S,
+    path:fn<M:meta fn(S,S)->Type>(M(put(mark(a)),put(mark(b))),
+        fn<t:meta I,i:meta S,j:meta S>(M(i,j))->M(step(t,i),step(t,j)))->M(x,y),
+    C:Type,use:fn(Path<Y>(report(x),report(y)),
+        fn(Path<V>(decode(report(x)),sign(a)),Path<V>(decode(report(y)),sign(b)))->Void)->C):C
+proof {
+    have start: put(mark(a))==put(mark(b)) by rewrite(shared), reflexivity;
+    have next: forall t:I. forall i:S. forall j:S. forall h:Path<S>(i,j). step(t,i)==step(t,j)
+        by intro(t), intro(i), intro(j), intro(h), rewrite(h), reflexivity;
+    have same: x==y by exact(path(|i:S,j:S| i==j,start,next));
+    have reply: report(x)==report(y) by rewrite(same), reflexivity;
+    have clash: forall h:Path<V>(decode(report(x)),sign(a)). forall k:Path<V>(decode(report(y)),sign(b)).
+          sign(a)==sign(b) by intro(h), intro(k), rewrite < h, rewrite(reply), exact(k);
+    exact(use(reply,|h:Path<V>(decode(report(x)),sign(a))| |k:Path<V>(decode(report(y)),sign(b))|
+        opposed(clash(h,k))));
+}
+
+// Conditional identification. A comparison label acts injectively
+// on a sign. If two assignments fit the comparisons and agree at one
+// anchored case, agreement propagates along any chain, in either
+// direction. Existence of a sign or anchor is not asserted here.
+public theorem motive_anchor(
+    X:Type,V:Type,B:Type,E:fn(X,X,B)->Type,change:fn(V,B)->V,p:fn(X)->V,q:fn(X)->V,
+    cancel:fn<i:meta V,j:meta V,b:meta B>(Path<V>(change(i,b),change(j,b)))->Path<V>(i,j),
+    left:fn<i:meta X,j:meta X,b:meta B>(E(i,j,b))->Path<V>(p(j),change(p(i),b)),
+    right:fn<i:meta X,j:meta X,b:meta B>(E(i,j,b))->Path<V>(q(j),change(q(i),b)),
+    x:X,y:X,pin:Path<V>(p(x),q(x)),
+    path:fn<M:meta fn(X)->Type>(M(x),
+        fn<i:meta X,j:meta X,b:meta B>(M(i),E(i,j,b))->M(j),
+        fn<i:meta X,j:meta X,b:meta B>(M(j),E(i,j,b))->M(i))->M(y)):p(y)==q(y)
+proof {
+    have forward: forall i:X. forall j:X. forall b:B. forall h:Path<V>(p(i),q(i)).
+          forall e:E(i,j,b). p(j)==q(j)
+        by intro(i), intro(j), intro(b), intro(h), intro(e), rewrite(left(i,j,b,e)),
+           rewrite(right(i,j,b,e)), rewrite(h), reflexivity;
+    have back: forall i:X. forall j:X. forall b:B. forall h:Path<V>(p(j),q(j)).
+          forall e:E(i,j,b). change(p(i),b)==change(q(i),b)
+        by intro(i), intro(j), intro(b), intro(h), intro(e), rewrite < left(i,j,b,e),
+           rewrite < right(i,j,b,e), exact(h);
+    exact(path(|i:X| p(i)==q(i),pin,forward,
+        |i:X| |j:X| |b:B| |h:Path<V>(p(j),q(j))| |e:E(i,j,b)| cancel(p(i),q(i),b,back(i,j,b,h,e))));
+}
+
+// A shift constant along comparisons and neutral at every anchor
+// gives another fitting assignment. A nonzero shift at x makes the
+// two assignments genuinely different there. Binary parity is one
+// instance of these elementary translation laws.
+public theorem motive_mask(
+    X:Type,V:Type,Void:Type,z:V,m:fn(V,V)->V,E:fn(X,X,V)->Type,Pin:fn(X)->Type,
+    unit:fn<i:meta V>()->Path<V>(m(i,z),i),
+    commute:fn<i:meta V,j:meta V,k:meta V>()->Path<V>(m(m(i,j),k),m(m(i,k),j)),
+    cancel:fn<i:meta V,j:meta V,k:meta V>(Path<V>(m(i,j),m(i,k)))->Path<V>(j,k),
+    p:fn(X)->V,r:fn(X)->V,
+    fits:fn<i:meta X,j:meta X,b:meta V>(E(i,j,b))->Path<V>(p(j),m(p(i),b)),
+    flat:fn<i:meta X,j:meta X,b:meta V>(E(i,j,b))->Path<V>(r(i),r(j)),
+    fixed:fn<i:meta X>(Pin(i))->Path<V>(r(i),z),
+    x:X,shifted:fn(Path<V>(r(x),z))->Void,
+    C:Type,use:fn(
+        fn<i:meta X,j:meta X,b:meta V>(E(i,j,b))->Path<V>(m(p(j),r(j)),m(m(p(i),r(i)),b)),
+        fn<i:meta X>(Pin(i))->Path<V>(m(p(i),r(i)),p(i)),fn(Path<V>(m(p(x),r(x)),p(x)))->Void)->C):C
+proof {
+    have fit: forall i:X. forall j:X. forall b:V. forall e:E(i,j,b).
+          m(p(j),r(j))==m(m(p(i),r(i)),b)
+        by intro(i), intro(j), intro(b), intro(e), rewrite(fits(i,j,b,e)), rewrite < flat(i,j,b,e),
+           rewrite(commute(p(i),b,r(i))), reflexivity;
+    have keep: forall i:X. forall a:Pin(i). m(p(i),r(i))==p(i)
+        by intro(i), intro(a), rewrite(fixed(i,a)), exact(unit(p(i)));
+    have bad: forall h:Path<V>(m(p(x),r(x)),p(x)). m(p(x),r(x))==m(p(x),z)
+        by intro(h), rewrite(unit(p(x))), exact(h);
+    exact(use(fit,keep,|h:Path<V>(m(p(x),r(x)),p(x))| shifted(cancel(p(x),r(x),z,bad(h)))));
+}
+
+// Two assignments of a latent attribute. A policy has access to the
+// complete physical state and to each experimental input. The physical
+// step factors through that state. Even with adaptive intervention,
+// the entire physical trajectory can agree while the assignments at
+// the start differ. This is a conditional nonidentification theorem.
+public theorem motive_world(
+    S:Type,X:Type,V:Type,I:Type,A:Type,Void:Type,physical:fn(S)->X,tag:fn(S)->V,
+    choose:fn(I,X)->A,step:fn(A,S)->S,update:fn(A,X)->X,
+    law:fn<a:meta A,i:meta S>()->Path<X>(physical(step(a,i)),update(a,physical(i))),
+    p:S,q:S,same:Path<X>(physical(p),physical(q)),apart:fn(Path<V>(tag(p),tag(q)))->Void,
+    x:S,y:S,
+    path:fn<M:meta fn(S,S)->Type>(M(p,q),fn<t:meta I,i:meta S,j:meta S>(
+        M(i,j))->M(step(choose(t,physical(i)),i),step(choose(t,physical(j)),j)))->M(x,y),
+    C:Type,use:fn(Path<X>(physical(x),physical(y)),
+        fn<d:meta fn(X)->V>(Path<V>(d(physical(x)),tag(p)),Path<V>(d(physical(y)),tag(q)))->Void)->C):C
+proof {
+    have grow: forall t:I. forall i:S. forall j:S. forall h:Path<X>(physical(i),physical(j)).
+          physical(step(choose(t,physical(i)),i))==physical(step(choose(t,physical(j)),j))
+        by intro(t), intro(i), intro(j), intro(h), rewrite(law(choose(t,physical(i)),i)),
+           rewrite(law(choose(t,physical(j)),j)), rewrite(h), reflexivity;
+    have finalState: physical(x)==physical(y)
+        by exact(path(|i:S,j:S| physical(i)==physical(j),same,grow));
+    have collision: forall d:fn(X)->V. forall a:Path<V>(d(physical(x)),tag(p)).
+          forall b:Path<V>(d(physical(y)),tag(q)). tag(p)==tag(q)
+        by intro(d), intro(a), intro(b), rewrite < a, rewrite(finalState), exact(b);
+    exact(use(finalState,|d:fn(X)->V| |a:Path<V>(d(physical(x)),tag(p))|
+        |b:Path<V>(d(physical(y)),tag(q))| apart(collision(d,a,b))));
+}
+
+// A sufficient repair mechanism for accumulating damage. Before
+// each event all maintained sites are live. At least one of them is
+// spared, can answer, and restores the maintained sites for the NEXT
+// event. Neither a particular permanent survivor nor a separate
+// contribution from every survivor is required.
+public theorem motive_rebuild(
+    X:Type,D:Type,K:Type,W:Type,e:W,cons:fn(D,W)->W,step:fn(X,D)->X,
+    Live:fn(X,K)->Type,Spared:fn(D,K)->Type,Allowed:fn(D)->Type,A:fn(X,W)->Type,
+    someSite:fn<d:meta D,T:meta Type>(Allowed(d),fn<k:meta K>(Spared(d,k))->T)->T,
+    restore:fn<i:meta X,d:meta D,k:meta K,j:meta K>(Allowed(d),Live(i,k),Spared(d,k))->Live(step(i,d),j),
+    empty:fn<i:meta X>()->A(i,e),
+    close:fn<i:meta X,d:meta D,k:meta K,t:meta W>(
+        Allowed(d),Live(i,k),Spared(d,k),A(step(i,d),t))->A(i,cons(d,t)),
+    x:X,start:fn<k:meta K>()->Live(x,k),w:W,
+    word:fn<M:meta fn(W)->Type>(M(e),fn<d:meta D,t:meta W>(Allowed(d),M(t))->M(cons(d,t)))->M(w)):A(x,w)
+proof = word(|t:W| forall i:X. forall all:fn<k:meta K>()->Live(i,k). A(i,t),
+    |i:X| |all:fn<k:meta K>()->Live(i,k)| empty(i),
+    |d:D| |t:W| |g:Allowed(d)| |ih:fn<i:meta X>(fn<k:meta K>()->Live(i,k))->A(i,t)|
+    |i:X| |all:fn<k:meta K>()->Live(i,k)|
+        someSite(d,A(i,cons(d,t)),g,|k:K| |a:Spared(d,k)| close(i,d,k,t,g,all(k),a,
+            ih(step(i,d),|j:K| restore(i,d,k,j,g,all(k),a)))),x,start);
+
+// Read the surviving side of a paired record. Further exposures
+// may remove either entry and cannot restore a deleted one. If the
+// remaining entry still answers at the end, its trace agrees with
+// the initial trace. No survival assumption is made for the suffix.
+public theorem motive_record(
+    S:Type,D:Type,V:Type,Void:Type,next:fn(D,S)->S,P:fn(S)->Type,Q:fn(S)->Type,mark:fn(S)->V,v:V,
+    prior:fn<d:meta D,i:meta S>(P(next(d,i)))->P(i),
+    previous:fn<d:meta D,i:meta S>(Q(next(d,i)))->Q(i),
+    sign:fn<i:meta S>(P(i),fn(Q(i))->Void)->Path<V>(mark(i),v),
+    o:S,lost:fn(Q(o))->Void,y:S,
+    path:fn<M:meta fn(S)->Type>(M(o),fn<d:meta D,i:meta S>(M(i))->M(next(d,i)))->M(y),
+    C:Type,use:fn(fn(Q(y))->Void,fn(P(y))->Path<V>(mark(y),mark(o)))->C):C
+proof {
+    have still: forall q:Q(y). Void
+        by exact(path(|i:S| forall h:Q(i). Void,lost,
+           |d:D| |i:S| |ih:fn(Q(i))->Void| |h:Q(next(d,i))| ih(previous(d,i,h))));
+    have thenLive: forall p:P(y). P(o)
+        by exact(path(|i:S| forall h:P(i). P(o),|h:P(o)| h,
+           |d:D| |i:S| |ih:fn(P(i))->P(o)| |h:P(next(d,i))| ih(prior(d,i,h))));
+    have same: forall p:P(y). mark(y)==mark(o)
+        by intro(p), rewrite(sign(y,p,still)), rewrite(sign(o,thenLive(p),lost)), reflexivity;
+    exact(use(still,same));
+}

@@ -689,6 +689,8 @@ $$
 
 [Знак следующего шага](./internal-value#own-goal-sign) меняется по мере подготовки. В [различающем опыте](../../reference/falsifiability#own-goal-trial) можно поменять способ записи, оставив сам канал неизменным.
 
+Здесь мы проверяли способность изготовить копию. Если проверять ответ на ещё неизвестный вопрос, можно вывести, [когда само воспроизводство становится целью](./continuation-goal#motive-origin) и когда от него выгоднее отказаться.
+
 **Проверка.** [Производство](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalPort.lean), [различие целей](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSeparation.lean), [задержка](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalOrbit.lean), [самоприменение](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalSource.lean), [сроки](https://github.com/gst-st/uhm/blob/main/verification/operational-reconstruction/ActicaOwnGoalClock.lean).
 
 ## Опыт, исход которого нельзя узнать из таблицы {#experiment}

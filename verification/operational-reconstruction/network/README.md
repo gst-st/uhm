@@ -904,6 +904,38 @@ Preparation takes time. Its energy cost is unspecified. Availability
 of reproduction is the named outcome under test. The model does not
 derive a universal imperative to reproduce or subjective experience.
 
+## When does a future reply select reproduction?
+
+[Fork](../ActicaMotiveFork.lean) separates recovery of arbitrary
+future answers from a survivor's own action on reachable states.
+Use both single-survivor tests. Joint access alone admits split codes.
+[Exposure](../ActicaMotiveExposure.lean) compares attainable replies,
+and [Relay](../ActicaMotiveRelay.lean) derives them from a paid write
+and the surviving description. Both regions have an executor.
+[Demand](../ActicaMotiveDemand.lean) fixes one plan before an unknown
+contact and derives the exact preparation window.
+
+[Selection](../ActicaMotiveSelection.lean) iterates the actual pair
+with separately funded trials and loss of failed lines.
+[Transfer](../ActicaMotiveTransfer.lean) identifies the unique survivor
+on a history with the pressure on the corresponding menu. A fresh
+comparison and continued exposure of the survivors differ under
+reversal. [Access](../ActicaMotiveAccess.lean) derives the necessary
+memory distinction from success after remapping the physical output.
+[Bridge](../ActicaMotiveBridge.lean) classifies storage without a
+clock and the independent effects of transplant on report and action.
+
+[Anchor](../ActicaMotiveAnchor.lean) handles the separate hypothesis
+of reliable comparisons of binary felt polarity. Check consistency
+before identification. [Prediction](../ActicaMotivePrediction.lean)
+determines exactly which missing comparisons can be tested. Neither
+the existence of experience nor a calibrated anchor follows from a reply.
+The [circuit](checks/Motive.lean) and [graph](checks/MotiveAnchor.lean)
+controls run in the action audit. [Verum](ActionMotive.vr) checks 18
+parametric arguments with independent type contracts and mutations,
+including adaptive probes under a closed observable transition.
+The full orbit, arithmetic and finite graph proofs are in Lean.
+
 ## Can a proposed memory and a reachability order coexist?
 
 [Free application](../ActicaFreeLaw.lean) and [observed equations](../ActicaCommonLaw.lean)
